@@ -384,7 +384,7 @@ export const CARDIAC_ARREST_CITATIONS: Citation[] = [
   { num: 12, text: 'Myerburg RJ et al. DSD for Refractory VF. J Am Coll Cardiol. 2019.' },
   { num: 13, text: 'Deakin CD et al. ALS Training and Outcomes. Resuscitation. 2010.' },
   { num: 14, text: 'Dumas F et al. Routine Post-Resuscitation ECG. JACC. 2012.' },
-  { num: 15, text: 'Donnino MW et al. Time to Epinephrine and Outcome. JAMA. 2014.' },
+  { num: 15, text: 'Donnino MW et al. Time to administration of epinephrine and outcome after in-hospital cardiac arrest with non-shockable rhythms. BMJ. 2014;348:g3028. https://www.bmj.com/content/348/bmj.g3028' },
   { num: 16, text: 'Kudenchuk PJ et al. Amiodarone, Lidocaine, or Placebo (ALPS). NEJM. 2016.' },
   { num: 17, text: 'Nielsen N et al. TTM at 33\u00b0C vs 36\u00b0C. NEJM. 2013.' },
   { num: 18, text: 'Dankiewicz J et al. TTM2 Trial. NEJM. 2021.' },
