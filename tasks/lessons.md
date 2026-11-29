@@ -47,3 +47,6 @@ The Dell Seton starting rate is exactly 10 × numeric %TBSA mL/hr, without the g
 
 ## 2026-11-05: Clinical corrections must include every toolbar surface
 When updating a consult recommendation, inspect its tree, summaries, critical actions, calculators, drug cards, linked info pages, Stop panel, and embedded Visual infographic. Infographics carry their own text, source spec, calculator expressions/ASTs and test vectors; changing the tree does not update them. Search and verify each reachable surface before the first deploy, including database precedence. Malaria's separate Stop and Visual copies retained CDC IND procurement and old parasitemia/pediatric dosing after tree fixes.
+
+## 2026-11-29: Keep shared DVT guidance institution-neutral
+myMedKitt DVT is for clinicians across practice settings. Do not include Dell Seton/USACS branding, local service routing or institution-specific timing. Use professional-society evidence and clinically determined referral, imaging and disposition; keep the original institutional infographic in Dell Seton Ops. Review titles, option labels, summaries, references and search indexes as well as body text.
