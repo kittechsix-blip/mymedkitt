@@ -60,7 +60,7 @@ export const PE_TREATMENT_NODES: DecisionNode[] = [
     module: 2,
     title: 'Crashing PE — Category D-E',
     body: '**Category E:** Cardiopulmonary failure — sustained SBP <90 or ≥40 mmHg drop for >15 min, cardiogenic shock, cardiac arrest.\n\n**Category D:** Pre-failure — transient/borderline hypotension, approaching deterioration, HR <40.\n\n**Mortality >15%** without immediate reperfusion.\n\n**Red flags:**\n• **Bradycardia (HR <40)** — most ominous, harbinger of brady-asystolic arrest\n• Lactate >2 mM — 10% absolute mortality increase, HR 12 for death\n• RV dilatation on echo/CT\n\n**ICD-10:** I26.02 (saddle PE with cor pulmonale), I26.09, I26.99',
-    images: [{ src: 'images/pe-treatment/saddle-pe-ct.png', alt: 'CT pulmonary angiogram showing saddle embolus straddling the main pulmonary artery bifurcation with bilateral filling defects', caption: 'Saddle PE on CT-PA — massive embolus at the main PA bifurcation with bilateral filling defects. (CC BY-SA 3.0, James Heilman MD)' }],
+    images: [{ src: 'images/pe-treatment/saddle-pe-ct.png', alt: 'CT pulmonary angiogram showing saddle embolus straddling the main pulmonary artery bifurcation with bilateral filling defects', caption: 'Saddle PE on CT-PA — massive embolus at the main PA bifurcation with bilateral filling defects. (James Heilman MD, Wikimedia Commons File:SaddlePE.PNG, CC BY-SA 3.0 — commons.wikimedia.org/wiki/File:SaddlePE.PNG)' }],
     citation: [1, 6],
     next: 'pe-crashing-resus',
 
