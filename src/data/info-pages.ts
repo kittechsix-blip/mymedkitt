@@ -1,3 +1,4 @@
+import { BELL_PALSY_INFO_PAGES } from './new-content/bell-palsy-info.js';
 import { DRESS_SYNDROME_INFO_PAGES } from './new-content/dress-syndrome-info.js';
 import { LYME_DISEASE_INFO_PAGES } from './new-content/lyme-disease-info.js';
 import { HEARING_LOSS_INFO_PAGES } from './new-content/sudden-hearing-loss-info.js';
@@ -31663,6 +31664,7 @@ const ONC_DSE_STOP_CYTOTOXIC_PAGE: InfoPage = {
 };
 
 export const INFO_PAGES: Record<string, InfoPage> = {
+  ...BELL_PALSY_INFO_PAGES,
   ...DRESS_SYNDROME_INFO_PAGES,
   ...LYME_DISEASE_INFO_PAGES,
   ...HEARING_LOSS_INFO_PAGES,

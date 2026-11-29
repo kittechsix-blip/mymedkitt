@@ -2246,6 +2246,7 @@ export const DEFAULT_CATEGORIES: Category[] = [
     name: 'Neurology/Neurosurgery',
     icon: 'neurology.png',
     decisionTrees: [
+      { id: 'bell-palsy', title: 'Bell Palsy', subtitle: 'Facial weakness · Early steroids · Eye protection · Lyme and central mimics', categoryId: 'neurology', version: '1.0', nodeCount: 29, entryNodeId: 'bell-palsy-start' },
       {
         id: 'radiculopathies',
         title: 'Radiculopathies',

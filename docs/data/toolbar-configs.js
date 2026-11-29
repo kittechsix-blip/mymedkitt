@@ -45,6 +45,13 @@ export const TOOLBAR_OVERFLOW = new Set([
 // toolbar validation entirely (the validator warned and skipped ~1,264 targets)
 // and is the root cause of the 2026-07-27 dead-toolbar-button CRITICAL.
 export const TOOLBAR_CONFIGS = {
+    'bell-palsy': [
+        { id: 'steps', label: 'Steps', icon: '📋', action: 'overlay', target: 'bell-palsy-steps' },
+        { id: 'mimics', label: 'Mimics', icon: '🔎', action: 'overlay', target: 'bell-palsy-mimics' },
+        { id: 'treatment', label: 'Treatment', icon: '💊', action: 'overlay', target: 'bell-palsy-treatment' },
+        { id: 'eye', label: 'Eye Care', icon: '👁️', action: 'overlay', target: 'bell-palsy-eye-care' },
+        { id: 'prognosis', label: 'Prognosis', icon: '📈', action: 'calculator', target: 'bell-palsy-prognosis' },
+    ],
     'dress-syndrome': [
         { id: 'steps', label: 'Steps', icon: '📋', action: 'overlay', target: 'dress-steps' },
         { id: 'culprits', label: 'Culprits', icon: '💊', action: 'overlay', target: 'dress-culprits' },

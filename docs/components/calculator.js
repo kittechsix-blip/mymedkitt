@@ -1,3 +1,4 @@
+import { BELL_PALSY_PROGNOSIS_CALCULATOR } from '../data/bell-palsy-prognosis.js';
 import { HEARING_FORK_CALCULATOR } from './hearing-fork.js';
 import { HG_PLAN_BUILDER_CALCULATOR, HG_BASAL_START_CALCULATOR, HG_BASAL_TITRATE_CALCULATOR, HG_MEAL_CORRECTION_CALCULATOR } from './hyperglycemia-calculators.js';
 import { IO_ANATOMY_TOOL } from './io-anatomy.js';
@@ -44900,6 +44901,7 @@ const HS_COMORBIDITY_SCREEN_CALCULATOR = {
     },
 };
 const CALCULATORS = {
+    'bell-palsy-prognosis': BELL_PALSY_PROGNOSIS_CALCULATOR,
     'hearing-fork': HEARING_FORK_CALCULATOR,
     'io-anatomy': IO_ANATOMY_TOOL,
     'pedi-zone': PEDI_ZONE_CALCULATOR,

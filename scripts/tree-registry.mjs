@@ -3,6 +3,7 @@
 // When adding a new consult, ADD IT HERE (and only here).
 
 export const TREE_REGISTRY = {
+  'bell-palsy': { prefix: 'BELL_PALSY', entryNodeId: 'bell-palsy-start', categoryId: 'neurology' },
   'dress-syndrome': { prefix: 'DRESS_SYNDROME', entryNodeId: 'dress-start', categoryId: 'dermatology' },
   'lyme-disease': { prefix: 'LYME_DISEASE', entryNodeId: 'lyme-start', categoryId: 'infectious-disease' },
   'sudden-hearing-loss': { prefix: 'HEARING_LOSS', entryNodeId: 'sudden-hearing-loss-start', categoryId: 'ent' },

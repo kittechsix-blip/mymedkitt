@@ -5636,8 +5636,9 @@ const PREDNISOLONE = {
     genericName: 'Prednisolone',
     drugClass: 'Corticosteroid (glucocorticoid)',
     route: 'PO',
-    indications: ['Croup (alternative to dexamethasone)', 'Asthma exacerbation', 'Inflammatory conditions', 'Adrenal maintenance (alternative)', 'Kawasaki disease, high risk (with IVIG)'],
+    indications: ['Bell palsy (adult)', 'Croup (alternative to dexamethasone)', 'Asthma exacerbation', 'Inflammatory conditions', 'Adrenal maintenance (alternative)', 'Kawasaki disease, high risk (with IVIG)'],
     dosing: [
+        { indication: 'Bell palsy (adult)', regimen: "**Adult Bell palsy, within 72 hours:** 60 mg PO once daily for 5 days, then 50, 40, 30, 20 and 10 mg on days 6–10. Alternative trial regimen: 25 mg PO twice daily for 10 days. Choose ONE course. Individualize for diabetes, serious infection, prior steroid intolerance or psychiatric reactions; arrange glucose monitoring and medication adjustment when needed. Do not extrapolate adult treatment automatically to children." },
         {
             indication: 'Croup',
             regimen: '1 mg/kg PO as a single dose (max 60 mg). Non-inferior to dexamethasone 0.6 mg/kg in a 1,252-patient RCT.',
@@ -5670,6 +5671,7 @@ const PREDNISOLONE = {
     monitoring: 'Clinical response. For croup: reassess severity 2-3 hours after dose.',
     notes: 'Non-inferior alternative to dexamethasone for croup based on Parker et al. (2019) — 1,252 children randomized to prednisolone 1 mg/kg vs dexamethasone 0.6 mg/kg showed equivalent outcomes for symptom relief and 7-day return visits. Advantage: widely available as liquid formulation. Disadvantage: shorter half-life means symptoms may recur, and bitter taste may cause vomiting.',
     citations: [
+        "Engstr\u00f6m M et al. Lancet Neurol. 2008;7:993-1000. https://pubmed.ncbi.nlm.nih.gov/18849193/; Sullivan FM et al. BELLS study. Health Technol Assess. 2009;13(47). https://pubmed.ncbi.nlm.nih.gov/19833052/",
         'Parker CM, Cooper MN. Prednisolone Versus Dexamethasone for Croup: A Randomized Controlled Trial. Pediatrics. 2019;144(3):e20183772.',
         'Aregbesola A, et al. Glucocorticoids for Croup in Children. Cochrane Database Syst Rev. 2023;1:CD001955.',
         'Kobayashi T, Saji T, Otani T, et al. Efficacy of immunoglobulin plus prednisolone for prevention of coronary artery abnormalities in severe Kawasaki disease (RAISE study): a randomised, open-label, blinded-endpoints trial. Lancet. 2012;379(9826):1613-1620.',
@@ -12147,8 +12149,9 @@ const VALACYCLOVIR = {
     genericName: 'Valacyclovir hydrochloride',
     drugClass: 'Antiviral (nucleoside analog, prodrug of acyclovir)',
     route: 'PO',
-    indications: ['Genital herpes (HSV) — initial episode', 'Genital herpes — recurrent', 'Herpes zoster', 'HSV suppression', 'HSV epithelial keratitis', 'HSV geographic corneal ulcer', 'Herpes zoster ophthalmicus'],
+    indications: ['Bell palsy (adult)', 'Genital herpes (HSV) — initial episode', 'Genital herpes — recurrent', 'Herpes zoster', 'HSV suppression', 'HSV epithelial keratitis', 'HSV geographic corneal ulcer', 'Herpes zoster ophthalmicus'],
     dosing: [
+        { indication: 'Bell palsy (adult)', regimen: "**Optional adjunct to corticosteroids for adult Bell palsy:** 1 g PO three times daily for 7 days (normal renal function), considered within 72 hours after shared decision-making, particularly with severe/complete palsy. Additional benefit is small or uncertain. **Do not use antiviral monotherapy for idiopathic Bell palsy.** Review renal function and have pharmacy individualize dosing in renal impairment. Suspected VZV/Ramsay Hunt follows a separate cause-specific pathway." },
         { "indication": "HSV epithelial keratitis (dendritic, adult oral alternative)", "regimen": "500 mg PO twice daily for 7–10 days. Adult dosing assumes normal renal function. Oral HSV keratitis use is off-label; adjust for renal function with pharmacy/ophthalmology. Choose one antiviral regimen, not all alternatives. No topical steroid for active epithelial HSV. Geographic or stromal disease requires urgent specialist review." },
         { "indication": "HSV geographic corneal ulcer (adult oral alternative)", "regimen": "1 g PO three times daily for 14–21 days. Adult dosing assumes normal renal function. Oral HSV keratitis use is off-label; adjust for renal function with pharmacy/ophthalmology. Choose one antiviral regimen, not all alternatives. No topical steroid for active epithelial HSV. Geographic or stromal disease requires urgent specialist review." },
         { "indication": "Herpes zoster ophthalmicus (HZO, adult)", "regimen": "1 g PO three times daily for 7 days. Start promptly with same-day ophthalmology for ocular involvement. Do not withhold treatment solely because presentation is beyond 72 hours if ocular disease or new lesions are present.\n\nZoster renal schedule: CrCl 30–49 mL/min: 1 g every 12 hours; CrCl 10–29: 1 g every 24 hours; CrCl below 10: 500 mg every 24 hours. Give after hemodialysis on dialysis days. Severe/disseminated infection or an immunocompromised host may require admission and IV therapy." },
@@ -12179,6 +12182,7 @@ const VALACYCLOVIR = {
     monitoring: 'Renal function if extended therapy, dehydration, or elderly. Symptom response 48-72 hr.',
     notes: 'Prodrug of acyclovir — better PO bioavailability allows simpler dosing. Equivalent efficacy to acyclovir. Not curative — does not eliminate latent virus. For STI screening: also test for HIV, syphilis, gonorrhea, chlamydia at initial diagnosis.',
     citations: [
+        "Engstr\u00f6m M et al. Lancet Neurol. 2008;7:993-1000. https://pubmed.ncbi.nlm.nih.gov/18849193/; Gronseth GS, Paduga R. AAN guideline update. Neurology. 2012;79:2209-2213. https://www.aan.com/Guidelines/Home/GetGuidelineContent/574",
         "White ML, Chodosh J. Herpes Simplex Virus Keratitis: A Treatment Guideline. AAO, 2014. https://www.aao.org/Assets/6564936e-9929-48b6-93cd-15872a1b388e/635424082284100000/hsv-keratitis-treatment-guideline-harvard-pdf",
         "VALTREX prescribing information, herpes zoster dosing and renal adjustment. https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=56a62c21-bead-4f3b-a24e-c3fd0b4a732f",
         "American Academy of Ophthalmology. Herpes Zoster Ophthalmicus: Pearls. https://www.aao.org/eyenet/article/herpes-zoster-ophthalmicus-pearls",
