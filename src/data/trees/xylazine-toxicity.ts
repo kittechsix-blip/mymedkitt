@@ -88,7 +88,7 @@ export const XYLAZINE_TOXICITY_NODES: DecisionNode[] = [
       { id: 'xyl-wound-antibiotics', label: 'Wound Antibiotic Guide' },
     ],
     options: [
-      { label: 'No wounds present', description: 'Continue to acute management', next: 'xyl-resp-assess' },
+      { label: 'No wounds present', description: 'Continue to disposition', next: 'xyl-dispo-assess' },
       { label: 'Stage 1 — Superficial', description: 'Partial/full thickness skin loss only, no exposed deep structures', next: 'xyl-wound-stage1' },
       { label: 'Stage 2 — Moderate', description: 'Exposed muscle or tendon, function preserved', next: 'xyl-wound-stage2', urgency: 'urgent' },
       { label: 'Stage 3A — Severe with function', description: 'Exposed bone, possible osteomyelitis, function preserved', next: 'xyl-wound-stage3a', urgency: 'critical' },
