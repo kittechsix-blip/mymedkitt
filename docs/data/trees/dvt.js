@@ -46,6 +46,7 @@ export const DVT_MODULE_LABELS = [
 export const DVT_NODES = [
     {
         id: "dvt-calf-ac-safety",
+        summary: "Treat calf DVT only after checking anticoagulation safety. If unsafe, arrange specialist assessment and serial ultrasound; no routine IVC filter.",
         type: "question",
         module: 4,
         title: "Calf DVT Selected for Treatment: Is Anticoagulation Safe?",
@@ -67,6 +68,7 @@ export const DVT_NODES = [
     },
     {
         id: "dvt-confirmed-path",
+        summary: "First exclude limb threat and unstable PE. Then choose proximal versus isolated calf DVT.",
         type: "question",
         module: 4,
         title: "Confirmed DVT: Choose the Next Step",
@@ -93,6 +95,7 @@ export const DVT_NODES = [
     },
     {
         id: "dvt-ac-safety",
+        summary: "Active major bleeding or another true contraindication needs a protection plan. Higher bleeding risk alone is not an automatic exclusion.",
         type: "question",
         module: 4,
         title: "Can This Patient Receive Therapeutic Anticoagulation?",
@@ -119,6 +122,7 @@ export const DVT_NODES = [
     },
     {
         id: "dvt-ac-contra",
+        summary: "Hold for active major bleeding or a specialist-confirmed unsafe lesion/procedure. Individualize relative risks; HIT excludes heparin, not all anticoagulation.",
         type: "question",
         module: 4,
         title: "Anticoagulation Contraindications: Hold vs Individualize",
@@ -149,6 +153,7 @@ export const DVT_NODES = [
     },
     {
         id: "dvt-extent",
+        summary: "Anticoagulate if safe. Iliofemoral/iliocaval or extensive common-femoral disease merits assessment for selected early intervention.",
         type: "question",
         module: 4,
         title: "Proximal DVT: Is Early Intervention Assessment Needed?",
@@ -171,6 +176,7 @@ export const DVT_NODES = [
     },
     {
         id: "dvt-intervention",
+        summary: "Mechanical thrombectomy avoids thrombolytics but generally still requires anticoagulation. Relative contraindications need individualized vascular review.",
         type: "question",
         module: 4,
         title: "Intervention: Mechanical Thrombectomy vs Thrombolysis",
@@ -201,6 +207,7 @@ export const DVT_NODES = [
     },
     {
         id: "dvt-dell-seton",
+        summary: "Local pathway: eligible extensive proximal DVT → USACS observation, CT venography abdomen/pelvis and vascular consultation. Limb threat bypasses routine observation.",
         type: "question",
         module: 4,
         title: "Dell Seton: Local Vascular / Observation Routing",
@@ -227,6 +234,7 @@ export const DVT_NODES = [
     },
     {
         id: "dvt-no-options",
+        summary: "If anticoagulation and clot removal are unsafe, assess retrievable filter feasibility for proximal DVT/PE. If no option is feasible, arrange monitored specialist care and a reassessment plan.",
         type: "question",
         module: 4,
         title: "Anticoagulation and Thrombus Removal Unsafe: Next Actions",
