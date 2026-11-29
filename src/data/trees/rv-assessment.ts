@@ -397,5 +397,5 @@ export const RV_ASSESSMENT_CITATIONS: Citation[] = [
   { num: 7, text: 'Gibbs KW, et al. Noninvasive Ventilation for Preoxygenation during Emergency Intubation (PREOXI). N Engl J Med. 2024;390:2165-2177. https://www.nejm.org/doi/full/10.1056/NEJMoa2313680' },
   { num: 8, text: 'Weingart S. Push-Dose Pressors. EMCrit. https://emcrit.org/emcrit/push-dose-pressors/. 2023.' },
   { num: 9, text: 'Farkas J. Inhaled Pulmonary Vasodilators. IBCC. https://emcrit.org/ibcc/pulmvaso/. 2024.' },
-  { num: 10, text: 'April MD, et al. Ketamine vs Etomidate for RSI (RSI Trial). NEJM. 2025.' },
+  { num: 10, text: 'Casey JD, Seitz KP, et al. Ketamine or Etomidate for Tracheal Intubation of Critically Ill Adults (RSI). N Engl J Med. 2025. doi:10.1056/NEJMoa2511420. https://pubmed.ncbi.nlm.nih.gov/41369227/' },
 ];
