@@ -92,6 +92,7 @@ const ACETAMINOPHEN = {
     route: 'PO / IV',
     indications: ['Headache / Analgesia', 'Fever', 'Pediatric fever / pain', 'Pregnancy-safe headache analgesia'],
     dosing: [
+        { indication: "Renal colic - adult alternative or adjunct", regimen: "Adults at least 50 kg: 1,000 mg PO or IV every 6 hours if needed (IV over 15 minutes); maximum 4,000 mg/24 hours from ALL routes and products. Adults under 50 kg: 15 mg/kg IV over 15 minutes every 6 hours, maximum 750 mg/dose and 75 mg/kg/day (not over 3,750 mg/day). Avoid severe hepatic impairment/active severe liver disease; individualize for hepatic risk, malnutrition or alcohol use. IV acetaminophen is an option when NSAIDs are contraindicated or insufficient." },
         {
             indication: 'Headache / Analgesia',
             regimen: '1000 mg PO or IV every 6 hours. Max 4000 mg/24h. IV administered over 15 minutes.',
@@ -116,6 +117,7 @@ const ACETAMINOPHEN = {
     monitoring: 'LFTs if prolonged use or hepatic risk factors. Serum level if overdose suspected.',
     notes: 'First-line analgesic for SAH-associated headache. Preferred over NSAIDs (impair platelet function) and opioids (confound neurologic examination). IV onset 5-10 min vs PO 30-60 min. In thyroid storm: use for hyperthermia management. AVOID aspirin and NSAIDs — they displace T4 from thyroxine-binding globulin, increasing free (active) thyroid hormone levels.',
     citations: [
+        "DailyMed acetaminophen injection labeling. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8481d9f3-d2a5-457f-b92c-99445d063c8f",
         'Connolly ES Jr, et al. AHA/ASA Guidelines for management of aneurysmal subarachnoid hemorrhage. Stroke. 2012;43(6):1711-1737.',
         'Ofirmev (acetaminophen injection) US Prescribing Information. DailyMed setid 9a38f63a-8852-6dab-e053-2a95a90a90d6 (IV dosing by weight, cautions; read 2026-10-27).',
     ],
@@ -5374,6 +5376,7 @@ const ONDANSETRON = {
     route: 'IV/PO (ODT)',
     indications: ['Nausea and vomiting of pregnancy (NVP)', 'Hyperemesis gravidarum', 'Postoperative nausea/vomiting', 'Acute diarrhea with nausea/vomiting', 'Pediatric gastroenteritis (facilitates oral rehydration)', 'Acute vertigo nausea'],
     dosing: [
+        { indication: "Renal colic - adult nausea/vomiting (off-label)", regimen: "4 mg IV slowly over 2-5 minutes or 4 mg ODT once, then reassess. Correct hypokalemia/hypomagnesemia; avoid congenital long-QT syndrome and concomitant apomorphine. Consider ECG monitoring with QT risk factors, bradyarrhythmia, heart failure or other QT-prolonging drugs. Severe hepatic impairment: maximum 8 mg total daily. Persistent vomiting despite treatment is a reason to reconsider outpatient management." },
         {
             indication: 'Acute vertigo / peripheral vestibular nausea',
             regimen: '4 mg IV or 4-8 mg ODT every 6-8 hours PRN. Effective for nausea/vomiting of acute vestibular syndrome and BPPV without the central vestibular suppression caused by antihistamines/benzodiazepines. Preferred antiemetic when preserving vestibular compensation is the goal. ODT route ideal when patient cannot tolerate swallowing from positional nausea.',
@@ -5421,6 +5424,7 @@ const ONDANSETRON = {
     monitoring: 'Symptom improvement. ECG if concurrent QT-prolonging medications or QT prolongation risk factors. Consider baseline ECG in patients with cardiac history.',
     notes: 'Highly effective antiemetic but ACOG recommends exhausting other options first in pregnancy due to a possible small risk of fetal cardiac abnormalities. Key role in pediatric gastroenteritis: a single dose significantly reduces vomiting and facilitates oral rehydration, decreasing the need for IV fluids and hospital admission. In adults with diarrheal illness, useful when vomiting prevents adequate oral fluid intake.',
     citations: [
+        "DailyMed ondansetron injection prescribing information: administration and QT precautions; renal-colic nausea is off-label. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=97713356-f42b-4a67-95f6-561afa68c0c2",
         'ACOG Practice Bulletin No. 189: Nausea and Vomiting of Pregnancy. Obstet Gynecol. 2018;131(1):e15-e30.',
         'Danielsson B, Noor AH, Hoog A, et al. Association of ondansetron use in early pregnancy with congenital malformations. JAMA. 2018;320(23):2429-2437.',
         'Freedman SB, et al. Oral Ondansetron for Gastroenteritis in a Pediatric Emergency Department. N Engl J Med. 2006;354(16):1698-1705.',
@@ -6939,6 +6943,7 @@ const TAMSULOSIN = {
     route: 'PO',
     indications: ['Acute urinary retention', 'Benign prostatic hyperplasia (BPH)', 'Ureteral stone passage'],
     dosing: [
+        { indication: "Renal colic - medical expulsive therapy (off-label)", regimen: "0.4 mg PO once daily, 30 minutes after the same meal, for selected uncomplicated distal ureteral stones 5-10 mm. Continue until passage or up to 28 days with follow-up; stop and reassess sooner for infection, uncontrolled symptoms or renal deterioration. This promotes passage, not acute analgesia. Discuss modest size/location-dependent benefit and off-label status. Counsel about orthostasis/syncope and ejaculatory effects; do not combine with strong CYP3A4 inhibitors. Not a substitute for drainage of an infected obstruction." },
         {
             indication: 'Acute Urinary Retention / BPH',
             regimen: '0.4 mg PO once daily. Take 30 minutes after the same meal each day for consistent absorption. Start at time of catheter placement - improves TWOC success from 26% to 48% (NNT ~5).',
@@ -6949,11 +6954,12 @@ const TAMSULOSIN = {
         },
     ],
     contraindications: [
-        'Known hypersensitivity to tamsulosin or sulfonamides',
+        'Known hypersensitivity to tamsulosin or its components',
         'Concurrent use of strong CYP3A4 inhibitors (ketoconazole, itraconazole)',
         'History of orthostatic hypotension',
     ],
     cautions: [
+        "Use caution with a history of serious sulfonamide allergy; this is not a blanket contraindication to tamsulosin.",
         'First-dose syncope: advise to take at bedtime initially',
         'Orthostatic hypotension - rise slowly from sitting/lying',
         'Intraoperative floppy iris syndrome (IFIS) - inform ophthalmologist before cataract surgery',
@@ -6964,6 +6970,7 @@ const TAMSULOSIN = {
     monitoring: 'Blood pressure, especially first few doses. Symptom improvement (usually within 4-8 hours for partial effect, 2-4 weeks for full effect).',
     notes: 'Alpha-1A selective = less cardiovascular effects than non-selective agents. Onset of partial effect within hours, but full benefit takes days. Start in ED for AUR - increases trial without catheter (TWOC) success rate significantly. Equivalent efficacy to alfuzosin for BPH symptoms.',
     citations: [
+        "EAU Urolithiasis guideline, medical expulsive therapy. https://uroweb.org/guidelines/urolithiasis/chapter/guidelines",
         'McNeill SA, et al. Alfuzosin once daily facilitates return to voiding in patients in acute urinary retention. J Urol. 2004;171(6 Pt 1):2316-2320.',
         'Fitzpatrick JM, et al. Management of acute urinary retention: a worldwide survey of 6074 men with BPH. BJU Int. 2012;109(1):88-95.',
         'Parsons JK, et al. Treatment of acute urinary retention. Nat Rev Urol. 2018;15(5):276-284.',
@@ -7762,6 +7769,7 @@ const HYDROMORPHONE = {
     route: 'IV',
     indications: ['SCD pain crisis', 'Severe acute pain'],
     dosing: [
+        { indication: "Renal colic - adult monitored rescue", regimen: "Opioid-naive adult: start 0.2-0.5 mg IV slowly over 2-3 minutes for pain persisting despite appropriate non-opioid treatment, or when non-opioids are unsuitable. Reassess pain, respiratory rate, sedation and blood pressure before further dosing under a monitored ED protocol. The labeled adult IV range is 0.2-1 mg every 2-3 hours; this is not an automatic repeat order. Start at one-quarter to one-half the usual starting dose with renal or hepatic impairment; use the lower range in older/frail adults. Have naloxone and airway support available." },
         {
             indication: 'SCD pain crisis',
             regimen: '0.015-0.02 mg/kg IV over 2-3 minutes. Max initial dose 1 mg. Reassess q30 min. May repeat up to 3 doses. 5-7\u00d7 more potent than morphine mg-for-mg.',
@@ -7773,11 +7781,12 @@ const HYDROMORPHONE = {
         'More potent than morphine \u2014 dose carefully',
         'Less histamine release than morphine (fewer hypotensive episodes)',
         'Respiratory depression potentiated by benzodiazepines',
-        'Reduce dose 25-50% in elderly or hepatic/renal impairment',
+        'Renal or hepatic impairment: start at one-quarter to one-half the usual starting dose; use lower starting doses in older/frail adults',
     ],
     monitoring: 'Continuous SpO2, respiratory rate, pain scores, sedation level. Have naloxone available.',
     notes: 'Alternative to morphine for SCD pain crisis. 5-7\u00d7 more potent mg-for-mg. Less histamine release \u2192 less hypotension and pruritus than morphine. Preferred by some patients based on individualized pain plans.',
     citations: [
+        "FDA Dilaudid injection prescribing information, 2026. https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/200403s061lbl.pdf",
         'Brandow AM, et al. ASH 2020 guidelines for sickle cell disease: management of acute and chronic pain. Blood Adv. 2020;4(12):2656-2701.',
         'Jackson KM, et al. Emergency Department Management of Acute Pediatric Sickle Cell Disease Complications. Pediatr Emerg Med Pract. 2024;21(11):1-28.',
     ],
@@ -7898,6 +7907,7 @@ const IBUPROFEN = {
     route: 'PO',
     indications: ['Viral myositis pain', 'Benign acute childhood myositis', 'Fever', 'Mild-moderate pain', 'Dysmenorrhea', 'Frostbite'],
     dosing: [
+        { indication: "Renal colic - adult oral continuation", regimen: "400 mg PO every 6-8 hours as needed for the shortest necessary course after renal and GI safety screening. Without an individualized prescription, do not exceed the OTC maximum of 1,200 mg/day. Do not overlap with ketorolac or other NSAIDs; give an explicit transition plan. Avoid AKI, advanced renal impairment, significant volume depletion, active GI bleeding/ulcer, NSAID hypersensitivity and high bleeding risk. Pregnancy requires a separate plan; avoid routine NSAIDs from 20 weeks and avoid at 30 weeks or later." },
         {
             indication: 'Viral myositis / BACM pain (Pediatric)',
             regimen: '10 mg/kg PO q6-8h PRN pain (max 400 mg/dose, 40 mg/kg/day or 2400 mg/day). In BACM, ibuprofen use in the ED was associated with decreased hospitalization rates. Encourage adequate hydration.',
@@ -7936,6 +7946,7 @@ const IBUPROFEN = {
     monitoring: 'Renal function if prolonged use. GI symptoms. Blood pressure in hypertensive patients.',
     notes: 'First-line analgesic for BACM with CK <5,000 U/L. In a large pediatric study, ibuprofen use in the ED decreased hospitalization risk. Ensure adequate oral hydration when using for viral myositis to maintain renal perfusion.',
     citations: [
+        "DailyMed ibuprofen OTC labeling, 200 mg tablets, maximum six tablets per 24 hours unless directed by a physician. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1662a495-4f6a-4515-a405-557681e1a496",
         'McIntosh SE, Freer L, Grissom CK, et al. Wilderness Medical Society Clinical Practice Guidelines for the Prevention and Treatment of Frostbite: 2019 Update. Wilderness Environ Med. 2019;30(4S):S19-S32.',
         'Rosenberg T, et al. Management and outcome of benign acute childhood myositis in pediatric emergency department. Ital J Pediatr. 2021;47:54.',
         'Magee CC, et al. Benign acute childhood myositis: a retrospective cohort study. Front Pediatr. 2025;13:1653651.',
@@ -7983,6 +7994,7 @@ const KETOROLAC = {
     route: 'IV/IM',
     indications: ['SCD pain crisis', 'Acute moderate-severe pain', 'Migraine — IV NSAID'],
     dosing: [
+        { indication: "Renal colic - adult initial analgesia", regimen: "15 mg IV once over at least 15 seconds after checking renal function, volume status and contraindications. A conservative evidence-supported starting dose; reassess rather than automatically escalating. Do not use in AKI, advanced renal impairment, volume depletion risking renal failure, prior or active peptic ulcer/GI bleeding, high bleeding risk, NSAID hypersensitivity or concurrent aspirin/NSAIDs. Total ketorolac exposure by all routes must not exceed 5 days. Avoid routine use from 20 weeks of pregnancy; avoid at 30 weeks or later and during labor. See the Renal Colic Pain Rx tool for alternatives." },
         {
             indication: 'SCD pain crisis',
             regimen: '0.5 mg/kg IV. Max 15 mg if <16 years, max 30 mg if \u226516 years. Onset 10-15 min. Duration 4-6 hours. Administer with first opioid dose for multimodal analgesia. Limit to 5 days total NSAID therapy.',
@@ -7993,21 +8005,23 @@ const KETOROLAC = {
         },
         {
             indication: 'Migraine \u2014 IV NSAID',
-            regimen: '15-30 mg IV/IM \u00D7 1 dose (typical 30 mg IV in adults). Onset 10-15 min, duration 4-6h. Equivalent efficacy to oral ibuprofen 800 mg but parenteral. AHS 2016 Level B for acute migraine. Avoid within 5 days of any other NSAID. Contraindicated CrCl <30, GI bleed, third trimester pregnancy.',
+            regimen: '15-30 mg IV/IM \u00D7 1 dose (typical 30 mg IV in adults). Onset 10-15 min, duration 4-6h. Equivalent efficacy to oral ibuprofen 800 mg but parenteral. AHS 2016 Level B for acute migraine. Do not combine with aspirin or other NSAIDs. Contraindicated CrCl <30, GI bleed, third trimester pregnancy.',
         },
     ],
     contraindications: [
-        'Active GI bleeding or peptic ulcer disease',
+        "Concomitant probenecid or pentoxifylline",
+        "Perioperative pain in CABG surgery",
+        'Active or prior GI bleeding or peptic ulcer disease',
         'Renal impairment (CrCl <30 mL/min) or history of SCD nephropathy',
         'Coagulopathy or active bleeding',
         'Third trimester pregnancy',
         'Prior NSAID hypersensitivity or aspirin-exacerbated respiratory disease',
-        'Ketorolac use within previous 5 days',
-        'Ibuprofen use within 6 hours',
+        'Combined oral and parenteral ketorolac treatment exceeding 5 days',
+        'Concurrent aspirin or other NSAIDs',
     ],
     cautions: [
-        'Limit total NSAID duration to 5 days',
-        'Use with caution in dehydrated patients',
+        'Limit total ketorolac duration to 5 days',
+        'Contraindicated in patients at risk for renal failure due to volume depletion; correct hypovolemia first',
         'Monitor renal function \u2014 SCD patients have baseline nephropathy risk',
         'GI bleeding risk increases with concurrent anticoagulants or steroids',
         'IV bolus must be given over no less than 15 seconds (Hospira ketorolac injection label, rev 11/2024)',
@@ -8016,6 +8030,7 @@ const KETOROLAC = {
     monitoring: 'BMP (renal function), bleeding signs. Limit to 5-day max course.',
     notes: 'First-line NSAID for SCD pain crisis. Reduces opioid requirements when used as part of multimodal analgesia. NHLBI and ASH guidelines recommend NSAIDs for VOC pain management. Administer early alongside opioids. Avoid in patients with known SCD nephropathy or renal impairment.',
     citations: [
+        "DailyMed ketorolac injection labeling. https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=5e42914f-de71-4176-819b-9fa26a8bdce6 ; Eidinejad et al. 2021. https://pubmed.ncbi.nlm.nih.gov/33370510/",
         'Brandow AM, et al. ASH 2020 guidelines for sickle cell disease: management of acute and chronic pain. Blood Adv. 2020;4(12):2656-2701.',
         'NHLBI. Evidence-Based Management of Sickle Cell Disease: Expert Panel Report. 2014.',
     ],

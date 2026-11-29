@@ -4610,6 +4610,7 @@ export const DEFAULT_CATEGORIES = [
         name: 'Urology',
         icon: 'urology.png',
         decisionTrees: [
+            { id: 'renal-colic', title: 'Renal Colic', subtitle: 'Kidney stones · NSAID-first pain relief · Infected obstruction · Passage and follow-up', categoryId: 'urology', version: '1.0', nodeCount: 32, entryNodeId: 'renal-colic-start' },
             {
                 id: 'painless-scrotal-swelling-hub',
                 title: 'Painless Scrotal Swelling Hub',

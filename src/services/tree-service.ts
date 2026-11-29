@@ -215,6 +215,10 @@ async function loadCriticalActionsOnly(treeId: string): Promise<readonly Critica
 /** Hardcoded fallback — dynamically import the tree file */
 async function loadHardcodedFallback(treeId: string): Promise<TreeConfig | null> {
   const TREE_IMPORTS: Record<string, () => Promise<TreeConfig>> = {
+    'renal-colic': async () => {
+      const m = await import('../data/trees/renal-colic.js');
+      return { nodes: m.RENAL_COLIC_NODES, entryNodeId: 'renal-colic-start', categoryId: 'urology', moduleLabels: m.RENAL_COLIC_MODULE_LABELS, citations: m.RENAL_COLIC_CITATIONS, criticalActions: m.RENAL_COLIC_CRITICAL_ACTIONS };
+    },
     'bell-palsy': async () => {
       const m = await import('../data/trees/bell-palsy.js');
       return { nodes: m.BELL_PALSY_NODES, entryNodeId: 'bell-palsy-start', categoryId: 'neurology', moduleLabels: m.BELL_PALSY_MODULE_LABELS, citations: m.BELL_PALSY_CITATIONS, criticalActions: m.BELL_PALSY_CRITICAL_ACTIONS };

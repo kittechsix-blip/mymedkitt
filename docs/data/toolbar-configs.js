@@ -45,6 +45,15 @@ export const TOOLBAR_OVERFLOW = new Set([
 // toolbar validation entirely (the validator warned and skipped ~1,264 targets)
 // and is the root cause of the 2026-07-27 dead-toolbar-button CRITICAL.
 export const TOOLBAR_CONFIGS = {
+    'renal-colic': [
+        { id: 'steps', label: 'Steps', icon: '📋', action: 'overlay', target: 'renal-colic-steps' },
+        { id: 'pain', label: 'Pain Rx', icon: '💊', action: 'overlay', target: 'renal-colic-pain' },
+        { id: 'admit', label: 'Admit?', icon: '🏥', action: 'calculator', target: 'renal-colic-disposition' },
+        { id: 'met', label: 'MET', icon: '💧', action: 'overlay', target: 'renal-colic-met' },
+        { id: 'procedures', label: 'Procedures', icon: '🔧', action: 'overlay', target: 'renal-colic-procedures' },
+        { id: 'prevention', label: 'Prevention', icon: '🛡️', action: 'overlay', target: 'renal-colic-prevention' },
+        { id: 'complications', label: 'Complications', icon: '⚠️', action: 'overlay', target: 'renal-colic-complications' },
+    ],
     'bell-palsy': [
         { id: 'steps', label: 'Steps', icon: '📋', action: 'overlay', target: 'bell-palsy-steps' },
         { id: 'mimics', label: 'Mimics', icon: '🔎', action: 'overlay', target: 'bell-palsy-mimics' },

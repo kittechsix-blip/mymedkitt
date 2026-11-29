@@ -4,6 +4,7 @@
  */
 /** Alternative names that should resolve directly in the Home title lookup. */
 export const CONSULT_TITLE_ALIASES = {
+    'renal-colic': ['kidney stone', 'kidney stones', 'ureteral stone', 'ureteric colic', 'nephrolithiasis', 'urolithiasis', 'ureterolithiasis'],
     'bell-palsy': ['Bell palsy', "Bell's palsy", 'Bells palsy', 'idiopathic facial paralysis'],
     'hypertension': ['high blood pressure', 'HTN', 'elevated blood pressure', 'asymptomatic hypertension', 'blood pressure medication'],
     'dress-syndrome': ['DRESS', 'drug reaction with eosinophilia and systemic symptoms', 'DIHS', 'drug induced hypersensitivity syndrome'],
@@ -17,6 +18,7 @@ export const CONSULT_TITLE_ALIASES = {
 };
 /** Clinical synonyms for common queries */
 export const CLINICAL_SYNONYMS = {
+    'renal-colic': [...CONSULT_TITLE_ALIASES['renal-colic'], 'renal colic NSAID contraindications', 'kidney stone pain', 'refractory renal colic', 'infected obstructed stone', 'tamsulosin stone', 'when admit kidney stone', 'ureteroscopy', 'lithotripsy', 'renal colic ketorolac', 'renal colic prevention', 'forniceal rupture', 'medical expulsive therapy'],
     'bell-palsy': ['Bell palsy', "Bell's palsy", 'Bells palsy', 'Bell palsy steroid dose', 'Bell palsy prednisone', 'Bell palsy prednisolone', 'facial paralysis', 'facial weakness', 'peripheral facial palsy', 'bilateral facial palsy', 'Bell palsy eye protection', 'Bell palsy prognosis', 'Bell palsy diabetes', 'Bell palsy Lyme testing', 'Bell palsy antivirals', 'Bell palsy surgery'],
     'dress-syndrome': ['DRESS', 'DRESS syndrome', 'drug reaction with eosinophilia and systemic symptoms', 'drug reaction with eosinophilia', 'DIHS', 'drug induced hypersensitivity syndrome', 'drug rash with eosinophilia', 'DRESS steroid taper', 'RegiSCAR'],
     'lyme-disease': ['Lyme', 'borrelia', 'borreliosis', 'erythema migrans', 'bull\'s eye rash', 'bullseye rash', 'deer tick', 'blacklegged tick', 'ixodes', 'tick bite', 'tick bite prophylaxis', 'Lyme carditis', 'Lyme facial palsy', 'Lyme arthritis', 'SILC score'],

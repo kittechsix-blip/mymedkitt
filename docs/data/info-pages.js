@@ -1,3 +1,4 @@
+import { RENAL_COLIC_INFO_PAGES } from './new-content/renal-colic-info.js';
 import { BELL_PALSY_INFO_PAGES } from './new-content/bell-palsy-info.js';
 import { DRESS_SYNDROME_INFO_PAGES } from './new-content/dress-syndrome-info.js';
 import { LYME_DISEASE_INFO_PAGES } from './new-content/lyme-disease-info.js';
@@ -30387,6 +30388,7 @@ const ONC_DSE_STOP_CYTOTOXIC_PAGE = {
     ],
 };
 export const INFO_PAGES = {
+    ...RENAL_COLIC_INFO_PAGES,
     ...BELL_PALSY_INFO_PAGES,
     ...DRESS_SYNDROME_INFO_PAGES,
     ...LYME_DISEASE_INFO_PAGES,

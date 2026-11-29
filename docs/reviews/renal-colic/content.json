@@ -1,0 +1,404 @@
+{
+  "sources": [
+    [
+      "EAU Urolithiasis guideline (2026): acute care, MET and intervention",
+      "https://uroweb.org/guidelines/urolithiasis/chapter/guidelines"
+    ],
+    [
+      "NICE NG118: pain ladder, imaging and treatment timing",
+      "https://www.nice.org.uk/guidance/ng118/chapter/Recommendations"
+    ],
+    [
+      "CARI (2025): acute pain management of kidney stones",
+      "https://www.cariguidelines.org/stones-pain/"
+    ],
+    [
+      "Ketorolac injection: US prescribing information",
+      "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=5e42914f-de71-4176-819b-9fa26a8bdce6"
+    ],
+    [
+      "Motov et al. (2017): IV ketorolac 10, 15 and 30 mg randomized trial",
+      "https://pubmed.ncbi.nlm.nih.gov/27993418/"
+    ],
+    [
+      "Eidinejad et al. (2021): renal-colic ketorolac dose trial",
+      "https://pubmed.ncbi.nlm.nih.gov/33370510/"
+    ],
+    [
+      "Acetaminophen injection: US prescribing information",
+      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8481d9f3-d2a5-457f-b92c-99445d063c8f"
+    ],
+    [
+      "Hydromorphone injection: US prescribing information (2026)",
+      "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/200403s061lbl.pdf"
+    ],
+    [
+      "FDA: NSAID precautions from 20 weeks of pregnancy",
+      "https://www.fda.gov/drugs/drug-safety-and-availability/fda-recommends-avoiding-use-nsaids-pregnancy-20-weeks-or-later-because-they-can-result-low-amniotic"
+    ],
+    [
+      "CUA guideline (2021): ureteral calculi, follow-up and special populations",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC8631842/"
+    ],
+    [
+      "Furyk et al. (2016): tamsulosin randomized trial",
+      "https://pubmed.ncbi.nlm.nih.gov/26194935/"
+    ],
+    [
+      "Ye et al. (2018): tamsulosin randomized trial",
+      "https://pubmed.ncbi.nlm.nih.gov/29137830/"
+    ],
+    [
+      "Cochrane (2012): fluids and diuretics for acute ureteric colic",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11531897/"
+    ],
+    [
+      "EAU (2026): metabolic evaluation and recurrence prevention",
+      "https://uroweb.org/guidelines/urolithiasis/chapter/metabolic-evaluation-and-recurrence-prevention"
+    ],
+    [
+      "NIDDK: kidney-stone procedures and treatment",
+      "https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-stones/treatment"
+    ],
+    [
+      "NIDDK: eating, diet and nutrition for kidney stones",
+      "https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-stones/eating-diet-nutrition"
+    ],
+    [
+      "CARI (2025): diagnosis and risk factors",
+      "https://www.cariguidelines.org/wp-content/uploads/2025/08/CARI-Guideline-Diagnosis-V11-CLEAN-3.pdf"
+    ],
+    [
+      "CARI (2025): nutrition therapy for prevention",
+      "https://www.cariguidelines.org/guidelines/kidney-stones/nutrition-therapy-for-the-prevention-of-kidney-stones/"
+    ],
+    [
+      "CARI (2025): pharmacological prevention",
+      "https://www.cariguidelines.org/wp-content/uploads/2025/01/CARI-Stones-Guideline-Pharmacological-Prevention-V14_CLEAN.pdf"
+    ],
+    [
+      "Morgan et al. (2017): forniceal rupture cohort",
+      "https://pubmed.ncbi.nlm.nih.gov/28801219/"
+    ],
+    [
+      "Al-mujalhem et al. (2017): forniceal rupture series",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC5308037/"
+    ]
+  ],
+  "sections": {
+    "steps": {
+      "title": "From flank pain to a safe plan",
+      "intro": "Adult ED pathway. Analgesia and evaluation proceed together. Pediatric and pregnancy cases have a separate specialist route.",
+      "cards": [
+        [
+          "01 \u2022 Identify the emergency",
+          "Shock, systemic infection with suspected obstruction, anuria, or threatened renal function takes priority over a trial of passage. Obtain cultures when feasible, start indicated IV antibiotics and resuscitation, and arrange urgent urology assessment. Do not wait for culture confirmation to address infected obstruction.",
+          [
+            1,
+            10
+          ],
+          "danger"
+        ],
+        [
+          "02 \u2022 Establish diagnosis and anatomy",
+          "Record stone size, ureteral location, obstruction, renal function and the contralateral kidney. Obtain urinalysis, creatinine/electrolytes and pregnancy testing when relevant; culture when infection is suspected. CBC and sepsis testing follow the clinical picture. Absence of hematuria does not exclude a stone.",
+          [
+            10,
+            17
+          ]
+        ],
+        [
+          "Imaging that changes management",
+          "Low-dose noncontrast CT defines stones and alternative diagnoses in most nonpregnant adults with a first or uncertain presentation. Selected recurrent uncomplicated cases may start with ultrasound. Escalate nondiagnostic ultrasound when concern persists. Pregnancy and children: ultrasound first, with specialist-directed further imaging. A negative ultrasound does not reliably exclude a ureteral stone.",
+          [
+            2,
+            17
+          ]
+        ],
+        [
+          "03 \u2022 Treat, then reassess",
+          "Check NSAID eligibility, start the Pain Rx ladder, and reassess pain, vomiting, perfusion and renal risk. Persistent symptoms require diagnostic reconsideration and urology review, rather than repeated analgesic escalation alone.",
+          [
+            3,
+            10
+          ]
+        ],
+        [
+          "04 \u2022 Choose disposition and passage strategy",
+          "Use Admit? before MET. Uncomplicated patients need a tolerable oral regimen, follow-up and return instructions. Stop conservative management if infection, worsening kidney function or refractory symptoms develop.",
+          [
+            1,
+            10
+          ]
+        ],
+        [
+          "Alternative diagnoses and scope",
+          "Consider aortic disease, renal infarction, pyelonephritis, ectopic pregnancy, ovarian/testicular torsion and abdominal surgical causes when history, examination or imaging is atypical. An incidental nonobstructing stone does not establish the cause of severe pain. This consult will link to the relevant emergency pathways.",
+          [
+            10,
+            17
+          ]
+        ]
+      ]
+    },
+    "pain": {
+      "title": "NSAID first. Rescue promptly. Reassess.",
+      "intro": "Severe pain does not make an opioid the default first drug. Check what the patient has already taken and contraindications before choosing a regimen.",
+      "cards": [
+        [
+          "1 \u2022 First-line analgesia",
+          "An NSAID is first-line when suitable, including severe renal colic. Use the lowest effective dose for the shortest period. Paracetamol/acetaminophen and monitored opioids are alternatives or adjuncts when relief is inadequate or NSAIDs are unsuitable. Do not make a patient endure uncontrolled pain while waiting through rigid medication intervals.",
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          "Ketorolac \u2022 practical adult starting dose",
+          "Proposed ED regimen: 15 mg IV once, followed by clinical reassessment rather than automatic escalation to 30 mg. ED trials support an analgesic ceiling at low doses; a renal-colic trial found 10 mg noninferior to larger studied doses. Low-dose evidence does not remove contraindications. For ongoing dosing use the linked drug card and formulation-specific limits.",
+          [
+            4,
+            5,
+            6
+          ]
+        ],
+        [
+          "NSAID stop check",
+          "Avoid ketorolac with AKI/advanced renal impairment, significant volume depletion, active or prior peptic ulcer/GI bleeding, active major bleeding or high bleeding risk, NSAID hypersensitivity, concurrent NSAIDs/aspirin, or peri-CABG use. Total ketorolac exposure across routes must not exceed 5 days. Anticoagulants, frailty and cardiovascular disease require additional risk assessment. Concomitant probenecid or pentoxifylline is contraindicated.",
+          [
+            4
+          ]
+        ],
+        [
+          "Renal function and pregnancy",
+          "Regular NSAIDs require caution with eGFR 30\u201360 and should be avoided below 30 mL/min/1.73 m\u00b2. A reduced dose is not permission to treat AKI. Pregnancy: avoid routine NSAID use from 20 weeks; if essential at 20\u201330 weeks, use only after a clinician risk-benefit assessment, at the lowest dose and shortest duration. Avoid at about 30 weeks and later.",
+          [
+            3,
+            9
+          ]
+        ],
+        [
+          "2 \u2022 Acetaminophen option",
+          "Adults \u226550 kg: 1 g IV over 15 minutes, up to every 6 hours if needed; total maximum 4 g/day from all routes/products. Adults <50 kg: 15 mg/kg IV every 6 hours, maximum 750 mg/dose and 75 mg/kg/day (not over 3.75 g/day). Avoid in severe hepatic impairment/active severe liver disease; use a lower clinician-set ceiling for relevant liver disease, malnutrition or alcohol risk. Oral therapy is useful once tolerated.",
+          [
+            7
+          ]
+        ],
+        [
+          "3 \u2022 Opioid rescue",
+          "If analgesia remains inadequate or nonopioids cannot be used, use a monitored opioid with reassessment. Example: hydromorphone 0.2\u20130.5 mg IV slowly over at least 2\u20133 minutes as an initial conservative dose; the label range is 0.2\u20131 mg IV every 2\u20133 hours as needed. Further ED titration follows monitored local policy, not an automatic repeat schedule. Use one-quarter to one-half of the usual starting dose in renal/hepatic impairment; start lower in frail older adults. Avoid with significant respiratory depression, acute severe asthma without monitoring/resuscitation, or known/suspected GI obstruction. Monitor ventilation, sedation and blood pressure; account for other sedatives.",
+          [
+            8
+          ]
+        ],
+        [
+          "4 \u2022 Refractory symptoms",
+          "Recheck diagnosis, infection, obstruction, renal function, administered doses and response. Early urology consultation is appropriate when pain remains uncontrolled. Drainage or ureteroscopic removal may be required. Monitored low-dose ketamine can be a clinician-selected rescue option, not a substitute for resolving obstruction; IV lidocaine is not proposed as routine care.",
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          "Fluids and nausea",
+          "Treat vomiting and replace clinically evident volume losses. Do not force IV fluids or use diuretics to push a stone through: evidence does not establish a passage or pain benefit. Resuscitation for shock or dehydration remains indicated. Antiemetic selection should account for QT risk and other contraindications.",
+          [
+            13
+          ]
+        ]
+      ]
+    },
+    "met": {
+      "title": "Medical expulsive therapy",
+      "intro": "Tamsulosin supports passage in selected patients. It is not the acute analgesic step.",
+      "cards": [
+        [
+          "Who benefits most?",
+          "Discuss an off-label alpha blocker for an uncomplicated distal ureteral stone around 5\u201310 mm when observation is appropriate. Benefit is less convincing for very small stones, which often pass without it. Do not extrapolate a strong benefit to every proximal stone or every stone size.",
+          [
+            1,
+            11,
+            12
+          ]
+        ],
+        [
+          "Tamsulosin \u2022 proposed regimen",
+          "0.4 mg PO daily for up to 28 days, stopping earlier after documented passage or if complications or adverse effects occur. This regimen reflects the randomized trial, not a requirement to delay intervention for four weeks. Discuss orthostatic dizziness/syncope and medication interactions in the linked drug card. Pregnancy/pediatric use requires a separate specialist plan.",
+          [
+            11,
+            10
+          ]
+        ],
+        [
+          "When waiting is no longer appropriate",
+          "Infection, renal deterioration or uncontrolled pain/vomiting ends routine observation. Larger or proximal stones, persistent obstruction and patient preferences warrant earlier procedural discussion. Failure to pass by roughly 4\u20136 weeks should trigger a definitive treatment plan, not indefinite renewals; intervene sooner when indicated.",
+          [
+            10
+          ]
+        ],
+        [
+          "What the patient should expect",
+          "Colic can recur during passage. Give a strainer and arrange stone analysis. Symptom resolution alone does not reliably prove passage: arrange follow-up and appropriate imaging if the stone was not captured or passage is uncertain. Return immediately for fever/rigors, worsening pain, persistent vomiting or reduced urine.",
+          [
+            10
+          ]
+        ]
+      ]
+    },
+    "procedures": {
+      "title": "Drain now or remove the stone?",
+      "intro": "These are different decisions. Explain the purpose of the procedure and the plan for any temporary tube or stent.",
+      "cards": [
+        [
+          "Emergency decompression",
+          "An infected obstructed collecting system requires drainage plus antibiotics. Options are retrograde ureteral stent or percutaneous nephrostomy; selection depends on access, anatomy, physiology and available expertise. Definitive fragmentation/removal is usually deferred until infection is controlled. Neither drainage option alone is necessarily definitive stone treatment.",
+          [
+            1
+          ]
+        ],
+        [
+          "Ureteroscopy (URS) with laser / extraction",
+          "A scope passes through the urinary tract to reach and fragment or retrieve the stone. Often selected for ureteral stones and when reliable clearance is needed; may require anesthesia and a temporary stent. Discuss discomfort, infection, ureteral injury and possible staged treatment with urology.",
+          [
+            15
+          ]
+        ],
+        [
+          "Shock-wave lithotripsy (SWL)",
+          "External shock waves break selected stones into fragments that must pass. It may take more than one session and is less suitable with unfavorable anatomy or hard/large stones. Pregnancy, untreated infection and uncorrected bleeding risk preclude routine SWL.",
+          [
+            1,
+            15
+          ]
+        ],
+        [
+          "Percutaneous nephrolithotomy (PCNL)",
+          "A tract through the back allows removal of large or complex renal stones, including many staghorn stones. Renal stone burden >20 mm generally favors PCNL, subject to anatomy and surgical assessment. This is different from a nephrostomy placed simply to drain an infected system.",
+          [
+            2,
+            15
+          ]
+        ],
+        [
+          "When should definitive treatment happen?",
+          "Ongoing intolerable pain or a stone unlikely to pass warrants early treatment discussion; NICE recommends treatment within 48 hours in these circumstances. Stone size, location, infection, renal function and patient preference determine the plan. Do not make a symptomatic obstruction wait for an arbitrary trial-of-passage deadline.",
+          [
+            2
+          ]
+        ],
+        [
+          "After a stent or procedure",
+          "Document who will remove/exchange a stent and when. Mild hematuria and irritative urinary symptoms can occur; fever, inability to void, escalating pain or systemic illness needs reassessment. A temporary device requires a concrete follow-up plan.",
+          [
+            15,
+            10
+          ]
+        ]
+      ]
+    },
+    "prevention": {
+      "title": "Identify the stone. Prevent the next episode.",
+      "intro": "The acute obstruction plan comes first. Prevention is individualized after stone analysis and metabolic assessment.",
+      "cards": [
+        [
+          "Calcium oxalate",
+          "Most common type. Maintain normal food calcium, preferably with meals, rather than prescribing a low-calcium diet. Reduce excess sodium and address high dietary oxalate when relevant. Do not infer composition from symptoms alone.",
+          [
+            16
+          ]
+        ],
+        [
+          "Calcium phosphate",
+          "Assess for hyperparathyroidism, distal renal tubular acidosis and persistently alkaline urine when indicated. Avoid indiscriminate alkalinization. Specialist-directed prevention follows urine chemistry and recurrence risk.",
+          [
+            14
+          ]
+        ],
+        [
+          "Uric acid",
+          "Often associated with low urine pH and metabolic risk. It may be invisible on plain radiography but is usually seen on CT. Selected patients can receive monitored urinary alkalinization for dissolution; this does not replace emergency drainage of infected obstruction. Review potassium and renal function before potassium citrate.",
+          [
+            1,
+            14
+          ]
+        ],
+        [
+          "Struvite / infection stones",
+          "Consider urease-producing infection, particularly with a staghorn burden. Management addresses both the infection and residual stone burden; repeated antibiotics alone do not reliably remove the source. Not every staghorn stone is struvite.",
+          [
+            14,
+            15
+          ]
+        ],
+        [
+          "Cystine and drug-associated stones",
+          "Early onset, recurrence or family history should prompt metabolic/genetic assessment. Cystinuria may require higher fluid targets and specialist medication. Review drugs such as topiramate or protease inhibitors when relevant. Composition should be confirmed where possible.",
+          [
+            14
+          ]
+        ],
+        [
+          "Practical long-term plan",
+          "After the acute episode, target urine output \u22652.5 L/day for most adult calcium-stone formers, with fluid goals individualized for heart/kidney failure. Limit sodium, keep normal dietary calcium, and avoid excess animal protein. This long-term hydration advice is not a reason to force fluids during obstruction. Recurrent/high-risk patients need metabolic evaluation and tailored prevention.",
+          [
+            16,
+            18
+          ]
+        ],
+        [
+          "Medication prevention is selective",
+          "Potassium citrate and thiazides may be appropriate for selected recurrent stone formers after assessment and counseling. These are not automatic ED prescriptions for a first stone. Arrange monitoring for electrolyte, blood-pressure and renal effects.",
+          [
+            19
+          ]
+        ]
+      ]
+    },
+    "complications": {
+      "title": "Complications that change the plan",
+      "intro": "A small stone can still be dangerous. Size alone does not determine urgency.",
+      "cards": [
+        [
+          "Infection behind an obstruction",
+          "Pyonephrosis, bacteremia and septic shock require urgent source control. A reassuring pain response must not override infection risk. Antibiotics alone are insufficient for an infected obstructed collecting system.",
+          [
+            1
+          ]
+        ],
+        [
+          "Renal injury",
+          "Persistent obstruction, bilateral obstruction or obstruction in a solitary functioning kidney can threaten renal function. Check trends and urine output; normal creatinine does not exclude unilateral obstruction. Significant renal impairment merits early decompression/definitive-treatment consideration.",
+          [
+            10
+          ]
+        ],
+        [
+          "Forniceal rupture / urinoma",
+          "Persistent or atypical pain or perinephric fluid may warrant further imaging and urology review. Infection, renal impairment, a sizable collection or ongoing symptoms can require drainage; management is individualized rather than an automatic discharge or universal operation.",
+          [
+            20,
+            21
+          ]
+        ],
+        [
+          "Recurrence and chronic damage",
+          "Residual stones, recurrent infection and recurrent obstruction require follow-up. Capture/analyze the stone and close the loop on imaging and metabolic risk. Repeated episodes should not be managed solely by refilling analgesics.",
+          [
+            14
+          ]
+        ],
+        [
+          "Treatment-related harm",
+          "Avoid NSAID stacking, opioid oversedation and unnecessary forced fluids. Counsel about tamsulosin-related dizziness. A stent without a removal plan creates another preventable risk.",
+          [
+            4,
+            8,
+            10,
+            11,
+            13
+          ]
+        ]
+      ]
+    }
+  }
+}

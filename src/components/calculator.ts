@@ -1,3 +1,4 @@
+import { RENAL_COLIC_DISPOSITION_CALCULATOR } from '../data/renal-colic-disposition.js';
 import { BELL_PALSY_PROGNOSIS_CALCULATOR } from '../data/bell-palsy-prognosis.js';
 import { HEARING_FORK_CALCULATOR } from './hearing-fork.js';
 import { HG_PLAN_BUILDER_CALCULATOR, HG_BASAL_START_CALCULATOR, HG_BASAL_TITRATE_CALCULATOR, HG_MEAL_CORRECTION_CALCULATOR } from './hyperglycemia-calculators.js';
@@ -46510,6 +46511,7 @@ const HS_COMORBIDITY_SCREEN_CALCULATOR: CalculatorDefinition = {
 };
 
 const CALCULATORS: Record<string, CalculatorDefinition> = {
+  'renal-colic-disposition': RENAL_COLIC_DISPOSITION_CALCULATOR,
   'bell-palsy-prognosis': BELL_PALSY_PROGNOSIS_CALCULATOR,
   'hearing-fork': HEARING_FORK_CALCULATOR,
   'io-anatomy': IO_ANATOMY_TOOL,
