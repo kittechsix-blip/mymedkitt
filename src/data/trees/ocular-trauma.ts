@@ -486,7 +486,7 @@ export const OCULAR_TRAUMA_CITATIONS: Citation[] = [
     { num: 22, text: 'Gerbino G, Roccia F, Bianchi FA, Zavattero E. Surgical management of orbital trapdoor fracture in a pediatric population. J Oral Maxillofac Surg. 2010;68(6):1310-1316.' },
     { num: 23, text: 'Grant JH 3rd, Patrinely JR, Weiss AH, Kierney PC, Gruss JS. Trapdoor fracture of the orbit in a pediatric population. Plast Reconstr Surg. 2002;109(2):482-489.' },
     { num: 24, text: 'Lim CHL, Turner A, Lim BX. Patching for corneal abrasion. Cochrane Database Syst Rev. 2016;7(7):CD004764.' },
-    { num: 25, text: 'American College of Emergency Physicians Clinical Policies Subcommittee. Clinical Policy: Critical Issues in the Management of Patients Presenting to the Emergency Department With Acute Ocular Pain. Ann Emerg Med. 2024;84(1):e1-e13.' },
+    { num: 25, text: 'Green SM, Tomaszewski C, Valente JH, Lo B, Milne K. Use of Topical Anesthetics in the Management of Patients With Simple Corneal Abrasions: Consensus Guidelines from the American College of Emergency Physicians. Ann Emerg Med. 2024. doi:10.1016/j.annemergmed.2024.01.004' },
     { num: 26, text: 'Wakai A, Lawrenson JG, Lawrenson AL, et al. Topical non-steroidal anti-inflammatory drugs for analgesia in traumatic corneal abrasions. Cochrane Database Syst Rev. 2017;5:CD009781.' },
     { num: 27, text: 'Pargament JM, Armenia J, Nerad JA. Physical and chemical injuries to eyes and eyelids. Clin Dermatol. 2015;33(2):234-237.' },
     { num: 28, text: 'StatPearls. Eye Trauma. Treasure Island (FL): StatPearls Publishing. Updated 2024.' },
