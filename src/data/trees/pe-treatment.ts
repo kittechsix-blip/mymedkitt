@@ -599,7 +599,7 @@ export const PE_TREATMENT_CITATIONS: Citation[] = [
   { num: 2, text: 'Torbicki A, Perrier A, Konstantinides S, et al. Guidelines on the Diagnosis and Management of Acute Pulmonary Embolism. Eur Heart J. 2008;29(18):2276-315.' },
   { num: 3, text: 'Jaff MR, McMurtry MS, Archer SL, et al. Management of Massive and Submassive Pulmonary Embolism. Circulation. 2011;123(16):1788-830.' },
   { num: 4, text: 'Stevens SM, Woller SC, Kreuziger LB, et al. Antithrombotic Therapy for VTE Disease: Second Update of the CHEST Guideline. CHEST. 2021;160(6):e545-e608.' },
-  { num: 5, text: 'Warkentin TE, Greinacher A, Gruel Y, et al. Heparin-Induced Thrombocytopenia in the Cardiovascular Patient. Circulation. 2021;144(5):e1-e22.' },
+  { num: 5, text: 'Cuker A, Arepally GM, Chong BH, et al. American Society of Hematology 2018 guidelines for management of venous thromboembolism: heparin-induced thrombocytopenia. Blood Adv. 2018;2(22):3360-3392. doi:10.1182/bloodadvances.2018024489' },
   { num: 6, text: 'Creager MA, Barnes GD, Giri J, et al. 2026 AHA/ACC/ACCP/ACEP/CHEST/SCAI/SHM/SIR/SVM/SVN Guideline for the Evaluation and Management of Acute Pulmonary Embolism in Adults. Circulation. 2026 Feb 19. doi:10.1161/CIR.0000000000001415.' },
   { num: 7, text: 'Weingart S. EMCrit Episode 424 — Crashing PE Update. EMCrit.org. 2026.' },
   { num: 8, text: 'Jaber WA, Gonsalves CF, Stortecky S, et al. PEERLESS Trial: Large-Bore Mechanical Thrombectomy vs Catheter-Directed Thrombolysis for Intermediate-Risk PE. Circulation. 2025 Feb;151(4):260-273. doi:10.1161/CIRCULATIONAHA.124.072364. (No mortality or major-bleeding difference.)' },
