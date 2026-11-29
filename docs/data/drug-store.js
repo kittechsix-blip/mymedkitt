@@ -2844,6 +2844,7 @@ const DOXYCYCLINE = {
     route: 'PO',
     indications: ['Syphilis (PCN allergy alternative)', 'Chlamydia', 'Tick-borne diseases', 'Acne', 'Malaria prophylaxis', 'Community-acquired pneumonia atypical coverage', 'Sexual assault STI prophylaxis', 'Early Lyme disease', 'Lyme prophylaxis after high-risk tick bite', 'Lyme facial palsy / meningitis (oral)', 'Lyme carditis (mild or oral step-down)', 'Lyme arthritis'],
     dosing: [
+        { indication: "Uterine aspiration for confirmed early pregnancy loss", regimen: "200 mg PO once 1 hour before suction aspiration as an ACOG-described prophylaxis regimen. Follow procedural-service protocol, allergies and local guidance. Prophylaxis is not treatment for suspected septic miscarriage, which requires broad-spectrum IV antibiotics and source control." },
         {
             indication: 'Lyme prophylaxis after high-risk tick bite',
             regimen: 'Adult: 200 mg PO once. Child under 45 kg: 4.4 mg/kg PO once (max 200 mg). Only for a high-risk bite (Ixodes adult or nymph, highly endemic area, attached 36 h or more, within 72 h of removal). Safe at all ages per CDC. Does NOT prevent anaplasmosis, babesiosis, ehrlichiosis or RMSF. [IDSA/AAN/ACR 2020; CDC tick bite]',
@@ -2905,6 +2906,7 @@ const DOXYCYCLINE = {
     monitoring: 'Quantitative RPR at 6, 12, and 24 months post-treatment.',
     notes: 'Alternative for non-pregnant PCN-allergic patients with early syphilis. Evidence is weaker than for penicillin G.',
     citations: [
+        "ACOG Practice Bulletin No.200. Early Pregnancy Loss. https://doi.org/10.1097/AOG.0000000000002899",
         'CDC. Sexually Transmitted Infections Treatment Guidelines. 2021.',
         'Lantos PM, et al. IDSA/AAN/ACR 2020 Guidelines for Prevention, Diagnosis and Treatment of Lyme Disease. Clin Infect Dis. 2021;72(1):e1-e48.',
         'CDC. Caring for Patients after a Tick Bite (2021); Clinical care of Lyme disease. cdc.gov/lyme/hcp/clinical-care/.',
@@ -6668,7 +6670,7 @@ const RH_IMMUNE_GLOBULIN = {
     dosing: [
         {
             indication: 'First trimester — vaginal bleeding or miscarriage',
-            regimen: '50 mcg (MICRhoGAM) IM within 72 hours. If 50 mcg unavailable, 300 mcg (standard RhoGAM) dose may be substituted. Only for Rh(D)-negative AND unsensitized patients.',
+            regimen: 'If indicated after considering gestational age, clinical context and local guidance: 50 mcg (MICRhoGAM) IM within 72 hours. If 50 mcg unavailable, 300 mcg (standard RhoGAM) dose may be substituted. Only for Rh(D)-negative AND unsensitized patients.',
         },
         {
             indication: 'Second/third trimester or significant hemorrhage',
@@ -6682,14 +6684,15 @@ const RH_IMMUNE_GLOBULIN = {
         'IgA deficiency with anti-IgA antibodies (anaphylaxis risk)',
     ],
     cautions: [
-        'First trimester use is controversial — ACOG 2017 states no evidence-based recommendation can be made for use at or before 12 weeks',
+        'For abortion or pregnancy loss before 12 weeks, ACOG 2024 suggests forgoing routine Rh testing and RhIg, including medication and aspiration management; individualized shared decision-making remains appropriate',
         'Reasonable to withhold in minimal early first trimester bleeding',
         'Consider administration for heavy bleeding or near 12 weeks gestation',
         'Discuss institutional policy with OB department',
     ],
     monitoring: 'Confirm Rh status and antibody screen prior to administration. Type and screen.',
-    notes: 'Prevents maternal alloimmunization to Rh(D) antigen which can cause hemolytic disease of the fetus in subsequent pregnancies. ACOG 2017 specifically states that administration in threatened miscarriage at or before 12 weeks is controversial — the decision should be individualized and discussed with OB. The 50 mcg dose (MICRhoGAM) is sufficient for first trimester events but may not be stocked at all facilities.',
+    notes: 'Prevents maternal alloimmunization to Rh(D) antigen which can cause hemolytic disease of the fetus in subsequent pregnancies. ACOG 2024 guidance to forgo routine prophylaxis before 12 weeks applies to abortion and pregnancy loss, including aspiration; it is not a blanket recommendation for every bleeding or ectopic presentation. At 12 weeks or later, follow standard prophylaxis guidance; discuss other presentations with OB. The 50 mcg dose (MICRhoGAM) is sufficient for first trimester events but may not be stocked at all facilities.',
     citations: [
+        'ACOG Clinical Practice Update: Rh D Immune Globulin Administration After Abortion or Pregnancy Loss at Less Than 12 Weeks of Gestation. Obstet Gynecol. 2024. https://doi.org/10.1097/AOG.0000000000005733',
         'ACOG Practice Bulletin No. 181: Prevention of Rh D Alloimmunization. Obstet Gynecol. 2017;130(2):e57-e70.',
         'Hannafin B, Lovecchio F, Blackburn P. Do Rh-negative women with first trimester spontaneous abortions need Rh immune globulin? Am J Emerg Med. 2006;24(4):487-489.',
     ],
@@ -8236,6 +8239,42 @@ const MORPHINE = {
         'Bitter CC et al. WMS Clinical Practice Guideline on Care of Burns in the Wilderness. Wilderness Environ Med. 2025;36(4):549-558.',
     ],
 };
+const MIFEPRISTONE = {
+    "id": "mifepristone",
+    "name": "Mifepristone",
+    "genericName": "Mifepristone",
+    "drugClass": "Progesterone receptor antagonist",
+    "route": "PO",
+    "indications": [
+        "Early pregnancy loss: missed or anembryonic (off-label)"
+    ],
+    "dosing": [
+        {
+            "indication": "Early pregnancy loss (ACOG regimen)",
+            "regimen": "200 mg PO once, then misoprostol 800 mcg vaginally 24 hours later for confirmed missed/anembryonic intrauterine loss in a clinically stable patient. Use with OB and a documented follow-up/emergency-access plan. This guideline-supported early-pregnancy-loss use is off-label. NICE uses a distinct 48-hour interval; follow one protocol consistently. Not routinely added for incomplete miscarriage."
+        }
+    ],
+    "contraindications": [
+        "Suspected or confirmed ectopic pregnancy, undiagnosed adnexal mass or uncertain diagnosis/viability",
+        "Chronic adrenal failure or concurrent long-term systemic corticosteroid therapy",
+        "Hemorrhagic disorder or concurrent anticoagulant treatment",
+        "Inherited porphyria",
+        "Hypersensitivity to mifepristone, misoprostol or prostaglandins",
+        "IUD in place: remove before treatment"
+    ],
+    "cautions": [
+        "Hemorrhage, instability or suspected sepsis requires urgent OB assessment and procedural management, not outpatient medication",
+        "Significant anemia, serious comorbidity or inability to obtain emergency care/follow-up may make outpatient medication unsuitable",
+        "Check drug interactions; use the 200 mg reproductive-health product, not a chronic high-dose endocrine regimen"
+    ],
+    "monitoring": "Confirm completion at arranged follow-up, usually ultrasound in 7-14 days or an individualized hCG pathway. Urgent review for excessive bleeding, syncope, severe/persistent pain, fever or systemic illness.",
+    "notes": "Pretreatment improves success in missed/anembryonic loss compared with misoprostol alone. Do not interpret this as an indication to treat a pregnancy of uncertain viability.",
+    "citations": [
+        "ACOG Practice Bulletin No. 200. https://doi.org/10.1097/AOG.0000000000002899",
+        "Schreiber CA et al. NEJM 2018;378:2161-2170. https://doi.org/10.1056/NEJMoa1715726",
+        "DailyMed mifepristone200mg label, contraindications. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=839d7a7d-de19-42bd-8810-132b3c2a5daf"
+    ]
+};
 const MISOPROSTOL = {
     id: 'misoprostol',
     name: 'Misoprostol',
@@ -8244,9 +8283,10 @@ const MISOPROSTOL = {
     route: 'Intravaginal/PO/SL',
     indications: ['Incomplete miscarriage (medical management)', 'Missed miscarriage', 'Cervical ripening', 'Postpartum hemorrhage (uterine atony)'],
     dosing: [
+        { "indication": "Incomplete miscarriage (NICE NG126)", "regimen": "Confirmed incomplete intrauterine miscarriage: 600 mcg once by oral, vaginal or sublingual route; 800 mcg once is an alternative to align protocols. Do not routinely add mifepristone for incomplete miscarriage. This is a distinct NICE pathway; do not mix doses/repeats between protocols. Review ongoing symptoms and completion with OB." },
         {
-            indication: 'Miscarriage — medical management',
-            regimen: '800 mcg intravaginally, single dose. 91% effective within 7 days. May repeat once if incomplete passage. Expect significant cramping and bleeding. Premedicate with ibuprofen 600 mg PO for pain.',
+            indication: 'Missed miscarriage — medical management',
+            regimen: 'Confirmed early intrauterine loss (missed/anembryonic), ACOG regimen: 800 mcg vaginally. When available and suitable, give mifepristone 200 mg PO 24 hours before misoprostol. Without mifepristone, use misoprostol alone; one repeat dose can be given if needed, no sooner than 3 hours after the first and usually within 7 days, under the agreed follow-up plan. Do not treat uncertain viability or unresolved pregnancy of unknown location as confirmed miscarriage. Arrange analgesia, emergency access and confirmation of completion.',
         },
         {
             indication: 'Postpartum Hemorrhage / Resuscitative Hysterotomy',
@@ -8262,13 +8302,15 @@ const MISOPROSTOL = {
     ],
     cautions: [
         'Significant cramping and bleeding expected — counsel patient',
-        'Up to 40% may ultimately require unplanned surgical management',
-        'Fever and chills are common side effects (not necessarily infection)',
+        'Success and need for aspiration depend on loss type, regimen and follow-up interval; reassess rather than automatically repeating medication',
+        'Transient fever/chills may occur; persistent or delayed fever, worsening pain, foul discharge or systemic illness requires assessment for infection',
         'Diarrhea may occur',
     ],
     monitoring: 'Follow-up ultrasound in 1-2 weeks to confirm complete passage. Return to ED for heavy bleeding, fever >100.4°F, or foul-smelling discharge.',
     notes: 'Medical management of nonviable pregnancy as an alternative to expectant management or D&C. High patient satisfaction rates comparable to surgical management. Intravaginal route preferred for miscarriage management (higher efficacy than oral). Always in consultation with OB.',
     citations: [
+        "ACOG Practice Bulletin No. 200. Early Pregnancy Loss. https://doi.org/10.1097/AOG.0000000000002899",
+        "NICE NG126. Management of miscarriage. https://www.nice.org.uk/guidance/ng126/chapter/management-of-miscarriage",
         'Bique C, Usta M, Debora B, et al. Comparison of misoprostol and manual vacuum aspiration for the treatment of incomplete abortion. Int J Gynaecol Obstet. 2007;98(3):222-226.',
         'Kim C, Barnard S, Neilson JP, et al. Medical treatments for incomplete miscarriage. Cochrane Database Syst Rev. 2017;1:CD007223.',
     ],
@@ -14969,6 +15011,7 @@ export const ALL_DRUGS = [
     MIDAZOLAM,
     MILRINONE,
     MORPHINE,
+    MIFEPRISTONE,
     MISOPROSTOL,
     MOXIFLOXACIN,
     N_ACETYLCYSTEINE,

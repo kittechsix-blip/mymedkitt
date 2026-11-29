@@ -2,7 +2,7 @@
 // Based on Pedigo 2019 "First Trimester Pregnancy Emergencies"
 // Emergency Medicine Practice, Jan 2019, Vol 21 No 1
 // Initial Assessment → Ectopic → Miscarriage → NVP/Hyperemesis → Nonobstetric → Disposition
-// 6 modules, 33 nodes total.
+// 6 modules; includes diagnosis-first pregnancy-loss management and recovery.
 
 import type { DecisionNode } from '../../models/types.js';
 import type { Citation } from './neurosyphilis.js';
@@ -13,8 +13,8 @@ export const FIRST_TRIMESTER_CRITICAL_ACTIONS = [
   { text: 'Type and screen, activate MTP if hemorrhage', nodeId: 'ft-unstable-ectopic' },
   { text: 'STAT transvaginal ultrasound for all pregnant patients with bleeding', nodeId: 'ft-stable-branch' },
   { text: 'Quantitative hCG + ultrasound to localize pregnancy', nodeId: 'ft-us-eval' },
-  { text: 'Methotrexate for stable ectopic (no free fluid, hCG <5000)', nodeId: 'ft-ectopic-medical' },
-  { text: 'Rh-negative pregnancy loss: use the <12-week ACOG shared-decision pathway; RhIg remains indicated for ≥12 weeks and selected ectopic/instrumentation cases', nodeId: 'ft-rh-rhogam' },
+  { text: 'Confirm intrauterine nonviability before miscarriage medication or evacuation; hCG alone is insufficient', nodeId: 'ft-loss-diagnostic-gate' },
+  { text: 'Rh-negative pregnancy loss: use the <12-week ACOG shared-decision pathway; RhIg remains indicated for ≥12 weeks; ectopic pregnancy follows a separate protocol', nodeId: 'ft-rh-rhogam' },
 ];
 
 export const FIRST_TRIMESTER_NODES: DecisionNode[] = [
@@ -126,13 +126,13 @@ export const FIRST_TRIMESTER_NODES: DecisionNode[] = [
         next: 'ft-iup-confirmed',
       },
       {
-        label: 'No IUP — beta-hCG below discriminatory zone',
-        description: 'Beta-hCG <3500 mIU/mL, no IUP visualized',
+        label: 'No definitive IUP; location unknown',
+        description: 'PUL requires follow-up regardless of the initial hCG',
         next: 'ft-pul',
       },
       {
         label: 'No IUP — beta-hCG above discriminatory zone',
-        description: 'Beta-hCG ≥3500, highly suggestive of nonviable pregnancy',
+        description: 'Higher hCG without IUP: prompt specialist review, not automatic treatment',
         next: 'ft-no-iup-high',
       },
       {
@@ -148,7 +148,7 @@ export const FIRST_TRIMESTER_NODES: DecisionNode[] = [
         urgency: 'urgent',
       },
     ],
-    summary: 'Bedside TVUS + quant hCG — EP has 99.96% NPV for ectopic when IUP identified on bedside US',
+    summary: 'TVUS establishes location and viability; hCG alone cannot diagnose ectopic or pregnancy loss',
   },
 
   {
@@ -167,49 +167,57 @@ export const FIRST_TRIMESTER_NODES: DecisionNode[] = [
     id: 'ft-iup-confirmed',
     type: 'question',
     module: 2,
-    title: 'IUP Confirmed',
-    body: 'Intrauterine pregnancy confirmed on ultrasound.\n\nIn the **general population**, this essentially **rules out ectopic** (heterotopic risk: 1 in 4,000-30,000).\n\n**Exception — Assisted Reproductive Technology (ART):** Heterotopic pregnancy risk is **1 in 100**. Maintain suspicion if ART patient with IUP + concerning symptoms. [7]\n\nIf the patient has **vaginal bleeding with confirmed IUP**, evaluate for miscarriage spectrum.',
-    citation: [1, 7],
+    title: 'Intrauterine Pregnancy Confirmed',
+    body: 'A gestational sac containing a yolk sac or embryo in the uterus establishes an IUP. An empty fluid collection alone is insufficient. [45,46]\n\nAn IUP does not exclude a concurrent ectopic pregnancy. Consider heterotopic pregnancy with assisted reproduction, disproportionate unilateral pain, an adnexal mass or free fluid. [7,46]\n\nBleeding, absent cardiac activity or a concerning prior scan should enter the diagnostic criteria pathway, including patients without bleeding.',
+    citation: [
+      7,
+      45,
+      46
+    ],
+    summary: 'Intrauterine Pregnancy Confirmed',
     options: [
       {
-        label: 'Vaginal bleeding present',
-        description: 'Evaluate miscarriage type',
-        next: 'ft-miscarriage-type',
+        label: 'Bleeding or concern about viability',
+        next: 'ft-loss-diagnostic-gate'
       },
       {
-        label: 'No bleeding — other complaint',
-        description: 'Evaluate non-bleeding complaint with known IUP',
-        next: 'ft-nonob-branch',
-      },
+        label: 'No viability concern; other complaint',
+        next: 'ft-nonob-branch'
+      }
     ],
-    summary: 'IUP confirmed rules out ectopic in general population — ART patients: 1 in 100 heterotopic risk',
-    safetyLevel: 'warning',
+    safetyLevel: 'warning'
   },
-
   {
     id: 'ft-pul',
     type: 'info',
     module: 2,
-    title: 'Pregnancy of Unknown Location',
-    body: 'No IUP visualized. Beta-hCG below the **discriminatory zone**.\n\n**Discriminatory zone:** ACOG recommends conservatively ≥3500 mIU/mL (transvaginal US). Below this, a normal IUP may simply be too early to visualize. [8]\n\n**Serial beta-hCG monitoring:**\n• Normal viable IUP: beta-hCG rises **≥53% in 48 hours** [9]\n• Slower rise or plateau: concerning for ectopic or nonviable IUP\n• Declining levels: may indicate completed miscarriage\n\n**CRITICAL:** One-third of patients eventually diagnosed with ectopic had a beta-hCG rise of ≥53% at 48h, and 20% had decline mimicking miscarriage. [10]\n\n**Trends CANNOT reliably exclude ectopic.** Continue serial monitoring until definitive diagnosis.',
-    citation: [8, 9, 10],
+    title: 'Pregnancy of Unknown Location: Follow Until Resolved',
+    body: 'A positive pregnancy test with neither a definitive IUP nor an ectopic on TVUS is **pregnancy of unknown location (PUL)**, regardless of hCG level. Possibilities include an early IUP, ectopic pregnancy or resolving pregnancy. [8,46]\n\nRepeat quantitative hCG approximately 48 hours later and arrange repeat TVUS according to symptoms, initial imaging and the trend. A single value or a reassuring rise cannot establish location. Falling hCG does not exclude ectopic or rupture. [10,46,47]\n\n**Symptoms take priority over the trend.** Do not give miscarriage medication or methotrexate solely because hCG rises slowly, declines or exceeds a discriminatory threshold without an IUP. Specialist-directed diagnostic pathways may be needed. [8,46]\n\n[Interpret the hCG trend](#/info/ft-loss-hcg)',
+    citation: [
+      8,
+      10,
+      46,
+      47
+    ],
+    summary: 'Pregnancy of Unknown Location: Follow Until Resolved',
     next: 'ft-dispo-pul',
-    summary: 'Pregnancy of unknown location — serial hCG q48h, but 1/3 of ectopics have normal hCG rise',
-    safetyLevel: 'warning',
+    safetyLevel: 'warning'
   },
-
   {
     id: 'ft-no-iup-high',
     type: 'info',
     module: 2,
-    title: 'No IUP Above Discriminatory Zone',
-    body: 'Beta-hCG **≥3500 mIU/mL** with no IUP visualized.\n\nThis strongly suggests a **nonviable pregnancy** — either:\n• Nonviable IUP (missed miscarriage, complete miscarriage)\n• Ectopic pregnancy\n\n**Does not definitively diagnose ectopic.** OB consultation recommended for further evaluation and management.\n\nPatient should have close follow-up with serial beta-hCG and ultrasound until diagnosis is established.',
-    citation: [8],
-    next: 'ft-ectopic-confirmed',
-    summary: 'hCG ≥3500 with no IUP = nonviable pregnancy (ectopic or missed miscarriage) — OB consult',
-    safetyLevel: 'warning',
+    title: 'No IUP at Higher hCG: Urgent Diagnostic Review',
+    body: 'No IUP with hCG ≥3500 mIU/mL raises concern, but **does not by itself prove ectopic pregnancy or a failed IUP**. The discriminatory level is a conservative aid, not a treatment threshold. [8,45]\n\nReview scan quality, dating and symptoms with OB; obtain expert TVUS and serial hCG as appropriate. If stable and unresolved, follow the PUL pathway. Do not automatically route to methotrexate or evacuation. [8,46]\n\n[Quantitative hCG: limits and next steps](#/info/ft-loss-hcg)',
+    citation: [
+      8,
+      45,
+      46
+    ],
+    summary: 'No IUP at Higher hCG: Urgent Diagnostic Review',
+    next: 'ft-pul',
+    safetyLevel: 'warning'
   },
-
   {
     id: 'ft-ectopic-confirmed',
     type: 'question',
@@ -285,142 +293,143 @@ export const FIRST_TRIMESTER_NODES: DecisionNode[] = [
     id: 'ft-miscarriage-type',
     type: 'question',
     module: 3,
-    title: 'Miscarriage Classification',
-    body: 'Classify based on **cervical os status** and **ultrasound findings**.\n\n[Miscarriage Types & Findings](#/info/ft-miscarriage-types)\n\nMiscarriage rates: 9-17% (age 20-30), 20% (age 35), 40% (age 40). Approximately half are due to fetal chromosomal abnormalities. [14]\n\n**If fever + uterine tenderness → suspect septic abortion** — emergent OB consult, broad-spectrum IV antibiotics, surgical evacuation.',
-    citation: [1, 14],
+    title: 'Classify the Confirmed Pregnancy Loss',
+    body: '**First confirm diagnosis, then classify what remains.** Cervical findings support assessment but do not substitute for reliable ultrasound and pregnancy localization. [42,45,46]\n\n**Missed loss:** nonviable intrauterine embryo or anembryonic gestation remains; cervix usually closed, bleeding may be absent.\n**Incomplete loss:** some tissue passed, some remains; bleeding/cramping continue, cervix may be open.\n**Complete loss:** all tissue passed from a previously documented IUP and symptoms improve. An empty uterus without prior IUP remains PUL.\n**Inevitable miscarriage:** bleeding with cervical dilation; urgent OB assessment, particularly if cardiac activity persists or diagnosis is uncertain. [42,46]\n\n[Compare diagnoses and treatment options](#/info/ft-loss-options)',
+    citation: [
+      42,
+      45,
+      46
+    ],
+    summary: 'Classify the Confirmed Pregnancy Loss',
     options: [
       {
-        label: 'Threatened — viable IUP, closed os',
-        description: 'Vaginal bleeding with viable IUP',
-        next: 'ft-threatened',
+        label: 'Missed or incomplete loss; stable',
+        next: 'ft-nonviable-mgmt'
       },
       {
-        label: 'Complete — all products passed',
-        description: 'Closed os, empty uterus (previously had IUP)',
-        next: 'ft-complete',
+        label: 'Complete loss after documented IUP',
+        next: 'ft-complete'
       },
       {
-        label: 'Nonviable — missed, inevitable, or incomplete',
-        description: 'CRL ≥7mm without cardiac motion, open os, or partial passage',
-        next: 'ft-nonviable-mgmt',
-        urgency: 'urgent',
+        label: 'Heavy bleeding, instability or severe symptoms',
+        next: 'ft-loss-urgent',
+        urgency: 'critical'
       },
       {
-        label: 'Septic abortion',
-        description: 'Fever, uterine tenderness, purulent discharge',
+        label: 'Fever, uterine tenderness or purulent discharge',
         next: 'ft-septic',
-        urgency: 'critical',
+        urgency: 'critical'
       },
-    ],
-    summary: 'Classify by os status and US: threatened, complete, incomplete/missed, or septic abortion',
+      {
+        label: 'Diagnosis or viability remains uncertain',
+        next: 'ft-loss-diagnostic-gate'
+      }
+    ]
   },
-
   {
     id: 'ft-threatened',
-    type: 'info',
+    type: 'result',
     module: 3,
-    title: 'Threatened Miscarriage',
-    body: 'Vaginal bleeding with a **viable IUP** (closed cervical os, fetal cardiac activity detected).\n\n**Prognosis:** If fetal cardiac activity is present, only **3.4%** progress to miscarriage. However, heavy bleeding may increase this to 11-18%. [15]\n\nSpotting alone has no significant increase in miscarriage risk (OR 1.1). Heavy bleeding + pain increases risk (OR 3.0). [15]\n\n**Management:**\n• Reassurance — most will have normal pregnancy\n• No evidence supports bed rest\n• Strict return precautions\n• Close OB follow-up\n\n**NOTE:** 2-fold increased risk of subsequent adverse outcomes (preterm birth, low birth weight) — ensure OB is aware. [16]',
-    citation: [15, 16],
-    next: 'ft-rh-rhogam',
-    summary: 'Viable IUP + closed os: only 3.4% progress to miscarriage if cardiac activity present',
+    title: 'Threatened Miscarriage: IUP With Cardiac Activity',
+    body: 'Bleeding with an IUP showing cardiac activity and a closed cervix is threatened miscarriage, **not confirmed pregnancy loss**. Do not offer miscarriage evacuation or abortifacient medication for this diagnosis. Prognosis depends on bleeding severity and ultrasound findings; avoid a universal low-risk percentage. [15,42]\n\nArrange obstetric follow-up and return precautions. Bed rest has not shown benefit. New severe pain, syncope or heavy bleeding needs reassessment even with an IUP. [42,46]\n\nNICE recommends discussing vaginal micronized progesterone for bleeding with a scan-confirmed IUP and a previous miscarriage; this is a distinct obstetric pathway, not treatment of confirmed loss. [46]\n\nFor Rh-negative patients with ongoing-pregnancy bleeding, use the appropriate obstetric protocol; ACOG’s <12-week loss/abortion update should not be automatically applied to threatened bleeding.',
+    citation: [
+      15,
+      42,
+      46
+    ],
+    summary: 'Threatened Miscarriage: IUP With Cardiac Activity',
+    recommendation: 'Arrange obstetric follow-up for an ongoing pregnancy, with urgent reassessment for worsening symptoms. Do not use confirmed-loss medications or discharge instructions.',
+    confidence: 'recommended'
   },
-
   {
     id: 'ft-complete',
     type: 'info',
     module: 3,
-    title: 'Complete Miscarriage',
-    body: 'All products of conception have passed. Uterus is empty on ultrasound. Cervical os is closed.\n\n**Management:**\n• Confirm with ultrasound — empty uterus, closed os\n• No further ED intervention needed\n• Serial beta-hCG should trend to zero\n• OB follow-up for confirmation of completed miscarriage\n• Emotional support and grief resources\n\n**Managing Communication Around Pregnancy Loss**',
-    citation: [1],
-    next: 'ft-rh-rhogam',
-    summary: 'Empty uterus, closed os — confirm on US, serial hCG to zero, emotional support',
-    skippable: true,
+    title: 'Complete Miscarriage: Confirm Resolution',
+    body: 'Tissue passage, improving symptoms and an empty uterus **after a previously documented IUP** support completed miscarriage. No routine evacuation is needed when clinically well. Endometrial thickness alone is not an indication for surgery. [42,46]\n\nWithout prior definitive IUP, an empty uterus must remain PUL until resolved. Persistent pain, heavy bleeding or a positive follow-up test requires reassessment for retained tissue, ectopic or another diagnosis. [46]\n\n[Recovery and confirmation](#/info/ft-loss-recovery)',
+    citation: [
+      42,
+      46
+    ],
+    summary: 'Complete loss requires prior localization; empty uterus alone is not proof of completed miscarriage',
+    next: 'ft-rh-rhogam'
   },
-
   {
     id: 'ft-nonviable-mgmt',
     type: 'question',
     module: 3,
-    title: 'Nonviable Pregnancy — Management Options',
-    body: '**OB consultation** for definitive management plan.\n\nOptions for the stable patient should be individualized based on symptoms, diagnosis, preferences, access to follow-up, and local OB resources. [17, 18, 42]\n\n**If visible products in cervix:** Remove at bedside with ring forceps. Consider sending to pathology (especially in recurrent miscarriage).\n\n**Surgical management is MANDATORY** for patients with significant hemorrhage or hemodynamic instability.',
-    citation: [17, 18, 42],
+    title: 'Confirmed Loss: Choose Management With the Patient',
+    body: 'For a stable patient with **confirmed intrauterine nonviability**, expectant care, medication and uterine aspiration are reasonable choices. Long-term fertility outcomes are similar. [42]\n\n**Favor a procedure/monitored care** for hemorrhage, infection, clinically significant anemia, a bleeding disorder/anticoagulation, important comorbidity, failed treatment or inability to access urgent follow-up. Assess severity rather than applying an unsupported universal hemoglobin cutoff. [42,46]\n\nPatient preference matters: waiting at home, more predictable medication timing, or rapid completion with aspiration. Provide a rescue plan with every option. [42,46]\n\n[Compare benefits, risks and success](#/info/ft-loss-options)',
+    citation: [
+      42,
+      46
+    ],
+    summary: 'Confirmed Loss: Choose Management With the Patient',
     options: [
       {
-        label: 'Expectant management',
-        description: '50-80% complete within 7-10 days',
+        label: 'Expectant care',
         next: 'ft-expectant',
+        description: 'Unpredictable timing; initial reassessment in 7–14 days'
       },
       {
-        label: 'Medical management',
-        description: 'Preferred when available: mifepristone 200 mg PO, then misoprostol 800 mcg vaginally 24h later; misoprostol-only remains an option',
-        next: 'ft-medical-miscarriage',
+        label: 'Medication',
+        next: 'ft-loss-medication-type',
+        description: 'Regimen differs for missed versus incomplete loss'
       },
       {
-        label: 'Surgical management',
-        description: 'D&C — lowest rates of incomplete miscarriage and bleeding',
+        label: 'Uterine aspiration / suction D&C',
         next: 'ft-surgical-miscarriage',
-        urgency: 'urgent',
+        description: 'Most rapid and predictable completion'
       },
-    ],
-    summary: 'Expectant, medical, or surgical management — when available, mifepristone 200 mg followed 24h later by misoprostol 800 mcg is more effective than misoprostol alone',
+      {
+        label: 'Unstable, infected or actively hemorrhaging',
+        next: 'ft-loss-urgent',
+        urgency: 'critical'
+      }
+    ]
   },
-
   {
     id: 'ft-expectant',
     type: 'info',
     module: 3,
-    title: 'Expectant Management',
-    body: 'Allow natural passage of products of conception.\n\n**Success rate:** 50-80% will have complete miscarriage within **7-10 days**.\n\nHigher success in incomplete miscarriage (already-open os) vs missed miscarriage.\n\nUp to **40%** of patients initially managed expectantly or medically may ultimately require unplanned surgical management. [19]\n\n**Counsel patient:**\n• Expect cramping and bleeding (may be heavy)\n• Return to ED if soaking >1 pad/hour for 2+ hours, fever, or lightheadedness\n• OB follow-up within 1 week\n\n[Miscarriage Discharge Instructions](#/info/ft-miscarriage-discharge)',
-    citation: [17, 19],
-    next: 'ft-rh-rhogam',
-    summary: 'Expect cramping and heavy bleeding — 40% may ultimately need unplanned surgical management',
-    skippable: true,
+    title: 'Expectant Care: Time, Follow-up and Rescue',
+    body: '**Appropriate when stable, infection excluded, bleeding risk acceptable and follow-up reliable.** More likely to complete promptly when tissue passage has already started than in an asymptomatic missed loss. [42,46]\n\nACOG reports approximately **80% completion with up to 8 weeks** of observation. This is not an 80% guarantee within one week. Start with a **7–14-day review**; continued waiting, medication or aspiration are options if still stable. [42,46]\n\nExpect cramps, clots and bleeding during tissue passage, followed by improvement. No bleeding by review, persistent/increasing bleeding or uncontrolled pain requires reassessment. [46]\n\n[Expected course and warning signs](#/info/ft-loss-expectant)',
+    citation: [
+      42,
+      46
+    ],
+    summary: 'Expectant Care: Time, Follow-up and Rescue',
+    next: 'ft-loss-reassessment'
   },
-
   {
     id: 'ft-medical-miscarriage',
     type: 'info',
     module: 3,
-    title: 'Medical Management — Mifepristone + Misoprostol',
-    body: '**Preferred regimen when mifepristone is available:** mifepristone 200 mg PO, followed 24 hours later by [misoprostol](#/drug/misoprostol/miscarriage) 800 mcg intravaginally. This combination is more effective than misoprostol alone. [42]\n\n**If mifepristone is unavailable:** misoprostol 800 mcg intravaginally, with one repeat dose as needed, no earlier than 3 hours after the first dose and typically within 7 days if there is no response. [42]\n\n**Contraindications:**\n• Hemodynamic instability (needs surgical evacuation)\n• Septic abortion\n• Confirmed ectopic pregnancy\n\n**Counsel patient:** Expect significant cramping and bleeding. Return precautions for heavy bleeding, fever, or worsening pain. Arrange follow-up in 7-14 days with ultrasound or serial hCG to confirm complete passage.\n\n[Miscarriage Discharge Instructions](#/info/ft-miscarriage-discharge)',
-    citation: [17, 18, 19, 42],
-    next: 'ft-rh-rhogam',
-    treatment: {
-      firstLine: {
-        drug: 'Mifepristone + Misoprostol',
-        dose: 'Mifepristone 200 mg PO, then misoprostol 800 mcg',
-        route: 'PO, then intravaginal',
-        frequency: 'Mifepristone once; misoprostol 24 hours later',
-        duration: 'One treatment course; repeat misoprostol dose as needed per OB protocol',
-        notes: 'Preferred when mifepristone is available. Expect cramping and bleeding. Confirm complete passage in 7-14 days.',
-      },
-      alternative: {
-        drug: 'Misoprostol (buccal)',
-        dose: '800 mcg',
-        route: 'Buccal (between cheek and gum)',
-        frequency: 'Single dose',
-        duration: 'One-time; hold 30 min then swallow remnants',
-        notes: 'Alternative if patient prefers non-vaginal route. Slightly lower efficacy than vaginal.',
-      },
-      monitoring: 'OB follow-up in 7-14 days with ultrasound to confirm complete passage. Return to ED for soaking >1 pad/hour for 2+ hours, fever >100.4F, or severe pain.',
-    },
-    summary: 'Preferred: mifepristone 200 mg PO then misoprostol 800 mcg vaginally 24h later; misoprostol-only is an alternative',
-    skippable: true,
+    title: 'Missed Loss: Mifepristone Plus Misoprostol',
+    body: 'Use the linked [mifepristone](#/drug/mifepristone/early pregnancy loss) and [misoprostol](#/drug/misoprostol/missed miscarriage) regimens. The ACOG-supported combination uses mifepristone followed **24 hours** later by vaginal misoprostol; NICE uses **48 hours**. Follow one documented protocol. Misoprostol-only is an alternative when mifepristone is unavailable or unsuitable. [42,46]\n\nIn the Schreiber trial of missed/anembryonic loss, success after one misoprostol dose at the first follow-up with no further intervention through 30 days was **84% with pretreatment versus 67% without**; aspiration occurred in **9% versus 24%**. These are specific trial outcomes, not universal failure rates. [48]\n\nExpect cramps, bleeding, nausea/diarrhea and transient chills. Provide analgesia, antiemetic access and written safety instructions. [42,46]\n\n[Contraindications, side effects and follow-up](#/info/ft-loss-medication)',
+    citation: [
+      42,
+      46,
+      48,
+      50
+    ],
+    summary: 'Missed loss: combination treatment improves success; counsel expected bleeding and arrange completion assessment',
+    next: 'ft-loss-reassessment'
   },
-
   {
     id: 'ft-surgical-miscarriage',
     type: 'info',
     module: 3,
-    title: 'Surgical Management — D&C',
-    body: '**Dilation & Curettage (D&C)** — most effective option.\n\n**Indications:**\n• Hemodynamic instability or significant hemorrhage (MANDATORY)\n• Patient preference\n• Failed medical or expectant management\n• Septic abortion\n\n**Advantages:**\n• Lowest rates of incomplete miscarriage, bleeding, and need for transfusion [17]\n• Definitive and rapid\n\nArranged through OB consultation — typically same-day or next-day procedure.\n\nConsider sending products to pathology for analysis, especially in recurrent miscarriage.',
-    citation: [17, 18],
-    next: 'ft-rh-rhogam',
-    summary: 'D&C mandatory for hemorrhage or hemodynamic instability — lowest incomplete miscarriage rate',
-    skippable: true,
+    title: 'Uterine Aspiration / Suction D&C',
+    body: '**Rapid, predictable completion, approaching 99% success.** Offer for patient preference or failed conservative treatment; urgent evacuation is usually needed for significant hemorrhage or infection. [42]\n\nManual or electric vacuum aspiration may be performed with local anesthesia in an appropriate outpatient setting; operating-room suction evacuation with sedation/anesthesia is another option. Routine sharp curettage after suction is not needed. [42,46]\n\nDiscuss pain, bleeding, infection, retained tissue/repeat procedure, rare uterine perforation or cervical injury, anesthesia risks and rare clinically significant adhesions. Use procedural antibiotic prophylaxis per OB protocol. [42,49]\n\n[Procedure choices, benefits and recovery](#/info/ft-loss-procedure)',
+    citation: [
+      42,
+      46,
+      49
+    ],
+    summary: 'Vacuum aspiration / suction D&C is most predictable; individualize setting and anesthesia',
+    next: 'ft-loss-reassessment'
   },
-
   {
     id: 'ft-septic',
     type: 'result',
@@ -458,7 +467,7 @@ export const FIRST_TRIMESTER_NODES: DecisionNode[] = [
     type: 'info',
     module: 3,
     title: 'Rh Status & Anti-D Immune Globulin',
-    body: '**Rh(D)-negative and unsensitized patients:** apply the clinical scenario and current local OB policy.\n\n**Pregnancy loss or abortion <12 weeks:** ACOG 2024 suggests that routine Rh testing and RhIg prophylaxis can be forgone; RhIg may still be offered after shared decision-making. SMFM remains more cautious and supports testing/RhIg when feasible.\n\n**Do not use the <12-week pathway for:**\n• Ectopic pregnancy\n• Uterine aspiration, sharp curettage, or other uterine instrumentation\n• Abdominal trauma or other events with meaningful fetomaternal hemorrhage risk\n\nFor these situations, discuss/administer RhIg with OB according to local policy. **At ≥12 weeks after pregnancy loss or abortion, RhIg is recommended.**\n\n**If indicated:**\n• [Rh(D) Immune Globulin](#/drug/rh-immune-globulin/first trimester) 50 mcg IM within 72 hours when a first-trimester dose is appropriate\n• If 50 mcg is unavailable, 300 mcg can be substituted\n\nFor isolated threatened bleeding with a viable pregnancy, follow local OB guidance because the 2024 ACOG update specifically addresses abortion and pregnancy loss.',
+    body: '**Rh(D)-negative and unsensitized patients:** apply the clinical scenario and current local OB policy.\n\n**Pregnancy loss or abortion <12 weeks:** ACOG 2024 suggests that routine Rh testing and RhIg prophylaxis can be forgone, including with uterine aspiration; RhIg may still be offered after shared decision-making. SMFM remains more cautious and supports testing/RhIg when feasible.\n\n**Do not use the <12-week pathway for:**\n• Ectopic pregnancy\n• Abdominal trauma or other events with meaningful fetomaternal hemorrhage risk\n\nFor these situations, discuss/administer RhIg with OB according to local policy. **At ≥12 weeks after pregnancy loss or abortion, RhIg is recommended.**\n\n**If indicated:**\n• [Rh(D) Immune Globulin](#/drug/rh-immune-globulin/first trimester) 50 mcg IM within 72 hours when a first-trimester dose is appropriate\n• If 50 mcg is unavailable, 300 mcg can be substituted\n\nFor isolated threatened bleeding with a viable pregnancy, follow local OB guidance because the 2024 ACOG update specifically addresses abortion and pregnancy loss.',
     citation: [20, 43, 44],
     next: 'ft-dispo-miscarriage',
     treatment: {
@@ -480,8 +489,131 @@ export const FIRST_TRIMESTER_NODES: DecisionNode[] = [
       },
       monitoring: 'Document Rh status, antibody screen, gestational age, clinical scenario, and shared decision/local OB rationale. Ensure OB aware for repeat dosing at 28 weeks if pregnancy continues.',
     },
-    summary: 'RhIg is not routine for pregnancy loss/abortion <12 weeks under ACOG 2024, but remains recommended at ≥12 weeks and relevant for ectopic/instrumentation or other higher-risk events',
+    summary: 'RhIg is not routine for pregnancy loss/abortion <12 weeks under ACOG 2024, but remains recommended at ≥12 weeks and relevant for ectopic pregnancy or other higher-risk events',
     safetyLevel: 'warning',
+  },
+
+
+  {
+    id: 'ft-loss-diagnostic-gate',
+    type: 'question',
+    module: 3,
+    title: 'Confirm Location and Nonviability Before Treatment',
+    body: '**Do not use hCG, last menstrual period or an open cervix alone to diagnose pregnancy loss.** Confirm an intrauterine pregnancy and review qualified transvaginal ultrasound findings before routine miscarriage treatment. [42,45,46]\n\n**Diagnostic SRU findings on adequate TVUS:** CRL ≥7 mm without cardiac activity; mean sac diameter ≥25 mm without embryo; or no embryo with cardiac activity ≥11 days after a scan with a yolk sac / ≥14 days after a scan with a gestational sac without a yolk sac. [45]\n\nAt a measurement boundary, with uncertain dating or inadequate images, obtain expert review. NICE recommends a second opinion and/or repeat TVUS even at size cutoffs. [46]\n\n[Ultrasound criteria and timing](#/info/ft-loss-diagnosis) · [Quantitative hCG](#/info/ft-loss-hcg)',
+    citation: [
+      42,
+      45,
+      46
+    ],
+    summary: 'Confirm Location and Nonviability Before Treatment',
+    options: [
+      {
+        label: 'Confirmed IUP and nonviability established',
+        next: 'ft-miscarriage-type'
+      },
+      {
+        label: 'IUP with cardiac activity and bleeding',
+        next: 'ft-threatened'
+      },
+      {
+        label: 'Intrauterine findings, viability uncertain',
+        next: 'ft-loss-uncertain'
+      },
+      {
+        label: 'Location unknown or no previously documented IUP',
+        next: 'ft-pul'
+      }
+    ],
+    safetyLevel: 'warning'
+  },
+
+  {
+    id: 'ft-loss-uncertain',
+    type: 'result',
+    module: 3,
+    title: 'Pregnancy of Uncertain Viability',
+    body: '**Avoid irreversible treatment while viability remains uncertain.** Arrange expert TVUS review and repeat imaging, usually in 7–10 days; the definitive time-based SRU criteria still require ≥11 days after a yolk sac or ≥14 days after an empty gestational sac. Further imaging may be needed. Transabdominal uncertainty requires a longer interval, generally ≥14 days. [42,45,46]\n\nCRL <7 mm without cardiac activity, MSD 16–24 mm without an embryo, slow cardiac rate or a subchorionic hematoma are concerning, not independently diagnostic. LMP alone is insufficient. [42,45]\n\nWorsening pain, syncope or bleeding changes urgency immediately. [46]\n\n[Diagnostic checklist](#/info/ft-loss-diagnosis)',
+    citation: [
+      42,
+      45,
+      46
+    ],
+    summary: 'Pregnancy of Uncertain Viability',
+    recommendation: 'Arrange a documented repeat-TVUS appointment and urgent return access. No routine mifepristone, misoprostol or evacuation for presumed loss until diagnosis is secure.',
+    confidence: 'recommended',
+    safetyLevel: 'warning'
+  },
+
+  {
+    id: 'ft-loss-urgent',
+    type: 'result',
+    module: 3,
+    title: 'Hemorrhage or Infection: Urgent OB Management',
+    body: '**Do not discharge into an expectant or medication pathway.** Resuscitate, obtain CBC and type/crossmatch, assess for ectopic/hemoperitoneum, and obtain urgent OB involvement. Transfuse and activate hemorrhage protocols as clinically indicated. [42,46]\n\nSignificant bleeding or instability with retained intrauterine tissue generally requires urgent uterine evacuation. If septic, start broad-spectrum IV antibiotics and arrange source control. If location is unknown, uterine evacuation alone does not treat a ruptured ectopic. [42,46]\n\n[Escalation checklist](#/info/ft-loss-stop)',
+    citation: [
+      42,
+      46
+    ],
+    summary: 'Hemorrhage or Infection: Urgent OB Management',
+    recommendation: 'Urgent OB assessment and monitored treatment. Stabilize hemorrhage or sepsis and determine the source before selecting the procedure.',
+    confidence: 'recommended',
+    safetyLevel: 'critical'
+  },
+
+  {
+    id: 'ft-loss-medication-type',
+    type: 'question',
+    module: 3,
+    title: 'Medication: Missed or Incomplete Loss?',
+    body: '**Confirm the subtype and contraindications before prescribing.** Neither regimen treats ectopic pregnancy. Hemorrhage, sepsis or an unsafe outpatient setting requires a different plan. [42,46]\n\nMifepristone improves outcomes for retained missed/anembryonic loss. NICE does not recommend mifepristone for incomplete miscarriage, where misoprostol alone is effective. [46,48]\n\n[Medication precautions](#/info/ft-loss-medication)',
+    citation: [
+      42,
+      46,
+      48
+    ],
+    summary: 'Medication: Missed or Incomplete Loss?',
+    options: [
+      {
+        label: 'Missed / anembryonic loss',
+        next: 'ft-medical-miscarriage'
+      },
+      {
+        label: 'Incomplete miscarriage',
+        next: 'ft-medical-incomplete'
+      },
+      {
+        label: 'Medication unsafe or patient prefers procedure',
+        next: 'ft-surgical-miscarriage'
+      }
+    ]
+  },
+
+  {
+    id: 'ft-medical-incomplete',
+    type: 'info',
+    module: 3,
+    title: 'Incomplete Loss: Misoprostol Alone',
+    body: 'Partial tissue passage with retained tissue is **incomplete miscarriage**. Stable patients may choose continued observation, medication or aspiration. [42,46]\n\nNICE recommends [misoprostol](#/drug/misoprostol/incomplete miscarriage) alone and **does not recommend mifepristone** for this subtype. Use the dedicated incomplete-loss regimen rather than automatically applying the missed-loss combination. [46]\n\nActive hemorrhage, infection, significant anemia or inability to follow up favors urgent specialist management. Endometrial thickness alone should not trigger evacuation in an otherwise well patient. [42]\n\n[Medication course and escalation](#/info/ft-loss-medication)',
+    citation: [
+      42,
+      46
+    ],
+    summary: 'Incomplete Loss: Misoprostol Alone',
+    next: 'ft-loss-reassessment'
+  },
+
+  {
+    id: 'ft-loss-reassessment',
+    type: 'info',
+    module: 3,
+    title: 'Confirm Completion and Explain Recovery',
+    body: '**Arrange a named follow-up plan before discharge.** Medication commonly requires TVUS at 7–14 days; serial hCG can be used when ultrasound is unavailable under an appropriate follow-up protocol. Expectant care needs review at 7–14 days if not clearly completed. [42,46]\n\nA persistent sac or ongoing symptoms warrants discussion of further observation, another indicated medication dose or aspiration. **A thick endometrial stripe alone in an asymptomatic patient does not mandate D&C.** [42]\n\nA urine pregnancy test at 3 weeks is part of NICE follow-up; a positive result or persistent bleeding/pain needs clinical review. Do not wait for that test if symptoms worsen. [46]\n\n[Recovery timeline](#/info/ft-loss-recovery) · [Urgent return signs](#/info/ft-loss-stop)',
+    citation: [
+      42,
+      46
+    ],
+    summary: 'Confirm Completion and Explain Recovery',
+    next: 'ft-rh-rhogam'
   },
 
   // =====================================================================
@@ -744,26 +876,32 @@ export const FIRST_TRIMESTER_NODES: DecisionNode[] = [
     id: 'ft-dispo-pul',
     type: 'result',
     module: 6,
-    title: 'Discharge — Pregnancy of Unknown Location',
-    body: '**48-hour follow-up** for repeat beta-hCG and ultrasound.\n\n**Discharge criteria:**\n• Hemodynamically stable\n• Normal vital signs\n• No US evidence of ruptured ectopic\n• Reliable for follow-up\n\n**Strict return precautions:**\n• Severe or worsening abdominal pain\n• Heavy vaginal bleeding (soaking >1 pad/hour)\n• Lightheadedness, dizziness, or syncope\n• Fever\n• Shoulder pain (referred from diaphragmatic irritation)\n\nContinue serial monitoring until definitive diagnosis established (IUP confirmed, ectopic diagnosed, or beta-hCG reaches zero confirming completed miscarriage). [1]',
-    recommendation: 'Discharge with 48-hour beta-hCG recheck and ultrasound. Strict return precautions. Continue serial monitoring until definitive diagnosis.',
-    confidence: 'definitive',
-    citation: [1, 8],
-    summary: 'PUL requires strict ectopic precautions and serial hCG q48h until definitive diagnosis',
+    title: 'Discharge: Pregnancy of Unknown Location',
+    body: 'Discharge only if clinically stable, symptoms controlled, no immediate concern for rupture, and **reliable 48-hour quantitative hCG follow-up with access to repeat TVUS and urgent review** is arranged. If this cannot be secured, obtain OB review and consider observation. [46]\n\nSevere/unilateral worsening pain, shoulder pain, syncope, weakness or heavy bleeding requires immediate reassessment regardless of the most recent hCG. [46]\n\nContinue until location is established or the pregnancy resolves under the follow-up protocol. A negative hCG may establish resolution of a PUL; it does not retrospectively prove an intrauterine miscarriage. [46]\n\n[hCG interpretation](#/info/ft-loss-hcg)',
+    citation: [
+      46,
+      47
+    ],
+    summary: 'Discharge: Pregnancy of Unknown Location',
+    recommendation: 'Arrange 48-hour hCG, a scheduled imaging/review plan and written ectopic precautions. Do not label an unresolved PUL as completed miscarriage.',
+    confidence: 'recommended'
   },
-
   {
     id: 'ft-dispo-miscarriage',
     type: 'result',
     module: 6,
-    title: 'Discharge — Miscarriage',
-    body: '[Miscarriage Discharge Instructions](#/info/ft-miscarriage-discharge) — shareable patient handout\n\n**Provide:**\n• Clear explanation of diagnosis in compassionate, culturally sensitive manner [37]\n• Prescription for chosen management ([misoprostol](#/drug/misoprostol/miscarriage) if medical, or expectant instructions)\n• Pain management: ibuprofen 600 mg PO q6h PRN\n• Grief counseling resources and pregnancy-loss support groups [37]\n\n**OB follow-up** within 1-2 weeks.\n\n**Return precautions:**\n• Soaking >1 pad/hour for 2+ consecutive hours\n• Fever >100.4°F (38°C)\n• Foul-smelling discharge\n• Lightheadedness or syncope\n• Persistent heavy bleeding beyond 2 weeks\n\nGrief takes different forms — give permission to grieve in their own way. [37]',
-    recommendation: 'Discharge with management plan, pain control, grief resources, and OB follow-up in 1-2 weeks.',
-    confidence: 'recommended',
-    citation: [1, 37],
-    summary: 'OB follow-up within 1-2 weeks, return for soaking >1 pad/hr, fever, or severe pain',
+    title: 'Discharge: Confirmed Pregnancy Loss',
+    body: 'Document the confirmed diagnosis, chosen treatment, anticipated symptoms, analgesia/antiemetic plan and a named follow-up appointment. Provide compassionate support and offer grief resources. [37,42,46]\n\n**Return urgently:** soaking 2 large pads per hour for 2 consecutive hours; earlier for syncope, dyspnea, marked weakness or concerning bleeding. Severe/worsening or unilateral pain, foul discharge, persistent fever or systemic illness requires immediate assessment. After misoprostol, fever persisting beyond 24 hours or starting later is not routine. [42,46,50]\n\n[Recovery and follow-up](#/info/ft-loss-recovery) · [Miscarriage discharge instructions](#/info/ft-miscarriage-discharge) · [Stop signs](#/info/ft-loss-stop)',
+    citation: [
+      37,
+      42,
+      46,
+      50
+    ],
+    summary: 'Discharge: Confirmed Pregnancy Loss',
+    recommendation: 'Discharge only with a safe treatment and completion-assessment plan, emergency access and appropriate support.',
+    confidence: 'recommended'
   },
-
   {
     id: 'ft-dispo-nvp',
     type: 'result',
@@ -841,7 +979,13 @@ export const FIRST_TRIMESTER_CITATIONS: Citation[] = [
   { num: 39, text: 'Nyberg DA, Hughes MP, Mack LA, Wang KY. Extrauterine findings of ectopic pregnancy at transvaginal US: importance of echogenic fluid. Radiology. 1991;178(3):823-826.' },
   { num: 40, text: 'Ackerman TE, Levi CS, Dashefsky SM, et al. Interstitial line: sonographic finding in interstitial (cornual) ectopic pregnancy. Radiology. 1993;189(1):83-87.' },
   { num: 41, text: 'Mehta TS, Levine D, Beckwith B. Treatment of ectopic pregnancy: is a human chorionic gonadotropin level of 2,000 mIU/mL a reasonable threshold? Radiology. 1997;205(2):569-573.' },
-  { num: 42, text: 'American College of Obstetricians and Gynecologists. Practice Bulletin No. 200: Early Pregnancy Loss (interim update). Obstet Gynecol. 2018;132:e197-e207.' },
+  { num: 42, text: 'American College of Obstetricians and Gynecologists. Practice Bulletin No. 200: Early Pregnancy Loss. Obstet Gynecol. 2018;132:e197-e207. https://www.acog.org/clinical/clinical-guidance/practice-bulletin/articles/2018/11/early-pregnancy-loss' },
   { num: 43, text: 'American College of Obstetricians and Gynecologists. Clinical Practice Update: Rh D Immune Globulin Administration After Abortion or Pregnancy Loss at Less Than 12 Weeks of Gestation. Obstet Gynecol. 2024;144:e140-e143. doi:10.1097/AOG.0000000000005733.' },
   { num: 44, text: 'Society for Maternal-Fetal Medicine. RhD immune globulin after spontaneous or induced abortion at less than 12 weeks of gestation. Am J Obstet Gynecol. 2024;230(5):B2-B5.' },
+  {num: 45, text: 'Doubilet PM et al. SRU consensus: Diagnostic Criteria for Nonviable Pregnancy Early in the First Trimester. NEJM 2013. https://doi.org/10.1056/NEJMra1302417'},
+  {num: 46, text: 'NICE NG126. Ectopic pregnancy and miscarriage: diagnosis and initial management. https://www.nice.org.uk/guidance/ng126'},
+  {num: 47, text: 'Barnhart KT et al. Differences in Serum Human Chorionic Gonadotropin Rise in Early Pregnancy by Race and Value at Presentation. 2016. https://doi.org/10.1097/AOG.0000000000001568'},
+  {num: 48, text: 'Schreiber CA et al. Mifepristone Pretreatment for the Medical Management of Early Pregnancy Loss. NEJM 2018. https://pmc.ncbi.nlm.nih.gov/articles/PMC6437668/'},
+  {num: 49, text: 'RCOG. Recovering from surgical management of a miscarriage. https://www.rcog.org.uk/for-the-public/browse-our-patient-information/recovering-from-surgical-management-of-a-miscarriage/'},
+  {num: 50, text: 'FDA. Mifeprex prescribing information, 2023. Contraindications and safety counseling; early-loss use is off label. https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/020687s025lbl.pdf'},
 ];

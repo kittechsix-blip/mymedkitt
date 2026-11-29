@@ -1,3 +1,4 @@
+import { FIRST_TRIMESTER_LOSS_INFO_PAGES } from './new-content/first-trimester-loss-info.js';
 import { RENAL_COLIC_INFO_PAGES } from './new-content/renal-colic-info.js';
 import { BELL_PALSY_INFO_PAGES } from './new-content/bell-palsy-info.js';
 import { DRESS_SYNDROME_INFO_PAGES } from './new-content/dress-syndrome-info.js';
@@ -3947,11 +3948,11 @@ const FT_SUMMARY = {
         },
         {
             heading: 'Ectopic Pregnancy',
-            body: '• [Bedside US + quantitative beta-hCG](#/node/ft-us-eval)\n• [IUP confirmed → rules out ectopic (except ART patients)](#/node/ft-iup-confirmed)\n• [Pregnancy of unknown location → 48h beta-hCG recheck](#/node/ft-pul)\n• [Ectopic confirmed → methotrexate vs surgery](#/node/ft-ectopic-confirmed)',
+            body: '• [Bedside US + quantitative beta-hCG](#/node/ft-us-eval)\n• [IUP confirmed: assess viability; evaluate persistent concern for heterotopic pregnancy](#/node/ft-iup-confirmed)\n• [Pregnancy of unknown location → 48h beta-hCG recheck](#/node/ft-pul)\n• [Ectopic confirmed → methotrexate vs surgery](#/node/ft-ectopic-confirmed)',
         },
         {
             heading: 'Miscarriage',
-            body: '• [Classify type: threatened, complete, missed, inevitable, incomplete, septic](#/node/ft-miscarriage-type)\n• [Nonviable → expectant vs medical (misoprostol) vs surgical (D&C)](#/node/ft-nonviable-mgmt)\n• [Rh status → consider RhoGAM if Rh-negative](#/node/ft-rh-rhogam)',
+            body: '• [Confirm viability or pregnancy loss before classification](#/node/ft-loss-diagnostic-gate)\n• [Confirmed loss: compare waiting, medication and suction aspiration](#/info/ft-loss-options)\n• [Rh status → consider RhoGAM if Rh-negative](#/node/ft-rh-rhogam)',
         },
         {
             heading: 'Nausea & Vomiting',
@@ -4042,40 +4043,53 @@ const FT_US_ECTOPIC_SIGNS = {
     ],
 };
 const FT_MISCARRIAGE_TYPES = {
-    id: 'ft-miscarriage-types',
-    title: 'Miscarriage Classification',
-    subtitle: 'Types, Physical Exam & Ultrasound Findings',
-    sections: [
+    "id": "ft-miscarriage-types",
+    "title": "Pregnancy Loss: Classification",
+    "subtitle": "Establish location and viability before choosing treatment",
+    "sections": [
         {
-            heading: 'Threatened Miscarriage',
-            body: '**Cervical os:** Closed\n**Ultrasound:** Viable IUP (fetal cardiac activity present)\n**Presentation:** Vaginal bleeding with viable pregnancy\n**Prognosis:** If FCA present, only 3.4% progress to miscarriage. Heavy bleeding → 11-18% miscarriage rate. [1]',
+            "heading": "Before labeling miscarriage",
+            "body": "[Confirm loss or identify uncertainty](#/info/ft-loss-diagnosis). An open os, a slow hCG rise or an empty uterus without a previously confirmed IUP does not by itself establish a completed intrauterine loss. [1,2]"
         },
         {
-            heading: 'Complete Miscarriage',
-            body: '**Cervical os:** Closed\n**Ultrasound:** No IUP (previously confirmed)\n**Presentation:** Passage of all products of conception\n**Management:** Confirm with US. Serial beta-hCG to zero. OB follow-up.',
+            "heading": "Threatened loss",
+            "body": "Bleeding with an ongoing viable IUP. This is not confirmed pregnancy loss. Continue pregnancy assessment and appropriate follow-up; do not use loss-treatment medication. [1]"
         },
         {
-            heading: 'Missed Miscarriage',
-            body: '**Cervical os:** Closed\n**Ultrasound:** CRL ≥7 mm without cardiac motion; OR gestational sac ≥25 mm without embryo [2]\n**Presentation:** Nonviable uterine gestation — often discovered incidentally\n**Management:** Expectant, medical (misoprostol), or surgical (D&C)',
+            "heading": "Missed or anembryonic loss",
+            "body": "Confirmed nonviable IUP remains in the uterus, often with little bleeding and a closed cervix. Treatment can be expectant, medication or aspiration after safety assessment and shared decision-making. [1,2]"
         },
         {
-            heading: 'Inevitable Miscarriage',
-            body: '**Cervical os:** Open\n**Ultrasound:** IUP present, no passage of products yet\n**Presentation:** Open os indicates process will proceed\n**Management:** Expectant, medical, or surgical — consult OB',
+            "heading": "Incomplete loss",
+            "body": "Some pregnancy tissue has passed and some remains. Cervical appearance varies. Stable patients can choose waiting, misoprostol or aspiration; mifepristone pretreatment evidence for missed loss should not be applied automatically here. [1,2]"
         },
         {
-            heading: 'Incomplete Miscarriage',
-            body: '**Cervical os:** Open\n**Ultrasound:** Partially expelled products of conception\n**Presentation:** Some tissue has passed, but retained products remain\n**Management:** If tissue visible in cervix — remove with ring forceps at bedside. Medical or surgical management for retained products.',
+            "heading": "Complete loss",
+            "body": "Previously confirmed intrauterine pregnancy has passed, with clinical and imaging follow-up supporting completion. Empty uterus without prior IUP remains pregnancy of unknown location. Endometrial thickness alone is not an indication for evacuation in an asymptomatic patient. [1,2]"
         },
         {
-            heading: 'Septic Abortion',
-            body: '**Cervical os:** Any (open or closed)\n**Ultrasound:** Any finding possible\n**Presentation:** Intrauterine infection — **fever, uterine tenderness, purulent discharge**\n**Management:** EMERGENT — IV broad-spectrum antibiotics + surgical evacuation. May progress rapidly to sepsis/septic shock. [3]',
+            "heading": "Loss in progress / suspected infection",
+            "body": "Cervical dilation and tissue passage require assessment of bleeding, viability and retained tissue. Heavy hemorrhage, instability or suspected infection overrides routine outpatient choices. [1,2]"
         },
+        {
+            "heading": "Next decision",
+            "body": "[Compare management options](#/info/ft-loss-options) | [Recovery and reassessment](#/info/ft-loss-recovery)"
+        }
     ],
-    citations: [
-        { num: 1, text: 'Hasan R, Baird DD, Herring AH, et al. Association between first-trimester vaginal bleeding and miscarriage. Obstet Gynecol. 2009;114(4):860-867.' },
-        { num: 2, text: 'ACOG Practice Bulletin No. 150. Early Pregnancy Loss. Obstet Gynecol. 2015;125(5):1258-1267.' },
-        { num: 3, text: 'Pedigo R. First Trimester Pregnancy Emergencies. Emergency Medicine Practice. 2019;21(1):1-28.' },
-    ],
+    "citations": [
+        {
+            "num": 1,
+            "text": "ACOG Practice Bulletin No. 200: Early Pregnancy Loss (2018). https://doi.org/10.1097/AOG.0000000000002899"
+        },
+        {
+            "num": 2,
+            "text": "NICE NG126. Management of miscarriage. https://www.nice.org.uk/guidance/ng126/chapter/management-of-miscarriage"
+        },
+        {
+            "num": 3,
+            "text": "RCOG. Early miscarriage; recovering from surgical management. https://www.rcog.org.uk/for-the-public/browse-our-patient-information/early-miscarriage/"
+        }
+    ]
 };
 const FT_NVP_PATHWAY = {
     id: 'ft-nvp-pathway',
@@ -4180,39 +4194,57 @@ const FT_ABX_SAFETY = {
     ],
 };
 const FT_MISCARRIAGE_DISCHARGE = {
-    id: 'ft-miscarriage-discharge',
-    title: 'Miscarriage Discharge Instructions',
-    subtitle: 'Patient Information & Return Precautions',
-    sections: [
+    "id": "ft-miscarriage-discharge",
+    "title": "After a Confirmed Miscarriage",
+    "subtitle": "Patient instructions: tailor to the chosen treatment and follow-up plan",
+    "sections": [
         {
-            heading: 'What Has Happened',
-            body: 'You have experienced a miscarriage (also called early pregnancy loss). This is unfortunately common — it occurs in up to 1 in 4 pregnancies. Most miscarriages are caused by genetic abnormalities in the pregnancy and are not caused by anything you did or did not do.',
+            "heading": "Your diagnosis and plan",
+            "body": "These instructions are for a confirmed miscarriage. If the pregnancy location or diagnosis is still uncertain, follow your separate repeat blood-test and ultrasound plan. Most miscarriages are not caused by anything you did. [1]"
         },
         {
-            heading: 'What to Expect',
-            body: '• **Bleeding:** You may have vaginal bleeding and cramping for 1-2 weeks. This is normal.\n• **Pain:** Cramping is expected. Take ibuprofen (Advil/Motrin) 600 mg every 6 hours as needed for pain.\n• **Passing tissue:** You may pass blood clots or tissue. This is part of the natural process.\n• **Bleeding should gradually decrease** over the next 1-2 weeks.',
+            "heading": "Waiting for the pregnancy to pass",
+            "body": "Bleeding may not begin straight away. Cramping, clots and a heavier period of bleeding can occur as tissue passes, then should ease. Review is usually arranged within 7-14 days. If bleeding has not begun or is continuing or increasing, contact your care team to review the plan. [2]"
         },
         {
-            heading: 'Activity & Self-Care',
-            body: '• **Rest** as needed — there is no strict bed rest requirement\n• **Avoid** placing anything in the vagina (tampons, douching, intercourse) for **2 weeks** or until bleeding stops\n• **Hydrate** well and eat as tolerated\n• You may shower and bathe normally',
+            "heading": "After medication",
+            "body": "Strong cramps and bleeding often begin within hours after misoprostol. Nausea, diarrhea, chills or a brief temperature rise can occur. Contact your team if bleeding has not started within 48 hours. Fever that persists, starts later or accompanies feeling very unwell needs assessment; do not assume it is only the medicine. [1,2]"
         },
         {
-            heading: 'Return to the Emergency Department If',
-            body: '• **Heavy bleeding** — soaking more than 1 pad per hour for 2 or more hours in a row\n• **Fever** greater than 100.4°F (38°C)\n• **Foul-smelling vaginal discharge**\n• **Severe abdominal pain** not relieved by ibuprofen\n• **Dizziness, lightheadedness, or fainting**\n• **Persistent heavy bleeding** beyond 2 weeks',
+            "heading": "After suction aspiration (D&C)",
+            "body": "You may have cramps for a few days and light bleeding or spotting for 1-2 weeks, usually decreasing. Follow your anesthesia and driving instructions; arrange a responsible adult after sedation. New or increasing pain, heavy bleeding or fever is not expected recovery. [3]"
         },
         {
-            heading: 'Follow-Up',
-            body: '• See your OB/GYN within **1-2 weeks**\n• Your doctor may check a blood test (beta-hCG) to confirm the miscarriage is complete\n• Discuss future pregnancy planning with your OB/GYN when you are ready\n• Most women who have a miscarriage go on to have healthy pregnancies in the future',
+            "heading": "Get urgent help now",
+            "body": "Seek emergency care for fainting, severe weakness, difficulty breathing, severe or one-sided abdominal pain, shoulder-tip pain, or rapidly increasing bleeding. Soaking two large pads per hour for two consecutive hours is one trigger, but do not wait for that amount if you feel unwell. Fever of 38°C (100.4°F) or higher with ongoing pain, foul discharge or feeling ill needs urgent assessment. [1,2]"
         },
         {
-            heading: 'Emotional Support',
-            body: '• A miscarriage is a loss, and it is normal to grieve\n• Everyone experiences grief differently — there is no "right way" to feel\n• Talk to your partner, family, or a trusted friend\n• Your doctor can refer you to a grief counselor or pregnancy loss support group\n• **National support:** Share Pregnancy & Infant Loss Support — www.nationalshare.org',
+            "heading": "Follow-up is part of treatment",
+            "body": "Keep your arranged follow-up, often ultrasound in 7-14 days or the blood-test plan your clinician selects. A home urine pregnancy test at 3 weeks is used in some pathways; contact your team if it remains positive. Even with a negative test, ongoing pelvic pain, fever or heavy bleeding needs review. Passage of tissue or improvement in pain does not replace follow-up when pregnancy location was uncertain. [1,2]"
         },
+        {
+            "heading": "Comfort and activity",
+            "body": "Use the pain medicine agreed with your clinician. Pads make bleeding easier to monitor. Resume usual activity as you feel able; no strict bed rest is required. Follow your procedural instructions for vaginal intercourse and tampons; generally wait until bleeding and symptoms settle. [3]"
+        },
+        {
+            "heading": "Periods, fertility and support",
+            "body": "Your next period is often in 4-6 weeks. Ovulation can occur before then, so pregnancy is possible before your next period. Ask about contraception if desired. After uncomplicated miscarriage, trying again can be discussed when physically and emotionally ready; ectopic pregnancy treated with methotrexate has different instructions. Grief varies, and support is available. [1,3]"
+        }
     ],
-    citations: [
-        { num: 1, text: 'Catlin A. Interdisciplinary guidelines for care of women presenting to the emergency department with pregnancy loss. MCN Am J Matern Child Nurs. 2018;43(1):13-18.' },
-    ],
-    shareable: true,
+    "citations": [
+        {
+            "num": 1,
+            "text": "ACOG Practice Bulletin No. 200: Early Pregnancy Loss (2018). https://doi.org/10.1097/AOG.0000000000002899"
+        },
+        {
+            "num": 2,
+            "text": "NICE NG126. Management of miscarriage. https://www.nice.org.uk/guidance/ng126/chapter/management-of-miscarriage"
+        },
+        {
+            "num": 3,
+            "text": "RCOG. Early miscarriage; recovering from surgical management. https://www.rcog.org.uk/for-the-public/browse-our-patient-information/early-miscarriage/"
+        }
+    ]
 };
 // -------------------------------------------------------------------
 // HIV ED Management
@@ -30388,6 +30420,7 @@ const ONC_DSE_STOP_CYTOTOXIC_PAGE = {
     ],
 };
 export const INFO_PAGES = {
+    ...FIRST_TRIMESTER_LOSS_INFO_PAGES,
     ...RENAL_COLIC_INFO_PAGES,
     ...BELL_PALSY_INFO_PAGES,
     ...DRESS_SYNDROME_INFO_PAGES,

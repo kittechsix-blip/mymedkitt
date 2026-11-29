@@ -1,3 +1,4 @@
+import { FIRST_TRIMESTER_LOSS_ASSESSMENT_CALCULATOR } from '../data/first-trimester-loss-assessment.js';
 import { RENAL_COLIC_DISPOSITION_CALCULATOR } from '../data/renal-colic-disposition.js';
 import { BELL_PALSY_PROGNOSIS_CALCULATOR } from '../data/bell-palsy-prognosis.js';
 import { HEARING_FORK_CALCULATOR } from './hearing-fork.js';
@@ -46511,6 +46512,7 @@ const HS_COMORBIDITY_SCREEN_CALCULATOR: CalculatorDefinition = {
 };
 
 const CALCULATORS: Record<string, CalculatorDefinition> = {
+  'ft-loss-assessment': FIRST_TRIMESTER_LOSS_ASSESSMENT_CALCULATOR,
   'renal-colic-disposition': RENAL_COLIC_DISPOSITION_CALCULATOR,
   'bell-palsy-prognosis': BELL_PALSY_PROGNOSIS_CALCULATOR,
   'hearing-fork': HEARING_FORK_CALCULATOR,

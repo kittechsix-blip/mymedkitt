@@ -2675,8 +2675,8 @@ export const DEFAULT_CATEGORIES = [
                 title: 'First Trimester Emergencies',
                 subtitle: 'Assessment → Ectopic → Miscarriage → NVP/Hyperemesis → Nonobstetric → Disposition',
                 categoryId: 'ob-gyn',
-                version: '1.1',
-                nodeCount: 34,
+                version: '1.2',
+                nodeCount: 40,
                 entryNodeId: 'ft-start',
             },
             {
