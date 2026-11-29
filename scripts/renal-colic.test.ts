@@ -98,3 +98,12 @@ test('renal colic analgesia search does not lead to generic abdominal pain', asy
     assert.ok(first.doc.consultId === 'renal-colic' || first.doc.id.startsWith('renal-colic') || first.doc.id === 'ketorolac', query);
   }
 });
+
+
+test('modified consult citations are unique and renal analgesia cites NICE', async () => {
+ const { ABDOMINAL_PAIN_HUB_CITATIONS: refs, ABDOMINAL_PAIN_HUB_NODES: hub } = await import('../src/data/trees/abdominal-pain-hub.ts');
+ for (const list of [refs, citations]) assert.equal(new Set(list.map(c => c.num)).size, list.length);
+ const source = refs.find(c => /NICE NG118/.test(c.text));
+ assert.ok(source);
+ assert.ok(hub.some(n => n.body?.includes('#/info/renal-colic-pain') && n.body.includes('[' + source.num + ']')));
+});
