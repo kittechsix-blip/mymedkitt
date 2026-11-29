@@ -19,7 +19,7 @@ export const DVT_CITATIONS = [
     { num: 14, text: "Ortel TL, et al. ASH 2020 guidelines: treatment of DVT and PE. Blood Adv. 2020;4:4693–4738. Recommendations 5 and 10–11; retrievable filter when anticoagulation is contraindicated. https://pmc.ncbi.nlm.nih.gov/articles/PMC7556153/" },
     { num: 15, text: "NICE NG158. Venous thromboembolic diseases: diagnosis, management and thrombophilia testing. Recommendations 1.7.1–1.7.4: IVC filters and documented retrieval strategy. https://www.nice.org.uk/guidance/ng158/chapter/recommendations" },
     { num: 16, text: "Society for Vascular Surgery. Perioperative Management Guide: Venous Thromboembolic Disease. Phlegmasia, early thrombus removal and anticoagulation. https://vascular.org/pmg/vascular-conditions/venous-thromboembolic-disease" },
-    { num: 17, text: "Dell Medical School Vascular Surgery. Dell Seton ER DVT Algorithm, 2 pages: DVT diagnosis/management and mechanical thrombectomy without thrombolytics contraindications. Local institutional guidance supplied by Dr. Kitlowski, November 2026. https://dell-seton-ops.vercel.app/#/entry/dvt-algorithm" },
+    { num: 17, text: "Society of Interventional Radiology. Position Statement on the Endovascular Management of Acute Iliofemoral Deep Vein Thrombosis. J Vasc Interv Radiol. 2023. Endovascular thrombus removal in selected patients after individualized risk assessment. https://pubmed.ncbi.nlm.nih.gov/36375763/" },
     { num: 18, text: "Stevens SM, et al. Executive Summary: Antithrombotic Therapy for VTE Disease, Second Update of CHEST Guideline. Chest. 2021;160:2247–2259. Isolated distal DVT: serial imaging for 2 weeks versus anticoagulation according to symptoms and extension risk. https://doi.org/10.1016/j.chest.2021.07.056" },
     { num: 19, text: "Falanga A, et al. EHA Guidelines on Management of Antithrombotic Treatments in Thrombocytopenic Patients With Cancer. HemaSphere. 2022;6:e750. Cancer-specific framework, not a universal platelet cutoff. https://pmc.ncbi.nlm.nih.gov/articles/PMC9281983/" },
     { num: 20, text: "Cuker A, et al. ASH 2018 guidelines: heparin-induced thrombocytopenia. Blood Adv. 2018;2:3360\u20133392. https://pmc.ncbi.nlm.nih.gov/articles/PMC6258919/" },
@@ -390,7 +390,7 @@ export const DVT_NODES = [
         type: "question",
         module: 4,
         title: "Intervention: Mechanical Thrombectomy vs Thrombolysis",
-        body: "**Consult vascular surgery / interventional radiology for individualized selection.** Most proximal DVT is managed with anticoagulation alone. Assess symptoms, extent, timing, functional status, bleeding risk, expected benefit and patient goals.\n\n**Mechanical thrombectomy without thrombolytics:** the Dell Seton sheet lists inability to anticoagulate, severe uncorrectable coagulopathy/thrombocytopenia, inability to tolerate the procedure, and limited expected benefit as generally prohibitive factors. Lack of thrombolytic drug does not eliminate procedural bleeding or the need for a peri-/postprocedural anticoagulation plan.\n\n**Relative considerations, not automatic exclusions:** positioning/access limitations, recent surgery/trauma, HIT, renal dysfunction/contrast allergy, pregnancy, anemia, suspected infection/septic thrombus, follow-up limitations or device-material allergy. The specialist may modify access, imaging, anticoagulant or procedure.\n\n**Thrombolysis:** additional lytic-specific bleeding exclusions apply. Do not apply lytic criteria as though they were identical to mechanical-thrombectomy criteria.\n\n**If intervention is unsuitable but anticoagulation is safe, treat with anticoagulation.** If both are unsafe, use the filter/bleeding pathway. Limb threat overrides routine scheduling.",
+        body: "**Consult vascular surgery / interventional radiology for individualized selection.** Most proximal DVT is managed with anticoagulation alone. Assess symptoms, extent, timing, functional status, bleeding risk, expected benefit and patient goals.\n\n**Mechanical thrombectomy without thrombolytics:** assess whether anticoagulation can be administered, bleeding disorders corrected, and the procedure tolerated with a meaningful expected benefit. Inability to receive anticoagulation was an exclusion criterion in the CLOUT registry; such patients require individualized specialist assessment rather than extrapolation from registry outcomes. Lack of thrombolytic drug does not eliminate procedural bleeding or the need for a peri-/postprocedural anticoagulation plan.\n\n**Relative considerations, not automatic exclusions:** positioning/access limitations, recent surgery/trauma, HIT, renal dysfunction/contrast allergy, pregnancy, anemia, suspected infection/septic thrombus, follow-up limitations or device-material allergy. The specialist may modify access, imaging, anticoagulant or procedure.\n\n**Thrombolysis:** additional lytic-specific bleeding exclusions apply. Do not apply lytic criteria as though they were identical to mechanical-thrombectomy criteria.\n\n**If intervention is unsuitable but anticoagulation is safe, treat with anticoagulation.** If both are unsafe, use the filter/bleeding pathway. Limb threat overrides routine scheduling.",
         citation: [
             14,
             16,
@@ -398,8 +398,8 @@ export const DVT_NODES = [
         ],
         options: [
             {
-                label: "Dell Seton: eligible / eligibility uncertain",
-                next: "dvt-dell-seton"
+                label: "Potential intervention candidate: specialist assessment",
+                next: "dvt-specialist-assessment"
             },
             {
                 label: "No intervention; anticoagulation safe",
@@ -416,12 +416,12 @@ export const DVT_NODES = [
         ]
     },
     {
-        id: "dvt-dell-seton",
-        summary: "Local pathway: eligible extensive proximal DVT → USACS observation, CT venography abdomen/pelvis and vascular consultation. Limb threat bypasses routine observation.",
+        id: "dvt-specialist-assessment",
+        summary: "Selected symptomatic iliofemoral or iliocaval DVT warrants vascular/interventional assessment. Coordinate imaging and disposition according to severity and treatment needs.",
         type: "question",
         module: 4,
-        title: "Dell Seton: Local Vascular / Observation Routing",
-        body: "**Local institutional routing, not a universal admission rule.**\n\nThe supplied Dell Seton algorithm routes iliofemoral, iliocaval, or common femoral involvement with extensive femoropopliteal DVT to intervention-eligibility assessment. Eligible patients: **observation under USACS, CT venography abdomen/pelvis and vascular surgery consultation** to consider intervention.\n\nDiscuss relative contraindications with vascular surgery rather than automatically excluding treatment. Coordinate contrast/renal/positioning concerns and imaging with the team. **Do not delay emergency vascular consultation for limb threat while awaiting CTV or an observation bed.**\n\n**Anticoagulation is a separate safety decision.** The pathway here does not route “unable to anticoagulate” back to an anticoagulant order.\n\n[Original local infographic and PDF in Dell Seton Ops](https://dell-seton-ops.vercel.app/#/entry/dvt-algorithm)",
+        title: "Specialist Assessment and Disposition",
+        body: "**Request vascular surgery or interventional radiology assessment for selected patients with symptomatic iliofemoral or iliocaval DVT.** Most proximal DVT is treated with anticoagulation alone. Consider symptom severity, thrombus extent and duration, functional status, bleeding risk and patient preferences when assessing potential benefit from intervention.\n\n**Coordinate additional imaging with the treating specialist.** CT or MR venography may clarify iliac/IVC involvement or procedural anatomy when duplex is insufficient. Venography is not required for every proximal DVT.\n\n**Determine disposition from clinical needs.** Arrange observation or admission when urgent intervention, parenteral treatment, bleeding management or reliable monitoring is needed. Transfer if necessary expertise is unavailable. Stable patients appropriate for anticoagulation alone may be managed as outpatients when treatment access and follow-up are reliable.\n\n**Limb threat requires emergency vascular assessment.** Do not delay consultation while awaiting venography or an observation bed.\n\n**Assess anticoagulation safety independently.** If anticoagulation is contraindicated, use the contraindication pathway and establish a specialist management plan.",
         citation: [
             17,
             14,
@@ -659,8 +659,8 @@ export const DVT_NODES = [
         type: 'question',
         module: 3,
         title: 'Isolated Calf DVT',
-        body: "**Isolated distal DVT is confined below the popliteal vein.** Check for limb threat and PE symptoms first.\n\n**Severe symptoms or risk of extension:** consider anticoagulation if safe. Factors include extensive thrombus, proximity to proximal veins, active cancer, prior VTE, persistent immobility or lack of a reversible provoking factor.\n\n**No severe symptoms or extension-risk factors:** serial duplex surveillance is favored over routine anticoagulation. High bleeding risk also weighs toward surveillance.\n\n**Surveillance:** ultrasound about weekly for 2 weeks and sooner for worsening symptoms. Monitor for extension, not for a previously positive study to become “negative.”\n\nDell Seton’s local sheet specifies a repeat duplex at **7–10 days**; arrange the complete follow-up plan. If anticoagulation is contraindicated despite high extension risk, obtain a specialist plan and close surveillance. **No routine IVC filter for calf-only DVT.**",
-        citation: [18, 17],
+        body: "**Isolated distal DVT is confined below the popliteal vein.** Check for limb threat and PE symptoms first.\n\n**Severe symptoms or risk of extension:** consider anticoagulation if safe. Factors include extensive thrombus, proximity to proximal veins, active cancer, prior VTE, persistent immobility or lack of a reversible provoking factor.\n\n**No severe symptoms or extension-risk factors:** serial duplex surveillance is favored over routine anticoagulation. High bleeding risk also weighs toward surveillance.\n\n**Surveillance:** ultrasound about weekly for 2 weeks and sooner for worsening symptoms. Monitor for extension, not for a previously positive study to become “negative.”\n\nIf anticoagulation is contraindicated despite high extension risk, obtain a specialist plan and close surveillance. **No routine IVC filter for calf-only DVT.**",
+        citation: [18],
         options: [
             {
                 label: 'Anticoagulate',
@@ -680,8 +680,8 @@ export const DVT_NODES = [
         type: 'result',
         module: 3,
         title: 'Calf DVT: Serial Imaging Protocol',
-        body: "**Serial duplex about weekly for 2 weeks, and sooner for worsening symptoms.** Schedule follow-up before discharge.\n\n• No extension: continue surveillance; anticoagulation is not routinely needed.\n• Extension remaining distal: anticoagulation is generally suggested if safe; reassess symptoms, bleeding and extension risk.\n• Extension into popliteal or more proximal veins: therapeutic anticoagulation is recommended if safe. If contraindicated, urgently use the [proximal DVT filter/bleeding pathway](#/node/dvt-ivc).\n\n**If anticoagulation is currently unsafe:** obtain a specialist plan, address reversible bleeding risks and ensure imaging follow-up. No routine filter for calf-only disease.\n\nReturn immediately for dyspnea, chest pain, syncope, rapidly increasing swelling/pain, cyanosis or neurologic change. Unreliable follow-up needs an alternative supervised plan.\n\n**Local timing:** Dell Seton specifies repeat duplex at 7–10 days; ensure the full surveillance schedule is arranged.",
-        citation: [18, 17, 14],
+        body: "**Serial duplex about weekly for 2 weeks, and sooner for worsening symptoms.** Schedule follow-up before discharge.\n\n• No extension: continue surveillance; anticoagulation is not routinely needed.\n• Extension remaining distal: anticoagulation is generally suggested if safe; reassess symptoms, bleeding and extension risk.\n• Extension into popliteal or more proximal veins: therapeutic anticoagulation is recommended if safe. If contraindicated, urgently use the [proximal DVT filter/bleeding pathway](#/node/dvt-ivc).\n\n**If anticoagulation is currently unsafe:** obtain a specialist plan, address reversible bleeding risks and ensure imaging follow-up. No routine filter for calf-only disease.\n\nReturn immediately for dyspnea, chest pain, syncope, rapidly increasing swelling/pain, cyanosis or neurologic change. Unreliable follow-up needs an alternative supervised plan.",
+        citation: [18, 14],
         recommendation: "Weekly duplex for 2 weeks; reassess sooner if worsening. Escalate extension according to anatomy and anticoagulation safety.",
         confidence: 'recommended',
         summary: "Calf surveillance tracks extension; proximal extension plus unsafe anticoagulation needs urgent filter assessment.",
