@@ -2443,6 +2443,9 @@ export const TOOLBAR_CONFIGS = {
     // DVT
     // ---------------------------------------------------------------
     'dvt': [
+        { id: 'dvt-path', label: 'DVT Path', icon: '🧭', action: 'jump', target: 'dvt-confirmed-path', pinned: true },
+        { id: 'dvt-cant-ac', label: 'Can’t AC', icon: '🛑', action: 'jump', target: 'dvt-ac-contra', pinned: true },
+        { id: 'dvt-intervention', label: 'Intervention', icon: '🏥', action: 'jump', target: 'dvt-intervention', pinned: true },
         { id: 'wells-dvt', label: 'Wells', icon: '📋', action: 'calculator', target: 'wells-dvt' },
         { id: 'anticoag', label: 'Anticoag', icon: '💊', action: 'overlay', target: 'dvt-anticoag-tool' },
         { id: 'us-findings', label: 'US Guide', icon: '🔊', action: 'overlay', target: 'dvt-us-guide' },
