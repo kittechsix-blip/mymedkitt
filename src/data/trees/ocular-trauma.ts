@@ -478,7 +478,7 @@ export const OCULAR_TRAUMA_CITATIONS: Citation[] = [
     { num: 14, text: 'Bagheri A, Aletaha M, Saloor H, Yazdani S. The effect of subconjunctival bevacizumab on corneal neovascularization, opacity, and re-epithelialization in a chemical burn model. Cornea. 2011;30(10):1108-1115.' },
     { num: 15, text: 'Dua HS, King AJ, Joseph A. A new classification of ocular surface burns. Br J Ophthalmol. 2001;85(11):1379-1383.' },
     { num: 16, text: 'Wagoner MD. Chemical injuries of the eye: current concepts in pathophysiology and therapy. Surv Ophthalmol. 1997;41(4):275-313.' },
-    { num: 17, text: 'American Academy of Ophthalmology. Hyphema and Microhyphema Preferred Practice Pattern. AAO; 2022.' },
+    { num: 17, text: 'AAO EyeWiki. Hyphema. American Academy of Ophthalmology. https://eyewiki.aao.org/Hyphema' },
     { num: 18, text: 'Walton W, Von Hagen S, Grigorian R, Zarbin M. Management of traumatic hyphema. Surv Ophthalmol. 2002;47(4):297-334.' },
     { num: 19, text: 'Ballard SR, Enzenauer RW, O\'Donnell T, Fleming JC, Risk G, Waite AN. Emergency lateral canthotomy and cantholysis: a simple procedure to preserve vision from sight threatening orbital hemorrhage. J Spec Oper Med. 2009;9(3):26-32.' },
     { num: 20, text: 'EyeWiki. Orbital Compartment Syndrome. American Academy of Ophthalmology. Updated 2024.' },
