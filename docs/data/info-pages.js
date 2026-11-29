@@ -14518,34 +14518,45 @@ const DVT_ANTICOAG_TOOL = {
     ],
 };
 const DVT_US_GUIDE = {
-    id: 'dvt-us-guide',
-    title: 'DVT Ultrasound Interpretation',
-    subtitle: 'Compression ultrasound findings and management',
+    id: "dvt-us-guide",
+    title: "DVT Ultrasound: Coverage and Blind Spots",
+    subtitle: "Negative leg scan does not always exclude pelvic clot",
     sections: [
         {
-            heading: 'Technique',
-            body: '**Compression Ultrasonography (CUS)**\n\n• Compress vein with transducer every 1-2 cm\n• Normal: vein completely compresses (walls touch)\n• DVT: vein does NOT compress (thrombus visible)\n\n**Standard locations:** Common femoral → superficial femoral → popliteal',
+            heading: "Negative ultrasound: use the decision pathway",
+            body: "[Open negative-ultrasound triage](#/tree/dvt/node/dvt-negative-us)\n\nCheck whether the report describes limited bedside compression, formal proximal duplex or whole-leg duplex. Whole-leg adds calf veins; it does not guarantee pelvic/iliac or IVC visualization."
         },
         {
-            heading: 'Positive: Proximal DVT',
-            body: '**Definition:** Popliteal vein or above (femoral, iliac)\n\n**Risk:** 40-50% have subclinical PE\n\n**Management:**\n• ALL proximal DVTs require anticoagulation\n• Minimum 3 months duration\n• Consider catheter-directed thrombolysis for iliofemoral DVT with:\n  - Onset <14 days\n  - Good functional status\n  - Low bleeding risk',
+            heading: "Do not miss an unexamined pelvic segment",
+            body: "Marked unexplained whole-leg or thigh swelling, pelvic/buttock/back/flank symptoms, or abnormal common-femoral Doppler flow can suggest iliac/IVC obstruction. It may be unilateral. Bilateral edema is nonspecific. Confirm what was visualized.\n\n[Pelvic clot clues](#/tree/dvt/node/dvt-pelvic-clues) · [CT / MR order guidance](#/tree/dvt/node/dvt-advanced-imaging)"
         },
         {
-            heading: 'Positive: Isolated Calf DVT',
-            body: '**Definition:** DVT limited to tibial, peroneal, or muscular veins\n\n**Natural history:** 15-25% propagate to proximal within 2 weeks\n\n**Options:**\n1. **Anticoagulate** — severe symptoms, high extension risk\n2. **Serial imaging** — repeat US at 1 week, then 2 weeks\n   - If propagates → anticoagulate',
+            heading: "What ultrasound detects",
+            body: "The femoral vein is a deep vein; avoid the misleading term “superficial femoral vein.” Noncompressibility is the key sign of DVT; visible thrombus is not required. Flat/continuous or asymmetric common-femoral flow may reflect upstream thrombus, scarring or external compression. It is not diagnostic on its own."
         },
         {
-            heading: 'Negative with High Probability',
-            body: '**Wells ≥2 + Negative US:**\n• 5-7% still have DVT on repeat\n• Recommend repeat US in 5-7 days\n• Or whole-leg US\n• Consider CT/MR venography if iliac DVT suspected',
+            heading: "Repeat duplex versus pelvic imaging",
+            body: "No pelvic concern: use pretest probability and scan scope to decide whether the negative examination completes the workup or repeat duplex is required in about 1 week. Specific iliocaval concern: obtain targeted pelvic venous imaging rather than repeating the same limited leg scan.\n\n[Follow-up after negative scan](#/tree/dvt/node/dvt-negative-standard) · [D-dimer role](#/tree/dvt/node/dvt-ddimer)"
         },
         {
-            heading: 'Iliac Vein DVT',
-            body: '**May be missed on standard CUS**\n\nConsider CT or MR venography if:\n• Bilateral leg swelling\n• Abdominal/back pain\n• Pregnancy (iliac compression)\n• Pelvic mass\n• Left leg DVT in young woman (May-Thurner)',
-        },
+            heading: "Positive study: preserve safety",
+            body: "Proximal DVT usually requires therapeutic anticoagulation unless contraindicated. Calf-only DVT permits selected surveillance. Limb threat requires emergency vascular assessment.\n\n[DVT treatment pathway](#/tree/dvt/node/dvt-confirmed-path) · [Anticoagulation contraindications](#/tree/dvt/node/dvt-ac-contra)"
+        }
     ],
     citations: [
-        { num: 1, text: 'UpToDate. DVT Diagnosis. 2024.' },
-    ],
+        {
+            num: 1,
+            text: "Needleman L, et al. Society of Radiologists in Ultrasound consensus. Circulation. 2018;137:1505–1515. https://doi.org/10.1161/CIRCULATIONAHA.117.030687"
+        },
+        {
+            num: 2,
+            text: "Lim W, et al. ASH 2018: VTE diagnosis. https://pmc.ncbi.nlm.nih.gov/articles/PMC6258916/"
+        },
+        {
+            num: 3,
+            text: "Bates SM, et al. CHEST 2012: DVT diagnosis. https://doi.org/10.1378/chest.11-2299"
+        }
+    ]
 };
 const DVT_SPECIAL_POPULATIONS = {
     id: 'dvt-special-populations',

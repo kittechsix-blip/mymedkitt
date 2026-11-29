@@ -24,8 +24,15 @@ export const DVT_CITATIONS = [
     { num: 19, text: "Falanga A, et al. EHA Guidelines on Management of Antithrombotic Treatments in Thrombocytopenic Patients With Cancer. HemaSphere. 2022;6:e750. Cancer-specific framework, not a universal platelet cutoff. https://pmc.ncbi.nlm.nih.gov/articles/PMC9281983/" },
     { num: 20, text: "Cuker A, et al. ASH 2018 guidelines: heparin-induced thrombocytopenia. Blood Adv. 2018;2:3360\u20133392. https://pmc.ncbi.nlm.nih.gov/articles/PMC6258919/" },
     { num: 21, text: "Dexter DJ, et al. Safety and Effectiveness of Mechanical Thrombectomy From the Fully Enrolled Multicenter, Prospective CLOUT Registry. JSCAI. 2023. Inability to receive anticoagulation was an exclusion criterion. https://pmc.ncbi.nlm.nih.gov/articles/PMC11308834/" },
+    { num: 22, text: "Lim W, et al. ASH 2018 guidelines: diagnosis of venous thromboembolism. Recommendations 5–7: D-dimer, proximal/whole-leg ultrasound and serial imaging. https://pmc.ncbi.nlm.nih.gov/articles/PMC6258916/" },
+    { num: 23, text: "Bates SM, et al. Diagnosis of DVT: CHEST 9th edition guideline. Chest. 2012;141:e351S–e418S. Extensive unexplained swelling after negative ultrasound: image iliac veins; pregnancy/iliac recommendations. https://doi.org/10.1378/chest.11-2299" },
+    { num: 24, text: "Needleman L, et al. Ultrasound for Lower Extremity Deep Venous Thrombosis: Society of Radiologists in Ultrasound Consensus Conference. Circulation. 2018;137:1505–1515. Table 2: iliocaval imaging versus serial duplex. https://doi.org/10.1161/CIRCULATIONAHA.117.030687" },
+    { num: 25, text: "Bates SM, et al. ASH 2018 guidelines: VTE in pregnancy. Recommendation 31: additional investigation after negative ultrasound with iliac imaging. https://pmc.ncbi.nlm.nih.gov/articles/PMC6258928/" },
+    { num: 26, text: "American College of Radiology. ACR Appropriateness Criteria: Suspected Lower Extremity DVT. Duplex first; selected CT/MR venography for pelvic/thigh evaluation. https://acsearch.acr.org/docs/69416/Narrative/" },
+    { num: 27, text: 'Le Gal G, et al. Age-Adjusted D-Dimer Cutoff Levels to Rule Out Deep Vein Thrombosis: ADJUST-DVT. JAMA. 2026;335:416–424. Prospective ED outpatient management study in non-high/unlikely probability. https://doi.org/10.1001/jama.2025.21561' },
 ];
 export const DVT_CRITICAL_ACTIONS = [
+    { text: "Negative leg ultrasound + unexplained whole-leg swelling: assess pelvic/iliac veins", nodeId: "dvt-pelvic-clues" },
     { text: "Confirmed DVT: limb threat → anticoagulation safety → anatomy-specific treatment", nodeId: "dvt-confirmed-path" },
     { text: "If anticoagulation AND intervention are unsafe, assess filter feasibility and a monitored specialist plan", nodeId: "dvt-no-options" },
     { text: 'Use Wells score + D-dimer to guide imaging - DO NOT image everyone', nodeId: 'dvt-wells' },
@@ -44,6 +51,209 @@ export const DVT_MODULE_LABELS = [
     'Duration & Disposition',
 ];
 export const DVT_NODES = [
+    {
+        id: "dvt-pregnancy-serial",
+        type: "result",
+        module: 3,
+        title: "Pregnancy: Arrange Additional Imaging",
+        summary: "A single negative study may be insufficient. Arrange additional ultrasound or MR investigation with radiology/obstetrics and document the follow-up owner.",
+        body: "ASH recommends additional testing when pregnancy-associated DVT remains suspected after initial negative ultrasound with iliac imaging. CHEST describes serial proximal ultrasound on days 3 and 7 after the initial scan when that strategy is selected.\n\nThis is not a substitute for dedicated iliac imaging when pelvic clot is suspected. New or worsening symptoms require earlier reassessment. If testing is delayed, individualize interim therapeutic anticoagulation with the obstetric/specialist team after assessing bleeding risk.\n\n[Pelvic/iliac imaging](#/node/dvt-mr-order)",
+        citation: [
+            23,
+            25
+        ],
+        recommendation: "Document additional imaging, timing and responsible clinician. Suspected iliac clot needs imaging of that territory.",
+        confidence: "recommended"
+    },
+    {
+        id: "dvt-pelvic-clues",
+        type: "question",
+        module: 3,
+        title: "Think Above the Groin: Pelvic / Iliocaval Clues",
+        summary: "Unexplained whole-leg swelling, thigh-predominant swelling, or abnormal common-femoral flow despite negative leg duplex: assess the pelvic veins.",
+        body: "**Clinical clues that increase concern**\n• Marked unexplained swelling of the **entire leg**, often extending into the thigh/groin. Isolated iliac disease is often unilateral; bilateral swelling is not required.\n• Whole-leg swelling with buttock, flank, back or pelvic pain, especially during pregnancy. Pain alone is nonspecific.\n• Marked bilateral swelling can suggest IVC obstruction, but systemic causes remain common.\n• Pelvic cancer/mass or prior pelvic procedures can raise concern for compression or central obstruction. Left-sided disease may involve iliac compression (May-Thurner anatomy), but anatomy alone does not prove acute thrombosis.\n\n**Ask the sonographer/radiologist:** were the iliac veins and IVC actually assessed? A flat/continuous or asymmetric common-femoral venous waveform can suggest obstruction upstream from thrombus, scarring or external compression. It is a clue, not proof; normal waveforms do not independently exclude pelvic clot.\n\n**Teaching example:** a swollen whole left leg with negative femoropopliteal compression and iliac veins not visualized needs assessment of the missing territory. Repeating the same limited leg scan next week may not answer the question.\n\nThese clues guide clinical suspicion; they are not a validated score. If the pattern is convincing, obtain targeted iliocaval imaging during the current evaluation rather than defaulting to routine repeat leg ultrasound.",
+        citation: [
+            23,
+            24,
+            25
+        ],
+        options: [
+            {
+                label: "Pelvic/iliocaval concern: CT / MR / targeted duplex",
+                next: "dvt-advanced-imaging"
+            },
+            {
+                label: "Pregnant: dedicated imaging pathway",
+                next: "dvt-pregnancy-imaging"
+            },
+            {
+                label: "No pelvic clues: standard negative-US pathway",
+                next: "dvt-negative-standard"
+            },
+            {
+                label: "Cyanotic, tense, neurologic or perfusion change",
+                next: "dvt-high-risk"
+            }
+        ]
+    },
+    {
+        id: "dvt-negative-standard",
+        type: "question",
+        module: 3,
+        title: "No Pelvic Clues: Match Follow-Up to the Study",
+        summary: "Proximal-only negative scans may need repeat imaging. A complete negative whole-leg study can end testing in appropriate low/intermediate-risk patients.",
+        body: "**First ensure there is no limb threat, pelvic/iliac concern, pregnancy-specific issue or technically inadequate examination.**\n\n• Negative proximal ultrasound with positive D-dimer or persistent likely/high suspicion: repeat proximal duplex in about 1 week, or obtain whole-leg duplex as appropriate.\n• Negative whole-leg ultrasound in low/intermediate probability: no routine further imaging is needed if technically adequate and the clinical picture fits.\n• High probability/persistent unexplained symptoms despite negative whole-leg study: ASH recommends serial ultrasound if no alternative diagnosis is identified. Reconsider pelvic imaging when the symptom pattern points there.\n• Low probability with adequate negative proximal imaging, or an appropriate negative proximal-US plus negative highly sensitive D-dimer strategy: follow the validated local exclusion pathway.\n\nA negative scan cannot be interpreted without knowing its scope. New/worsening findings require reassessment sooner.",
+        citation: [
+            15,
+            22,
+            24
+        ],
+        options: [
+            {
+                label: "Repeat / whole-leg ultrasound indicated",
+                next: "dvt-repeat-imaging"
+            },
+            {
+                label: "Appropriate rule-out strategy complete",
+                next: "dvt-negative-complete"
+            },
+            {
+                label: "Study limited or coverage uncertain",
+                next: "dvt-incomplete-us"
+            },
+            {
+                label: "Reconsider pelvic/iliac clues",
+                next: "dvt-pelvic-clues"
+            }
+        ]
+    },
+    {
+        id: "dvt-negative-complete",
+        type: "result",
+        module: 3,
+        title: "DVT Evaluation Complete: Safety Net",
+        summary: "Only close the workup when study quality, coverage and clinical probability support exclusion.",
+        body: "Document the study performed and why no additional testing is needed. Evaluate other causes of symptoms and give follow-up and return precautions.\n\nPersistent unexplained whole-leg swelling, worsening pain, cyanosis or neurologic/perfusion changes reopen the assessment. Dyspnea, chest pain or syncope require urgent PE evaluation. A negative leg study does not exclude PE.\n\n[Reassess pelvic clues](#/node/dvt-pelvic-clues)",
+        citation: [
+            22,
+            24
+        ],
+        recommendation: "No DVT-directed anticoagulation when the diagnostic strategy excludes DVT. Investigate alternative causes and reassess worsening symptoms.",
+        confidence: "recommended"
+    },
+    {
+        id: "dvt-incomplete-us",
+        type: "question",
+        module: 3,
+        title: "Limited Scan Is Not a Negative Complete Study",
+        summary: "Obtain an adequate diagnostic examination. If the missing territory is pelvic/iliac, select targeted imaging rather than merely repeating a limited leg scan.",
+        body: "Discuss the missing segments and technical limitations with vascular ultrasound/radiology. Obtain formal complete duplex promptly when the initial examination was limited bedside compression or technically inadequate.\n\nIf iliac/IVC segments cannot be assessed and there are specific clinical clues, use targeted iliocaval duplex, CT venography or MR imaging. If timely diagnostic testing is unavailable, establish a supervised plan and assess bleeding risk before any interim therapeutic anticoagulation. Do not default to prophylactic dosing as DVT treatment.",
+        citation: [
+            15,
+            23,
+            24
+        ],
+        options: [
+            {
+                label: "Pelvic territory missing + clinical clues",
+                next: "dvt-advanced-imaging"
+            },
+            {
+                label: "Formal diagnostic ultrasound",
+                next: "dvt-imaging"
+            }
+        ]
+    },
+    {
+        id: "dvt-ct-order",
+        type: "info",
+        module: 3,
+        title: "CT Venogram: State the Missing Territory",
+        summary: "Discuss CT venography of the abdomen/pelvis with IV contrast, including the iliac veins and IVC. Radiology determines venous timing and coverage.",
+        body: "**Suggested clinical question for the order:**\n“Concern for iliac/iliocaval DVT or venous outflow obstruction. Negative lower-extremity duplex; iliac/IVC veins not adequately visualized. Persistent [side] whole-leg/thigh swelling ± pelvic symptoms. Please evaluate iliac veins and IVC for thrombus and external compression using an appropriate venous-phase protocol.”\n\nInclude side, symptom duration, ultrasound findings/coverage and relevant pregnancy, renal or contrast-reaction history. Coordinate additional leg coverage with radiology when needed. A routine CT abdomen/pelvis or arterial CTA is not automatically equivalent to a diagnostic venogram.\n\nCT can delineate thrombus extent and a compressing pelvic process. Discuss AKI/renal impairment and prior severe iodinated-contrast reactions rather than applying a universal exclusion threshold. If CT is unsuitable, consider targeted ultrasound or MR imaging.\n\nIf limb viability is threatened, call vascular/IR immediately; the order must not delay consultation or transfer.",
+        citation: [
+            23,
+            24,
+            26
+        ],
+        next: "dvt-venogram-result"
+    },
+    {
+        id: "dvt-mr-order",
+        type: "info",
+        module: 3,
+        title: "MR Venography: Specify Contrast and Coverage",
+        summary: "Request pelvic/iliocaval venous evaluation with radiology. Noncontrast MR techniques may be appropriate, especially in pregnancy.",
+        body: "MR venography or direct thrombus MRI can evaluate a suspected clot outside ultrasound coverage. Tell radiology the territory and clinical concern; check availability, implants and patient tolerance.\n\n**Noncontrast MRI and contrast-enhanced MRV are not interchangeable orders.** Ask whether the locally available noncontrast technique will answer the question. If gadolinium is contemplated, assess pregnancy and renal risks with radiology. Avoid routine gadolinium in pregnancy.\n\nIf the preferred study is unavailable, arrange an alternative adequate examination or transfer based on urgency. Do not wait for MR in a threatened limb.\n\n[Pregnancy-specific next steps](#/node/dvt-pregnancy-imaging)",
+        citation: [
+            23,
+            24,
+            25,
+            26
+        ],
+        next: "dvt-venogram-result"
+    },
+    {
+        id: "dvt-pregnancy-imaging",
+        type: "question",
+        module: 3,
+        title: "Pregnancy: Negative Ultrasound Is Not Always the End",
+        summary: "Persistent suspicion after negative ultrasound warrants additional investigation. Whole-leg swelling with buttock/flank/back pain raises concern for iliac DVT.",
+        body: "Confirm that iliac veins were assessed. If the iliac system is inadequately visualized and the clinical pattern suggests isolated iliac DVT, obtain dedicated iliac Doppler or suitable noncontrast MR imaging. Simply repeating femoropopliteal compression does not evaluate the missing pelvic territory.\n\nEven following negative ultrasound with iliac imaging, ASH suggests additional investigation, such as serial compression ultrasound or MR venography, when DVT is still suspected. Arrange radiology/obstetric input and a reliable follow-up plan.\n\nDo not apply the standard nonpregnant Wells/D-dimer rule-out pathway alone. Pregnancy-associated D-dimer elevation reduces specificity, and a negative result alone is not adequate reassurance in this setting.",
+        citation: [
+            23,
+            25
+        ],
+        options: [
+            {
+                label: "Iliac/pelvic concern: MR or dedicated imaging",
+                next: "dvt-mr-order"
+            },
+            {
+                label: "No pelvic concern: specialist serial-US plan",
+                next: "dvt-pregnancy-serial"
+            },
+            {
+                label: "Clot confirmed",
+                next: "dvt-confirmed-path"
+            },
+            {
+                label: "Threatened limb",
+                next: "dvt-high-risk"
+            }
+        ]
+    },
+    {
+        id: "dvt-venogram-result",
+        type: "question",
+        module: 3,
+        title: "Pelvic Imaging: Act on the Result",
+        summary: "Do not jump from “CT/MR ordered” straight to anticoagulation. Confirm the finding and preserve the safety assessment.",
+        body: "**Clot confirmed:** assess limb viability, anticoagulation safety and need for vascular/IR review.\n\n**Compression without acute clot:** does not automatically require anticoagulation; correlate symptoms and arrange appropriate vascular or specialty review.\n\n**Nondiagnostic or discordant negative study:** discuss image quality and the missing territory with radiology. Decide on alternative imaging or specialist review; do not close the case because a study was attempted.\n\n**Adequate negative study with a reassuring reassessment:** evaluate alternative causes and safety-net.",
+        citation: [
+            14,
+            22,
+            24
+        ],
+        options: [
+            {
+                label: "Acute proximal clot confirmed",
+                next: "dvt-ac-safety"
+            },
+            {
+                label: "Threatened limb",
+                next: "dvt-high-risk"
+            },
+            {
+                label: "Negative / compression only: reassess and plan",
+                next: "dvt-negative-complete"
+            },
+            {
+                label: "Nondiagnostic / still strongly suspicious",
+                next: "dvt-advanced-imaging"
+            }
+        ]
+    },
     {
         id: "dvt-calf-ac-safety",
         summary: "Treat calf DVT only after checking anticoagulation safety. If unsafe, arrange specialist assessment and serial ultrasound; no routine IVC filter.",
@@ -330,69 +540,87 @@ export const DVT_NODES = [
     // MODULE 2: D-DIMER & IMAGING
     // =====================================================================
     {
-        id: 'dvt-ddimer',
-        type: 'question',
+        id: "dvt-ddimer",
+        type: "question",
         module: 2,
-        title: 'D-dimer Interpretation',
-        body: '**Standard D-dimer Cutoff:** 500 µg/L (or 0.5 µg/mL FEU)\n\n**Age-Adjusted D-dimer (patients >50 years):**\nCutoff = Age × 10 µg/L\n• Example: 75-year-old → cutoff 750 µg/L\n• Increases specificity without losing sensitivity\n• Reduces unnecessary imaging by 5-8%\n\n**D-dimer Sensitivity:** ~95-97%\n**D-dimer Specificity:** ~40-50%\n\n**False Positives:**\n• Pregnancy, postpartum\n• Active cancer\n• Recent surgery/trauma\n• Infection, sepsis\n• Advanced age\n• Liver disease\n• Hospitalization\n\n**Key Point:** D-dimer is used to RULE OUT, not rule in. A positive D-dimer requires imaging.',
-        citation: [3, 4],
+        title: "D-dimer: Useful Rule-Out, Not a Clot Locator",
+        summary: "Use a highly sensitive D-dimer in a validated low-probability pathway. A positive result does not diagnose DVT or automatically justify CT.",
+        body: "**Before imaging:** low/unlikely probability plus a negative highly sensitive assay can exclude DVT in the appropriate nonpregnant outpatient pathway. Likely/high probability starts with imaging.\n\n**After negative proximal ultrasound:** D-dimer can guide the standard pathway. Negative proximal ultrasound plus negative highly sensitive D-dimer can end testing when the complete clinical picture fits the validated pathway. Positive D-dimer generally calls for repeat proximal ultrasound or whole-leg duplex, not automatic CT.\n\n**Specific pelvic concern:** an unvisualized iliac/IVC territory with convincing symptoms is not resolved by casually applying the standard rule-out pathway. Do not delay targeted imaging just to obtain a D-dimer. CHEST specifically recommends iliac imaging for extensive unexplained swelling after negative ultrasound when D-dimer is positive or not obtained.\n\n**Limitations:** positive results are common in pregnancy, cancer, infection, hospitalization and after surgery. A positive result cannot identify clot location. Anticoagulation already started and other suboptimal testing conditions limit rule-out reliability. Do not use the usual Wells/D-dimer pathway alone to exclude pregnancy-associated DVT.\n\n[Assay units and age adjustment](#/node/dvt-age-adjusted)",
+        citation: [
+            15,
+            22,
+            23,
+            25
+        ],
         options: [
             {
-                label: 'D-dimer NEGATIVE',
-                description: 'Below age-adjusted cutoff',
-                next: 'dvt-ddimer-negative',
+                label: "Low/unlikely probability + negative valid assay",
+                next: "dvt-ddimer-negative"
             },
             {
-                label: 'D-dimer POSITIVE',
-                description: 'Above cutoff - proceed to imaging',
-                next: 'dvt-imaging',
+                label: "Positive assay / likely DVT: ultrasound",
+                next: "dvt-imaging"
             },
             {
-                label: 'Patient >50 years',
-                description: 'Use age-adjusted cutoff',
-                next: 'dvt-age-adjusted',
+                label: "Ultrasound already negative",
+                next: "dvt-negative-us"
             },
+            {
+                label: "Specific pelvic/iliac concern",
+                next: "dvt-pelvic-clues"
+            }
+        ]
+    },
+    {
+        id: "dvt-age-adjusted",
+        type: "info",
+        module: 2,
+        title: "D-dimer: Check the Assay and Units",
+        summary: "For patients older than 50, consider an age-adjusted threshold in an appropriate rule-out pathway. Confirm FEU versus DDU with your laboratory.",
+        body: "NICE recommends considering age-adjusted D-dimer thresholds above age 50. For assays using a standard threshold of **500 µg/L FEU**, the commonly used age-adjusted threshold is **age × 10 µg/L FEU**. Example: age 70 → 700 µg/L FEU.\n\n500 µg/L FEU = 500 ng/mL FEU = 0.5 mg/L FEU. Do not apply the FEU formula unchanged to a DDU assay; use the laboratory-validated cutoff.\n\nUse only within an appropriate diagnostic pathway. Age adjustment does not convert a high-suspicion or incompletely imaged patient into a rule-out. The 2026 ADJUST-DVT prospective management study supports age adjustment in ED outpatients with non-high/unlikely clinical probability. This does not validate ruling out a suspected unexamined pelvic clot using D-dimer alone.",
+        citation: [
+            15,
+            22,
+            27
         ],
-        summary: 'Age-adjusted D-dimer = age × 10 µg/L for patients >50 - increases specificity',
+        next: "dvt-ddimer"
     },
     {
-        id: 'dvt-age-adjusted',
-        type: 'info',
+        id: "dvt-ddimer-negative",
+        type: "result",
         module: 2,
-        title: 'Age-Adjusted D-dimer',
-        body: '**ADJUST-VTE Study (2014):**\n\nAge-adjusted cutoff safely excludes VTE in older patients:\n\n| Age | Standard Cutoff | Age-Adjusted Cutoff |\n|-----|-----------------|---------------------|\n| 50 | 500 µg/L | 500 µg/L |\n| 60 | 500 µg/L | 600 µg/L |\n| 70 | 500 µg/L | 700 µg/L |\n| 80 | 500 µg/L | 800 µg/L |\n| 90 | 500 µg/L | 900 µg/L |\n\n**Formula:** Cutoff = Age × 10 µg/L (for age >50)\n\n**Impact:**\n• Increases proportion of patients in whom DVT excluded from 6.4% to 11.6%\n• 3-month VTE rate in excluded patients: 0.3% (acceptably low)\n• Reduces unnecessary imaging by ~30% in elderly\n\n**Apply ONLY when Wells score indicates DVT Unlikely.**',
-        citation: [4],
-        next: 'dvt-ddimer',
-        summary: 'Age-adjusted D-dimer reduces imaging by 30% in elderly with no increase in missed DVT',
+        title: "Negative D-dimer in an Appropriate Rule-Out Pathway",
+        summary: "Low/unlikely probability plus a valid negative highly sensitive D-dimer can exclude DVT. This result does not apply to every patient with a negative blood test.",
+        body: "Confirm a validated low/unlikely-probability pathway, suitable assay/cutoff and no special population or discordant findings requiring another pathway. No DVT-directed anticoagulation or imaging is required when the rule-out strategy is satisfied.\n\n**Do not use this result for high clinical suspicion, a nondiagnostic scan, or unresolved pelvic/iliac concern.** Use [negative-ultrasound triage](#/node/dvt-negative-us) when imaging has already been performed. Pregnancy requires its own assessment.\n\nEvaluate alternative causes of swelling. Reassess persistent symptoms; return urgently for worsening leg symptoms, chest pain, dyspnea or syncope.",
+        citation: [
+            15,
+            22,
+            23
+        ],
+        recommendation: "No DVT-directed treatment when a validated rule-out pathway is satisfied. Reassess discordant or worsening symptoms.",
+        confidence: "recommended"
     },
     {
-        id: 'dvt-ddimer-negative',
-        type: 'result',
+        id: "dvt-imaging",
+        type: "info",
         module: 2,
-        title: 'Negative D-dimer: DVT Excluded',
-        body: '**DVT Safely Excluded:**\n\nWith DVT Unlikely (Wells ≤1) + Negative D-dimer:\n• 3-month VTE rate: <0.5%\n• No imaging required\n• No anticoagulation\n\n**When to reconsider:**\n• Symptoms persist >7 days\n• New or worsening symptoms\n• High clinical suspicion despite negative D-dimer\n\n**Discharge instructions:**\n• Return if leg swelling worsens\n• Return if shortness of breath develops\n• Return if chest pain occurs\n• Follow up with PCP in 1-2 weeks\n\n**Alternative diagnoses to consider:**\n• Cellulitis\n• Baker\'s cyst rupture\n• Muscle strain/hematoma\n• Chronic venous insufficiency\n• Lymphedema',
-        citation: [3],
-        recommendation: 'DVT excluded with Wells ≤1 + negative D-dimer. No imaging or treatment needed. Discharge with return precautions.',
-        confidence: 'recommended',
-        summary: 'Wells unlikely + negative D-dimer = <0.5% 3-month VTE risk - safe to discharge',
-    },
-    {
-        id: 'dvt-imaging',
-        type: 'info',
-        module: 2,
-        title: 'Compression Ultrasound',
-        body: '**Gold Standard: Compression Ultrasonography (CUS)**\n\n**Technique:**\n• Compress vein with transducer\n• Normal: vein completely compresses\n• DVT: vein does not compress (thrombus visible)\n\n**Types:**\n• **Proximal CUS:** Popliteal fossa to common femoral\n  - Sensitivity ~94%, Specificity ~94%\n• **Whole-leg CUS:** Includes calf veins\n  - Higher sensitivity for isolated calf DVT\n  - More false positives\n\n**Interpretation:**\n• **Positive:** Non-compressible vein = DVT\n• **Negative:** Consider repeat in 5-7 days if high suspicion\n• **Indeterminate:** Repeat or alternative imaging\n\n**Alternative Imaging:**\n• CT venography (if PE workup concurrent)\n• MR venography (pelvic/iliac veins)\n• Venography (rarely needed now)',
-        citation: [12, 13],
-        next: 'dvt-us-result',
-        summary: 'Compression ultrasound is gold standard - non-compressible vein = DVT',
+        title: "Ultrasound: Know Which Veins Were Examined",
+        summary: "Compression ultrasonography (CUS) with duplex assessment is first-line. A negative leg scan may leave the iliac veins and IVC unassessed.",
+        body: "**Proximal DVT** means popliteal vein or above, including femoral and iliac veins. The important ultrasound blind spot is **pelvic/iliac or iliocaval disease**, not every proximal clot.\n\n**Read the report:**\n• Was this limited bedside compression, formal proximal duplex, or whole-leg duplex?\n• Were all required segments adequately assessed?\n• Were iliac veins/IVC visualized if symptoms suggest central obstruction?\n• Are common-femoral Doppler waveforms abnormal or asymmetric?\n\nNoncompressibility is the key ultrasound sign of DVT; visible thrombus is not required. Complete duplex examines compressibility and flow. Whole-leg imaging adds calf veins but does not guarantee pelvic visualization.\n\n[Pelvic clues after negative ultrasound](#/node/dvt-pelvic-clues) · [CT / MR venography](#/node/dvt-advanced-imaging)",
+        citation: [
+            22,
+            23,
+            24
+        ],
+        next: "dvt-us-result"
     },
     {
         id: 'dvt-us-result',
         type: 'question',
         module: 2,
         title: 'Ultrasound Results',
-        body: '**Based on compression ultrasound findings:**\n\n**Positive for DVT:**\n• Proceed to treatment selection\n• Determine proximal vs distal location\n• Assess for iliofemoral involvement\n\n**Negative:**\n• If low/moderate probability: DVT excluded\n• If high probability: consider repeat US in 5-7 days\n\n**Note on Calf DVT (isolated distal):**\n• 15-25% propagate to proximal veins\n• Treatment controversial\n• Options: anticoagulation vs serial imaging',
-        citation: [12],
+        body: "A positive study requires location-specific management and an anticoagulation safety check. A negative study requires review of scan coverage, pretest probability and pelvic/iliac clues. A limited or nondiagnostic study is not a complete rule-out.",
+        citation: [22, 23, 24],
         options: [
             {
                 label: 'Positive: Proximal DVT',
@@ -406,7 +634,7 @@ export const DVT_NODES = [
                 next: 'dvt-calf',
             },
             {
-                label: 'Negative Ultrasound',
+                label: 'Negative / limited Ultrasound',
                 description: 'No DVT identified',
                 next: 'dvt-negative-us',
             },
@@ -459,51 +687,87 @@ export const DVT_NODES = [
         summary: "Calf surveillance tracks extension; proximal extension plus unsafe anticoagulation needs urgent filter assessment.",
     },
     {
-        id: 'dvt-negative-us',
-        type: 'question',
+        id: "dvt-negative-us",
+        type: "question",
         module: 3,
-        title: 'Negative Ultrasound',
-        body: '**When to consider DVT still possible after negative US:**\n\n**High clinical probability (Wells ≥2) + negative US:**\n• 5-7% still have DVT on repeat imaging\n• Recommend repeat US in 5-7 days\n• Consider D-dimer if not done\n• Alternative: whole-leg US or CT/MR venography\n\n**Low/moderate probability + negative US:**\n• DVT safely excluded\n• No repeat imaging needed\n• 3-month VTE rate <1%\n\n**Iliac vein DVT:**\n• May be missed on standard CUS\n• Consider CT or MR venography if:\n  - Bilateral leg swelling\n  - Abdominal/back pain\n  - Pregnancy (iliac compression)\n  - Pelvic mass/malignancy',
-        citation: [12, 13],
+        title: "Negative Ultrasound: What Might It Have Missed?",
+        summary: "A negative leg study does not automatically exclude pelvic/iliac DVT. First check symptoms, scan coverage and study quality.",
+        body: "**Check the report, not just “negative.”**\n• Limited bedside/two-point scan: not equivalent to a complete diagnostic duplex.\n• Proximal duplex: assesses leg veins above the calf, but may not visualize the pelvic iliac veins.\n• Whole-leg duplex: includes calf veins; “whole-leg” does not guarantee pelvic/IVC assessment.\n\n**Do not wait for repeat leg ultrasound if there is a specific concern for iliocaval obstruction.** Look for [pelvic clot clues](#/node/dvt-pelvic-clues). Severe pain, cyanosis, tense swelling or neurovascular changes require [emergency limb assessment](#/node/dvt-high-risk).\n\nPregnancy with persistent concern requires additional investigation after an initial negative study. A technically limited scan is not a rule-out.",
+        citation: [
+            22,
+            23,
+            24,
+            25
+        ],
         options: [
             {
-                label: 'Low/Moderate probability',
-                description: 'DVT excluded - discharge',
-                next: 'dvt-ddimer-negative',
+                label: "Limb threat / rapidly deteriorating leg",
+                next: "dvt-high-risk"
             },
             {
-                label: 'High probability (Wells ≥2)',
-                description: 'Consider repeat US or further imaging',
-                next: 'dvt-repeat-imaging',
+                label: "Whole-leg swelling or pelvic/iliac clues",
+                next: "dvt-pelvic-clues"
             },
             {
-                label: 'Suspect iliac vein DVT',
-                description: 'Consider CT/MR venography',
-                next: 'dvt-advanced-imaging',
+                label: "Limited / nondiagnostic study",
+                next: "dvt-incomplete-us"
             },
+            {
+                label: "No pelvic clues: interpret negative study",
+                next: "dvt-negative-standard"
+            },
+            {
+                label: "Pregnant with persistent suspicion",
+                next: "dvt-pregnancy-imaging"
+            }
+        ]
+    },
+    {
+        id: "dvt-repeat-imaging",
+        type: "result",
+        module: 3,
+        title: "Repeat Ultrasound: When That Is the Right Next Test",
+        summary: "No specific pelvic concern: repeat a negative proximal study in about 1 week when suspicion remains or D-dimer is positive. Worsening symptoms need earlier reassessment.",
+        body: "**Serial ultrasound detects missed leg clot or interval extension.** ASH defines serial testing as one additional ultrasound in 1 week; NICE specifies 6–8 days after a negative proximal scan with positive D-dimer. Arrange the appointment and who will review it. Whole-leg duplex is another option in appropriate pathways.\n\n**This is not the pelvic-clot pathway.** If there is unexplained whole-leg swelling or other [iliocaval clues](#/node/dvt-pelvic-clues), evaluate those veins rather than repeating the same uninformative leg scan.\n\nDo not automatically prescribe prophylactic-dose anticoagulation for suspected DVT. NICE stops interim therapeutic anticoagulation after a negative proximal scan while awaiting routine repeat imaging (preserve treatment prescribed for another indication). If the initial examination is incomplete, suspicion is high, or definitive imaging is delayed, arrange urgent assessment and individualize interim **therapeutic** anticoagulation against bleeding risk using local protocol.\n\nReturn immediately for dyspnea, chest pain, syncope, worsening swelling, cyanosis or neurologic changes. Inability to obtain reliable follow-up requires an alternative supervised plan.",
+        citation: [
+            15,
+            22,
+            24
         ],
-        summary: 'Negative US with high probability → repeat in 5-7 days; low probability → DVT excluded',
+        recommendation: "Arrange repeat duplex in about 1 week when indicated, earlier for worsening symptoms. Specific pelvic suspicion requires targeted imaging now.",
+        confidence: "recommended"
     },
     {
-        id: 'dvt-repeat-imaging',
-        type: 'result',
+        id: "dvt-advanced-imaging",
+        type: "question",
         module: 3,
-        title: 'Repeat Ultrasound Protocol',
-        body: '**High Clinical Probability + Negative Initial US:**\n\nOptions:\n1. **Repeat CUS in 5-7 days** (preferred)\n   - Detects propagating thrombus\n   - 5-7% will have positive repeat\n\n2. **Whole-leg ultrasound**\n   - Includes calf veins\n   - Single visit approach\n\n3. **D-dimer testing**\n   - If negative: lowers post-test probability\n   - If positive: supports repeat imaging\n\n**Before discharge:**\n• Schedule repeat US appointment\n• Provide return precautions\n• Consider interim prophylactic anticoagulation if:\n  - Very high suspicion\n  - Difficulty with follow-up\n  - Severe symptoms',
-        citation: [12],
-        recommendation: 'Schedule repeat US in 5-7 days. Provide PE return precautions. Consider interim anticoagulation if very high suspicion.',
-        confidence: 'recommended',
-        summary: 'Repeat US in 5-7 days - consider interim anticoag if very high suspicion',
-    },
-    {
-        id: 'dvt-advanced-imaging',
-        type: 'info',
-        module: 3,
-        title: 'Advanced Imaging',
-        body: '**When to consider CT or MR venography:**\n\n**CT Venography:**\n• Can be added to CTPA (PE workup)\n• Good for iliac veins\n• Radiation exposure\n• Contrast required\n\n**MR Venography:**\n• Best for pelvic/iliac veins\n• No radiation (safe in pregnancy)\n• Limited availability\n• May-Thurner syndrome evaluation\n\n**Indications:**\n• Suspected iliac vein DVT\n• Pregnancy with high suspicion\n• Bilateral symptoms suggesting IVC involvement\n• Malignancy with pelvic mass\n• Prior pelvic surgery/radiation\n\n**May-Thurner Syndrome:**\n• Left iliac vein compression by right iliac artery\n• Left leg DVT, especially in young women\n• Consider MRV or IVUS',
-        citation: [12],
-        next: 'dvt-treatment-selection',
-        summary: 'CT/MR venography for suspected iliac DVT, May-Thurner, or pregnancy with high suspicion',
+        title: "CT or MR Venography: Choose the Study",
+        summary: "Suspected iliac/IVC clot beyond ultrasound coverage: discuss targeted pelvic venous imaging with radiology. Do not order CT routinely after every negative ultrasound.",
+        body: "**The clinical question is obstruction above the inguinal ligament.** Dedicated iliocaval duplex may answer it when promptly available and technically adequate; persistent suspicion after inadequate visualization warrants CT or MR venography.\n\n**CT VENOGRAPHY**\n• Useful for rapid pelvic/IVC assessment, thrombus extent, pelvic mass or compression.\n• Tradeoffs: radiation and iodinated contrast. Assess AKI/renal function and prior severe contrast reaction.\n\n**MR VENOGRAPHY / DIRECT THROMBUS MRI**\n• Useful to avoid radiation, in pregnancy or selected contrast concerns, and for pelvic assessment.\n• Tradeoffs: availability, duration and implant compatibility. Specify whether a noncontrast technique is suitable.\n\n**CTPA is not pelvic venography.** A routine abdominal CT or arterial CTA may not provide adequate venous opacification. Ask radiology to choose venous timing and coverage. Do not automatically append leg CTV to every PE study.\n\nMRI may use gadolinium or a noncontrast technique. MRV does not automatically mean contrast-free; in pregnancy, favor a suitable noncontrast protocol and avoid routine gadolinium. Life- or limb-threatening disease must not wait for the preferred modality.",
+        citation: [
+            23,
+            24,
+            25,
+            26
+        ],
+        options: [
+            {
+                label: "CT venogram: what to order",
+                next: "dvt-ct-order"
+            },
+            {
+                label: "MRV / pregnancy / contrast concerns",
+                next: "dvt-mr-order"
+            },
+            {
+                label: "Imaging result / next action",
+                next: "dvt-venogram-result"
+            },
+            {
+                label: "Limb threat: consult now",
+                next: "dvt-high-risk"
+            }
+        ]
     },
     // =====================================================================
     // MODULE 4: TREATMENT SELECTION

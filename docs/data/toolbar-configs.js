@@ -13,6 +13,7 @@ import { TOOLBAR_SCADV } from './new-content/scad-vasospasm-toolbar.js';
  * existing inline-all behavior, no regression. See PLAN.md R2 + Phase 1.2.
  */
 export const TOOLBAR_OVERFLOW = new Set([
+    'dvt',
     'decompression-sickness',
     'burns',
     'mri-for-dummies',
@@ -2443,6 +2444,9 @@ export const TOOLBAR_CONFIGS = {
     // DVT
     // ---------------------------------------------------------------
     'dvt': [
+        { id: 'dvt-negative-us', label: 'US Negative', icon: '🔎', action: 'jump', target: 'dvt-negative-us', pinned: true },
+        { id: 'dvt-venogram', label: 'CT / MR', icon: '🩻', action: 'jump', target: 'dvt-advanced-imaging', pinned: true },
+        { id: 'dvt-ddimer', label: 'D-dimer', icon: '🧪', action: 'jump', target: 'dvt-ddimer' },
         { id: 'dvt-path', label: 'DVT Path', icon: '🧭', action: 'jump', target: 'dvt-confirmed-path', pinned: true },
         { id: 'dvt-cant-ac', label: 'Can’t AC', icon: '🛑', action: 'jump', target: 'dvt-ac-contra', pinned: true },
         { id: 'dvt-intervention', label: 'Intervention', icon: '🏥', action: 'jump', target: 'dvt-intervention', pinned: true },
