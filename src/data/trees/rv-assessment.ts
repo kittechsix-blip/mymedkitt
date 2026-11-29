@@ -394,7 +394,7 @@ export const RV_ASSESSMENT_CITATIONS: Citation[] = [
   { num: 4, text: 'POCUS 101. Cardiac Ultrasound Made Easy. https://www.pocus101.com/cardiac-ultrasound-echocardiography-made-easy/. 2024.' },
   { num: 5, text: 'POCUS 101. The D Sign: Right Heart Strain from Pressure vs Volume Overload. 2024.' },
   { num: 6, text: 'McConnell MV, et al. Regional right ventricular dysfunction detected by echocardiography in acute pulmonary embolism. Am J Cardiol. 1996;78(4):469-73.' },
-  { num: 7, text: 'Casey JD, et al. Bag-Mask Ventilation during Tracheal Intubation (PREOXI). NEJM. 2024;390:1169-78.' },
+  { num: 7, text: 'Gibbs KW, et al. Noninvasive Ventilation for Preoxygenation during Emergency Intubation (PREOXI). N Engl J Med. 2024;390:2165-2177. https://www.nejm.org/doi/full/10.1056/NEJMoa2313680' },
   { num: 8, text: 'Weingart S. Push-Dose Pressors. EMCrit. https://emcrit.org/emcrit/push-dose-pressors/. 2023.' },
   { num: 9, text: 'Farkas J. Inhaled Pulmonary Vasodilators. IBCC. https://emcrit.org/ibcc/pulmvaso/. 2024.' },
   { num: 10, text: 'April MD, et al. Ketamine vs Etomidate for RSI (RSI Trial). NEJM. 2025.' },
