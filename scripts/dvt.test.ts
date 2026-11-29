@@ -33,3 +33,28 @@ test('isolated calf pathway allows surveillance and gates anticoagulant selectio
  assert.ok(targets('dvt-calf-ac-safety').includes('dvt-calf-surveillance'));
  assert.match(byId.get('dvt-calf-surveillance')!.body,/weekly.*2 weeks/i);
 });
+test('negative ultrasound separates pelvic blind spot from routine serial imaging',()=>{
+ assert.ok(targets('dvt-negative-us').includes('dvt-pelvic-clues'));
+ assert.ok(targets('dvt-negative-us').includes('dvt-negative-standard'));
+ assert.ok(targets('dvt-pelvic-clues').includes('dvt-advanced-imaging'));
+ assert.ok(targets('dvt-negative-standard').includes('dvt-repeat-imaging'));
+ assert.match(byId.get('dvt-imaging')!.body,/does not guarantee pelvic/);
+});
+test('ordering a venogram does not itself establish DVT',()=>{
+ assert.equal(byId.get('dvt-ct-order')!.next,'dvt-venogram-result');
+ assert.equal(byId.get('dvt-mr-order')!.next,'dvt-venogram-result');
+ assert.ok(targets('dvt-venogram-result').includes('dvt-negative-complete'));
+ assert.ok(!targets('dvt-incomplete-us').includes('dvt-ac-contra'));
+ assert.match(byId.get('dvt-ct-order')!.body,/venous-phase/);
+});
+test('pregnancy preserves additional imaging and clot-location selection',()=>{
+ assert.ok(targets('dvt-pregnancy-imaging').includes('dvt-pregnancy-serial'));
+ assert.ok(targets('dvt-pregnancy-imaging').includes('dvt-confirmed-path'));
+ assert.match(byId.get('dvt-pregnancy-serial')!.body,/days 3 and 7/);
+});
+test('D-dimer does not automatically send a positive result to CT',()=>{
+ assert.ok(targets('dvt-ddimer').includes('dvt-imaging'));
+ assert.ok(!targets('dvt-ddimer').includes('dvt-ct-order'));
+ assert.match(byId.get('dvt-ddimer')!.body,/negative proximal ultrasound plus negative highly sensitive D-dimer/i);
+ assert.doesNotMatch(byId.get('dvt-age-adjusted')!.body,/ADJUST-VTE|0.3%|30%/);
+});

@@ -31,7 +31,7 @@ export const CLINICAL_SYNONYMS: Record<string, string[]> = {
   'oncological-emergencies': ['neutropenia', 'neutropenic', 'chemo', 'chemotherapy', 'anc', 'absolute neutrophil count'],
   'alcohol-withdrawal': ['delirium tremens', 'dts', 'alcohol detox', 'etoh withdrawal', 'ciwa', 'alcohol withdrawal seizure'],
   'afib-rvr': ['afib', 'a-fib', 'atrial fibrillation', 'rvr', 'rapid ventricular', 'rate control', 'cardioversion'],
-  'dvt': ['deep vein thrombosis', 'anticoagulation contraindicated', 'unable to anticoagulate', 'both contraindicated', 'ivc filter', 'iliofemoral', 'iliocaval', 'phlegmasia', 'dell seton dvt', 'mechanical thrombectomy', 'calf dvt surveillance'],
+  'dvt': ['negative ultrasound swollen leg', 'iliac vein thrombosis', 'pelvic DVT', 'CT venogram', 'MR venogram', 'whole leg swelling', 'deep vein thrombosis', 'anticoagulation contraindicated', 'unable to anticoagulate', 'both contraindicated', 'ivc filter', 'iliofemoral', 'iliocaval', 'phlegmasia', 'dell seton dvt', 'mechanical thrombectomy', 'calf dvt surveillance'],
   'pe-treatment': ['pe', 'pulmonary embolism', 'dvt', 'anticoagulation', 'clot', 'thrombus'],
   'pneumothorax': ['pneumo', 'ptx', 'collapsed lung', 'chest tube', 'needle decompression'],
   'burns': ['burn', 'thermal burn', 'scald', 'flame burn', 'eschar', 'escharotomy', 'circumferential burn', 'compartment syndrome', 'inhalation injury', 'carbon monoxide', 'cyanide', 'tbsa', 'parkland', 'rule of nines', 'hydrofluoric acid', 'hydroflouric acid', 'hydrofloric acid', 'hf burn', 'hf acid', 'fluoride burn', 'calcium gluconate burn', 'chemical burn', 'burn center'],
