@@ -320,7 +320,7 @@ export const BRADYCARDIC_ARREST_MODULE_LABELS = [
 
 export const BRADYCARDIC_ARREST_CITATIONS: Citation[] = [
   { num: 1, text: 'Farkas J. Bradycardia. EMCrit IBCC. https://emcrit.org/ibcc/bradycardia/' },
-  { num: 2, text: 'Panchal AR et al. 2023 AHA Focused Update on ACLS. Circulation. 2023.' },
+  { num: 2, text: 'Wigginton JG et al. Part 9: Adult Advanced Life Support: 2025 American Heart Association Guidelines for CPR and ECC. Circulation. 2025;152(suppl 2):S538-S577. https://doi.org/10.1161/CIR.0000000000001376' },
   { num: 3, text: 'Soar J et al. ERC Guidelines 2021: Advanced Life Support. Resuscitation. 2021;161:115-151.' },
   { num: 4, text: 'First10EM. Bradycardia in the ED. first10em.com.' },
   { num: 5, text: 'Neumar RW et al. Part 8: Adult ACLS. Circulation. 2010.' },
