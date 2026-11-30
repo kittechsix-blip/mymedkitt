@@ -29,43 +29,43 @@ export const INFO_PAGES_BT_REACTION: Record<string, InfoPage> = {
     sections: [
       {
         heading: 'Do this now',
-        body: '• Stop the transfusion. Keep IV access open with 0.9% saline. [1][3]\n• Recheck identity: patient, ID band, and the compatibility label on the unit. Look at the unit and the patient. [1][3]\n• Draw a post-transfusion blood sample. Send it with the bag and tubing to the blood bank. [3]\n• Severe or life-threatening: call a doctor now. Disconnect the unit and giving set from the patient and keep them for investigation. [1]\n• Anaphylaxis: IM epinephrine. [1]',
+        body: '• Stop the transfusion. Keep IV access (venous access maintained). [1][3]\n• Recheck patient/unit identification. [1][3]\n• Send a post-transfusion blood sample plus the implicated bag and tubing to the blood bank. [3]\n• Severe reaction: disconnect and keep the component and giving set. [1]',
       },
       {
         heading: 'How much workup',
-        body: '• Mild allergic (itch or hives only) or mild febrile reaction that settles quickly: usually no lab workup, unless the patient has had similar reactions before. [1]\n• Mild febrile = temp ≥38 but <39 °C and/or rise ≥1 but <2 °C from baseline. [1]\n• Moderate or severe: send the core panel below plus the tests matched to the symptoms. [1]',
+        body: '• Workup is tiered by how the reaction presents. [1]\n• Mild allergic reactions (urticaria only) or mild febrile reactions that resolve quickly usually need no lab workup. [1]\n• Moderate or severe reactions get a standard panel, then tests matched to the symptoms. [1]',
       },
       {
-        heading: 'Core blood bank tests (moderate or severe)',
-        body: '• Clerical check: patient identity against the unit label. [6]\n• Repeat ABO/Rh and antibody screen on pre- and post-transfusion samples. [1][5]\n• Direct antiglobulin test (DAT/direct Coombs) on pre- and post-transfusion samples. If the post sample is positive or stronger, ask for an elution. [1][2]\n• Visual check of the post-transfusion plasma for pink or red discoloration (hemolysis) and icterus. [6]\n• Allergic features only: repeat compatibility testing is not needed. [1]',
+        heading: 'Core blood bank tests (all moderate/severe reactions)',
+        body: '• Clerical check and visual inspection of post-transfusion plasma for hemolysis (pink or red plasma). [6]\n• Repeat ABO/Rh typing on pre- and post-transfusion samples.\n• Direct antiglobulin test (DAT) on pre- and post-transfusion samples. If the DAT is new or stronger, do an eluate. [1][2]\n• Antibody screen and repeat crossmatch on pre- and post-transfusion samples. [1][5]',
       },
       {
-        heading: 'Standard labs (moderate or severe)',
-        body: '• CBC. [1]\n• Renal function / BMP. Watch the potassium. [1][4]\n• Liver enzymes. [1]',
+        heading: 'Standard labs',
+        body: '• CBC, renal function/BMP (watch for hyperkalemia), and liver enzymes. [1][4]',
       },
       {
-        heading: 'Suspected hemolysis (fever, rigors, flank or back pain, hypotension, dark urine)',
-        body: '• LDH, haptoglobin, indirect bilirubin. [2][4]\n• Plasma free hemoglobin and a peripheral smear. [2][4]\n• Urinalysis for hemoglobin in the urine. [1][4]\n• Draw the free hemoglobin early, it clears quickly. [4]\n• PT, aPTT, fibrinogen and D-dimer for DIC. [2][4]\n• Two or more of: low haptoglobin, low fibrinogen, high LDH, high bilirubin, hemoglobinemia, hemoglobinuria, spherocytes meet the hemolysis definition. [2]\n• Algorithm for acute and delayed hemolytic reactions: [Panch SR et al. N Engl J Med 2019;381:150-162](https://doi.org/10.1056/NEJMra1802338). [10]\n• Hemolytic reaction node: [Acute hemolytic reaction](#/tree/blood-transfusions/node/bt-ahtr).',
+        heading: 'Hemolysis markers (fever, rigors, flank/back pain, hypotension, dark urine)',
+        body: '• LDH, haptoglobin, bilirubin (indirect), plasma free hemoglobin, and blood smear. [2][4]\n• Urinalysis for hemoglobinuria. [1][4]\n• Plasma free hemoglobin clears quickly, so draw it early.\n• Coagulation panel (PT, aPTT, fibrinogen, D-dimer) to look for DIC. [2][4]\n• Acute and delayed hemolytic reaction algorithm: [Panch SR et al. N Engl J Med 2019;381:150-162](https://doi.org/10.1056/NEJMra1802338). [10]\n• [Acute hemolytic reaction](#/tree/blood-transfusions/node/bt-ahtr).',
       },
       {
-        heading: 'Suspected bacterial contamination',
-        body: '• Think of it with temp ≥39 °C or a rise ≥2 °C, and/or rigors, chills, myalgia, nausea or vomiting. Hypotension adds concern. Hemolysis is on the same differential. [1]\n• Blood cultures from the patient (peripheral and central line if present) before antibiotics. [1]\n• Then start broad-spectrum IV antibiotics. [1]\n• Gram stain and culture of the returned unit. [1][5]\n• Call the blood bank and blood supplier now so other components from the same donation are pulled. [1]',
+        heading: 'Suspected bacterial contamination (fever ≥39 °C or a rise of ≥2 °C, and/or rigors; hypotension also raises concern)',
+        body: '• Patient blood cultures, then start broad-spectrum antibiotics. [1]\n• Gram stain and culture of the returned unit. [1][5]\n• Tell the blood supplier so that co-components from the same donation can be withdrawn. [1]',
       },
       {
-        heading: 'Respiratory symptoms (TRALI, TACO, anaphylaxis)',
-        body: '• SpO2 or blood gas. Chest X-ray (mandatory if severe). [1]\n• Not anaphylaxis: check for left atrial hypertension with echocardiography and pre- and post-transfusion NT-proBNP. [1]\n• BNP is raised in TACO. It supports the call, it does not settle it alone. [7]\n• [TACO vs TRALI](#/tree/blood-transfusions/node/bt-taco-trali).',
+        heading: 'Respiratory symptoms (concern for TRALI, TACO, or anaphylaxis)',
+        body: '• SpO2/ABG and a chest X-ray (required if symptoms are severe). [1]\n• BNP/NT-proBNP helps distinguish TACO from TRALI (BSH: pre- and post-transfusion NT-proBNP with echocardiography). [1][7]\n• [TACO vs TRALI](#/tree/blood-transfusions/node/bt-taco-trali).',
       },
       {
         heading: 'Anaphylaxis',
-        body: '• Mast cell tryptase (plain tube): immediately, at 1 to 2 h and at 24 h. Consider in severe allergy or anaphylaxis. A normal level does not rule it out. [1][5]\n• IgA level after anaphylaxis, or after recurrent severe reactions within the first 15 min. If IgA deficient, discuss future transfusions with transfusion medicine. [1]\n• [Allergic reactions](#/tree/blood-transfusions/node/bt-allergic).',
+        body: '• Serial mast cell tryptase: right away, at 1 to 2 h, and at 24 h. [1]\n• IgA level after anaphylaxis or after recurrent severe reactions within the first 15 min of transfusion. [1]\n• [Allergic reactions](#/tree/blood-transfusions/node/bt-allergic).',
       },
       {
         heading: 'Suspected delayed hemolytic reaction (days to weeks later)',
-        body: '• CBC with reticulocyte count. [9]\n• LDH, haptoglobin, indirect bilirubin. [2][4]\n• DAT. [2][4]\n• Antibody screen, repeated and compared with the pre-transfusion sample. [4]\n• Sickle cell disease: add serial HbA% by hemoglobin electrophoresis. A big fall in HbA means the transfused cells are being destroyed. [8][9]\n• [Sickle cell consult](#/tree/sickle-cell).\n• Algorithm: [Panch SR et al. N Engl J Med 2019;381:150-162](https://doi.org/10.1056/NEJMra1802338). [10]',
+        body: '• CBC, reticulocytes, LDH, bilirubin, haptoglobin, DAT, and antibody screen with identification of new alloantibodies. [2][4][9]\n• In sickle cell disease, add serial HbA% (Hb electrophoresis/HPLC). [8][9]\n• [Sickle cell consult](#/tree/sickle-cell).\n• Algorithm: [Panch SR et al. N Engl J Med 2019;381:150-162](https://doi.org/10.1056/NEJMra1802338). [10]',
       },
       {
         heading: 'Further reading',
-        body: '• Review of prevention, diagnosis and treatment of each reaction type: [Delaney M et al. Lancet 2016](https://doi.org/10.1016/S0140-6736(15)01313-6). [11]\n• Full guideline: [BSH 2023](https://doi.org/10.1111/bjh.18789). [1]\n• Back to the [Transfusion complications overview](#/tree/blood-transfusions/node/bt-complications-overview).',
+        body: '• Testing and management algorithm for acute and delayed hemolytic reactions: [Panch SR et al. N Engl J Med 2019;381:150-162](https://doi.org/10.1056/NEJMra1802338). [10]\n• Reaction types, prevention, diagnosis, treatment: [Delaney M et al. Lancet 2016](https://doi.org/10.1016/S0140-6736(15)01313-6). [11]\n• Full guideline: [BSH 2023](https://doi.org/10.1111/bjh.18789). [1]\n• Back to the [Transfusion complications overview](#/tree/blood-transfusions/node/bt-complications-overview).',
       },
     ],
   },
