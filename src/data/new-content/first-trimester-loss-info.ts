@@ -4,52 +4,31 @@ export const FIRST_TRIMESTER_LOSS_INFO_PAGES: Record<string, InfoPage> = {
   "ft-loss-diagnosis": {
     "id": "ft-loss-diagnosis",
     "title": "Pregnancy Loss: Diagnostic Certainty",
-    "subtitle": "Protect a potentially viable pregnancy before selecting treatment",
+    "subtitle": "Which objective finding establishes nonviability, and when must we wait?",
     "sections": [
       {
-        "heading": "First: location, stability and scan quality",
-        "body": "Assess instability, bleeding, pain and infection before applying a threshold. A yolk sac or embryo within the uterus confirms an IUP; an empty intrauterine fluid collection may not. Review qualified TVUS images, exact measurements, prior scan dates and findings. Do not apply TVUS thresholds to an inadequate transabdominal study. [1–3]"
+        "heading": "A questionable scan + one quantitative hCG is NOT a diagnosis",
+        "body": "Label uncertain viability or pregnancy of unknown location, as appropriate. Do not prescribe miscarriage treatment solely because hCG is high, rising slowly, falling, or not doubling. Establish location and review adequate transvaginal ultrasound (TVUS). [1,2,3]"
       },
       {
-        "body": "",
-        "comparisonTable": {
-          "columns": [
-            {
-              "key": "finding",
-              "label": "Adequate TVUS finding"
-            },
-            {
-              "key": "meaning",
-              "label": "SRU interpretation"
-            }
-          ],
-          "rows": [
-            {
-              "cells": {
-                "finding": "CRL ≥7 mm; no cardiac activity",
-                "meaning": "Diagnostic of nonviability when accurately measured. [2]"
-              }
-            },
-            {
-              "cells": {
-                "finding": "Mean sac diameter ≥25 mm; no embryo",
-                "meaning": "Diagnostic of nonviability on an adequate examination. [2]"
-              }
-            },
-            {
-              "cells": {
-                "finding": "Prior gestational sac WITH yolk sac; ≥11 days later no embryo with cardiac activity",
-                "meaning": "Diagnostic time-based criterion. Count from the documented prior scan. [2]"
-              }
-            },
-            {
-              "cells": {
-                "finding": "Prior gestational sac WITHOUT yolk sac; ≥14 days later no embryo with cardiac activity",
-                "meaning": "Diagnostic time-based criterion. An earlier inconclusive follow-up does not shorten this interval. [2]"
-              }
-            }
-          ]
-        }
+        "heading": "Definitive SRU criteria: ANY ONE, on a reliable TVUS",
+        "body": "These are alternatives, not four requirements. Measurements, cardiac assessment and prior images must be trustworthy. A clearly diagnostic single TVUS can establish nonviability under SRU; serial hCG is not required to make an already definitive scan diagnostic. A questionable scan cannot. [1,2]"
+      },
+      {
+        "heading": "1 · Embryo measures ≥7 mm and has no cardiac activity",
+        "body": "Crown–rump length (CRL) is the embryo measurement. CRL ≥7 mm with absent cardiac activity meets SRU criteria. CRL <7 mm without cardiac activity does NOT. Verify measurement and cardiac assessment with qualified review. [2]"
+      },
+      {
+        "heading": "2 · Gestational sac measures ≥25 mm and has no embryo",
+        "body": "Mean sac diameter (MSD) is the average of three orthogonal internal sac dimensions. MSD ≥25 mm with no embryo meets SRU criteria. An empty sac smaller than 25 mm does NOT. Do not substitute a single sac diameter or an uncertain intrauterine fluid collection. [2]"
+      },
+      {
+        "heading": "3 · Yolk sac was present: wait ≥11 full days",
+        "body": "If the prior TVUS showed an intrauterine gestational sac WITH a yolk sac, absence of an embryo with cardiac activity ≥11 days later meets SRU criteria. An earlier inconclusive repeat does not satisfy this interval. [2]"
+      },
+      {
+        "heading": "4 · No yolk sac was present: wait ≥14 full days",
+        "body": "If the prior TVUS showed a gestational sac WITHOUT a yolk sac, absence of an embryo with cardiac activity ≥14 days later meets SRU criteria. Count from the documented qualifying scan, not from LMP or the date of a positive pregnancy test. [2]"
       },
       {
         "heading": "At a boundary or with uncertain images",
@@ -66,6 +45,14 @@ export const FIRST_TRIMESTER_LOSS_INFO_PAGES: Record<string, InfoPage> = {
       {
         "heading": "Document before choosing treatment",
         "body": "Record location, CRL or MSD, cardiac activity, imaging route/quality, prior scan findings and elapsed days, symptoms, reviewer and diagnosis. Do not infer a failed IUP from one hCG, slow growth alone, the discriminatory zone or an open cervical os. [1–3]"
+      },
+      {
+        "heading": "Examples you can discuss confidently",
+        "body": "CRL 5 mm, no heartbeat, hCG 6000: NOT diagnostic of loss. Confirm location and repeat appropriately.\n\nCRL 8 mm with unequivocally absent cardiac activity on an adequate, qualified TVUS: meets SRU criteria; follow the local confirmation process, including the NICE second-opinion/repeat-scan safeguard.\n\nA yolk sac seen 8 days ago with no embryo today: not yet the ≥11-day criterion. At ≥11 days, absent embryo with cardiac activity meets that time-based criterion if both scans are reliable. [1,2,3]"
+      },
+      {
+        "heading": "Explain the finding, not a probability of failure",
+        "body": "After confirmation: “The ultrasound meets the diagnostic criterion because [specific measurement or dated scan interval]. This establishes that this pregnancy cannot continue developing.”\n\nBefore confirmation: “Today’s findings are concerning, but they do not yet prove a miscarriage. We need [the specific repeat-scan date/review] before making that diagnosis.” Avoid declaring loss from hCG alone. [1,2,3]"
       },
       {
         "heading": "Related tools",
@@ -179,6 +166,10 @@ export const FIRST_TRIMESTER_LOSS_INFO_PAGES: Record<string, InfoPage> = {
       {
         "heading": "Do not enter this pathway prematurely",
         "body": "Confirm intrauterine nonviability or confirmed incomplete/complete loss of a previously localized IUP. An empty uterus after bleeding without a prior definitive IUP remains pregnancy of unknown location. Infection, hemorrhage or instability overrides elective choice. [1,3,6]"
+      },
+      {
+        "heading": "Counsel with numbers, not “usually successful”",
+        "body": "[Chances & Risks](#/info/ft-loss-counseling): expectant noncompletion by diagnosis and time, need for aspiration after medication, common side-effect frequencies and serious warning signs."
       },
       {
         "body": "",
@@ -339,8 +330,20 @@ export const FIRST_TRIMESTER_LOSS_INFO_PAGES: Record<string, InfoPage> = {
         "body": "Bleeding may not start immediately. Cramping and clots/tissue occur during expulsion, followed by progressively lighter bleeding and pain. Incomplete loss generally completes more readily than asymptomatic missed loss. Symptoms can take days to weeks to resolve; do not promise a fixed day of completion. [1,6,10]"
       },
       {
-        "heading": "Set expectations accurately",
-        "body": "ACOG reports about 80% completion with sufficient time, up to 8 weeks. This population estimate is not a 7-day success rate. Lack of completion by the initial 7–14-day review is not automatically an emergency, but requires reassessment and renewed choice of continued observation, medication or aspiration. [1,6]"
+        "heading": "Chance waiting has NOT completed the miscarriage",
+        "body": "ACOG: about 80% complete with up to 8 weeks, so about 20 in 100 do not complete with expectant care over that time. This is not the risk of emergency surgery. At a 7–14-day review, many stable patients still have a choice to wait longer, take medication or choose aspiration. [1,6]"
+      },
+      {
+        "heading": "The diagnosis changes the chance: incomplete loss",
+        "body": "In Luise’s observational cohort, spontaneous completion was 84% by day 14 and 91% by the end of follow-up: about 16 in 100 were not complete at 2 weeks and 9 in 100 did not complete with waiting overall. [12]"
+      },
+      {
+        "heading": "Missed loss versus anembryonic loss",
+        "body": "Missed loss: 59% complete by day 14; 76% overall. About 41 in 100 were not complete at 2 weeks, 24 in 100 overall.\n\nAnembryonic loss: 52% complete by day 14; 66% overall. About 48 in 100 were not complete at 2 weeks, 34 in 100 overall. [12]"
+      },
+      {
+        "heading": "What these numbers do and do not predict",
+        "body": "Luise: 451 self-selected patients with follow-up, usually 4 weeks, some extended to day 46. These are older cohort estimates, not a personal prediction or a direct comparison with medication trials. Noncompletion includes choosing further treatment; it is not synonymous with hemorrhage or emergency surgery. Use current diagnostic criteria, not the study’s older ultrasound cutoffs. [12]"
       },
       {
         "heading": "At the 7–14-day review",
@@ -367,6 +370,10 @@ export const FIRST_TRIMESTER_LOSS_INFO_PAGES: Record<string, InfoPage> = {
       {
         "num": 10,
         "text": "RCOG. Early miscarriage. https://www.rcog.org.uk/for-the-public/browse-our-patient-information/early-miscarriage/"
+      },
+      {
+        "num": 12,
+        "text": "Luise C et al. Outcome of expectant management of spontaneous first trimester miscarriage: observational study. BMJ 2002;324:873–875. Table 2. https://doi.org/10.1136/bmj.324.7342.873"
       }
     ]
   },
@@ -394,6 +401,14 @@ export const FIRST_TRIMESTER_LOSS_INFO_PAGES: Record<string, InfoPage> = {
       {
         "heading": "Expected course and side effects",
         "body": "After misoprostol, cramping, bleeding, clots and tissue passage are expected. Nausea, vomiting, diarrhea, chills and transient fever may occur. Provide analgesia, antiemetic access and written instructions before discharge. Bleeding and pain should lessen after passage; lighter bleeding can persist. [1,6,8]"
+      },
+      {
+        "heading": "How common are medication effects?",
+        "body": "Schreiber trial, missed/anembryonic loss; combination (n=149) versus misoprostol alone (n=151), respectively:\n\n• Nausea: 38% / 37%\n• Vomiting: 27% / 15%\n• Diarrhea: 28% / 29%\n• Chills: 46% / 46%\n• Fever: 7% / 6%\n• Severe cramping: 13% / 14%\n\nBleeding and cramping are expected treatment effects; the severe-cramping figure is not the rate of any cramps. Symptoms overlap, so do not add percentages. These are trial observations, not rates for every route, regimen or incomplete miscarriage. [5]"
+      },
+      {
+        "heading": "Serious events: uncommon, but actionable",
+        "body": "In that trial, transfusion occurred in 3/149 (2.0%) with combination treatment versus 1/151 (0.7%) with misoprostol alone; pelvic infection occurred in 2 patients per group (1.3% each). The trial was too small to establish a difference in rare harms. [5]\n\nReturn immediately for fainting, marked weakness, sustained heavy bleeding, severe or worsening pain, or systemic illness. Two large pads per hour for 2 hours is an additional trigger, not a reason to wait while unwell. Fever persisting beyond 24 hours, delayed fever, foul discharge, or abdominal pain/malaise persisting >24 hours after misoprostol needs urgent assessment; serious infection can occur without fever. Possible causes include hemorrhage, infection, retained tissue or a missed ectopic pregnancy. [1,6,8]"
       },
       {
         "heading": "When to call versus return immediately",
@@ -591,6 +606,79 @@ export const FIRST_TRIMESTER_LOSS_INFO_PAGES: Record<string, InfoPage> = {
       {
         "num": 8,
         "text": "FDA Mifeprex prescribing information (2023). Safety and contraindications; miscarriage use is off label. https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/020687s025lbl.pdf"
+      }
+    ]
+  },
+  "ft-loss-counseling": {
+    "id": "ft-loss-counseling",
+    "title": "Pregnancy Loss: Chances & Risks",
+    "subtitle": "Numbers for a shared decision after the diagnosis is confirmed",
+    "sections": [
+      {
+        "heading": "Start with diagnostic certainty",
+        "body": "A single quantitative hCG plus a questionable ultrasound does not establish miscarriage. [Review the four objective TVUS criteria](#/info/ft-loss-diagnosis) before comparing treatments. If uncertain, tell the patient exactly what repeat scan or expert review is needed. [1,2,3]"
+      },
+      {
+        "heading": "Chance waiting has NOT completed the miscarriage",
+        "body": "ACOG: about 80% complete with up to 8 weeks, so about 20 in 100 do not complete with expectant care over that time. This is not the risk of emergency surgery. At a 7–14-day review, many stable patients still have a choice to wait longer, take medication or choose aspiration. [1,6]"
+      },
+      {
+        "heading": "The diagnosis changes the chance: incomplete loss",
+        "body": "In Luise’s observational cohort, spontaneous completion was 84% by day 14 and 91% by the end of follow-up: about 16 in 100 were not complete at 2 weeks and 9 in 100 did not complete with waiting overall. [12]"
+      },
+      {
+        "heading": "Missed loss versus anembryonic loss",
+        "body": "Missed loss: 59% complete by day 14; 76% overall. About 41 in 100 were not complete at 2 weeks, 24 in 100 overall.\n\nAnembryonic loss: 52% complete by day 14; 66% overall. About 48 in 100 were not complete at 2 weeks, 34 in 100 overall. [12]"
+      },
+      {
+        "heading": "What these numbers do and do not predict",
+        "body": "Luise: 451 self-selected patients with follow-up, usually 4 weeks, some extended to day 46. These are older cohort estimates, not a personal prediction or a direct comparison with medication trials. Noncompletion includes choosing further treatment; it is not synonymous with hemorrhage or emergency surgery. Use current diagnostic criteria, not the study’s older ultrasound cutoffs. [12]"
+      },
+      {
+        "heading": "Medication: will I still need aspiration?",
+        "body": "For missed/anembryonic loss in Schreiber 2018, aspiration by 30 days occurred in 8.8% with mifepristone then misoprostol versus 23.5% with misoprostol alone: approximately 9 versus 24 in 100. Not completing after the first dose is not automatically permanent failure; reassessment may permit another dose, more time or aspiration. This was not a trial of incomplete miscarriage. [5]"
+      },
+      {
+        "heading": "How common are medication effects?",
+        "body": "Schreiber trial, missed/anembryonic loss; combination (n=149) versus misoprostol alone (n=151), respectively:\n\n• Nausea: 38% / 37%\n• Vomiting: 27% / 15%\n• Diarrhea: 28% / 29%\n• Chills: 46% / 46%\n• Fever: 7% / 6%\n• Severe cramping: 13% / 14%\n\nBleeding and cramping are expected treatment effects; the severe-cramping figure is not the rate of any cramps. Symptoms overlap, so do not add percentages. These are trial observations, not rates for every route, regimen or incomplete miscarriage. [5]"
+      },
+      {
+        "heading": "Serious events: uncommon, but actionable",
+        "body": "In that trial, transfusion occurred in 3/149 (2.0%) with combination treatment versus 1/151 (0.7%) with misoprostol alone; pelvic infection occurred in 2 patients per group (1.3% each). The trial was too small to establish a difference in rare harms. [5]\n\nReturn immediately for fainting, marked weakness, sustained heavy bleeding, severe or worsening pain, or systemic illness. Two large pads per hour for 2 hours is an additional trigger, not a reason to wait while unwell. Fever persisting beyond 24 hours, delayed fever, foul discharge, or abdominal pain/malaise persisting >24 hours after misoprostol needs urgent assessment; serious infection can occur without fever. Possible causes include hemorrhage, infection, retained tissue or a missed ectopic pregnancy. [1,6,8]"
+      },
+      {
+        "heading": "Aspiration: faster completion, procedural risks",
+        "body": "ACOG reports success approaching 99%. Discuss infection, bleeding, retained tissue/repeat aspiration, cervical injury, uterine perforation, anesthesia risks and rare clinically important adhesions. Compare the patient’s priorities for speed, avoiding a procedure, privacy, pain control, follow-up and emotional burden. [1]\n\n[Procedure details](#/info/ft-loss-procedure) · [Medication regimens](#/info/ft-loss-medication) · [Expected recovery](#/info/ft-loss-recovery)"
+      }
+    ],
+    "citations": [
+      {
+        "num": 1,
+        "text": "ACOG Practice Bulletin No. 200: Early Pregnancy Loss. https://www.acog.org/clinical/clinical-guidance/practice-bulletin/articles/2018/11/early-pregnancy-loss"
+      },
+      {
+        "num": 2,
+        "text": "Doubilet PM et al. SRU consensus. Diagnostic Criteria for Nonviable Pregnancy Early in the First Trimester. NEJM 2013. https://doi.org/10.1056/NEJMra1302417"
+      },
+      {
+        "num": 3,
+        "text": "NICE NG126. Diagnosis of viable intrauterine pregnancy and of tubal ectopic pregnancy. https://www.nice.org.uk/guidance/ng126/chapter/diagnosis-of-viable-intrauterine-pregnancy-and-of-tubal-ectopic-pregnancy"
+      },
+      {
+        "num": 5,
+        "text": "Schreiber CA et al. Mifepristone Pretreatment for the Medical Management of Early Pregnancy Loss. NEJM 2018. https://pmc.ncbi.nlm.nih.gov/articles/PMC6437668/"
+      },
+      {
+        "num": 6,
+        "text": "NICE NG126. Management of miscarriage. https://www.nice.org.uk/guidance/ng126/chapter/management-of-miscarriage"
+      },
+      {
+        "num": 8,
+        "text": "FDA Mifeprex prescribing information (2023). Safety and contraindications; miscarriage use is off label. https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/020687s025lbl.pdf"
+      },
+      {
+        "num": 12,
+        "text": "Luise C et al. Outcome of expectant management of spontaneous first trimester miscarriage: observational study. BMJ 2002;324:873–875. Table 2. https://doi.org/10.1136/bmj.324.7342.873"
       }
     ]
   }

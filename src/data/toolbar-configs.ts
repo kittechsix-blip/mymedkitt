@@ -383,7 +383,8 @@ export const TOOLBAR_CONFIGS: Record<string, ToolbarItem[]> = {
   'first-trimester': [
     { id: 'stop', label: 'Stop', icon: '🛑', action: 'overlay', target: 'ft-loss-stop' },
     { id: 'loss-check', label: 'Loss Check', icon: '🔎', action: 'calculator', target: 'ft-loss-assessment' },
-    { id: 'loss-us', label: 'US Criteria', icon: '📡', action: 'overlay', target: 'ft-loss-diagnosis' },
+    { id: 'loss-us', label: 'US Criteria', icon: '📡', action: 'overlay', target: 'ft-loss-diagnosis', pinned: true },
+    { id: 'loss-counsel', label: 'Chances & Risks', icon: '⚖️', action: 'overlay', target: 'ft-loss-counseling', pinned: true },
     { id: 'loss-hcg', label: 'hCG', icon: '📈', action: 'overlay', target: 'ft-loss-hcg' },
     { id: 'loss-options', label: 'Options', icon: '⚖️', action: 'overlay', target: 'ft-loss-options' },
     { id: 'loss-medication', label: 'Medication', icon: '💊', action: 'overlay', target: 'ft-loss-medication' },

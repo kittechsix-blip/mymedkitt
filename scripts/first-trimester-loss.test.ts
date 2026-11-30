@@ -111,3 +111,23 @@ const unaffected = {
 test('NVP, hyperemesis and urinary-infection branches remain unchanged', () => {
   for (const [id, hash] of Object.entries(unaffected)) assert.equal(createHash('sha256').update(JSON.stringify(map.get(id))).digest('hex'), hash, id);
 });
+
+test('diagnostic thresholds are visible before confirming loss, with uncertain-scan safeguards', () => {
+  const gate = map.get('ft-loss-diagnostic-gate')!;
+  assert.equal(gate.summary, undefined, 'Definitive criteria must not be hidden in More Details');
+  for (const criterion of ['CRL ≥7 mm', 'Mean sac diameter ≥25 mm', '≥11 days later', '≥14 days later']) assert.ok(gate.body.includes(criterion), criterion);
+  assert.match(gate.body, /questionable ultrasound is NOT enough/);
+  assert.match(gate.body, /ANY ONE/);
+  assert.match(gate.body, /If images, measurements or scan dates are uncertain, do not declare loss/);
+  assert.equal(map.get('ft-expectant')!.summary, undefined);
+});
+
+test('counseling tool resolves and distinguishes time-specific noncompletion from urgent surgery', () => {
+  const tool = TOOLBAR_CONFIGS['first-trimester'].find(t => t.target === 'ft-loss-counseling');
+  assert.ok(tool?.pinned);
+  const page = INFO_PAGES['ft-loss-counseling'];
+  assert.ok(page);
+  const text = JSON.stringify(page);
+  for (const term of ['day 14', '41 in 100', '48 in 100', 'not synonymous with hemorrhage or emergency surgery', '2.0%', '0.7%', '1.3%', '38% / 37%', 'without fever']) assert.ok(text.includes(term), term);
+  assert.equal(new Set(page.citations!.map(c => c.num)).size, page.citations!.length);
+});

@@ -393,12 +393,12 @@ export const FIRST_TRIMESTER_NODES: DecisionNode[] = [
     type: 'info',
     module: 3,
     title: 'Expectant Care: Time, Follow-up and Rescue',
-    body: '**Appropriate when stable, infection excluded, bleeding risk acceptable and follow-up reliable.** More likely to complete promptly when tissue passage has already started than in an asymptomatic missed loss. [42,46]\n\nACOG reports approximately **80% completion with up to 8 weeks** of observation. This is not an 80% guarantee within one week. Start with a **7–14-day review**; continued waiting, medication or aspiration are options if still stable. [42,46]\n\nExpect cramps, clots and bleeding during tissue passage, followed by improvement. No bleeding by review, persistent/increasing bleeding or uncontrolled pain requires reassessment. [46]\n\n[Expected course and warning signs](#/info/ft-loss-expectant)',
+    body: '**What is the chance waiting will not work?**\n\nAcross the ACOG estimate, about **20 in 100 have not completed with expectant care despite up to 8 weeks**. That is not the rate of emergency surgery. [42]\n\nAt 2 weeks in an observational cohort, noncompletion was approximately **16% for incomplete loss, 41% for missed loss and 48% for anembryonic loss**. Time and diagnosis matter. [51]\n\nIf stable at the 7–14-day review, discuss more time, medication or aspiration. Hemorrhage, infection or uncontrolled symptoms require urgent reassessment, not continued waiting. [46]\n\n[Chances & Risks: study context and counseling](#/info/ft-loss-counseling) · [Normal versus abnormal course](#/info/ft-loss-expectant)',
     citation: [
       42,
-      46
+      46,
+      51
     ],
-    summary: 'Expectant Care: Time, Follow-up and Rescue',
     next: 'ft-loss-reassessment'
   },
   {
@@ -406,14 +406,13 @@ export const FIRST_TRIMESTER_NODES: DecisionNode[] = [
     type: 'info',
     module: 3,
     title: 'Missed Loss: Mifepristone Plus Misoprostol',
-    body: 'Use the linked [mifepristone](#/drug/mifepristone/early pregnancy loss) and [misoprostol](#/drug/misoprostol/missed miscarriage) regimens. The ACOG-supported combination uses mifepristone followed **24 hours** later by vaginal misoprostol; NICE uses **48 hours**. Follow one documented protocol. Misoprostol-only is an alternative when mifepristone is unavailable or unsuitable. [42,46]\n\nIn the Schreiber trial of missed/anembryonic loss, success after one misoprostol dose at the first follow-up with no further intervention through 30 days was **84% with pretreatment versus 67% without**; aspiration occurred in **9% versus 24%**. These are specific trial outcomes, not universal failure rates. [48]\n\nExpect cramps, bleeding, nausea/diarrhea and transient chills. Provide analgesia, antiemetic access and written safety instructions. [42,46]\n\n[Contraindications, side effects and follow-up](#/info/ft-loss-medication)',
+    body: 'Use the linked [mifepristone](#/drug/mifepristone/early pregnancy loss) and [misoprostol](#/drug/misoprostol/missed miscarriage) regimens. The ACOG-supported combination uses mifepristone followed **24 hours** later by vaginal misoprostol; NICE uses **48 hours**. Follow one documented protocol. Misoprostol-only is an alternative when mifepristone is unavailable or unsuitable. [42,46]\n\nIn the Schreiber trial of missed/anembryonic loss, success after one misoprostol dose at the first follow-up with no further intervention through 30 days was **84% with pretreatment versus 67% without**; aspiration occurred in **9% versus 24%**. These are specific trial outcomes, not universal failure rates. [48]\n\nExpect cramps, bleeding, nausea/diarrhea and transient chills. Provide analgesia, antiemetic access and written safety instructions. [42,46]\n\n[Chances & Risks: side-effect rates and serious events](#/info/ft-loss-counseling) · [Contraindications and follow-up](#/info/ft-loss-medication)',
     citation: [
       42,
       46,
       48,
       50
     ],
-    summary: 'Missed loss: combination treatment improves success; counsel expected bleeding and arrange completion assessment',
     next: 'ft-loss-reassessment'
   },
   {
@@ -499,13 +498,12 @@ export const FIRST_TRIMESTER_NODES: DecisionNode[] = [
     type: 'question',
     module: 3,
     title: 'Confirm Location and Nonviability Before Treatment',
-    body: '**Do not use hCG, last menstrual period or an open cervix alone to diagnose pregnancy loss.** Confirm an intrauterine pregnancy and review qualified transvaginal ultrasound findings before routine miscarriage treatment. [42,45,46]\n\n**Diagnostic SRU findings on adequate TVUS:** CRL ≥7 mm without cardiac activity; mean sac diameter ≥25 mm without embryo; or no embryo with cardiac activity ≥11 days after a scan with a yolk sac / ≥14 days after a scan with a gestational sac without a yolk sac. [45]\n\nAt a measurement boundary, with uncertain dating or inadequate images, obtain expert review. NICE recommends a second opinion and/or repeat TVUS even at size cutoffs. [46]\n\n[Ultrasound criteria and timing](#/info/ft-loss-diagnosis) · [Quantitative hCG](#/info/ft-loss-hcg)',
+    body: '**One quantitative hCG + a questionable ultrasound is NOT enough.** Do not choose confirmed loss until a reliable diagnostic criterion is documented. [42,45,46]\n\n**SRU: ANY ONE of these findings on adequate transvaginal ultrasound establishes nonviability:**\n\n1. **CRL ≥7 mm** with **no cardiac activity**.\n2. **Mean sac diameter ≥25 mm** with **no embryo**.\n3. Prior sac **with a yolk sac**: **≥11 days later**, no embryo with cardiac activity.\n4. Prior sac **without a yolk sac**: **≥14 days later**, no embryo with cardiac activity. [45]\n\nThese are alternatives, not four requirements. A clearly diagnostic single TVUS can meet SRU criteria without serial hCG. **If images, measurements or scan dates are uncertain, do not declare loss.** NICE adds second opinion and/or repeat TVUS ≥7 days at the size thresholds. [42,46]\n\nCRL <7 mm without heartbeat, an empty sac <25 mm, LMP dates or abnormal hCG trends alone do not establish loss. [45,46]\n\n[Definitions, examples and patient discussion](#/info/ft-loss-diagnosis) · [hCG limitations](#/info/ft-loss-hcg)',
     citation: [
       42,
       45,
       46
     ],
-    summary: 'Confirm Location and Nonviability Before Treatment',
     options: [
       {
         label: 'Confirmed IUP and nonviability established',
@@ -987,5 +985,6 @@ export const FIRST_TRIMESTER_CITATIONS: Citation[] = [
   {num: 47, text: 'Barnhart KT et al. Differences in Serum Human Chorionic Gonadotropin Rise in Early Pregnancy by Race and Value at Presentation. 2016. https://doi.org/10.1097/AOG.0000000000001568'},
   {num: 48, text: 'Schreiber CA et al. Mifepristone Pretreatment for the Medical Management of Early Pregnancy Loss. NEJM 2018. https://pmc.ncbi.nlm.nih.gov/articles/PMC6437668/'},
   {num: 49, text: 'RCOG. Recovering from surgical management of a miscarriage. https://www.rcog.org.uk/for-the-public/browse-our-patient-information/recovering-from-surgical-management-of-a-miscarriage/'},
+  {num: 51, text: 'Luise C et al. Outcome of expectant management of spontaneous first trimester miscarriage: observational study. BMJ 2002;324:873–875, Table 2. https://doi.org/10.1136/bmj.324.7342.873'},
   {num: 50, text: 'FDA. Mifeprex prescribing information, 2023. Contraindications and safety counseling; early-loss use is off label. https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/020687s025lbl.pdf'},
 ];

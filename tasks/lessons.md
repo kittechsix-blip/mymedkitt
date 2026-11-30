@@ -50,3 +50,8 @@ When updating a consult recommendation, inspect its tree, summaries, critical ac
 
 ## 2026-11-29: Keep shared DVT guidance institution-neutral
 myMedKitt DVT is for clinicians across practice settings. Do not include Dell Seton/USACS branding, local service routing or institution-specific timing. Use professional-society evidence and clinically determined referral, imaging and disposition; keep the original institutional infographic in Dell Seton Ops. Review titles, option labels, summaries, references and search indexes as well as body text.
+
+## 2026-11-29: Counseling needs actionable numbers and visible diagnostic criteria
+- User correction: listing treatment choices and generic side effects did not answer failure likelihood, event frequency or diagnostic certainty.
+- For pregnancy-loss counseling, show diagnosis-specific outcomes with time horizon, population and endpoint. Distinguish incomplete response from additional treatment and emergency surgery. Quantify common adverse effects and rare serious events from the relevant regimen trial, retaining uncertainty.
+- Irreversible-treatment diagnostic criteria must be visible before the confirmation choice, not hidden under More Details. State which findings are definitive, which are uncertain and the exact repeat interval; do not diagnose from hCG alone.
