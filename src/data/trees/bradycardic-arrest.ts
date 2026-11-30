@@ -265,7 +265,7 @@ export const BRADYCARDIC_ARREST_NODES: DecisionNode[] = [
     type: 'result',
     module: 5,
     title: 'ROSC Achieved',
-    body: '**ROSC → Post-Cardiac Arrest Care**\n\n• [Post-Cardiac Arrest Care](#/tree/post-rosc)\n• 12-lead ECG — identify cause (STEMI, hyperK pattern, drug toxicity)\n• Continue pacing — do not remove TCP until TVP or stable intrinsic rhythm\n• **Cardiology consult** for permanent pacing evaluation\n• Targeted temperature management per protocol\n• Serial labs: K, lactate, troponin, blood gas',
+    body: '**ROSC → Post-Cardiac Arrest Care**\n\n• [Post-Cardiac Arrest Care](#/tree/post-rosc)\n• 12-lead ECG — identify cause (STEMI, hyperK pattern, drug toxicity)\n• Continue pacing — do not remove TCP until TVP or stable intrinsic rhythm\n• **Cardiology consult** for permanent pacing evaluation\n• Temperature control per post-arrest protocol\n• Serial labs: K, lactate, troponin, blood gas',
     recommendation: 'Post-ROSC care: maintain pacing, 12-lead ECG, identify cause, cardiology consult.',
     confidence: 'definitive',
     citation: [2, 3],
