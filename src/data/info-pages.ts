@@ -16,6 +16,7 @@ import { INFO_PAGES_ARDS } from './new-content/ards-info.js';
 import { INFO_PAGES_BCT } from './new-content/blunt-chest-trauma-info.js';
 import { INFO_PAGES_SBOV } from './new-content/bowel-obstruction-volvulus-info.js';
 import { INFO_PAGES_SCADV } from './new-content/scad-vasospasm-info.js';
+import { INFO_PAGES_BT_REACTION } from './new-content/blood-transfusions-info.js';
 // MedKitt — Info Page Data (Hardcoded Fallback)
 // Static info page definitions used as tier-3 fallback when Supabase and IndexedDB are unavailable.
 // Rendering logic lives in components/info-page.ts.
@@ -31743,6 +31744,7 @@ export const INFO_PAGES: Record<string, InfoPage> = {
   ...INFO_PAGES_BCT,
   ...INFO_PAGES_SBOV,
   ...INFO_PAGES_SCADV,
+  ...INFO_PAGES_BT_REACTION,
   'asystole-steps': {
   "id": "asystole-steps",
   "title": "Asystole: bedside steps",

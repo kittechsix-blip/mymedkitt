@@ -2737,6 +2737,7 @@ export const TOOLBAR_CONFIGS: Record<string, ToolbarItem[]> = {
     { id: 'taco-trali', label: 'TACO/TRALI', icon: '🫁', action: 'jump', target: 'bt-taco-trali' },
     { id: 'txa', label: 'TXA', icon: '💉', action: 'jump', target: 'bt-txa' },
     { id: 'calcium', label: 'Calcium', icon: '🦴', action: 'jump', target: 'bt-calcium' },
+    { id: 'reaction', label: 'Reaction', icon: '📋', action: 'overlay', target: 'bt-reaction-checklist' },
   ],
   'peripheral-neuropathy': [
     { id: 'fvc-nif', label: 'FVC/NIF', icon: '🫁', action: 'calculator', target: 'gbs-fvc-nif' },
