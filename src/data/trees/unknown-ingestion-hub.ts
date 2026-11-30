@@ -312,7 +312,7 @@ export const UNKNOWN_INGESTION_HUB_CITATIONS: Citation[] = [
   { num: 9, text: 'EMCrit/IBCC. Tox toxidromes, decontamination, and antidote review. https://emcrit.org/ibcc/ Accessed 2026-07-25.' },
   { num: 10, text: 'Sporer KA, Khayam-Bashi H. Acetaminophen and salicylate serum levels in patients with suicidal ingestion or altered mental status. Am J Emerg Med. 1996;14(5):443-446. doi:10.1016/S0735-6757(96)90146-1. PMID 8765104.' },
   { num: 11, text: 'Hoffman RS, Burns MM, Gosselin S. Ingestion of caustic substances. N Engl J Med. 2020;382(18):1739-1748. doi:10.1056/NEJMra1810769. PMID 32348645.' },
-  { num: 12, text: 'DIGIFab (digoxin immune Fab [ovine]) prescribing information. BTG International Inc; FDA-approved labeling. https://www.fda.gov/media/74693/download' },
+  { num: 12, text: 'DIGIFab (digoxin immune Fab [ovine]) prescribing information. BTG International Inc; FDA-approved labeling. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c05ee6a5-c98b-45f4-83fd-40781639d653' },
   { num: 13, text: 'Eddleston M, Buckley NA, Eyer P, Dawson AH. Management of acute organophosphorus pesticide poisoning. Lancet. 2008;371(9612):597-607. doi:10.1016/S0140-6736(07)61202-1. PMID 17706760.' },
   { num: 14, text: 'Kraut JA, Mullins ME. Toxic alcohols. N Engl J Med. 2018;378(3):270-280. doi:10.1056/NEJMra1615295. PMID 29342392.' },
   { num: 15, text: 'Bruccoleri RE, Burns MM. A literature review of the use of sodium bicarbonate for the treatment of QRS widening. J Med Toxicol. 2016;12(1):121-129. doi:10.1007/s13181-015-0483-y. PMID 26159649.' },
