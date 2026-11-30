@@ -249,7 +249,7 @@ export const ANTICOAG_REVERSAL_NODES: DecisionNode[] = [
       },
       alternative: {
         drug: '4-Factor PCC (Kcentra)',
-        dose: '4F-PCC (off-label for DOACs): 25-50 units/kg IV bolus; use the higher end for life-threatening or intracranial bleeding (50 units/kg), maximum and repeat dosing per institutional protocol.',
+        dose: '4F-PCC (off-label for fondaparinux): 25-50 units/kg IV bolus; use the higher end for life-threatening or intracranial bleeding (50 units/kg), maximum and repeat dosing per institutional protocol.',
         route: 'IV',
         frequency: 'Once',
         duration: 'Single dose',
