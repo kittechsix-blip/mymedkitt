@@ -176,7 +176,7 @@ export const UNKNOWN_INGESTION_HUB_NODES: DecisionNode[] = [
     type: 'result',
     module: 2,
     title: 'Digoxin / Cardiac Glycoside',
-    body: 'Open [Digoxin Toxicity](#/tree/digoxin-toxicity).\n\n**Next 5 minutes:** ECG (any rhythm except VT/VF), level, K+ (high K predicts mortality in acute, treat with [Digibind](#/drug/digifab/dosing) NOT calcium first). [Atropine](#/drug/atropine/bradycardia) 0.5-1 mg IV for symptomatic brady. Empiric 10-20 vials Digibind for life-threatening arrhythmia / cardiac arrest. Plant exposure (oleander, foxglove): assume worse, dose higher.',
+    body: 'Open [Digoxin Toxicity](#/tree/digoxin-toxicity).\n\n**Next 5 minutes:** ECG (any rhythm except VT/VF), level, K+ (high K predicts mortality in acute, treat with [DigiFab](#/drug/digifab/dosing) NOT calcium first). [Atropine](#/drug/atropine/bradycardia) 0.5-1 mg IV for symptomatic brady. Empiric 10-20 vials Digibind for life-threatening arrhythmia / cardiac arrest. Plant exposure (oleander, foxglove): assume worse, dose higher.',
     recommendation: 'Hyperkalemia + brady + GI + visual = call Digibind in. Calcium is debated.',
     citation: [9, 12],
     safetyLevel: 'critical',
