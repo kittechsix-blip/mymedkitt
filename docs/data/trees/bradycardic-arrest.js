@@ -240,7 +240,7 @@ export const BRADYCARDIC_ARREST_NODES = [
         type: 'result',
         module: 5,
         title: 'ROSC Achieved',
-        body: '**ROSC → Post-Cardiac Arrest Care**\n\n• [Post-Cardiac Arrest Care](#/tree/post-rosc)\n• 12-lead ECG — identify cause (STEMI, hyperK pattern, drug toxicity)\n• Continue pacing — do not remove TCP until TVP or stable intrinsic rhythm\n• **Cardiology consult** for permanent pacing evaluation\n• Targeted temperature management per protocol\n• Serial labs: K, lactate, troponin, blood gas',
+        body: '**ROSC → Post-Cardiac Arrest Care**\n\n• [Post-Cardiac Arrest Care](#/tree/post-rosc)\n• 12-lead ECG — identify cause (STEMI, hyperK pattern, drug toxicity)\n• Continue pacing — do not remove TCP until TVP or stable intrinsic rhythm\n• **Cardiology consult** for permanent pacing evaluation\n• Temperature control per post-arrest protocol\n• Serial labs: K, lactate, troponin, blood gas',
         recommendation: 'Post-ROSC care: maintain pacing, 12-lead ECG, identify cause, cardiology consult.',
         confidence: 'definitive',
         citation: [2, 3],
@@ -289,7 +289,7 @@ export const BRADYCARDIC_ARREST_MODULE_LABELS = [
 ];
 export const BRADYCARDIC_ARREST_CITATIONS = [
     { num: 1, text: 'Farkas J. Bradycardia. EMCrit IBCC. https://emcrit.org/ibcc/bradycardia/' },
-    { num: 2, text: 'Panchal AR et al. 2023 AHA Focused Update on ACLS. Circulation. 2023.' },
+    { num: 2, text: 'Wigginton JG et al. Part 9: Adult Advanced Life Support: 2025 American Heart Association Guidelines for CPR and ECC. Circulation. 2025;152(suppl 2):S538-S577. https://doi.org/10.1161/CIR.0000000000001376' },
     { num: 3, text: 'Soar J et al. ERC Guidelines 2021: Advanced Life Support. Resuscitation. 2021;161:115-151.' },
     { num: 4, text: 'First10EM. Bradycardia in the ED. first10em.com.' },
     { num: 5, text: 'Neumar RW et al. Part 8: Adult ACLS. Circulation. 2010.' },

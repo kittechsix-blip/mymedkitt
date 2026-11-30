@@ -105,7 +105,7 @@ export const ANTICOAG_REVERSAL_NODES = [
         type: 'result',
         module: 2,
         title: 'Urgent Warfarin (Coumadin) Reversal',
-        body: '**Two simultaneous therapies — BOTH required:**\n\n**[1] [Vitamin K (Mephyton)](#/drug/vitamin-k/warfarin reversal)** 10 mg IV over 30 minutes\n• Takes 6-12h to work, but prevents INR rebound when PCC wears off (6-8h)\n• **IV only** — SC has erratic absorption, IM causes hematoma\n\n**[2] [4-Factor PCC (Kcentra)](#/drug/pcc-4factor/warfarin reversal)** — Warfarin reversal: 4F-PCC fixed dose **1000 IU** (PROPER-3) or per institutional protocol [23]\n• PROPER-3 excluded intracranial bleeding. For ICH, use the institutional weight-based protocol below.\n• Institutional weight-based protocol (INR-tiered):\n• INR 1.3-2: 15 units/kg (max 1,500 units)\n• INR 2-4: 25 units/kg (max 2,500 units)\n• INR 4-6: 35 units/kg (max 3,500 units)\n• INR >6: 50 units/kg (max 5,000 units)\n• **Alternative if PCC unavailable:** 4 units [FFP](#/drug/ffp/warfarin reversal)\n\n**For ICH:** PCC immediately without waiting for INR. Follow INR q3-6h. [1,2,15]\n\n**Fixed-dose PCC** (non-CNS, non-life-threatening): 1,500 units (or 2,000 if >95 kg or INR >7.5). Repeat INR at 30 min; give more PCC if INR >1.4. [15]',
+        body: '**Two simultaneous therapies — BOTH required:**\n\n**[1] [Vitamin K (phytonadione)](#/drug/vitamin-k/warfarin reversal)** 10 mg IV over 30 minutes\n• Takes 6-12h to work, but prevents INR rebound when PCC wears off (6-8h)\n• **IV only** — SC has erratic absorption, IM causes hematoma\n\n**[2] [4-Factor PCC (Kcentra)](#/drug/pcc-4factor/warfarin reversal)** — Warfarin reversal: 4F-PCC fixed dose **1000 IU** (PROPER-3) or per institutional protocol [23]\n• PROPER-3 excluded intracranial bleeding. For ICH, use the institutional weight-based protocol below.\n• Institutional weight-based protocol (INR-tiered):\n• INR 1.3-2: 15 units/kg (max 1,500 units)\n• INR 2-4: 25 units/kg (max 2,500 units)\n• INR 4-6: 35 units/kg (max 3,500 units)\n• INR >6: 50 units/kg (max 5,000 units)\n• **Alternative if PCC unavailable:** 4 units [FFP](#/drug/ffp/warfarin reversal)\n\n**For ICH:** PCC immediately without waiting for INR. Follow INR q3-6h. [1,2,15]\n\n**Fixed-dose PCC** (non-CNS, non-life-threatening): 1,500 units (or 2,000 if >95 kg or INR >7.5). Repeat INR at 30 min; give more PCC if INR >1.4. [15]',
         citation: [1, 2, 7, 15, 23],
         treatment: {
             firstLine: {
@@ -241,7 +241,7 @@ export const ANTICOAG_REVERSAL_NODES = [
             },
             alternative: {
                 drug: '4-Factor PCC (Kcentra)',
-                dose: '4F-PCC (off-label for DOACs): 25-50 units/kg IV bolus; use the higher end for life-threatening or intracranial bleeding (50 units/kg), maximum and repeat dosing per institutional protocol.',
+                dose: '4F-PCC (off-label for fondaparinux): 25-50 units/kg IV bolus; use the higher end for life-threatening or intracranial bleeding (50 units/kg), maximum and repeat dosing per institutional protocol.',
                 route: 'IV',
                 frequency: 'Once',
                 duration: 'Single dose',
