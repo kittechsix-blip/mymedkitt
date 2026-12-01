@@ -25,7 +25,7 @@ export const AGE_ADJUSTED_DDIMER_CALCULATOR = {
     id: 'age-adjusted-ddimer',
     title: 'Age-Adjusted D-dimer',
     subtitle: 'PE rule-out cutoff for age >50',
-    description: 'Use ONLY in low or intermediate (PE-unlikely) pretest probability: Wells ≤4 or revised Geneva <11. In high probability, skip the D-dimer and go to CTPA. Enter the age, the D-dimer exactly as your lab reports it, and the lab\'s units. The calculator converts units and applies the age-adjusted cutoff (ADJUST-PE; 2026 AHA/ACC guideline Class 2a, LOE B-R). Pretest probability tools: [Wells PE](#/calculator/wells-pe), [Revised Geneva](#/calculator/revised-geneva), [PERC](#/calculator/perc-rule).',
+    description: 'Use ONLY in low or intermediate (PE-unlikely) pretest probability: Wells ≤4 or revised Geneva <11. In high probability, skip the D-dimer and go to CTPA. Enter the age, the D-dimer exactly as your lab reports it, and the lab\'s units. The calculator converts units and applies the age-adjusted cutoff (ADJUST-PE; 2026 AHA/ACC guideline Class 2a, LOE B-R). Pretest probability tools: Wells PE, Revised Geneva, PERC.',
     fields: [
         { name: 'age', label: 'Age', type: 'number', points: 0, unit: 'years' },
         {
@@ -52,7 +52,7 @@ export const AGE_ADJUSTED_DDIMER_CALCULATOR = {
         },
     ],
     results: [],
-    thresholdNote: 'Age-adjusted cutoff: age × 10 ng/mL FEU for patients over 50 (500 ng/mL FEU at age 50 or younger). UNIT TRAP: age × 10 assumes FEU. For DDU assays the age-adjusted cutoff is age × 5 (conventional cutoff about 230-250 ng/mL DDU; the calculator uses 250), so confirm your assay\'s own DDU cutoff. Use only in low or intermediate pretest probability; in high probability go to CTPA. Not validated in pregnancy: use [Pregnancy-adapted YEARS](#/calculator/years-algorithm).',
+    thresholdNote: 'Age-adjusted cutoff: age × 10 ng/mL FEU for patients over 50 (500 ng/mL FEU at age 50 or younger). UNIT TRAP: age × 10 assumes FEU. For DDU assays the age-adjusted cutoff is age × 5 (conventional cutoff about 230-250 ng/mL DDU; the calculator uses 250), so confirm your assay\'s own DDU cutoff. Use only in low or intermediate pretest probability; in high probability go to CTPA. Not validated in pregnancy: use the Pregnancy-adapted YEARS calculator.',
     citations: [
         'Righini M, et al. Age-adjusted D-dimer cutoff levels to rule out pulmonary embolism: the ADJUST-PE study. JAMA. 2014;311(11):1117-1124. PMID: 24643601.',
         '2026 AHA/ACC/ACCP/ACEP/CHEST/SCAI/SHM/SIR/SVM/SVN Guideline for the Evaluation and Management of Acute Pulmonary Embolism in Adults. Circulation. 2026;153(12):e977-e1051. doi:10.1161/CIR.0000000000001415.',

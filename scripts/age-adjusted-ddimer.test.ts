@@ -58,6 +58,12 @@ test('missing or invalid inputs give no result', () => {
   assert.equal(calc.computeResult!({ age: 60, ddimer: 0, unit: FEU_NG }).label, 'Enter age and D-dimer');
 });
 
+test('description and thresholdNote render as plain text: no markdown links', () => {
+  assert.ok(!calc.description.includes('](#'));
+  assert.ok(!calc.thresholdNote.includes('](#'));
+  for (const f of calc.fields) assert.ok(!(f.description ?? '').includes('](#'));
+});
+
 test('no em dashes in user-facing text', () => {
   const text = JSON.stringify([calc.description, calc.thresholdNote, calc.fields, calc.citations,
     calc.computeResult!({ age: 72, ddimer: 650, unit: FEU_NG }), calc.computeResult!({ age: 72, ddimer: 900, unit: DDU_NG })]);
