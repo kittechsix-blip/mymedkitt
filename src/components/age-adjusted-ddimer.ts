@@ -99,21 +99,21 @@ export const AGE_ADJUSTED_DDIMER_CALCULATOR: CalculatorDefinition = {
     const ddLine = `**D-DIMER:** **${fmt(dd)} ${u.name}**${u.toNgPerMl === 1000 ? ` (= ${fmt(r.ddNg)} ng/mL)` : ''}`;
     const dduNote = u.feu ? '' : '\n\n**DDU ASSAY:** confirm your assay\'s own DDU cutoff (conventional about 230-250 ng/mL DDU); this calculator uses 250.';
     const compare = adjusted && r.rescuedByAge
-      ? `\n\n**VS CONVENTIONAL CUTOFF:** this result is negative with the age-adjusted cutoff but would be positive at the conventional ${inUnit(r.conventionalNg)}.`
+      ? `\n\n**VS CONVENTIONAL CUTOFF:** this result is negative with the age-adjusted cutoff but would be positive at the conventional ${inUnit(r.conventionalNg)}. ADJUST-PE 3-month failure rate in this band 0.3%.`
       : '';
     const guard = '\n\n**ONLY VALID IF:**\n• Pretest probability is low or intermediate (PE unlikely): Wells ≤4 or revised Geneva <11\n• The patient is not pregnant (use [Pregnancy-adapted YEARS](#/calculator/years-algorithm))\n• The lab units above match the lab report';
 
     if (r.below) {
       return {
-        value: inUnit(r.cutoffNg),
+        value: `Cutoff ${inUnit(r.cutoffNg)}`,
         label: 'BELOW AGE-ADJUSTED CUTOFF',
-        description: `${ddLine}\n${cutoffLine}${compare}\n\n**RESULT: PE EXCLUDED** in low or intermediate (PE-unlikely) probability:\n• No imaging needed\n• ADJUST-PE failure rate 0.3%${dduNote}${guard}`,
+        description: `${ddLine}\n${cutoffLine}${compare}\n\n**RESULT: PE EXCLUDED** in low or intermediate (PE-unlikely) probability:\n• No imaging needed${dduNote}${guard}`,
         colorVar: '--color-decision-active',
       };
     }
 
     return {
-      value: inUnit(r.cutoffNg),
+      value: `Cutoff ${inUnit(r.cutoffNg)}`,
       label: 'AT OR ABOVE CUTOFF',
       description: `${ddLine}\n${cutoffLine}\n\n**RESULT: PE NOT EXCLUDED**\n• Proceed to CTPA (or V/Q)${dduNote}${guard}`,
       colorVar: '--color-danger',

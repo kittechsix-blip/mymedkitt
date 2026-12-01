@@ -41,6 +41,17 @@ test('age exactly 50 uses 500; age 51 uses 510; value equal to cutoff is positiv
   assert.equal(ageAdjustedDdimer(72, 0.72, FEU_UG)!.below, false);
 });
 
+test('headline is the cutoff; 0.3% failure rate appears only in the age-rescued band', () => {
+  const rescued = calc.computeResult!({ age: 72, ddimer: 650, unit: FEU_NG });
+  assert.equal(rescued.value, 'Cutoff 720 ng/mL FEU');
+  assert.match(rescued.description, /ADJUST-PE 3-month failure rate in this band 0\.3%/);
+  const low = calc.computeResult!({ age: 72, ddimer: 300, unit: FEU_NG });
+  assert.equal(low.label, 'BELOW AGE-ADJUSTED CUTOFF');
+  assert.ok(!/0\.3%/.test(low.description));
+  assert.ok(!/0\.3%/.test(calc.computeResult!({ age: 40, ddimer: 300, unit: FEU_NG }).description));
+  assert.equal(calc.computeResult!({ age: 72, ddimer: 0.9, unit: FEU_UG }).value, 'Cutoff 0.72 µg/mL FEU');
+});
+
 test('missing or invalid inputs give no result', () => {
   assert.equal(ageAdjustedDdimer(0, 500, FEU_NG), null);
   assert.equal(ageAdjustedDdimer(60, 0, FEU_NG), null);
