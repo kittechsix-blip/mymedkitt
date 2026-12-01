@@ -2,12 +2,13 @@ import { bodyModel, HEIGHT, WIDTH, percentages, renderBody, stroke, totalBurn } 
 import { LUND_BROWDER_AGES } from './tbsa-paths.js';
 import { dellSeton, parkland, ruleOf10, validInputs } from './fluids-engine.js';
 export function createBurnSession() {
-    return { mode: 'adult', age: 0, view: 'front', paint: { front: new Uint8Array(WIDTH * HEIGHT), back: new Uint8Array(WIDTH * HEIGHT) }, tbsa: null, weight: null, manual: false, fluids: { volume: '0', hours: '0', crrt: false, multiplier: '4' } };
+    return { mode: 'adult', age: 0, view: 'front', paint: { front: new Uint8Array(WIDTH * HEIGHT), back: new Uint8Array(WIDTH * HEIGHT) }, tbsa: null, weight: null, manual: false, fluids: { volume: '0', hours: '', crrt: false, multiplier: '4' } };
 }
 // In-memory only: retained while moving between tools, cleared on reload.
 export const burnSession = createBurnSession();
 const css = `
 .bk-tool{font-family:inherit;font-size:15px;line-height:1.45;color:#26211e;max-width:560px;margin:auto;display:grid;gap:12px}.bk-tool *{box-sizing:border-box}.bk-tool button,.bk-tool input,.bk-tool select{font:inherit;min-height:44px;border:1px solid #c9b8aa;border-radius:10px;padding:8px 12px;background:white;color:#26211e;max-width:100%}.bk-tool button{cursor:pointer;box-shadow:0 2px 0 #c9b8aa;font-weight:600}.bk-tool button[aria-pressed=true]{background:#BF5700;color:white;border-color:#BF5700}.bk-tool button:focus-visible,.bk-tool input:focus-visible,.bk-tool select:focus-visible{outline:3px solid #BF5700;outline-offset:2px}.bk-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.bk-row>*{flex:1}.bk-tool label{display:grid;gap:4px;font-size:13px;font-weight:600}.bk-tool input{width:100%;min-width:0}.bk-card{background:#fff;border:1px solid #ddcfc4;border-radius:14px;padding:14px}.bk-tool p{margin:0 0 8px}.bk-tool p:last-child{margin-bottom:0}.bk-tool h3{font-size:16px;margin:0 0 8px}.bk-tool small{font-size:12px;color:#60544b}.bk-result{font-size:30px;font-weight:750;font-variant-numeric:tabular-nums}.bk-warning{border-left:4px solid #B22222}.bk-canvas{display:block;width:100%;height:auto;touch-action:none;user-select:none;background:#fff;border:1px solid #ddcfc4;border-radius:14px;cursor:crosshair}.bk-tool details>summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600}.bk-tool ul{padding-left:20px;margin:8px 0}.bk-tool .bk-check{display:flex;align-items:center;gap:10px}.bk-check input{width:20px;height:20px;min-height:20px}.bk-muted{color:#60544b}.bk-tool output{display:block}.bk-tool table{width:100%;font-size:12px;border-collapse:collapse}.bk-tool td,.bk-tool th{padding:5px;text-align:left;border-bottom:1px solid #eee}.bk-tool .bk-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.bk-strip{margin:0;display:grid;gap:6px}.bk-strip figcaption strong{font-size:18px;font-variant-numeric:tabular-nums}.bk-strip-now{position:relative;height:30px}.bk-strip-now span{position:absolute;top:0;white-space:nowrap;background:#26211e;color:#fff;font-size:12px;font-weight:700;line-height:1;padding:5px 9px;border-radius:999px}.bk-strip-now i{position:absolute;bottom:0;border:6px solid transparent;border-top-color:#26211e;border-bottom-width:0;transform:translateX(-50%)}.bk-strip-track{position:relative;display:flex;height:16px;border:2px solid #BF5700;border-radius:8px;overflow:hidden;background:#fff}.bk-strip-track b+b{border-left:2px solid #BF5700}.bk-strip-elapsed{position:absolute;top:0;bottom:0;left:0;background:#BF5700;opacity:.4}.bk-strip-axis{position:relative;height:16px;font-size:12px;color:#60544b}.bk-strip-axis span{position:absolute;top:0;white-space:nowrap}.bk-strip-periods{display:flex}.bk-strip-periods div{min-width:0;display:grid;padding-right:6px}.bk-strip-periods div+div{padding-left:8px;border-left:2px solid #ddcfc4}.bk-strip-periods strong{font-size:18px;font-variant-numeric:tabular-nums}
 `;
 function shell(container, html) {
     container.innerHTML = '';
@@ -177,7 +178,8 @@ export function mountFluids(container, session = burnSession, initialTab = 'dell
     const root = shell(container, `
     <div class="bk-row" role="group" aria-label="Fluid protocol"><button data-tab="dell-seton">Dell Seton</button><button data-tab="parkland">Parkland</button><button data-tab="rule-of-10">Rule of 10s</button></div>
     <div class="bk-grid"><label>Weight (kg)<input data-weight type="number" inputmode="decimal" min="0" step="any" placeholder="Enter weight"></label><label>TBSA (%)<input data-tbsa type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="Enter TBSA"></label></div>
-    <div data-parkland class="bk-card"><label>Formula<select data-multiplier><option value="4">Classic Parkland · 4 mL/kg/%</option><option value="3">Pediatric starting formula · 3 mL/kg/%</option></select></label><label>Hours since burn<input data-hours type="number" inputmode="decimal" min="0" max="24" step="any" value="0"></label></div>
+    <figure data-strip class="bk-card bk-strip" aria-label="24-hour fluid plan from time of burn"></figure>
+    <div data-parkland class="bk-card"><label>Formula<select data-multiplier><option value="4">Classic Parkland · 4 mL/kg/%</option><option value="3">Pediatric starting formula · 3 mL/kg/%</option></select></label><label>Hours since burn<input data-hours type="number" inputmode="decimal" min="0" max="24" step="any" placeholder="Enter hours"></label></div>
     <label data-volume-label>Total resuscitation fluid already given since burn (mL)<input data-volume type="number" inputmode="decimal" min="0" step="any" value="0"></label>
     <label data-crrt-label class="bk-check"><input data-crrt type="checkbox">CRRT has started</label>
     <output data-result class="bk-card" aria-live="polite"></output>
@@ -189,7 +191,7 @@ export function mountFluids(container, session = burnSession, initialTab = 'dell
     <p>The source explicitly describes 15× and 20× as cumulative mL thresholds, not hourly rates. Initial tiers clarified by Dr. Andrew Kitlowski on September 14, 2026: no weight adjustment to the Dell Seton starting rate. This is an initial estimate, not the current titrated infusion rate.</p></details>
   `);
     let tab = initialTab;
-    const weight = root.querySelector('[data-weight]'), tbsa = root.querySelector('[data-tbsa]'), volume = root.querySelector('[data-volume]'), hours = root.querySelector('[data-hours]'), crrt = root.querySelector('[data-crrt]'), multiplier = root.querySelector('[data-multiplier]'), result = root.querySelector('[data-result]');
+    const weight = root.querySelector('[data-weight]'), tbsa = root.querySelector('[data-tbsa]'), volume = root.querySelector('[data-volume]'), hours = root.querySelector('[data-hours]'), crrt = root.querySelector('[data-crrt]'), multiplier = root.querySelector('[data-multiplier]'), result = root.querySelector('[data-result]'), strip = root.querySelector('[data-strip]');
     volume.value = session.fluids.volume;
     hours.value = session.fluids.hours;
     crrt.checked = session.fluids.crrt;
@@ -205,6 +207,7 @@ export function mountFluids(container, session = burnSession, initialTab = 'dell
         visible('[data-crrt-label]', tab === 'dell-seton');
         visible('[data-source]', tab === 'dell-seton');
         result.classList.remove('bk-warning');
+        visible('[data-strip]', false);
         if (!validInputs(w, t)) {
             result.textContent = 'Enter a weight greater than zero and a TBSA greater than 0 and no more than 100%. No rate calculated.';
             return;
@@ -237,11 +240,25 @@ export function mountFluids(container, session = burnSession, initialTab = 'dell
             result.innerHTML = `<div class="bk-result">${fmt(ruleOf10(t, w))} mL/hr LR</div><p><strong>Initial adult Rule of 10s rate</strong></p><p>${fmt(t)}% × 10; add 100 mL/hr per complete 10 kg above 80 kg. Titrate to UOP 0.5–1 mL/kg/hr. Not validated for pediatric use.</p>${t < 20 ? '<p>Below 20% TBSA: assess whether formula-based resuscitation is indicated.</p>' : ''}`;
         }
         else {
+            const m = Number(multiplier.value), placed = Number.isFinite(h) && h >= 0 && h < 24;
+            // 24-hour strip. Every number comes from parkland(): the whole plan at hour 0, the marker from the entered hours.
+            const plan = parkland(w, t, 0, 0, m), now = placed ? parkland(w, t, h, v, m) : null, pct = placed ? h / 24 * 100 : 0;
+            strip.innerHTML = `<figcaption><strong>${fmt(plan.total)} mL over 24 hours</strong><br><small>${m} × ${fmt(w)} kg × ${fmt(t)}%, counted from the time of burn</small></figcaption>
+      ${now ? `<div class="bk-strip-now" aria-hidden="true"><span style="left:${pct}%;transform:translateX(-${pct}%)">Now · ${fmt(h)} h</span><i style="left:${pct}%"></i></div>` : ''}
+      <div class="bk-strip-track" aria-hidden="true">${now ? `<div class="bk-strip-elapsed" style="width:${pct}%"></div>` : ''}<b style="flex:8"></b><b style="flex:16"></b></div>
+      <div class="bk-strip-axis" aria-hidden="true"><span style="left:0">Burn</span><span style="left:33.333%;transform:translateX(-50%)">8 h</span><span style="right:0">24 h</span></div>
+      <div class="bk-strip-periods"><div style="flex:8"><small>First 8 hours</small><strong>${fmt(plan.target)} mL</strong></div><div style="flex:16"><small>Next 16 hours</small><strong>${fmt(plan.total - plan.target)} mL</strong></div></div>
+      ${now ? `<small>Now: ${fmt(h)} h since burn, ${fmt(now.remainingHours)} h left in ${h < 8 ? 'the first 8 hours' : 'the next 16 hours'}.</small>` : ''}`;
+            visible('[data-strip]', true);
+            if (hours.value.trim() === '') {
+                result.textContent = 'Enter hours since burn to place now on the 24-hour plan. No rate calculated.';
+                return;
+            }
             if (!Number.isFinite(h) || h < 0 || h >= 24) {
                 result.textContent = 'This starting formula covers the first 24 hours from time of burn. Enter 0 to less than 24 hours; at or beyond 24 hours reassess with the burn team.';
                 return;
             }
-            const m = Number(multiplier.value), p = parkland(w, t, h, v, m);
+            const p = now;
             result.innerHTML = `<div class="bk-result">${fmt(p.rate)} mL/hr LR</div><p><strong>Calculated remaining-volume rate · ${h < 8 ? 'first 8-hour' : '8–24-hour'} window</strong></p><p>${m} × ${fmt(w)} kg × ${fmt(t)}% = <strong>${fmt(p.total)} mL over 24 hours</strong>.</p><p>Half in first 8 hours (${fmt(p.firstRate)} mL/hr when started at injury); half over next 16 hours (${fmt(p.secondRate)} mL/hr).</p><p>${fmt(p.remainingVolume)} mL remaining to this window’s target ÷ ${fmt(p.remainingHours)} hours. Subtracts the <strong>actual ${fmt(v)} mL already given</strong>; does not assume prior treatment.</p><p><strong>Review before use:</strong> this arithmetic estimate does not authorize rapid catch-up or boluses. Titrate to response with the burn team, especially with delayed presentation. ${v >= p.target ? 'The window’s calculated volume has already been met; 0 is not an instruction to stop needed fluid.' : ''}</p>${m === 3 ? '<p>Pediatric care: add separately calculated maintenance with dextrose; monitor glucose and use pediatric UOP goals.</p>' : '<p>Classic Parkland is the historical 4 mL formula. The <a href="https://academic.oup.com/jbcr/article/45/3/565/7458089" target="_blank" rel="noopener noreferrer">2024 ABA adult guideline</a> recommends initiating at 2 mL/kg/% for adults with ≥20% burns. Select the treating burn center’s protocol.</p>'}`;
         }
     }
