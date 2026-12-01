@@ -38,6 +38,8 @@ export const TOOLBAR_OVERFLOW = new Set([
     'pedi-resus-numbers',
     'lyme-disease',
     'dress-syndrome',
+    'pe-treatment',
+    'ct-decision-support',
     // 'headache-hub' is added in Phase 7 when the consult ships.
 ]);
 // Exported so scripts/validate-cross-links.mjs can validate every toolbar
@@ -281,6 +283,8 @@ export const TOOLBAR_CONFIGS = {
         { id: 'perc-calc', label: 'PERC', icon: '✓', action: 'calculator', target: 'perc-rule' },
         { id: 'alvarado-calc', label: 'Alvarado', icon: '🔢', action: 'calculator', target: 'alvarado-score' },
         { id: 'radiation', label: 'Radiation', icon: '☢️', action: 'overlay', target: 'ct-radiation-doses' },
+        { id: 'geneva-calc', label: 'Geneva', icon: '🔢', action: 'calculator', target: 'revised-geneva' },
+        { id: 'ddimer-calc', label: 'D-dimer', icon: '🧪', action: 'calculator', target: 'age-adjusted-ddimer' },
     ],
     'precip-delivery': [
         { id: 'deliver', label: 'Deliver', icon: '\uD83D\uDC76', action: 'jump', target: 'precip-head' },
@@ -1097,6 +1101,10 @@ export const TOOLBAR_CONFIGS = {
         { id: 'pe-resus', label: 'Resus Bundle', icon: '\uD83D\uDEA8', action: 'calculator', target: 'pe-resus-checklist' },
         { id: 'pesi', label: 'PESI', icon: '\uD83E\uDEC1', action: 'calculator', target: 'pesi' },
         { id: 'spesi', label: 'sPESI', icon: '\uD83E\uDEC1', action: 'calculator', target: 'spesi' },
+        { id: 'wells-pe', label: 'Wells PE', icon: '🫁', action: 'calculator', target: 'wells-pe' },
+        { id: 'revised-geneva', label: 'Geneva', icon: '🔢', action: 'calculator', target: 'revised-geneva' },
+        { id: 'perc-rule', label: 'PERC', icon: '✓', action: 'calculator', target: 'perc-rule' },
+        { id: 'age-adj-ddimer', label: 'D-dimer', icon: '🧪', action: 'calculator', target: 'age-adjusted-ddimer' },
     ],
     'acid-base': [
         { id: 'anion-gap', label: 'AG', icon: '\uD83E\uDDEA', action: 'calculator', target: 'anion-gap' },

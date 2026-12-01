@@ -24695,9 +24695,8 @@ const WELLS_PE_CALCULATOR = {
         { name: 'malignancy', label: 'Active malignancy', type: 'toggle', points: 1, description: 'Treatment within 6 months or palliative' },
     ],
     results: [
-        { min: -Infinity, max: 2, label: 'Low Risk', risk: 'PE unlikely', mortality: '~1.3% PE prevalence. Proceed to D-dimer.', colorVar: '--color-decision-active' },
-        { min: 2, max: 7, label: 'Moderate Risk', risk: 'PE possible', mortality: '~16.2% PE prevalence. Proceed to D-dimer.', colorVar: '--color-warning' },
-        { min: 7, max: Infinity, label: 'High Risk', risk: 'PE likely', mortality: '~37.5% PE prevalence. Proceed directly to CTPA.', colorVar: '--color-danger' },
+        { min: -Infinity, max: 4.5, label: 'PE Unlikely', risk: 'Score ≤ 4', mortality: 'Proceed to D-dimer (age-adjusted if over 50); PERC first if gestalt also low. Negative D-dimer excludes PE. About 7.8% of patients in this group had PE (Wells 2000).', colorVar: '--color-decision-active' },
+        { min: 4.5, max: Infinity, label: 'PE Likely', risk: 'Score > 4', mortality: 'Proceed directly to CTPA (V/Q if contrast contraindicated). Do NOT use PERC or D-dimer to rule out.', colorVar: '--color-danger' },
     ],
     thresholdNote: 'Two-level: Score ≤ 4 = PE unlikely (proceed to D-dimer). Score > 4 = PE likely (proceed to CTPA). Do NOT use PERC or D-dimer in high pre-test probability.',
     citations: [
