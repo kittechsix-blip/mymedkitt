@@ -4,7 +4,7 @@
 // EMCrit-based protocol (Weingart)
 export const DELAYED_SEQUENCE_INTUBATION_CRITICAL_ACTIONS = [
     { text: 'DSI is procedural sedation where the procedure is preoxygenation — ketamine preserves spontaneous breathing and airway reflexes', nodeId: 'dsi-start' },
-    { text: 'Ketamine 1-1.5 mg/kg IV SLOW PUSH over 15-30 seconds — rapid push risks transient apnea', nodeId: 'dsi-ketamine-dose' },
+    { text: 'Ketamine 1-1.5 mg/kg IV SLOW PUSH over 60 seconds. Faster push risks transient apnea', nodeId: 'dsi-ketamine-dose' },
     { text: 'Keep nasal cannula at 15 L/min throughout entire DSI including during paralysis — only remove at intubation', nodeId: 'dsi-preox-technique' },
     { text: '15-20% of DSI patients avoid intubation entirely once sedation improves oxygenation — reassess before paralysis', nodeId: 'dsi-reassess' },
     { text: 'Abort to RSI if SpO2 remains <95% after 10 minutes of optimal preoxygenation', nodeId: 'dsi-abort-criteria' },
@@ -122,17 +122,17 @@ export const DELAYED_SEQUENCE_INTUBATION_NODES = [
         type: 'info',
         module: 3,
         title: 'Ketamine Administration',
-        body: '[Ketamine Dosing](#/info/dsi-ketamine)\n\n**This is DISSOCIATIVE sedation, NOT full induction.** [1]\n\nGoal: Calm patient, spontaneous breathing, airway reflexes intact — NOT unconscious.\n\n**IV Ketamine Dosing:**\n\n| Parameter | Value |\n|-----------|-------|\n| Initial dose | **1.0-1.5 mg/kg IV** |\n| Administration | **SLOW push over 15-30 seconds** |\n| Redose | 0.5 mg/kg IV every 5 minutes |\n| Onset | ~30 seconds |\n\n**Why SLOW push?**\nRapid IV push risks transient apnea — which defeats DSI\'s purpose. Slow push allows dissociation without respiratory depression. [4]\n\n**Target Dissociation:**\n- Patient is calm, compliant with preoxygenation\n- Still spontaneously breathing\n- Still protecting airway (gag/cough intact)\n- Nystagmus present (sign of dissociation)\n\n**IM Ketamine (if no IV):** 4-6 mg/kg IM — onset 5-10 min, not preferred',
+        body: '[Ketamine Dosing](#/info/dsi-ketamine)\n\n**This is DISSOCIATIVE sedation, NOT full induction.** [1]\n\nGoal: Calm patient, spontaneous breathing, airway reflexes intact — NOT unconscious.\n\n**IV Ketamine Dosing:**\n\n| Parameter | Value |\n|-----------|-------|\n| Initial dose | **1.0-1.5 mg/kg IV** |\n| Administration | **SLOW push over 60 seconds** |\n| Redose | 0.5 mg/kg IV every 5 minutes |\n| Onset | ~30 seconds |\n\n**Why SLOW push?**\nRapid IV push risks transient apnea — which defeats DSI\'s purpose. Slow push allows dissociation without respiratory depression. [4]\n\n**Target Dissociation:**\n- Patient is calm, compliant with preoxygenation\n- Still spontaneously breathing\n- Still protecting airway (gag/cough intact)\n- Nystagmus present (sign of dissociation)\n\n**IM Ketamine (if no IV):** 4-6 mg/kg IM — onset 5-10 min, not preferred',
         citation: [1, 4, 6],
         next: 'dsi-ketamine-give',
-        summary: 'Ketamine 1-1.5 mg/kg IV SLOW PUSH over 15-30 sec — goal is dissociation with spontaneous breathing, not unconsciousness',
+        summary: 'Ketamine 1-1.5 mg/kg IV SLOW PUSH over 60 sec. Goal is dissociation with spontaneous breathing, not unconsciousness',
     },
     {
         id: 'dsi-ketamine-give',
         type: 'question',
         module: 3,
         title: 'Administer Ketamine',
-        body: '**Give ketamine 1-1.5 mg/kg IV slow push over 15-30 seconds.**\n\n**Monitor for dissociation (30-60 seconds):**\n- Patient becomes calm\n- Stops fighting oxygen delivery\n- Nystagmus appears\n- Still breathing spontaneously\n- May have subtle purposeful movements\n\n**If not adequately dissociated:**\n- Wait 60-90 seconds before redosing\n- Redose: 0.5 mg/kg IV\n- Repeat until dissociation achieved\n\n**Side effects to anticipate:**\n- Hypersalivation (have suction ready)\n- Transient hypertension/tachycardia (expected)\n- Emergence reactions (post-procedure, benzos if needed)\n\nIs patient adequately dissociated?',
+        body: '**Give ketamine 1-1.5 mg/kg IV slow push over 60 seconds.**\n\n**Monitor for dissociation (30-60 seconds):**\n- Patient becomes calm\n- Stops fighting oxygen delivery\n- Nystagmus appears\n- Still breathing spontaneously\n- May have subtle purposeful movements\n\n**If not adequately dissociated:**\n- Wait 60-90 seconds before redosing\n- Redose: 0.5 mg/kg IV\n- Repeat until dissociation achieved\n\n**Side effects to anticipate:**\n- Hypersalivation (have suction ready)\n- Transient hypertension/tachycardia (expected)\n- Emergence reactions (post-procedure, benzos if needed)\n\nIs patient adequately dissociated?',
         citation: [1, 4],
         options: [
             {
@@ -168,7 +168,7 @@ export const DELAYED_SEQUENCE_INTUBATION_NODES = [
         type: 'info',
         module: 3,
         title: 'Apnea Response',
-        body: '**Apnea After Ketamine — Immediate Response:** [4]\n\n**This is rare but reported.** Usually occurs with rapid IV push.\n\n**Immediate Actions:**\n\n1. **Begin BVM ventilation** with 100% O2 immediately\n2. **Jaw thrust / head tilt** to open airway\n3. **Suction** if secretions present\n4. **Prepare for rapid intubation**\n\n**Convert to RSI:**\n- Patient is already sedated with ketamine\n- Give paralytic (rocuronium 1.2 mg/kg or succinylcholine 1.5 mg/kg)\n- Proceed with intubation\n\n**Prevention:**\n- Always give ketamine as SLOW IV push (15-30 seconds)\n- Avoid bolus dosing\n- Have BVM at bedside before ketamine administration',
+        body: '**Apnea After Ketamine — Immediate Response:** [4]\n\n**This is rare but reported.** Usually occurs with rapid IV push.\n\n**Immediate Actions:**\n\n1. **Begin BVM ventilation** with 100% O2 immediately\n2. **Jaw thrust / head tilt** to open airway\n3. **Suction** if secretions present\n4. **Prepare for rapid intubation**\n\n**Convert to RSI:**\n- Patient is already sedated with ketamine\n- Give paralytic (rocuronium 1.2 mg/kg or succinylcholine 1.5 mg/kg)\n- Proceed with intubation\n\n**Prevention:**\n- Always give ketamine as SLOW IV push (over 60 seconds)\n- Avoid bolus dosing\n- Have BVM at bedside before ketamine administration',
         citation: [4],
         next: 'dsi-proceed-rsi',
         summary: 'Ketamine-induced apnea: immediate BVM, convert to RSI with paralytic, proceed to intubation',

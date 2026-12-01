@@ -182,7 +182,7 @@ export const TCA_TOXIDROME_NODES = [
         type: 'info',
         module: 3,
         title: 'Treatment Goals & Monitoring',
-        body: '**Target goals** [16][18]:\n• **QRS < 100 ms** (if possible — may not be achievable if severely prolonged)\n• **Serum pH 7.50–7.55** — achieve via bicarb + hyperventilation if intubated [16]\n• **Serum Na ≤ 155 mEq/L** — bicarb amps are extremely hypertonic (1000 mOsm/L) [12]\n\n**Monitor closely** [16]:\n• ABG/VBG q30-60 min to guide therapy\n• Serum K+ — alkalosis causes acute **hypokalemia** (K+ shifts intracellularly). Replete simultaneously [19]\n• Ionized calcium — drops with alkalosis\n• Serial ECGs q15-30 min\n\n⚠️ **Excessive alkalinization (pH >7.55) may increase arrhythmia or seizure risk** [13].\n⚠️ **Paradoxical CNS acidosis** — CO₂ crosses the BBB faster than HCO₃⁻, potentially worsening central effects acutely [16].',
+        body: '**Target goals** [16][18]:\n• **QRS < 100 ms** (if possible — may not be achievable if severely prolonged)\n• **Serum pH 7.50–7.55** — achieve via bicarb + hyperventilation if intubated [16]\n• **Serum Na ≤ 155 mEq/L** — bicarb amps are extremely hypertonic (~1,560 mOsm/L per label, roughly 5x plasma) [12]\n\n**Monitor closely** [16]:\n• ABG/VBG q30-60 min to guide therapy\n• Serum K+ — alkalosis causes acute **hypokalemia** (K+ shifts intracellularly). Replete simultaneously [19]\n• Ionized calcium — drops with alkalosis\n• Serial ECGs q15-30 min\n\n⚠️ **Excessive alkalinization (pH >7.55) may increase arrhythmia or seizure risk** [13].\n⚠️ **Paradoxical CNS acidosis** — CO₂ crosses the BBB faster than HCO₃⁻, potentially worsening central effects acutely [16].',
         citation: [12, 13, 16, 18, 19],
         next: 'tca-bicarb-infusion',
         summary: 'Target QRS <100 ms, pH 7.50-7.55, Na ≤155 — replete K+ aggressively; excessive alkalinization (>7.55) increases risk',
@@ -193,7 +193,7 @@ export const TCA_TOXIDROME_NODES = [
         type: 'info',
         module: 3,
         title: 'Bicarbonate Infusion',
-        body: '**After initial boluses narrow QRS:**\n\nMaintenance infusion: 150 mEq (3 amps) in 1L D5W at 150-250 mL/hr [4][16].\n\n**Isotonic bicarbonate** is inferior to hypertonic boluses for acute QRS widening — it lacks the sodium-loading effect on cardiac channels. Use it for maintenance only [16].\n\n**Duration:**\n• Continue until QRS normalizes AND remains <100 ms for ≥6 hours\n• Wean slowly while monitoring ECG — QRS widening may recur\n• TCA half-life is 24-36 hours — toxicity can be prolonged [3]\n\n**Central line preferred** for large-volume 8.4% NaHCO₃ (1000 mOsm/L) — extremely hypertonic [16].',
+        body: '**After initial boluses narrow QRS:**\n\nMaintenance infusion: 150 mEq (3 amps) in 1L D5W at 150-250 mL/hr [4][16].\n\n**Isotonic bicarbonate** is inferior to hypertonic boluses for acute QRS widening — it lacks the sodium-loading effect on cardiac channels. Use it for maintenance only [16].\n\n**Duration:**\n• Continue until QRS normalizes AND remains <100 ms for ≥6 hours\n• Wean slowly while monitoring ECG — QRS widening may recur\n• TCA half-life is 24-36 hours — toxicity can be prolonged [3]\n\n**Central line preferred** for large-volume 8.4% NaHCO₃ (~1,560 mOsm/L per label, roughly 5x plasma). Extremely hypertonic [16].',
         citation: [3, 4, 16],
         treatment: {
             firstLine: {

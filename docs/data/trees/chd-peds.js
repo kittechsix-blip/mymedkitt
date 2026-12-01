@@ -177,10 +177,10 @@ export const CHD_PEDS_NODES = [
         type: 'info',
         module: 2,
         title: 'Stable Tetralogy of Fallot',
-        body: '**STABLE TOF - Not in acute spell**\n\n**PRESENTATION**\n• May be "pink tet" initially (mild cyanosis)\n• Cyanosis worsens with activity, crying\n• History of squatting in older infants (increases SVR)\n• Murmur: harsh systolic ejection murmur at LUSB\n\n**WORKUP**\n• CXR: Boot-shaped heart, decreased pulmonary vascular markings\n• ECG: Right axis deviation, RVH\n• Echo: Definitive diagnosis\n\n**MANAGEMENT**\n• Avoid dehydration, crying, agitation\n• Keep calm and comfortable\n• Do NOT need PGE1 (TOF is not ductal-dependent)\n• Cardiology consult for timing of surgical repair\n\n**SURGICAL REPAIR**\n• Complete repair typically at 3-6 months\n• Earlier if severe cyanosis or spells',
+        body: '**STABLE TOF - Not in acute spell**\n\n**PRESENTATION**\n• May be "pink tet" initially (mild cyanosis)\n• Cyanosis worsens with activity, crying\n• History of squatting in older infants (increases SVR)\n• Murmur: harsh systolic ejection murmur at LUSB\n\n**WORKUP**\n• CXR: Boot-shaped heart, decreased pulmonary vascular markings\n• ECG: Right axis deviation, RVH\n• Echo: Definitive diagnosis\n\n**MANAGEMENT**\n• Avoid dehydration, crying, agitation\n• Keep calm and comfortable\n• PGE1 is usually NOT needed in a stable infant with adequate antegrade pulmonary flow ("pink tet")\n• **EXCEPTION: a neonate with TOF and severe pulmonary stenosis or pulmonary atresia is ductal-dependent. Worsening cyanosis in the first days to weeks of life as the duct closes = start PGE1 and call cardiology**\n• Cardiology consult for timing of surgical repair\n\n**SURGICAL REPAIR**\n• Complete repair typically at 3-6 months\n• Earlier if severe cyanosis or spells',
         citation: [1, 6, 7],
         next: 'chd-cards-consult',
-        summary: 'Stable TOF: avoid dehydration/agitation, does NOT need PGE1, surgical repair at 3-6 months',
+        summary: 'Stable TOF: avoid dehydration/agitation; PGE1 not needed if antegrade flow is adequate, but a cyanotic neonate with severe PS or pulmonary atresia is ductal-dependent and needs PGE1; surgical repair at 3-6 months',
     },
     {
         id: 'chd-tga',
