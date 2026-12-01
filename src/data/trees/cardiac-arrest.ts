@@ -98,7 +98,7 @@ export const CARDIAC_ARREST_NODES: DecisionNode[] = [
     type: 'question',
     module: 2,
     title: 'First Rhythm Check',
-    body: '**At 2 minutes:** Pause compressions briefly (<10 sec) for rhythm analysis.\n\n**Is the rhythm shockable or non-shockable?**\n\n• **Shockable:** VF (chaotic, no organized QRS) or pulseless VT (wide, regular, fast)\n• **Non-shockable:** PEA (organized rhythm, no pulse) or asystole (flatline — confirm in 2 leads)',
+    body: '**As soon as the defibrillator is attached:** pause compressions briefly (<10 sec) to analyze the rhythm, then check again every 2 minutes.\n\n**Is the rhythm shockable or non-shockable?**\n\n• **Shockable:** VF (chaotic, no organized QRS) or pulseless VT (wide, regular, fast)\n• **Non-shockable:** PEA (organized rhythm, no pulse) or asystole (flatline — confirm in 2 leads)',
     citation: [5],
     images: [{ src: 'images/cardiac-arrest/vf-ecg.png', alt: 'Ventricular fibrillation ECG', caption: 'VF: chaotic irregular waveform — SHOCKABLE. Defibrillate immediately, minimize interruptions' }],
     options: [
