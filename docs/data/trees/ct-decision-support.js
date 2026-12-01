@@ -338,8 +338,11 @@ export const CT_DECISION_SUPPORT_NODES = [
         type: 'question',
         module: 3,
         title: 'D-Dimer Testing',
-        body: 'Obtain **quantitative D-dimer.** For low/moderate pre-test probability.\n\n**Age-adjusted D-dimer** (patients age **≥ 50**): threshold = **age × 10 µg/L FEU** (= ng/mL FEU). ADJUST-PE failure rate 0.3%. 2026 AHA/ACC multisociety PE guideline: **Class 2a, LOE B-R** for low/intermediate probability. [8,24,25]\n\n⚠️ **UNIT TRAP — this is a 2× error waiting to happen.** Age × 10 assumes your lab reports **FEU** (fibrinogen equivalent units; conventional cutoff 500 ng/mL). If your lab reports **DDU** (D-dimer units; conventional cutoff ~230-250 ng/mL), the age-adjusted threshold is **age × 5**. Confirm your assay\'s units before applying. [25]\n\n**YEARS algorithm** (2026 guideline **Class 2a, LOE B-R**) — an accepted alternative: items = clinical signs of DVT, hemoptysis, PE most likely diagnosis. **0 items → cutoff 1000 µg/L FEU. ≥1 item → cutoff 500 µg/L FEU.** Pregnancy-adapted YEARS is explicitly endorsed in pregnancy. [24]',
+        body: 'Obtain **quantitative D-dimer.** For low/moderate pre-test probability.\n\n**Age-adjusted D-dimer** (patients age **≥ 50**): threshold = **age × 10 µg/L FEU** (= ng/mL FEU). ADJUST-PE failure rate 0.3%. 2026 AHA/ACC multisociety PE guideline: **Class 2a, LOE B-R** for low/intermediate probability. [8,24,25]\n\n⚠️ **UNIT TRAP — this is a 2× error waiting to happen.** Age × 10 assumes your lab reports **FEU** (fibrinogen equivalent units; conventional cutoff 500 ng/mL). If your lab reports **DDU** (D-dimer units; conventional cutoff ~230-250 ng/mL), the age-adjusted threshold is **age × 5**. Confirm your assay\'s units before applying. [25]\n\n**YEARS algorithm** (2026 guideline **Class 2a, LOE B-R**) — an accepted alternative: items = clinical signs of DVT, hemoptysis, PE most likely diagnosis. **0 items → cutoff 1000 µg/L FEU. ≥1 item → cutoff 500 µg/L FEU.** Pregnancy-adapted YEARS is explicitly endorsed in pregnancy. [24]\n\n[Age-Adjusted D-dimer Calculator](#/calculator/age-adjusted-ddimer)',
         citation: [8, 24, 25],
+        calculatorLinks: [
+            { id: 'age-adjusted-ddimer', label: 'Age-Adjusted D-dimer' },
+        ],
         options: [
             { label: 'D-dimer negative (below threshold)', next: 'ct-pe-excluded' },
             { label: 'D-dimer positive (above threshold)', next: 'ct-pe-ctpa' },

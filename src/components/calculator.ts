@@ -18,6 +18,7 @@ import { LA_COMBO_CALCULATOR, laCapMg } from './la-combo-calculators.js';
 import { KAWASAKI_CRITERIA_CALCULATOR, KAWASAKI_INCOMPLETE_CALCULATOR, KAWASAKI_HIGH_RISK_CALCULATOR, KAWASAKI_CORONARY_Z_CALCULATOR, KAWASAKI_DOSES_CALCULATOR } from './kawasaki-calculators.js';
 import { RIBSCORE_CALCULATOR } from './ribscore.js';
 import { RANSON_CALCULATOR } from './ranson.js';
+import { AGE_ADJUSTED_DDIMER_CALCULATOR } from './age-adjusted-ddimer.js';
 import { PRIMARY_CARE_SCREENING_CALCULATOR } from './primary-care-screening-ui.js';
 import { INH_PYRIDOXINE_CALCULATOR } from '../data/inh-pyridoxine.js';
 // MedKitt — Clinical Calculator Component
@@ -46991,6 +46992,7 @@ const CALCULATORS: Record<string, CalculatorDefinition> = {
   'perc-rule': PERC_RULE_CALCULATOR,
   'revised-geneva': REVISED_GENEVA_CALCULATOR,
   'years-algorithm': YEARS_ALGORITHM_CALCULATOR,
+  'age-adjusted-ddimer': AGE_ADJUSTED_DDIMER_CALCULATOR,
   'lmwh-dosing': LMWH_PREGNANCY_DOSING_CALCULATOR,
   'heart-score': HEART_SCORE_CALCULATOR,
   'alvarado-score': ALVARADO_SCORE_CALCULATOR,

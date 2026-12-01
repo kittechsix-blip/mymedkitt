@@ -24,6 +24,7 @@ export const PE_TREATMENT_NODES: DecisionNode[] = [
       { id: 'pesi', label: 'PESI Score' },
       { id: 'spesi', label: 'sPESI Score' },
       { id: 'pe-risk-category', label: 'PE Risk Category (A-E)' },
+      { id: 'age-adjusted-ddimer', label: 'Age-Adjusted D-dimer' },
     ],
     options: [
       {
