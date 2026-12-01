@@ -23,6 +23,27 @@ const OVERLAY_SELECTOR = [
   '.rapid-overlay',
 ].join(',');
 
+/** The open-consult slot the current consult screen holds. Stamped into every history entry as `mkSlot`. */
+let slotId: string | null = null;
+
+/** The slot id the current history entry names, if any (the entry for a consult carries its slot id). */
+export function historySlotId(): string | null {
+  const st = window.history.state as { mkSlot?: unknown } | null;
+  return st && typeof st.mkSlot === 'string' ? st.mkSlot : null;
+}
+
+/** Make this consult screen hold `id` and stamp it into the current entry (kept alongside the step-tracking fields). */
+export function setConsultSlot(id: string | null): void {
+  slotId = id;
+  if (!id || historySlotId() === id) return;
+  try {
+    const base = (window.history.state && typeof window.history.state === 'object') ? window.history.state : {};
+    window.history.replaceState({ ...base, mkSlot: id }, '');
+  } catch {
+    // Browser refused: this entry falls back to a fresh slot when returned to.
+  }
+}
+
 let consultHash = '';
 let swallow = 0;
 let swallowTimer: number | undefined;
@@ -32,8 +53,9 @@ let listening = false;
 function applyOps(ops: HistoryOp[]): void {
   try {
     for (const op of ops) {
-      if (op.type === 'replace') window.history.replaceState(op.state, '');
-      else window.history.pushState(op.state, '');
+      const state = slotId ? { ...op.state, mkSlot: slotId } : op.state;
+      if (op.type === 'replace') window.history.replaceState(state, '');
+      else window.history.pushState(state, '');
     }
   } catch {
     // Browser refused (throttling / sandbox): fall back to the plain Back button.

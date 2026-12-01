@@ -1,10 +1,21 @@
 // MedKitt — Tree Engine
 // Manages tree traversal: start, navigate, go back, record answers, save/restore.
-import { storageGet, storageSet, storageRemove } from './storage.js';
-export const SESSION_KEY = 'em-tree-session';
+import { getSlot, saveSlot, closeSlot, createSlot } from './open-consults.js';
 export class TreeEngine {
+    bindSlot(id) {
+        this.slotId = id;
+    }
+    getSlotId() {
+        return this.slotId;
+    }
+    setDisplayProvider(provider) {
+        this.displayProvider = provider;
+    }
     constructor(nodes) {
         this.session = null;
+        this.displayProvider = null;
+        /** The open-consult slot (services/open-consults.ts) this engine saves into. Held by the screen, never read from shared storage. */
+        this.slotId = null;
         this.nodes = new Map();
         for (const node of nodes) {
             this.nodes.set(node.id, node);
@@ -188,30 +199,45 @@ export class TreeEngine {
         this.saveSession();
         return node;
     }
-    /** Reset the session — start over */
-    reset() {
-        this.session = null;
-        storageRemove(SESSION_KEY);
+    display(session) {
+        if (this.displayProvider)
+            return this.displayProvider(session);
+        return { title: '', waitingOn: '', lastQuestion: null, lastAnswer: null };
     }
-    /** Save the current session to LocalStorage */
+    /** Save the current session into this engine's open-consult slot */
     saveSession() {
-        if (this.session) {
-            storageSet(SESSION_KEY, this.session);
+        if (this.session && this.slotId) {
+            saveSlot(this.slotId, this.session, this.display(this.session), Date.now());
         }
     }
-    /** Restore a saved session from LocalStorage.
-     *  Returns the current node if session exists and is valid, null otherwise. */
+    /** Replace the live session with a copy of `snapshot` and persist it (Reset -> Undo). */
+    adoptSession(snapshot) {
+        this.session = JSON.parse(JSON.stringify(snapshot));
+        this.saveSession();
+    }
+    /** Restore this engine's slot if it is for this consult.
+     *  Returns the current node if the slot exists and is valid, null otherwise. */
     restoreSession(treeId) {
-        const saved = storageGet(SESSION_KEY, null);
-        if (!saved || saved.treeId !== treeId)
+        if (!this.slotId)
             return null;
-        // Verify the current node still exists
-        if (!this.nodes.has(saved.currentNodeId)) {
-            storageRemove(SESSION_KEY);
+        const slot = getSlot(this.slotId, Date.now());
+        if (!slot || slot.session.treeId !== treeId)
+            return null;
+        // A brand-new slot has no position yet: the caller starts the consult in it.
+        if (slot.session.currentNodeId === '')
+            return null;
+        // The tree changed under a saved position: drop that slot and start fresh in a new one.
+        if (!this.nodes.has(slot.session.currentNodeId)) {
+            closeSlot(slot.id, Date.now());
+            // Through the capped path: null (none free) is the caller's cue to refuse, not to bypass the cap.
+            this.slotId = createSlot(treeId, Date.now())?.id ?? null;
             return null;
         }
-        this.session = saved;
-        return this.nodes.get(saved.currentNodeId) ?? null;
+        this.session = slot.session;
+        // A migrated slot has no display strings yet: fill them on its first restore.
+        if (!slot.title)
+            this.saveSession();
+        return this.nodes.get(slot.session.currentNodeId) ?? null;
     }
     /** Get the answer history as an array of {nodeId, answer} for display */
     getAnswerHistory() {

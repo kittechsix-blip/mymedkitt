@@ -17,7 +17,8 @@ import { trackConsultOpen, trackNodeVisit, sinkTrack } from '../services/kittmd-
 import { isPinned, togglePin } from '../services/pins.js';
 import { recordConsultOpen } from '../services/consult-usage.js';
 import { showToast } from './toast.js';
-import { beginConsultHistory, syncConsultHistory, canStepBackViaHistory, stepBackViaHistory, leaveConsultHistory, } from '../services/consult-history.js';
+import { getSlot, createSlot, closeSlot, releaseSlot, findOtherFor, findLegacy, clearLegacy, listOpen, isEmptySlot, isClosed, rebaseStart, colourName, colourHex, formatAge, positionSig, OPEN_FROM_HOME_KEY, OPEN_CAP_MESSAGE_KEY, } from '../services/open-consults.js';
+import { beginConsultHistory, historySlotId, setConsultSlot, syncConsultHistory, canStepBackViaHistory, stepBackViaHistory, leaveConsultHistory, } from '../services/consult-history.js';
 let controller = null;
 let currentConfig = null;
 let currentEntryNodeId = null;
@@ -40,6 +41,32 @@ function trackedJump(nodeId) {
             jumpBack.push(cur);
     }
     controller.jumpToNode(nodeId);
+}
+/** "You were here" note, shown above the active card until the position changes. */
+let resumeNote = null;
+let closeConfirming = false;
+let leftConsult = null;
+/** Consult-picking screens (Home, category list, hubs, tricks): a pick there starts a NEW slot, so forget the one just left. */
+export function forgetLeftConsult() {
+    leftConsult = null;
+}
+function sessionSigNow() {
+    const s = controller?.getEngine().getSession();
+    return s ? positionSig(s) : '';
+}
+/** The consult screen is being left (any route change): dismiss its Undo toast, and let go of its slot (an empty one is discarded). */
+export function leaveConsultScreen() {
+    resetUndoToast?.dismiss();
+    resetUndoToast = null;
+    const id = controller?.getEngine().getSlotId();
+    // Remembered (this tab, in memory) so a link into the same consult from anywhere but a consult-picking screen
+    // resumes this slot even when the navigation lost history.state.
+    leftConsult = id && currentTreeId ? { treeId: currentTreeId, slotId: id } : null;
+    if (id)
+        releaseSlot(id, Date.now());
+    controller?.getEngine().bindSlot(null);
+    closeConfirming = false;
+    resumeNote = null;
 }
 /** The consult's disclaimer line (shared with components/onc-drug-consult.ts). */
 export const CONSULT_DISCLAIMER = 'This tool is for educational and clinical decision support purposes only. It does not replace clinical judgment. All treatment decisions should be verified against current guidelines and institutional protocols.';
@@ -89,7 +116,7 @@ export async function renderConsultFlow(container, treeId, options) {
         const name = String(err?.name || 'unknown').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 24) || 'unknown';
         sinkTrack('error', { screen_id: requestedRoute.replace(/^#\/?/, ''), props: { kind: `cf-${flowStage}-${name}` } });
         console.error(`[consult-flow] ${treeId} failed at ${flowStage}`, err);
-        if (window.location.hash !== requestedRoute)
+        if (window.location.hash !== requestedRoute && window.location.hash !== `#/tree/${treeId}`)
             return;
         renderLoadFailed(container, () => { void renderConsultFlow(container, treeId, options); });
     }
@@ -101,6 +128,9 @@ async function openConsultFlow(container, treeId, options) {
     jumpBack = [];
     const pendingReturn = sessionStorage.getItem(RETURN_ROUTE_KEY);
     sessionStorage.removeItem(RETURN_ROUTE_KEY);
+    // One-shot, consumed before the config await so a failed load cannot leave it behind.
+    const fromHomeSlotId = sessionStorage.getItem(OPEN_FROM_HOME_KEY);
+    sessionStorage.removeItem(OPEN_FROM_HOME_KEY);
     flowStage = 'config';
     const config = await getTreeConfig(treeId);
     // A slow reference fetch must not overwrite the procedure screen after Back.
@@ -110,12 +140,47 @@ async function openConsultFlow(container, treeId, options) {
         renderUnavailable(container, treeId);
         return;
     }
+    // Which open-consult slot this screen holds. The history entry names it (reload, browser Back/Forward,
+    // return from a calculator); a Home row names it through a one-shot flag. Anything else is a fresh
+    // navigation: the migrated legacy session first, else a new slot. At six open, a consult that already
+    // has a slot resumes its newest one; only a consult with none is refused.
+    flowStage = 'slot';
+    const slotNow = Date.now();
+    let slot = null;
+    const leftSlot = leftConsult && leftConsult.treeId === treeId ? leftConsult.slotId : null;
+    leftConsult = null;
+    for (const named of [fromHomeSlotId, historySlotId(), leftSlot]) {
+        const found = named ? getSlot(named, slotNow) : null;
+        if (found && found.session.treeId === treeId) {
+            slot = found;
+            break;
+        }
+    }
+    if (!slot)
+        slot = findLegacy(treeId, slotNow);
+    if (!slot)
+        slot = createSlot(treeId, slotNow);
+    if (!slot)
+        slot = findOtherFor(treeId, null, slotNow);
+    if (!slot) {
+        sessionStorage.removeItem('medkitt-tree-entry');
+        sessionStorage.setItem(OPEN_CAP_MESSAGE_KEY, '1');
+        router.navigate('/', { replace: true });
+        return;
+    }
+    if (slot.legacy)
+        clearLegacy(slot.id, slotNow);
+    const slotId = slot.id;
+    const slotWasEmpty = isEmptySlot(slot);
     flowStage = 'setup';
     currentConfig = config;
     currentTreeId = treeId;
-    controller = new ConsultFlowController(config.nodes);
-    // Track this consult for recents on dashboard
+    closeConfirming = false;
+    resumeNote = null;
     const consultTitle = getConsultTitle(treeId);
+    controller = new ConsultFlowController(config.nodes, consultTitle);
+    controller.getEngine().bindSlot(slotId);
+    // Track this consult for recents on dashboard
     if (consultTitle) {
         addRecentConsult(treeId, consultTitle, config.categoryId);
         recordConsultOpen(treeId, consultTitle, config.categoryId || 'emergency-medicine');
@@ -158,14 +223,29 @@ async function openConsultFlow(container, treeId, options) {
     currentEntryNodeId = entryNodeId;
     // Restore or start fresh
     flowStage = 'session';
-    if (entryOverride && entryOverride !== config.entryNodeId) {
+    // The override only starts a consult in a slot that holds nothing yet; it never overwrites answers.
+    if (entryOverride && entryOverride !== config.entryNodeId && isEmptySlot(slot)) {
         controller.startConsult(treeId, entryNodeId);
     }
     else {
         const restored = controller.restoreSession(treeId);
         if (!restored) {
+            // A saved position that no longer exists drops its slot and takes a new one through the capped path: none free, none started.
+            if (!controller.getEngine().getSlotId()) {
+                sessionStorage.removeItem('medkitt-tree-entry');
+                sessionStorage.setItem(OPEN_CAP_MESSAGE_KEY, '1');
+                router.navigate('/', { replace: true });
+                return;
+            }
             controller.startConsult(treeId, entryNodeId);
         }
+    }
+    const heldId = controller.getEngine().getSlotId() ?? slotId;
+    setConsultSlot(heldId); // the id the engine actually holds (a dropped slot was replaced)
+    // Opened from an Open consults row: say where the clinician was, until something changes.
+    const opened = getSlot(heldId, Date.now());
+    if (fromHomeSlotId && opened && opened.id === fromHomeSlotId && controller.getCardStack().length > 0) {
+        resumeNote = { sig: sessionSigNow(), lastQuestion: opened.lastQuestion, lastAnswer: opened.lastAnswer, touchedAt: opened.touchedAt };
     }
     // Deep-link to a specific node if requested (from search results).
     // Silently falls back to entry node if nodeId is not valid in this tree.
@@ -174,7 +254,13 @@ async function openConsultFlow(container, treeId, options) {
     const jumpValid = !!jumpId && config.nodes.some(n => n.id === jumpId);
     if (jumpValid && jumpId) {
         controller.jumpToNode(jumpId);
+        // A lookup that landed on a node and is read without answering stays empty (and is discarded on leaving).
+        if (slotWasEmpty)
+            rebaseStart(heldId, Date.now());
         returnRoute = pendingReturn;
+        // The jump is done: swap the hash for the plain consult hash (keeping history.state), as /rapid does,
+        // so a reload or a return from a calculator resumes instead of jumping again and wiping answers.
+        window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search + '#/tree/' + treeId);
     }
     // Back gesture = Back button: one history entry per card (see services/consult-history.ts)
     flowStage = 'history';
@@ -212,6 +298,8 @@ function renderFlow(container) {
     // Specialty-colored header
     const categoryId = currentConfig.categoryId || findCategoryId(currentTreeId ?? '');
     renderFlowHeader(container, categoryId);
+    // Open-consult bar (colour, age, close) and the same-consult note
+    renderOpenBar(container);
     // Consult search bar
     renderConsultSearch(container);
     // Card stack container
@@ -226,6 +314,8 @@ function renderFlow(container) {
         stackContainer.appendChild(disclaimer);
     }
     // Render answered cards as pills
+    if (resumeNote && resumeNote.sig !== sessionSigNow())
+        resumeNote = null;
     for (const entry of cardStack) {
         const card = createDecisionCard(entry.node, {
             state: 'answered',
@@ -240,6 +330,8 @@ function renderFlow(container) {
     // Render active card
     const currentNode = controller.getCurrentNode();
     if (currentNode) {
+        if (resumeNote)
+            stackContainer.appendChild(buildResumeNote(resumeNote));
         const sessionAnswers = controller.getEngine().getSession()?.answers;
         const activeCard = createDecisionCard(currentNode, {
             state: 'active',
@@ -305,8 +397,6 @@ function renderFlow(container) {
                 renderFlow(container);
             },
             onHome: () => {
-                if (controller)
-                    controller.fullReset();
                 removeContextualToolbar();
                 router.navigate('/');
             },
@@ -321,12 +411,144 @@ function renderFlow(container) {
     // Auto-scroll to active card on session restore
     if (cardStack.length > 0) {
         requestAnimationFrame(() => {
+            const note = container.querySelector('.open-consult-note--resume');
             const activeCards = container.querySelectorAll('.decision-card--active');
-            const last = activeCards[activeCards.length - 1];
+            const last = note ?? activeCards[activeCards.length - 1];
             if (last) {
                 scrollCardBelowHeader(last);
             }
         });
+    }
+}
+function buildResumeNote(n) {
+    const el = document.createElement('div');
+    el.className = 'open-consult-note open-consult-note--resume';
+    el.setAttribute('role', 'status');
+    const age = formatAge(Date.now() - n.touchedAt);
+    el.textContent = n.lastQuestion && n.lastAnswer
+        ? `You were here. Last answer: ${n.lastQuestion}: ${n.lastAnswer}, ${age} ago`
+        : `You were here. No answers yet, ${age} ago`;
+    return el;
+}
+/** The slot this screen shows was closed on another screen: say so, and offer a new consult from the first card (the closed one is never revived). */
+function renderClosedBar(container) {
+    const bar = document.createElement('div');
+    bar.className = 'open-consult-bar open-consult-bar--closed';
+    bar.setAttribute('role', 'status');
+    const text = document.createElement('span');
+    text.className = 'open-consult-bar__text';
+    text.textContent = 'This consult was closed on another screen.';
+    const actions = document.createElement('span');
+    actions.className = 'open-consult-bar__actions';
+    const again = document.createElement('button');
+    again.type = 'button';
+    again.className = 'open-consult-btn open-consult-btn--confirm';
+    again.textContent = 'Start it again';
+    again.addEventListener('click', () => {
+        if (!controller || !currentTreeId || !currentEntryNodeId)
+            return;
+        const fresh = createSlot(currentTreeId, Date.now());
+        if (!fresh) {
+            sessionStorage.setItem(OPEN_CAP_MESSAGE_KEY, '1');
+            removeContextualToolbar();
+            router.navigate('/');
+            return;
+        }
+        controller.getEngine().bindSlot(fresh.id);
+        setConsultSlot(fresh.id);
+        controller.startConsult(currentTreeId, currentEntryNodeId);
+        renderFlow(container);
+    });
+    actions.appendChild(again);
+    bar.append(text, actions);
+    container.appendChild(bar);
+}
+/** Slim bar under the header: colour chip, "<Colour>, started <age> ago", Close this consult (one inline confirmation). */
+function renderOpenBar(container) {
+    if (!currentTreeId)
+        return;
+    const now = Date.now();
+    const heldId = controller?.getEngine().getSlotId();
+    const slot = heldId ? getSlot(heldId, now) : null;
+    if (!slot) {
+        if (heldId && isClosed(heldId, now))
+            renderClosedBar(container);
+        return;
+    }
+    const others = listOpen(now, slot.id).filter(s => s.id !== slot.id);
+    const slotEmpty = isEmptySlot(slot);
+    if (slotEmpty && others.length === 0)
+        return;
+    const bar = document.createElement('div');
+    bar.className = 'open-consult-bar';
+    const chip = document.createElement('span');
+    chip.className = 'open-consult-chip';
+    chip.style.background = colourHex(slot);
+    chip.setAttribute('aria-hidden', 'true');
+    const text = document.createElement('span');
+    text.className = 'open-consult-bar__text';
+    const actions = document.createElement('span');
+    actions.className = 'open-consult-bar__actions';
+    if (!closeConfirming) {
+        text.textContent = `${colourName(slot)}, started ${formatAge(now - slot.session.startedAt)} ago`;
+        const closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.className = 'open-consult-btn';
+        closeBtn.textContent = 'Close this consult';
+        closeBtn.addEventListener('click', () => { closeConfirming = true; renderFlow(container); });
+        actions.appendChild(closeBtn);
+    }
+    else {
+        text.textContent = 'Close this consult for good?';
+        const yes = document.createElement('button');
+        yes.type = 'button';
+        yes.className = 'open-consult-btn open-consult-btn--confirm';
+        yes.textContent = 'Yes, close it';
+        yes.addEventListener('click', () => {
+            closeConfirming = false;
+            closeSlot(slot.id, Date.now());
+            removeContextualToolbar();
+            router.navigate('/');
+        });
+        const keep = document.createElement('button');
+        keep.type = 'button';
+        keep.className = 'open-consult-btn';
+        keep.textContent = 'Keep it open';
+        keep.addEventListener('click', () => { closeConfirming = false; renderFlow(container); });
+        actions.append(yes, keep);
+    }
+    bar.append(chip, text, actions);
+    container.appendChild(bar);
+    // Same consult already open elsewhere, and this one has no answer yet: offer the way back to it.
+    const other = slotEmpty ? findOtherFor(currentTreeId, slot.id, now) : null;
+    if (other) {
+        const note = document.createElement('div');
+        note.className = 'open-consult-note open-consult-note--other';
+        const msg = document.createElement('span');
+        msg.textContent = `Another ${getConsultTitle(currentTreeId) || other.title} consult is open: ${colourName(other)}` +
+            (other.waitingOn ? `, waiting on: ${other.waitingOn}.` : '.');
+        const go = document.createElement('button');
+        go.type = 'button';
+        go.className = 'open-consult-btn';
+        go.textContent = 'Go to it';
+        go.addEventListener('click', () => {
+            if (!controller || !currentTreeId)
+                return;
+            // Hold the other slot instead; the empty new one is discarded.
+            const emptyId = controller.getEngine().getSlotId();
+            controller.getEngine().bindSlot(other.id);
+            if (controller.restoreSession(currentTreeId)) {
+                if (emptyId)
+                    releaseSlot(emptyId, Date.now());
+                setConsultSlot(other.id);
+                renderFlow(container);
+            }
+            else if (emptyId) {
+                controller.getEngine().bindSlot(emptyId);
+            }
+        });
+        note.append(msg, go);
+        container.appendChild(note);
     }
 }
 /** Render the consult search bar below the header */
@@ -572,14 +794,10 @@ function renderFlowHeader(container, categoryId) {
         else if (returnRoute) {
             const back = returnRoute;
             returnRoute = null;
-            if (controller)
-                controller.fullReset();
             removeContextualToolbar();
             router.navigate(back);
         }
         else {
-            if (controller)
-                controller.fullReset();
             removeContextualToolbar();
             const sourceCategory = sessionStorage.getItem('medkitt-source-category') || categoryId;
             router.navigate(sourceCategory ? `/category/${sourceCategory}` : '/');
@@ -726,8 +944,6 @@ function renderFlowHeader(container, categoryId) {
     homeBtn.textContent = '\uD83C\uDFE0';
     homeBtn.setAttribute('aria-label', 'Home');
     homeBtn.addEventListener('click', () => {
-        if (controller)
-            controller.fullReset();
         removeContextualToolbar();
         router.navigate('/');
     });

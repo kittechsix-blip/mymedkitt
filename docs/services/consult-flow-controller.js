@@ -1,12 +1,33 @@
 // myMedKitt — Consult Flow Controller
 // Thin wrapper around TreeEngine that maintains a cardStack[] for rendering
 // all answered + current cards simultaneously. TreeEngine is UNCHANGED.
-import { TreeEngine, SESSION_KEY } from './tree-engine.js';
-import { storageSet } from './storage.js';
+import { TreeEngine } from './tree-engine.js';
 export class ConsultFlowController {
-    constructor(nodes) {
+    constructor(nodes, consultTitle = '') {
         this.cardStack = [];
         this.engine = new TreeEngine(nodes);
+        // Display snapshot saved beside the session so Home can list open consults without loading a tree.
+        // Strings are copied verbatim from the tree data.
+        this.engine.setDisplayProvider((session) => {
+            let lastQuestion = null;
+            let lastAnswer = null;
+            for (let i = session.history.length - 1; i >= 0; i--) {
+                const id = session.history[i];
+                const answer = session.answers[id];
+                const node = this.engine.getNode(id);
+                if (answer !== undefined && node) {
+                    lastQuestion = node.title;
+                    lastAnswer = Array.isArray(answer) ? answer.join(', ') : String(answer);
+                    break;
+                }
+            }
+            return {
+                title: consultTitle || session.treeId,
+                waitingOn: this.engine.getNode(session.currentNodeId)?.title ?? '',
+                lastQuestion,
+                lastAnswer,
+            };
+        });
     }
     /** Start a new consult from the given entry node */
     startConsult(treeId, entryNodeId) {
@@ -62,7 +83,7 @@ export class ConsultFlowController {
     }
     /** Put a snapshot back into the persisted session and rebuild the card stack from it. */
     restoreSnapshot(treeId, snapshot) {
-        storageSet(SESSION_KEY, snapshot);
+        this.engine.adoptSession(snapshot);
         return this.restoreSession(treeId);
     }
     /** Select an option on the current (active) card */
@@ -173,10 +194,5 @@ export class ConsultFlowController {
     /** Get a node by ID */
     getNode(nodeId) {
         return this.engine.getNode(nodeId);
-    }
-    /** Full reset — clear session */
-    fullReset() {
-        this.cardStack = [];
-        this.engine.reset();
     }
 }

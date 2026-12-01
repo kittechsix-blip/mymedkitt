@@ -5245,6 +5245,162 @@ body.critical-actions-open {
   color: var(--color-text-muted);
 }
 
+/* Open consults: several consults kept open at once (services/open-consults.ts) */
+.dashboard-open-consults {
+  margin-bottom: 24px;
+}
+
+.dashboard-open-consults__title {
+  margin: 0;
+  padding: 0 4px 12px;
+}
+
+.dashboard-open-consults__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.open-consult-cap-message {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-hover);
+  color: var(--color-text-primary);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.open-consult-cap-message:empty {
+  display: none;
+}
+
+.open-consult-chip {
+  flex: none;
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-pill);
+}
+
+.open-consult-chip--row {
+  width: 14px;
+  height: 14px;
+  margin-top: 3px;
+}
+
+.open-consult-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 12px 14px;
+  text-align: left;
+  font: inherit;
+  color: var(--color-text-primary);
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.open-consult-row--stale {
+  opacity: 0.6;
+  filter: grayscale(1);
+}
+
+.open-consult-row__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.open-consult-row__line {
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.open-consult-row__title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.open-consult-row__waiting {
+  color: var(--color-text-primary);
+}
+
+.open-consult-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface-hover);
+  font-size: 13px;
+  color: var(--color-text-primary);
+}
+
+.open-consult-bar__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.open-consult-bar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.open-consult-btn {
+  min-height: 44px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.open-consult-btn--confirm {
+  color: var(--color-primary-foreground);
+  background: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+}
+
+.open-consult-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 8px 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-card);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--color-text-primary);
+}
+
+.open-consult-note--resume {
+  margin: 0 0 12px;
+  display: block;
+}
+
 /* Recents Row */
 .dashboard-recents {
   margin-bottom: 24px;

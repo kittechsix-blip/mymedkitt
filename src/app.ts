@@ -5,9 +5,9 @@
 import { renderProcedureApp } from './components/procedure-app.js';
 import { router } from './services/router.js';
 import type { RouteParams } from './services/router.js';
-import { renderDashboard } from './components/dashboard.js';
+import { renderDashboard, stopOpenConsultsTimer } from './components/dashboard.js';
 import { renderSpecialtyView } from './components/specialty-view.js';
-import { renderConsultFlow, renderLoadFailed } from './components/consult-flow.js';
+import { renderConsultFlow, renderLoadFailed, leaveConsultScreen, forgetLeftConsult } from './components/consult-flow.js';
 import { renderHubsHome } from './components/hubs-home.js';
 import { renderTricksHome, renderTricksSpecialty } from './components/tricks-home.js';
 import { renderReferencePanel } from './components/reference-table.js';
@@ -69,6 +69,9 @@ function clearMain(): HTMLElement {
   if (main.querySelector('.dashboard') || main.querySelector('.rolodex')) {
     homeScrollTop = main.scrollTop;
   }
+  stopOpenConsultsTimer();
+  // Whatever route replaces this screen, a consult screen stops holding its open-consult slot (empty ones are discarded).
+  leaveConsultScreen();
   main.innerHTML = '';
   // Reset scroll on every route change so Pharmacy/Med-Calc/specialty views
   // don't open mid-list (hiding back button + title) after exiting a consult.
@@ -141,6 +144,7 @@ function handleHome(_params: RouteParams): void {
   removeContextualToolbar();
   showGlobalTabBar('home');
   const main = clearMain();
+  forgetLeftConsult(); // Home picks consults: a pick here starts a NEW slot
   renderDashboard(main);
   // Restore scroll after render
   requestAnimationFrame(() => {
@@ -153,6 +157,7 @@ function handleCategory(params: RouteParams): void {
   hideGlobalTabBar();
   const id = params['id'] ?? 'unknown';
   const main = clearMain();
+  forgetLeftConsult(); // a consult-picking screen: a pick here starts a NEW slot
   renderSpecialtyView(main, id);
 }
 
@@ -178,7 +183,7 @@ function handleTree(params: RouteParams): void {
 function handleTreeRapid(params: RouteParams): void {
   const id = params['id'] ?? 'unknown';
   // Swap the hash for the plain consult hash without a hashchange, so Back from the card lands on the consult.
-  window.history.replaceState(null, '', window.location.pathname + window.location.search + '#/tree/' + id);
+  window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search + '#/tree/' + id);
   hideGlobalTabBar();
   setCurrentTreeId(id);
   const main = clearMain();
@@ -289,6 +294,7 @@ function handleHubsHome(_params: RouteParams): void {
   removeContextualToolbar();
   hideGlobalTabBar();
   const main = clearMain();
+  forgetLeftConsult(); // a consult-picking screen: a pick here starts a NEW slot
   renderHubsHome(main);
 }
 
@@ -296,6 +302,7 @@ function handleTricksHome(_params: RouteParams): void {
   removeContextualToolbar();
   hideGlobalTabBar();
   const main = clearMain();
+  forgetLeftConsult(); // a consult-picking screen: a pick here starts a NEW slot
   renderTricksHome(main);
 }
 
@@ -303,6 +310,7 @@ function handleTricksSpecialty(params: RouteParams): void {
   removeContextualToolbar();
   hideGlobalTabBar();
   const main = clearMain();
+  forgetLeftConsult(); // a consult-picking screen: a pick here starts a NEW slot
   renderTricksSpecialty(main, params['specialtyId'] ?? '', params['anchorId']);
 }
 

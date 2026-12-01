@@ -2,13 +2,31 @@
 // Manages tree traversal: start, navigate, go back, record answers, save/restore.
 
 import type { DecisionNode, TreeSession } from '../models/types.js';
-import { storageGet, storageSet, storageRemove } from './storage.js';
+import { getSlot, saveSlot, closeSlot, createSlot } from './open-consults.js';
+import type { OpenConsultDisplay } from './open-consults.js';
 
-export const SESSION_KEY = 'em-tree-session';
+/** Builds the display snapshot stored beside a saved session (the controller knows the nodes and the title). */
+export type DisplayProvider = (session: TreeSession) => OpenConsultDisplay;
 
 export class TreeEngine {
   private nodes: Map<string, DecisionNode>;
   private session: TreeSession | null = null;
+  private displayProvider: DisplayProvider | null = null;
+
+  /** The open-consult slot (services/open-consults.ts) this engine saves into. Held by the screen, never read from shared storage. */
+  private slotId: string | null = null;
+
+  bindSlot(id: string | null): void {
+    this.slotId = id;
+  }
+
+  getSlotId(): string | null {
+    return this.slotId;
+  }
+
+  setDisplayProvider(provider: DisplayProvider): void {
+    this.displayProvider = provider;
+  }
 
   constructor(nodes: DecisionNode[]) {
     this.nodes = new Map();
@@ -222,33 +240,45 @@ export class TreeEngine {
     return node;
   }
 
-  /** Reset the session — start over */
-  reset(): void {
-    this.session = null;
-    storageRemove(SESSION_KEY);
+  private display(session: TreeSession): OpenConsultDisplay {
+    if (this.displayProvider) return this.displayProvider(session);
+    return { title: '', waitingOn: '', lastQuestion: null, lastAnswer: null };
   }
 
-  /** Save the current session to LocalStorage */
+  /** Save the current session into this engine's open-consult slot */
   private saveSession(): void {
-    if (this.session) {
-      storageSet(SESSION_KEY, this.session);
+    if (this.session && this.slotId) {
+      saveSlot(this.slotId, this.session, this.display(this.session), Date.now());
     }
   }
 
-  /** Restore a saved session from LocalStorage.
-   *  Returns the current node if session exists and is valid, null otherwise. */
-  restoreSession(treeId: string): DecisionNode | null {
-    const saved = storageGet<TreeSession | null>(SESSION_KEY, null);
-    if (!saved || saved.treeId !== treeId) return null;
+  /** Replace the live session with a copy of `snapshot` and persist it (Reset -> Undo). */
+  adoptSession(snapshot: TreeSession): void {
+    this.session = JSON.parse(JSON.stringify(snapshot)) as TreeSession;
+    this.saveSession();
+  }
 
-    // Verify the current node still exists
-    if (!this.nodes.has(saved.currentNodeId)) {
-      storageRemove(SESSION_KEY);
+  /** Restore this engine's slot if it is for this consult.
+   *  Returns the current node if the slot exists and is valid, null otherwise. */
+  restoreSession(treeId: string): DecisionNode | null {
+    if (!this.slotId) return null;
+    const slot = getSlot(this.slotId, Date.now());
+    if (!slot || slot.session.treeId !== treeId) return null;
+    // A brand-new slot has no position yet: the caller starts the consult in it.
+    if (slot.session.currentNodeId === '') return null;
+
+    // The tree changed under a saved position: drop that slot and start fresh in a new one.
+    if (!this.nodes.has(slot.session.currentNodeId)) {
+      closeSlot(slot.id, Date.now());
+      // Through the capped path: null (none free) is the caller's cue to refuse, not to bypass the cap.
+      this.slotId = createSlot(treeId, Date.now())?.id ?? null;
       return null;
     }
 
-    this.session = saved;
-    return this.nodes.get(saved.currentNodeId) ?? null;
+    this.session = slot.session;
+    // A migrated slot has no display strings yet: fill them on its first restore.
+    if (!slot.title) this.saveSession();
+    return this.nodes.get(slot.session.currentNodeId) ?? null;
   }
 
   /** Get the answer history as an array of {nodeId, answer} for display */

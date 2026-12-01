@@ -15,6 +15,7 @@ import { getPins } from '../services/pins.js';
 import { createRapidSearchKey } from './rapid-card.js';
 import { getRapidStrip, primeRapid, rapidShown } from '../services/rapid-service.js';
 import { getMostUsed } from '../services/consult-usage.js';
+import { listOpen, isStale, formatAge, colourName, colourHex, OPEN_FROM_HOME_KEY, OPEN_CAP_MESSAGE_KEY, OPEN_CAP_MESSAGE, STALE_MS, } from '../services/open-consults.js';
 /** Tool categories route to special pages instead of category view */
 const TOOL_ROUTES = {
     'pharmacy': { route: '/drugs', getCount: () => getAllDrugs().length, unit: 'drug' },
@@ -92,6 +93,118 @@ function buildConsultRow(title, entries, hint) {
     return section;
 }
 // ===================================================================
+// Open consults (several kept at once; see services/open-consults.ts)
+// ===================================================================
+let openConsultsTimer = null;
+/** Called when Home is left (app.ts clearMain) so the age refresh stops. */
+export function stopOpenConsultsTimer() {
+    if (openConsultsTimer !== null) {
+        clearInterval(openConsultsTimer);
+        openConsultsTimer = null;
+    }
+}
+/** Consult title for a row: the saved snapshot, else the catalogue title (a migrated slot has none yet), else the id. */
+function openRowTitle(slot) {
+    if (slot.title)
+        return slot.title;
+    for (const cat of getAllCategories()) {
+        const tree = cat.decisionTrees.find(t => t.id === slot.session.treeId);
+        if (tree)
+            return tree.title;
+    }
+    return slot.session.treeId;
+}
+function openRowLines(slot, now) {
+    return {
+        waiting: slot.waitingOn ? `${colourName(slot)}. Waiting on: ${slot.waitingOn}` : colourName(slot),
+        // Never claim "No answers yet" when the session holds history or answers (a migrated slot has no display strings yet).
+        last: slot.lastQuestion && slot.lastAnswer
+            ? `${slot.lastQuestion}: ${slot.lastAnswer}`
+            : (slot.session.history.length > 0 || Object.keys(slot.session.answers).length > 0 ? 'In progress' : 'No answers yet'),
+        started: `started ${formatAge(now - slot.session.startedAt)} ago`,
+        touched: `last touched ${formatAge(now - slot.touchedAt)} ago`,
+        stale: isStale(slot, now) ? `older than ${STALE_MS / 3600000} h` : '',
+    };
+}
+/** The Open consults section, or null when nothing is open. Each row opens its slot at the consult. */
+function buildOpenConsults(now) {
+    const slots = listOpen(now);
+    if (slots.length === 0)
+        return null;
+    const section = document.createElement('section');
+    section.className = 'dashboard-open-consults';
+    const heading = document.createElement('h2');
+    heading.className = 'dashboard-recents__title dashboard-open-consults__title';
+    heading.textContent = 'Open consults';
+    section.appendChild(heading);
+    const list = document.createElement('div');
+    list.className = 'dashboard-open-consults__list';
+    for (const slot of slots) {
+        const stale = isStale(slot, now);
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'open-consult-row' + (stale ? ' open-consult-row--stale' : '');
+        row.dataset['slotId'] = slot.id;
+        const chip = document.createElement('span');
+        chip.className = 'open-consult-chip open-consult-chip--row';
+        chip.style.background = colourHex(slot);
+        chip.setAttribute('aria-hidden', 'true');
+        const body = document.createElement('span');
+        body.className = 'open-consult-row__body';
+        const mk = (cls) => {
+            const el = document.createElement('span');
+            el.className = 'open-consult-row__line ' + cls;
+            body.appendChild(el);
+            return el;
+        };
+        mk('open-consult-row__title').textContent = openRowTitle(slot);
+        mk('open-consult-row__waiting');
+        mk('open-consult-row__last');
+        mk('open-consult-row__times');
+        row.append(chip, body);
+        fillOpenRow(row, slot, now);
+        row.addEventListener('click', () => {
+            try {
+                sessionStorage.setItem(OPEN_FROM_HOME_KEY, slot.id);
+            }
+            catch { /* flag is a nicety */ }
+            router.navigate(`/tree/${slot.session.treeId}`);
+        });
+        list.appendChild(row);
+    }
+    section.appendChild(list);
+    // Ages refresh in place every 30 s: only this section's text changes, the search field is untouched.
+    stopOpenConsultsTimer();
+    openConsultsTimer = setInterval(() => {
+        if (!section.isConnected) {
+            stopOpenConsultsTimer();
+            return;
+        }
+        const t = Date.now();
+        const fresh = new Map(listOpen(t).map(s => [s.id, s]));
+        section.querySelectorAll('.open-consult-row').forEach(r => {
+            const s = fresh.get(r.dataset['slotId'] ?? '');
+            if (s)
+                fillOpenRow(r, s, t);
+            else
+                r.remove(); // expired since Home was drawn
+        });
+    }, 30000);
+    return section;
+}
+function fillOpenRow(row, slot, now) {
+    const l = openRowLines(slot, now);
+    const set = (sel, text) => {
+        const el = row.querySelector(sel);
+        if (el)
+            el.textContent = text;
+    };
+    set('.open-consult-row__waiting', l.waiting);
+    set('.open-consult-row__last', l.last);
+    set('.open-consult-row__times', [l.started, l.touched, l.stale].filter(Boolean).join(' \u00B7 '));
+    row.classList.toggle('open-consult-row--stale', isStale(slot, now));
+}
+// ===================================================================
 // Dashboard Render
 // ===================================================================
 /** The single document-level click-outside listener for the home search (see renderDashboard). */
@@ -143,6 +256,20 @@ export function renderDashboard(container) {
     heroSearch.appendChild(searchField);
     heroSearch.appendChild(resultsList);
     dashboard.appendChild(heroSearch);
+    // ---- Open consults (directly under the search, above Pinned / Most used / Recent) ----
+    // The live region exists (empty, hidden) before its text is set, so screen readers announce the message.
+    const cap = document.createElement('p');
+    cap.className = 'open-consult-cap-message';
+    cap.setAttribute('role', 'status');
+    cap.setAttribute('aria-live', 'polite');
+    dashboard.appendChild(cap);
+    if (sessionStorage.getItem(OPEN_CAP_MESSAGE_KEY)) {
+        sessionStorage.removeItem(OPEN_CAP_MESSAGE_KEY);
+        setTimeout(() => { cap.textContent = OPEN_CAP_MESSAGE; }, 100);
+    }
+    const openSection = buildOpenConsults(Date.now());
+    if (openSection)
+        dashboard.appendChild(openSection);
     // Data Dog: result-count bucket after typing settles, and the rank picked. Never the query.
     let lastResults = [];
     let searchTimer;

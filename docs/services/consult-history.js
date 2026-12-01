@@ -17,6 +17,26 @@ const OVERLAY_SELECTOR = [
     '.decision-map-overlay',
     '.rapid-overlay',
 ].join(',');
+/** The open-consult slot the current consult screen holds. Stamped into every history entry as `mkSlot`. */
+let slotId = null;
+/** The slot id the current history entry names, if any (the entry for a consult carries its slot id). */
+export function historySlotId() {
+    const st = window.history.state;
+    return st && typeof st.mkSlot === 'string' ? st.mkSlot : null;
+}
+/** Make this consult screen hold `id` and stamp it into the current entry (kept alongside the step-tracking fields). */
+export function setConsultSlot(id) {
+    slotId = id;
+    if (!id || historySlotId() === id)
+        return;
+    try {
+        const base = (window.history.state && typeof window.history.state === 'object') ? window.history.state : {};
+        window.history.replaceState({ ...base, mkSlot: id }, '');
+    }
+    catch {
+        // Browser refused: this entry falls back to a fresh slot when returned to.
+    }
+}
 let consultHash = '';
 let swallow = 0;
 let swallowTimer;
@@ -25,10 +45,11 @@ let listening = false;
 function applyOps(ops) {
     try {
         for (const op of ops) {
+            const state = slotId ? { ...op.state, mkSlot: slotId } : op.state;
             if (op.type === 'replace')
-                window.history.replaceState(op.state, '');
+                window.history.replaceState(state, '');
             else
-                window.history.pushState(op.state, '');
+                window.history.pushState(state, '');
         }
     }
     catch {
