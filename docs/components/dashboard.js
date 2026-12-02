@@ -8,7 +8,7 @@ import { getAllDrugs } from '../services/drug-service.js';
 import { getAllCalculators } from './calculator.js';
 import { buildSearchIndex, getNodeCards, getSearchState, onSearchStateChange, retrySearchIndexes, search } from '../services/search-service.js';
 import { createPendingEnter, decideEnter } from '../services/search-ready.js';
-import { chooserKey, findTie, openChooser } from '../services/search-tie.js';
+import { chooserKey, findTie, openChooser, warmTie } from '../services/search-tie.js';
 import { getConsultTitle } from './consult-flow.js';
 import { OVERLAY_SELECTOR } from '../services/consult-history.js';
 import { showDrugModal } from './drug-store.js';
@@ -415,7 +415,7 @@ const STATUS_LOADING = 'Search is still loading. These results are partial.';
 const STATUS_HOLD = 'Search is still loading. The best match will open when search is ready.';
 const STATUS_EXPIRED = 'Search is still loading, so nothing was opened. Tap a result to open it.';
 const STATUS_LIMITED = 'Search is limited: the full index could not be loaded. Tap a result to open it.';
-const CHOOSER_LEAD = 'This answer is in two consults. Choose one, or press Enter for the first.';
+const CHOOSER_LEAD = 'Two consults have a card with this title. Choose one, or press Enter for the first.';
 const CHOOSER_LABEL = 'Choose a consult';
 export function renderDashboard(container) {
     container.innerHTML = '';
@@ -548,6 +548,18 @@ export function renderDashboard(container) {
             overlays.disconnect();
         };
     }
+    /** Build the tie rule's lookup in idle time once search is ready (nothing before ready); Enter builds it on demand if it comes first. */
+    function warmTieSoon() {
+        const run = () => { if (getSearchState() === 'ready')
+            warmTie(getNodeCards()); };
+        const idle = window.requestIdleCallback;
+        if (idle)
+            idle.call(window, run, { timeout: 1500 });
+        else
+            setTimeout(run, 50);
+    }
+    if (getSearchState() === 'ready')
+        warmTieSoon();
     // ---- "Which consult?" chooser: shown instead of opening when Enter meets a tie (services/search-tie.ts) ----
     // It floats over the top of the results list (the list and the status line stay where they are; the covered
     // rows are inert) and is dismissed by Escape, the close control, a tap outside it, editing the text, or leaving
@@ -634,7 +646,7 @@ export function renderDashboard(container) {
         close.type = 'button';
         close.className = 'dashboard-hero-search__chooser-close';
         close.setAttribute('aria-label', 'Close');
-        close.addEventListener('click', () => { closeChooser(); searchInput.focus(); });
+        close.addEventListener('click', (ev) => { ev.stopPropagation(); closeChooser(); searchInput.focus(); }); // stopPropagation: the document's outside-click handler must not see this detached target and hide the list
         el.appendChild(close);
         el.addEventListener('keydown', (ev) => { onChooserKey(ev, false); });
         heroSearch.appendChild(el);
@@ -671,6 +683,7 @@ export function renderDashboard(container) {
             if (text.trim())
                 renderResults(text); // the final ranking, once
             updateStatus();
+            warmTieSoon();
             if (carryOut && !offerChoice())
                 resultsList.querySelector('.dashboard-hero-search__result')?.click();
         }

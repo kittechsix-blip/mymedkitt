@@ -75,6 +75,17 @@ test('rule 5: labels come from real consult titles only; unknown or equal titles
   assert.ok(t && t.every((c) => !/^ich$|^ar$/.test(c.consult)));
 });
 
+test('a consult whose title is just its id (or the id with spaces) gives no raw-id label', () => {
+  for (const bad of ['a-r', 'A-R', 'a r']) {
+    const cards = [card('ich', 'a', 'Dabigatran Reversal'), card('a-r', 'b', 'Dabigatran (Pradaxa) Reversal')];
+    const b = res('a-r', 'b', 'Dabigatran (Pradaxa) Reversal', -0.45);
+    assert.equal(findTie([A, b], cat(cards, { ich: 'Intracerebral Hemorrhage', 'a-r': bad })), null, bad);
+    assert.equal(findTie([b, A], cat(cards, { ich: 'Intracerebral Hemorrhage', 'a-r': bad })), null, bad + ' first');
+  }
+  const cards = [card('ich', 'a', 'Dabigatran Reversal'), card('a-r', 'b', 'Dabigatran (Pradaxa) Reversal')];
+  assert.ok(findTie([A, res('a-r', 'b', 'Dabigatran (Pradaxa) Reversal', -0.45)], cat(cards, { ich: 'Intracerebral Hemorrhage', 'a-r': 'A-R Reversal' })), 'a real title that merely contains the id is fine');
+});
+
 test('rule 6: exactly two consults carry the card anywhere in the index; three or more give no chooser', () => {
   assert.ok(findTie([A, B], cat(CARDS)));
   assert.equal(findTie([A, B], cat([...CARDS, card('third', 'c', 'Dabigatran Reversal')])), null, 'a third consult has it, outside the top two');
@@ -156,6 +167,10 @@ test('a second demonstration: transcutaneous pacing is offered between its two c
   assert.deepEqual(t.map((c) => c.consult), ['Bradycardic Arrest', 'Pacemaker & ICD Emergencies']);
 });
 
+test('consults whose category title is their id (hand-infections) never produce a raw-id label', () => {
+  for (const q of ['felon pulp space abscess', 'chronic paronychia']) assert.equal(findTie(asResults(q), real), null, q);
+});
+
 test('generic headings shared by many consults never offer a chooser', () => {
   for (const q of ['discharge criteria', 'imaging', 'observation', 'positioning', 'steroids', 'diagnostic criteria', 'contraindications', 'equipment']) assert.equal(findTie(asResults(q), real), null, q);
 });
@@ -198,6 +213,23 @@ for (const file of ['src/components/dashboard.ts', 'docs/components/dashboard.js
     const keys = between('function onChooserKey', 'function offerChoice');
     assert.match(keys, /pickChoice\(r\.action\.choice\)/, 'Enter opens the chooser state\'s highlighted choice');
     assert.doesNotMatch(keys, /navigateToResult|\.click\(\)|router\./, 'the key path has no other way to navigate');
+  });
+
+  test(`${file}: Close behaves like Escape (SOURCE-LEVEL: proves the click is stopped before the outside-click handler could hide the list)`, () => {
+    const close = between("setAttribute('aria-label', 'Close')", 'el.addEventListener');
+    assert.match(close, /ev\.stopPropagation\(\)/, 'the click does not reach the document outside-click handler');
+    assert.ok(close.indexOf('stopPropagation') < close.indexOf('closeChooser()'), 'stopped before the chooser is removed');
+    assert.doesNotMatch(close, /hidden|innerHTML|value = ''/, 'it touches neither the list nor the text');
+    assert.match(src, /dashboardOutsideClick = \(ev[\s\S]{0,400}resultsList\.hidden = true/, 'the outside-click handler that Close must not reach still hides the list');
+  });
+
+  test(`${file}: the tie lookup is warmed in idle time only when ready, and the status sentence is the two-consults wording`, () => {
+    const warm = between('function warmTieSoon', '// ---- "Which consult?"');
+    assert.match(warm, /getSearchState\(\) === 'ready'\)\s*warmTie\(getNodeCards\(\)\)/);
+    assert.match(warm, /requestIdleCallback/);
+    assert.match(between("if (state === 'ready')", "else if (state === 'limited')"), /warmTieSoon\(\)/);
+    assert.match(src, /Two consults have a card with this title\. Choose one, or press Enter for the first\./);
+    assert.doesNotMatch(src, /This answer is in two consults/);
   });
 
   test(`${file}: covered rows are inert, the status line carries the sentence, the close control is labelled`, () => {

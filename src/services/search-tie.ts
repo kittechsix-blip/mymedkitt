@@ -93,6 +93,19 @@ function lookupFor(cards: readonly NodeCard[]): Lookup {
   return l;
 }
 
+/** The consult's real title, or '' when unknown or when it is just the tree id (or its lower-case spaced form). */
+function realTitle(catalog: TieCatalog, tree: string): string {
+  const t = (catalog.titleOf(tree) ?? '').trim();
+  const low = t.toLowerCase();
+  // a raw id: "hand-infections", or lower-case with spaces. A real title ("Bradycardic Arrest") is Title Case and stays.
+  return low === tree.toLowerCase() || t === tree.toLowerCase().replace(/-/g, ' ') ? '' : t;
+}
+
+/** Build the lookup now (called in idle time once search is ready), so the first tie Enter does not pay for it. */
+export function warmTie(cards: readonly NodeCard[]): void {
+  lookupFor(cards);
+}
+
 /** The two choices to offer, or null when Enter should open the top result as usual. */
 export function findTie(results: readonly SearchResult[], catalog: TieCatalog): [TieChoice, TieChoice] | null {
   const a = results[0];
@@ -104,8 +117,8 @@ export function findTie(results: readonly SearchResult[], catalog: TieCatalog): 
   const k = keyTerms(a.label);
   if (!k || k !== keyTerms(b.label)) return null;
   if (typeof a.score === 'number' && typeof b.score === 'number' && Math.abs(a.score - b.score) > MAX_SCORE_GAP) return null;
-  const ca = (catalog.titleOf(ra.tree) ?? '').trim();
-  const cb = (catalog.titleOf(rb.tree) ?? '').trim();
+  const ca = realTitle(catalog, ra.tree);
+  const cb = realTitle(catalog, rb.tree);
   if (!ca || !cb || ca.toLowerCase() === cb.toLowerCase()) return null;
   const l = lookupFor(catalog.cards);
   const owners = l.byKey.get(k);
