@@ -25,6 +25,8 @@
 //   3. null → caller shows not-found. ~65 links point at node ids that genuinely do
 //      not exist anywhere; those are a content bug, not a routing bug.
 let nodeTreeMap = null;
+/** Node ids that more than one consult uses: id -> every consult that has it (the map above keeps only the first). */
+let nodeCollisions = {};
 let loadPromise = null;
 /** Consult id of the flow currently on screen, if any. Set by the tree routes. */
 let currentTreeId = null;
@@ -56,6 +58,7 @@ async function loadNodeTreeMap() {
                 throw new Error(`HTTP ${res.status}`);
             const data = (await res.json());
             nodeTreeMap = data.map ?? {};
+            nodeCollisions = data.collisions ?? {};
             console.log(`[NodeResolver] Loaded ${Object.keys(nodeTreeMap).length} node→consult entries`);
             return nodeTreeMap;
         }
@@ -92,4 +95,14 @@ export async function resolveNodeTreeId(nodeId) {
     }
     // 2. Fall back to the baked global map.
     return map[nodeId] ?? null;
+}
+/**
+ * Does this node exist in this consult? true / false from the baked map; null when the map is unavailable
+ * (offline and not cached), so a caller keeps what it has rather than dropping it on a guess.
+ */
+export async function nodeBelongsToTree(treeId, nodeId) {
+    const map = await loadNodeTreeMap();
+    if (!map)
+        return null;
+    return map[nodeId] === treeId || (nodeCollisions[nodeId] ?? []).includes(treeId);
 }

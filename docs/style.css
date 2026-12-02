@@ -7489,3 +7489,51 @@ button.rapid-key.rapid-key:active, button.rapid-search-key.rapid-search-key:acti
   .rapid-exp { grid-row: 2; grid-column: 1 / -1; }
   .rapid-exp:not([hidden]) { padding: 20px 24px; font-size: 22px; line-height: 33px; }
 }
+
+/* Recent answers: cards reached from Home search (services/recent-answers.ts). Rows reuse the Open consults row. */
+/* The heading row is itself 44px tall, so it needs less space above it than a bare section. */
+.dashboard-hero-search:has(+ .dashboard-recent-answers) {
+  margin-bottom: 4px;
+}
+
+.dashboard-recent-answers {
+  margin-bottom: 24px;
+}
+
+.dashboard-recent-answers__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 0 4px;
+}
+
+.dashboard-recent-answers__title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.dashboard-recent-answers__clear {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+.dashboard-recent-answers__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.recent-answer-row {
+  align-items: center;
+}

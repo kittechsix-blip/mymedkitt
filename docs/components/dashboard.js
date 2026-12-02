@@ -18,6 +18,8 @@ import { createRapidSearchKey } from './rapid-card.js';
 import { getRapidStrip, primeRapid, rapidShown } from '../services/rapid-service.js';
 import { getMostUsed } from '../services/consult-usage.js';
 import { listOpen, closeSlot, isStale, formatAge, colourName, colourHex, OPEN_FROM_HOME_KEY, OPEN_CAP_MESSAGE_KEY, OPEN_CAP_MESSAGE, STALE_MS, } from '../services/open-consults.js';
+import { getRecent, recordRecent, saveRecent, clearRecent, routeFor as recentRoute, entryKey } from '../services/recent-answers.js';
+import { nodeBelongsToTree } from '../services/node-resolver.js';
 /** Tool categories route to special pages instead of category view */
 const TOOL_ROUTES = {
     'pharmacy': { route: '/drugs', getCount: () => getAllDrugs().length, unit: 'drug' },
@@ -250,6 +252,128 @@ function fillOpenRow(row, slot, now) {
     row.classList.toggle('open-consult-row--stale', isStale(slot, now));
 }
 // ===================================================================
+// Recent answers (cards reached from Home search; see services/recent-answers.ts)
+// ===================================================================
+/** The consult exists in the catalogue, the drug / calculator exists in its registry. Nodes are checked afterwards (async). */
+function recentTargetExists(e) {
+    switch (e.k) {
+        case 'drug': return getAllDrugs().some(d => d.id === e.id);
+        case 'calc': return getAllCalculators().some(c => c.id === e.id);
+        default: return getAllCategories().some(c => c.decisionTrees.some(t => t.id === e.id));
+    }
+}
+function recentConsultTitle(e) {
+    for (const cat of getAllCategories()) {
+        const tree = cat.decisionTrees.find(t => t.id === e.id);
+        if (tree)
+            return tree.title;
+    }
+    return e.parent ?? '';
+}
+function recentSubline(e) {
+    if (e.k === 'node') {
+        const parent = recentConsultTitle(e);
+        return parent ? `In: ${parent}` : 'Card';
+    }
+    return e.k === 'tree' ? 'Consult' : e.k === 'drug' ? 'Drug' : 'Calculator';
+}
+/** The Recent answers section, or null when there is nothing to show. Rows reopen exactly that card. */
+function buildRecentAnswers(now) {
+    const stored = getRecent(now);
+    const alive = stored.filter(recentTargetExists);
+    if (alive.length !== stored.length)
+        saveRecent(alive, now);
+    // A consult listed under Open consults is not listed here too.
+    const openTrees = new Set(listOpen(now).map(s => s.session.treeId));
+    const shown = alive.filter(e => e.k === 'drug' || e.k === 'calc' || !openTrees.has(e.id));
+    if (shown.length === 0)
+        return null;
+    const section = document.createElement('section');
+    section.className = 'dashboard-recent-answers';
+    section.setAttribute('aria-label', 'Recent answers');
+    const head = document.createElement('div');
+    head.className = 'dashboard-recent-answers__head';
+    const heading = document.createElement('h2');
+    heading.className = 'dashboard-recent-answers__title';
+    heading.textContent = 'Recent answers';
+    const clear = document.createElement('button');
+    clear.type = 'button';
+    clear.className = 'dashboard-recent-answers__clear';
+    clear.textContent = 'Clear';
+    clear.setAttribute('aria-label', 'Clear recent answers');
+    clear.addEventListener('click', () => { clearRecent(); section.remove(); });
+    head.append(heading, clear);
+    const list = document.createElement('div');
+    list.className = 'dashboard-recent-answers__list';
+    for (const e of shown) {
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'open-consult-row recent-answer-row';
+        row.dataset['recentKey'] = entryKey(e);
+        const body = document.createElement('span');
+        body.className = 'open-consult-row__body';
+        const t = document.createElement('span');
+        t.className = 'open-consult-row__line open-consult-row__title';
+        t.textContent = e.title;
+        const sub = document.createElement('span');
+        sub.className = 'open-consult-row__line';
+        sub.textContent = recentSubline(e);
+        body.append(t, sub);
+        row.appendChild(body);
+        row.addEventListener('click', () => {
+            if (e.k === 'drug') {
+                showDrugModal(e.id, e.ind);
+                return;
+            }
+            const route = recentRoute(e);
+            if (route)
+                router.navigate(route);
+        });
+        list.appendChild(row);
+    }
+    section.append(head, list);
+    // Card ids are checked against the baked node list a moment later; a card that was removed drops out silently.
+    const nodes = shown.filter(e => e.k === 'node');
+    if (nodes.length > 0) {
+        void Promise.all(nodes.map(e => nodeBelongsToTree(e.id, e.node ?? '').catch(() => null))).then(oks => {
+            const gone = new Set(nodes.filter((_, i) => oks[i] === false).map(entryKey));
+            if (gone.size === 0)
+                return;
+            saveRecent(getRecent(Date.now()).filter(e => !gone.has(entryKey(e))), Date.now());
+            if (!section.isConnected)
+                return;
+            list.querySelectorAll('.recent-answer-row').forEach(r => { if (gone.has(r.dataset['recentKey'] ?? ''))
+                r.remove(); });
+            if (!list.children.length)
+                section.remove();
+        });
+    }
+    return section;
+}
+/** Mounts the section directly under the search field. Behind the legal acknowledgement nothing is added until it is accepted. */
+function mountRecentAnswers(dashboard, after) {
+    const legal = document.getElementById('legal-splash');
+    const add = () => {
+        if (!after.parentNode || dashboard.querySelector('.dashboard-recent-answers'))
+            return;
+        const section = buildRecentAnswers(Date.now());
+        if (section)
+            after.after(section);
+    };
+    if (legal && !legal.classList.contains('legal-splash-hidden')) {
+        const mo = new MutationObserver(() => {
+            if (legal.classList.contains('legal-splash-hidden')) {
+                mo.disconnect();
+                if (after.isConnected)
+                    add();
+            }
+        });
+        mo.observe(legal, { attributes: true, attributeFilter: ['class'] });
+        return;
+    }
+    add();
+}
+// ===================================================================
 // Dashboard Render
 // ===================================================================
 /** The single document-level click-outside listener for the home search (see renderDashboard). */
@@ -313,6 +437,8 @@ export function renderDashboard(container) {
     heroSearch.appendChild(searchStatus);
     heroSearch.appendChild(resultsList);
     dashboard.appendChild(heroSearch);
+    // ---- Recent answers (directly under the search, above Open consults; nothing at all when empty) ----
+    mountRecentAnswers(dashboard, heroSearch);
     // ---- Open consults (directly under the search, above Pinned / Most used / Recent) ----
     // The live region exists (empty, hidden) before its text is set, so screen readers announce the message.
     const cap = document.createElement('p');
@@ -426,6 +552,7 @@ export function renderDashboard(container) {
         resultsList.hidden = true;
         resultsList.innerHTML = '';
         updateStatus();
+        recordRecent(r, Date.now()); // the result's own ids and titles only, never the typed text
         if (r.type === 'drug' && r.drugId) {
             showDrugModal(r.drugId, r.indication);
             return;
