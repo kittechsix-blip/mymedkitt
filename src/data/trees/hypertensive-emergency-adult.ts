@@ -1,5 +1,5 @@
 // MedKitt - Hypertensive Emergency (Adult)
-// Not deployed. Adult only; children use peds-hypertensive-emergency.
+// Adult only; children use peds-hypertensive-emergency.
 // Numbers are limited to the sourced fact sheet. Items without a source are not written here.
 
 import type { DecisionNode } from '../../models/types.js';
