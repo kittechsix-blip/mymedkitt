@@ -100,7 +100,7 @@ export const ISONIAZID_TOXICITY_NODES: DecisionNode[] = [
   },
   {
     id: 'inh-observe', type: 'result', module: 4,
-    title: 'Observe Until Poison-Centre Clearance',
+    title: 'Observe Until Poison Control Clearance',
     summary: 'Document an individualized observation period and explicit clearance criteria with Poison Control.',
     body: 'Agree on observation duration with Poison Control using time of ingestion, certainty of history, symptoms, treatment and coingestants. Unknown timing or evolving symptoms requires longer monitoring. Do not use this card as a fixed-hour discharge rule. [3][5]\n\nBefore discharge: sustained normal examination, no recurrent symptoms, reassuring investigations when indicated, toxicology agreement and safe follow-up. Assess intent and safeguarding; intentional exposures need behavioral-health evaluation after medical stabilization. Provide return precautions for confusion, seizure, vomiting or other deterioration.',
     recommendation: 'Continue supervised observation until medically cleared with Poison Control; address intent and safe medication storage.',
