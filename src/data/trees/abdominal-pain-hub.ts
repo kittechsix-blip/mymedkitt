@@ -234,7 +234,7 @@ export const ABDOMINAL_PAIN_HUB_NODES: DecisionNode[] = [
     title: 'Above-the-Belt Mimic — ECG Gate',
     body: '**Get an ECG on every middle-aged-or-older patient with epigastric pain**, especially with diaphoresis, dyspnea, or nausea. Inferior MI, aortic dissection, and Boerhaave all masquerade as "abdominal" pain.',
     options: [
-      { label: 'Inferior STE, tearing/back pain + BP differential, or vomiting + subcut emphysema', description: 'Thoracic catastrophe \u2014 treat', next: 'ap-cardiac-verdict', urgency: 'critical' },
+      { label: 'Inferior STE, dissection signs, or Boerhaave signs', description: 'Thoracic catastrophe \u2014 treat', next: 'ap-cardiac-verdict', urgency: 'critical' },
       { label: 'ECG non-ischemic, no dissection or Boerhaave features', description: 'Thoracic mimic unlikely \u2014 move on', next: 'ap-cardiac-excluded', urgency: 'routine' },
     ],
     citation: [11, 17, 25, 26],
