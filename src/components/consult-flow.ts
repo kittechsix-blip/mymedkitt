@@ -21,6 +21,7 @@ import { recordConsultOpen } from '../services/consult-usage.js';
 import { showToast } from './toast.js';
 import type { ToastHandle } from './toast.js';
 import type { TreeSession } from '../models/types.js';
+import { LANDING_GAP_PX, LANDING_OPEN_SELECTOR, landingScrollTop } from '../services/search-landing.js';
 import {
   getSlot, createSlot, closeSlot, releaseSlot, findOtherFor, findLegacy, clearLegacy, listOpen, isEmptySlot, isClosed, rebaseStart,
   colourName, colourHex, formatAge, positionSig, OPEN_FROM_HOME_KEY, OPEN_CAP_MESSAGE_KEY,
@@ -118,6 +119,30 @@ function scrollCardBelowHeader(card: Element): void {
   const mainRect = main.getBoundingClientRect();
   const target = main.scrollTop + (cardRect.top - mainRect.top) - headerH - 12;
   main.scrollTo({ top: Math.max(0, target), behavior: 'smooth' });
+}
+
+/**
+ * A card reached from Home search: open its "More Details" (once, nothing stored) and put the card's
+ * title just under the header so the answer is on screen with no further tap. Instant, not smooth:
+ * the details have just changed the card's height, and a smooth scroll would aim at the old layout.
+ * Only the search landing calls this; walking the consult goes through scrollCardBelowHeader.
+ */
+function landSearchResult(card: Element): void {
+  card.querySelectorAll<HTMLDetailsElement>(LANDING_OPEN_SELECTOR).forEach(d => { d.open = true; });
+  const main = document.getElementById('main-content');
+  if (!main) { card.scrollIntoView({ block: 'start' }); return; }
+  const header = main.querySelector('.consult-flow-header') as HTMLElement | null;
+  // The card's own entrance (card-appear, translateY 12px to 0) is still running on the first frame, and
+  // getBoundingClientRect includes it: aiming at that reading parks the card 12px too high once it ends.
+  card.getAnimations?.().forEach(a => { if ((a as CSSAnimation).animationName === 'card-appear') a.finish(); });
+  // The header is sticky, so where its bottom edge sits depends on the scroll position: measure again
+  // after each jump (two passes settle it; a third is a guard) instead of trusting the first reading.
+  for (let pass = 0; pass < 3; pass++) {
+    const headerBottom = header ? header.getBoundingClientRect().bottom : main.getBoundingClientRect().top;
+    const cardTop = card.getBoundingClientRect().top;
+    if (Math.abs(cardTop - headerBottom - LANDING_GAP_PX) < 1) break;
+    main.scrollTo({ top: landingScrollTop(main.scrollTop, cardTop, headerBottom), behavior: 'instant' });
+  }
 }
 
 /** Initialize and render the consult flow for a given tree */
@@ -306,7 +331,7 @@ async function openConsultFlow(container: HTMLElement, treeId: string, options?:
     requestAnimationFrame(() => {
       const activeCard = container.querySelector('.decision-card--active');
       if (activeCard) {
-        scrollCardBelowHeader(activeCard);
+        landSearchResult(activeCard);
         // Briefly mark where a search result landed so the eye finds the answer
         activeCard.classList.add('search-landing-flash');
         setTimeout(() => activeCard.classList.remove('search-landing-flash'), 2200);

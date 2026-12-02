@@ -825,6 +825,7 @@ const CORE_ASSETS = [
   './services/rapid-verify.js',
   './services/router.js',
   './services/sanitize.js',
+  './services/search-landing.js',
   './services/search-ready.js',
   './services/search-service.js',
   './services/search-synonyms.js',
