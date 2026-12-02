@@ -18,7 +18,7 @@ import { createRapidSearchKey } from './rapid-card.js';
 import { getRapidStrip, primeRapid, rapidShown } from '../services/rapid-service.js';
 import { getMostUsed, type UsedConsult } from '../services/consult-usage.js';
 import {
-  listOpen, isStale, formatAge, colourName, colourHex,
+  listOpen, closeSlot, isStale, formatAge, colourName, colourHex,
   OPEN_FROM_HOME_KEY, OPEN_CAP_MESSAGE_KEY, OPEN_CAP_MESSAGE, STALE_MS,
 } from '../services/open-consults.js';
 import type { OpenConsult } from '../services/open-consults.js';
@@ -179,6 +179,9 @@ function buildOpenConsults(now: number): HTMLElement | null {
     row.type = 'button';
     row.className = 'open-consult-row' + (stale ? ' open-consult-row--stale' : '');
     row.dataset['slotId'] = slot.id;
+    const item = document.createElement('div');
+    item.className = 'open-consult-item';
+    item.dataset['slotId'] = slot.id;
 
     const chip = document.createElement('span');
     chip.className = 'open-consult-chip open-consult-chip--row';
@@ -204,7 +207,41 @@ function buildOpenConsults(now: number): HTMLElement | null {
       try { sessionStorage.setItem(OPEN_FROM_HOME_KEY, slot.id); } catch { /* flag is a nicety */ }
       router.navigate(`/tree/${slot.session.treeId}`);
     });
-    list.appendChild(row);
+
+    // Close from Home: one tap asks, a second confirms (the answers cannot be brought back).
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'open-consult-close';
+    closeBtn.textContent = '\u00D7';
+    closeBtn.setAttribute('aria-label', `Close ${openRowTitle(slot)}, ${colourName(slot)}`);
+    const confirmBar = document.createElement('div');
+    confirmBar.className = 'open-consult-confirm';
+    confirmBar.hidden = true;
+    const ask = document.createElement('span');
+    ask.className = 'open-consult-bar__text';
+    ask.textContent = 'Close this consult for good?';
+    const yes = document.createElement('button');
+    yes.type = 'button';
+    yes.className = 'open-consult-btn open-consult-btn--confirm';
+    yes.textContent = 'Close it';
+    const keep = document.createElement('button');
+    keep.type = 'button';
+    keep.className = 'open-consult-btn';
+    keep.textContent = 'Keep it open';
+    confirmBar.append(ask, yes, keep);
+    closeBtn.addEventListener('click', () => { confirmBar.hidden = false; closeBtn.hidden = true; yes.focus(); });
+    keep.addEventListener('click', () => { confirmBar.hidden = true; closeBtn.hidden = false; closeBtn.focus(); });
+    yes.addEventListener('click', () => {
+      closeSlot(slot.id, Date.now());
+      item.remove();
+      if (!list.children.length) { stopOpenConsultsTimer(); section.remove(); }
+    });
+
+    const top = document.createElement('div');
+    top.className = 'open-consult-item__top';
+    top.append(row, closeBtn);
+    item.append(top, confirmBar);
+    list.appendChild(item);
   }
   section.appendChild(list);
 
@@ -214,11 +251,13 @@ function buildOpenConsults(now: number): HTMLElement | null {
     if (!section.isConnected) { stopOpenConsultsTimer(); return; }
     const t = Date.now();
     const fresh = new Map(listOpen(t).map(s => [s.id, s]));
-    section.querySelectorAll<HTMLElement>('.open-consult-row').forEach(r => {
-      const s = fresh.get(r.dataset['slotId'] ?? '');
-      if (s) fillOpenRow(r, s, t);
-      else r.remove(); // expired since Home was drawn
+    section.querySelectorAll<HTMLElement>('.open-consult-item').forEach(item => {
+      const s = fresh.get(item.dataset['slotId'] ?? '');
+      const r = item.querySelector<HTMLElement>('.open-consult-row');
+      if (s && r) fillOpenRow(r, s, t);
+      else item.remove(); // expired, or closed on another screen, since Home was drawn
     });
+    if (!list.children.length) { stopOpenConsultsTimer(); section.remove(); }
   }, 30_000);
   return section;
 }

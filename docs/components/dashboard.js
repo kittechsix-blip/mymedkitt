@@ -15,7 +15,7 @@ import { getPins } from '../services/pins.js';
 import { createRapidSearchKey } from './rapid-card.js';
 import { getRapidStrip, primeRapid, rapidShown } from '../services/rapid-service.js';
 import { getMostUsed } from '../services/consult-usage.js';
-import { listOpen, isStale, formatAge, colourName, colourHex, OPEN_FROM_HOME_KEY, OPEN_CAP_MESSAGE_KEY, OPEN_CAP_MESSAGE, STALE_MS, } from '../services/open-consults.js';
+import { listOpen, closeSlot, isStale, formatAge, colourName, colourHex, OPEN_FROM_HOME_KEY, OPEN_CAP_MESSAGE_KEY, OPEN_CAP_MESSAGE, STALE_MS, } from '../services/open-consults.js';
 /** Tool categories route to special pages instead of category view */
 const TOOL_ROUTES = {
     'pharmacy': { route: '/drugs', getCount: () => getAllDrugs().length, unit: 'drug' },
@@ -145,6 +145,9 @@ function buildOpenConsults(now) {
         row.type = 'button';
         row.className = 'open-consult-row' + (stale ? ' open-consult-row--stale' : '');
         row.dataset['slotId'] = slot.id;
+        const item = document.createElement('div');
+        item.className = 'open-consult-item';
+        item.dataset['slotId'] = slot.id;
         const chip = document.createElement('span');
         chip.className = 'open-consult-chip open-consult-chip--row';
         chip.style.background = colourHex(slot);
@@ -170,7 +173,42 @@ function buildOpenConsults(now) {
             catch { /* flag is a nicety */ }
             router.navigate(`/tree/${slot.session.treeId}`);
         });
-        list.appendChild(row);
+        // Close from Home: one tap asks, a second confirms (the answers cannot be brought back).
+        const closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.className = 'open-consult-close';
+        closeBtn.textContent = '\u00D7';
+        closeBtn.setAttribute('aria-label', `Close ${openRowTitle(slot)}, ${colourName(slot)}`);
+        const confirmBar = document.createElement('div');
+        confirmBar.className = 'open-consult-confirm';
+        confirmBar.hidden = true;
+        const ask = document.createElement('span');
+        ask.className = 'open-consult-bar__text';
+        ask.textContent = 'Close this consult for good?';
+        const yes = document.createElement('button');
+        yes.type = 'button';
+        yes.className = 'open-consult-btn open-consult-btn--confirm';
+        yes.textContent = 'Close it';
+        const keep = document.createElement('button');
+        keep.type = 'button';
+        keep.className = 'open-consult-btn';
+        keep.textContent = 'Keep it open';
+        confirmBar.append(ask, yes, keep);
+        closeBtn.addEventListener('click', () => { confirmBar.hidden = false; closeBtn.hidden = true; yes.focus(); });
+        keep.addEventListener('click', () => { confirmBar.hidden = true; closeBtn.hidden = false; closeBtn.focus(); });
+        yes.addEventListener('click', () => {
+            closeSlot(slot.id, Date.now());
+            item.remove();
+            if (!list.children.length) {
+                stopOpenConsultsTimer();
+                section.remove();
+            }
+        });
+        const top = document.createElement('div');
+        top.className = 'open-consult-item__top';
+        top.append(row, closeBtn);
+        item.append(top, confirmBar);
+        list.appendChild(item);
     }
     section.appendChild(list);
     // Ages refresh in place every 30 s: only this section's text changes, the search field is untouched.
@@ -182,13 +220,18 @@ function buildOpenConsults(now) {
         }
         const t = Date.now();
         const fresh = new Map(listOpen(t).map(s => [s.id, s]));
-        section.querySelectorAll('.open-consult-row').forEach(r => {
-            const s = fresh.get(r.dataset['slotId'] ?? '');
-            if (s)
+        section.querySelectorAll('.open-consult-item').forEach(item => {
+            const s = fresh.get(item.dataset['slotId'] ?? '');
+            const r = item.querySelector('.open-consult-row');
+            if (s && r)
                 fillOpenRow(r, s, t);
             else
-                r.remove(); // expired since Home was drawn
+                item.remove(); // expired, or closed on another screen, since Home was drawn
         });
+        if (!list.children.length) {
+            stopOpenConsultsTimer();
+            section.remove();
+        }
     }, 30000);
     return section;
 }

@@ -532,6 +532,47 @@ try {
     check(await page.evaluate(() => localStorage.getItem('em-tree-session')) === null, 'nothing wrote the legacy key back');
     await page.context().close();
   }
+
+  console.log('(x) header logo goes Home and keeps the consult; a row can be closed from Home');
+  {
+    const page = await newPage();
+    await openHome(page);
+    await openTree(page, 'dka');
+    await answerPath(page, DKA_PATH.slice(0, 3));
+    const pillsBefore = await page.locator('.answered-pill').count();
+    await page.locator('.app-header a.logo').click();
+    await page.waitForSelector('.dashboard');
+    check(await rows(page).count() === 1, 'logo: one row on Home');
+    const row = await rows(page).first().innerText();
+    check(!/No answers yet/.test(row), `logo: row carries the answers (${row.replace(/\n/g, ' / ')})`);
+    await rows(page).first().click();
+    await page.waitForSelector('.decision-card--active');
+    await page.waitForTimeout(300);
+    check(pillsBefore >= 3 && await page.locator('.answered-pill').count() === pillsBefore, 'logo: answers intact on return');
+    await goHome(page);
+    await openTree(page, 'stroke');
+    await firstButton(page);
+    await goHome(page);
+    check(await rows(page).count() === 2, 'two rows before closing');
+    const item = page.locator('.open-consult-item').filter({ hasText: 'Diabetic Ketoacidosis' });
+    await item.locator('.open-consult-close').click();
+    check(await item.locator('.open-consult-confirm').isVisible(), 'close asks first');
+    check((await store(page)).slots.length === 2, 'nothing removed before confirming');
+    await item.locator('button', { hasText: 'Keep it open' }).click();
+    check(await item.locator('.open-consult-confirm').isHidden() && await rows(page).count() === 2, 'Keep it open leaves the row');
+    await item.locator('.open-consult-close').click();
+    await item.locator('button', { hasText: 'Close it' }).click();
+    check(await rows(page).count() === 1, 'row gone after confirming');
+    const st = await store(page);
+    check(st.slots.length === 1 && st.slots[0].session.treeId === 'stroke' && st.closed.length === 1, 'store holds only the other consult; id recorded as closed');
+    await page.locator('.open-consult-close').click();
+    await page.locator('.open-consult-confirm button', { hasText: 'Close it' }).click();
+    check(await page.locator('.dashboard-open-consults').count() === 0, 'section disappears with the last row');
+    await page.reload();
+    await page.waitForSelector('.dashboard');
+    check(await rows(page).count() === 0, 'still closed after reload');
+    await page.context().close();
+  }
 } catch (err) {
   failures++;
   console.log('  FAIL script error:', err && err.stack ? err.stack : err);

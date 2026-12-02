@@ -5308,6 +5308,47 @@ body.critical-actions-open {
   box-sizing: border-box;
 }
 
+.open-consult-item__top {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.open-consult-item__top .open-consult-row {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+}
+
+.open-consult-close {
+  flex: 0 0 48px;
+  min-height: 48px;
+  font: inherit;
+  font-size: 24px;
+  line-height: 1;
+  color: var(--color-text-secondary);
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.open-consult-close[hidden],
+.open-consult-confirm[hidden] {
+  display: none;
+}
+
+.open-consult-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 6px 4px 2px;
+  font-size: 13px;
+  color: var(--color-text-primary);
+}
+
 .open-consult-row--stale {
   opacity: 0.6;
   filter: grayscale(1);
