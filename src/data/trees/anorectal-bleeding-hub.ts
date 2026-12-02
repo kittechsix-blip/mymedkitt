@@ -421,7 +421,7 @@ export const ANORECTAL_BLEEDING_HUB_NODE_COUNT = ANORECTAL_BLEEDING_HUB_NODES.le
 export const ANORECTAL_BLEEDING_HUB_MODULE_LABELS = [
   'Sick Check',
   'Rule In / Rule Out',
-  'Rescue / Reassess',
+  'Initial Bundle / Reassess',
   'Imaging',
   'Disposition',
 ];
