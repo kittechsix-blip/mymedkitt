@@ -23,7 +23,7 @@ import { showInfoModal } from './components/info-page.js';
 import { resolveNodeTreeId, setCurrentTreeId } from './services/node-resolver.js';
 import { initAppUpdates, scheduleCacheWarm } from './services/app-update.js';
 import { initOfflineBadge } from './components/offline-badge.js';
-import { initOverlayHistory } from './services/consult-history.js';
+import { initOverlayHistory, OVERLAY_SELECTOR } from './services/consult-history.js';
 import { initRapidPreview } from './services/rapid-service.js';
 
 // -------------------------------------------------------------------
@@ -137,6 +137,66 @@ function hideGlobalTabBar(): void {
 // Route Handlers
 // -------------------------------------------------------------------
 
+// -------------------------------------------------------------------
+// Open on the search bar
+// -------------------------------------------------------------------
+
+const HOME_SEARCH_INPUT = '.dashboard-hero-search__input';
+
+/** True while Home has not yet been shown as this page load's first screen. */
+let initialSearchFocusPending = false;
+
+function legalAckShowing(): boolean {
+  const el = document.getElementById('legal-splash');
+  return !!el && !el.classList.contains('legal-splash-hidden');
+}
+
+/**
+ * RULE: the search field takes focus once per page load, and only when Home is the app's first screen.
+ * Coming back to Home later (from a consult, list or calculator) never focuses it, so the restored scroll
+ * position and the "Open consults" section stay exactly as they were and no keyboard pops up over them.
+ * It never focuses behind the legal acknowledgement: on a first visit it waits until that is acknowledged.
+ */
+function focusSearchOnOpen(): void {
+  if (!initialSearchFocusPending) return;
+  initialSearchFocusPending = false;
+  const legal = document.getElementById('legal-splash');
+  const focusNow = (): void => {
+    const input = document.querySelector<HTMLInputElement>(HOME_SEARCH_INPUT);
+    // Still on Home and nothing else has taken focus meanwhile.
+    if (!input || !input.isConnected || legalAckShowing()) return;
+    // (the Acknowledge button that was just tapped may still hold focus: that does not count)
+    const active = document.activeElement;
+    if (active && active !== document.body && active !== input && !legal?.contains(active)) return;
+    input.focus({ preventScroll: true });
+  };
+  if (!legalAckShowing() || !legal) { focusNow(); return; }
+  // Legal acknowledgement is up: focus once it is acknowledged (legal-banner.js adds legal-splash-hidden).
+  const mo = new MutationObserver(() => {
+    if (legalAckShowing()) return;
+    mo.disconnect();
+    focusNow();
+  });
+  mo.observe(legal, { attributes: true, attributeFilter: ['class'] });
+}
+
+/** "/" on Home focuses the search field, unless focus is already in a field or something covers Home. */
+function initSearchShortcut(): void {
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || e.isComposing || e.defaultPrevented) return;
+    const t = e.target;
+    if (t instanceof Element && t.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])')) return;
+    if (legalAckShowing()) return;
+    const main = document.getElementById('main-content');
+    const input = main?.querySelector<HTMLInputElement>(HOME_SEARCH_INPUT);
+    if (!main || !input || !main.querySelector('.dashboard')) return; // not on Home
+    if (document.querySelector(OVERLAY_SELECTOR) || document.querySelector('.info-modal-overlay.active, #legal-modal.active')) return;
+    e.preventDefault();
+    input.focus({ preventScroll: true });
+    input.select();
+  });
+}
+
 function handleHome(_params: RouteParams): void {
   if (!hasFullAccess()) {
     markOrganicVisit();
@@ -150,6 +210,7 @@ function handleHome(_params: RouteParams): void {
   requestAnimationFrame(() => {
     main.scrollTop = homeScrollTop;
   });
+  focusSearchOnOpen();
 }
 
 function handleCategory(params: RouteParams): void {
@@ -337,13 +398,10 @@ async function init(): Promise<void> {
   initOverlayHistory();
   initRapidPreview();
 
-  // Show splash screen while data loads
-  const splashPromise = showSplashScreen();
-
-  // Initialize data services
-  await Promise.all([initDrugs(), initCategories(), initInfoPages()]);
-
-  // Wait for splash to finish
+  // Initialize data services; the splash covers exactly this wait (300 ms minimum), then fades
+  const dataReady = Promise.all([initDrugs(), initCategories(), initInfoPages()]);
+  const splashPromise = showSplashScreen(dataReady);
+  await dataReady;
   await splashPromise;
 
   // Tab bar click delegation
@@ -411,6 +469,10 @@ async function init(): Promise<void> {
   router.on('/tricks/:specialtyId', handleTricksSpecialty);
   router.on('/tricks/:specialtyId/trick/:anchorId', handleTricksSpecialty);
   router.onNotFound(handleNotFound);
+
+  // Open on the search bar: only when the app's first screen is Home (see focusSearchOnOpen).
+  initialSearchFocusPending = ['', '#', '#/'].includes(window.location.hash);
+  initSearchShortcut();
 
   // Start routing
   router.start();

@@ -11,7 +11,7 @@ const tracker = new HistoryStepTracker(() => Math.random().toString(36).slice(2,
 export const OVERLAY_CLOSE_FLAG = 'mkOverlayClose';
 
 /** Roots of the body-level overlays. All of them dismiss on `hashchange`. */
-const OVERLAY_SELECTOR = [
+export const OVERLAY_SELECTOR = [
   '.modal-overlay',
   '.overlay-panel',
   '.image-lightbox-overlay',

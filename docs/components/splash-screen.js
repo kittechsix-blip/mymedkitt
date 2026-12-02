@@ -1,8 +1,16 @@
 // myMedKitt — Splash Screen
-// Dark overlay with centered logo. Fade in 0.5s → hold 1.5s → fade out 0.5s.
-// Total duration: ~2.5s. Resolves promise when complete.
-/** Show the splash screen, resolves after animation completes (~2.5s total) */
-export function showSplashScreen() {
+// Dark overlay with centered logo. It covers the app only while the app is getting ready:
+// it stays up until `ready` settles and a short minimum (so it never flashes) has passed,
+// then fades out over 0.5s (CSS transition on .splash-overlay).
+/** Shortest time the splash stays up, so a fast start does not flash it. */
+const SPLASH_MIN_MS = 300;
+/** Matches the 0.5s opacity transition on .splash-overlay--fading. */
+const SPLASH_FADE_MS = 500;
+/**
+ * Show the splash screen. Resolves when the fade-out BEGINS (the app can render under the fading overlay);
+ * the overlay removes itself when the fade ends. A rejected `ready` still closes the splash.
+ */
+export function showSplashScreen(ready) {
     return new Promise((resolve) => {
         const overlay = document.createElement('div');
         overlay.className = 'splash-overlay';
@@ -19,15 +27,12 @@ export function showSplashScreen() {
         content.appendChild(title);
         overlay.appendChild(content);
         document.body.appendChild(overlay);
-        // Phase 1: Fade in (0.5s) — handled by CSS animation on .splash-content
-        // Phase 2: Hold (1.5s) then start fade out
-        setTimeout(() => {
+        const minElapsed = new Promise((r) => setTimeout(r, SPLASH_MIN_MS));
+        const settled = ready.then(() => undefined, () => undefined);
+        void Promise.all([minElapsed, settled]).then(() => {
             overlay.classList.add('splash-overlay--fading');
-            // Phase 3: Fade out (0.5s) then remove
-            setTimeout(() => {
-                overlay.remove();
-                resolve();
-            }, 500);
-        }, 2000); // 0.5s fade-in + 1.5s hold
+            setTimeout(() => overlay.remove(), SPLASH_FADE_MS);
+            resolve();
+        });
     });
 }
