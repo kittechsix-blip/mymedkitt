@@ -8,7 +8,8 @@ import { isSharedMode, getSharedTreeIds, grantFullAccess } from '../services/sha
 import type { Category } from '../models/types.js';
 import { getAllDrugs } from '../services/drug-service.js';
 import { getAllCalculators } from './calculator.js';
-import { buildSearchIndex, search, type SearchResult } from '../services/search-service.js';
+import { buildSearchIndex, isSearchReady, onSearchReady, search, type SearchResult } from '../services/search-service.js';
+import { createPendingEnter } from '../services/search-ready.js';
 import { showDrugModal } from './drug-store.js';
 import { showShareModal } from './share-modal.js';
 import { sinkTrack } from '../services/kittmd-analytics.js';
@@ -360,7 +361,33 @@ export function renderDashboard(container: HTMLElement): void {
   let lastResults: SearchResult[] = [];
   let searchTimer: ReturnType<typeof setTimeout> | undefined;
 
+  // Until the search index is fully built a ranking would be partial: show a brief waiting state, and
+  // remember an Enter pressed meanwhile (carried out once on the final ranking; dropped if the text changes).
+  const pendingEnter = createPendingEnter();
+  let cancelReadyWait: (() => void) | null = null;
+
+  function showWaiting(): void {
+    resultsList.innerHTML = '';
+    const li = document.createElement('li');
+    li.className = 'dashboard-hero-search__empty';
+    li.setAttribute('role', 'status');
+    li.textContent = 'Getting search ready\u2026';
+    resultsList.appendChild(li);
+    resultsList.hidden = false;
+    if (cancelReadyWait) return;
+    cancelReadyWait = onSearchReady(() => {
+      cancelReadyWait = null;
+      if (!heroSearch.isConnected) { pendingEnter.drop(); return; } // left Home
+      const text = searchInput.value;
+      const carryOut = pendingEnter.take(text, true);
+      if (!text.trim()) return;
+      renderResults(text);
+      if (carryOut) resultsList.querySelector<HTMLLIElement>('.dashboard-hero-search__result')?.click();
+    });
+  }
+
   function navigateToResult(r: SearchResult): void {
+    pendingEnter.drop();
     const rank = lastResults.indexOf(r) + 1;
     if (rank > 0) sinkTrack('search_select', { screen_id: 'home', props: { surface: 'hero', rank_bucket: rankBucket(rank) } });
     searchInput.value = '';
@@ -380,6 +407,7 @@ export function renderDashboard(container: HTMLElement): void {
       resultsList.innerHTML = '';
       return;
     }
+    if (!isSearchReady()) { showWaiting(); return; }
     const results = search(query).slice(0, 12);
     lastResults = results;
     clearTimeout(searchTimer);
@@ -482,6 +510,7 @@ export function renderDashboard(container: HTMLElement): void {
   // Debounce keystrokes (~120 ms); Enter and clear/Escape act immediately.
   let debounceTimer: number | undefined;
   searchInput.addEventListener('input', () => {
+    pendingEnter.drop(); // the text changed: an earlier Enter no longer applies
     if (debounceTimer !== undefined) window.clearTimeout(debounceTimer);
     if (searchInput.value === '') {
       renderResults('');
@@ -492,10 +521,16 @@ export function renderDashboard(container: HTMLElement): void {
   searchInput.addEventListener('keydown', (ev) => {
     if (ev.key === 'Enter') {
       if (debounceTimer !== undefined) window.clearTimeout(debounceTimer);
+      if (!isSearchReady()) {
+        if (searchInput.value.trim()) pendingEnter.remember(searchInput.value);
+        renderResults(searchInput.value);
+        return;
+      }
       renderResults(searchInput.value);
       const first = resultsList.querySelector<HTMLLIElement>('.dashboard-hero-search__result');
       if (first) first.click();
     } else if (ev.key === 'Escape') {
+      pendingEnter.drop();
       searchInput.value = '';
       resultsList.hidden = true;
       resultsList.innerHTML = '';

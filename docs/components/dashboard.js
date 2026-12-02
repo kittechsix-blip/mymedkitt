@@ -6,7 +6,8 @@ import { router } from '../services/router.js';
 import { isSharedMode, getSharedTreeIds, grantFullAccess } from '../services/shared-mode.js';
 import { getAllDrugs } from '../services/drug-service.js';
 import { getAllCalculators } from './calculator.js';
-import { buildSearchIndex, search } from '../services/search-service.js';
+import { buildSearchIndex, isSearchReady, onSearchReady, search } from '../services/search-service.js';
+import { createPendingEnter } from '../services/search-ready.js';
 import { showDrugModal } from './drug-store.js';
 import { showShareModal } from './share-modal.js';
 import { sinkTrack } from '../services/kittmd-analytics.js';
@@ -316,7 +317,37 @@ export function renderDashboard(container) {
     // Data Dog: result-count bucket after typing settles, and the rank picked. Never the query.
     let lastResults = [];
     let searchTimer;
+    // Until the search index is fully built a ranking would be partial: show a brief waiting state, and
+    // remember an Enter pressed meanwhile (carried out once on the final ranking; dropped if the text changes).
+    const pendingEnter = createPendingEnter();
+    let cancelReadyWait = null;
+    function showWaiting() {
+        resultsList.innerHTML = '';
+        const li = document.createElement('li');
+        li.className = 'dashboard-hero-search__empty';
+        li.setAttribute('role', 'status');
+        li.textContent = 'Getting search ready\u2026';
+        resultsList.appendChild(li);
+        resultsList.hidden = false;
+        if (cancelReadyWait)
+            return;
+        cancelReadyWait = onSearchReady(() => {
+            cancelReadyWait = null;
+            if (!heroSearch.isConnected) {
+                pendingEnter.drop();
+                return;
+            } // left Home
+            const text = searchInput.value;
+            const carryOut = pendingEnter.take(text, true);
+            if (!text.trim())
+                return;
+            renderResults(text);
+            if (carryOut)
+                resultsList.querySelector('.dashboard-hero-search__result')?.click();
+        });
+    }
     function navigateToResult(r) {
+        pendingEnter.drop();
         const rank = lastResults.indexOf(r) + 1;
         if (rank > 0)
             sinkTrack('search_select', { screen_id: 'home', props: { surface: 'hero', rank_bucket: rankBucket(rank) } });
@@ -334,6 +365,10 @@ export function renderDashboard(container) {
             clearTimeout(searchTimer);
             resultsList.hidden = true;
             resultsList.innerHTML = '';
+            return;
+        }
+        if (!isSearchReady()) {
+            showWaiting();
             return;
         }
         const results = search(query).slice(0, 12);
@@ -430,6 +465,7 @@ export function renderDashboard(container) {
     // Debounce keystrokes (~120 ms); Enter and clear/Escape act immediately.
     let debounceTimer;
     searchInput.addEventListener('input', () => {
+        pendingEnter.drop(); // the text changed: an earlier Enter no longer applies
         if (debounceTimer !== undefined)
             window.clearTimeout(debounceTimer);
         if (searchInput.value === '') {
@@ -442,12 +478,19 @@ export function renderDashboard(container) {
         if (ev.key === 'Enter') {
             if (debounceTimer !== undefined)
                 window.clearTimeout(debounceTimer);
+            if (!isSearchReady()) {
+                if (searchInput.value.trim())
+                    pendingEnter.remember(searchInput.value);
+                renderResults(searchInput.value);
+                return;
+            }
             renderResults(searchInput.value);
             const first = resultsList.querySelector('.dashboard-hero-search__result');
             if (first)
                 first.click();
         }
         else if (ev.key === 'Escape') {
+            pendingEnter.drop();
             searchInput.value = '';
             resultsList.hidden = true;
             resultsList.innerHTML = '';

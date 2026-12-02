@@ -11,6 +11,7 @@ import { pediSearchAnswer } from '../components/pedi-resus-engine.js';
 import { CLINICAL_SYNONYMS, CONSULT_TITLE_ALIASES, DRUG_SYNONYMS } from './search-synonyms.js';
 import { oncPin, oncPrefix, setOncEntries, type OncIndexEntry } from './onc-search-pin.js';
 import { buildQuestionDocs, createQuestionIndex, drugInput, previewFor, routeFor, type BuildInput, type QDoc, type QResult, type QuestionIndex } from './question-search.js';
+import { createSearchReadiness } from './search-ready.js';
 // Types imported from data services directly
 
 // ===================================================================
@@ -99,6 +100,14 @@ let answerIndex: AnswerIndexFile | null = null;
 let answerIndexLoading = false;
 let questionIndex: QuestionIndex | null = null;
 let questionIndexStale = true;
+
+/**
+ * Ready = both lazy index files are final (loaded, or failed) AND the question index is built from them.
+ * Until then a ranking would be PARTIAL, so Home search waits on this (dashboard.ts) instead of guessing.
+ */
+const readiness = createSearchReadiness();
+export const isSearchReady = (): boolean => readiness.isReady();
+export const onSearchReady = (cb: () => void): (() => void) => readiness.onReady(cb);
 
 interface NodeIndexEntry {
   id: string;
@@ -193,7 +202,9 @@ async function loadNodeIndex(): Promise<void> {
     rawNodes = data.nodes;
     rawTricks = data.tricks ?? [];
     questionIndexStale = true;
+    readiness.invalidate();
     nodeIndexLoaded = true;
+    readiness.settle('node');
     console.log(`[SearchService] Loaded ${nodeDocs.length} node docs + ${trickDocs.length} trick docs from search-node-index.json`);
     // Rebuild index so subsequent searches include node hits.
     buildSearchIndex();
@@ -201,6 +212,8 @@ async function loadNodeIndex(): Promise<void> {
   } catch (e) {
     // Non-fatal — search still works against titles/synonyms. Log once.
     console.warn('[SearchService] Could not load search-node-index.json:', e);
+    readiness.settle('node'); // final for now: search runs on what the app has
+    scheduleQuestionIndex();
   } finally {
     nodeIndexLoading = false;
   }
@@ -216,11 +229,15 @@ async function loadAnswerIndex(): Promise<void> {
     answerIndex = (await res.json()) as AnswerIndexFile;
     setOncEntries([...(answerIndex.onc ?? []), ...(answerIndex.tdse ?? [])]);
     questionIndexStale = true;
+    readiness.invalidate();
+    readiness.settle('answer');
     scheduleQuestionIndex();
     // card names join the typo-tolerant index
     if ((answerIndex.onc?.length || answerIndex.tdse?.length) && indexedDocs.length > 0) buildSearchIndex();
   } catch (e) {
     console.warn('[SearchService] Could not load search-answer-index.json:', e);
+    readiness.settle('answer');
+    scheduleQuestionIndex();
   } finally {
     answerIndexLoading = false;
   }
@@ -228,10 +245,13 @@ async function loadAnswerIndex(): Promise<void> {
 
 /** Build the question index off the typing path once both indexes are in. */
 function scheduleQuestionIndex(): void {
-  if (!nodeIndexLoaded || !answerIndex) return; // wait for both files; a question typed sooner builds it on demand
-  const idle = (globalThis as { requestIdleCallback?: (cb: () => void) => void }).requestIdleCallback;
-  const run = () => { if (questionIndexStale) ensureQuestionIndex(); };
-  if (idle) idle(run);
+  if (!readiness.filesSettled()) return; // wait for both files to be final (loaded or failed)
+  const idle = (globalThis as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => void }).requestIdleCallback;
+  const run = () => {
+    try { if (questionIndexStale) ensureQuestionIndex(); }
+    finally { readiness.built(); }
+  };
+  if (idle) idle(run, { timeout: 1500 });
   else setTimeout(run, 50);
 }
 
