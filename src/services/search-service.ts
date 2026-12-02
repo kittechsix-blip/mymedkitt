@@ -11,7 +11,7 @@ import { pediSearchAnswer } from '../components/pedi-resus-engine.js';
 import { CLINICAL_SYNONYMS, CONSULT_TITLE_ALIASES, DRUG_SYNONYMS } from './search-synonyms.js';
 import { oncPin, oncPrefix, setOncEntries, type OncIndexEntry } from './onc-search-pin.js';
 import { buildQuestionDocs, createQuestionIndex, drugInput, previewFor, routeFor, type BuildInput, type QDoc, type QResult, type QuestionIndex } from './question-search.js';
-import { createSearchReadiness } from './search-ready.js';
+import { createSearchReadiness, type SearchState } from './search-ready.js';
 // Types imported from data services directly
 
 // ===================================================================
@@ -102,12 +102,43 @@ let questionIndex: QuestionIndex | null = null;
 let questionIndexStale = true;
 
 /**
- * Ready = both lazy index files are final (loaded, or failed) AND the question index is built from them.
- * Until then a ranking would be PARTIAL, so Home search waits on this (dashboard.ts) instead of guessing.
+ * loading / ready / limited (search-ready.ts). Results always show from whatever index exists; Home
+ * (dashboard.ts) only auto-opens an Enter on a READY (final) ranking.
  */
 const readiness = createSearchReadiness();
-export const isSearchReady = (): boolean => readiness.isReady();
-export const onSearchReady = (cb: () => void): (() => void) => readiness.onReady(cb);
+export const getSearchState = (): SearchState => readiness.state();
+export const onSearchStateChange = (cb: (s: SearchState) => void): (() => void) => readiness.onChange(cb);
+
+/**
+ * A stalled lazy-index request settles as failed after this long. Measured: the two files are 11 MB
+ * raw (3.8 + 7.2 MB) and finished 1 s after the page on a fast link and by ~41 s on a modelled
+ * 1.6 Mbps cold start, so 90 s lets a genuinely slow link finish while a dead request still ends.
+ * Results show meanwhile, so the wait costs nothing.
+ */
+const INDEX_FETCH_TIMEOUT_MS = 90_000;
+
+async function fetchIndexJson<T>(url: string): Promise<T> {
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), INDEX_FETCH_TIMEOUT_MS);
+  try {
+    const res = await fetch(url, { signal: ctl.signal });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return (await res.json()) as T; // the abort also covers reading the body
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/**
+ * Try the failed lazy files again (browser `online`, Home rendered, Enter pressed while limited).
+ * Never loops: it only acts in the limited state and never while a request is in flight.
+ */
+export function retrySearchIndexes(): void {
+  if (readiness.state() !== 'limited' || nodeIndexLoading || answerIndexLoading) return;
+  if (!nodeIndexLoaded) void loadNodeIndex();
+  if (!answerIndex) void loadAnswerIndex();
+}
+if (typeof window !== 'undefined') window.addEventListener('online', retrySearchIndexes);
 
 interface NodeIndexEntry {
   id: string;
@@ -170,12 +201,11 @@ const ADDITIONAL_SEARCH_DOCS: SearchDoc[] = [
 async function loadNodeIndex(): Promise<void> {
   if (nodeIndexLoaded || nodeIndexLoading) return;
   nodeIndexLoading = true;
+  readiness.start('node');
   try {
     // Relative path resolves correctly under GitHub Pages base path. The
     // service worker precaches this asset (regenerated via deploy-cache-sync).
-    const res = await fetch('data/search-node-index.json');
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = (await res.json()) as NodeIndexFile;
+    const data = await fetchIndexJson<NodeIndexFile>('data/search-node-index.json');
     nodeDocs = data.nodes.map(n => ({
       id: `node-${n.treeId}-${n.id}`,
       type: 'node' as const,
@@ -204,7 +234,7 @@ async function loadNodeIndex(): Promise<void> {
     questionIndexStale = true;
     readiness.invalidate();
     nodeIndexLoaded = true;
-    readiness.settle('node');
+    readiness.settle('node', true);
     console.log(`[SearchService] Loaded ${nodeDocs.length} node docs + ${trickDocs.length} trick docs from search-node-index.json`);
     // Rebuild index so subsequent searches include node hits.
     buildSearchIndex();
@@ -212,7 +242,7 @@ async function loadNodeIndex(): Promise<void> {
   } catch (e) {
     // Non-fatal — search still works against titles/synonyms. Log once.
     console.warn('[SearchService] Could not load search-node-index.json:', e);
-    readiness.settle('node'); // final for now: search runs on what the app has
+    readiness.settle('node', false); // limited: search runs on what the app has
     scheduleQuestionIndex();
   } finally {
     nodeIndexLoading = false;
@@ -223,20 +253,19 @@ async function loadNodeIndex(): Promise<void> {
 async function loadAnswerIndex(): Promise<void> {
   if (answerIndex || answerIndexLoading) return;
   answerIndexLoading = true;
+  readiness.start('answer');
   try {
-    const res = await fetch('data/search-answer-index.json');
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    answerIndex = (await res.json()) as AnswerIndexFile;
+    answerIndex = await fetchIndexJson<AnswerIndexFile>('data/search-answer-index.json');
     setOncEntries([...(answerIndex.onc ?? []), ...(answerIndex.tdse ?? [])]);
     questionIndexStale = true;
     readiness.invalidate();
-    readiness.settle('answer');
+    readiness.settle('answer', true);
     scheduleQuestionIndex();
     // card names join the typo-tolerant index
     if ((answerIndex.onc?.length || answerIndex.tdse?.length) && indexedDocs.length > 0) buildSearchIndex();
   } catch (e) {
     console.warn('[SearchService] Could not load search-answer-index.json:', e);
-    readiness.settle('answer');
+    readiness.settle('answer', false);
     scheduleQuestionIndex();
   } finally {
     answerIndexLoading = false;

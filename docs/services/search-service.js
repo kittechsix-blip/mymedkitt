@@ -31,12 +31,46 @@ let answerIndexLoading = false;
 let questionIndex = null;
 let questionIndexStale = true;
 /**
- * Ready = both lazy index files are final (loaded, or failed) AND the question index is built from them.
- * Until then a ranking would be PARTIAL, so Home search waits on this (dashboard.ts) instead of guessing.
+ * loading / ready / limited (search-ready.ts). Results always show from whatever index exists; Home
+ * (dashboard.ts) only auto-opens an Enter on a READY (final) ranking.
  */
 const readiness = createSearchReadiness();
-export const isSearchReady = () => readiness.isReady();
-export const onSearchReady = (cb) => readiness.onReady(cb);
+export const getSearchState = () => readiness.state();
+export const onSearchStateChange = (cb) => readiness.onChange(cb);
+/**
+ * A stalled lazy-index request settles as failed after this long. Measured: the two files are 11 MB
+ * raw (3.8 + 7.2 MB) and finished 1 s after the page on a fast link and by ~41 s on a modelled
+ * 1.6 Mbps cold start, so 90 s lets a genuinely slow link finish while a dead request still ends.
+ * Results show meanwhile, so the wait costs nothing.
+ */
+const INDEX_FETCH_TIMEOUT_MS = 90000;
+async function fetchIndexJson(url) {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), INDEX_FETCH_TIMEOUT_MS);
+    try {
+        const res = await fetch(url, { signal: ctl.signal });
+        if (!res.ok)
+            throw new Error(`HTTP ${res.status}`);
+        return (await res.json()); // the abort also covers reading the body
+    }
+    finally {
+        clearTimeout(timer);
+    }
+}
+/**
+ * Try the failed lazy files again (browser `online`, Home rendered, Enter pressed while limited).
+ * Never loops: it only acts in the limited state and never while a request is in flight.
+ */
+export function retrySearchIndexes() {
+    if (readiness.state() !== 'limited' || nodeIndexLoading || answerIndexLoading)
+        return;
+    if (!nodeIndexLoaded)
+        void loadNodeIndex();
+    if (!answerIndex)
+        void loadAnswerIndex();
+}
+if (typeof window !== 'undefined')
+    window.addEventListener('online', retrySearchIndexes);
 /** Focused search entries for high-yield subtools that clinicians expect by name. */
 const ADDITIONAL_SEARCH_DOCS = [
     {
@@ -58,13 +92,11 @@ async function loadNodeIndex() {
     if (nodeIndexLoaded || nodeIndexLoading)
         return;
     nodeIndexLoading = true;
+    readiness.start('node');
     try {
         // Relative path resolves correctly under GitHub Pages base path. The
         // service worker precaches this asset (regenerated via deploy-cache-sync).
-        const res = await fetch('data/search-node-index.json');
-        if (!res.ok)
-            throw new Error(`HTTP ${res.status}`);
-        const data = (await res.json());
+        const data = await fetchIndexJson('data/search-node-index.json');
         nodeDocs = data.nodes.map(n => ({
             id: `node-${n.treeId}-${n.id}`,
             type: 'node',
@@ -93,7 +125,7 @@ async function loadNodeIndex() {
         questionIndexStale = true;
         readiness.invalidate();
         nodeIndexLoaded = true;
-        readiness.settle('node');
+        readiness.settle('node', true);
         console.log(`[SearchService] Loaded ${nodeDocs.length} node docs + ${trickDocs.length} trick docs from search-node-index.json`);
         // Rebuild index so subsequent searches include node hits.
         buildSearchIndex();
@@ -102,7 +134,7 @@ async function loadNodeIndex() {
     catch (e) {
         // Non-fatal — search still works against titles/synonyms. Log once.
         console.warn('[SearchService] Could not load search-node-index.json:', e);
-        readiness.settle('node'); // final for now: search runs on what the app has
+        readiness.settle('node', false); // limited: search runs on what the app has
         scheduleQuestionIndex();
     }
     finally {
@@ -114,15 +146,13 @@ async function loadAnswerIndex() {
     if (answerIndex || answerIndexLoading)
         return;
     answerIndexLoading = true;
+    readiness.start('answer');
     try {
-        const res = await fetch('data/search-answer-index.json');
-        if (!res.ok)
-            throw new Error(`HTTP ${res.status}`);
-        answerIndex = (await res.json());
+        answerIndex = await fetchIndexJson('data/search-answer-index.json');
         setOncEntries([...(answerIndex.onc ?? []), ...(answerIndex.tdse ?? [])]);
         questionIndexStale = true;
         readiness.invalidate();
-        readiness.settle('answer');
+        readiness.settle('answer', true);
         scheduleQuestionIndex();
         // card names join the typo-tolerant index
         if ((answerIndex.onc?.length || answerIndex.tdse?.length) && indexedDocs.length > 0)
@@ -130,7 +160,7 @@ async function loadAnswerIndex() {
     }
     catch (e) {
         console.warn('[SearchService] Could not load search-answer-index.json:', e);
-        readiness.settle('answer');
+        readiness.settle('answer', false);
         scheduleQuestionIndex();
     }
     finally {

@@ -8,8 +8,9 @@ import { isSharedMode, getSharedTreeIds, grantFullAccess } from '../services/sha
 import type { Category } from '../models/types.js';
 import { getAllDrugs } from '../services/drug-service.js';
 import { getAllCalculators } from './calculator.js';
-import { buildSearchIndex, isSearchReady, onSearchReady, search, type SearchResult } from '../services/search-service.js';
-import { createPendingEnter } from '../services/search-ready.js';
+import { buildSearchIndex, getSearchState, onSearchStateChange, retrySearchIndexes, search, type SearchResult } from '../services/search-service.js';
+import { createPendingEnter, decideEnter } from '../services/search-ready.js';
+import { OVERLAY_SELECTOR } from '../services/consult-history.js';
 import { showDrugModal } from './drug-store.js';
 import { showShareModal } from './share-modal.js';
 import { sinkTrack } from '../services/kittmd-analytics.js';
@@ -281,6 +282,14 @@ function fillOpenRow(row: HTMLElement, slot: OpenConsult, now: number): void {
 
 /** The single document-level click-outside listener for the home search (see renderDashboard). */
 let dashboardOutsideClick: ((ev: MouseEvent) => void) | null = null;
+/** Tears down the previous Home's search-state listener and Enter hold when Home is drawn again. */
+let disposeDashboardSearch: (() => void) | null = null;
+
+// The ONE status line above the results (a live region created once; only its text changes).
+const STATUS_LOADING = 'Search is still loading. These results are partial.';
+const STATUS_HOLD = 'Search is still loading. The best match will open when search is ready.';
+const STATUS_EXPIRED = 'Search is still loading, so nothing was opened. Tap a result to open it.';
+const STATUS_LIMITED = 'Search is limited: the full index could not be loaded. Tap a result to open it.';
 
 export function renderDashboard(container: HTMLElement): void {
   container.innerHTML = '';
@@ -334,12 +343,18 @@ export function renderDashboard(container: HTMLElement): void {
   searchField.appendChild(searchIcon);
   searchField.appendChild(searchInput);
 
+  const searchStatus = document.createElement('p');
+  searchStatus.className = 'dashboard-hero-search__status';
+  searchStatus.setAttribute('role', 'status');
+  searchStatus.setAttribute('aria-live', 'polite');
+
   const resultsList = document.createElement('ul');
   resultsList.className = 'dashboard-hero-search__results';
   resultsList.setAttribute('role', 'listbox');
   resultsList.hidden = true;
 
   heroSearch.appendChild(searchField);
+  heroSearch.appendChild(searchStatus);
   heroSearch.appendChild(resultsList);
   dashboard.appendChild(heroSearch);
 
@@ -361,38 +376,90 @@ export function renderDashboard(container: HTMLElement): void {
   let lastResults: SearchResult[] = [];
   let searchTimer: ReturnType<typeof setTimeout> | undefined;
 
-  // Until the search index is fully built a ranking would be partial: show a brief waiting state, and
-  // remember an Enter pressed meanwhile (carried out once on the final ranking; dropped if the text changes).
+  // Results always show, from whatever index exists. Nothing AUTO-opens on a ranking that is not final:
+  // an Enter pressed meanwhile is remembered and carried out once on the final ranking, and dropped by
+  // anything else (see startHold). A row the user taps opens at once.
+  if (disposeDashboardSearch) disposeDashboardSearch();
   const pendingEnter = createPendingEnter();
-  let cancelReadyWait: (() => void) | null = null;
+  let stopHoldWatch: (() => void) | null = null;
+  let holdExpired = false;
 
-  function showWaiting(): void {
-    resultsList.innerHTML = '';
-    const li = document.createElement('li');
-    li.className = 'dashboard-hero-search__empty';
-    li.setAttribute('role', 'status');
-    li.textContent = 'Getting search ready\u2026';
-    resultsList.appendChild(li);
-    resultsList.hidden = false;
-    if (cancelReadyWait) return;
-    cancelReadyWait = onSearchReady(() => {
-      cancelReadyWait = null;
-      if (!heroSearch.isConnected) { pendingEnter.drop(); return; } // left Home
-      const text = searchInput.value;
-      const carryOut = pendingEnter.take(text, true);
-      if (!text.trim()) return;
-      renderResults(text);
-      if (carryOut) resultsList.querySelector<HTMLLIElement>('.dashboard-hero-search__result')?.click();
-    });
+  function updateStatus(): void {
+    let t = '';
+    if (searchInput.value.trim()) {
+      const st = getSearchState();
+      if (st === 'loading') t = pendingEnter.isPending() ? STATUS_HOLD : holdExpired ? STATUS_EXPIRED : STATUS_LOADING;
+      else if (st === 'limited') t = STATUS_LIMITED;
+    }
+    if (searchStatus.textContent !== t) searchStatus.textContent = t;
   }
 
-  function navigateToResult(r: SearchResult): void {
+  function stopHold(): void {
+    if (stopHoldWatch) stopHoldWatch();
+    stopHoldWatch = null;
+  }
+  function dropHold(): void {
     pendingEnter.drop();
+    stopHold();
+    updateStatus();
+  }
+  function startHold(text: string): void {
+    stopHold();
+    holdExpired = false;
+    pendingEnter.remember(text, () => { stopHold(); holdExpired = true; updateStatus(); });
+    // Any of these means the user is doing something else: drop the remembered Enter.
+    const onPointer = (ev: Event): void => {
+      if (ev.target instanceof Node && searchInput.contains(ev.target)) return;
+      dropHold();
+    };
+    const onAway = (): void => dropHold();
+    const overlays = new MutationObserver(() => {
+      if (document.querySelector(OVERLAY_SELECTOR) || document.querySelector('.info-modal-overlay.active, #legal-modal.active')) dropHold();
+    });
+    document.addEventListener('pointerdown', onPointer, true);
+    searchInput.addEventListener('blur', onAway);
+    window.addEventListener('hashchange', onAway);
+    overlays.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+    stopHoldWatch = () => {
+      document.removeEventListener('pointerdown', onPointer, true);
+      searchInput.removeEventListener('blur', onAway);
+      window.removeEventListener('hashchange', onAway);
+      overlays.disconnect();
+    };
+  }
+
+  const unsubscribeState = onSearchStateChange((state) => {
+    if (!heroSearch.isConnected) { if (disposeDashboardSearch) disposeDashboardSearch(); return; } // Home was replaced
+    const text = searchInput.value;
+    if (state === 'ready') {
+      holdExpired = false;
+      const carryOut = pendingEnter.take(text, true);
+      stopHold();
+      if (text.trim()) renderResults(text); // the final ranking, once
+      updateStatus();
+      if (carryOut) resultsList.querySelector<HTMLLIElement>('.dashboard-hero-search__result')?.click();
+    } else if (state === 'limited') {
+      holdExpired = false;
+      dropHold(); // a degraded ranking never auto-opens
+    } else {
+      updateStatus();
+    }
+  });
+  disposeDashboardSearch = () => {
+    unsubscribeState();
+    pendingEnter.drop();
+    stopHold();
+    disposeDashboardSearch = null;
+  };
+
+  function navigateToResult(r: SearchResult): void {
+    dropHold();
     const rank = lastResults.indexOf(r) + 1;
     if (rank > 0) sinkTrack('search_select', { screen_id: 'home', props: { surface: 'hero', rank_bucket: rankBucket(rank) } });
     searchInput.value = '';
     resultsList.hidden = true;
     resultsList.innerHTML = '';
+    updateStatus();
     if (r.type === 'drug' && r.drugId) {
       showDrugModal(r.drugId, r.indication);
       return;
@@ -401,13 +468,13 @@ export function renderDashboard(container: HTMLElement): void {
   }
 
   function renderResults(query: string): void {
+    updateStatus();
     if (!query.trim()) {
       clearTimeout(searchTimer);
       resultsList.hidden = true;
       resultsList.innerHTML = '';
       return;
     }
-    if (!isSearchReady()) { showWaiting(); return; }
     const results = search(query).slice(0, 12);
     lastResults = results;
     clearTimeout(searchTimer);
@@ -470,6 +537,7 @@ export function renderDashboard(container: HTMLElement): void {
             searchInput.value = '';
             resultsList.hidden = true;
             resultsList.replaceChildren();
+            updateStatus();
             router.navigate('/tree/' + rid + '/rapid');
           }, r.label));
         };
@@ -510,7 +578,8 @@ export function renderDashboard(container: HTMLElement): void {
   // Debounce keystrokes (~120 ms); Enter and clear/Escape act immediately.
   let debounceTimer: number | undefined;
   searchInput.addEventListener('input', () => {
-    pendingEnter.drop(); // the text changed: an earlier Enter no longer applies
+    holdExpired = false;
+    dropHold(); // the text changed: an earlier Enter no longer applies
     if (debounceTimer !== undefined) window.clearTimeout(debounceTimer);
     if (searchInput.value === '') {
       renderResults('');
@@ -521,19 +590,23 @@ export function renderDashboard(container: HTMLElement): void {
   searchInput.addEventListener('keydown', (ev) => {
     if (ev.key === 'Enter') {
       if (debounceTimer !== undefined) window.clearTimeout(debounceTimer);
-      if (!isSearchReady()) {
-        if (searchInput.value.trim()) pendingEnter.remember(searchInput.value);
-        renderResults(searchInput.value);
-        return;
-      }
+      const action = decideEnter(getSearchState(), searchInput.value);
       renderResults(searchInput.value);
-      const first = resultsList.querySelector<HTMLLIElement>('.dashboard-hero-search__result');
-      if (first) first.click();
+      if (action === 'open-now') {
+        const first = resultsList.querySelector<HTMLLIElement>('.dashboard-hero-search__result');
+        if (first) first.click();
+      } else if (action === 'hold') {
+        startHold(searchInput.value);
+        updateStatus();
+      } else if (action === 'retry') {
+        retrySearchIndexes();
+      }
     } else if (ev.key === 'Escape') {
-      pendingEnter.drop();
+      dropHold();
       searchInput.value = '';
       resultsList.hidden = true;
       resultsList.innerHTML = '';
+      updateStatus();
       searchInput.blur();
     }
   });

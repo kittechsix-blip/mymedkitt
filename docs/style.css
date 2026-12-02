@@ -5238,6 +5238,13 @@ body.critical-actions-open {
   .search-landing-flash { animation: none; outline: 3px solid var(--color-umber); outline-offset: 2px; }
 }
 
+.dashboard-hero-search__status {
+  margin: 6px 4px 0;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+.dashboard-hero-search__status:empty { margin: 0; }
+
 .dashboard-hero-search__empty {
   padding: 16px;
   text-align: center;
