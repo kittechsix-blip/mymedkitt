@@ -171,3 +171,105 @@ test('search-service: lazy fetches are abortable and retried on online', () => {
   assert.match(src, /addEventListener\('online', retrySearchIndexes\)/);
   assert.equal((src.match(/fetchIndexJson</g) ?? []).length >= 2, true, 'both index loads use the timeout fetch');
 });
+
+// ---- tighter wiring checks (source-level; each one pins a rule a reviewer showed could be removed) ----
+
+const read = (f: string): string => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
+/** Text from the first `from` to the next `to` after it; fails loudly if either marker is gone. */
+function between(src: string, from: string, to: string): string {
+  const a = src.indexOf(from);
+  assert.ok(a >= 0, `marker not found: ${from}`);
+  const b = src.indexOf(to, a + from.length);
+  assert.ok(b > a, `end marker not found after: ${from} -> ${to}`);
+  return src.slice(a, b);
+}
+
+for (const file of ['src/components/dashboard.ts', 'docs/components/dashboard.js']) {
+  const src = read(file);
+
+  test(`${file}: the Enter row click is gated by exactly action === 'open-now' (hold and retry never click)`, () => {
+    const block = between(src, "ev.key === 'Enter'", "ev.key === 'Escape'");
+    // the chain is `if (action === 'open-now') {..} else if (action === 'hold') {..} else if (action === 'retry') {..}`
+    const i1 = block.search(/if \(action === 'open-now'\)/);
+    const i2 = block.search(/else if \(action === 'hold'\)/);
+    const i3 = block.search(/else if \(action === 'retry'\)/);
+    assert.ok(i1 >= 0 && i2 > i1 && i3 > i2, "Enter handler is the open-now / hold / retry chain, with no widened condition");
+    const openNow = block.slice(i1, i2), hold = block.slice(i2, i3), retry = block.slice(i3);
+    assert.match(openNow, /\.click\(\)/, 'open-now clicks the first row');
+    assert.doesNotMatch(hold, /\.click\(\)/, 'hold never clicks');
+    assert.doesNotMatch(retry, /\.click\(\)/, 'retry never clicks');
+    assert.match(hold, /startHold\(/, 'hold remembers the Enter');
+  });
+
+  test(`${file}: a remembered Enter is carried out only when the state turns ready, and dropped on limited`, () => {
+    const handler = between(src, 'onSearchStateChange(', 'disposeDashboardSearch = ');
+    assert.equal(handler.match(/\.take\(/g)?.length, 1, 'one take() in the state handler');
+    const ready = between(handler, "state === 'ready'", "state === 'limited'");
+    assert.match(ready, /\.take\(/, 'take() sits in the ready branch');
+    assert.match(ready, /\.click\(\)/, 'the carried-out click sits in the ready branch');
+    const limited = handler.slice(handler.indexOf("state === 'limited'"));
+    assert.match(limited, /dropHold\(\)/, 'limited drops the held Enter');
+    assert.doesNotMatch(limited, /\.take\(|\.click\(\)/, 'limited never carries an Enter out');
+    assert.equal(src.match(/\.take\(/g)?.length, 1, 'no other take() anywhere in the dashboard');
+  });
+
+  test(`${file}: tap, overlay, blur, leaving Home and typing each drop the held Enter`, () => {
+    const hold = between(src, 'function startHold', 'const unsubscribeState');
+    assert.match(hold, /addEventListener\('pointerdown', onPointer, true\)/, 'pointerdown listener (capture) is armed');
+    assert.match(hold, /onPointer[\s\S]*?dropHold\(\)/, 'a tap outside the field drops it');
+    assert.match(hold, /OVERLAY_SELECTOR[\s\S]*?dropHold\(\)/, 'an overlay opening drops it');
+    assert.match(hold, /info-modal-overlay\.active, #legal-modal\.active/, 'info and legal modals count as overlays');
+    assert.match(hold, /observe\(document\.body/, 'the overlay observer is armed');
+    assert.match(hold, /addEventListener\('blur', onAway\)/, 'blur drops it');
+    assert.match(hold, /addEventListener\('hashchange', onAway\)/, 'leaving Home drops it');
+    assert.match(hold, /onAway = \(\)(: void)? => dropHold\(\)/, 'onAway drops it');
+    const input = between(src, "searchInput.addEventListener('input'", "searchInput.addEventListener('keydown'");
+    assert.match(input, /dropHold\(\)/, 'typing drops it');
+    assert.match(between(src, "ev.key === 'Escape'", 'Click-outside'), /dropHold\(\)/, 'Escape drops it');
+  });
+}
+
+for (const file of ['src/services/search-service.ts', 'docs/services/search-service.js']) {
+  const src = read(file);
+
+  test(`${file}: a failed or timed-out fetch settles as failed, never ok`, () => {
+    for (const [fn, part] of [['loadNodeIndex', 'node'], ['loadAnswerIndex', 'answer']] as const) {
+      const body = src.slice(src.indexOf(`function ${fn}`));
+      const upto = body.indexOf('finally');
+      const fnText = body.slice(0, upto);
+      const c = fnText.indexOf('catch');
+      assert.ok(c > 0, `${fn} has a catch`);
+      const tryPart = fnText.slice(0, c);
+      const catchPart = fnText.slice(c);
+      assert.match(tryPart, new RegExp(`settle\\('${part}', true\\)`), `${fn}: success settles ok`);
+      assert.doesNotMatch(tryPart, new RegExp(`settle\\('${part}', false\\)`), `${fn}: success path never settles failed`);
+      assert.match(catchPart, new RegExp(`settle\\('${part}', false\\)`), `${fn}: the catch settles failed`);
+      assert.doesNotMatch(catchPart, /settle\('(node|answer)', true\)/, `${fn}: the catch never settles ok`);
+    }
+    assert.match(src, /if \(!res\.ok\)\s*throw/, 'a non-2xx response throws into the catch');
+  });
+
+  test(`${file}: the abort timer is armed with the timeout, wired to the request, and cleared`, () => {
+    const fn = between(src, 'function fetchIndexJson', 'retrySearchIndexes');
+    assert.match(src, /INDEX_FETCH_TIMEOUT_MS\s*=\s*90[_]?000/, 'timeout is 90 s');
+    assert.match(fn, /setTimeout\(\s*\(\)\s*=>\s*ctl\.abort\(\)\s*,\s*INDEX_FETCH_TIMEOUT_MS\s*\)/, 'abort timer armed');
+    assert.match(fn, /signal:\s*ctl\.signal/, 'the signal is passed to fetch');
+    assert.match(fn, /finally\s*\{\s*clearTimeout\(timer\)/, 'the timer is cleared');
+  });
+}
+
+// ---- the status line never moves the results (CSS) ----
+
+test('style.css: while results show, the status line keeps a fixed two-line box; empty Home keeps the collapse', () => {
+  for (const f of ['src/views/style.css', 'docs/style.css']) {
+    const css = read(f);
+    assert.match(css, /\.dashboard-hero-search__status:empty\s*\{\s*margin:\s*0;\s*\}/, `${f}: empty Home still collapses`);
+    const m = /\.dashboard-hero-search:has\(\.dashboard-hero-search__results:not\(\[hidden\]\)\)\s+\.dashboard-hero-search__status\s*\{([^}]*)\}/.exec(css);
+    assert.ok(m, `${f}: reserve rule found`);
+    // 13px x line-height 1.5 = 19.5px a line; the longest message wraps to two lines at 375 px
+    assert.match(m[1], /min-height:\s*39px/, `${f}: two lines reserved`);
+    assert.match(m[1], /margin:\s*6px 4px 0/, `${f}: same margin as a showing status`);
+    const base = /\.dashboard-hero-search__status\s*\{([^}]*)\}/.exec(css);
+    assert.ok(base && /font-size:\s*13px/.test(base[1]), `${f}: reserve is sized for 13px type`);
+  }
+});
