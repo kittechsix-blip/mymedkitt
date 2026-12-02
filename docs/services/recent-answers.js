@@ -4,7 +4,7 @@
 //
 // PRIVACY: this stores ids and titles taken from the app's own data plus a timestamp. It never receives,
 // reads or stores what the clinician typed: callers pass a search RESULT, not the query.
-import { storageGet, storageSet, storageRemove } from './storage.js';
+import { storageSet, storageRemove } from './storage.js';
 export const RECENT_ANSWERS_KEY = 'mymedkitt_recent_answers';
 export const MAX_RECENT = 5;
 /** A shift. Older entries are dropped on read. */
@@ -46,8 +46,7 @@ export function entryFromResult(r, now) {
     if (m) {
         if (VIRTUAL_DRUG_NODE.test(m[2]))
             return null;
-        const parent = cleanText(r.sublabel);
-        return { k: 'node', id: m[1], node: m[2], title, ...(parent ? { parent } : {}), at: now };
+        return { k: 'node', id: m[1], node: m[2], title, at: now };
     }
     m = TREE_ROUTE.exec(r.route);
     if (m)
@@ -77,9 +76,6 @@ function cleanEntry(raw) {
         if (typeof o['node'] !== 'string' || !ID.test(o['node']))
             return null;
         out.node = o['node'];
-        const parent = cleanText(o['parent']);
-        if (parent)
-            out.parent = parent;
     }
     if (k === 'drug') {
         const ind = cleanText(o['ind']);
@@ -123,14 +119,32 @@ export function addRecent(list, entry, now) {
 // ---------------------------------------------------------------------------
 // Storage
 // ---------------------------------------------------------------------------
-/** Unexpired entries, newest first. Corrupt or old-shape storage reads as empty and is removed. */
+/**
+ * Unexpired entries, newest first. Storage is cleaned on read: corrupt or old-shape storage is removed, and
+ * expired or junk items are pruned from a list that is otherwise kept.
+ */
 export function getRecent(now) {
-    const raw = storageGet(RECENT_ANSWERS_KEY, null);
-    if (raw === null)
+    let text = null;
+    try {
+        text = localStorage.getItem(RECENT_ANSWERS_KEY);
+    }
+    catch {
         return [];
+    }
+    if (text === null)
+        return [];
+    let raw;
+    try {
+        raw = JSON.parse(text);
+    }
+    catch {
+        raw = undefined;
+    }
     const list = normalizeRecent(raw, now);
     if (list.length === 0)
         storageRemove(RECENT_ANSWERS_KEY);
+    else if (!raw || raw.items?.length !== list.length)
+        storageSet(RECENT_ANSWERS_KEY, { v: 1, items: list });
     return list;
 }
 /** Remembers a search result the clinician opened. Returns the new list. */

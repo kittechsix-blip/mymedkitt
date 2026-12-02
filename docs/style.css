@@ -7491,9 +7491,9 @@ button.rapid-key.rapid-key:active, button.rapid-search-key.rapid-search-key:acti
 }
 
 /* Recent answers: cards reached from Home search (services/recent-answers.ts). Rows reuse the Open consults row. */
-/* The heading row is itself 44px tall, so it needs less space above it than a bare section. */
-.dashboard-hero-search:has(+ .dashboard-recent-answers) {
-  margin-bottom: 4px;
+/* Recent answers straight under the search (no Open consults): its 44px heading row already adds space above the text. */
+.dashboard-hero-search:has(+ .open-consult-cap-message + .dashboard-recent-answers) {
+  margin-bottom: 14px;
 }
 
 .dashboard-recent-answers {
@@ -7508,10 +7508,12 @@ button.rapid-key.rapid-key:active, button.rapid-search-key.rapid-search-key:acti
   padding: 0 4px;
 }
 
-.dashboard-recent-answers__title {
+/* One heading style for the Home sections Open consults and Recent answers: sentence case. */
+.dashboard-section-title {
   margin: 0;
   font-size: 15px;
   font-weight: 600;
+  line-height: 1.3;
   color: var(--color-text-secondary);
 }
 

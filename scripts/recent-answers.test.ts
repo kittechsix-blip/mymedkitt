@@ -27,7 +27,7 @@ test('key follows the repo naming', () => {
 });
 
 test('result kinds: card, consult, drug, calculator are kept; the rest are not', () => {
-  assert.deepEqual(entryFromResult(node('n1'), T0), { k: 'node', id: 'ich', node: 'n1', title: 'Card n1', parent: 'In: Some Consult', at: T0 });
+  assert.deepEqual(entryFromResult(node('n1'), T0), { k: 'node', id: 'ich', node: 'n1', title: 'Card n1', at: T0 });
   assert.equal(entryFromResult({ type: 'consult', label: 'DKA', sublabel: 's', route: '/tree/dka' }, T0)!.k, 'tree');
   assert.equal(entryFromResult({ type: 'calculator', label: 'Wells', route: '/calculator/wells' }, T0)!.k, 'calc');
   const d = entryFromResult({ type: 'drug', label: 'Heparin', route: '/drugs', drugId: 'heparin', indication: 'ACS' }, T0)!;
@@ -78,6 +78,21 @@ test('corrupt, old-shape or hostile storage is discarded silently', () => {
   assert.deepEqual(getRecent(T0).map(e => e.id), ['dka']);
 });
 
+test('storage is cleaned on read: corrupt removed, expired and junk pruned, old entries with parent still read', () => {
+  store.set(RECENT_ANSWERS_KEY, 'not json{');
+  assert.deepEqual(getRecent(T0), []);
+  assert.equal(store.has(RECENT_ANSWERS_KEY), false);
+  store.set(RECENT_ANSWERS_KEY, JSON.stringify({ v: 1, items: [
+    { k: 'node', id: 'ich', node: 'n1', title: 'Fresh', parent: 'In: X', at: T0 },
+    { k: 'tree', id: 'old', title: 'Old', at: T0 - 13 * HOUR },
+    { k: 'zzz' },
+  ] }));
+  const list = getRecent(T0);
+  assert.deepEqual(list.map(e => e.title), ['Fresh']);
+  assert.equal('parent' in list[0], false);
+  assert.deepEqual(JSON.parse(store.get(RECENT_ANSWERS_KEY)!).items.map((e: any) => e.title), ['Fresh']); // pruned in storage
+});
+
 test('a timestamp from the future is not trusted', () => {
   store.set(RECENT_ANSWERS_KEY, JSON.stringify({ v: 1, items: [{ k: 'tree', id: 'dka', title: 'DKA', at: T0 + 30 * HOUR }] }));
   assert.deepEqual(getRecent(T0), []);
@@ -91,7 +106,7 @@ test('privacy shape: only the allowed fields, and nothing from the query or a pr
   const raw = store.get(RECENT_ANSWERS_KEY)!;
   const items = JSON.parse(raw).items;
   assert.equal(items.length, 1);
-  const allowed = new Set(['k', 'id', 'node', 'title', 'parent', 'ind', 'at']);
+  const allowed = new Set(['k', 'id', 'node', 'title', 'ind', 'at']);
   for (const key of Object.keys(items[0])) assert.ok(allowed.has(key), key);
   for (const w of ['reverse', 'bleeding', 'patient', 'preview', 'query', 'score']) assert.equal(raw.includes(w), false, w);
   assert.equal(JSON.parse(raw).v, 1);

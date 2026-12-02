@@ -23,8 +23,6 @@ export interface RecentAnswer {
   node?: string;
   /** the card's own title, as the app printed it */
   title: string;
-  /** the consult's own title, k === 'node' only */
-  parent?: string;
   /** the dosing indication the drug modal opens on, k === 'drug' only (the app's own text) */
   ind?: string;
   /** when it was reached (ms) */
@@ -35,7 +33,6 @@ export interface RecentAnswer {
 export interface RecentSource {
   type: string;
   label: string;
-  sublabel?: string;
   route: string;
   drugId?: string;
   indication?: string;
@@ -80,8 +77,7 @@ export function entryFromResult(r: RecentSource, now: number): RecentAnswer | nu
   let m = NODE_ROUTE.exec(r.route);
   if (m) {
     if (VIRTUAL_DRUG_NODE.test(m[2])) return null;
-    const parent = cleanText(r.sublabel);
-    return { k: 'node', id: m[1], node: m[2], title, ...(parent ? { parent } : {}), at: now };
+    return { k: 'node', id: m[1], node: m[2], title, at: now };
   }
   m = TREE_ROUTE.exec(r.route);
   if (m) return { k: 'tree', id: m[1], title, at: now };
@@ -104,8 +100,6 @@ function cleanEntry(raw: unknown): RecentAnswer | null {
   if (k === 'node') {
     if (typeof o['node'] !== 'string' || !ID.test(o['node'])) return null;
     out.node = o['node'];
-    const parent = cleanText(o['parent']);
-    if (parent) out.parent = parent;
   }
   if (k === 'drug') {
     const ind = cleanText(o['ind']);
@@ -147,12 +141,19 @@ export function addRecent(list: RecentAnswer[], entry: RecentAnswer, now: number
 // Storage
 // ---------------------------------------------------------------------------
 
-/** Unexpired entries, newest first. Corrupt or old-shape storage reads as empty and is removed. */
+/**
+ * Unexpired entries, newest first. Storage is cleaned on read: corrupt or old-shape storage is removed, and
+ * expired or junk items are pruned from a list that is otherwise kept.
+ */
 export function getRecent(now: number): RecentAnswer[] {
-  const raw = storageGet<unknown>(RECENT_ANSWERS_KEY, null);
-  if (raw === null) return [];
+  let text: string | null = null;
+  try { text = localStorage.getItem(RECENT_ANSWERS_KEY); } catch { return []; }
+  if (text === null) return [];
+  let raw: unknown;
+  try { raw = JSON.parse(text); } catch { raw = undefined; }
   const list = normalizeRecent(raw, now);
   if (list.length === 0) storageRemove(RECENT_ANSWERS_KEY);
+  else if (!raw || (raw as { items?: unknown[] }).items?.length !== list.length) storageSet(RECENT_ANSWERS_KEY, { v: 1, items: list });
   return list;
 }
 

@@ -172,7 +172,7 @@ function buildOpenConsults(now: number): HTMLElement | null {
   const section = document.createElement('section');
   section.className = 'dashboard-open-consults';
   const heading = document.createElement('h2');
-  heading.className = 'dashboard-recents__title dashboard-open-consults__title';
+  heading.className = 'dashboard-section-title dashboard-open-consults__title';
   heading.textContent = 'Open consults';
   section.appendChild(heading);
 
@@ -240,6 +240,7 @@ function buildOpenConsults(now: number): HTMLElement | null {
       closeSlot(slot.id, Date.now());
       item.remove();
       if (!list.children.length) { stopOpenConsultsTimer(); section.remove(); }
+      refreshRecentAnswers(); // that consult's cards may now show under Recent answers
     });
 
     const top = document.createElement('div');
@@ -263,6 +264,7 @@ function buildOpenConsults(now: number): HTMLElement | null {
       else item.remove(); // expired, or closed on another screen, since Home was drawn
     });
     if (!list.children.length) { stopOpenConsultsTimer(); section.remove(); }
+    refreshRecentAnswers();
   }, 30_000);
   return section;
 }
@@ -298,15 +300,27 @@ function recentConsultTitle(e: RecentAnswer): string {
     const tree = cat.decisionTrees.find(t => t.id === e.id);
     if (tree) return tree.title;
   }
-  return e.parent ?? '';
+  return '';
 }
 
 function recentSubline(e: RecentAnswer): string {
-  if (e.k === 'node') {
-    const parent = recentConsultTitle(e);
-    return parent ? `In: ${parent}` : 'Card';
+  switch (e.k) {
+    case 'node': return `In: ${recentConsultTitle(e)}`;
+    case 'tree': return 'Consult';
+    case 'calc': return 'Calculator';
+    default: return e.ind ? `Drug \u00B7 ${e.ind}` : 'Drug';
   }
-  return e.k === 'tree' ? 'Consult' : e.k === 'drug' ? 'Drug' : 'Calculator';
+}
+
+/** Most rows shown at once (the stored list may hold more). */
+const RECENT_SHOWN = 3;
+
+/** The Home currently drawn, so a change on Home (a consult closed, a drug opened) can redraw the section in place. */
+let recentHost: { dashboard: HTMLElement; cap: HTMLElement } | null = null;
+
+function legalAckUp(): boolean {
+  const legal = document.getElementById('legal-splash');
+  return !!legal && !legal.classList.contains('legal-splash-hidden');
 }
 
 /** The Recent answers section, or null when there is nothing to show. Rows reopen exactly that card. */
@@ -316,7 +330,7 @@ function buildRecentAnswers(now: number): HTMLElement | null {
   if (alive.length !== stored.length) saveRecent(alive, now);
   // A consult listed under Open consults is not listed here too.
   const openTrees = new Set(listOpen(now).map(s => s.session.treeId));
-  const shown = alive.filter(e => e.k === 'drug' || e.k === 'calc' || !openTrees.has(e.id));
+  const shown = alive.filter(e => e.k === 'drug' || e.k === 'calc' || !openTrees.has(e.id)).slice(0, RECENT_SHOWN);
   if (shown.length === 0) return null;
 
   const section = document.createElement('section');
@@ -326,14 +340,20 @@ function buildRecentAnswers(now: number): HTMLElement | null {
   const head = document.createElement('div');
   head.className = 'dashboard-recent-answers__head';
   const heading = document.createElement('h2');
-  heading.className = 'dashboard-recent-answers__title';
+  heading.className = 'dashboard-section-title';
   heading.textContent = 'Recent answers';
   const clear = document.createElement('button');
   clear.type = 'button';
   clear.className = 'dashboard-recent-answers__clear';
   clear.textContent = 'Clear';
   clear.setAttribute('aria-label', 'Clear recent answers');
-  clear.addEventListener('click', () => { clearRecent(); section.remove(); });
+  clear.addEventListener('click', () => {
+    clearRecent();
+    section.remove();
+    // Focus moves to the search block (never the input: no keyboard), not to the page body.
+    const hero = recentHost?.dashboard.querySelector<HTMLElement>('.dashboard-hero-search');
+    if (hero) { hero.tabIndex = -1; hero.style.outline = 'none'; hero.focus({ preventScroll: true }); }
+  });
   head.append(heading, clear);
 
   const list = document.createElement('div');
@@ -362,37 +382,47 @@ function buildRecentAnswers(now: number): HTMLElement | null {
   }
   section.append(head, list);
 
-  // Card ids are checked against the baked node list a moment later; a card that was removed drops out silently.
+  // Card ids are checked against the baked node list a moment later; a card that was removed drops out silently
+  // (and the next newest card takes its place).
   const nodes = shown.filter(e => e.k === 'node');
   if (nodes.length > 0) {
     void Promise.all(nodes.map(e => nodeBelongsToTree(e.id, e.node ?? '').catch(() => null))).then(oks => {
       const gone = new Set(nodes.filter((_, i) => oks[i] === false).map(entryKey));
       if (gone.size === 0) return;
       saveRecent(getRecent(Date.now()).filter(e => !gone.has(entryKey(e))), Date.now());
-      if (!section.isConnected) return;
-      list.querySelectorAll<HTMLElement>('.recent-answer-row').forEach(r => { if (gone.has(r.dataset['recentKey'] ?? '')) r.remove(); });
-      if (!list.children.length) section.remove();
+      if (section.isConnected) refreshRecentAnswers();
     });
   }
   return section;
 }
 
-/** Mounts the section directly under the search field. Behind the legal acknowledgement nothing is added until it is accepted. */
-function mountRecentAnswers(dashboard: HTMLElement, after: HTMLElement): void {
+/** Draws the section directly under Open consults (or under the search field when none is open). Nothing is added behind the legal acknowledgement. */
+function placeRecentAnswers(host: { dashboard: HTMLElement; cap: HTMLElement }): void {
+  host.dashboard.querySelector('.dashboard-recent-answers')?.remove();
+  if (legalAckUp()) return;
+  const section = buildRecentAnswers(Date.now());
+  if (!section) return;
+  const anchor = host.dashboard.querySelector('.dashboard-open-consults') ?? host.cap;
+  anchor.after(section);
+}
+
+/** Redraws the section in place after something on Home changed (an Open consults row closed, a drug opened). */
+export function refreshRecentAnswers(): void {
+  if (recentHost && recentHost.dashboard.isConnected) placeRecentAnswers(recentHost);
+}
+
+function mountRecentAnswers(dashboard: HTMLElement, cap: HTMLElement): void {
+  const host = { dashboard, cap };
+  recentHost = host;
   const legal = document.getElementById('legal-splash');
-  const add = (): void => {
-    if (!after.parentNode || dashboard.querySelector('.dashboard-recent-answers')) return;
-    const section = buildRecentAnswers(Date.now());
-    if (section) after.after(section);
-  };
-  if (legal && !legal.classList.contains('legal-splash-hidden')) {
+  if (legal && legalAckUp()) {
     const mo = new MutationObserver(() => {
-      if (legal.classList.contains('legal-splash-hidden')) { mo.disconnect(); if (after.isConnected) add(); }
+      if (!legalAckUp()) { mo.disconnect(); if (dashboard.isConnected) placeRecentAnswers(host); }
     });
     mo.observe(legal, { attributes: true, attributeFilter: ['class'] });
     return;
   }
-  add();
+  placeRecentAnswers(host);
 }
 
 // ===================================================================
@@ -477,9 +507,6 @@ export function renderDashboard(container: HTMLElement): void {
   heroSearch.appendChild(resultsList);
   dashboard.appendChild(heroSearch);
 
-  // ---- Recent answers (directly under the search, above Open consults; nothing at all when empty) ----
-  mountRecentAnswers(dashboard, heroSearch);
-
   // ---- Open consults (directly under the search, above Pinned / Most used / Recent) ----
   // The live region exists (empty, hidden) before its text is set, so screen readers announce the message.
   const cap = document.createElement('p');
@@ -493,6 +520,9 @@ export function renderDashboard(container: HTMLElement): void {
   }
   const openSection = buildOpenConsults(Date.now());
   if (openSection) dashboard.appendChild(openSection);
+
+  // ---- Recent answers (directly under Open consults; nothing at all when empty) ----
+  mountRecentAnswers(dashboard, cap);
 
   // Data Dog: result-count bucket after typing settles, and the rank picked. Never the query.
   let lastResults: SearchResult[] = [];
@@ -584,6 +614,7 @@ export function renderDashboard(container: HTMLElement): void {
     updateStatus();
     recordRecent(r, Date.now()); // the result's own ids and titles only, never the typed text
     if (r.type === 'drug' && r.drugId) {
+      refreshRecentAnswers(); // Home stays under the drug modal: show the drug in the list now
       showDrugModal(r.drugId, r.indication);
       return;
     }
