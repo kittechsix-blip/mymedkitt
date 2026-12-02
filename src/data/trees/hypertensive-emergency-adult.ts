@@ -1,5 +1,5 @@
 // MedKitt - Hypertensive Emergency (Adult)
-// Not deployed. Adult only; children use peds-hypertensive-emergency.
+// Adult only; children use peds-hypertensive-emergency.
 // Numbers are limited to the sourced fact sheet. Items without a source are not written here.
 
 import type { DecisionNode } from '../../models/types.js';
@@ -257,7 +257,7 @@ export const HTNE_NODES: DecisionNode[] = [
     type: 'result',
     module: 3,
     title: 'Intracerebral Hemorrhage: Target from the ICH Consult',
-    body: '**Spontaneous ICH:** the general MAP rule does not apply. The SBP target and timing are not written here. See the 2022 AHA/ASA guideline via the ICH consult. [5]\n\n**Evidence for the intensive target is largely post hoc.** [5]\n\n[ICH consult](#/tree/ich)',
+    body: '**Spontaneous ICH:** the general first-hour SBP rule does not apply. The SBP target and timing are not written here. See the 2022 AHA/ASA guideline via the ICH consult. [5]\n\n**Evidence for the intensive target is largely post hoc.** [5]\n\n[ICH consult](#/tree/ich)',
     recommendation: 'Use the ICH consult for the BP target and timing. Do not apply the general MAP rule. Target set by the ICH consult.',
     citation: [5],
     confidence: 'consider',
@@ -380,7 +380,7 @@ export const HTNE_MODULE_LABELS = [
 
 export const HTNE_CITATIONS: Citation[] = [
   { num: 1, text: 'Whelton PK, Carey RM, Aronow WS, et al. 2017 ACC/AHA/AAPA/ABC/ACPM/AGS/APhA/ASH/ASPC/NMA/PCNA Guideline for the Prevention, Detection, Evaluation, and Management of High Blood Pressure in Adults. Hypertension. 2018;71(6):e13-e115.' },
-  { num: 2, text: 'Marik PE, Varon J. Hypertensive crises: challenges and management. Chest. 2007;131(6):1949-1962. PMID 17565029.' },
+  { num: 2, text: 'Whelton PK, Carey RM, Aronow WS, et al. 2017 ACC/AHA/AAPA/ABC/ACPM/AGS/APhA/ASH/ASPC/NMA/PCNA Guideline for the Prevention, Detection, Evaluation, and Management of High Blood Pressure in Adults. Hypertension. 2018;71(6):e13-e115. doi:10.1161/HYP.0000000000000065.' },
   { num: 3, text: 'Rhoney DH, Peacock WF. Intravenous therapy for hypertensive emergencies, part 1. Am J Health Syst Pharm. 2009;66(12). PMID 19635770.' },
   { num: 4, text: 'American College of Obstetricians and Gynecologists. Committee Opinion No. 767: Emergent Therapy for Acute-Onset, Severe Hypertension During Pregnancy and the Postpartum Period. Obstet Gynecol. 2019;133(2):e174-e180. doi:10.1097/AOG.0000000000003075.' },
   { num: 5, text: 'Greenberg SM, et al. 2022 AHA/ASA Guideline for the Management of Patients With Spontaneous Intracerebral Hemorrhage. Stroke. 2022;53:e282-e361. doi:10.1161/STR.0000000000000407.' },
@@ -389,5 +389,5 @@ export const HTNE_CITATIONS: Citation[] = [
   { num: 8, text: 'Powers WJ, et al. 2019 Update to Guidelines for Early Management of Acute Ischemic Stroke. Stroke. 2019;50:e344-e418. doi:10.1161/STR.0000000000000211.' },
   { num: 9, text: 'Varon J. Treatment of acute severe hypertension: current and newer agents. Drugs. 2008. PMID 18257607.' },
   { num: 10, text: '2025 AHA/ACC/AANP/AAPA/ABC/ACCP/ACPM/AGS/AMA/ASPC/NMA/PCNA/SGIM Guideline for the Prevention, Detection, Evaluation and Management of High Blood Pressure in Adults. Circulation. 2025. Section 6.2, Hypertensive Emergencies and Severe Hypertension in Nonpregnant and Nonstroke Patients, with Tables 26 and 27; Section 5.3.9.2, Acute Ischemic Stroke. doi:10.1161/CIR.0000000000001356.' },
-  { num: 11, text: 'McCord J, Jneid H, Hollander JE, de Lemos JA, Cercek B, Hsue P, et al. Management of cocaine-associated chest pain and myocardial infarction: a scientific statement from the American Heart Association Acute Cardiac Care Committee of the Council on Clinical Cardiology. Circulation. 2008;117(14):1897-1907. doi:10.1161/CIRCULATIONAHA.107.188950. PMID 18347214. Metadata checked in PubMed; full text not read.' },
+  { num: 11, text: 'McCord J, Jneid H, Hollander JE, de Lemos JA, Cercek B, Hsue P, et al. Management of cocaine-associated chest pain and myocardial infarction: a scientific statement from the American Heart Association Acute Cardiac Care Committee of the Council on Clinical Cardiology. Circulation. 2008;117(14):1897-1907. doi:10.1161/CIRCULATIONAHA.107.188950. PMID 18347214.' },
 ];

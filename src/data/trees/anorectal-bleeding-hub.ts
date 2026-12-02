@@ -26,7 +26,7 @@ export const ANORECTAL_BLEEDING_HUB_NODES: DecisionNode[] = [
     module: 1,
     title: 'Rectal Bleeding — Sick Check First',
     body: '**\u26A0\uFE0F 4 DO NOT MISS:**\n1. **Brisk lower-GI hemorrhage / hemodynamic compromise** \u2014 large-volume BRBPR or clots, tachycardia, hypotension, syncope.\n2. **Upper-GI source masquerading as maroon / BRBPR** \u2014 a brisk UGIB can present per rectum; urea:creatinine ratio and NG/rectal exam help.\n3. **Anticoagulated / coagulopathic bleeder** \u2014 warfarin, DOAC, antiplatelet, liver disease, or a bleeding disorder turns a minor source into a major bleed.\n4. **Colorectal malignancy / IBD** \u2014 do not anchor on "just hemorrhoids" in age \u226550, weight loss, altered bowel habits, or bloody diarrhea.\n\n**First 60 seconds:**\n- **General appearance** \u2014 pale, diaphoretic, end-of-bed ill vs comfortable and well?\n- **Vitals trend** \u2014 tachycardia, hypotension, orthostatic change, narrow pulse pressure.\n- **Quantify the bleed** \u2014 streaks on tissue vs clots in the bowl vs continuous per-rectum blood. Ask about melena (points upper).\n- **The 4 screening questions:** (1) How much blood, and is it still happening? (2) On any blood thinner or bleeding disorder? (3) Any lightheadedness, syncope, or chest pain? (4) Vomited blood, or black/tarry stool (upper source)?\n\n**If ANY of:** hypotension, tachycardia, orthostasis, ongoing large-volume bleeding, syncope, or a Hb that is dropping \u2014 **start resuscitation in parallel with the workup.** Two large-bore IVs, monitor, type and cross, CBC/coags, hold antithrombotics, GI/surgery on notice. Do not funnel an unstable bleeder down a "hemorrhoids" pathway.\n\n**If stable + minor bleeding:** go to Rule In / Rule Out.',
-    citation: [1, 2, 3],
+    citation: [3, 4, 9],
     next: 'arb-triage',
     summary: 'Gestalt sick check + vitals/orthostatics + quantify bleed + anticoagulation screen. If unstable: resuscitate in parallel.',
     safetyLevel: 'critical',
@@ -50,7 +50,7 @@ export const ANORECTAL_BLEEDING_HUB_NODES: DecisionNode[] = [
       { label: 'Benign anorectal (hemorrhoids / fissure / prolapse)', description: 'BRB on tissue, pain with defecation, well-appearing', next: 'arb-benign-entry', urgency: 'routine' },
       { label: 'None fit \u2014 undifferentiated, stable', description: 'Initial bundle + reassess', next: 'arb-rescue' },
     ],
-    citation: [1, 2, 3],
+    citation: [3, 4, 9],
     summary: 'Pick the most acute source; walk its gate to an explicit verdict. Excluded loops back.',
     safetyLevel: 'critical',
   },
@@ -421,7 +421,7 @@ export const ANORECTAL_BLEEDING_HUB_NODE_COUNT = ANORECTAL_BLEEDING_HUB_NODES.le
 export const ANORECTAL_BLEEDING_HUB_MODULE_LABELS = [
   'Sick Check',
   'Rule In / Rule Out',
-  'Rescue / Reassess',
+  'Initial Bundle / Reassess',
   'Imaging',
   'Disposition',
 ];
