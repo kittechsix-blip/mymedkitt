@@ -470,7 +470,7 @@ export const ABDOMINAL_PAIN_HUB_NODES: DecisionNode[] = [
     module: 3,
     title: 'Initial Bundle — Undifferentiated Abdominal Pain',
     body: 'No life-threat ruled in; pain fits a common workup. Standard ED bundle while labs/imaging cook:\n\n- **IV access \u00D7 1-2, monitor** (two large-bore if any surgical/hemorrhagic concern).\n- **IV crystalloid for documented volume deficit or resuscitation need**, with reassessment. In renal colic, do not force fluids to promote passage.\n- **Antiemetic:** [Ondansetron 4 mg IV](#/drug/ondansetron/nausea-vomiting) (QT caution).\n- **Analgesia:** opioid PRN for moderate-severe pain \u2014 does NOT mask the exam. Morphine 0.1 mg/kg IV or fentanyl 1 mcg/kg IV; For **suspected renal colic, an NSAID is first-line even for severe pain** when renal function and bleeding/GI risk permit; use opioids for inadequate relief or when alternatives are unsuitable. See [Renal Colic: pain treatment and contraindications](#/info/renal-colic-pain). [31]\n- **Focused labs:** CBC, CMP, lipase, lactate, UA, **\u03B2-hCG (every reproductive-age female)**, LFTs if RUQ, type and screen if surgical concern, coags if anticoagulated, blood cultures if febrile, troponin + ECG for any above-the-belt features.\n- **NPO** until disposition.\n\n**Reassess at 60-90 minutes** for bundle response + emerging red flags.',
-    citation: [1, 12, 28],
+    citation: [1, 12, 28, 31],
     next: 'ap-reassess',
     summary: 'IV + fluids + ondansetron + analgesia (does NOT mask exam) + focused labs + \u03B2-hCG. NPO. Reassess 60-90 min.',
     safetyLevel: 'warning',
