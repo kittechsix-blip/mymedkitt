@@ -8,6 +8,7 @@ import { getAllDrugs } from '../services/drug-service.js';
 import { getAllCalculators } from './calculator.js';
 import { buildSearchIndex, getSearchState, onSearchStateChange, retrySearchIndexes, search } from '../services/search-service.js';
 import { createPendingEnter, decideEnter } from '../services/search-ready.js';
+import { findTie } from '../services/search-tie.js';
 import { OVERLAY_SELECTOR } from '../services/consult-history.js';
 import { showDrugModal } from './drug-store.js';
 import { showShareModal } from './share-modal.js';
@@ -413,6 +414,8 @@ const STATUS_LOADING = 'Search is still loading. These results are partial.';
 const STATUS_HOLD = 'Search is still loading. The best match will open when search is ready.';
 const STATUS_EXPIRED = 'Search is still loading, so nothing was opened. Tap a result to open it.';
 const STATUS_LIMITED = 'Search is limited: the full index could not be loaded. Tap a result to open it.';
+const CHOOSER_LEAD = 'This answer is in two consults. Choose one, or press Enter for the first.';
+const CHOOSER_LABEL = 'Choose a consult';
 export function renderDashboard(container) {
     container.innerHTML = '';
     const dashboard = document.createElement('div');
@@ -540,12 +543,122 @@ export function renderDashboard(container) {
             overlays.disconnect();
         };
     }
+    // ---- "Which consult?" chooser: shown instead of opening when Enter meets a tie (services/search-tie.ts) ----
+    // It floats over the top of the results list (the list and the status line stay where they are) and is
+    // dismissed by Escape, a tap outside it, editing the text, or leaving Home. Nothing typed is stored.
+    let chooser = null;
+    let stopChooserWatch = null;
+    function closeChooser() {
+        if (stopChooserWatch)
+            stopChooserWatch();
+        stopChooserWatch = null;
+        if (chooser)
+            chooser.el.remove();
+        chooser = null;
+    }
+    function selectChoice(i, focus) {
+        if (!chooser)
+            return;
+        chooser.sel = (i + chooser.buttons.length) % chooser.buttons.length;
+        chooser.buttons.forEach((b, k) => {
+            const on = k === chooser.sel;
+            b.classList.toggle('dashboard-hero-search__choice--on', on);
+            b.setAttribute('aria-checked', on ? 'true' : 'false');
+            b.tabIndex = on ? 0 : -1;
+        });
+        if (focus)
+            chooser.buttons[chooser.sel].focus();
+    }
+    function pickChoice(c) {
+        closeChooser();
+        navigateToResult(c.result); // the same landing as a direct Enter or a tap on the row
+    }
+    /** Keys while the chooser shows (focus in the field): arrows move, Enter picks the highlighted one (the top hit by default), Escape only closes it. */
+    function chooserKey(ev) {
+        if (!chooser)
+            return false;
+        const k = ev.key;
+        if (k === 'Enter')
+            pickChoice(chooser.choices[chooser.sel]);
+        else if (k === 'ArrowDown' || k === 'ArrowUp')
+            selectChoice(chooser.sel + (k === 'ArrowDown' ? 1 : -1), false);
+        else if (k === 'Escape')
+            closeChooser();
+        else
+            return false;
+        ev.preventDefault();
+        return true;
+    }
+    /** True when the top two results are a tie and the chooser is now showing (so the caller does not open anything). */
+    function offerChoice() {
+        const tie = findTie(lastResults);
+        if (!tie || resultsList.hidden)
+            return false;
+        closeChooser();
+        const el = document.createElement('div');
+        el.className = 'dashboard-hero-search__chooser';
+        el.setAttribute('role', 'radiogroup');
+        el.setAttribute('aria-label', CHOOSER_LABEL);
+        el.style.top = resultsList.offsetTop + 'px';
+        const lead = document.createElement('p');
+        lead.className = 'dashboard-hero-search__chooser-lead';
+        lead.textContent = CHOOSER_LEAD;
+        el.appendChild(lead);
+        const choices = [...tie];
+        const buttons = choices.map((c) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'dashboard-hero-search__choice';
+            b.setAttribute('role', 'radio');
+            const where = document.createElement('span');
+            where.className = 'dashboard-hero-search__choice-where';
+            where.textContent = 'In ' + c.consult;
+            const title = document.createElement('span');
+            title.className = 'dashboard-hero-search__choice-title';
+            title.textContent = c.result.label;
+            b.append(where, title);
+            b.addEventListener('click', () => pickChoice(c));
+            el.appendChild(b);
+            return b;
+        });
+        el.addEventListener('keydown', (ev) => {
+            if (!chooser)
+                return;
+            const k = ev.key;
+            if (k === 'ArrowDown' || k === 'ArrowUp') {
+                ev.preventDefault();
+                selectChoice(chooser.sel + (k === 'ArrowDown' ? 1 : -1), true);
+            }
+            else if (k === 'Escape') {
+                ev.preventDefault();
+                closeChooser();
+                searchInput.focus();
+            }
+        });
+        heroSearch.appendChild(el);
+        chooser = { el, buttons, choices, sel: 0 };
+        selectChoice(0, false);
+        const onPointer = (ev) => {
+            if (ev.target instanceof Node && (el.contains(ev.target) || searchInput.contains(ev.target)))
+                return;
+            closeChooser();
+        };
+        const onAway = () => closeChooser();
+        document.addEventListener('pointerdown', onPointer, true);
+        window.addEventListener('hashchange', onAway);
+        stopChooserWatch = () => {
+            document.removeEventListener('pointerdown', onPointer, true);
+            window.removeEventListener('hashchange', onAway);
+        };
+        return true;
+    }
     const unsubscribeState = onSearchStateChange((state) => {
         if (!heroSearch.isConnected) {
             if (disposeDashboardSearch)
                 disposeDashboardSearch();
             return;
         } // Home was replaced
+        closeChooser(); // a ranking is changing underneath it
         const text = searchInput.value;
         if (state === 'ready') {
             holdExpired = false;
@@ -554,7 +667,7 @@ export function renderDashboard(container) {
             if (text.trim())
                 renderResults(text); // the final ranking, once
             updateStatus();
-            if (carryOut)
+            if (carryOut && !offerChoice())
                 resultsList.querySelector('.dashboard-hero-search__result')?.click();
         }
         else if (state === 'limited') {
@@ -567,6 +680,7 @@ export function renderDashboard(container) {
     });
     disposeDashboardSearch = () => {
         unsubscribeState();
+        closeChooser();
         pendingEnter.drop();
         stopHold();
         disposeDashboardSearch = null;
@@ -692,6 +806,7 @@ export function renderDashboard(container) {
     let debounceTimer;
     searchInput.addEventListener('input', () => {
         holdExpired = false;
+        closeChooser(); // editing the text dismisses it
         dropHold(); // the text changed: an earlier Enter no longer applies
         if (debounceTimer !== undefined)
             window.clearTimeout(debounceTimer);
@@ -702,6 +817,8 @@ export function renderDashboard(container) {
         debounceTimer = window.setTimeout(() => renderResults(searchInput.value), 120);
     });
     searchInput.addEventListener('keydown', (ev) => {
+        if (chooser && chooserKey(ev))
+            return;
         if (ev.key === 'Enter') {
             if (debounceTimer !== undefined)
                 window.clearTimeout(debounceTimer);
@@ -709,7 +826,7 @@ export function renderDashboard(container) {
             renderResults(searchInput.value);
             if (action === 'open-now') {
                 const first = resultsList.querySelector('.dashboard-hero-search__result');
-                if (first)
+                if (!offerChoice() && first)
                     first.click();
             }
             else if (action === 'hold') {

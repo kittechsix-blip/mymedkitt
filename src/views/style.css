@@ -7539,3 +7539,48 @@ button.rapid-key.rapid-key:active, button.rapid-search-key.rapid-search-key:acti
 .recent-answer-row {
   align-items: center;
 }
+
+/* "Which consult?" chooser (Home search, services/search-tie.ts). It floats over the top of the results list at
+   the list's own position, so neither the status line nor the first row moves. Umber marks the highlighted choice. */
+.dashboard-hero-search__chooser {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 51;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg, 0 8px 24px rgba(0,0,0,0.12));
+}
+.dashboard-hero-search__chooser-lead {
+  margin: 0 4px 2px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-text-secondary);
+}
+.dashboard-hero-search__choice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 14px;
+  text-align: left;
+  font-family: var(--font-sans);
+  color: var(--color-text-primary);
+  background: var(--color-surface-card);
+  border: 2px solid var(--color-border);
+  border-radius: 10px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.dashboard-hero-search__choice-where { font-size: 16px; line-height: 22px; font-weight: 700; }
+.dashboard-hero-search__choice-title { font-size: 14px; line-height: 20px; color: var(--color-text-secondary); }
+.dashboard-hero-search__choice--on { border-color: var(--color-umber); }
+.dashboard-hero-search__choice--on .dashboard-hero-search__choice-where { color: var(--color-umber); }
+.dashboard-hero-search__choice:focus-visible { outline: 3px solid var(--color-umber); outline-offset: 2px; }
