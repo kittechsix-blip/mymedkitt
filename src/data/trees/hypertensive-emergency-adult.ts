@@ -380,7 +380,7 @@ export const HTNE_MODULE_LABELS = [
 
 export const HTNE_CITATIONS: Citation[] = [
   { num: 1, text: 'Whelton PK, Carey RM, Aronow WS, et al. 2017 ACC/AHA/AAPA/ABC/ACPM/AGS/APhA/ASH/ASPC/NMA/PCNA Guideline for the Prevention, Detection, Evaluation, and Management of High Blood Pressure in Adults. Hypertension. 2018;71(6):e13-e115.' },
-  { num: 2, text: 'Marik PE, Varon J. Hypertensive crises: challenges and management. Chest. 2007;131(6):1949-1962. PMID 17565029.' },
+  { num: 2, text: 'Whelton PK, Carey RM, Aronow WS, et al. 2017 ACC/AHA/AAPA/ABC/ACPM/AGS/APhA/ASH/ASPC/NMA/PCNA Guideline for the Prevention, Detection, Evaluation, and Management of High Blood Pressure in Adults. Hypertension. 2018;71(6):e13-e115. doi:10.1161/HYP.0000000000000065.' },
   { num: 3, text: 'Rhoney DH, Peacock WF. Intravenous therapy for hypertensive emergencies, part 1. Am J Health Syst Pharm. 2009;66(12). PMID 19635770.' },
   { num: 4, text: 'American College of Obstetricians and Gynecologists. Committee Opinion No. 767: Emergent Therapy for Acute-Onset, Severe Hypertension During Pregnancy and the Postpartum Period. Obstet Gynecol. 2019;133(2):e174-e180. doi:10.1097/AOG.0000000000003075.' },
   { num: 5, text: 'Greenberg SM, et al. 2022 AHA/ASA Guideline for the Management of Patients With Spontaneous Intracerebral Hemorrhage. Stroke. 2022;53:e282-e361. doi:10.1161/STR.0000000000000407.' },
