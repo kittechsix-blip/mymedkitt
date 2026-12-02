@@ -236,7 +236,7 @@ export const OPTIC_NEUROPATHY_HUB_NODES: DecisionNode[] = [
     body: 'Disposition is cause-specific. Defer to the deep-dive consult\'s admit criteria once the phenotype is committed.',
     options: [
       { label: 'GCA on IV steroids / TON / pit apoplexy / methanol on HD or fomepizole / severe ON / PRES / cortical / cellulitis', description: 'Admit per cause', next: 'on-hub-dispo-admit', urgency: 'critical' },
-      { label: 'Equivocal awaiting biopsy / single-dose pulse given outpatient infusion arranged', description: 'Observe', next: 'on-hub-dispo-observe' },
+      { label: 'Equivocal: awaiting biopsy, or first pulse given with outpatient infusion arranged', description: 'Observe', next: 'on-hub-dispo-observe' },
       { label: 'Stable subacute, ophtho confirmed within 1 week, drug stopped, nutritional repletion started', description: 'Discharge with follow-up', next: 'on-hub-dispo-discharge' },
     ],
     citation: [1, 6, 29],
