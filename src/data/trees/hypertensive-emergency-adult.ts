@@ -257,7 +257,7 @@ export const HTNE_NODES: DecisionNode[] = [
     type: 'result',
     module: 3,
     title: 'Intracerebral Hemorrhage: Target from the ICH Consult',
-    body: '**Spontaneous ICH:** the general MAP rule does not apply. The SBP target and timing are not written here. See the 2022 AHA/ASA guideline via the ICH consult. [5]\n\n**Evidence for the intensive target is largely post hoc.** [5]\n\n[ICH consult](#/tree/ich)',
+    body: '**Spontaneous ICH:** the general first-hour SBP rule does not apply. The SBP target and timing are not written here. See the 2022 AHA/ASA guideline via the ICH consult. [5]\n\n**Evidence for the intensive target is largely post hoc.** [5]\n\n[ICH consult](#/tree/ich)',
     recommendation: 'Use the ICH consult for the BP target and timing. Do not apply the general MAP rule. Target set by the ICH consult.',
     citation: [5],
     confidence: 'consider',
