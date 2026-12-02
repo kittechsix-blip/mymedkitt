@@ -1016,7 +1016,7 @@ function findCategoryId(treeId) {
     return '';
 }
 /** Get consult title from category metadata */
-function getConsultTitle(treeId) {
+export function getConsultTitle(treeId) {
     if (CONSULT_TITLE_OVERRIDES[treeId]) {
         return CONSULT_TITLE_OVERRIDES[treeId];
     }

@@ -284,6 +284,14 @@ function scheduleQuestionIndex(): void {
   else setTimeout(run, 50);
 }
 
+/** Every in-consult card the app knows (the node index plus the answer index's extra nodes), for the Home tie rule. */
+let cardsMemo: { nodes: NodeIndexEntry[]; extra: NodeIndexEntry[] | undefined; out: readonly NodeIndexEntry[] } | null = null;
+export function getNodeCards(): readonly NodeIndexEntry[] {
+  const extra = answerIndex?.extraNodes;
+  if (!cardsMemo || cardsMemo.nodes !== rawNodes || cardsMemo.extra !== extra) cardsMemo = { nodes: rawNodes, extra, out: [...rawNodes, ...(extra ?? [])] };
+  return cardsMemo.out; // the same array until an index file changes, so the rule can cache by identity
+}
+
 /** The question index over everything the app can answer from. Rebuilt when an index file lands. */
 function ensureQuestionIndex(): QuestionIndex {
   if (questionIndex && !questionIndexStale) return questionIndex;

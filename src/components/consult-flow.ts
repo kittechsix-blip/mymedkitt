@@ -1049,7 +1049,7 @@ function findCategoryId(treeId: string): string {
 }
 
 /** Get consult title from category metadata */
-function getConsultTitle(treeId: string): string {
+export function getConsultTitle(treeId: string): string {
   if (CONSULT_TITLE_OVERRIDES[treeId]) {
     return CONSULT_TITLE_OVERRIDES[treeId];
   }

@@ -6,9 +6,10 @@ import { router } from '../services/router.js';
 import { isSharedMode, getSharedTreeIds, grantFullAccess } from '../services/shared-mode.js';
 import { getAllDrugs } from '../services/drug-service.js';
 import { getAllCalculators } from './calculator.js';
-import { buildSearchIndex, getSearchState, onSearchStateChange, retrySearchIndexes, search } from '../services/search-service.js';
+import { buildSearchIndex, getNodeCards, getSearchState, onSearchStateChange, retrySearchIndexes, search } from '../services/search-service.js';
 import { createPendingEnter, decideEnter } from '../services/search-ready.js';
-import { findTie } from '../services/search-tie.js';
+import { chooserKey, findTie, openChooser } from '../services/search-tie.js';
+import { getConsultTitle } from './consult-flow.js';
 import { OVERLAY_SELECTOR } from '../services/consult-history.js';
 import { showDrugModal } from './drug-store.js';
 import { showShareModal } from './share-modal.js';
@@ -495,6 +496,8 @@ export function renderDashboard(container) {
     const pendingEnter = createPendingEnter();
     let stopHoldWatch = null;
     let holdExpired = false;
+    let chooser = null;
+    let stopChooserWatch = null;
     function updateStatus() {
         let t = '';
         if (searchInput.value.trim()) {
@@ -504,6 +507,8 @@ export function renderDashboard(container) {
             else if (st === 'limited')
                 t = STATUS_LIMITED;
         }
+        if (chooser)
+            t = CHOOSER_LEAD; // announced by the status live region
         if (searchStatus.textContent !== t)
             searchStatus.textContent = t;
     }
@@ -544,54 +549,62 @@ export function renderDashboard(container) {
         };
     }
     // ---- "Which consult?" chooser: shown instead of opening when Enter meets a tie (services/search-tie.ts) ----
-    // It floats over the top of the results list (the list and the status line stay where they are) and is
-    // dismissed by Escape, a tap outside it, editing the text, or leaving Home. Nothing typed is stored.
-    let chooser = null;
-    let stopChooserWatch = null;
+    // It floats over the top of the results list (the list and the status line stay where they are; the covered
+    // rows are inert) and is dismissed by Escape, the close control, a tap outside it, editing the text, or leaving
+    // Home. The status line carries its sentence so it is announced. Nothing typed is stored.
     function closeChooser() {
         if (stopChooserWatch)
             stopChooserWatch();
         stopChooserWatch = null;
-        if (chooser)
-            chooser.el.remove();
-        chooser = null;
-    }
-    function selectChoice(i, focus) {
         if (!chooser)
             return;
-        chooser.sel = (i + chooser.buttons.length) % chooser.buttons.length;
+        chooser.el.remove();
+        chooser = null;
+        resultsList.inert = false;
+        updateStatus();
+    }
+    function showSelection(focus) {
+        if (!chooser)
+            return;
+        const sel = chooser.state.sel;
         chooser.buttons.forEach((b, k) => {
-            const on = k === chooser.sel;
+            const on = k === sel;
             b.classList.toggle('dashboard-hero-search__choice--on', on);
             b.setAttribute('aria-checked', on ? 'true' : 'false');
             b.tabIndex = on ? 0 : -1;
         });
         if (focus)
-            chooser.buttons[chooser.sel].focus();
+            chooser.buttons[sel].focus();
     }
     function pickChoice(c) {
         closeChooser();
+        if (getSearchState() !== 'ready')
+            return; // a choice only ever opens a card on a final ranking
         navigateToResult(c.result); // the same landing as a direct Enter or a tap on the row
     }
-    /** Keys while the chooser shows (focus in the field): arrows move, Enter picks the highlighted one (the top hit by default), Escape only closes it. */
-    function chooserKey(ev) {
+    /** Keys while the chooser shows. fromField: focus is in the search field (Enter picks); else on the chooser (Enter is the button's own click). */
+    function onChooserKey(ev, fromField) {
         if (!chooser)
             return false;
-        const k = ev.key;
-        if (k === 'Enter')
-            pickChoice(chooser.choices[chooser.sel]);
-        else if (k === 'ArrowDown' || k === 'ArrowUp')
-            selectChoice(chooser.sel + (k === 'ArrowDown' ? 1 : -1), false);
-        else if (k === 'Escape')
-            closeChooser();
-        else
+        const r = chooserKey(chooser.state, ev.key);
+        if (!r.handled || (!fromField && r.action.kind === 'pick'))
             return false;
         ev.preventDefault();
+        chooser.state = r.state;
+        if (r.action.kind === 'pick')
+            pickChoice(r.action.choice);
+        else if (r.action.kind === 'close') {
+            closeChooser();
+            if (!fromField)
+                searchInput.focus();
+        }
+        else
+            showSelection(!fromField);
         return true;
     }
     /** True when the top two results are a tie and the chooser is now showing (so the caller does not open anything). */
     function offerChoice() {
-        const tie = findTie(lastResults);
+        const tie = findTie(lastResults, { cards: getNodeCards(), titleOf: getConsultTitle });
         if (!tie || resultsList.hidden)
             return false;
         closeChooser();
@@ -600,10 +613,6 @@ export function renderDashboard(container) {
         el.setAttribute('role', 'radiogroup');
         el.setAttribute('aria-label', CHOOSER_LABEL);
         el.style.top = resultsList.offsetTop + 'px';
-        const lead = document.createElement('p');
-        lead.className = 'dashboard-hero-search__chooser-lead';
-        lead.textContent = CHOOSER_LEAD;
-        el.appendChild(lead);
         const choices = [...tie];
         const buttons = choices.map((c) => {
             const b = document.createElement('button');
@@ -621,23 +630,18 @@ export function renderDashboard(container) {
             el.appendChild(b);
             return b;
         });
-        el.addEventListener('keydown', (ev) => {
-            if (!chooser)
-                return;
-            const k = ev.key;
-            if (k === 'ArrowDown' || k === 'ArrowUp') {
-                ev.preventDefault();
-                selectChoice(chooser.sel + (k === 'ArrowDown' ? 1 : -1), true);
-            }
-            else if (k === 'Escape') {
-                ev.preventDefault();
-                closeChooser();
-                searchInput.focus();
-            }
-        });
+        const close = document.createElement('button');
+        close.type = 'button';
+        close.className = 'dashboard-hero-search__chooser-close';
+        close.setAttribute('aria-label', 'Close');
+        close.addEventListener('click', () => { closeChooser(); searchInput.focus(); });
+        el.appendChild(close);
+        el.addEventListener('keydown', (ev) => { onChooserKey(ev, false); });
         heroSearch.appendChild(el);
-        chooser = { el, buttons, choices, sel: 0 };
-        selectChoice(0, false);
+        resultsList.inert = true; // the rows it covers cannot be reached by Tab or tap while it is open
+        chooser = { el, buttons, state: openChooser(choices) };
+        showSelection(false);
+        updateStatus();
         const onPointer = (ev) => {
             if (ev.target instanceof Node && (el.contains(ev.target) || searchInput.contains(ev.target)))
                 return;
@@ -817,7 +821,7 @@ export function renderDashboard(container) {
         debounceTimer = window.setTimeout(() => renderResults(searchInput.value), 120);
     });
     searchInput.addEventListener('keydown', (ev) => {
-        if (chooser && chooserKey(ev))
+        if (chooser && onChooserKey(ev, true))
             return;
         if (ev.key === 'Enter') {
             if (debounceTimer !== undefined)
