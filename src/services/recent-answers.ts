@@ -5,7 +5,7 @@
 // PRIVACY: this stores ids and titles taken from the app's own data plus a timestamp. It never receives,
 // reads or stores what the clinician typed: callers pass a search RESULT, not the query.
 
-import { storageGet, storageSet, storageRemove } from './storage.js';
+import { storageSet, storageRemove } from './storage.js';
 
 export const RECENT_ANSWERS_KEY = 'mymedkitt_recent_answers';
 export const MAX_RECENT = 5;
