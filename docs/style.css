@@ -6883,6 +6883,7 @@ a,
 /* Shared calculator views: Framed light look with the result as an instrument band. Band colour comes only from the colour the app's own result carries (data-tone, set in calculator.ts); neutral until an input is touched. Specialized custom tools retain their own layouts. */
 .calculator-container--obsidian {
   --o-band: #F6EBDD; --o-band-ink: #141414; --o-band-edge: #D9C3AC; --o-band-sub: #39434B;
+  overflow-anchor: none; /* the desktop stuck bar changes height; without this, scroll anchoring makes it flip full/compact on slow wheel scrolls */
 }
 .calculator-container--obsidian:has(> .calculator-header) { background: #FAF4EB; color: #141414; }
 .calculator-container--obsidian > .btn-text { color: #8A3324; }
@@ -6895,7 +6896,7 @@ a,
 /* ---------- the instrument: band (numeral + label) over a paper readout ---------- */
 .calculator-container--obsidian .calculator-score-display {
   --pad: 18px;
-  max-width: none; margin: 8px 4px 22px; padding: 0 var(--pad) var(--pad); text-align: left; overflow: hidden; overflow-anchor: none;
+  max-width: none; margin: 8px 4px 22px; padding: 0 var(--pad) var(--pad); text-align: left; overflow: hidden;
   background: #FFFFFF; border: 1px solid #E7D6C4; border-left-width: 1px; border-radius: 6px;
   box-shadow: 0 1px 2px rgba(36,16,4,.06), 0 12px 32px -18px rgba(36,16,4,.3); backdrop-filter: none; -webkit-backdrop-filter: none;
 }
