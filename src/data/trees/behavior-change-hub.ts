@@ -489,7 +489,7 @@ export const BEHAVIOR_CHANGE_HUB_CITATIONS: Citation[] = [
   { num: 2, text: 'Cryer PE, et al. Evaluation and Management of Adult Hypoglycemia: Endocrine Society Clinical Practice Guideline. J Clin Endocrinol Metab. 2009;94(3):709-728.' },
   { num: 3, text: 'Tunkel AR, et al. IDSA Practice Guidelines for Bacterial Meningitis. Clin Infect Dis. 2004;39(9):1267-1284; Venkatesan A, et al. Management of encephalitis. Clin Infect Dis. 2013.' },
   { num: 4, text: 'Glauser T, et al. Evidence-Based Guideline: Treatment of Convulsive Status Epilepticus (AES). Epilepsy Curr. 2016;16(1):48-61; Sutter R, et al. Nonconvulsive status epilepticus. Nat Rev Neurol. 2016.' },
-  { num: 5, text: 'Boyer EW, Shannon M. The Serotonin Syndrome. N Engl J Med. 2005;352(11):1112-1120; Berman BD. Neuroleptic Malignant Syndrome. Neurohospitalist. 2011;1(1):41-47.' },
+  { num: 5, text: 'Boyer EW, Shannon M. The Serotonin Syndrome. N Engl J Med. 2005;352(11):1112-1120; Berman BD. Neuroleptic Malignant Syndrome. Neurohospitalist. 2011;1(1):41-47; The ASAM Clinical Practice Guideline on Alcohol Withdrawal Management. J Addict Med. 2020;14(3S Suppl 1):1-72. doi:10.1097/ADM.0000000000000668. https://pubmed.ncbi.nlm.nih.gov/32511109/' },
   { num: 6, text: 'Ross DS, et al. ATA Guidelines for Hyperthyroidism/Thyroid Storm. Thyroid. 2016; Bornstein SR, et al. Diagnosis and Treatment of Primary Adrenal Insufficiency: Endocrine Society Guideline. J Clin Endocrinol Metab. 2016; ADA Standards (DKA/HHS).' },
   { num: 7, text: 'Evans L, et al. Surviving Sepsis Campaign 2021. Crit Care Med. 2021;49(11):e1063-e1143; Inouye SK, et al. Delirium in elderly people. Lancet. 2014;383(9920):911-922.' },
 ];
