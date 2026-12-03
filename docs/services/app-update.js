@@ -13,7 +13,7 @@ const RELOAD_GUARD_KEY = 'medkitt-update-reload-ts';
 const RELOAD_GUARD_MS = 30000;
 /** Routes where the user is working a case. Everything else is safe to reload on. */
 const CASE_ROUTE = /^\/(tree|consult|node|share|calculator|info|reference)(\/|$)/;
-const OPEN_MODAL = '.modal-overlay, .infographic-overlay, .decision-map-overlay, .toolbar-tools-overlay, .image-lightbox-overlay, [role="dialog"]';
+const OPEN_MODAL = '.modal-overlay, .infographic-overlay, .decision-map-overlay, .asked-sheet-overlay, .toolbar-tools-overlay, .image-lightbox-overlay, [role="dialog"]';
 let hadController = false;
 let updatePending = false;
 function currentRoute() {

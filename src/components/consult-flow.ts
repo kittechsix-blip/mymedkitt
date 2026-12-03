@@ -22,6 +22,9 @@ import { recordConsultOpen } from '../services/consult-usage.js';
 import { showToast } from './toast.js';
 import type { ToastHandle } from './toast.js';
 import type { TreeSession } from '../models/types.js';
+import { buildAskedStrip } from './search-landing-ui.js';
+import { takeSearchLanding } from '../services/search-asked.js';
+import type { AskedContext } from '../services/search-asked.js';
 import { LANDING_GAP_PX, LANDING_OPEN_SELECTOR, landingScrollTop } from '../services/search-landing.js';
 import {
   getSlot, createSlot, closeSlot, releaseSlot, findOtherFor, findLegacy, clearLegacy, listOpen, isEmptySlot, isClosed, rebaseStart,
@@ -138,13 +141,21 @@ function landSearchResult(card: Element): void {
   card.getAnimations?.().forEach(a => { if ((a as CSSAnimation).animationName === 'card-appear') a.finish(); });
   // The header is sticky, so where its bottom edge sits depends on the scroll position: measure again
   // after each jump (two passes settle it; a third is a guard) instead of trusting the first reading.
+  // With a "You asked" strip above the card, the strip sits just under the header and the card follows it.
+  const anchor = card.previousElementSibling?.classList.contains('asked-strip') ? card.previousElementSibling : card;
   for (let pass = 0; pass < 3; pass++) {
     const headerBottom = header ? header.getBoundingClientRect().bottom : main.getBoundingClientRect().top;
-    const cardTop = card.getBoundingClientRect().top;
+    const cardTop = anchor.getBoundingClientRect().top;
     if (Math.abs(cardTop - headerBottom - LANDING_GAP_PX) < 1) break;
     main.scrollTo({ top: landingScrollTop(main.scrollTop, cardTop, headerBottom), behavior: 'instant' });
   }
 }
+
+/**
+ * The card Home search just landed on, while it is still the card on screen. Holds the question asked
+ * (memory only: see services/search-asked.ts). Dropped the moment any other card is shown or the consult is opened again.
+ */
+let landing: { nodeId: string; asked: AskedContext } | null = null;
 
 /** Initialize and render the consult flow for a given tree */
 type FlowOptions = { jumpToNodeId?: string; openRapid?: boolean };
@@ -219,6 +230,7 @@ async function openConsultFlow(container: HTMLElement, treeId: string, options?:
   flowStage = 'setup';
   currentConfig = config;
   currentTreeId = treeId;
+  landing = null;
   closeConfirming = false;
   resumeNote = null;
   const consultTitle = getConsultTitle(treeId);
@@ -304,6 +316,8 @@ async function openConsultFlow(container: HTMLElement, treeId: string, options?:
   const jumpValid = !!jumpId && config.nodes.some(n => n.id === jumpId);
   if (jumpValid && jumpId) {
     controller.jumpToNode(jumpId);
+    const asked = takeSearchLanding(treeId, jumpId, Date.now());
+    if (asked) landing = { nodeId: jumpId, asked };
     // A lookup that landed on a node and is read without answering stays empty (and is discarded on leaving).
     if (slotWasEmpty) rebaseStart(heldId, Date.now());
     returnRoute = pendingReturn;
@@ -454,7 +468,12 @@ function renderFlow(container: HTMLElement): void {
         router.navigate('/');
       },
     });
+    // "You asked" strip: only above the card Home search landed on; any other card drops it
+    if (landing && landing.nodeId === currentNode.id) stackContainer.appendChild(buildAskedStrip(landing.asked));
+    else landing = null;
     stackContainer.appendChild(activeCard);
+  } else {
+    landing = null;
   }
 
   container.appendChild(stackContainer);

@@ -14,7 +14,7 @@ import { openCriticalActionsModal } from './critical-actions.js';
  *  entry, headed as drug-wide). Set to false to hide them. */
 export const RAPID_SHOW_DRUG_WARNINGS = true;
 /** Roots of overlays/modals that sit above the card: Esc belongs to them while one is open. */
-const HIGHER_OVERLAYS = '.modal-overlay, .overlay-panel, .image-lightbox-overlay, .share-modal-overlay, .infographic-overlay, .toolbar-tools-overlay, .decision-map-overlay, .critical-actions-overlay, .legal-splash-overlay, #legal-modal.active';
+const HIGHER_OVERLAYS = '.modal-overlay, .overlay-panel, .image-lightbox-overlay, .share-modal-overlay, .infographic-overlay, .asked-sheet-overlay, .toolbar-tools-overlay, .decision-map-overlay, .critical-actions-overlay, .legal-splash-overlay, #legal-modal.active';
 let state = null;
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const ALERT_PATHS = ['M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z', 'M12 9v4', 'M12 17h.01'];

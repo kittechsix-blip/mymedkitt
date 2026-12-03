@@ -10,6 +10,7 @@ import type { Category } from '../models/types.js';
 import { getAllDrugs } from '../services/drug-service.js';
 import { getAllCalculators } from './calculator.js';
 import { buildSearchIndex, getNodeCards, getSearchState, onSearchStateChange, retrySearchIndexes, search, type SearchResult } from '../services/search-service.js';
+import { clearSearchAsked, noteSearchLanding } from '../services/search-asked.js';
 import { createPendingEnter, decideEnter } from '../services/search-ready.js';
 import { chooserKey, findTie, openChooser, warmTie, type ChooserState, type TieChoice } from '../services/search-tie.js';
 import { getConsultTitle } from './consult-flow.js';
@@ -447,6 +448,7 @@ const CHOOSER_LABEL = 'Choose a consult';
 
 export function renderDashboard(container: HTMLElement): void {
   container.innerHTML = '';
+  clearSearchAsked(); // Home is on screen: a question asked earlier is over
 
   const dashboard = document.createElement('div');
   dashboard.className = 'dashboard';
@@ -722,6 +724,7 @@ export function renderDashboard(container: HTMLElement): void {
     dropHold();
     const rank = lastResults.indexOf(r) + 1;
     if (rank > 0) sinkTrack('search_select', { screen_id: 'home', props: { surface: 'hero', rank_bucket: rankBucket(rank) } });
+    noteSearchLanding(searchInput.value, lastResults, r, Date.now()); // memory only, for the "You asked" strip; see services/search-asked.ts
     searchInput.value = '';
     resultsList.hidden = true;
     resultsList.innerHTML = '';

@@ -20,7 +20,7 @@ import type { WeightCalc } from '../data/drug-store.js';
 export const RAPID_SHOW_DRUG_WARNINGS = true;
 
 /** Roots of overlays/modals that sit above the card: Esc belongs to them while one is open. */
-const HIGHER_OVERLAYS = '.modal-overlay, .overlay-panel, .image-lightbox-overlay, .share-modal-overlay, .infographic-overlay, .toolbar-tools-overlay, .decision-map-overlay, .critical-actions-overlay, .legal-splash-overlay, #legal-modal.active';
+const HIGHER_OVERLAYS = '.modal-overlay, .overlay-panel, .image-lightbox-overlay, .share-modal-overlay, .infographic-overlay, .asked-sheet-overlay, .toolbar-tools-overlay, .decision-map-overlay, .critical-actions-overlay, .legal-splash-overlay, #legal-modal.active';
 
 export interface RapidCardOpts {
   treeId: string;

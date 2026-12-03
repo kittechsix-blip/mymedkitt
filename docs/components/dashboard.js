@@ -8,6 +8,7 @@ import { isSharedMode, getSharedTreeIds, grantFullAccess } from '../services/sha
 import { getAllDrugs } from '../services/drug-service.js';
 import { getAllCalculators } from './calculator.js';
 import { buildSearchIndex, getNodeCards, getSearchState, onSearchStateChange, retrySearchIndexes, search } from '../services/search-service.js';
+import { clearSearchAsked, noteSearchLanding } from '../services/search-asked.js';
 import { createPendingEnter, decideEnter } from '../services/search-ready.js';
 import { chooserKey, findTie, openChooser, warmTie } from '../services/search-tie.js';
 import { getConsultTitle } from './consult-flow.js';
@@ -420,6 +421,7 @@ const CHOOSER_LEAD = 'Two consults have a card with this title. Choose one, or p
 const CHOOSER_LABEL = 'Choose a consult';
 export function renderDashboard(container) {
     container.innerHTML = '';
+    clearSearchAsked(); // Home is on screen: a question asked earlier is over
     const dashboard = document.createElement('div');
     dashboard.className = 'dashboard';
     // ---- Logo Header ----
@@ -708,6 +710,7 @@ export function renderDashboard(container) {
         const rank = lastResults.indexOf(r) + 1;
         if (rank > 0)
             sinkTrack('search_select', { screen_id: 'home', props: { surface: 'hero', rank_bucket: rankBucket(rank) } });
+        noteSearchLanding(searchInput.value, lastResults, r, Date.now()); // memory only, for the "You asked" strip; see services/search-asked.ts
         searchInput.value = '';
         resultsList.hidden = true;
         resultsList.innerHTML = '';
