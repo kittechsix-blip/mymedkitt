@@ -34,7 +34,7 @@ test('NIF: |NIF| under 40 is tier 2 (either sign); -35 and -31 are tier 2; -40 a
 test('tier 3 colour is primary; nothing measured says so, measured values do not', () => {
   const none = run({});
   assert.equal(none.colorVar, COLOR_PRIMARY);
-  assert.match(none.description, /Nothing measured yet\. Enter FVC and NIF; the trend matters more than one value\./);
+  assert.match(none.description, /Nothing measured yet: enter FVC and NIF\. /);
   const measured = run({ fvc: 40, nif: -60, mep: 80 });
   assert.equal(measured.value, 'Tier 3');
   assert.ok(!/Nothing measured yet/.test(measured.description));

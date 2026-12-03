@@ -160,7 +160,7 @@ export const NM_INTUBATION_CALCULATOR: CalculatorDefinition = {
     return {
       value: 'Tier 3',
       label: 'NOT AT THRESHOLD',
-      description: `**PLAN:** ${nothingMeasured ? 'Nothing measured yet. Enter FVC and NIF; the trend matters more than one value. ' : ''}No tick or measurement above is past a threshold. Keep serial FVC and NIF: the trend matters more than one value, and these conditions can deteriorate quickly. Re-score with every new measurement.${tail}`,
+      description: `**PLAN:** ${nothingMeasured ? 'Nothing measured yet: enter FVC and NIF. ' : ''}No tick or measurement above is past a threshold. Keep serial FVC and NIF: the trend matters more than one value, and these conditions can deteriorate quickly. Re-score with every new measurement.${tail}`,
       colorVar: '--color-primary',
     };
   },
