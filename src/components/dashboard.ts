@@ -479,6 +479,11 @@ export function renderDashboard(container: HTMLElement): void {
   const heroSearch = document.createElement('div');
   heroSearch.className = 'dashboard-hero-search';
 
+  const searchPrompt = document.createElement('label');
+  searchPrompt.className = 'dashboard-hero-search__prompt';
+  searchPrompt.htmlFor = 'dashboard-search-input';
+  searchPrompt.textContent = 'What do you need to know?';
+
   const searchField = document.createElement('div');
   searchField.className = 'dashboard-hero-search__field';
 
@@ -490,8 +495,9 @@ export function renderDashboard(container: HTMLElement): void {
   const searchInput = document.createElement('input');
   searchInput.className = 'dashboard-hero-search__input';
   searchInput.type = 'search';
+  searchInput.id = 'dashboard-search-input';
   searchInput.placeholder = 'Search or ask: risks for ectopic pregnancy…';
-  searchInput.setAttribute('aria-label', 'Search consults, drugs, and calculators, or ask a clinical question');
+  searchInput.setAttribute('aria-label', 'What do you need to know? Search consults, drugs, and calculators, or ask a clinical question');
   searchInput.autocomplete = 'off';
   searchInput.autocapitalize = 'off';
   searchInput.spellcheck = false;
@@ -510,6 +516,7 @@ export function renderDashboard(container: HTMLElement): void {
   resultsList.setAttribute('role', 'listbox');
   resultsList.hidden = true;
 
+  heroSearch.appendChild(searchPrompt);
   heroSearch.appendChild(searchField);
   heroSearch.appendChild(searchStatus);
   heroSearch.appendChild(resultsList);
@@ -935,22 +942,12 @@ export function renderDashboard(container: HTMLElement): void {
     const hubsCard = document.createElement('button');
     hubsCard.className = 'dashboard-hubs-card';
     hubsCard.type = 'button';
-    hubsCard.setAttribute('aria-label', 'Open Chief Complaint Hubs — triage by presenting complaint');
-
-    const hubsBadge = document.createElement('div');
-    hubsBadge.className = 'dashboard-hubs-card__badge';
-    hubsBadge.textContent = 'NEW';
-    hubsCard.appendChild(hubsBadge);
+    hubsCard.setAttribute('aria-label', 'Open Chief Complaint Hubs — triage by chief complaint: sick check, exclusions, rescue, imaging, disposition');
 
     const hubsTitle = document.createElement('div');
     hubsTitle.className = 'dashboard-hubs-card__title';
     hubsTitle.textContent = 'Chief Complaint Hubs';
     hubsCard.appendChild(hubsTitle);
-
-    const hubsSub = document.createElement('div');
-    hubsSub.className = 'dashboard-hubs-card__sub';
-    hubsSub.textContent = 'Triage by chief complaint: sick check, exclusions, rescue, imaging, disposition.';
-    hubsCard.appendChild(hubsSub);
 
     const hubsArrow = document.createElement('div');
     hubsArrow.className = 'dashboard-hubs-card__arrow';
@@ -967,22 +964,12 @@ export function renderDashboard(container: HTMLElement): void {
     const tricksCard = document.createElement('button');
     tricksCard.className = 'dashboard-tricks-card';
     tricksCard.type = 'button';
-    tricksCard.setAttribute('aria-label', 'Open Tricks of the Trade — clinical techniques by specialty');
-
-    const tricksBadge = document.createElement('div');
-    tricksBadge.className = 'dashboard-tricks-card__badge';
-    tricksBadge.textContent = 'NEW';
-    tricksCard.appendChild(tricksBadge);
+    tricksCard.setAttribute('aria-label', 'Open Tricks of the Trade — clever bedside techniques by specialty: what it does, how to do it, what you need');
 
     const tricksTitle = document.createElement('div');
     tricksTitle.className = 'dashboard-tricks-card__title';
     tricksTitle.textContent = 'Tricks of the Trade';
     tricksCard.appendChild(tricksTitle);
-
-    const tricksSub = document.createElement('div');
-    tricksSub.className = 'dashboard-tricks-card__sub';
-    tricksSub.textContent = 'Clever bedside techniques by specialty: what it does, how to do it, what you need.';
-    tricksCard.appendChild(tricksSub);
 
     const tricksArrow = document.createElement('div');
     tricksArrow.className = 'dashboard-tricks-card__arrow';
