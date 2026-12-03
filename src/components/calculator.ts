@@ -47968,11 +47968,12 @@ export function resultTone(colorVar: string | undefined): ResultTone {
   return 'neutral';
 }
 
-const SCORE_NUMERAL = /^([<>~\u2264\u2265]?\s?[\d][\d.,]*(?:\s?[\u2013\u2014-]\s?[\d][\d.,]*)?)(\s?\S.*)?$/;
+const SCORE_NUMERAL = /^([<>~\u2264\u2265]?\s?[-\u2212]?[\d][\d.,]*(?:\s?[\u2013\u2014-]\s?[\d][\d.,]*)?)(\s?\S.*)?$/;
 
 /** Splits a leading numeral from trailing unit text: same characters. */
 export function splitScoreText(text: string): { num: string; unit: string } | { long: true } | null {
   if (text.length > 14) return { long: true };
+  if (!/^[<>~\u2264\u2265]?\s?[-\u2212]?\d/.test(text)) return { long: true };
   const m = text.match(SCORE_NUMERAL);
   if (!m || !m[2]) return null;
   if (/\d/.test(m[2])) return { long: true };

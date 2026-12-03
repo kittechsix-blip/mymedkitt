@@ -6883,9 +6883,11 @@ a,
 /* Shared calculator views: Framed light look with the result as an instrument band. Band colour comes only from the colour the app's own result carries (data-tone, set in calculator.ts); neutral until an input is touched. Specialized custom tools retain their own layouts. */
 .calculator-container--obsidian {
   --o-band: #F6EBDD; --o-band-ink: #141414; --o-band-edge: #D9C3AC; --o-band-sub: #39434B;
+}
+.calculator-container--obsidian:has(> .calculator-header) {
+  background: #FAF4EB; color: #141414;
   overflow-anchor: none; /* the desktop stuck bar changes height; without this, scroll anchoring makes it flip full/compact on slow wheel scrolls */
 }
-.calculator-container--obsidian:has(> .calculator-header) { background: #FAF4EB; color: #141414; }
 .calculator-container--obsidian > .btn-text { color: #8A3324; }
 .calculator-container--obsidian .calculator-header { text-align: left; padding: 12px 4px 4px; }
 .calculator-container--obsidian .calculator-title { color: #141414; font-family: var(--font-serif); font-weight: 400; font-size: 32px; line-height: 1.1; letter-spacing: -.005em; }
