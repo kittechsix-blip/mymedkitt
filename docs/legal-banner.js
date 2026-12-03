@@ -75,30 +75,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
 
-  // ── Persistent Banner (dismiss X) ──
-  var bannerDismissed = localStorage.getItem('medkitt-banner-dismissed');
-  if (bannerDismissed === 'true') {
-    hideBanner();
-  } else {
-    document.body.classList.add('has-legal-banner');
-  }
-
-  var closeBtn = document.getElementById('legal-banner-close');
-  if (closeBtn) {
-    closeBtn.addEventListener('click', dismissBanner);
-    closeBtn.addEventListener('touchend', function(e) {
-      e.preventDefault();
-      dismissBanner();
-    });
-  }
-
   // ── Learn More / Terms links → Legal Modal ──
-  var learnMoreLink = document.getElementById('legal-learn-more');
-  if (learnMoreLink) learnMoreLink.addEventListener('click', function(e) {
-    e.preventDefault();
-    showLegalModal();
-  });
-
   var termsLink = document.getElementById('legal-terms-link');
   if (termsLink) termsLink.addEventListener('click', function(e) {
     e.preventDefault();
@@ -114,17 +91,6 @@ document.addEventListener('DOMContentLoaded', function() {
   var modalBtn = document.getElementById('legal-modal-close-btn');
   if (modalBtn) modalBtn.addEventListener('click', closeLegalModal);
 });
-
-function dismissBanner() {
-  localStorage.setItem('medkitt-banner-dismissed', 'true');
-  hideBanner();
-}
-
-function hideBanner() {
-  var banner = document.getElementById('legal-banner');
-  if (banner) banner.style.display = 'none';
-  document.body.classList.remove('has-legal-banner');
-}
 
 function showLegalModal() {
   var modal = document.getElementById('legal-modal');
