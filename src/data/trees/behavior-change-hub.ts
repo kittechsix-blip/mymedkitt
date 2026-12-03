@@ -278,7 +278,7 @@ export const BEHAVIOR_CHANGE_HUB_NODES: DecisionNode[] = [
     type: 'result',
     module: 2,
     title: 'DKA / HHS — Fluids, Insulin, Potassium',
-    body: 'Open [DKA](#/tree/dka) for the full pathway.\n\n**Next steps:**\n- **IV fluid resuscitation** first (isotonic), then **insulin infusion**, with careful **potassium repletion** (do NOT start insulin if K⁺ <3.3 until replaced).\n- **Find the precipitant** (infection, missed insulin, MI, new-onset diabetes).\n- Monitor glucose, electrolytes, and the anion gap; watch for cerebral edema in children.\n- Behavior change/AMS in DKA/HHS resolves with correction of the metabolic derangement.',
+    body: 'Open [DKA](#/tree/dka) for the full pathway.\n\n**Next steps:**\n- **IV fluid resuscitation** first (isotonic), then **insulin infusion**, with careful **potassium repletion** (do NOT start insulin if K⁺ <3.5 mmol/L; replace potassium first and start insulin once K⁺ is >3.5).\n- **Find the precipitant** (infection, missed insulin, MI, new-onset diabetes).\n- Monitor glucose, electrolytes, and the anion gap; watch for cerebral edema in children.\n- Behavior change/AMS in DKA/HHS resolves with correction of the metabolic derangement.',
     recommendation: 'Fluids → insulin infusion → potassium repletion (hold insulin if K<3.3); treat the precipitant; monitor gap/electrolytes.',
     citation: [6],
     safetyLevel: 'warning',
