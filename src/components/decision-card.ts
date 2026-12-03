@@ -11,7 +11,6 @@ import { showMseSummaryModal } from './mse-summary-modal.js';
 import type { DecisionNode, TreatmentRegimen, DrugRegimen, NodeInput } from '../models/types.js';
 import type { TreeConfig } from '../services/tree-service.js';
 import { router } from '../services/router.js';
-import { markAnswerLine } from './answer-emphasis.js';
 
 export interface CardOptions {
   state: 'active' | 'answered';
@@ -155,6 +154,15 @@ function renderAnsweredCard(card: HTMLElement, node: DecisionNode, opts: CardOpt
   pill.addEventListener('click', () => {
     card.classList.toggle('answered-pill--expanded');
   });
+}
+
+/** An answer over this many characters is set one step smaller so it stays a few lines. */
+const LONG_ANSWER_CHARS = 140;
+
+/** Mark `answerEl` as the card's answer line: hero class, plus a long flag for long answers. */
+function markAnswerLine(answerEl: HTMLElement): void {
+  answerEl.classList.add('card-answer');
+  if ((answerEl.textContent ?? '').length > LONG_ANSWER_CHARS) answerEl.classList.add('card-answer--long');
 }
 
 // -------------------------------------------------------------------

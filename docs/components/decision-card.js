@@ -8,7 +8,6 @@ import { create3DButton } from './button-3d.js';
 import { findDrugIdByName } from '../data/drug-store.js';
 import { showMseSummaryModal } from './mse-summary-modal.js';
 import { router } from '../services/router.js';
-import { markAnswerLine } from './answer-emphasis.js';
 /** Create a decision card DOM element for the given node */
 export function createDecisionCard(node, opts) {
     const card = document.createElement('div');
@@ -125,6 +124,14 @@ function renderAnsweredCard(card, node, opts) {
     pill.addEventListener('click', () => {
         card.classList.toggle('answered-pill--expanded');
     });
+}
+/** An answer over this many characters is set one step smaller so it stays a few lines. */
+const LONG_ANSWER_CHARS = 140;
+/** Mark `answerEl` as the card's answer line: hero class, plus a long flag for long answers. */
+function markAnswerLine(answerEl) {
+    answerEl.classList.add('card-answer');
+    if ((answerEl.textContent ?? '').length > LONG_ANSWER_CHARS)
+        answerEl.classList.add('card-answer--long');
 }
 // -------------------------------------------------------------------
 // Active question card
