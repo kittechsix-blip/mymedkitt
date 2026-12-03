@@ -220,7 +220,7 @@ export const HYPERGLYCEMIA_ED_NODES: DecisionNode[] = [
     body: card({
       rx: '[Sitagliptin](#/drug/hg-sitagliptin/ED bridge care): eGFR 45 or more 100 mg daily; eGFR 30 to 44 50 mg daily; eGFR under 30 25 mg daily. Disp #30. Not with a GLP-1 drug. Add an [SGLT2 inhibitor](#/info/hg-x-sglt2) at follow-up if heart failure, CKD or ASCVD.',
       unins: 'Generic sitagliptin price unknown in 2026: ask the pharmacy. Cheaper alternatives: glipizide 2.5 mg before breakfast (reliable meals only, not heavy alcohol; $4) or pioglitazone 15 mg (no heart failure; about $4 to $10).',
-      why: 'Low lows risk and safe at low eGFR. [eGFR ladder](#/info/hg-x-egfr).',
+      why: 'Low risk of lows and usable at low eGFR (dose by eGFR). [eGFR ladder](#/info/hg-x-egfr).',
       dont: 'History of pancreatitis; on a GLP-1 drug; eGFR under 15 or dialysis (stop).',
       recheck: FOLLOW,
     }),
