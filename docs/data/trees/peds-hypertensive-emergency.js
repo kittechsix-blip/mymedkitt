@@ -6,7 +6,7 @@ export const PEDS_HTN_EMERG_CRITICAL_ACTIONS = [
     { text: 'Screen for end-organ damage: neuro exam, fundoscopy, urinalysis, BMP, ECG', nodeId: 'phe-end-organ-eval' },
     { text: 'Head imaging if AMS, seizure, focal deficit, severe headache', nodeId: 'phe-end-organ-eval' },
     { text: 'Urgency (asymptomatic): oral agent, reduce BP gradually over 24-48h', nodeId: 'phe-tx-urgency' },
-    { text: 'Emergency (end-organ damage): IV agent, reduce ≤25% MAP in first 8h', nodeId: 'phe-tx-emergency' },
+    { text: 'Emergency (end-organ damage): IV agent, lower BP by ≤25% of the PLANNED reduction in first 8h', nodeId: 'phe-tx-emergency' },
     { text: 'Avoid rapid BP reduction (cerebral edema, watershed stroke risk)', nodeId: 'phe-bp-reduction-rule' },
     { text: 'Screen for secondary causes (renal, endocrine, cardiac, drug-induced)', nodeId: 'phe-secondary-causes' },
     { text: 'PICU admission for IV antihypertensive therapy', nodeId: 'phe-disposition' },

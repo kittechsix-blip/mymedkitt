@@ -93,7 +93,7 @@ export const ANAPHYLAXIS_NODES = [
         type: 'info',
         module: 2,
         title: 'Source Control & IM Epinephrine',
-        body: '**SIMULTANEOUS actions:**\n\n**Source control:**\n• Stop all infusions/transfusions\n• Remove insect stinger (scrape, do not squeeze)\n• Sugammadex 16 mg/kg for rocuronium-induced\n\n**IM Epinephrine — FIRST LINE:**\n• [Epinephrine](#/drug/epinephrine/anaphylaxis im) **0.5 mg IM** (0.5 mL of 1 mg/mL) into **anterolateral thigh**\n• Pediatric: **0.01 mg/kg IM** (max 0.5 mg)\n• Repeat every 5 minutes, up to 3 doses\n\n**Do NOT delay for:**\n• IV access\n• Antihistamines\n• Steroids\n\nAnterolateral thigh achieves faster peak levels than deltoid or subcutaneous injection (Simons 2001). A 2026 study confirmed adults receiving 0.5 mg IM were less likely to need further intervention than those receiving 0.3 mg. [1][2][3][4][7][13]',
+        body: '**SIMULTANEOUS actions:**\n\n**Source control:**\n• Stop all infusions/transfusions\n• Remove insect stinger (scrape, do not squeeze)\n• Rocuronium-induced: sugammadex is NOT established treatment (case reports only; not a labeled use; sugammadex itself can cause anaphylaxis). Do not delay epinephrine for it\n\n**IM Epinephrine — FIRST LINE:**\n• [Epinephrine](#/drug/epinephrine/anaphylaxis im) **0.5 mg IM** (0.5 mL of 1 mg/mL) into **anterolateral thigh**\n• Pediatric: **0.01 mg/kg IM** (max 0.5 mg)\n• Repeat every 5 minutes, up to 3 doses\n\n**Do NOT delay for:**\n• IV access\n• Antihistamines\n• Steroids\n\nAnterolateral thigh achieves faster peak levels than deltoid or subcutaneous injection (Simons 2001). A 2026 study confirmed adults receiving 0.5 mg IM were less likely to need further intervention than those receiving 0.3 mg. [1][2][3][4][7][13]',
         citation: [1, 2, 3, 4, 7, 13],
         next: 'anaph-epi-response',
         summary: 'Stop trigger, epi 0.5mg IM anterolateral thigh — repeat q5min up to 3 doses; do NOT delay for IV/antihistamines/steroids',
@@ -155,7 +155,7 @@ export const ANAPHYLAXIS_NODES = [
         type: 'question',
         module: 2,
         title: 'IV Access for Epinephrine Infusion',
-        body: 'IM epinephrine inadequate after 2-3 doses — escalate to **IV epinephrine infusion**.\n\n[IV Epi PK Rationale](#/info/anaph-iv-epi-pk)\n\nConfirm IV access (large bore or central line, IO if needed).\n\n**CRITICAL SAFETY:** Do NOT give cardiac arrest dose (1 mg IV push) to a patient with a pulse — this represents a **61-fold dosing error** compared to IM dosing. IV bolus epinephrine in non-arrest patients causes hypertensive crisis, arrhythmias, and death. [2][3][4]',
+        body: 'IM epinephrine inadequate after 2-3 doses — escalate to **IV epinephrine infusion**.\n\n[IV Epi PK Rationale](#/info/anaph-iv-epi-pk)\n\nConfirm IV access (large bore or central line, IO if needed).\n\n**CRITICAL SAFETY:** Do NOT give cardiac arrest dose (1 mg IV push) to a patient with a pulse — IV bolus epinephrine carried a far higher risk of overdose than IM dosing (13.3% vs 0% of doses; OR 61.3) and more cardiovascular adverse events (10% vs 1.3%; OR 8.7) (Campbell 2015). IV bolus epinephrine in non-arrest patients causes hypertensive crisis, arrhythmias, and death. [2][3][4]',
         citation: [2, 3, 4],
         options: [
             {
@@ -242,7 +242,7 @@ export const ANAPHYLAXIS_NODES = [
         type: 'info',
         module: 3,
         title: 'IV Fluid Resuscitation',
-        body: '**Distributive shock** — up to 35% of intravascular volume extravasates within minutes. [1]\n\n**Adults:**\n• 500-1000 mL NS/LR bolus, repeat aggressively\n• May need several liters in first hour [3]\n\n**Pediatrics:**\n• 20-30 mL/kg bolus, repeat to 60 mL/kg+\n• IO access if no IV [2]\n\n**POCUS-guided fluid management:**\n• IVC collapse = volume responsive → more fluid\n• Hyperdynamic + empty chambers = more fluid\n• Adequate filling + persistent hypotension = uptitrate epinephrine\n\nLR preferred for large-volume resuscitation. [1]',
+        body: '**Distributive shock** — up to 35% of intravascular volume extravasates within minutes. [1]\n\n**Adults:**\n• 500-1000 mL NS/LR bolus, repeat aggressively\n• May need several liters in first hour [3]\n\n**Pediatrics:**\n• 10-20 mL/kg crystalloid bolus (RCUK 2021 and WAO 2020 specify 10 mL/kg), reassess after each bolus and repeat according to response\n• IO access if no IV [2]\n\n**POCUS-guided fluid management:**\n• IVC collapse = volume responsive → more fluid\n• Hyperdynamic + empty chambers = more fluid\n• Adequate filling + persistent hypotension = uptitrate epinephrine\n\nLR preferred for large-volume resuscitation. [1]',
         citation: [1, 2, 3],
         next: 'anaph-airway',
         summary: 'Up to 35% intravascular volume extravasates — aggressive NS/LR boluses, POCUS-guided; may need liters in first hour',
@@ -538,7 +538,7 @@ export const ANAPHYLAXIS_NODES = [
         type: 'question',
         module: 6,
         title: 'Disposition Assessment',
-        body: '[Biphasic Reaction Risk Factors](#/info/anaph-biphasic)\n\n**Biphasic reactions:** ~5-20% of cases, majority occur within 8-10 hours. No deaths have been reported from biphasic reactions. [1][2][3][5]\n\n**Risk factors for biphasic reaction:**\n• Multiple epinephrine doses required\n• IV fluid bolus needed\n• Delayed initial epinephrine\n• Inhaled beta-agonist required\n• Unknown trigger\n• Initial hypotension\n• Severe initial presentation [2]',
+        body: '[Biphasic Reaction Risk Factors](#/info/anaph-biphasic)\n\n**Biphasic reactions:** ~5% of cases (pooled 4.6%; older estimates up to 20%). Median onset ~11 hours (range 0.2-72 h), so about half occur later than 11 hours after the initial reaction. [1][2][3][5][6]\n\n**Risk factors for biphasic reaction:**\n• Multiple epinephrine doses required\n• IV fluid bolus needed\n• Delayed initial epinephrine\n• Inhaled beta-agonist required\n• Unknown trigger\n• Initial hypotension\n• Severe initial presentation [2]',
         citation: [1, 2, 3, 5],
         options: [
             {
