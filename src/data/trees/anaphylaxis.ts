@@ -271,7 +271,7 @@ export const ANAPHYLAXIS_NODES: DecisionNode[] = [
     type: 'info',
     module: 3,
     title: 'IV Fluid Resuscitation',
-    body: '**Distributive shock** — up to 35% of intravascular volume extravasates within minutes. [1]\n\n**Adults:**\n• 500-1000 mL NS/LR bolus, repeat aggressively\n• May need several liters in first hour [3]\n\n**Pediatrics:**\n• 20-30 mL/kg bolus, repeat to 60 mL/kg+\n• IO access if no IV [2]\n\n**POCUS-guided fluid management:**\n• IVC collapse = volume responsive → more fluid\n• Hyperdynamic + empty chambers = more fluid\n• Adequate filling + persistent hypotension = uptitrate epinephrine\n\nLR preferred for large-volume resuscitation. [1]',
+    body: '**Distributive shock** — up to 35% of intravascular volume extravasates within minutes. [1]\n\n**Adults:**\n• 500-1000 mL NS/LR bolus, repeat aggressively\n• May need several liters in first hour [3]\n\n**Pediatrics:**\n• 10-20 mL/kg crystalloid bolus (RCUK 2021 and WAO 2020 specify 10 mL/kg), reassess after each bolus and repeat according to response\n• IO access if no IV [2]\n\n**POCUS-guided fluid management:**\n• IVC collapse = volume responsive → more fluid\n• Hyperdynamic + empty chambers = more fluid\n• Adequate filling + persistent hypotension = uptitrate epinephrine\n\nLR preferred for large-volume resuscitation. [1]',
     citation: [1, 2, 3],
     next: 'anaph-airway',
 
