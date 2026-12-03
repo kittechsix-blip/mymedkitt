@@ -594,7 +594,7 @@ export const ANAPHYLAXIS_NODES: DecisionNode[] = [
     type: 'question',
     module: 6,
     title: 'Disposition Assessment',
-    body: '[Biphasic Reaction Risk Factors](#/info/anaph-biphasic)\n\n**Biphasic reactions:** ~5-20% of cases, majority occur within 8-10 hours. No deaths have been reported from biphasic reactions. [1][2][3][5]\n\n**Risk factors for biphasic reaction:**\n• Multiple epinephrine doses required\n• IV fluid bolus needed\n• Delayed initial epinephrine\n• Inhaled beta-agonist required\n• Unknown trigger\n• Initial hypotension\n• Severe initial presentation [2]',
+    body: '[Biphasic Reaction Risk Factors](#/info/anaph-biphasic)\n\n**Biphasic reactions:** ~5% of cases (pooled 4.6%; older estimates up to 20%). Median onset ~11 hours (range 0.2-72 h), so about half occur later than 11 hours after the initial reaction. [1][2][3][5][6]\n\n**Risk factors for biphasic reaction:**\n• Multiple epinephrine doses required\n• IV fluid bolus needed\n• Delayed initial epinephrine\n• Inhaled beta-agonist required\n• Unknown trigger\n• Initial hypotension\n• Severe initial presentation [2]',
     citation: [1, 2, 3, 5],
     options: [
       {
