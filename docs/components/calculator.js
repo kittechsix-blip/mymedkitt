@@ -19,6 +19,7 @@ import { KAWASAKI_CRITERIA_CALCULATOR, KAWASAKI_INCOMPLETE_CALCULATOR, KAWASAKI_
 import { RIBSCORE_CALCULATOR } from './ribscore.js';
 import { RANSON_CALCULATOR } from './ranson.js';
 import { AGE_ADJUSTED_DDIMER_CALCULATOR } from './age-adjusted-ddimer.js';
+import { NM_INTUBATION_CALCULATOR } from './nm-intubation.js';
 import { PRIMARY_CARE_SCREENING_CALCULATOR } from './primary-care-screening-ui.js';
 import { INH_PYRIDOXINE_CALCULATOR } from '../data/inh-pyridoxine.js';
 // MedKitt — Clinical Calculator Component
@@ -45383,6 +45384,7 @@ const CALCULATORS = {
     'revised-geneva': REVISED_GENEVA_CALCULATOR,
     'years-algorithm': YEARS_ALGORITHM_CALCULATOR,
     'age-adjusted-ddimer': AGE_ADJUSTED_DDIMER_CALCULATOR,
+    'nm-intubation': NM_INTUBATION_CALCULATOR,
     'lmwh-dosing': LMWH_PREGNANCY_DOSING_CALCULATOR,
     'heart-score': HEART_SCORE_CALCULATOR,
     'alvarado-score': ALVARADO_SCORE_CALCULATOR,

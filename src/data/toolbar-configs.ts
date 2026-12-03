@@ -1499,7 +1499,7 @@ export const TOOLBAR_CONFIGS: Record<string, ToolbarItem[]> = {
     { id: 'gbs-ivig', label: 'IVIG/PLEX', icon: '💉', action: 'calculator', target: 'gbs-ivig-plex' },
     { id: 'gbs-lp', label: 'LP Interp', icon: '🧪', action: 'calculator', target: 'gbs-lp-interp' },
     { id: 'gbs-variants', label: 'Variants', icon: '🔀', action: 'calculator', target: 'gbs-variants' },
-    { id: 'gbs-intubation', label: 'Intubate', icon: '⚠️', action: 'calculator', target: 'gbs-intubation' },
+    { id: 'gbs-intubation', label: 'Intubate?', icon: '🫁', action: 'calculator', target: 'nm-intubation' },
   ],
   'myasthenia-gravis': [
     { id: 'mg-crisis', label: 'Crisis DDx', icon: '🔀', action: 'calculator', target: 'mg-crisis' },
@@ -1509,6 +1509,7 @@ export const TOOLBAR_CONFIGS: Record<string, ToolbarItem[]> = {
     { id: 'mg-ice', label: 'Ice Test', icon: '🧊', action: 'calculator', target: 'mg-ice-test' },
     { id: 'mg-pyridostigmine', label: 'Mestinon', icon: '💊', action: 'calculator', target: 'mg-pyridostigmine' },
     { id: 'mg-ivig', label: 'IVIG/PLEX', icon: '💉', action: 'calculator', target: 'mg-ivig-plex' },
+    { id: 'mg-intubate', label: 'Intubate?', icon: '🫁', action: 'calculator', target: 'nm-intubation' },
   ],
   'transverse-myelitis': [
     { id: 'tm-mri', label: 'MRI Gate', icon: '🧲', action: 'jump', target: 'tm-mri-gate' },
@@ -1561,6 +1562,7 @@ export const TOOLBAR_CONFIGS: Record<string, ToolbarItem[]> = {
     { id: 'bot-timeline', label: 'Timeline', icon: '⏱️', action: 'calculator', target: 'bot-timeline' },
     { id: 'bot-ivdu', label: 'IVDU', icon: '💊', action: 'calculator', target: 'bot-ivdu' },
     { id: 'bot-infant', label: 'Infant', icon: '👶', action: 'calculator', target: 'bot-infant' },
+    { id: 'bot-intubate', label: 'Intubate?', icon: '🫁', action: 'calculator', target: 'nm-intubation' },
   ],
   'aortic-aneurysm': [
     { id: 'dissection', label: 'Dissection', icon: '🫀', action: 'jump', target: 'aortic-dissection-eval' },
