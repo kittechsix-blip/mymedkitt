@@ -7937,6 +7937,44 @@ body:has(.specialty-view__header) .app-header { display: none; }
 .decision-card--answer-first > .safety-banner { margin-bottom: 16px; }
 .decision-card--answer-first > .card-accordion { margin-top: 4px; }
 
+/* the answer line on a raised umber slab with white type; the body stays on paper beneath.
+   Slab recipe: the Framed header plate ramp (--plate-hi > mid > lo) plus an inset highlight, no blur.
+   Contrast: white on #9C4430 is 6.4:1; cream links (--plate-cream) 5.4:1.
+   Not applied when the answer directly follows a safety banner (keeps its red/amber callout), to long answers,
+   or to bodies with lists, tables, inputs, buttons or step rails ([data-step] umber discs stay on paper). */
+.decision-card--answer-first > .card-summary.card-answer:not(.safety-banner + .card-answer),
+.decision-card--answer-first > .decision-card__body.card-answer:not(.card-answer--long):not(.safety-banner + .card-answer):not(:has(input, table, ol, ul, button.btn-3d, [data-step])) {
+  position: relative;
+  max-width: none;
+  margin: 2px 0 20px;
+  padding: 20px 20px 22px;
+  border-radius: 6px;
+  color: #FFFFFF;
+  background:
+    linear-gradient(to bottom, rgba(255,233,210,.18), rgba(255,233,210,0) 42%),
+    linear-gradient(to bottom, var(--plate-hi) 0%, var(--plate-mid) 52%, var(--plate-lo) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,233,210,.45), inset 0 -1px 0 rgba(30,8,3,.7),
+    0 1px 0 rgba(255,233,210,.25), 0 14px 24px -14px rgba(36,16,4,.65), 0 2px 4px rgba(36,16,4,.18);
+}
+.decision-card--answer-first > .card-summary.card-answer:not(.safety-banner + .card-answer) *,
+.decision-card--answer-first > .decision-card__body.card-answer:not(.card-answer--long):not(.safety-banner + .card-answer):not(:has(input, table, ol, ul, button.btn-3d, [data-step])) * {
+  color: inherit;
+}
+/* tappable things inside the slab: cream and underlined, so they still read as taps on umber */
+.decision-card--answer-first > .card-summary.card-answer:not(.safety-banner + .card-answer) :is(a, .body-inline-link, .dose-calc-link, .cite-link),
+.decision-card--answer-first > .decision-card__body.card-answer:not(.card-answer--long):not(.safety-banner + .card-answer):not(:has(input, table, ol, ul, button.btn-3d, [data-step])) :is(a, .body-inline-link, .dose-calc-link, .cite-link) {
+  color: var(--plate-cream);
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* a little more air between the title label and the slab */
+.decision-card--answer-first > .decision-card__title:has(+ .card-summary.card-answer:not(.safety-banner + .card-answer)),
+.decision-card--answer-first > .decision-card__title:has(+ .decision-card__body.card-answer:not(.card-answer--long):not(.safety-banner + .card-answer):not(:has(input, table, ol, ul, button.btn-3d, [data-step]))) {
+  margin-bottom: 14px;
+}
+
 /* ---------- the safety point as one callout (inside a card) ----------
    A safety banner may be restyled, never quieted. The label and the answer line it refers to read as ONE
    danger block: a 4px rule down the left edge and a red wash behind both (12%, as before), the label at 16px bold
