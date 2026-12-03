@@ -89,6 +89,7 @@ export function leaveConsultScreen(): void {
   controller?.getEngine().bindSlot(null);
   closeConfirming = false;
   resumeNote = null;
+  landing = null; // the typed question must not outlive the screen it was shown on
 }
 
 /** The consult's disclaimer line (shared with components/onc-drug-consult.ts). */
@@ -153,7 +154,7 @@ function landSearchResult(card: Element): void {
 
 /**
  * The card Home search just landed on, while it is still the card on screen. Holds the question asked
- * (memory only: see services/search-asked.ts). Dropped the moment any other card is shown or the consult is opened again.
+ * (memory only: see services/search-asked.ts). Dropped the moment any other card is shown, the consult screen is left, or the consult is opened again.
  */
 let landing: { nodeId: string; asked: AskedContext } | null = null;
 

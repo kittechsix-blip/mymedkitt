@@ -100,3 +100,10 @@ test('wiring: Home hands the strip the results it already produced; the sheet is
   // the strip is only built beside the active card, and only while it is the landed card
   assert.match(flow, /landing\.nodeId === currentNode\.id\) stackContainer\.appendChild\(buildAskedStrip/);
 });
+
+test('PRIVACY: leaving the consult screen clears the landed question', () => {
+  const flow = readFileSync(new URL('../src/components/consult-flow.ts', import.meta.url), 'utf8');
+  const body = flow.slice(flow.indexOf('export function leaveConsultScreen'));
+  const fn = body.slice(0, body.indexOf('\n}\n'));
+  assert.match(fn, /\blanding = null\b/);
+});
