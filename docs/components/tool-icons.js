@@ -75,6 +75,24 @@ const ICON_MARKUP = {
     'magnet': '<path d="M6 3v9a6 6 0 0 0 12 0V3M6 7.5h4M14 7.5h4M6 3h4v4.5H6zM14 3h4v4.5h-4z"/>',
     'puzzle': '<path d="M10 4.5a2 2 0 0 1 4 0V7h4v3.5h-1.5a2 2 0 0 0 0 4H18V18h-4v-1.5a2 2 0 0 0-4 0V18H6v-4h1.5a2 2 0 0 0 0-4H6V7h4z"/>',
     'generic': '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="1.2"/>',
+    'dot-red': '<circle cx="12" cy="12" r="7" fill="#D93025" stroke="currentColor" stroke-width="1"/>',
+    'dot-blue': '<circle cx="12" cy="12" r="7" fill="#1A73E8" stroke="currentColor" stroke-width="1"/>',
+    'dot-yellow': '<circle cx="12" cy="12" r="7" fill="#F9C400" stroke="currentColor" stroke-width="1"/>',
+    'dot-green': '<circle cx="12" cy="12" r="7" fill="#2E9E2E" stroke="currentColor" stroke-width="1"/>',
+    'dot-purple': '<circle cx="12" cy="12" r="7" fill="#8E44AD" stroke="currentColor" stroke-width="1"/>',
+    'dot-orange': '<circle cx="12" cy="12" r="7" fill="#F57C00" stroke="currentColor" stroke-width="1"/>',
+    'dot-white': '<circle cx="12" cy="12" r="7" fill="#FFFFFF" stroke="currentColor" stroke-width="1"/>',
+    'dot-black': '<circle cx="12" cy="12" r="7" fill="#1A1A1A" stroke="currentColor" stroke-width="1"/>',
+    'dot-brown': '<circle cx="12" cy="12" r="7" fill="#8D5B3A" stroke="currentColor" stroke-width="1"/>',
+    'sq-red': '<rect x="5" y="5" width="14" height="14" rx="2" fill="#D93025" stroke="currentColor" stroke-width="1"/>',
+    'sq-blue': '<rect x="5" y="5" width="14" height="14" rx="2" fill="#1A73E8" stroke="currentColor" stroke-width="1"/>',
+    'sq-yellow': '<rect x="5" y="5" width="14" height="14" rx="2" fill="#F9C400" stroke="currentColor" stroke-width="1"/>',
+    'sq-green': '<rect x="5" y="5" width="14" height="14" rx="2" fill="#2E9E2E" stroke="currentColor" stroke-width="1"/>',
+    'sq-purple': '<rect x="5" y="5" width="14" height="14" rx="2" fill="#8E44AD" stroke="currentColor" stroke-width="1"/>',
+    'sq-orange': '<rect x="5" y="5" width="14" height="14" rx="2" fill="#F57C00" stroke="currentColor" stroke-width="1"/>',
+    'sq-white': '<rect x="5" y="5" width="14" height="14" rx="2" fill="#FFFFFF" stroke="currentColor" stroke-width="1"/>',
+    'sq-black': '<rect x="5" y="5" width="14" height="14" rx="2" fill="#1A1A1A" stroke="currentColor" stroke-width="1"/>',
+    'sq-brown': '<rect x="5" y="5" width="14" height="14" rx="2" fill="#8D5B3A" stroke="currentColor" stroke-width="1"/>',
 };
 export const ICON_NAMES = new Set(Object.keys(ICON_MARKUP));
 export const GENERIC_ICON = 'generic';
@@ -95,6 +113,11 @@ export const TOOL_EMOJI_ICON = {
     '\u{1F50A}': 'speaker', '\u{1F5FA}': 'map', '⚙': 'gear', '\u{1F527}': 'gear', '\u{1F6E0}': 'gear',
     '\u{1F9B7}': 'tooth', '\u{1F4AC}': 'chat', '\u{1F691}': 'ambulance', '\u{1F6CF}': 'bed', '\u{1F6CC}': 'bed',
     '\u{1F9F2}': 'magnet', '\u{1F9E9}': 'puzzle',
+    // plain colour dots: the colour is data (blood-draw tube tops, grey zone ...), drawn as a filled dot with an ink edge
+    '\u{1F534}': 'dot-red', '\u{1F535}': 'dot-blue', '\u{1F7E1}': 'dot-yellow', '\u{1F7E2}': 'dot-green', '\u{1F7E3}': 'dot-purple',
+    '\u{1F7E0}': 'dot-orange', '\u26AA': 'dot-white', '\u26AB': 'dot-black', '\u{1F7E4}': 'dot-brown',
+    '\u{1F7E5}': 'sq-red', '\u{1F7E6}': 'sq-blue', '\u{1F7E8}': 'sq-yellow', '\u{1F7E9}': 'sq-green', '\u{1F7EA}': 'sq-purple',
+    '\u{1F7E7}': 'sq-orange', '\u2B1C': 'sq-white', '\u2B1B': 'sq-black', '\u{1F7EB}': 'sq-brown',
 };
 const PROHIBITION_EMOJI = {
     '\u{1F6D1}': 'stop', '⛔': 'noentry', '\u{1F6AB}': 'noentry', '❌': 'noentry',
@@ -103,13 +126,15 @@ const PROHIBITION_EMOJI = {
 // (the consult's Stop page, contraindications, drugs to avoid). Any other tool that borrowed those emoji gets the neutral generic icon.
 const PROHIBITION_LABEL = /^(stop\b|do not|contra|avoid|drugs? avoid|enema ci|pitfalls|no-treat|can.t ac|halt meds|no stress)/i;
 const PROHIBITION_ID = /(^|-)(stop|contra|contraindications|avoid)(-|$)/;
+// Two tools that open a do-not gate under another name: "HyperNa" (Do not give HTS to correct hypernatremia) and "Procainamide" (the WCT procainamide gate).
+const PROHIBITION_GATE_ID = /^(hyperna|proc-gate)$/;
 const stripVS = (s) => s.replace(/[︎️]/g, '').trim();
 /** Which drawn icon a toolbar item gets. Pure: the item's emoji, label and id are only read. */
 export function resolveToolIcon(item) {
     const e = stripVS(item.icon);
     const prohibition = PROHIBITION_EMOJI[e];
     if (prohibition) {
-        return PROHIBITION_LABEL.test(item.label.trim()) || PROHIBITION_ID.test(item.id)
+        return PROHIBITION_LABEL.test(item.label.trim()) || PROHIBITION_ID.test(item.id) || PROHIBITION_GATE_ID.test(item.id)
             ? { name: prohibition, danger: true }
             : { name: GENERIC_ICON, danger: false };
     }
