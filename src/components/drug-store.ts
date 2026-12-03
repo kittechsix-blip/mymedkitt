@@ -2,6 +2,7 @@
 // Searchable alphabetical drug list + detail modal overlay.
 // Drug names in tree body text use [name](#/drug/id) to open the modal.
 
+import { pickIndicationCard } from './dose-match.js';
 import { localAnestheticVolume } from './la-combo-calculators.js';
 import { getAllDrugs, getDrug } from '../services/drug-service.js';
 import type { WeightCalc } from '../data/drug-store.js';
@@ -410,20 +411,20 @@ export function showDrugModal(drugId: string, indicationHint?: string): boolean 
 
   // Auto-scroll to matching indication if hint provided
   if (indicationHint) {
-    const hint = indicationHint.toLowerCase().replace(/-/g, ' ');
     const cards = [...body.querySelectorAll('[data-indication]')];
-    // Whole-word matches win ("stemi" must not land on "acs / nstemi"); substring matching is the fallback.
-    const esc = (w: string) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const words = hint.split(' ').filter(Boolean);
-    const whole = (ind: string) => words.length > 0 && words.every(w => new RegExp(`(^|[^a-z0-9])${esc(w)}([^a-z0-9]|$)`).test(ind));
-    const loose = (ind: string) => ind.includes(hint) || words.every(w => ind.includes(w));
-    const match = cards.find(c => whole(c.getAttribute('data-indication') ?? '')) ?? cards.find(c => loose(c.getAttribute('data-indication') ?? ''));
+    const picked = pickIndicationCard(cards.map(c => c.getAttribute('data-indication') ?? ''), indicationHint);
+    const match = picked ? cards[picked.index] : undefined;
     if (match) {
       // Use setTimeout to ensure modal is fully rendered and laid out before scrolling
       setTimeout(() => {
         (match as HTMLElement).style.outline = '2px solid var(--color-primary)';
         (match as HTMLElement).style.outlineOffset = '4px';
-        match.classList.add('dose-matched');
+        // Only an exact indication (the form Home search passes) is labelled "Matched your search";
+        // a fuzzy or link hint keeps the plain outline and scroll.
+        if (picked!.exact) {
+          match.classList.add('dose-matched');
+          overlayEl?.classList.add('has-match');
+        }
         match.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }, 100);
     }
