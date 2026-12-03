@@ -241,7 +241,7 @@ export const SBOV_NODES: DecisionNode[] = [
     type: 'question',
     module: 4,
     title: 'After Sigmoid Detorsion: Definitive Plan',
-    body: '**Detorsion alone recurs.** Long-term recurrence after successful endoscopic detorsion is 43-75% [9].\n\n**Offer sigmoid colectomy** as early as possible, including during the index admission. Morbidity and mortality figures for non-urgent sigmoid resection are not stated in the sources reviewed [9].\n\n**Do NOT** choose detorsion alone, sigmoidopexy or mesosigmoidoplasty for a fit patient. These carry higher recurrence than colectomy; their recurrence figures are not given here [9].\n\n**Endoscopic fixation** is for prohibitive operative risk only (weak, 2C) [9].',
+    body: '**Detorsion alone recurs.** Long-term recurrence after successful endoscopic detorsion is 43-75% [9].\n\n**Offer sigmoid colectomy** as early as possible, including during the index admission. Morbidity and mortality figures for non-urgent sigmoid resection are not stated in the sources reviewed [9].\n\n**Do NOT** choose detorsion alone, sigmoidoplasty or mesosigmoidoplasty for a fit patient. These carry higher recurrence than colectomy; their recurrence figures are not given here [9].\n\n**Endoscopic fixation** is for prohibitive operative risk only (weak, 2C) [9].',
     citation: [9],
     options: [
       { label: 'Fit for sigmoid colectomy', description: 'Detorsion succeeded, not megacolon', next: 'bowel-obstruction-volvulus-sigmoid-colectomy', urgency: 'routine' },
