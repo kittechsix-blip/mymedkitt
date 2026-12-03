@@ -188,7 +188,7 @@ export function showDrugModal(drugId: string, indicationHint?: string): boolean 
 
   // Overlay
   overlayEl = document.createElement('div');
-  overlayEl.className = 'modal-overlay info-modal-overlay active';
+  overlayEl.className = 'modal-overlay info-modal-overlay drug-window active';
   overlayEl.addEventListener('click', (e) => {
     if (e.target === overlayEl) destroyOverlay();
   });
@@ -423,6 +423,7 @@ export function showDrugModal(drugId: string, indicationHint?: string): boolean 
       setTimeout(() => {
         (match as HTMLElement).style.outline = '2px solid var(--color-primary)';
         (match as HTMLElement).style.outlineOffset = '4px';
+        match.classList.add('dose-matched');
         match.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }, 100);
     }

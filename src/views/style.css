@@ -7806,3 +7806,111 @@ body:has(.specialty-view__header) .app-header { display: none; }
   background: rgba(178, 34, 34, 0.12);
 }
 .decision-card .safety-banner--warning + .card-answer { background: rgba(255, 165, 2, 0.12); border-left-color: #E67E00; }
+
+/* ===================================================================
+   DRUG WINDOW — a dose you can read from the doorway (t19)
+   Structure only: the dose field is set larger as a WHOLE field, the indication
+   is its label. No text inside a dose string is split, wrapped or bolded.
+   =================================================================== */
+
+.drug-window .modal-header { align-items: flex-start; padding: 18px 20px 14px; }
+.drug-window .modal-header h3 {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  line-height: 32px;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+}
+.drug-window .info-modal-subtitle { font-size: 14px; line-height: 20px; margin-top: 4px; }
+
+/* route: a quiet line, not a pill */
+.drug-window .drug-route-badge {
+  display: block;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+.drug-window .info-page-section-heading { font-weight: 700; }
+
+/* dose rows: indication = label, dose = value, banded by hairlines */
+.drug-window .info-page-drug-card {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--color-border);
+  padding: 16px 0;
+  margin-bottom: 0;
+}
+.drug-window .info-page-drug-card:last-of-type { border-bottom: 0; }
+.drug-window .info-page-drug-name {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  margin-bottom: 6px;
+}
+.drug-window .info-page-drug-regimen {
+  font-size: 18px;
+  line-height: 27px;
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}
+
+/* the indication the search matched: umber wash + label (label is CSS content, not DOM text) */
+.drug-window .info-page-drug-card.dose-matched {
+  outline: none !important;
+  margin: 4px -12px;
+  padding: 14px 12px 16px;
+  background: color-mix(in srgb, var(--color-umber) 7%, #fff);
+  border: 1px solid color-mix(in srgb, var(--color-umber) 30%, #fff);
+  border-radius: var(--radius-md);
+}
+.drug-window .info-page-drug-card.dose-matched::before {
+  content: 'Matched your search';
+  display: block;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 4px;
+}
+.drug-window .info-page-drug-card.dose-matched .info-page-drug-name { color: var(--color-text-primary); }
+
+/* pin: an outlined umber action */
+.drug-window .dose-pin-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 0 16px;
+  background: none;
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  font-weight: 600;
+}
+.drug-window .dose-pin-btn:disabled {
+  background: none;
+  color: var(--color-text-secondary);
+  border-color: var(--color-border);
+  opacity: 1;
+}
+
+/* contraindications and cautions: dark danger ink (#8B1A1A, 8.2:1 on white, 7.6:1 on the wash).
+   The old cautions orange (#ffa502) was about 2:1 on white. Contraindications also carry a wash and a 1px edge. */
+.drug-window .drug-section-danger,
+.drug-window .drug-section-warning { padding: 4px 12px; border-radius: var(--radius-sm); }
+.drug-window .drug-section-danger {
+  background: var(--color-danger-bg);
+  border: 1px solid var(--color-danger);
+}
+.drug-window .drug-section-danger .info-page-text,
+.drug-window .drug-section-warning .info-page-text { color: #8B1A1A; }
+.drug-window .drug-section-warning { border: 1px solid #E7D6C4; }
+.drug-window .info-page-section:has(.drug-section-danger) > .info-page-section-heading { color: var(--color-danger); }
