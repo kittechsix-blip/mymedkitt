@@ -15,3 +15,10 @@ test('a run after prose is found; a stray 1 inside a short run restarts', () => 
   assert.deepEqual(stepRunIndexes([null, 1, 2, 3, 4]), [[1, 2, 3, 4]]);
   assert.deepEqual(stepRunIndexes([1, 2, 1, 2, 3]), [[2, 3, 4]]);
 });
+test('1,2,3,text,4,5 (steps split by sub-lines) is not drawn as a 3-step list', () =>
+  assert.deepEqual(stepRunIndexes([1, 2, 3, null, null, 4, 5]), []));
+test('1,2,3 then prose with no step 4 is drawn', () => assert.deepEqual(stepRunIndexes([1, 2, 3, null, null]), [[0, 1, 2]]));
+test('a bold-led step 4 after 1,2,3 keeps the list plain', () =>
+  assert.deepEqual(stepRunIndexes([1, 2, 3, null], [1, 2, 3, 4]), []));
+test('a later list starting at 1 does not cancel an earlier one', () =>
+  assert.deepEqual(stepRunIndexes([1, 2, 3, null, 1, 2, 4]), [[0, 1, 2]]));

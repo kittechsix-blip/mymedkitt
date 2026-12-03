@@ -3,8 +3,10 @@
 const STEP_LEAD = /^(\s*)(\d{1,2})\.(?=\s)/;
 
 /** Given each paragraph's leading step number (null = none), return runs of indexes that are 1,2,3... (length >= 3).
- *  A paragraph leading with 1 restarts a run. */
-export function stepRunIndexes(leads: (number | null)[]): number[][] {
+ *  A paragraph leading with 1 restarts a run. `loose` is each paragraph's number read from its text (also when it starts
+ *  bold, e.g. "**4. X**"); a run whose list carries on later (the next number appears before the next "1.") is dropped,
+ *  so a list split by sub-lines is never drawn as a shorter list. */
+export function stepRunIndexes(leads: (number | null)[], loose: (number | null)[] = leads): number[][] {
   const runs: number[][] = [];
   let run: number[] = [];
   const flush = (): void => { if (run.length >= 3) runs.push(run); run = []; };
@@ -13,7 +15,19 @@ export function stepRunIndexes(leads: (number | null)[]): number[][] {
     else { flush(); if (n === 1) run = [i]; }
   });
   flush();
-  return runs;
+  return runs.filter((r) => {
+    for (let j = r[r.length - 1] + 1; j < loose.length; j++) {
+      if (loose[j] === 1) break;
+      if (loose[j] === r.length + 1) return false;
+    }
+    return true;
+  });
+}
+
+const LOOSE_LEAD = /^\s*(?:\*\*)?\s*(\d{1,2})\.\s/;
+function looseLeadOf(p: HTMLElement): number | null {
+  const m = LOOSE_LEAD.exec(p.textContent ?? '');
+  return m ? +m[1] : null;
 }
 
 function leadOf(p: HTMLElement): number | null {
@@ -25,7 +39,7 @@ function leadOf(p: HTMLElement): number | null {
 
 /** Draw runs of "1." "2." "3." paragraphs as a numbered rail. textContent of each paragraph is unchanged. */
 export function markStepRuns(paragraphs: HTMLElement[]): void {
-  for (const run of stepRunIndexes(paragraphs.map(leadOf))) {
+  for (const run of stepRunIndexes(paragraphs.map(leadOf), paragraphs.map(looseLeadOf))) {
     run.forEach((idx, k) => {
       const p = paragraphs[idx];
       const t = p.firstChild as Text;

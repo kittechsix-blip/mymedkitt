@@ -7932,6 +7932,8 @@ body:has(.specialty-view__header) .app-header { display: none; }
 .decision-card--answer-first > .card-answer--long { font-size: 20px; line-height: 1.45; }
 .decision-card--answer-first > .decision-card__body.card-answer p { margin-bottom: 12px; }
 .decision-card--answer-first > .decision-card__body.card-answer p:last-child { margin-bottom: 0; }
+.decision-card--answer-first > .decision-card__body.card-answer p[data-step] { margin-bottom: 26px; }
+.decision-card--answer-first > .decision-card__body.card-answer p[data-step-last] { margin-bottom: 14px; }
 .decision-card--answer-first > .safety-banner { margin-bottom: 16px; }
 .decision-card--answer-first > .card-accordion { margin-top: 4px; }
 
