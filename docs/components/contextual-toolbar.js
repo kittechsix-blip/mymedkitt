@@ -15,6 +15,10 @@ let toolsSheetEl = null;
 let infographicEl = null;
 /** The reference page open over the consult (set by info-page's open/close events), or null. */
 let openInfoId = null;
+/** The consult id whose infographic is open, or null. */
+let openInfographicTarget = null;
+/** The key last lit for a tool page, so the rail only scrolls when the lit key changes. */
+let lastLitPage = null;
 /** Rail items that live in the Tools drawer: a page opened from there lights the Tools key. */
 let drawerPageKeys = new Set();
 /** How many items render inline before overflowing into the Tools drawer (when opted in). */
@@ -118,7 +122,7 @@ function setKeyActive(btn, on) {
 function syncToolPageKey() {
     if (!toolbarEl)
         return;
-    const page = currentToolPage(openInfoId, infographicEl !== null, window.location.hash);
+    const page = currentToolPage(openInfoId, openInfographicTarget, window.location.hash);
     const keys = Array.from(toolbarEl.querySelectorAll(':scope > button.contextual-toolbar__item'));
     let lit = null;
     if (page) {
@@ -129,15 +133,16 @@ function syncToolPageKey() {
     for (const k of keys) {
         setKeyActive(k, lit ? k === lit : k.getAttribute('data-jump-active') === '1');
     }
-    if (lit) {
-        // bring it into view inside the rail only (never scrolls the page)
+    if (lit && page !== lastLitPage) {
+        // bring it into view inside the rail only (never scrolls the page); clear the 32px right-edge fade
         const box = toolbarEl.getBoundingClientRect();
         const r = lit.getBoundingClientRect();
-        if (r.left < box.left)
-            toolbarEl.scrollLeft -= box.left - r.left + 8;
-        else if (r.right > box.right)
-            toolbarEl.scrollLeft += r.right - box.right + 8;
+        if (r.left < box.left + 8)
+            toolbarEl.scrollLeft -= box.left + 8 - r.left;
+        else if (r.right > box.right - 40)
+            toolbarEl.scrollLeft += r.right - (box.right - 40);
     }
+    lastLitPage = lit ? page : null;
 }
 window.addEventListener('medkitt-info-open', (e) => { openInfoId = e.detail ?? null; syncToolPageKey(); });
 window.addEventListener('medkitt-info-close', (e) => {
@@ -217,6 +222,7 @@ function closeInfographic() {
     if (infographicEl) {
         infographicEl.remove();
         infographicEl = null;
+        openInfographicTarget = null;
         syncToolPageKey();
     }
 }
@@ -327,6 +333,7 @@ function openInfographicOverlay(consultId) {
     // (FlowRider 2026-07-28).
     window.addEventListener('hashchange', closeInfographic);
     infographicEl = overlay;
+    openInfographicTarget = consultId;
     syncToolPageKey();
     infographicEscHandler = (e) => {
         if (e.key === 'Escape')

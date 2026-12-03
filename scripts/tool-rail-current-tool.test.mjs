@@ -175,17 +175,54 @@ for (const view of VIEWS) {
   });
 }
 
-test('a key scrolled off the end of the rail is brought into view, page not scrolled', async () => {
+test('hop-killers: Visual and RSI Card are different infographic keys', async () => {
+  const { ctx, page, errors } = await open(VIEWS[1], 'hop-killers');
+  await rail(page, 'RSI Card').click();
+  await page.waitForSelector('.infographic-overlay');
+  assert.deepEqual(await lit(page), ['RSI Card|true|true']);
+  await page.keyboard.press('Escape');
+  assert.deepEqual(await lit(page), []);
+  await rail(page, 'Visual').click();
+  await page.waitForSelector('.infographic-overlay');
+  assert.deepEqual(await lit(page), ['Visual|true|true']);
+  await page.keyboard.press('Escape');
+  assert.deepEqual(await lit(page), []);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('dvt: a calculator opened from the Tools drawer lights the Tools key', async () => {
+  const { ctx, page, errors } = await open(VIEWS[0], 'dvt');
+  assert.equal(await page.locator('[data-tools-drawer]').count(), 1, 'fixture: dvt has a Tools drawer');
+  await page.locator('[data-tools-drawer]').click();
+  await page.locator('.toolbar-tools-item', { hasText: 'Wells' }).click();
+  await page.waitForTimeout(400);
+  assert.deepEqual(await lit(page), ['Tools ▾|true|true']);
+  await page.goBack();
+  await page.waitForTimeout(500);
+  assert.deepEqual(await lit(page), []);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('a key that starts off-screen is brought into view (clear of the fade), once; the page does not scroll', async () => {
   const { ctx, page } = await open(VIEWS[0], 'oncological-emergencies');
-  const last = await page.evaluate(() => Array.from(document.querySelectorAll('.contextual-toolbar > button')).map(b => b.textContent.trim()));
-  const target = last.includes('Chemo Ref') ? 'Chemo Ref' : null;
-  assert.ok(target, 'fixture: Chemo Ref key exists');
+  const geo = () => page.evaluate(() => {
+    const t = document.querySelector('.contextual-toolbar'), tb = t.getBoundingClientRect();
+    const keys = Array.from(t.querySelectorAll('[data-tool-page^="info:"]'));
+    const k = keys[keys.length - 1], b = k.getBoundingClientRect();
+    return { page: k.getAttribute('data-tool-page'), left: b.left, right: b.right, boxL: tb.left, boxR: tb.right, sl: t.scrollLeft, y: scrollY };
+  });
+  const g0 = await geo();
+  assert.ok(g0.right > g0.boxR, 'fixture: the last overlay key starts off-screen');
+  const id = g0.page.slice(5);
+  await page.evaluate(i => window.dispatchEvent(new CustomEvent('medkitt-info-open', { detail: i })), id);
+  const g1 = await geo();
+  assert.ok(g1.left >= g1.boxL && g1.right <= g1.boxR - 32, 'in view and clear of the 32px fade');
+  assert.equal(g1.y, g0.y);
+  // the user scrolls the rail back while the page is open: a later sync must not snap it
   await page.evaluate(() => { document.querySelector('.contextual-toolbar').scrollLeft = 0; });
-  const y0 = await page.evaluate(() => scrollY);
-  await page.evaluate(() => window.dispatchEvent(new CustomEvent('medkitt-info-open', { detail: 'chemo-regimens' })));
-  const r = await page.evaluate(() => { const t = document.querySelector('.contextual-toolbar'), b = t.querySelector('[data-tool-page="info:chemo-regimens"]').getBoundingClientRect(), tb = t.getBoundingClientRect(); return { lit: t.querySelector('[data-tool-page="info:chemo-regimens"]').getAttribute('aria-current'), inside: b.left >= tb.left - 1 && b.right <= tb.right + 1, y: scrollY }; });
-  assert.equal(r.lit, 'true');
-  assert.ok(r.inside, 'key inside the rail viewport');
-  assert.equal(r.y, y0);
+  await page.evaluate(() => window.dispatchEvent(new Event('hashchange')));
+  assert.equal((await geo()).sl, 0, 'no snap-back');
   await ctx.close();
 });

@@ -6,11 +6,11 @@ export function isToolForCard(item: Pick<ToolbarItem, 'action' | 'target'>, node
   return item.action === 'jump' && !!nodeId && item.target === nodeId;
 }
 
-/** What a tool page is, as one comparable string: 'info:<page>', 'calculator:<id>', 'infographic'. */
+/** What a tool page is, as one comparable string: 'info:<page>', 'calculator:<id>', 'infographic:<id>'. */
 export function toolPageKey(item: Pick<ToolbarItem, 'action' | 'target'>): string | null {
   if (item.action === 'overlay' && item.target) return `info:${item.target}`;
   if (item.action === 'calculator' && item.target) return `calculator:${item.target}`;
-  if (item.action === 'infographic' && item.target) return 'infographic';
+  if (item.action === 'infographic' && item.target) return `infographic:${item.target}`;
   return null;
 }
 
@@ -21,9 +21,9 @@ export function calculatorIdFromHash(hash: string): string | null {
 }
 
 /** The page that is open over the consult now. The topmost wins: reference page, then infographic, then calculator. */
-export function currentToolPage(infoId: string | null, infographicOpen: boolean, hash: string): string | null {
+export function currentToolPage(infoId: string | null, infographicTarget: string | null, hash: string): string | null {
   if (infoId) return `info:${infoId}`;
-  if (infographicOpen) return 'infographic';
+  if (infographicTarget) return `infographic:${infographicTarget}`;
   const calc = calculatorIdFromHash(hash);
   return calc ? `calculator:${calc}` : null;
 }
