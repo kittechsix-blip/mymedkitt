@@ -18664,7 +18664,7 @@ const MG_SUMMARY = {
         },
         {
             heading: 'Crisis Definition',
-            body: '**Myasthenic crisis** = respiratory failure requiring mechanical ventilation\n\n**Red flags:**\n• FVC <15-20 mL/kg\n• NIF weaker than -20 to -25 cmH₂O\n• Staccato speech (gasping between words)\n• Severe bulbar weakness',
+            body: '**Myasthenic crisis** = respiratory failure requiring mechanical ventilation\n\n**Red flags:**\n• FVC 20 mL/kg or less = intubation threshold\n• NIF weaker than -40 cmH₂O = high risk, ICU\n• Staccato speech (gasping between words)\n• Severe bulbar weakness',
         },
         {
             heading: 'Key Treatments',
@@ -18725,15 +18725,15 @@ const MG_FVC_NIF = {
         },
         {
             heading: 'FVC (Forced Vital Capacity)',
-            body: '**Normal:** >60 mL/kg\n\n**Concerning:** 25-30 mL/kg\n\n**Critical (intubate):** <15-20 mL/kg or <1 L in average adult\n\n**Measure:** Every 2-4 hours in worsening patients',
+            body: '**Normal:** >60 mL/kg\n\n**Concerning:** 25-30 mL/kg\n\n**Critical (intubate):** 20 mL/kg or less (or <1 L in average adult) (EAN/PNS 2023)\n\n**Measure:** Every 2-4 hours in worsening patients',
         },
         {
             heading: 'NIF (Negative Inspiratory Force)',
-            body: '**Normal:** Stronger than -60 cmH₂O\n\n**Concerning:** -30 to -40 cmH₂O\n\n**Critical (intubate):** Weaker than -20 to -25 cmH₂O\n\n**Note:** NIF is effort-dependent — coach patient to give maximal effort',
+            body: '**Normal:** Stronger than -60 cmH₂O\n\n**High risk (ICU):** Weaker than -40 cmH₂O (EAN/PNS 2023; Lawn 2001 used -30)\n\n**Intubation:** decided by FVC, blood gas and airway protection, not NIF alone\n\n**Note:** NIF is effort-dependent — coach patient to give maximal effort',
         },
         {
-            heading: '20/30/40 Rule',
-            body: 'Consider intubation when:\n• FVC <20 mL/kg\n• NIF weaker than -30 cmH₂O\n• FVC decline >30% from baseline\n\n**Do NOT wait for hypoxia or hypercapnia** — these are late findings.',
+            heading: 'Intubation Tiers',
+            body: '**Intubation threshold (any one):**\n• FVC 20 mL/kg or less\n• FVC fall of 50% or more in under 24 h\n• Hypoxemia or hypercapnia\n• Cannot protect the airway\n\n**High risk, ICU (any one):**\n• NIF weaker than -40 cmH₂O (Lawn 2001 used -30)\n• MEP below 40 cmH₂O\n• FVC fall of more than 30% from baseline\n\n[Intubation Decision Tool](#/calculator/nm-intubation)\n\n**Do NOT wait for hypoxia or hypercapnia** — these are late findings.',
         },
         {
             heading: 'Trending Matters',
@@ -18742,6 +18742,8 @@ const MG_FVC_NIF = {
     ],
     citations: [
         { num: 1, text: 'Wendell LC, Levine JM. Myasthenic Crisis. Neurohospitalist. 2011;1(1):16-22.' },
+        { num: 2, text: 'van Doorn PA, Van den Bergh PYK, Hadden RDM, et al. European Academy of Neurology/Peripheral Nerve Society Guideline on diagnosis and treatment of Guillain-Barre syndrome. Eur J Neurol. 2023;30(12):3646-3674. doi:10.1111/ene.16073. PMID: 37814552.' },
+        { num: 3, text: 'Lawn ND, Fletcher DD, Henderson RD, Wolter TD, Wijdicks EFM. Anticipating mechanical ventilation in Guillain-Barre syndrome. Arch Neurol. 2001;58(6):893-898. doi:10.1001/archneur.58.6.893. PMID: 11405803.' },
     ],
 };
 const MG_CRISIS = {

@@ -3,7 +3,7 @@
 // 9 modules: Recognition → Myasthenic Crisis → Cholinergic Crisis → Diagnostics → Drug Triggers → Acute Treatment → Airway → Thymectomy → Disposition
 // 27 nodes total.
 export const MYASTHENIA_GRAVIS_CRITICAL_ACTIONS = [
-    { text: 'FVC <15-20 mL/kg or NIF weaker than -20 to -25 → intubate', nodeId: 'mg-airway' },
+    { text: 'FVC 20 mL/kg or less, hypoxemia/hypercapnia or cannot protect airway → intubate (NIF weaker than -40 cmH2O = ICU, high risk)', nodeId: 'mg-airway' },
     { text: 'STOP all anticholinesterase if uncertain myasthenic vs cholinergic crisis', nodeId: 'mg-uncertain-crisis' },
     { text: 'Atropine 0.5-1 mg IV for cholinergic crisis (SLUDGE/BBB symptoms)', nodeId: 'mg-cholinergic-treatment' },
     { text: 'IVIG or plasmapheresis for crisis - start immediately, do NOT delay', nodeId: 'mg-ivig-plex' },
@@ -22,7 +22,7 @@ export const MYASTHENIA_GRAVIS_NODES = [
         module: 1,
         title: 'Myasthenia Gravis',
         body: '[MG Quick Reference](#/info/mg-summary) — recognition, crisis management, and treatment pathway.\n\n**Myasthenia gravis (MG)** is an autoimmune disorder affecting the neuromuscular junction, caused by antibodies against acetylcholine receptors (AChR) or related proteins.\n\n**Hallmark feature:** Fatigable weakness — worse with use, better with rest.\n\n**Key patterns:**\n• Ocular symptoms (ptosis, diplopia) present in **85% at onset**\n• Bulbar involvement: dysarthria, dysphagia, facial weakness\n• Limb weakness: proximal > distal\n• Respiratory muscles can be involved — this is the emergency\n• **Diurnal variation** — symptoms worsen throughout the day\n\n**Critical distinction:** MG weakness fluctuates and improves with rest. GBS weakness is progressive and does not fluctuate.',
-        images: [{ src: 'images/myasthenia-gravis/mg-ptosis-diplopia.jpg', alt: 'Patient with myasthenia gravis showing bilateral ptosis and strabismus attempting to look upward — classic fatigable ocular muscle weakness', caption: 'Myasthenic crisis — bilateral ptosis and diplopia from fatigable ocular muscle weakness. Present in 85% at onset. Respiratory compromise (FVC <20 mL/kg or NIF worse than -30 cmH₂O) defines crisis requiring intubation. (CC BY-SA 3.0, James Heilman MD)' }],
+        images: [{ src: 'images/myasthenia-gravis/mg-ptosis-diplopia.jpg', alt: 'Patient with myasthenia gravis showing bilateral ptosis and strabismus attempting to look upward — classic fatigable ocular muscle weakness', caption: 'Myasthenic crisis — bilateral ptosis and diplopia from fatigable ocular muscle weakness. Present in 85% at onset. Respiratory compromise (FVC 20 mL/kg or less, hypoxemia or hypercapnia, or inability to protect the airway) defines crisis requiring intubation. (CC BY-SA 3.0, James Heilman MD)' }],
         citation: [1, 4],
         next: 'mg-mgfa-class',
         summary: 'Autoimmune NMJ disorder — fatigable weakness (worse with use, better with rest), 85% present with ocular symptoms first',
@@ -43,18 +43,18 @@ export const MYASTHENIA_GRAVIS_NODES = [
         type: 'question',
         module: 1,
         title: 'Is This Crisis?',
-        body: 'Assess for signs of impending or active respiratory failure.\n\n**Red flags for crisis:**\n• Dyspnea at rest or with minimal exertion\n• Orthopnea, inability to lie flat\n• Use of accessory muscles\n• Weak cough, difficulty clearing secretions\n• Staccato speech (gasping between words)\n• Severe bulbar weakness (aspiration risk)\n\n**Objective measures:**\n• FVC <15-20 mL/kg\n• NIF weaker than -20 to -25 cmH2O\n• SpO2 declining despite supplemental O2\n\n[FVC/NIF Monitoring Tool](#/info/mg-fvc-nif) — respiratory parameter tracking.',
-        citation: [2],
+        body: 'Assess for signs of impending or active respiratory failure.\n\n**Red flags for crisis:**\n• Dyspnea at rest or with minimal exertion\n• Orthopnea, inability to lie flat\n• Use of accessory muscles\n• Weak cough, difficulty clearing secretions\n• Staccato speech (gasping between words)\n• Severe bulbar weakness (aspiration risk)\n\n**Objective measures:**\n• FVC 20 mL/kg or less = intubation threshold (EAN/PNS 2023 [9])\n• NIF weaker than -40 cmH2O = high risk, ICU (EAN/PNS 2023 [9]; Lawn 2001 used -30 [10])\n• SpO2 declining despite supplemental O2\n\n[FVC/NIF Monitoring Tool](#/info/mg-fvc-nif) — respiratory parameter tracking.',
+        citation: [2, 9, 10],
         options: [
             {
                 label: 'Respiratory compromise — crisis',
-                description: 'FVC <20 mL/kg, NIF weaker than -25, or respiratory distress',
+                description: 'FVC 20 mL/kg or less, NIF weaker than -40, or respiratory distress',
                 next: 'mg-crisis',
                 urgency: 'critical',
             },
             {
                 label: 'Worsening but stable respiratory status',
-                description: 'Symptomatic but FVC >20 mL/kg, NIF stronger than -25',
+                description: 'Symptomatic but FVC above 20 mL/kg, NIF stronger than -40',
                 next: 'mg-crisis-vs-cholinergic',
                 urgency: 'urgent',
             },
@@ -64,7 +64,7 @@ export const MYASTHENIA_GRAVIS_NODES = [
                 next: 'mg-diagnostics',
             },
         ],
-        summary: 'Assess for crisis: FVC <15-20 mL/kg, NIF weaker than -20 to -25, staccato speech, severe bulbar weakness',
+        summary: 'Assess for crisis: FVC 20 mL/kg or less, NIF weaker than -40, staccato speech, severe bulbar weakness',
         safetyLevel: 'critical',
     },
     // =====================================================================
@@ -340,8 +340,8 @@ export const MYASTHENIA_GRAVIS_NODES = [
         type: 'info',
         module: 7,
         title: 'Airway Management',
-        body: '**Intubation indications (same thresholds as GBS):**\n• FVC <15-20 mL/kg (or <1 L in average adult)\n• NIF weaker than -20 to -25 cmH2O\n• Declining trend despite treatment\n• Severe bulbar dysfunction (aspiration risk)\n• Respiratory distress, accessory muscle use\n\n**⚠️ NEUROMUSCULAR BLOCKER CONSIDERATIONS:**\n\n**Succinylcholine:**\n• Variable response — may be RESISTANT (need higher dose) or SENSITIVE\n• Resistance due to reduced functional AChRs\n• Generally AVOID if possible\n\n**Rocuronium:**\n• MG patients are VERY SENSITIVE\n• Use **1/3 to 1/2 normal dose** (0.3-0.5 mg/kg instead of 0.6-1.2 mg/kg)\n• Prolonged duration of action\n• Sugammadex can reverse\n\n**Preferred approach:**\n• If possible, use topical anesthesia + sedation only (awake intubation)\n• If paralysis needed, low-dose rocuronium with sugammadex available\n\n**BiPAP:**\n• May temporize in mild respiratory failure\n• **AVOID if severe bulbar involvement** — aspiration risk\n• Not a substitute for intubation if criteria met\n\n**Anticipate difficult weaning** — may need prolonged ventilatory support.',
-        citation: [2, 3],
+        body: '**Intubation indications (same thresholds as GBS; EAN/PNS 2023 [9]):**\n• FVC 20 mL/kg or less (or <1 L in average adult)\n• Hypoxemia or hypercapnia, or cannot protect the airway\n• NIF weaker than -40 cmH2O = high risk, ICU level (Lawn 2001 used -30 [10])\n• Declining trend despite treatment\n• Severe bulbar dysfunction (aspiration risk)\n• Respiratory distress, accessory muscle use\n\n[Intubation Decision Tool](#/calculator/nm-intubation) — tiers for GBS, myasthenic crisis and botulism.\n\n**⚠️ NEUROMUSCULAR BLOCKER CONSIDERATIONS:**\n\n**Succinylcholine:**\n• Variable response — may be RESISTANT (need higher dose) or SENSITIVE\n• Resistance due to reduced functional AChRs\n• Generally AVOID if possible\n\n**Rocuronium:**\n• MG patients are VERY SENSITIVE\n• Use **1/3 to 1/2 normal dose** (0.3-0.5 mg/kg instead of 0.6-1.2 mg/kg)\n• Prolonged duration of action\n• Sugammadex can reverse\n\n**Preferred approach:**\n• If possible, use topical anesthesia + sedation only (awake intubation)\n• If paralysis needed, low-dose rocuronium with sugammadex available\n\n**BiPAP:**\n• May temporize in mild respiratory failure\n• **AVOID if severe bulbar involvement** — aspiration risk\n• Not a substitute for intubation if criteria met\n\n**Anticipate difficult weaning** — may need prolonged ventilatory support.',
+        citation: [2, 3, 9, 10],
         treatment: {
             firstLine: {
                 drug: 'Rocuronium (if NMB needed)',
@@ -460,4 +460,6 @@ export const MYASTHENIA_GRAVIS_CITATIONS = [
     { num: 6, text: 'Howard JF Jr, Bril V, Vu T, et al. Safety, efficacy, and tolerability of efgartigimod in patients with generalised myasthenia gravis (ADAPT): a multicentre, randomised, placebo-controlled, phase 3 trial. Lancet Neurol. 2021;20(7):526-536.' },
     { num: 7, text: 'Howard JF Jr, Utsugisawa K, Benatar M, et al. Safety and efficacy of eculizumab in anti-acetylcholine receptor antibody-positive refractory generalised myasthenia gravis (REGAIN): a phase 3, randomised, double-blind, placebo-controlled, multicentre study. Lancet Neurol. 2017;16(12):976-986.' },
     { num: 8, text: 'McNamara LA, Topaz N, Wang X, et al. High Risk for Invasive Meningococcal Disease Among Patients Receiving Eculizumab (Soliris) Despite Receipt of Meningococcal Vaccine. MMWR Morb Mortal Wkly Rep. 2017;66(27):734-737.' },
+    { num: 9, text: 'van Doorn PA, Van den Bergh PYK, Hadden RDM, et al. European Academy of Neurology/Peripheral Nerve Society Guideline on diagnosis and treatment of Guillain-Barre syndrome. Eur J Neurol. 2023;30(12):3646-3674. doi:10.1111/ene.16073. PMID: 37814552.' },
+    { num: 10, text: 'Lawn ND, Fletcher DD, Henderson RD, Wolter TD, Wijdicks EFM. Anticipating mechanical ventilation in Guillain-Barre syndrome. Arch Neurol. 2001;58(6):893-898. doi:10.1001/archneur.58.6.893. PMID: 11405803.' },
 ];

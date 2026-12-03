@@ -13328,25 +13328,29 @@ const MG_FVC_NIF_CALCULATOR = {
         { name: 'nif', label: 'NIF (MIP)', type: 'number', points: 0, unit: 'cmH2O' },
     ],
     results: [],
-    thresholdNote: 'Same 20/30/40 rule as GBS. Trend is critical.',
-    citations: ['Seneviratne J, et al. Noninvasive ventilation in myasthenic crisis. Arch Neurol. 2008;65(1):54-58.'],
+    thresholdNote: 'Intubation threshold: FVC 20 mL/kg or less. High risk, ICU: NIF weaker than -40 cmH2O (EAN/PNS 2023; Lawn 2001 used -30), or FVC 21 to 25 mL/kg. Trend is critical. See the Intubate? Neuromuscular Respiratory Failure tool for the full tiers.',
+    citations: [
+        'Seneviratne J, et al. Noninvasive ventilation in myasthenic crisis. Arch Neurol. 2008;65(1):54-58.',
+        'van Doorn PA, Van den Bergh PYK, Hadden RDM, et al. European Academy of Neurology/Peripheral Nerve Society Guideline on diagnosis and treatment of Guillain-Barre syndrome. Eur J Neurol. 2023;30(12):3646-3674. doi:10.1111/ene.16073. PMID: 37814552.',
+        'Lawn ND, Fletcher DD, Henderson RD, Wolter TD, Wijdicks EFM. Anticipating mechanical ventilation in Guillain-Barre syndrome. Arch Neurol. 2001;58(6):893-898. doi:10.1001/archneur.58.6.893. PMID: 11405803.',
+    ],
     computeResult: (values) => {
         const fvc = values['fvc'] || 60;
         const nif = Math.abs(values['nif'] || 60);
         let risk = 'Low';
         let color = '--color-primary';
-        if (fvc < 20 || nif < 30) {
-            risk = 'INTUBATE';
+        if (fvc <= 20) {
+            risk = 'INTUBATION THRESHOLD';
             color = '--color-danger';
         }
-        else if (fvc < 25 || nif < 40) {
-            risk = 'High - Prepare';
+        else if (fvc <= 25 || nif < 40) {
+            risk = 'HIGH RISK - ICU';
             color = '--color-warning';
         }
         return {
             value: risk,
             label: 'Respiratory Status',
-            description: `**FVC:** ${fvc} mL/kg\n**NIF:** -${nif} cmH2O\n\n**Intubation Triggers:**\n- FVC < 20 mL/kg\n- NIF < -30 cmH2O\n- Rapid decline\n- Inability to clear secretions\n\n**BiPAP may bridge** but do not delay intubation if declining.\n\n**Monitor q2-4h in ICU.**`,
+            description: `**FVC:** ${fvc} mL/kg\n**NIF:** -${nif} cmH2O\n\n**Intubation Threshold:**\n- FVC 20 mL/kg or less\n- Hypoxemia or hypercapnia\n- Inability to clear secretions or protect airway\n- FVC fall of 50% or more in under 24 h\n\n**High Risk, ICU:**\n- NIF weaker than -40 cmH2O\n- FVC fall of more than 30%\n- Rapid decline\n\n**BiPAP may bridge** but do not delay intubation if declining.\n\n**Monitor q2-4h in ICU.**`,
             colorVar: color,
         };
     },

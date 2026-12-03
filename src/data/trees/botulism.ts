@@ -277,11 +277,11 @@ export const BOTULISM_NODES: DecisionNode[] = [
     type: 'info',
     module: 5,
     title: 'Supportive Care - Airway Management',
-    body: '**AIRWAY IS THE PRIORITY**\n\n**Respiratory failure is the primary cause of death in botulism.**\n\n**Early intubation criteria:**\n- Bulbar symptoms with aspiration risk\n- FVC declining or <12-15 mL/kg\n- Hypoxia, hypercapnia\n- Weak cough, inability to clear secretions\n- Progressive weakness despite antitoxin\n\n**Anticipate prolonged ventilation:**\n- Weeks to months until nerve terminals regenerate\n- Early tracheostomy consideration (day 7-14 if no improvement)\n- Lung-protective ventilation strategies\n\n**Serial monitoring:**\n- FVC every 4 hours (minimum)\n- Single breath count (<20 concerning, <10 critical)\n- Cough strength, secretion management\n- Oxygen saturation (continuous)\n\n**Nutrition:**\n- NG tube for feeding (gastroparesis common)\n- Aspiration precautions\n- Adequate calories for recovery',
-    citation: [1, 2],
+    body: '**AIRWAY IS THE PRIORITY**\n\n**Respiratory failure is the primary cause of death in botulism.**\n\n**Early intubation criteria:**\n- Bulbar symptoms with aspiration risk\n- FVC declining or 20 mL/kg or less (CDC 2021 borrows GBS/MG values; no botulism-specific threshold [6])\n- Hypoxia, hypercapnia\n- Weak cough, inability to clear secretions\n- Progressive weakness despite antitoxin\n\n**Anticipate prolonged ventilation:**\n- Weeks to months until nerve terminals regenerate\n- Early tracheostomy consideration (day 7-14 if no improvement)\n- Lung-protective ventilation strategies\n\n**Serial monitoring:**\n- FVC every 4 hours (minimum)\n- Single breath count (<20 concerning, <10 critical)\n- Cough strength, secretion management\n- Oxygen saturation (continuous)\n\n[Intubation Decision Tool](#/calculator/nm-intubation) — tiers for GBS, myasthenic crisis and botulism.\n\n**Nutrition:**\n- NG tube for feeding (gastroparesis common)\n- Aspiration precautions\n- Adequate calories for recovery',
+    citation: [1, 2, 6],
     next: 'bot-supportive-wound',
 
-    summary: 'Airway is priority — intubate early if FVC <12-15 mL/kg; anticipate weeks of ventilation until nerve regeneration',
+    summary: 'Airway is priority — intubate early if FVC 20 mL/kg or less; anticipate weeks of ventilation until nerve regeneration',
     safetyLevel: 'critical',
   },
 
@@ -366,11 +366,11 @@ export const BOTULISM_NODES: DecisionNode[] = [
     type: 'info',
     module: 7,
     title: 'Monitoring Parameters',
-    body: '**Respiratory monitoring:**\n- FVC every 4 hours (more frequently if declining)\n- NIF (negative inspiratory force)\n- Single breath count\n- Cough strength assessment\n- Continuous pulse oximetry\n- ABG if clinical concern\n\n**Intubation thresholds:**\n- FVC <12-15 mL/kg\n- NIF weaker than -30 cmH2O\n- Any bulbar symptoms with aspiration risk\n- Rapid decline in respiratory parameters\n- Hypoxia or hypercapnia\n\n**Neurological monitoring:**\n- Serial cranial nerve exams\n- Motor strength assessment\n- Document progression/plateau/improvement\n\n**Autonomic monitoring:**\n- Continuous telemetry\n- Blood pressure (may have lability)\n- Bowel function (ileus common)\n- Urinary output (retention)\n\n**Lab monitoring:**\n- BMP (electrolytes with prolonged ICU stay)\n- Daily labs as clinically indicated\n- No specific "botulism labs" to follow',
-    citation: [1, 2],
+    body: '**Respiratory monitoring:**\n- FVC every 4 hours (more frequently if declining)\n- NIF (negative inspiratory force)\n- Single breath count\n- Cough strength assessment\n- Continuous pulse oximetry\n- ABG if clinical concern\n\n**Intubation thresholds:**\n- FVC 20 mL/kg or less (CDC 2021 borrows GBS/MG values; no botulism-specific threshold [6])\n- NIF weaker than -40 cmH2O = high risk, ICU level (EAN/PNS 2023 [7]; Lawn 2001 used -30 [8])\n- Any bulbar symptoms with aspiration risk\n- Rapid decline in respiratory parameters\n- Hypoxia or hypercapnia\n\n[Intubation Decision Tool](#/calculator/nm-intubation)\n\n**Neurological monitoring:**\n- Serial cranial nerve exams\n- Motor strength assessment\n- Document progression/plateau/improvement\n\n**Autonomic monitoring:**\n- Continuous telemetry\n- Blood pressure (may have lability)\n- Bowel function (ileus common)\n- Urinary output (retention)\n\n**Lab monitoring:**\n- BMP (electrolytes with prolonged ICU stay)\n- Daily labs as clinically indicated\n- No specific "botulism labs" to follow',
+    citation: [1, 2, 6, 7, 8],
     next: 'bot-prognosis',
 
-    summary: 'FVC q4h (intubate <12-15 mL/kg), continuous SpO2, telemetry for autonomic instability, serial neuro/motor exams',
+    summary: 'FVC q4h (intubate at 20 mL/kg or less), continuous SpO2, telemetry for autonomic instability, serial neuro/motor exams',
   },
 
   // =====================================================================
@@ -434,4 +434,7 @@ export const BOTULISM_CITATIONS: Citation[] = [
   { num: 3, text: 'Arnon SS, Schechter R, Inglesby TV, et al. Botulinum Toxin as a Biological Weapon: Medical and Public Health Management. JAMA. 2001;285(8):1059-1070.' },
   { num: 4, text: 'Khouri JM, Payne JR, Arnon SS. More Clinical Mimics of Infant Botulism. J Pediatr. 2018;193:178-182.' },
   { num: 5, text: 'Chalk CH, Benstead TJ, Pound JD, Keezer MR. Medical Treatment for Botulism. Cochrane Database Syst Rev. 2019;4:CD008123.' },
+  { num: 6, text: 'Rao AK, Sobel J, Chatham-Stephens K, Luquez C. Clinical Guidelines for Diagnosis and Treatment of Botulism, 2021. MMWR Recomm Rep. 2021;70(RR-2):1-30. doi:10.15585/mmwr.rr7002a1. PMID: 33956777.' },
+  { num: 7, text: 'van Doorn PA, Van den Bergh PYK, Hadden RDM, et al. European Academy of Neurology/Peripheral Nerve Society Guideline on diagnosis and treatment of Guillain-Barre syndrome. Eur J Neurol. 2023;30(12):3646-3674. doi:10.1111/ene.16073. PMID: 37814552.' },
+  { num: 8, text: 'Lawn ND, Fletcher DD, Henderson RD, Wolter TD, Wijdicks EFM. Anticipating mechanical ventilation in Guillain-Barre syndrome. Arch Neurol. 2001;58(6):893-898. doi:10.1001/archneur.58.6.893. PMID: 11405803.' },
 ];
