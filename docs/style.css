@@ -6883,7 +6883,6 @@ a,
 /* Shared calculator views: Framed light look with the result as an instrument band. Band colour comes only from the colour the app's own result carries (data-tone, set in calculator.ts); neutral until an input is touched. Specialized custom tools retain their own layouts. */
 .calculator-container--obsidian {
   --o-band: #F6EBDD; --o-band-ink: #141414; --o-band-edge: #D9C3AC; --o-band-sub: #39434B;
-  background: var(--mat, #FAF4EB); color: #141414;
 }
 .calculator-container--obsidian:has(> .calculator-header) { background: #FAF4EB; color: #141414; }
 .calculator-container--obsidian > .btn-text { color: #8A3324; }
@@ -6896,7 +6895,7 @@ a,
 /* ---------- the instrument: band (numeral + label) over a paper readout ---------- */
 .calculator-container--obsidian .calculator-score-display {
   --pad: 18px;
-  max-width: none; margin: 8px 4px 22px; padding: 0 var(--pad) var(--pad); text-align: left; overflow: hidden;
+  max-width: none; margin: 8px 4px 22px; padding: 0 var(--pad) var(--pad); text-align: left; overflow: hidden; overflow-anchor: none;
   background: #FFFFFF; border: 1px solid #E7D6C4; border-left-width: 1px; border-radius: 6px;
   box-shadow: 0 1px 2px rgba(36,16,4,.06), 0 12px 32px -18px rgba(36,16,4,.3); backdrop-filter: none; -webkit-backdrop-filter: none;
 }
@@ -6930,10 +6929,12 @@ a,
 .calculator-container--obsidian .calculator-result-risk a { color: #8A3324; }
 .calculator-container--obsidian .calculator-copy-btn { color: #141414; background: #FFFFFF; border: 1.5px solid #141414; border-radius: 4px; min-height: 44px; font-family: var(--font-sans); font-weight: 600; }
 /* sticky/stuck state keeps working: a compact band */
-.calculator-container--obsidian .calculator-score-display--stuck { padding: 0 12px 0; --pad: 12px; }
-.calculator-container--obsidian .calculator-score-display--stuck .calculator-score-number { font-size: 30px; padding-top: 8px; padding-bottom: 8px; }
+.calculator-container--obsidian .calculator-score-display--stuck { padding: 0 12px; --pad: 12px; background: var(--o-band); display: flex; align-items: baseline; flex-wrap: wrap; gap: 12px; }
+.calculator-container--obsidian .calculator-score-display--stuck .calculator-score-number { font-size: 30px; padding: 8px 0; margin: 0; }
 .calculator-container--obsidian .calculator-score-display--stuck .calculator-result-label,
-.calculator-container--obsidian .calculator-score-display--stuck .calculator-risk-badge,
+.calculator-container--obsidian .calculator-score-display--stuck .calculator-risk-badge { margin: 0; padding: 0; font-size: 16px; border-bottom: 0 !important; }
+.calculator-container--obsidian .calculator-score-display--stuck .calculator-risk-class { font-size: 16px; }
+.calculator-container--obsidian .calculator-score-display--stuck .calculator-risk-level { display: none; }
 .calculator-container--obsidian .calculator-score-display--stuck .calculator-result-risk,
 .calculator-container--obsidian .calculator-score-display--stuck .calculator-mortality,
 .calculator-container--obsidian .calculator-score-display--stuck .calculator-copy-btn { display: none; }
@@ -6952,7 +6953,7 @@ a,
 .calculator-container--obsidian .calculator-select-input:focus, .calculator-container--obsidian .calculator-number-input:focus { border-color: #8A3324; box-shadow: 0 0 0 3px rgba(138,51,36,.2); }
 .calculator-container--obsidian .calculator-toggle-slider { background: #D9C3AC; box-shadow: inset 0 2px 4px rgba(36,16,4,.25); }
 .calculator-container--obsidian .calculator-toggle-input:checked + .calculator-toggle-slider { background: linear-gradient(#9C4430, #6E271A); }
-.calculator-container--obsidian .calculator-toggle-input:focus-visible + .calculator-toggle-slider { outline: 3px solid rgba(138,51,36,.5); }
+.calculator-container--obsidian .calculator-toggle-input:focus-visible + .calculator-toggle-slider { outline: 3px solid #8A3324; outline-offset: 2px; }
 .calculator-container--obsidian .calculator-threshold, .calculator-container--obsidian .calculator-citation-list { color: #39434B; }
 .calculator-container--obsidian .calculator-citations summary { color: #8A3324; }
 .calculator-container--obsidian .carry-caption { color: #5E6A74; }

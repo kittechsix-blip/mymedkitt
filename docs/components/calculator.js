@@ -46233,6 +46233,8 @@ export function splitScoreText(text) {
     const m = text.match(SCORE_NUMERAL);
     if (!m || !m[2])
         return null;
+    if (/\d/.test(m[2]))
+        return { long: true };
     return { num: m[1], unit: m[2] };
 }
 function setScoreNumber(el, text) {

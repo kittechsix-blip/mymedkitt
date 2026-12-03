@@ -23,6 +23,7 @@ test('splitScoreText splits numeral from unit without changing characters', () =
 test('splitScoreText leaves bare numbers, symbols and long text alone', () => {
   assert.equal(splitScoreText('10'), null);
   assert.equal(splitScoreText('--'), null);
+  for (const t of ['1:500', '4 / 4', '0 \u2192 80 mg/day']) assert.deepEqual(splitScoreText(t), { long: true });
   assert.deepEqual(splitScoreText('x'.repeat(20)), { long: true });
 });
 
