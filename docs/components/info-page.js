@@ -3,6 +3,7 @@
 // Data loaded via info-service (Supabase → IndexedDB → hardcoded fallback).
 import { getInfoPage } from '../services/info-service.js';
 import { showDrugModal } from './drug-store.js';
+import { wrapNumericRuns } from './comparison-numbers.js';
 // -------------------------------------------------------------------
 // Body Text with Clickable Footnotes
 // -------------------------------------------------------------------
@@ -222,6 +223,7 @@ function renderComparisonTable(tableData) {
         }
         tbody.appendChild(tr);
     }
+    wrapNumericRuns(tbody);
     table.appendChild(tbody);
     wrap.appendChild(table);
     return wrap;
@@ -418,7 +420,7 @@ export function showInfoModal(pageId, anchorId) {
     const panel = document.createElement('div');
     panel.className = 'modal-content info-modal-panel';
     if (page.sections.some((section) => section.comparisonTable)) {
-        panel.classList.add('info-modal-panel--wide');
+        panel.classList.add('info-modal-panel--wide', 'info-modal-panel--plate');
     }
     // Header
     const header = document.createElement('div');

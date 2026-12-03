@@ -81,6 +81,7 @@ const CORE_ASSETS = [
   './components/burn-tools/tools.js',
   './components/button-3d.js',
   './components/calculator.js',
+  './components/comparison-numbers.js',
   './components/consult-flow.js',
   './components/contextual-toolbar.js',
   './components/critical-actions.js',
