@@ -4,6 +4,7 @@
 import type { TreeConfig } from '../services/tree-service.js';
 import { buildOutline } from '../services/pathway-outline.js';
 import { renderBodyText } from './text-renderer.js';
+import { OVERLAY_CLOSE_FLAG } from '../services/consult-history.js';
 
 let open = false;
 let anchorId: string | null = null;
@@ -156,11 +157,16 @@ function ensureListener(): void {
   if (listening) return;
   listening = true;
   // Back (system gesture or browser button) dispatches a hashchange to dismiss overlays.
-  window.addEventListener('hashchange', () => {
+  window.addEventListener('hashchange', (ev) => {
     if (!open) return;
     const c = document.getElementById('main-content');
-    if (c) closeOutline(c);
-    else forget();
+    // Back gesture: consult-history marks its synthetic hashchange. Close and return to the card.
+    if (c && (ev as unknown as Record<string, unknown>)[OVERLAY_CLOSE_FLAG]) { closeOutline(c); return; }
+    // A real route change: drop the outline without scrolling whatever page the router rendered.
+    forget();
+    document.querySelector('.pathway-outline')?.remove();
+    document.querySelector('.card-stack-container[data-layout]')?.removeAttribute('data-layout');
+    paintSwitch();
   });
 }
 
@@ -191,6 +197,7 @@ export function closeOutline(container: HTMLElement): void {
 /** After renderFlow rebuilt the page: keep the outline if the active card is still the one it was opened on. */
 export function reattachOutline(container: HTMLElement, config: TreeConfig, activeNodeId: string | null): void {
   if (!open) return;
-  if (activeNodeId !== anchorId || !insert(container, config, activeNodeId)) { forget(); return; }
+  if (activeNodeId !== anchorId || !insert(container, config, activeNodeId)) forget();
+  // renderFlow painted the header while the outline was still open: repaint for the state we ended in.
   paintSwitch();
 }

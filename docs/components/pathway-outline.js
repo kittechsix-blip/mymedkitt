@@ -2,6 +2,7 @@
 // Cards is the normal view. Outline lists every node (title + its summary) under the consult's section labels.
 import { buildOutline } from '../services/pathway-outline.js';
 import { renderBodyText } from './text-renderer.js';
+import { OVERLAY_CLOSE_FLAG } from '../services/consult-history.js';
 let open = false;
 let anchorId = null;
 let listening = false;
@@ -151,14 +152,20 @@ function ensureListener() {
         return;
     listening = true;
     // Back (system gesture or browser button) dispatches a hashchange to dismiss overlays.
-    window.addEventListener('hashchange', () => {
+    window.addEventListener('hashchange', (ev) => {
         if (!open)
             return;
         const c = document.getElementById('main-content');
-        if (c)
+        // Back gesture: consult-history marks its synthetic hashchange. Close and return to the card.
+        if (c && ev[OVERLAY_CLOSE_FLAG]) {
             closeOutline(c);
-        else
-            forget();
+            return;
+        }
+        // A real route change: drop the outline without scrolling whatever page the router rendered.
+        forget();
+        document.querySelector('.pathway-outline')?.remove();
+        document.querySelector('.card-stack-container[data-layout]')?.removeAttribute('data-layout');
+        paintSwitch();
     });
 }
 /** Forget the open state without touching the DOM (a different consult or a hard re-render). */
@@ -190,9 +197,8 @@ export function closeOutline(container) {
 export function reattachOutline(container, config, activeNodeId) {
     if (!open)
         return;
-    if (activeNodeId !== anchorId || !insert(container, config, activeNodeId)) {
+    if (activeNodeId !== anchorId || !insert(container, config, activeNodeId))
         forget();
-        return;
-    }
+    // renderFlow painted the header while the outline was still open: repaint for the state we ended in.
     paintSwitch();
 }

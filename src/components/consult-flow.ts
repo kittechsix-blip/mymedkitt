@@ -186,6 +186,7 @@ export async function renderConsultFlow(container: HTMLElement, treeId: string, 
 
 async function openConsultFlow(container: HTMLElement, treeId: string, options?: FlowOptions): Promise<void> {
   const requestedRoute = window.location.hash;
+  forgetOutline(); // a newly opened consult always starts in Cards
   // One-shot: consumed here so a stale value can never redirect a later visit or another consult.
   returnRoute = null;
   jumpBack = [];
@@ -541,6 +542,7 @@ function renderClosedBar(container: HTMLElement): void {
     }
     controller.getEngine().bindSlot(fresh.id);
     setConsultSlot(fresh.id);
+    forgetOutline();
     controller.startConsult(currentTreeId, currentEntryNodeId);
     renderFlow(container);
   });
@@ -711,6 +713,7 @@ function renderConsultSearch(container: HTMLElement): void {
       consultTitle,
       onJumpToNode: (nodeId) => {
         if (!controller) return;
+        forgetOutline();
         trackedJump(nodeId);
         renderFlow(container);
         requestAnimationFrame(() => {
@@ -735,6 +738,7 @@ function rapidOpts(container: HTMLElement): import('./rapid-card.js').RapidCardO
     disclaimer: CONSULT_DISCLAIMER,
     onJumpToNode: (nodeId) => {
       if (!controller) return;
+      forgetOutline();
       controller.jumpToNode(nodeId);
       renderFlow(container);
       requestAnimationFrame(() => {
@@ -839,6 +843,7 @@ function renderResults(
 
     item.addEventListener('click', () => {
       if (!controller) return;
+      forgetOutline();
       trackedJump(node.id);
       searchOpen = false;
       renderFlow(container);
@@ -903,6 +908,7 @@ function renderFlowHeader(container: HTMLElement, categoryId: string): void {
     if (!controller || !currentEntryNodeId) return;
     const hadProgress = controller.getCardStack().length > 0;
     const snapshot = hadProgress ? controller.snapshotSession() : null;
+    forgetOutline();
     controller.reset(currentEntryNodeId);
     renderFlow(container);
     if (snapshot && currentTreeId) offerResetUndo(container, currentTreeId, snapshot);
@@ -1045,7 +1051,7 @@ function offerResetUndo(container: HTMLElement, treeId: string, snapshot: TreeSe
       // The container (#main-content) outlives the consult, so check the route instead.
       if (!controller || currentTreeId !== treeId || window.location.hash !== hashAtReset) return;
       if (controller.getCardStack().length > 0) return; // clinician already moved on
-      if (controller.restoreSnapshot(treeId, snapshot)) renderFlow(container);
+      if (controller.restoreSnapshot(treeId, snapshot)) { forgetOutline(); renderFlow(container); }
     },
   });
 }

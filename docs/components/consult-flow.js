@@ -164,6 +164,7 @@ export async function renderConsultFlow(container, treeId, options) {
 }
 async function openConsultFlow(container, treeId, options) {
     const requestedRoute = window.location.hash;
+    forgetOutline(); // a newly opened consult always starts in Cards
     // One-shot: consumed here so a stale value can never redirect a later visit or another consult.
     returnRoute = null;
     jumpBack = [];
@@ -515,6 +516,7 @@ function renderClosedBar(container) {
         }
         controller.getEngine().bindSlot(fresh.id);
         setConsultSlot(fresh.id);
+        forgetOutline();
         controller.startConsult(currentTreeId, currentEntryNodeId);
         renderFlow(container);
     });
@@ -690,6 +692,7 @@ function renderConsultSearch(container) {
             onJumpToNode: (nodeId) => {
                 if (!controller)
                     return;
+                forgetOutline();
                 trackedJump(nodeId);
                 renderFlow(container);
                 requestAnimationFrame(() => {
@@ -714,6 +717,7 @@ function rapidOpts(container) {
         onJumpToNode: (nodeId) => {
             if (!controller)
                 return;
+            forgetOutline();
             controller.jumpToNode(nodeId);
             renderFlow(container);
             requestAnimationFrame(() => {
@@ -806,6 +810,7 @@ function renderResults(matches, resultsEl, container) {
         item.addEventListener('click', () => {
             if (!controller)
                 return;
+            forgetOutline();
             trackedJump(node.id);
             searchOpen = false;
             renderFlow(container);
@@ -875,6 +880,7 @@ function renderFlowHeader(container, categoryId) {
             return;
         const hadProgress = controller.getCardStack().length > 0;
         const snapshot = hadProgress ? controller.snapshotSession() : null;
+        forgetOutline();
         controller.reset(currentEntryNodeId);
         renderFlow(container);
         if (snapshot && currentTreeId)
@@ -1019,8 +1025,10 @@ function offerResetUndo(container, treeId, snapshot) {
                 return;
             if (controller.getCardStack().length > 0)
                 return; // clinician already moved on
-            if (controller.restoreSnapshot(treeId, snapshot))
+            if (controller.restoreSnapshot(treeId, snapshot)) {
+                forgetOutline();
                 renderFlow(container);
+            }
         },
     });
 }
