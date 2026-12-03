@@ -3127,6 +3127,10 @@ body.critical-actions-open {
   font-weight: 600;
   font-size: 18px;
   line-height: 1.2;
+  /* The column is held at 132px: long drug names or row labels on other
+     comparison tables must wrap inside it, never spill over the next column. */
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 
 .info-page-comparison-cell--stacked {
