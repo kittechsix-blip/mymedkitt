@@ -8,7 +8,7 @@ import type { TreeConfig } from '../services/tree-service.js';
 import { createDecisionCard } from './decision-card.js';
 import { handleInlineLinkClick } from './text-renderer.js';
 import { renderContextualToolbar, removeContextualToolbar } from './contextual-toolbar.js';
-import { getSpecialtyGradient } from './button-3d.js';
+import { createPlateIcon } from './button-3d.js';
 import { createCriticalActionsButton } from './critical-actions.js';
 import { createRapidKey, openRapidCard } from './rapid-card.js';
 import { rapidLive } from '../services/rapid-service.js';
@@ -836,7 +836,6 @@ function renderResults(
 function renderFlowHeader(container: HTMLElement, categoryId: string): void {
   const header = document.createElement('div');
   header.className = 'consult-flow-header';
-  header.style.background = getSpecialtyGradient(categoryId);
 
   // Back button — scroll up or exit
   const backBtn = document.createElement('button');
@@ -907,36 +906,13 @@ function renderFlowHeader(container: HTMLElement, categoryId: string): void {
     showToast(nowPinned ? 'Pinned to Home' : 'Removed from Home');
   });
 
-  // Title
+  // Title: always the full consult name, wrapped on its own row (no truncation, so no tap-to-expand)
   const fullTitle = getConsultTitle(currentTreeId ?? '');
-  const title = document.createElement('button');
-  title.type = 'button';
+  const title = document.createElement('div');
   title.className = 'consult-flow-header__title';
-  title.setAttribute('aria-expanded', 'false');
-  title.setAttribute('aria-controls', 'consult-full-title');
-  title.setAttribute('aria-label', `Show full consult title: ${fullTitle}`);
-  const titleText = document.createElement('span');
-  titleText.className = 'consult-flow-header__title-text';
-  titleText.textContent = fullTitle;
-  const chevron = document.createElement('span');
-  chevron.className = 'consult-flow-header__title-chevron';
-  chevron.textContent = '⌄';
-  chevron.setAttribute('aria-hidden', 'true');
-  title.append(titleText, chevron);
-  const titleDetails = document.createElement('div');
-  titleDetails.id = 'consult-full-title';
-  titleDetails.className = 'consult-flow-header__full-title';
-  titleDetails.hidden = true;
-  titleDetails.textContent = fullTitle;
-  const setTitleExpanded = (expanded: boolean): void => {
-    titleDetails.hidden = !expanded;
-    title.setAttribute('aria-expanded', String(expanded));
-    title.setAttribute('aria-label', `${expanded ? 'Hide' : 'Show'} full consult title: ${fullTitle}`);
-  };
-  title.addEventListener('click', () => setTitleExpanded(titleDetails.hidden === true));
-  title.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') setTitleExpanded(false);
-  });
+  title.setAttribute('role', 'heading');
+  title.setAttribute('aria-level', '1');
+  title.textContent = fullTitle;
 
   // Module progress indicator
   const progress = document.createElement('div');
@@ -958,16 +934,16 @@ function renderFlowHeader(container: HTMLElement, categoryId: string): void {
     const isHubLike = totalModules >= 3;
     const pos = engine.getPathPosition();
     if (isHubLike && currentModule !== null && totalModules > 0) {
-      progress.textContent = `\u00A7${currentModule}/${totalModules}`;
+      progress.textContent = `Section ${currentModule} of ${totalModules}`;
       progress.setAttribute('aria-label', `Section ${currentModule} of ${totalModules}`);
       progress.setAttribute('title', `Section ${currentModule} of ${totalModules}`);
     } else if (pos) {
-      // Prefix with section glyph so users don't read it as a step/screen counter.
-      progress.textContent = `\u00A7${pos.rank}/${pos.total}`;
+      // Worded 'Section N of M' so it is not read as a step/screen counter.
+      progress.textContent = `Section ${pos.rank} of ${pos.total}`;
       progress.setAttribute('aria-label', `Section ${pos.rank} of ${pos.total}`);
       progress.setAttribute('title', `Section ${pos.rank} of ${pos.total}`);
     } else if (currentModule !== null && totalModules > 0) {
-      progress.textContent = `\u00A7${currentModule}/${totalModules}`;
+      progress.textContent = `Section ${currentModule} of ${totalModules}`;
       progress.setAttribute('aria-label', `Section ${currentModule} of ${totalModules}`);
       progress.setAttribute('title', `Section ${currentModule} of ${totalModules}`);
     }
@@ -976,7 +952,7 @@ function renderFlowHeader(container: HTMLElement, categoryId: string): void {
   // Share button
   const shareBtn = document.createElement('button');
   shareBtn.className = 'consult-flow-header__share';
-  shareBtn.textContent = '\u{1F517}';
+  shareBtn.appendChild(createPlateIcon('share'));
   shareBtn.setAttribute('aria-label', 'Share consult link');
   shareBtn.addEventListener('click', () => {
     const treeId = currentTreeId ?? '';
@@ -994,7 +970,7 @@ function renderFlowHeader(container: HTMLElement, categoryId: string): void {
     } else {
       navigator.clipboard.writeText(url).then(() => {
         shareBtn.textContent = '\u2713';
-        setTimeout(() => { shareBtn.textContent = '\u{1F517}'; }, 1500);
+        setTimeout(() => { shareBtn.replaceChildren(createPlateIcon('share')); }, 1500);
       }).catch(() => {});
     }
   });
@@ -1002,21 +978,21 @@ function renderFlowHeader(container: HTMLElement, categoryId: string): void {
   // Home button
   const homeBtn = document.createElement('button');
   homeBtn.className = 'consult-flow-header__home';
-  homeBtn.textContent = '\uD83C\uDFE0';
+  homeBtn.appendChild(createPlateIcon('home'));
   homeBtn.setAttribute('aria-label', 'Home');
   homeBtn.addEventListener('click', () => {
     removeContextualToolbar();
     router.navigate('/');
   });
 
+  // Row 1: back, reset, pin ... share, home. Row 2: full title. Row 3: "Section N of M".
   header.appendChild(backBtn);
   header.appendChild(resetBtn);
   header.appendChild(pinBtn);
-  header.appendChild(title);
-  header.appendChild(progress);
   header.appendChild(shareBtn);
   header.appendChild(homeBtn);
-  header.appendChild(titleDetails);
+  header.appendChild(title);
+  header.appendChild(progress);
   container.appendChild(header);
 }
 

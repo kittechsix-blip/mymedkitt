@@ -2,7 +2,7 @@
 // Hero search bar, recents row, clean category cards, quick actions
 
 import { getAllCategories, getCategoryColors } from '../services/category-service.js';
-import { getSpecialtyGradient, buildSpecialtyGradient } from './button-3d.js';
+import { buildSpecialtyGradient } from './button-3d.js';
 import { router } from '../services/router.js';
 import { isSharedMode, getSharedTreeIds, grantFullAccess } from '../services/shared-mode.js';
 import type { Category } from '../models/types.js';
@@ -1011,14 +1011,7 @@ export function renderDashboard(container: HTMLElement): void {
     card.type = 'button';
     card.setAttribute('aria-label', `${cat.name} - ${cat.decisionTrees.length} consults`);
 
-    // Apply gradient background to the card itself (glass overlay on top)
-    card.style.background = getSpecialtyGradient(cat.id);
-
-    // Apply custom text color if defined (e.g., black text on light cards)
-    const catColors = getCategoryColors()[cat.id];
-    if (catColors?.textColor) {
-      card.style.color = catColors.textColor;
-    }
+    // v4 Framed: plain paper tile; the look comes from CSS (no per-specialty colour)
 
     // Content - just name and count, vertically stacked
     const content = document.createElement('div');

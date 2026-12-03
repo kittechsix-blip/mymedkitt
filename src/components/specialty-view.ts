@@ -1,9 +1,9 @@
 // myMedKitt — Specialty View (replaces category-view.ts)
 // Header in specialty color, 3D consult buttons, specialty-aware order.
 
-import { getAllCategories, getCategoryColors } from '../services/category-service.js';
+import { getAllCategories } from '../services/category-service.js';
 import { isSharedMode, getSharedTreeIds } from '../services/shared-mode.js';
-import { create3DButton, getSpecialtyGradient } from './button-3d.js';
+import { create3DButton, createPlateIcon } from './button-3d.js';
 import { router } from '../services/router.js';
 
 const PINNED_TREE_ORDER: Record<string, string[]> = {
@@ -39,16 +39,9 @@ export function renderSpecialtyView(container: HTMLElement, categoryId: string):
   const wrapper = document.createElement('div');
   wrapper.className = 'specialty-view';
 
-  // Specialty-colored header
+  // Header: the umber plate (v4 Framed; colour is position, not category)
   const header = document.createElement('div');
   header.className = 'specialty-view__header';
-  header.style.background = getSpecialtyGradient(categoryId);
-
-  // Apply custom text color for light-background categories
-  const specColors = getCategoryColors()[categoryId];
-  if (specColors?.textColor) {
-    header.style.color = specColors.textColor;
-  }
 
   const backBtn = document.createElement('button');
   backBtn.className = 'specialty-view__back';
@@ -62,7 +55,7 @@ export function renderSpecialtyView(container: HTMLElement, categoryId: string):
 
   const homeBtn = document.createElement('button');
   homeBtn.className = 'specialty-view__home';
-  homeBtn.textContent = '\uD83C\uDFE0';
+  homeBtn.appendChild(createPlateIcon('home'));
   homeBtn.setAttribute('aria-label', 'Home');
   homeBtn.addEventListener('click', () => router.navigate('/'));
 

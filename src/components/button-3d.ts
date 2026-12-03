@@ -38,6 +38,29 @@ export function getSpecialtyGradient(specialtyId: string): string {
   return buildSpecialtyGradient(entry.card);
 }
 
+/** Line icons for the plate buttons (brand: no emoji icons). Stroke styling lives in CSS (.plate-icon). */
+const PLATE_ICON_PATHS: Record<'share' | 'home', string[]> = {
+  share: [
+    'M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.7 1.7',
+    'M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.7-1.7',
+  ],
+  home: ['M3 11.5 12 4l9 7.5', 'M5.5 10v10h13V10', 'M10 20v-6h4v6'],
+};
+
+export function createPlateIcon(kind: 'share' | 'home'): SVGSVGElement {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('class', 'plate-icon');
+  for (const d of PLATE_ICON_PATHS[kind]) {
+    const path = document.createElementNS(ns, 'path');
+    path.setAttribute('d', d);
+    svg.appendChild(path);
+  }
+  return svg;
+}
+
 /** Create a 3D glossy button element */
 export function create3DButton(label: string, opts: Button3DOptions = {}): HTMLButtonElement {
   const btn = document.createElement('button');
@@ -63,12 +86,10 @@ export function create3DButton(label: string, opts: Button3DOptions = {}): HTMLB
     case 'dimmed':
       btn.classList.add('btn-3d--dimmed');
       break;
-    case 'specialty': {
+    case 'specialty':
+      // v4 Framed: one umber key for every specialty (colour is position, not category); the class carries the look.
       btn.classList.add('btn-3d-specialty');
-      const gradient = getSpecialtyGradient(opts.specialtyId ?? '');
-      btn.style.background = gradient;
       break;
-    }
     // 'charcoal' uses default CSS styling
   }
 

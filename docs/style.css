@@ -22,24 +22,24 @@
 
 :root {
   /* Backgrounds & Surfaces — Atlantic pure white canvas */
-  --color-bg: #FFFFFF;
-  --color-background: #FFFFFF;
+  --color-bg: #FAF4EB; /* v4 Framed warm mat behind paper cards */
+  --color-background: #FAF4EB;
   --color-surface: #FFFFFF;
   --color-surface-card: #FFFFFF;
   --color-surface-elevated: rgba(255, 255, 255, 0.85);
-  --color-surface-hover: #F3F4F6;
-  --color-border: #E5E7EB;
+  --color-surface-hover: #F3EBE2;
+  --color-border: #E7D6C4;
 
   /* Text — Atlantic ink */
   --color-text-primary: #000000;
   --color-text-secondary: #5E6A74;
-  --color-text-muted: #9CA3AF; /* decorative only — never words a clinician must read */
+  --color-text-muted: #5E6A74; /* v4: 5.07:1 on the mat, safe for words */
 
   /* Brand accent — burnt umber = where you are */
-  --color-umber: #BF5700;
-  --color-primary: #BF5700;
-  --color-primary-light: #E87511;
-  --color-primary-dark: #8C3F00;
+  --color-umber: #8A3324;
+  --color-primary: #8A3324;
+  --color-primary-light: #9C4430;
+  --color-primary-dark: #6E271A;
   --color-primary-foreground: #FFFFFF;
 
   /* Clinical signals — semantic, never decorative */
@@ -51,7 +51,7 @@
   --color-danger-light: #D43333;
   --color-danger-bg: #FDF2F2;
   --color-warning: #ffa502; /* urgency:'urgent' tier — retint pending Andy's call */
-  --color-info: #BF5700;
+  --color-info: #8A3324;
 
   /* Legacy semantic colors (for drug categories) */
   --color-cardiac: #C62828;
@@ -77,8 +77,8 @@
   --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
   --shadow-glass: 0 8px 32px rgba(0,0,0,0.08);
   --shadow-card: 0 2px 8px rgba(0,0,0,0.06), 0 0 1px rgba(0,0,0,0.1);
-  --shadow-button: 0 4px 12px rgba(191,87,0,0.25);
-  --shadow-button-active: 0 2px 4px rgba(191,87,0,0.2);
+  --shadow-button: 0 4px 12px rgba(138, 51, 36,0.25);
+  --shadow-button-active: 0 2px 4px rgba(138, 51, 36,0.2);
   --shadow-3d: 0 4px 8px rgba(0,0,0,0.2), 0 2px 4px rgba(0,0,0,0.1);
 }
 
@@ -834,7 +834,7 @@ body {
 .splash-logo {
   width: 120px;
   height: auto;
-  filter: drop-shadow(0 4px 20px rgba(191, 87, 0,0.3));
+  filter: drop-shadow(0 4px 20px rgba(138, 51, 36,0.3));
 }
 
 .splash-title {
@@ -843,7 +843,7 @@ body {
   font-weight: 300;
   letter-spacing: 2px;
   color: #FFFFFF;
-  text-shadow: 0 0 20px rgba(191, 87, 0,0.4);
+  text-shadow: 0 0 20px rgba(138, 51, 36,0.4);
 }
 
 @keyframes splash-fade-in {
@@ -1210,51 +1210,6 @@ body {
   color: #FFFFFF;
   font-size: 16px;
   -webkit-tap-highlight-color: transparent;
-}
-
-/* The compact title is a disclosure, never a navigation/reset action. */
-.consult-flow-header__title {
-  flex: 1;
-  min-width: 0;
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  padding: 4px;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  font-size: 16px;
-  font-weight: 600;
-  text-shadow: inherit;
-  cursor: pointer;
-}
-.consult-flow-header__title:focus-visible {
-  outline: 2px solid white;
-  outline-offset: 2px;
-}
-.consult-flow-header__title-text {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.consult-flow-header__title-chevron { flex-shrink: 0; }
-.consult-flow-header__title[aria-expanded="true"] .consult-flow-header__title-chevron {
-  transform: rotate(180deg);
-}
-.consult-flow-header__full-title {
-  flex: 0 0 100%;
-  min-width: 0;
-  padding-top: 8px;
-  border-top: 1px solid rgba(255,255,255,.3);
-  font-size: 17px;
-  font-weight: 600;
-  line-height: 1.4;
-  overflow-wrap: anywhere;
 }
 
 .consult-flow-header__progress {
@@ -2210,13 +2165,13 @@ body.critical-actions-open {
 
 /* Current node highlight */
 .decision-map__node--current {
-  background: rgba(191, 87, 0, 0.10);
+  background: rgba(138, 51, 36, 0.10);
   font-weight: 600;
   color: var(--color-umber);
 }
 
 .decision-map__node--current:active {
-  background: rgba(191, 87, 0, 0.18);
+  background: rgba(138, 51, 36, 0.18);
 }
 
 /* State indicators */
@@ -3652,17 +3607,17 @@ body.critical-actions-open {
   border-radius: 16px;
   /* Glassmorphism: frosted glass + umber tones */
   background: linear-gradient(135deg,
-    rgba(191, 87, 0, 0.15) 0%,
-    rgba(191, 87, 0, 0.08) 50%,
-    rgba(191, 87, 0, 0.12) 100%);
+    rgba(138, 51, 36, 0.15) 0%,
+    rgba(138, 51, 36, 0.08) 50%,
+    rgba(138, 51, 36, 0.12) 100%);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1.5px solid rgba(191, 87, 0, 0.3);
+  border: 1.5px solid rgba(138, 51, 36, 0.3);
   box-shadow:
-    0 8px 24px rgba(191, 87, 0, 0.2),
+    0 8px 24px rgba(138, 51, 36, 0.2),
     0 2px 8px rgba(0, 0, 0, 0.08),
     inset 0 1px 1px rgba(255, 255, 255, 0.3),
-    inset 0 -1px 2px rgba(191, 87, 0, 0.15);
+    inset 0 -1px 2px rgba(138, 51, 36, 0.15);
 }
 
 .calculator-score-number {
@@ -3670,7 +3625,7 @@ body.critical-actions-open {
   font-weight: 800;
   color: var(--color-umber);
   line-height: 1.1;
-  text-shadow: 0 2px 4px rgba(191, 87, 0, 0.25);
+  text-shadow: 0 2px 4px rgba(138, 51, 36, 0.25);
   letter-spacing: -1px;
 }
 
@@ -3775,7 +3730,7 @@ body.critical-actions-open {
   font-size: 12px;
   font-weight: 600;
   color: var(--color-umber);
-  background: rgba(191, 87, 0, 0.1);
+  background: rgba(138, 51, 36, 0.1);
   padding: 2px 8px;
   border-radius: 8px;
   white-space: nowrap;
@@ -3865,7 +3820,7 @@ body.critical-actions-open {
 .calculator-number-input:focus {
   outline: none;
   border-color: var(--color-umber);
-  box-shadow: 0 0 0 3px rgba(191, 87, 0, 0.15);
+  box-shadow: 0 0 0 3px rgba(138, 51, 36, 0.15);
 }
 
 .calculator-number-unit {
@@ -3903,7 +3858,7 @@ body.critical-actions-open {
 .calculator-select-input:focus {
   outline: none;
   border-color: var(--color-umber);
-  box-shadow: 0 0 0 3px rgba(191, 87, 0, 0.15);
+  box-shadow: 0 0 0 3px rgba(138, 51, 36, 0.15);
 }
 
 /* ---- NIHSS Fast Score Sheet ---- */
@@ -4040,7 +3995,7 @@ body.critical-actions-open {
   align-items: start;
   gap: 12px;
   width: min(calc(100% - 24px), 720px);
-  border: 1px solid rgba(191, 87, 0, 0.26);
+  border: 1px solid rgba(138, 51, 36, 0.26);
   border-left: 6px solid var(--color-umber);
   background:
     linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(255, 247, 237, 0.76));
@@ -4462,7 +4417,7 @@ body.critical-actions-open {
   max-width: 100%;
   border-radius: 10px;
   box-shadow:
-    0 8px 24px rgba(191, 87, 0, 0.25),
+    0 8px 24px rgba(138, 51, 36, 0.25),
     0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
@@ -4522,8 +4477,8 @@ body.critical-actions-open {
   min-height: 44px;
   margin-top: 12px;
   padding: 10px 16px;
-  background: rgba(191, 87, 0, 0.1);
-  border: 1px solid rgba(191, 87, 0, 0.3);
+  background: rgba(138, 51, 36, 0.1);
+  border: 1px solid rgba(138, 51, 36, 0.3);
   border-radius: 8px;
   font-size: 14px;
   font-weight: 600;
@@ -4533,7 +4488,7 @@ body.critical-actions-open {
 }
 
 .calculator-copy-btn:hover {
-  background: rgba(191, 87, 0, 0.15);
+  background: rgba(138, 51, 36, 0.15);
 }
 
 .calculator-copy-btn:active {
@@ -6056,13 +6011,13 @@ body.critical-actions-open {
   border-radius: 16px;
   text-align: left;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(191, 87, 0, 0.18);
+  box-shadow: 0 4px 12px rgba(138, 51, 36, 0.18);
   -webkit-tap-highlight-color: transparent;
   transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
 .dashboard-hubs-card:active {
   transform: translateY(1px);
-  box-shadow: 0 2px 6px rgba(191, 87, 0, 0.18);
+  box-shadow: 0 2px 6px rgba(138, 51, 36, 0.18);
 }
 .dashboard-hubs-card__badge {
   position: absolute;
@@ -6202,13 +6157,13 @@ body.critical-actions-open {
   border-radius: 16px;
   text-align: left;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(191, 87, 0, 0.18);
+  box-shadow: 0 4px 12px rgba(138, 51, 36, 0.18);
   -webkit-tap-highlight-color: transparent;
   transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
 .dashboard-tricks-card:active {
   transform: translateY(1px);
-  box-shadow: 0 2px 6px rgba(191, 87, 0, 0.18);
+  box-shadow: 0 2px 6px rgba(138, 51, 36, 0.18);
 }
 .dashboard-tricks-card__badge {
   position: absolute;
@@ -6673,8 +6628,8 @@ body.critical-actions-open {
 /* 3D button color variants (base .btn-3d defined above) */
 .btn-3d-primary {
   color: #FFFFFF;
-  background: linear-gradient(to bottom, #E87511 0%, #BF5700 55%, #A64B00 100%);
-  box-shadow: 0 4px 12px rgba(191, 87, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  background: linear-gradient(to bottom, #9C4430 0%, #8A3324 55%, #6E271A 100%);
+  box-shadow: 0 4px 12px rgba(138, 51, 36, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
 }
 .btn-3d-safe {
@@ -6708,8 +6663,8 @@ body.critical-actions-open {
   font-family: var(--font-sans);
   font-size: 13px;
   font-weight: 600;
-  background: rgba(191, 87, 0, 0.05);
-  border: 1px solid rgba(191, 87, 0, 0.2);
+  background: rgba(138, 51, 36, 0.05);
+  border: 1px solid rgba(138, 51, 36, 0.2);
   color: var(--color-primary);
 }
 .pill-current { background: var(--color-primary); border-color: var(--color-primary); color: #FFFFFF; }
@@ -7607,3 +7562,181 @@ button.rapid-key.rapid-key:active, button.rapid-search-key.rapid-search-key:acti
   transform: rotate(45deg);
 }
 .dashboard-hero-search__chooser-close::after { transform: rotate(-45deg); }
+
+
+/* ===================================================================
+   v4 "FRAMED" BRAND (Kittech-Six): warm mat, paper cards, raised umber plate,
+   milled-umber frames, raised buttons that press.
+   Umber #8A3324 = where you are / neutral action. Green #228B22 = safe. Red #B22222 = dangerous.
+   Fonts: EB Garamond (shipped) for titles and reading; system sans/mono stand in for Hanken / Plex.
+   =================================================================== */
+
+:root {
+  --mat: #FAF4EB;
+  --card-edge: #E7D6C4;
+  --card-lift: 0 1px 2px rgba(36,16,4,.06), 0 12px 32px -18px rgba(36,16,4,.25);
+  --mb-top: #C98B57; --mb-right: #6A3618; --mb-bottom: #43210D; --mb-left: #9A5A2E; --mb-edge: #1E0D04;
+  --plate-hi: #9C4430; --plate-mid: #8A3324; --plate-lo: #6E271A;
+  --plate-cream: #FFE9D2;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --color-text-secondary: #5E6A74;
+  --color-border: #E7D6C4;
+  --color-surface-hover: #F3EBE2;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+}
+
+body, .main-content, #app, .dashboard { background: var(--mat); }
+
+/* global logo band: sits on the mat, no glass. A consult / specialty screen starts with its own plate instead
+   (the band is only a link home and the logo; the plate carries a Home button). */
+.app-header { background: var(--mat); -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom: 0; padding: 8px 20px 4px; }
+body:has(.consult-flow-header) .app-header,
+body:has(.specialty-view__header) .app-header { display: none; }
+
+/* ---------- the raised umber plate ---------- */
+.consult-flow-header,
+.specialty-view__header,
+.dashboard-header {
+  background:
+    linear-gradient(to bottom, rgba(255,233,210,.18), rgba(255,233,210,0) 40%),
+    linear-gradient(to bottom, var(--plate-hi) 0%, var(--plate-mid) 48%, var(--plate-lo) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,233,210,.45), inset 0 -1px 0 rgba(30,8,3,.7),
+    0 1px 0 rgba(255,233,210,.25), 0 8px 18px -8px rgba(36,16,4,.6);
+  color: #FFFFFF; text-shadow: none;
+}
+.consult-flow-header { gap: 8px; padding: 10px 12px 12px; }
+.consult-flow-header__back, .consult-flow-header__reset, .consult-flow-header__pin,
+.consult-flow-header__share, .consult-flow-header__home,
+.specialty-view__back, .specialty-view__home {
+  width: 44px; height: 44px; border-radius: 8px; flex-shrink: 0;
+  background: rgba(255,233,210,.14);
+  box-shadow: inset 0 1px 0 rgba(255,233,210,.35), inset 0 -1px 0 rgba(30,8,3,.5), 0 1px 2px rgba(30,8,3,.3);
+  color: #FFFFFF; transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
+}
+.consult-flow-header__back:active, .consult-flow-header__reset:active, .consult-flow-header__pin:active,
+.consult-flow-header__share:active, .consult-flow-header__home:active,
+.specialty-view__back:active, .specialty-view__home:active {
+  transform: translateY(1px) scale(.96); box-shadow: inset 0 1px 3px rgba(30,8,3,.5);
+}
+.consult-flow-header__pin[aria-pressed="true"] { background: linear-gradient(#FFFFFF, #F6EDE4); color: var(--color-primary); }
+.consult-flow-header__share { margin-left: auto; }
+.plate-icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+/* the full title, on its own row, serif, wrapping: never an ellipsis */
+.consult-flow-header__title {
+  flex: 0 0 100%; min-width: 0; padding: 2px 4px 0;
+  font-family: var(--font-serif); font-weight: 400; font-size: 26px; line-height: 1.12; letter-spacing: -0.005em;
+  overflow-wrap: anywhere;
+}
+/* the step in words, under the title */
+.consult-flow-header__progress {
+  flex: 0 0 100%; margin: 0; padding: 0 4px; background: none; border-radius: 0; text-align: left;
+  font: 600 14px/18px var(--font-sans); color: var(--plate-cream);
+}
+.specialty-view__title { font-family: var(--font-serif); font-weight: 400; font-size: 24px; }
+
+/* ---------- cards: plain paper on the mat ---------- */
+.decision-card {
+  border: 1px solid var(--card-edge); border-radius: 6px; box-shadow: var(--card-lift);
+  animation-duration: 240ms; animation-timing-function: var(--ease-out);
+}
+.decision-card--active { box-shadow: var(--card-lift); }
+.decision-card--answered { box-shadow: none; }
+.decision-card__title { font-size: 30px; line-height: 34px; letter-spacing: -0.01em; text-wrap: balance; }
+.wizard-disclaimer, .safety-banner { border-radius: 4px; }
+.card-accordion { border-radius: 4px; }
+.card-accordion__trigger { min-height: 44px; display: flex; align-items: center; font-family: var(--font-sans); font-weight: 600; font-size: 15px; }
+
+/* ---------- category boxes: milled umber frame, never nested ---------- */
+.decision-card__options,
+.dashboard-categories {
+  --b: 6px;
+  position: relative; border-style: solid; border-width: var(--b);
+  border-color: var(--mb-top) var(--mb-right) var(--mb-bottom) var(--mb-left);
+  border-radius: 4px; background: #FFFFFF; padding: 14px;
+  outline: 1px solid rgba(255,233,210,.5); outline-offset: calc(var(--b) * -0.55);
+  box-shadow: 0 0 0 1px var(--mb-edge), inset 0 0 0 1px rgba(255,226,198,.6),
+    inset 0 4px 12px -4px rgba(36,16,4,.3), 0 12px 26px -12px rgba(36,16,4,.55), 0 2px 5px rgba(36,16,4,.16);
+}
+.decision-card__options { margin-top: 18px; }
+/* References: a quiet row under a hairline, no frame (a frame would nest inside the card) */
+.reference-citations-inline { margin: 18px 0 8px; padding: 0; background: none; border: 0; border-top: 1px solid var(--card-edge); border-radius: 0; box-shadow: none; }
+.reference-citations-inline summary {
+  font-family: var(--font-sans); font-weight: 600; font-size: 15px; line-height: 20px; color: var(--color-text-secondary);
+  min-height: 44px; display: flex; align-items: center;
+}
+.reference-citation-text { color: #39434B; }
+.reference-citation-num { color: var(--color-primary); }
+
+/* ---------- raised buttons with a press ---------- */
+.btn-3d {
+  border-radius: 4px; border: 0; color: #FFFFFF; text-shadow: 0 1px 1px rgba(30,8,3,.35);
+  background: linear-gradient(to bottom, #9C4430 0%, #8A3324 55%, #722A1C 100%);
+  box-shadow: inset 0 1px 0 rgba(255,233,210,.4), inset 0 -1px 0 rgba(30,8,3,.45), 0 1px 0 rgba(30,8,3,.25), 0 3px 6px -2px rgba(36,16,4,.35);
+  transition: box-shadow 120ms var(--ease-out), transform 120ms var(--ease-out), background .15s;
+}
+.btn-3d:active {
+  transform: translateY(1px) scale(0.98); filter: brightness(0.94);
+  box-shadow: inset 0 1px 2px rgba(30,8,3,.35), 0 1px 1px rgba(36,16,4,.25);
+}
+.btn-3d.selected-yes, .btn-3d--green, .btn-3d-safe {
+  background: linear-gradient(to bottom, #208020 0%, #1B6E1B 55%, #165A16 100%);
+}
+.btn-3d--critical, .btn-3d-danger {
+  background: linear-gradient(to bottom, #C43030 0%, #B22222 55%, #8B1A1A 100%);
+}
+/* the amber "urgent" tier has no place in three colours: paper with a red edge */
+.btn-3d--urgent {
+  background: #FFFFFF; color: #8B1A1A; text-shadow: none; border: 1.5px solid #B22222;
+  box-shadow: 0 1px 2px rgba(36,16,4,.08);
+}
+.btn-3d.selected-no, .btn-3d--black, .btn-3d-neutral {
+  background: #FFFFFF; color: #141414; border: 1.5px solid #141414; text-shadow: none; box-shadow: 0 1px 2px rgba(36,16,4,.08);
+}
+.btn-3d--dimmed { background: #E7D6C4; color: #5E6A74; text-shadow: none; box-shadow: none; }
+
+/* ---------- bottom chrome: paper, no glass ---------- */
+.contextual-toolbar { background: #FFFFFF; -webkit-backdrop-filter: none; backdrop-filter: none; border-top: 1px solid var(--card-edge); box-shadow: 0 -8px 18px -12px rgba(36,16,4,.25); }
+.bottom-tab-bar { background: #FFFFFF; border-top: 1px solid var(--card-edge); box-shadow: 0 -8px 18px -12px rgba(36,16,4,.25); }
+.legal-footer { background: var(--mat); }
+
+/* ---------- Home ---------- */
+.dashboard-header { margin: 0 -16px 18px; padding: 16px; gap: 12px; }
+.dashboard-header__logo { height: 44px; filter: none; }
+.dashboard-header__title { font-family: var(--font-serif); font-weight: 400; font-size: 32px; letter-spacing: -0.005em; color: #FFFFFF; text-shadow: none; }
+.dashboard-header__title-my { color: inherit; font-style: normal; font-weight: inherit; }
+.dashboard-hero-search__field { border-radius: 6px; box-shadow: var(--card-lift); }
+.dashboard-hubs-card, .dashboard-tricks-card {
+  background: #FFFFFF; border: 1px solid var(--card-edge); border-radius: 6px; box-shadow: var(--card-lift);
+}
+.dashboard-hubs-card:active, .dashboard-tricks-card:active { transform: translateY(1px) scale(.985); box-shadow: var(--card-lift); }
+.dashboard-hubs-card__badge, .dashboard-tricks-card__badge { background: var(--color-umber); }
+.dashboard-hubs-card__title, .dashboard-tricks-card__title { font-family: var(--font-serif); font-weight: 400; font-size: 24px; }
+.dashboard-hubs-card__arrow, .dashboard-tricks-card__arrow { color: var(--color-umber); }
+.dashboard-categories { margin: 18px 16px 0; gap: 8px; }
+.category-card-v2 {
+  background: #FFFFFF; color: #141414; -webkit-backdrop-filter: none; backdrop-filter: none;
+  border: 1px solid var(--card-edge); border-radius: 4px; box-shadow: none; padding: 12px 16px; min-height: 56px;
+  transition: transform 120ms var(--ease-out), border-color .15s;
+}
+.category-card-v2::before, .category-card-v2::after { display: none; }
+.category-card-v2:active { transform: scale(.985); background: #F3EBE2; }
+.category-card-v2__name { color: #141414; text-shadow: none; letter-spacing: 0; font-size: 17px; }
+.category-card-v2__count { color: #5E6A74; text-shadow: none; }
+
+/* search-result type chips: umber (place) or neutral slate, told apart by their label, never by a fourth hue */
+.dashboard-hero-search__badge--consult,
+.dashboard-hero-search__badge--drug,
+.dashboard-hero-search__badge--calculator,
+.dashboard-hero-search__badge--node,
+.dashboard-hero-search__badge--trick { background: var(--color-umber); }
+.dashboard-hero-search__chooser { border-radius: 6px; box-shadow: var(--card-lift); }
+
+/* the Critical control keeps its size, colour and place; its label is shown as the app writes it, not in capitals */
+.critical-actions-btn, .critical-actions-btn__label { text-transform: none; letter-spacing: normal; }
+/* Pharmacy / Med-Calc list rows: paper tiles at the brand radius */
+.tree-card { border-radius: 6px; box-shadow: var(--card-lift); }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-3d, .category-card-v2, .consult-flow-header__back { transition: none; }
+}

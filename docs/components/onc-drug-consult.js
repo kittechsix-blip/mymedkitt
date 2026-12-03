@@ -7,7 +7,7 @@ import { getTreeConfig } from '../services/tree-service.js';
 import { router } from '../services/router.js';
 import { isTreeHidden } from '../data/feature-flags.js';
 import { renderContextualToolbar, removeContextualToolbar } from './contextual-toolbar.js';
-import { getSpecialtyGradient } from './button-3d.js';
+import { createPlateIcon } from './button-3d.js';
 import { createCriticalActionsButton } from './critical-actions.js';
 import { renderInlineCitations } from './reference-table.js';
 import { renderBodyText } from './text-renderer.js';
@@ -152,7 +152,6 @@ class Refs {
 // -------------------------------------------------------------------
 function header(main, title) {
     const h = el('div', 'consult-flow-header');
-    h.style.background = getSpecialtyGradient(active.cfg.categoryId);
     const back = el('button', 'consult-flow-header__back', '←');
     back.setAttribute('aria-label', 'Back');
     back.addEventListener('click', () => {
@@ -162,7 +161,8 @@ function header(main, title) {
             router.navigate(`/category/${active.cfg.categoryId}`);
     });
     const t = el('div', 'consult-flow-header__title', title);
-    const home = el('button', 'consult-flow-header__home', '🏠');
+    const home = el('button', 'consult-flow-header__home');
+    home.appendChild(createPlateIcon('home'));
     home.setAttribute('aria-label', 'Home');
     home.addEventListener('click', () => { removeContextualToolbar(); router.navigate('/'); });
     h.append(back, t, home);
