@@ -121,7 +121,7 @@ export const ABDOMINAL_PAIN_HUB_NODES = [
         type: 'result',
         module: 2,
         title: 'Mesenteric Ischemia — Image + Treat',
-        body: 'Open [Mesenteric Ischemia](#/tree/mesenteric-ischemia).\n\n**Next 5 minutes:**\n- **CTA mesenteric (arterial + venous phases)** \u2014 do not delay for renal function unless eGFR <30; the diagnosis is more dangerous than the contrast.\n- Vascular surgery + IR early \u2014 endovascular or open intervention within hours.\n- Broad-spectrum antibiotics (transmural ischemia \u2192 bacterial translocation).\n- Fluid resuscitation, NPO, anticoagulation per vascular service (heparin gtt for embolic / venous thrombotic).',
+        body: 'Open [Mesenteric Ischemia](#/tree/mesenteric-ischemia).\n\n**Next 5 minutes:**\n- **CTA mesenteric (arterial + venous phases)** - do not delay for renal function, including acute kidney injury or a low eGFR; the diagnosis is more dangerous than the contrast.\n- Vascular surgery + IR early \u2014 endovascular or open intervention within hours.\n- Broad-spectrum antibiotics (transmural ischemia \u2192 bacterial translocation).\n- Fluid resuscitation, NPO, anticoagulation per vascular service (heparin gtt for embolic / venous thrombotic).',
         recommendation: 'CTA now, vascular + IR early, heparin per vascular. Normal lactate does not exclude \u2014 image anyway.',
         citation: [16],
         safetyLevel: 'critical',
