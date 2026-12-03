@@ -418,6 +418,7 @@ const STATUS_HOLD = 'Search is still loading. The best match will open when sear
 const STATUS_EXPIRED = 'Search is still loading, so nothing was opened. Tap a result to open it.';
 const STATUS_LIMITED = 'Search is limited: the full index could not be loaded. Tap a result to open it.';
 const CHOOSER_LEAD = 'Two consults have a card with this title. Choose one, or press Enter for the first.';
+const CHOOSER_LEAD_TAP = 'Two consults have a card with this title. Choose one.';
 const CHOOSER_LABEL = 'Choose a consult';
 export function renderDashboard(container) {
     container.innerHTML = '';
@@ -511,7 +512,7 @@ export function renderDashboard(container) {
                 t = STATUS_LIMITED;
         }
         if (chooser)
-            t = CHOOSER_LEAD; // announced by the status live region
+            t = chooser.byTap ? CHOOSER_LEAD_TAP : CHOOSER_LEAD; // announced by the status live region
         if (searchStatus.textContent !== t)
             searchStatus.textContent = t;
     }
@@ -617,10 +618,17 @@ export function renderDashboard(container) {
             showSelection(!fromField);
         return true;
     }
-    /** True when the top two results are a tie and the chooser is now showing (so the caller does not open anything). */
-    function offerChoice() {
+    /**
+     * True when the top two results are a tie and the chooser is now showing (so the caller does not open anything).
+     * tapped: the row the user tapped. A tap asks only when that row is one of the two tied cards, and that card
+     * starts selected; a tap on any other row opens it as before.
+     */
+    function offerChoice(tapped) {
         const tie = findTie(lastResults, { cards: getNodeCards(), titleOf: getConsultTitle });
         if (!tie || resultsList.hidden)
+            return false;
+        const tappedAt = tapped ? tie.findIndex((c) => c.result === tapped) : 0;
+        if (tappedAt < 0)
             return false;
         closeChooser();
         const el = document.createElement('div');
@@ -654,8 +662,8 @@ export function renderDashboard(container) {
         el.addEventListener('keydown', (ev) => { onChooserKey(ev, false); });
         heroSearch.appendChild(el);
         resultsList.inert = true; // the rows it covers cannot be reached by Tab or tap while it is open
-        chooser = { el, buttons, state: openChooser(choices) };
-        showSelection(false);
+        chooser = { el, buttons, state: { ...openChooser(choices), sel: tappedAt }, byTap: !!tapped };
+        showSelection(!!tapped); // after a tap, focus moves from the covered row to the selected choice
         updateStatus();
         const onPointer = (ev) => {
             if (ev.target instanceof Node && (el.contains(ev.target) || searchInput.contains(ev.target)))
@@ -812,7 +820,12 @@ export function renderDashboard(container) {
                 badge.style.color = r.zone.textHex;
                 label.style.fontWeight = '800';
             }
-            li.addEventListener('click', () => navigateToResult(r));
+            li.addEventListener('click', () => {
+                // A tap on either of two tied cards asks which consult, exactly as Enter does (final ranking only).
+                if (getSearchState() === 'ready' && offerChoice(r))
+                    return;
+                navigateToResult(r);
+            });
             li.addEventListener('keydown', (ev) => {
                 if (ev.key === 'Enter' || ev.key === ' ') {
                     ev.preventDefault();
