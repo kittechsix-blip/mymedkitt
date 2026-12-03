@@ -47660,17 +47660,23 @@ export function renderCalculator(container: HTMLElement, calculatorId: string): 
     fieldValues[field.name] = 0;
   }
 
+  // Field callbacks only fire on real user input; the first one lifts the result band out of neutral.
+  const onFieldChange = (): void => {
+    scoreDisplay.dataset.touched = '1';
+    updateScore(calc, fieldValues, scoreDisplay);
+  };
+
   // Render fields
   for (const field of calc.fields) {
     const fieldEl = document.createElement('div');
     fieldEl.className = 'calculator-field';
 
     if (field.type === 'number') {
-      renderNumberField(fieldEl, field, fieldValues, () => updateScore(calc, fieldValues, scoreDisplay));
+      renderNumberField(fieldEl, field, fieldValues, onFieldChange);
     } else if (field.type === 'select') {
-      renderSelectField(fieldEl, field, fieldValues, () => updateScore(calc, fieldValues, scoreDisplay));
+      renderSelectField(fieldEl, field, fieldValues, onFieldChange);
     } else {
-      renderToggleField(fieldEl, field, fieldValues, () => updateScore(calc, fieldValues, scoreDisplay), Boolean(calc.computeResult));
+      renderToggleField(fieldEl, field, fieldValues, onFieldChange, Boolean(calc.computeResult));
     }
 
     form.appendChild(fieldEl);
@@ -47953,6 +47959,42 @@ function renderSelectField(
 // Score Computation & Display
 // -------------------------------------------------------------------
 
+export type ResultTone = 'red' | 'green' | 'neutral';
+
+/** Band tone from the colour variable the app's own result already carries. The number is never used. */
+export function resultTone(colorVar: string | undefined): ResultTone {
+  if (colorVar === '--color-danger' || colorVar === '--color-critical') return 'red';
+  if (colorVar === '--color-success' || colorVar === '--color-decision-active') return 'green';
+  return 'neutral';
+}
+
+const SCORE_NUMERAL = /^([<>~\u2264\u2265]?\s?[\d][\d.,]*(?:\s?[\u2013\u2014-]\s?[\d][\d.,]*)?)(\s?\S.*)?$/;
+
+/** Splits a leading numeral from trailing unit text: same characters. */
+export function splitScoreText(text: string): { num: string; unit: string } | { long: true } | null {
+  if (text.length > 14) return { long: true };
+  const m = text.match(SCORE_NUMERAL);
+  if (!m || !m[2]) return null;
+  return { num: m[1], unit: m[2] };
+}
+
+function setScoreNumber(el: HTMLElement, text: string): void {
+  const parts = splitScoreText(text);
+  if (parts && 'long' in parts) {
+    el.classList.add('calculator-score-number--long');
+    el.textContent = text;
+  } else if (parts) {
+    el.textContent = '';
+    el.appendChild(document.createTextNode(parts.num));
+    const unit = document.createElement('span');
+    unit.className = 'calculator-score-unit';
+    unit.textContent = parts.unit;
+    el.appendChild(unit);
+  } else {
+    el.textContent = text;
+  }
+}
+
 function updateScore(
   calc: CalculatorDefinition,
   values: Record<string, number>,
@@ -47966,10 +48008,11 @@ function updateScore(
     const result = calc.computeResult(values);
     trackCalcSubmit(calc.id, fieldNames, result.label);
     display.innerHTML = '';
+    display.dataset.tone = resultTone(result.colorVar);
 
     const scoreNum = document.createElement('div');
     scoreNum.className = 'calculator-score-number';
-    scoreNum.textContent = result.value;
+    setScoreNumber(scoreNum, result.value);
     display.appendChild(scoreNum);
 
     const labelEl = document.createElement('div');
@@ -48011,10 +48054,11 @@ function updateScore(
 
   // Render score display
   display.innerHTML = '';
+  display.dataset.tone = resultTone(result?.colorVar);
 
   const scoreNum = document.createElement('div');
   scoreNum.className = 'calculator-score-number';
-  scoreNum.textContent = String(score);
+  setScoreNumber(scoreNum, String(score));
   display.appendChild(scoreNum);
 
   if (result) {

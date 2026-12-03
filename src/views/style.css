@@ -6880,58 +6880,83 @@ a,
   cursor: pointer;
 }
 
-/* Shared calculator views: Obsidian. Specialized custom tools retain their own layouts. */
-.calculator-container--obsidian:has(> .calculator-header) {
-  background: linear-gradient(155deg, #281712 0%, #110b09 42%, #1b0d0a 100%);
-  color: #f8eee8;
+/* Shared calculator views: Framed light look with the result as an instrument band. Band colour comes only from the colour the app's own result carries (data-tone, set in calculator.ts); neutral until an input is touched. Specialized custom tools retain their own layouts. */
+.calculator-container--obsidian {
+  --o-band: #F6EBDD; --o-band-ink: #141414; --o-band-edge: #D9C3AC; --o-band-sub: #39434B;
+  background: var(--mat, #FAF4EB); color: #141414;
 }
-.calculator-container--obsidian > .btn-text { color: #e8c6b9; }
-.calculator-container--obsidian .calculator-header { text-align: left; padding: 20px 4px 6px; }
-.calculator-container--obsidian .calculator-title { color: #fff5ee; font-size: clamp(25px, 5vw, 32px); line-height: 1.15; letter-spacing: -.035em; }
-.calculator-container--obsidian .calculator-subtitle { color: #d5b6a9; line-height: 1.4; }
-.calculator-container--obsidian .calculator-description { color: #d2b7ac; text-align: left; padding: 8px 4px 12px; }
-.calculator-container--obsidian .calculator-explainer a { color: #ffac91; }
+.calculator-container--obsidian:has(> .calculator-header) { background: #FAF4EB; color: #141414; }
+.calculator-container--obsidian > .btn-text { color: #8A3324; }
+.calculator-container--obsidian .calculator-header { text-align: left; padding: 12px 4px 4px; }
+.calculator-container--obsidian .calculator-title { color: #141414; font-family: var(--font-serif); font-weight: 400; font-size: 32px; line-height: 1.1; letter-spacing: -.005em; }
+.calculator-container--obsidian .calculator-subtitle { color: #5E6A74; font-size: 15px; }
+.calculator-container--obsidian .calculator-description { color: #39434B; text-align: left; font-family: var(--font-serif); font-size: 18px; line-height: 26px; padding: 8px 4px 12px; }
+.calculator-container--obsidian .calculator-explainer a { color: #8A3324; }
+
+/* ---------- the instrument: band (numeral + label) over a paper readout ---------- */
 .calculator-container--obsidian .calculator-score-display {
-  max-width: none; margin: 12px 4px 20px; padding: 20px;
-  text-align: left; border: 1px solid #a94430; border-left: 4px solid #e74330;
-  border-radius: 14px; background: linear-gradient(135deg, #321a14, #160b09 65%);
-  box-shadow: 0 12px 28px #0008, inset 0 1px #ffffff20, 0 0 18px #a623161c;
+  --pad: 18px;
+  max-width: none; margin: 8px 4px 22px; padding: 0 var(--pad) var(--pad); text-align: left; overflow: hidden;
+  background: #FFFFFF; border: 1px solid #E7D6C4; border-left-width: 1px; border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(36,16,4,.06), 0 12px 32px -18px rgba(36,16,4,.3); backdrop-filter: none; -webkit-backdrop-filter: none;
 }
-.calculator-container--obsidian .calculator-score-display::before {
-  content: 'RESULT'; display: block; margin-bottom: 8px; color: #e6aa97;
-  font-size: 11px; font-weight: 800; letter-spacing: .14em;
+.calculator-container--obsidian .calculator-score-display::before { display: none; }
+.calculator-container--obsidian .calculator-score-display[data-touched][data-tone="green"] { --o-band: #1B6E1B; --o-band-ink: #FFFFFF; --o-band-sub: #FFFFFF; --o-band-edge: #165A16; }
+.calculator-container--obsidian .calculator-score-display[data-touched][data-tone="red"] { --o-band: #B22222; --o-band-ink: #FFFFFF; --o-band-sub: #FFFFFF; --o-band-edge: #8B1A1A; }
+
+/* band = number + label (or badge), full bleed */
+.calculator-container--obsidian .calculator-score-number,
+.calculator-container--obsidian .calculator-result-label,
+.calculator-container--obsidian .calculator-risk-badge {
+  background: var(--o-band); color: var(--o-band-ink) !important; margin-left: calc(var(--pad) * -1); margin-right: calc(var(--pad) * -1);
+  padding-left: var(--pad); padding-right: var(--pad); text-shadow: none; text-transform: none; letter-spacing: 0;
 }
 .calculator-container--obsidian .calculator-score-number {
-  color: #fff4ea; font-size: clamp(30px, 7vw, 44px); line-height: 1.15;
-  letter-spacing: -.035em; overflow-wrap: anywhere; text-shadow: none;
+  margin-top: 0; padding-top: 20px; padding-bottom: 2px; line-height: 1; font-weight: 600;
+  font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-size: clamp(68px, 21vw, 92px); letter-spacing: -.03em; overflow-wrap: anywhere;
+  }
+.calculator-container--obsidian .calculator-score-number .calculator-score-unit { font-family: var(--font-sans); font-size: 22px; font-weight: 600; letter-spacing: 0; margin-left: 6px; }
+.calculator-container--obsidian .calculator-score-number.calculator-score-number--long { font-family: var(--font-serif); font-weight: 400; font-size: 32px; line-height: 1.15; letter-spacing: -.01em; padding-top: 18px; padding-bottom: 6px; }
+.calculator-container--obsidian .calculator-result-label { margin-top: 0; margin-bottom: 0; padding-top: 4px; padding-bottom: 18px; font: 600 18px/1.3 var(--font-sans); border-bottom: 1px solid var(--o-band-edge); }
+/* sum-based calculators: the badge's two lines become the band's label lines, unframed */
+.calculator-container--obsidian .calculator-risk-badge { display: flex; align-items: flex-start; margin-top: 0; padding-top: 4px; padding-bottom: 18px; gap: 4px; border: 0; border-bottom: 1px solid var(--o-band-edge) !important; border-radius: 0; }
+.calculator-container--obsidian .calculator-risk-class { color: var(--o-band-ink) !important; font: 600 18px/1.3 var(--font-sans); text-transform: none; letter-spacing: 0; }
+.calculator-container--obsidian .calculator-risk-level { color: var(--o-band-sub) !important; font: 500 15px/1.35 var(--font-sans); opacity: .95; }
+/* the app's own interpretation, whole, in the reading serif */
+.calculator-container--obsidian .calculator-result-risk, .calculator-container--obsidian .calculator-mortality {
+  color: #141414; font-family: var(--font-serif); font-size: 18px; line-height: 27px; margin-top: 16px; overflow-wrap: anywhere;
 }
-.calculator-container--obsidian .calculator-result-label { color: #fff2e9 !important; margin-top: 10px; font-size: 16px; text-transform: none; letter-spacing: 0; }
-.calculator-container--obsidian .calculator-result-risk { color: #ead8cf; font-size: 14px; line-height: 1.55; margin-top: 12px; overflow-wrap: anywhere; }
-.calculator-container--obsidian .calculator-result-risk p { margin-bottom: 7px; }
-.calculator-container--obsidian .calculator-result-risk p > strong:first-child { color: #fff5ee; text-transform: none; font-size: 14px; letter-spacing: 0; margin-top: 14px; }
-.calculator-container--obsidian .calculator-result-risk a { color: #ffb49b; }
-.calculator-container--obsidian .calculator-risk-badge { align-items: flex-start; background: #ffffff0c; border-width: 1px; padding: 8px 12px; }
-.calculator-container--obsidian .calculator-risk-class, .calculator-container--obsidian .calculator-risk-level { color: #fff2e9; }
-.calculator-container--obsidian .calculator-mortality { color: #ead8cf; font-size: 14px; line-height: 1.45; }
-.calculator-container--obsidian .calculator-field { background: linear-gradient(130deg, #42241c, #25130f 75%); border: 1px solid #97523c66; border-radius: 12px; box-shadow: 0 5px 14px #0005, inset 0 1px #ffffff1c; }
-.calculator-container--obsidian .calculator-field-label { color: #fff4ec; }
-.calculator-container--obsidian .calculator-field-desc, .calculator-container--obsidian .calculator-number-unit { color: #d6b9ab; }
-.calculator-container--obsidian .calculator-field-points { color: #ffc2ab; background: #a03c2c38; }
-.calculator-container--obsidian .calculator-toggle-slider { background: #68544b; box-shadow: inset 0 2px 5px #0009; }
-.calculator-container--obsidian .calculator-toggle-input:checked + .calculator-toggle-slider { background: linear-gradient(#e83b2a, #9b1e17); }
-.calculator-container--obsidian .calculator-toggle-input:focus-visible + .calculator-toggle-slider { outline: 3px solid #ffb6a2; outline-offset: 3px; }
-.calculator-container--obsidian .calculator-number-input, .calculator-container--obsidian .calculator-select-input { color: #fff4ec; background-color: #1c100d; border-color: #a36c55; color-scheme: dark; }
-.calculator-container--obsidian .calculator-number-input:focus, .calculator-container--obsidian .calculator-select-input:focus { border-color: #ff987d; box-shadow: 0 0 0 3px #e95a394d; }
-.calculator-container--obsidian .calculator-threshold, .calculator-container--obsidian .calculator-citation-list { color: #d6b9ab; }
-.calculator-container--obsidian .calculator-citations summary { color: #ffb49b; }
-.calculator-container--obsidian .calculator-score-display--stuck { padding: 8px 14px; }
-.calculator-container--obsidian .calculator-score-display--stuck::before { display: none; }
-.calculator-container--obsidian .calculator-score-display--stuck .calculator-score-number { font-size: 22px; }
-.calculator-container--obsidian .calculator-score-display--stuck .calculator-risk-badge { background: #ffffff0c; }
+.calculator-container--obsidian .calculator-result-risk p > strong:first-child { color: #141414; font: 600 15px/1.3 var(--font-sans); }
+.calculator-container--obsidian .calculator-result-risk a { color: #8A3324; }
+.calculator-container--obsidian .calculator-copy-btn { color: #141414; background: #FFFFFF; border: 1.5px solid #141414; border-radius: 4px; min-height: 44px; font-family: var(--font-sans); font-weight: 600; }
+/* sticky/stuck state keeps working: a compact band */
+.calculator-container--obsidian .calculator-score-display--stuck { padding: 0 12px 0; --pad: 12px; }
+.calculator-container--obsidian .calculator-score-display--stuck .calculator-score-number { font-size: 30px; padding-top: 8px; padding-bottom: 8px; }
+.calculator-container--obsidian .calculator-score-display--stuck .calculator-result-label,
+.calculator-container--obsidian .calculator-score-display--stuck .calculator-risk-badge,
+.calculator-container--obsidian .calculator-score-display--stuck .calculator-result-risk,
+.calculator-container--obsidian .calculator-score-display--stuck .calculator-mortality,
+.calculator-container--obsidian .calculator-score-display--stuck .calculator-copy-btn { display: none; }
 
-.calculator-container--obsidian .calculator-copy-btn { color: #ffe4d7; background: #5b231a; border-color: #a64c38; }
-.calculator-container--obsidian .carry-caption { color: #e9cbbb; }
-.calculator-container--obsidian .carry-caption__clear { color: #ffb49b; }
+/* ---------- inputs in Framed ---------- */
+.calculator-container--obsidian .calculator-form { padding: 0 4px; }
+.calculator-container--obsidian .calculator-field { background: #FFFFFF; border: 1px solid #E7D6C4; border-radius: 6px; box-shadow: 0 1px 2px rgba(36,16,4,.06); padding: 14px 16px; }
+.calculator-container--obsidian .calculator-field-label { color: #141414; font: 600 16px/1.3 var(--font-sans); }
+.calculator-container--obsidian .calculator-field-desc, .calculator-container--obsidian .calculator-number-unit { color: #5E6A74; }
+.calculator-container--obsidian .calculator-field-points { color: #8A3324; background: #F6EBDD; font-family: var(--font-mono); }
+.calculator-container--obsidian .calculator-select-input, .calculator-container--obsidian .calculator-number-input {
+  color: #141414; background-color: #FFFFFF; border: 1.5px solid #141414; border-radius: 4px; min-height: 48px; color-scheme: light;
+  box-shadow: inset 0 2px 3px rgba(36,16,4,.12); font-family: var(--font-sans);
+}
+.calculator-container--obsidian .calculator-number-input { font-family: var(--font-mono); }
+.calculator-container--obsidian .calculator-select-input:focus, .calculator-container--obsidian .calculator-number-input:focus { border-color: #8A3324; box-shadow: 0 0 0 3px rgba(138,51,36,.2); }
+.calculator-container--obsidian .calculator-toggle-slider { background: #D9C3AC; box-shadow: inset 0 2px 4px rgba(36,16,4,.25); }
+.calculator-container--obsidian .calculator-toggle-input:checked + .calculator-toggle-slider { background: linear-gradient(#9C4430, #6E271A); }
+.calculator-container--obsidian .calculator-toggle-input:focus-visible + .calculator-toggle-slider { outline: 3px solid rgba(138,51,36,.5); }
+.calculator-container--obsidian .calculator-threshold, .calculator-container--obsidian .calculator-citation-list { color: #39434B; }
+.calculator-container--obsidian .calculator-citations summary { color: #8A3324; }
+.calculator-container--obsidian .carry-caption { color: #5E6A74; }
+.calculator-container--obsidian .carry-caption__clear { color: #8A3324; }
 
 /* ===================================================================
    Oncology Drugs Side-effects (components/onc-drug-consult.ts)

@@ -1,0 +1,36 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { resultTone, splitScoreText } from '../docs/components/calculator.js';
+
+test('resultTone reads only the colour variable', () => {
+  assert.equal(resultTone('--color-danger'), 'red');
+  assert.equal(resultTone('--color-critical'), 'red');
+  assert.equal(resultTone('--color-success'), 'green');
+  assert.equal(resultTone('--color-decision-active'), 'green');
+  assert.equal(resultTone('--color-warning'), 'neutral');
+  assert.equal(resultTone(undefined), 'neutral');
+});
+
+test('splitScoreText splits numeral from unit without changing characters', () => {
+  const a = splitScoreText('32 mEq/L');
+  assert.deepEqual(a, { num: '32', unit: ' mEq/L' });
+  const b = splitScoreText('1.2–3.4 mL');
+  assert.deepEqual(b, { num: '1.2–3.4', unit: ' mL' });
+  for (const [t, p] of [['32 mEq/L', a], ['1.2–3.4 mL', b]]) assert.equal(p.num + p.unit, t);
+});
+
+test('splitScoreText leaves bare numbers, symbols and long text alone', () => {
+  assert.equal(splitScoreText('10'), null);
+  assert.equal(splitScoreText('--'), null);
+  assert.deepEqual(splitScoreText('x'.repeat(20)), { long: true });
+});
+
+test('obsidian block is the instrument band, not the RESULT caption', () => {
+  const css = readFileSync(new URL('../src/views/style.css', import.meta.url), 'utf8');
+  const start = css.indexOf('/* Shared calculator views:');
+  const block = css.slice(start, css.indexOf('carry-caption__clear', start));
+  assert.ok(start > 0);
+  assert.ok(!block.includes("content: 'RESULT'"));
+  assert.ok(block.includes('[data-touched][data-tone="red"]'));
+});
