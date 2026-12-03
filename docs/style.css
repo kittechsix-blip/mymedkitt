@@ -7940,10 +7940,10 @@ body:has(.specialty-view__header) .app-header { display: none; }
 /* the answer line on a raised umber slab with white type; the body stays on paper beneath.
    Slab recipe: the Framed header plate ramp (--plate-hi > mid > lo) plus an inset highlight, no blur.
    Contrast: white on #9C4430 is 6.4:1; cream links (--plate-cream) 5.4:1.
-   Not applied when the answer directly follows a safety banner (keeps its red/amber callout), to long answers,
+   Not applied on any card with a safety banner (it keeps its red/amber callout, even with an image between banner and answer), to long answers,
    or to bodies with lists, tables, inputs, buttons or step rails ([data-step] umber discs stay on paper). */
-.decision-card--answer-first > .card-summary.card-answer:not(.safety-banner + .card-answer),
-.decision-card--answer-first > .decision-card__body.card-answer:not(.card-answer--long):not(.safety-banner + .card-answer):not(:has(input, table, ol, ul, button.btn-3d, [data-step])) {
+.decision-card--answer-first:not(:has(> .safety-banner)) > .card-summary.card-answer,
+.decision-card--answer-first:not(:has(> .safety-banner)) > .decision-card__body.card-answer:not(.card-answer--long):not(:has(input, table, ol, ul, button.btn-3d, [data-step])) {
   position: relative;
   max-width: none;
   margin: 2px 0 20px;
@@ -7957,21 +7957,21 @@ body:has(.specialty-view__header) .app-header { display: none; }
     inset 0 1px 0 rgba(255,233,210,.45), inset 0 -1px 0 rgba(30,8,3,.7),
     0 1px 0 rgba(255,233,210,.25), 0 14px 24px -14px rgba(36,16,4,.65), 0 2px 4px rgba(36,16,4,.18);
 }
-.decision-card--answer-first > .card-summary.card-answer:not(.safety-banner + .card-answer) *,
-.decision-card--answer-first > .decision-card__body.card-answer:not(.card-answer--long):not(.safety-banner + .card-answer):not(:has(input, table, ol, ul, button.btn-3d, [data-step])) * {
+.decision-card--answer-first:not(:has(> .safety-banner)) > .card-summary.card-answer *,
+.decision-card--answer-first:not(:has(> .safety-banner)) > .decision-card__body.card-answer:not(.card-answer--long):not(:has(input, table, ol, ul, button.btn-3d, [data-step])) * {
   color: inherit;
 }
 /* tappable things inside the slab: cream and underlined, so they still read as taps on umber */
-.decision-card--answer-first > .card-summary.card-answer:not(.safety-banner + .card-answer) :is(a, .body-inline-link, .dose-calc-link, .cite-link),
-.decision-card--answer-first > .decision-card__body.card-answer:not(.card-answer--long):not(.safety-banner + .card-answer):not(:has(input, table, ol, ul, button.btn-3d, [data-step])) :is(a, .body-inline-link, .dose-calc-link, .cite-link) {
+.decision-card--answer-first:not(:has(> .safety-banner)) > .card-summary.card-answer :is(a, .body-inline-link, .dose-calc-link, .cite-link),
+.decision-card--answer-first:not(:has(> .safety-banner)) > .decision-card__body.card-answer:not(.card-answer--long):not(:has(input, table, ol, ul, button.btn-3d, [data-step])) :is(a, .body-inline-link, .dose-calc-link, .cite-link) {
   color: var(--plate-cream);
   background: none;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 /* a little more air between the title label and the slab */
-.decision-card--answer-first > .decision-card__title:has(+ .card-summary.card-answer:not(.safety-banner + .card-answer)),
-.decision-card--answer-first > .decision-card__title:has(+ .decision-card__body.card-answer:not(.card-answer--long):not(.safety-banner + .card-answer):not(:has(input, table, ol, ul, button.btn-3d, [data-step]))) {
+.decision-card--answer-first:not(:has(> .safety-banner)) > .decision-card__title:has(+ .card-summary.card-answer),
+.decision-card--answer-first:not(:has(> .safety-banner)) > .decision-card__title:has(+ .decision-card__body.card-answer:not(.card-answer--long):not(:has(input, table, ol, ul, button.btn-3d, [data-step]))) {
   margin-bottom: 14px;
 }
 
