@@ -554,7 +554,7 @@ export const PE_TREATMENT_NODES: DecisionNode[] = [
         route: 'SC',
         frequency: 'Once daily',
         duration: 'Until transition to oral anticoagulation',
-        notes: 'Alternative for HIT; use with caution if CrCl <30',
+        notes: 'Alternative for HIT (off-label). CONTRAINDICATED if CrCl <30 mL/min (accumulates, bleeding risk): use argatroban instead',
       },
       monitoring: 'aPTT q6h (UFH); anti-Xa levels for LMWH in renal impairment; platelets for HIT',
     },
