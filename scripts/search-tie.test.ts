@@ -198,6 +198,17 @@ for (const file of ['src/components/dashboard.ts', 'docs/components/dashboard.js
     assert.doesNotMatch(limited, /offerChoice\(/);
   });
 
+  test(`${file}: a tap on a result row asks only on a ready index and only for one of the two tied cards`, () => {
+    const row = between("li.addEventListener('click'", "li.addEventListener('keydown'");
+    assert.match(row, /getSearchState\(\) === 'ready' && offerChoice\(r\)\)\s*return/, 'ready check first, then the tie check; a tie stops the open');
+    assert.ok(row.indexOf('offerChoice(r)') < row.indexOf('navigateToResult(r)'), 'the chooser is tried before the row opens');
+    const offer = between('function offerChoice', 'const unsubscribeState');
+    assert.match(offer, /tie\.findIndex\(\(c\) => c\.result === tapped\)/, 'the tapped row must be one of the two tied results');
+    assert.match(offer, /if \(tappedAt < 0\)\s*return false/, 'a tap on any other row opens it as before');
+    assert.match(offer, /sel: tappedAt/, 'the tapped card starts selected (Enter: the top hit)');
+    assert.match(src, /Two consults have a card with this title\. Choose one\.'/, 'tap wording does not mention Enter');
+  });
+
   test(`${file}: the chooser closes on editing and on every search-state change`, () => {
     assert.match(between("searchInput.addEventListener('input'", "searchInput.addEventListener('keydown'"), /closeChooser\(\)/, 'editing closes it');
     const first = between('onSearchStateChange((state) => {', "const text = searchInput.value;");
@@ -236,7 +247,7 @@ for (const file of ['src/components/dashboard.ts', 'docs/components/dashboard.js
     const offer = between('function offerChoice', 'const unsubscribeState');
     assert.match(offer, /resultsList\.inert = true/);
     assert.match(between('function closeChooser', 'function showSelection'), /resultsList\.inert = false/);
-    assert.match(between('function updateStatus', 'function stopHold'), /if \(chooser\)\s*t = CHOOSER_LEAD/);
+    assert.match(between('function updateStatus', 'function stopHold'), /if \(chooser\)\s*t = chooser\.byTap \? CHOOSER_LEAD_TAP : CHOOSER_LEAD;/);
     assert.match(offer, /setAttribute\('aria-label', 'Close'\)/);
     assert.match(offer, /titleOf: getConsultTitle/, 'labels come from the consult header\'s own title lookup');
     assert.match(offer, /cards: getNodeCards\(\)/, 'the exactly-two count reads the whole node index');
