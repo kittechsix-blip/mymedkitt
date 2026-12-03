@@ -114,7 +114,7 @@ export const NECK_PAIN_HUB_NODES: DecisionNode[] = [
     type: 'result',
     module: 2,
     title: 'Myelopathy / Radiculopathy / Cord Compression',
-    body: 'Open [Cervical Spine Pain - Non-Traumatic](#/tree/cervical-spine-nontraumatic).\n\n**Next 5 minutes:** document strength/reflexes/sensation/gait, check for Hoffman/clonus/hyperreflexia, look for urinary symptoms, avoid manipulation, MRI when myelopathy/progressive deficit/cord compression is suspected.\n\n**Pitfall:** bilateral hand clumsiness, gait instability, and hyperreflexia are not routine radiculopathy.',
+    body: 'Open [Cervical Spine Pain - Non-Traumatic](#/tree/cervical-spine-nontraumatic).\n\n**Next 5 minutes:** document strength/reflexes/sensation/gait, check for Hoffmann sign/clonus/hyperreflexia, look for urinary symptoms, avoid manipulation, MRI when myelopathy/progressive deficit/cord compression is suspected.\n\n**Pitfall:** bilateral hand clumsiness, gait instability, and hyperreflexia are not routine radiculopathy.',
     recommendation: 'Myelopathy signs need MRI and spine/neuro pathway, not routine discharge.',
     citation: [1, 9, 15],
     safetyLevel: 'critical',
