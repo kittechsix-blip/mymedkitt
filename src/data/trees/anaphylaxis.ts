@@ -175,7 +175,7 @@ export const ANAPHYLAXIS_NODES: DecisionNode[] = [
     type: 'question',
     module: 2,
     title: 'IV Access for Epinephrine Infusion',
-    body: 'IM epinephrine inadequate after 2-3 doses — escalate to **IV epinephrine infusion**.\n\n[IV Epi PK Rationale](#/info/anaph-iv-epi-pk)\n\nConfirm IV access (large bore or central line, IO if needed).\n\n**CRITICAL SAFETY:** Do NOT give cardiac arrest dose (1 mg IV push) to a patient with a pulse — this represents a **61-fold dosing error** compared to IM dosing. IV bolus epinephrine in non-arrest patients causes hypertensive crisis, arrhythmias, and death. [2][3][4]',
+    body: 'IM epinephrine inadequate after 2-3 doses — escalate to **IV epinephrine infusion**.\n\n[IV Epi PK Rationale](#/info/anaph-iv-epi-pk)\n\nConfirm IV access (large bore or central line, IO if needed).\n\n**CRITICAL SAFETY:** Do NOT give cardiac arrest dose (1 mg IV push) to a patient with a pulse — IV bolus epinephrine carried a far higher risk of overdose than IM dosing (13.3% vs 0% of doses; OR 61.3) and more cardiovascular adverse events (10% vs 1.3%; OR 8.7) (Campbell 2015). IV bolus epinephrine in non-arrest patients causes hypertensive crisis, arrhythmias, and death. [2][3][4]',
     citation: [2, 3, 4],
     options: [
       {
