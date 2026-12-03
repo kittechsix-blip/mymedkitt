@@ -9,6 +9,7 @@ import { showDrugModal } from './drug-store.js';
 import { FLAGS } from '../data/feature-flags.js';
 import { logTelemetry } from '../services/kittmd-analytics.js';
 import { createIcon, resolveToolIcon } from './tool-icons.js';
+import { isToolForCard } from './rail-active.js';
 import type { ConsultFlowController } from '../services/consult-flow-controller.js';
 
 let toolbarEl: HTMLElement | null = null;
@@ -73,9 +74,10 @@ export function renderContextualToolbar(
     drawerItems = [];
   }
 
-  // Inline tool buttons
+  // Inline tool buttons (the one whose jump target is the open card is marked active)
+  const openNodeId = controller.getCurrentNode()?.id ?? null;
   for (const item of inlineItems) {
-    toolbar.appendChild(createToolbarButton(item, controller));
+    toolbar.appendChild(createToolbarButton(item, controller, openNodeId));
   }
 
   // Tools drawer button — only when there are overflow items (>5 with opt-in)
@@ -120,9 +122,14 @@ export function renderContextualToolbar(
 function createToolbarButton(
   item: ToolbarItem,
   controller: ConsultFlowController,
+  openNodeId?: string | null,
 ): HTMLButtonElement {
   const btn = document.createElement('button');
   btn.className = 'contextual-toolbar__item';
+  if (isToolForCard(item, openNodeId)) {
+    btn.classList.add('contextual-toolbar__item--active');
+    btn.setAttribute('aria-current', 'true');
+  }
   const icon = document.createElement('span');
   icon.className = 'contextual-toolbar__icon';
   const resolved = resolveToolIcon(item);

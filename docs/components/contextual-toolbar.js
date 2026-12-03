@@ -8,6 +8,7 @@ import { showDrugModal } from './drug-store.js';
 import { FLAGS } from '../data/feature-flags.js';
 import { logTelemetry } from '../services/kittmd-analytics.js';
 import { createIcon, resolveToolIcon } from './tool-icons.js';
+import { isToolForCard } from './rail-active.js';
 let toolbarEl = null;
 let decisionMapEl = null;
 let toolsSheetEl = null;
@@ -57,9 +58,10 @@ export function renderContextualToolbar(consultId, controller, _entryNodeId, mod
         inlineItems = config.tools;
         drawerItems = [];
     }
-    // Inline tool buttons
+    // Inline tool buttons (the one whose jump target is the open card is marked active)
+    const openNodeId = controller.getCurrentNode()?.id ?? null;
     for (const item of inlineItems) {
-        toolbar.appendChild(createToolbarButton(item, controller));
+        toolbar.appendChild(createToolbarButton(item, controller, openNodeId));
     }
     // Tools drawer button — only when there are overflow items (>5 with opt-in)
     if (drawerItems.length > 0) {
@@ -95,9 +97,13 @@ export function renderContextualToolbar(consultId, controller, _entryNodeId, mod
     toolbarEl = toolbar;
 }
 /** Build a toolbar/drawer button for a single ToolbarItem. */
-function createToolbarButton(item, controller) {
+function createToolbarButton(item, controller, openNodeId) {
     const btn = document.createElement('button');
     btn.className = 'contextual-toolbar__item';
+    if (isToolForCard(item, openNodeId)) {
+        btn.classList.add('contextual-toolbar__item--active');
+        btn.setAttribute('aria-current', 'true');
+    }
     const icon = document.createElement('span');
     icon.className = 'contextual-toolbar__icon';
     const resolved = resolveToolIcon(item);
