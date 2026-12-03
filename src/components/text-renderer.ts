@@ -5,6 +5,7 @@ import { showInfoModal } from './info-page.js';
 import { showDrugModal, buildWeightCalcPanel } from './drug-store.js';
 import type { WeightCalc } from '../data/drug-store.js';
 import { router } from '../services/router.js';
+import { markStepRuns } from './step-rail.js';
 
 /** Append text to a parent element, converting **bold** markers to <strong> elements. */
 export function appendBoldAware(parent: HTMLElement, text: string): void {
@@ -35,13 +36,16 @@ export function renderBodyText(container: HTMLElement, text: string, opts: { noD
   suppressDoseCalc = !!opts.noDoseCalc;
   try {
     const lines = text.split('\n');
+    const made: HTMLElement[] = [];
     for (const line of lines) {
       const trimmed = line.trim();
       if (!trimmed) continue;
       const p = document.createElement('p');
       renderLineWithLinksAndCitations(p, trimmed);
       container.appendChild(p);
+      made.push(p);
     }
+    markStepRuns(made);
   } finally {
     suppressDoseCalc = prev;
   }

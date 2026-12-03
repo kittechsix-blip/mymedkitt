@@ -3,6 +3,7 @@
 import { showInfoModal } from './info-page.js';
 import { showDrugModal, buildWeightCalcPanel } from './drug-store.js';
 import { router } from '../services/router.js';
+import { markStepRuns } from './step-rail.js';
 /** Append text to a parent element, converting **bold** markers to <strong> elements. */
 export function appendBoldAware(parent, text) {
     const boldPattern = /\*\*(.+?)\*\*/g;
@@ -32,6 +33,7 @@ export function renderBodyText(container, text, opts = {}) {
     suppressDoseCalc = !!opts.noDoseCalc;
     try {
         const lines = text.split('\n');
+        const made = [];
         for (const line of lines) {
             const trimmed = line.trim();
             if (!trimmed)
@@ -39,7 +41,9 @@ export function renderBodyText(container, text, opts = {}) {
             const p = document.createElement('p');
             renderLineWithLinksAndCitations(p, trimmed);
             container.appendChild(p);
+            made.push(p);
         }
+        markStepRuns(made);
     }
     finally {
         suppressDoseCalc = prev;

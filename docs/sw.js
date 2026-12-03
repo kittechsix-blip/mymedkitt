@@ -119,6 +119,7 @@ const CORE_ASSETS = [
   './components/specialty-view.js',
   './components/splash-screen.js',
   './components/text-renderer.js',
+  './components/step-rail.js',
   './components/toast.js',
   './components/tool-icons.js',
   './components/tricks-home.js',
