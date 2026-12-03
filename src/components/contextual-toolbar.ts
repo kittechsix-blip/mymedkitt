@@ -9,13 +9,17 @@ import { showDrugModal } from './drug-store.js';
 import { FLAGS } from '../data/feature-flags.js';
 import { logTelemetry } from '../services/kittmd-analytics.js';
 import { createIcon, resolveToolIcon } from './tool-icons.js';
-import { isToolForCard } from './rail-active.js';
+import { isToolForCard, toolPageKey, currentToolPage } from './rail-active.js';
 import type { ConsultFlowController } from '../services/consult-flow-controller.js';
 
 let toolbarEl: HTMLElement | null = null;
 let decisionMapEl: HTMLElement | null = null;
 let toolsSheetEl: HTMLElement | null = null;
 let infographicEl: HTMLElement | null = null;
+/** The reference page open over the consult (set by info-page's open/close events), or null. */
+let openInfoId: string | null = null;
+/** Rail items that live in the Tools drawer: a page opened from there lights the Tools key. */
+let drawerPageKeys = new Set<string>();
 
 /** How many items render inline before overflowing into the Tools drawer (when opted in). */
 const TOOLBAR_VISIBLE_CAP = 5;
@@ -29,6 +33,7 @@ export function hasContextualToolbar(): boolean {
 export function removeContextualToolbar(): void {
   toolbarEl?.remove();
   toolbarEl = null;
+  drawerPageKeys = new Set<string>();
   closeDecisionMap();
   closeToolsSheet();
   closeInfographic();
@@ -79,11 +84,13 @@ export function renderContextualToolbar(
   for (const item of inlineItems) {
     toolbar.appendChild(createToolbarButton(item, controller, openNodeId));
   }
+  drawerPageKeys = new Set(drawerItems.map(toolPageKey).filter((k): k is string => !!k));
 
   // Tools drawer button — only when there are overflow items (>5 with opt-in)
   if (drawerItems.length > 0) {
     const toolsBtn = document.createElement('button');
     toolsBtn.className = 'contextual-toolbar__item toolbar-tools-btn';
+    toolsBtn.setAttribute('data-tools-drawer', '1');
     const toolsIcon = document.createElement('span');
     toolsIcon.className = 'contextual-toolbar__icon';
     toolsIcon.appendChild(createIcon('toolbox'));
@@ -116,7 +123,48 @@ export function renderContextualToolbar(
 
   document.body.appendChild(toolbar);
   toolbarEl = toolbar;
+  syncToolPageKey();
 }
+
+// -------------------------------------------------------------------
+// Which tool's page is open: its key is lit (replaces the jump-tool-for-this-card light while it is open)
+// -------------------------------------------------------------------
+
+function setKeyActive(btn: HTMLElement, on: boolean): void {
+  btn.classList.toggle('contextual-toolbar__item--active', on);
+  if (on) btn.setAttribute('aria-current', 'true');
+  else btn.removeAttribute('aria-current');
+}
+
+/** Light the key for the open tool page (one at a time); with none open, put back the jump-tool light. */
+function syncToolPageKey(): void {
+  if (!toolbarEl) return;
+  const page = currentToolPage(openInfoId, infographicEl !== null, window.location.hash);
+  const keys = Array.from(toolbarEl.querySelectorAll<HTMLElement>(':scope > button.contextual-toolbar__item'));
+  let lit: HTMLElement | null = null;
+  if (page) {
+    lit = keys.find(k => k.getAttribute('data-tool-page') === page) ?? null;
+    if (!lit && drawerPageKeys.has(page)) lit = keys.find(k => k.hasAttribute('data-tools-drawer')) ?? null;
+  }
+  for (const k of keys) {
+    setKeyActive(k, lit ? k === lit : k.getAttribute('data-jump-active') === '1');
+  }
+  if (lit) {
+    // bring it into view inside the rail only (never scrolls the page)
+    const box = toolbarEl.getBoundingClientRect();
+    const r = lit.getBoundingClientRect();
+    if (r.left < box.left) toolbarEl.scrollLeft -= box.left - r.left + 8;
+    else if (r.right > box.right) toolbarEl.scrollLeft += r.right - box.right + 8;
+  }
+}
+
+window.addEventListener('medkitt-info-open', (e) => { openInfoId = (e as CustomEvent<string>).detail ?? null; syncToolPageKey(); });
+window.addEventListener('medkitt-info-close', (e) => {
+  if (openInfoId === (e as CustomEvent<string>).detail) openInfoId = null;
+  syncToolPageKey();
+});
+// A calculator is a route: the rail stays up under it, so follow the hash
+window.addEventListener('hashchange', syncToolPageKey);
 
 /** Build a toolbar/drawer button for a single ToolbarItem. */
 function createToolbarButton(
@@ -126,7 +174,10 @@ function createToolbarButton(
 ): HTMLButtonElement {
   const btn = document.createElement('button');
   btn.className = 'contextual-toolbar__item';
+  const pageKey = toolPageKey(item);
+  if (pageKey) btn.setAttribute('data-tool-page', pageKey);
   if (isToolForCard(item, openNodeId)) {
+    btn.setAttribute('data-jump-active', '1');
     btn.classList.add('contextual-toolbar__item--active');
     btn.setAttribute('aria-current', 'true');
   }
@@ -190,6 +241,7 @@ function closeInfographic(): void {
   if (infographicEl) {
     infographicEl.remove();
     infographicEl = null;
+    syncToolPageKey();
   }
 }
 
@@ -299,6 +351,7 @@ function openInfographicOverlay(consultId: string): void {
   // (FlowRider 2026-07-28).
   window.addEventListener('hashchange', closeInfographic);
   infographicEl = overlay;
+  syncToolPageKey();
 
   infographicEscHandler = (e: KeyboardEvent) => {
     if (e.key === 'Escape') closeInfographic();

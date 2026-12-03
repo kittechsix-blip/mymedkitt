@@ -273,8 +273,11 @@ function destroyOverlay() {
             window.removeEventListener('hashchange', navHandler);
         }
         const prev = overlayEl._previouslyFocused;
+        const closedId = overlayEl.getAttribute('data-info-page-id');
         overlayEl.remove();
         overlayEl = null;
+        // The consult rail listens, so the key for this page stops being lit (every close path ends here).
+        window.dispatchEvent(new CustomEvent('medkitt-info-close', { detail: closedId }));
         if (prev && typeof prev.focus === 'function') {
             try {
                 prev.focus();
@@ -373,6 +376,7 @@ export function showInfoModal(pageId, anchorId) {
     overlayEl.className = 'modal-overlay info-modal-overlay active';
     overlayEl.setAttribute('role', 'dialog');
     overlayEl.setAttribute('aria-modal', 'true');
+    overlayEl.setAttribute('data-info-page-id', page.id);
     const titleElId = `info-modal-title-${page.id}`;
     overlayEl.setAttribute('aria-labelledby', titleElId);
     overlayEl.addEventListener('click', (e) => {
@@ -571,6 +575,7 @@ export function showInfoModal(pageId, anchorId) {
     panel.appendChild(body);
     overlayEl.appendChild(panel);
     document.body.appendChild(overlayEl);
+    window.dispatchEvent(new CustomEvent('medkitt-info-open', { detail: page.id }));
     // Deep-link: if an anchor was requested, scroll that trick into view and flash it.
     if (anchorId) {
         requestAnimationFrame(() => {
