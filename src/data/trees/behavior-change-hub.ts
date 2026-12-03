@@ -256,7 +256,7 @@ export const BEHAVIOR_CHANGE_HUB_NODES: DecisionNode[] = [
     type: 'result',
     module: 2,
     title: 'Thyroid Storm — Treat the Storm',
-    body: 'Open [Thyroid Emergencies](#/tree/thyroid) for the full pathway.\n\n**Next steps:**\n- **Beta-blockade (propranolol)** for adrenergic symptoms and to block T4→T3 conversion.\n- **Thionamide (PTU or methimazole)**, then **iodine (Lugol/SSKI) at least 1 hour after** the thionamide (Wolff-Chaikoff), plus **hydrocortisone**.\n- **Aggressive cooling and supportive care**; treat the precipitant (infection, etc.).\n- Monitor for high-output heart failure and arrhythmia; ICU-level care.',
+    body: 'Open [Thyroid Emergencies](#/tree/thyroid) for the full pathway.\n\n**Next steps:**\n- **Beta-blockade (propranolol)** for adrenergic symptoms and to block T4→T3 conversion.\n- **Thionamide (PTU or methimazole)**, then **iodine (Lugol/SSKI) at least 1 hour after** the thionamide (so iodine is not used to make new hormone), plus **hydrocortisone**.\n- **Aggressive cooling and supportive care**; treat the precipitant (infection, etc.).\n- Monitor for high-output heart failure and arrhythmia; ICU-level care.',
     recommendation: 'Beta-blocker + thionamide + delayed iodine + hydrocortisone + cooling; treat the precipitant; ICU.',
     citation: [6],
     safetyLevel: 'critical',
