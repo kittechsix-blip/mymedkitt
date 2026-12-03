@@ -113,8 +113,11 @@ export class TreeEngine {
 
     const previousId = this.session.history.pop()!;
 
-    // Remove the answer for the node we're leaving
-    delete this.session.answers[this.session.currentNodeId];
+    // Remove the answer for the node we're leaving, unless that node is still on the kept path
+    // (a landing on an already-answered card must not lose its answer on Back).
+    if (!this.session.history.includes(this.session.currentNodeId)) {
+      delete this.session.answers[this.session.currentNodeId];
+    }
 
     this.session.currentNodeId = previousId;
 
@@ -236,6 +239,35 @@ export class TreeEngine {
     this.session.history = [];
     this.session.answers = {};
     this.session.currentNodeId = nodeId;
+    this.saveSession();
+    return node;
+  }
+
+  /** Land on a node from search / a link / a pasted route WITHOUT erasing the session ("keep your answers").
+   *
+   *  Rule (stored shape unchanged, no migration):
+   *   - Nothing to lose (history and answers both empty): same as jumpToNode.
+   *   - Otherwise `answers` and `history` are kept verbatim. The card the clinician was on is pushed onto
+   *     `history` (unless it is already there) so header Back returns to it, then the landed card becomes current.
+   *     The pushed card was the active, unanswered one. A leftover answer under its id (the clinician answered it,
+   *     then pressed Back, which withdraws the answer but leaves the value until the next step) is removed here,
+   *     so a withdrawn answer is never shown as an answered step. The card shows on the path as its title alone.
+   *   - Landing on the card already current: no change. Landing on a card already in `history`: it is NOT pushed
+   *     again (history never gains a duplicate for it); only the current card changes.
+   *   Back walks history from the end as always. Restart (goToEntry) still clears everything. */
+  landOnNode(nodeId: string): DecisionNode | null {
+    if (!this.session) return null;
+    const node = this.nodes.get(nodeId);
+    if (!node) return null;
+    const s = this.session;
+    if (s.history.length === 0 && Object.keys(s.answers).length === 0) return this.jumpToNode(nodeId);
+    if (s.currentNodeId === nodeId) return node;
+    const left = s.currentNodeId;
+    if (left && !s.history.includes(left)) {
+      delete s.answers[left];
+      s.history.push(left);
+    }
+    s.currentNodeId = nodeId;
     this.saveSession();
     return node;
   }

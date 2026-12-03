@@ -101,6 +101,13 @@ function renderAnsweredCard(card, node, opts) {
         pill.appendChild(q);
         pill.appendChild(check);
     }
+    else {
+        // On the path without an answer (the card that was open when a search or link landed elsewhere): title alone.
+        const q = document.createElement('span');
+        q.className = 'answered-pill__q';
+        q.textContent = node.title;
+        pill.appendChild(q);
+    }
     card.appendChild(pill);
     // Expanded content container (hidden by default, shown on tap)
     const expandedContent = document.createElement('div');

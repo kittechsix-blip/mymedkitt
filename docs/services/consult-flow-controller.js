@@ -175,6 +175,27 @@ export class ConsultFlowController {
         this.cardStack = [];
         return this.engine.jumpToNode(nodeId);
     }
+    /** Land on a node without erasing answers or history (see TreeEngine.landOnNode); keeps cardStack in step with history. */
+    landOnNode(nodeId) {
+        const before = this.engine.getSession();
+        const prevLen = before ? before.history.length : 0;
+        const left = before ? before.currentNodeId : '';
+        const wasEmpty = !before || (prevLen === 0 && Object.keys(before.answers).length === 0);
+        const node = this.engine.landOnNode(nodeId);
+        if (!node)
+            return null;
+        if (wasEmpty) {
+            this.cardStack = [];
+            return node;
+        }
+        const after = this.engine.getSession();
+        if (after && after.history.length > prevLen) {
+            const leftNode = this.engine.getNode(left);
+            if (leftNode)
+                this.cardStack.push({ nodeId: left, node: leftNode });
+        }
+        return node;
+    }
     /** Get the full card stack (answered cards only) */
     getCardStack() {
         return this.cardStack;

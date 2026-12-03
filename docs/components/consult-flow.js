@@ -294,7 +294,8 @@ async function openConsultFlow(container, treeId, options) {
     const jumpId = options?.jumpToNodeId;
     const jumpValid = !!jumpId && config.nodes.some(n => n.id === jumpId);
     if (jumpValid && jumpId) {
-        controller.jumpToNode(jumpId);
+        // A landing never erases the session: it keeps answers and history (jumpToNode is for the Steps Summary jump).
+        controller.landOnNode(jumpId);
         const asked = takeSearchLanding(treeId, jumpId, Date.now());
         if (asked)
             landing = { nodeId: jumpId, asked };
