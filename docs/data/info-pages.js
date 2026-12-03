@@ -18725,7 +18725,7 @@ const MG_FVC_NIF = {
         },
         {
             heading: 'FVC (Forced Vital Capacity)',
-            body: '**Normal:** >60 mL/kg\n\n**Concerning:** 25-30 mL/kg\n\n**Critical (intubate):** 20 mL/kg or less (or <1 L in average adult) (EAN/PNS 2023)\n\n**Measure:** Every 2-4 hours in worsening patients',
+            body: '**Normal:** >60 mL/kg\n\n**Concerning:** 25-30 mL/kg\n\n**Critical (intubate):** 20 mL/kg or less (EAN/PNS 2023), or <1 L in an average adult\n\n**Measure:** Every 2-4 hours in worsening patients',
         },
         {
             heading: 'NIF (Negative Inspiratory Force)',

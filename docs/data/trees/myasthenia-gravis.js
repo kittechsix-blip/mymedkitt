@@ -48,13 +48,13 @@ export const MYASTHENIA_GRAVIS_NODES = [
         options: [
             {
                 label: 'Respiratory compromise — crisis',
-                description: 'FVC 20 mL/kg or less, NIF weaker than -40, or respiratory distress',
+                description: 'FVC 20 mL/kg or less, FVC fall of 50% in under 24 h, cannot protect airway, hypoxemia/hypercapnia, or respiratory distress',
                 next: 'mg-crisis',
                 urgency: 'critical',
             },
             {
                 label: 'Worsening but stable respiratory status',
-                description: 'Symptomatic but FVC above 20 mL/kg, NIF stronger than -40',
+                description: 'Symptomatic but FVC above 20 mL/kg, no rapid fall, airway protected, NIF stronger than -40',
                 next: 'mg-crisis-vs-cholinergic',
                 urgency: 'urgent',
             },
@@ -340,7 +340,7 @@ export const MYASTHENIA_GRAVIS_NODES = [
         type: 'info',
         module: 7,
         title: 'Airway Management',
-        body: '**Intubation indications (same thresholds as GBS; EAN/PNS 2023 [9]):**\n• FVC 20 mL/kg or less (or <1 L in average adult)\n• Hypoxemia or hypercapnia, or cannot protect the airway\n• NIF weaker than -40 cmH2O = high risk, ICU level (Lawn 2001 used -30 [10])\n• Declining trend despite treatment\n• Severe bulbar dysfunction (aspiration risk)\n• Respiratory distress, accessory muscle use\n\n[Intubation Decision Tool](#/calculator/nm-intubation) — tiers for GBS, myasthenic crisis and botulism.\n\n**⚠️ NEUROMUSCULAR BLOCKER CONSIDERATIONS:**\n\n**Succinylcholine:**\n• Variable response — may be RESISTANT (need higher dose) or SENSITIVE\n• Resistance due to reduced functional AChRs\n• Generally AVOID if possible\n\n**Rocuronium:**\n• MG patients are VERY SENSITIVE\n• Use **1/3 to 1/2 normal dose** (0.3-0.5 mg/kg instead of 0.6-1.2 mg/kg)\n• Prolonged duration of action\n• Sugammadex can reverse\n\n**Preferred approach:**\n• If possible, use topical anesthesia + sedation only (awake intubation)\n• If paralysis needed, low-dose rocuronium with sugammadex available\n\n**BiPAP:**\n• May temporize in mild respiratory failure\n• **AVOID if severe bulbar involvement** — aspiration risk\n• Not a substitute for intubation if criteria met\n\n**Anticipate difficult weaning** — may need prolonged ventilatory support.',
+        body: '**Intubation indications (same tiers as the Intubation Decision Tool (EAN/PNS 2023 [9])):**\n• FVC 20 mL/kg or less (or <1 L in average adult)\n• Hypoxemia or hypercapnia, or cannot protect the airway\n• NIF weaker than -40 cmH2O = high risk, ICU level (Lawn 2001 used -30 [10])\n• Declining trend despite treatment\n• Severe bulbar dysfunction (aspiration risk)\n• Respiratory distress, accessory muscle use\n\n[Intubation Decision Tool](#/calculator/nm-intubation) — tiers for GBS, myasthenic crisis and botulism.\n\n**⚠️ NEUROMUSCULAR BLOCKER CONSIDERATIONS:**\n\n**Succinylcholine:**\n• Variable response — may be RESISTANT (need higher dose) or SENSITIVE\n• Resistance due to reduced functional AChRs\n• Generally AVOID if possible\n\n**Rocuronium:**\n• MG patients are VERY SENSITIVE\n• Use **1/3 to 1/2 normal dose** (0.3-0.5 mg/kg instead of 0.6-1.2 mg/kg)\n• Prolonged duration of action\n• Sugammadex can reverse\n\n**Preferred approach:**\n• If possible, use topical anesthesia + sedation only (awake intubation)\n• If paralysis needed, low-dose rocuronium with sugammadex available\n\n**BiPAP:**\n• May temporize in mild respiratory failure\n• **AVOID if severe bulbar involvement** — aspiration risk\n• Not a substitute for intubation if criteria met\n\n**Anticipate difficult weaning** — may need prolonged ventilatory support.',
         citation: [2, 3, 9, 10],
         treatment: {
             firstLine: {

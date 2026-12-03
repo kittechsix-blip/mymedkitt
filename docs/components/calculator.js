@@ -13318,7 +13318,7 @@ const MG_CRISIS_CALCULATOR = {
     thresholdNote: 'If unclear, STOP all anticholinesterases and support airway. Can rechallenge later.',
     citations: ['Wendell LC, Levine JM. Myasthenic crisis. Neurohospitalist. 2011;1(1):16-22.'],
 };
-const MG_FVC_NIF_CALCULATOR = {
+export const MG_FVC_NIF_CALCULATOR = {
     id: 'mg-fvc-nif',
     title: 'MG FVC/NIF Monitoring',
     subtitle: 'Respiratory Assessment',
@@ -13328,7 +13328,7 @@ const MG_FVC_NIF_CALCULATOR = {
         { name: 'nif', label: 'NIF (MIP)', type: 'number', points: 0, unit: 'cmH2O' },
     ],
     results: [],
-    thresholdNote: 'Intubation threshold: FVC 20 mL/kg or less. High risk, ICU: NIF weaker than -40 cmH2O (EAN/PNS 2023; Lawn 2001 used -30), or FVC 21 to 25 mL/kg. Trend is critical. See the Intubate? Neuromuscular Respiratory Failure tool for the full tiers.',
+    thresholdNote: 'Intubation threshold: FVC 20 mL/kg or less. High risk, ICU: NIF weaker than -40 cmH2O (EAN/PNS 2023; Lawn 2001 used -30). FVC 21 to 25 mL/kg is concerning: trend every 2 hours. Trend is critical. See the Intubate? Neuromuscular Respiratory Failure tool for the full tiers.',
     citations: [
         'Seneviratne J, et al. Noninvasive ventilation in myasthenic crisis. Arch Neurol. 2008;65(1):54-58.',
         'van Doorn PA, Van den Bergh PYK, Hadden RDM, et al. European Academy of Neurology/Peripheral Nerve Society Guideline on diagnosis and treatment of Guillain-Barre syndrome. Eur J Neurol. 2023;30(12):3646-3674. doi:10.1111/ene.16073. PMID: 37814552.',
@@ -13343,8 +13343,12 @@ const MG_FVC_NIF_CALCULATOR = {
             risk = 'INTUBATION THRESHOLD';
             color = '--color-danger';
         }
-        else if (fvc <= 25 || nif < 40) {
+        else if (nif < 40) {
             risk = 'HIGH RISK - ICU';
+            color = '--color-warning';
+        }
+        else if (fvc <= 25) {
+            risk = 'Concerning - trend q2h';
             color = '--color-warning';
         }
         return {
