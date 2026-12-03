@@ -3,12 +3,14 @@
 // CDC 2021, Godoy 2013). Pure compute is exported so it can be tested without the DOM.
 // Registration: 'nm-intubation' in CALCULATORS (calculator.ts).
 /** Select values for the condition field. */
-export const NM_CONDITIONS = { 1: 'Guillain-Barre', 2: 'Myasthenic crisis', 3: 'Botulism' };
+export const NM_CONDITIONS = { 0: 'None selected', 1: 'Guillain-Barre', 2: 'Myasthenic crisis', 3: 'Botulism' };
 const mag = (n) => Math.abs(n);
 export function assessNm(i) {
     const t1 = [];
     if (i.fvc > 0 && i.fvc <= 20)
         t1.push(`FVC ${i.fvc} mL/kg (20 or less)`);
+    if (i.fvcHalf)
+        t1.push('FVC fall of 50% in under 24 h (EAN/PNS 2023: likely needs ventilation)');
     if (i.gasAbnormal)
         t1.push('hypoxemia or hypercapnia');
     if (i.airway)
@@ -16,8 +18,8 @@ export function assessNm(i) {
     if (t1.length)
         return { tier: 1, reasons: t1 };
     const t2 = [];
-    if (i.nif !== 0 && mag(i.nif) < 30)
-        t2.push(`NIF ${i.nif} cmH2O (weaker than -30)`);
+    if (i.nif !== 0 && mag(i.nif) < 40)
+        t2.push('NIF weaker than -40 cmH2O (EAN/PNS 2023: elective ventilation should be considered imminently; Lawn 2001 used -30)');
     if (i.mep !== 0 && mag(i.mep) < 40)
         t2.push(`MEP ${i.mep} cmH2O (below 40)`);
     if (i.fvcFall)
@@ -39,8 +41,9 @@ export function assessNm(i) {
     return t2.length ? { tier: 2, reasons: t2 } : { tier: 3, reasons: [] };
 }
 const CONDITION_NOTES = {
+    0: '**CONDITION:** Pick the condition above for GBS, MG or botulism notes.',
     1: '**GUILLAIN-BARRE:** Check [EGRIS / mEGRIS](#/calculator/gbs-egris) at admission to estimate the risk of needing ventilation (mEGRIS: EAN/PNS 2023 advises using it). Noninvasive ventilation (BiPAP) is typically unsuccessful in GBS and can be dangerous (Rabinstein 2016). EAN/PNS 2023: check FVC 3 to 6 times a day, about every 4 hours while the patient is still declining.',
-    2: '**MYASTHENIC CRISIS:** BiPAP may avoid intubation if there is no hypercapnia. A PaCO2 above 45 mmHg at BiPAP start (Seneviratne 2008) or above 50 mmHg (Rabinstein 2002) predicted BiPAP failure; use the conservative 45. Hypercapnia usually appears before hypoxemia, and the threshold for intubation should be low (Godoy 2013).',
+    2: '**MYASTHENIC CRISIS:** BiPAP may avoid intubation if there is no hypercapnia. A PaCO2 above 45 mmHg at BiPAP start (Seneviratne 2008) or above 50 mmHg (Rabinstein 2002) predicted BiPAP failure; the larger 2008 series supports 45. Hypercapnia usually appears before hypoxemia, and the threshold for intubation should be low (Godoy 2013).',
     3: '**BOTULISM:** The CDC 2021 guideline gives no botulism-specific FVC or NIF thresholds and borrows these GBS and MG values. Rapid progression over hours is highest risk. Airway compromise from cranial nerve weakness (pooled secretions, pharyngeal collapse) can come before diaphragm weakness.',
 };
 const PITFALLS = '**PITFALLS (ALL CONDITIONS):**\n• SpO2 and blood gases are late signs: hypoxia and hypercapnia may not develop until late respiratory failure (CDC 2021). Do not wait for them.\n• Facial weakness can prevent a mouthpiece seal: use a face mask device for spirometry (CDC 2021).\n• Values depend on effort and can fluctuate; serial measurements are more helpful than a single one (CDC 2021, Godoy 2013).';
@@ -59,6 +62,7 @@ export const NM_INTUBATION_CALCULATOR = {
             hideOptionPoints: true,
             description: 'Changes the condition-specific notes under the result.',
             selectOptions: [
+                { label: 'Select condition', points: 0 },
                 { label: 'Guillain-Barre syndrome', points: 1 },
                 { label: 'Myasthenic crisis', points: 2 },
                 { label: 'Botulism', points: 3 },
@@ -73,13 +77,14 @@ export const NM_INTUBATION_CALCULATOR = {
         { name: 'sbc', label: 'Single-breath count under 20', type: 'toggle', points: 1, description: 'Cannot count out loud from 1 to 20 in one breath (EAN/PNS 2023 cue to escalate).' },
         { name: 'rapid', label: 'Rapid progression over hours', type: 'toggle', points: 1, description: 'Highest-risk pattern in botulism (CDC 2021).' },
         { name: 'fvc', label: 'FVC', type: 'number', points: 0, valueIsPoints: true, unit: 'mL/kg', description: 'Forced vital capacity per kg. Leave at 0 if not measured.' },
-        { name: 'nif', label: 'NIF / MIP', type: 'number', points: 0, valueIsPoints: true, unit: 'cmH2O', description: 'Negative inspiratory force. Enter it as a negative number (for example -25) or as the magnitude (25): the tool compares the absolute value, and below 30 means weaker than -30. Leave at 0 if not measured.' },
+        { name: 'nif', label: 'NIF / MIP', type: 'number', points: 0, valueIsPoints: true, allowNegative: true, unit: 'cmH2O', description: 'Negative inspiratory force. Enter it as a negative number (for example -35) or as the magnitude (35): the tool compares the absolute value, and below 40 means weaker than -40. Leave at 0 if not measured.' },
         { name: 'mep', label: 'MEP', type: 'number', points: 0, valueIsPoints: true, unit: 'cmH2O', description: 'Maximum expiratory pressure. Leave at 0 if not measured.' },
         { name: 'fvcFall', label: 'FVC fell more than 30% from baseline', type: 'toggle', points: 1, description: 'Fall of more than 30% in 24 hours: EAN/PNS 2023 advises immediate ICU transfer.' },
+        { name: 'fvcHalf', label: 'FVC fell 50% or more in under 24 h', type: 'toggle', points: 1, description: 'EAN/PNS 2023: likely needs ventilation.' },
         { name: 'gasAbnormal', label: 'Hypoxemia or hypercapnia', type: 'toggle', points: 1, description: 'Both are late signs. If present, treat as respiratory failure.' },
     ],
     results: [],
-    thresholdNote: 'Tier 1: FVC 20 mL/kg or less, hypoxemia or hypercapnia, or cannot protect the airway. Tier 2: NIF weaker than -30 cmH2O, MEP below 40 cmH2O, FVC fall over 30%, or any clinical sign. Tier 3: none of these. NIF is compared as an absolute value, so -25 and 25 are treated the same. Note: EAN/PNS 2023 states MIP below 40 and MEP below 30 (reversed from Lawn 2001); this tool uses the Lawn values. These thresholds have not been established through prospective studies.',
+    thresholdNote: 'Tier 1: FVC 20 mL/kg or less, FVC fall of 50% or more in under 24 h, hypoxemia or hypercapnia, or cannot protect the airway. Tier 2: NIF weaker than -40 cmH2O (EAN/PNS 2023; Lawn 2001 used -30), MEP below 40 cmH2O, FVC fall over 30%, or any clinical sign. Tier 3: none of these. NIF is compared as an absolute value, so -35 and 35 are treated the same. Note: EAN/PNS 2023 states MIP below 40 and MEP below 30 (reversed from Lawn 2001); this tool uses the Lawn values. These thresholds have not been established through prospective studies.',
     citations: [
         'van Doorn PA, Van den Bergh PYK, Hadden RDM, et al. European Academy of Neurology/Peripheral Nerve Society Guideline on diagnosis and treatment of Guillain-Barre syndrome. Eur J Neurol. 2023;30(12):3646-3674. doi:10.1111/ene.16073. PMID: 37814552.',
         'Lawn ND, Fletcher DD, Henderson RD, Wolter TD, Wijdicks EFM. Anticipating mechanical ventilation in Guillain-Barre syndrome. Arch Neurol. 2001;58(6):893-898. doi:10.1001/archneur.58.6.893. PMID: 11405803.',
@@ -92,7 +97,7 @@ export const NM_INTUBATION_CALCULATOR = {
         'Rabinstein AA. Noninvasive ventilation for neuromuscular respiratory failure: when to use and when to avoid. Curr Opin Crit Care. 2016;22(2):94-99. doi:10.1097/MCC.0000000000000284. PMID: 26872323.',
     ],
     computeResult: (values) => {
-        const cond = NM_CONDITIONS[values['condition']] ? values['condition'] : 1;
+        const cond = NM_CONDITIONS[values['condition'] || 0] ? (values['condition'] || 0) : 0;
         const on = (k) => (values[k] || 0) > 0;
         const a = assessNm({
             condition: cond,
@@ -100,6 +105,7 @@ export const NM_INTUBATION_CALCULATOR = {
             nif: values['nif'] || 0,
             mep: values['mep'] || 0,
             fvcFall: on('fvcFall'),
+            fvcHalf: on('fvcHalf'),
             gasAbnormal: on('gasAbnormal'),
             airway: on('airway'),
             weakCough: on('weakCough'),
@@ -110,6 +116,7 @@ export const NM_INTUBATION_CALCULATOR = {
             sbc: on('sbc'),
             rapid: on('rapid'),
         });
+        const nothingMeasured = !(values['fvc'] || 0) && !(values['nif'] || 0) && !(values['mep'] || 0);
         const why = a.reasons.map(r => `• ${r}`).join('\n');
         const tail = `\n\n${CONDITION_NOTES[cond]}\n\n${PITFALLS}\n\n${EVIDENCE}`;
         if (a.tier === 1) {
@@ -131,8 +138,8 @@ export const NM_INTUBATION_CALCULATOR = {
         return {
             value: 'Tier 3',
             label: 'NOT AT THRESHOLD',
-            description: `**PLAN:** No tick or measurement above is past a threshold. Keep serial FVC and NIF: the trend matters more than one value, and these conditions can deteriorate quickly. Re-score with every new measurement.${tail}`,
-            colorVar: '--color-success',
+            description: `**PLAN:** ${nothingMeasured ? 'Nothing measured yet. Enter FVC and NIF; the trend matters more than one value. ' : ''}No tick or measurement above is past a threshold. Keep serial FVC and NIF: the trend matters more than one value, and these conditions can deteriorate quickly. Re-score with every new measurement.${tail}`,
+            colorVar: '--color-primary',
         };
     },
 };

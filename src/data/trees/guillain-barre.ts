@@ -335,7 +335,7 @@ export const GUILLAIN_BARRE_NODES: DecisionNode[] = [
     type: 'info',
     module: 6,
     title: 'Intubation Considerations',
-    body: '[GBS Intubation Checklist](#/calculator/gbs-intubation) - preparation and medication selection.\n\n**CRITICAL: Avoid succinylcholine**\n- Denervated muscle releases excessive potassium\n- Risk of life-threatening hyperkalemia\n- Use [rocuronium](#/drug/rocuronium/RSI) for RSI\n\n**Intubation timing:**\n- Early elective intubation is safer than emergent\n- Do not wait until respiratory failure\n- Criteria: FVC <20 mL/kg, NIF weaker than -30, bulbar compromise\n\n**Anticipate complications:**\n- Autonomic instability during laryngoscopy\n- Bradycardia, hypotension, or hypertension\n- Have atropine, vasopressors ready\n\n**RSI considerations:**\n- Rocuronium 1.2 mg/kg (avoid succinylcholine)\n- Standard induction agents (ketamine, propofol, etomidate)\n- Prepare for prolonged ventilator course\n\n**Post-intubation:**\n- Expect prolonged mechanical ventilation (weeks to months)\n- Early tracheostomy consideration if not improving\n- Sedation may be minimal (patients want to communicate)\n- Lung-protective ventilation strategies',
+    body: '[Intubation Decision Tool](#/calculator/nm-intubation) - preparation and medication selection.\n\n**CRITICAL: Avoid succinylcholine**\n- Denervated muscle releases excessive potassium\n- Risk of life-threatening hyperkalemia\n- Use [rocuronium](#/drug/rocuronium/RSI) for RSI\n\n**Intubation timing:**\n- Early elective intubation is safer than emergent\n- Do not wait until respiratory failure\n- Criteria: FVC <20 mL/kg, NIF weaker than -30, bulbar compromise\n\n**Anticipate complications:**\n- Autonomic instability during laryngoscopy\n- Bradycardia, hypotension, or hypertension\n- Have atropine, vasopressors ready\n\n**RSI considerations:**\n- Rocuronium 1.2 mg/kg (avoid succinylcholine)\n- Standard induction agents (ketamine, propofol, etomidate)\n- Prepare for prolonged ventilator course\n\n**Post-intubation:**\n- Expect prolonged mechanical ventilation (weeks to months)\n- Early tracheostomy consideration if not improving\n- Sedation may be minimal (patients want to communicate)\n- Lung-protective ventilation strategies',
     citation: [1, 2],
     treatment: {
       firstLine: {
@@ -348,7 +348,7 @@ export const GUILLAIN_BARRE_NODES: DecisionNode[] = [
       },
       monitoring: 'Anticipate autonomic instability. Have atropine and vasopressors ready. Continuous monitoring.',
     },
-    calculatorLinks: [{ id: 'gbs-intubation', label: 'Intubation Checklist' }],
+    calculatorLinks: [{ id: 'nm-intubation', label: 'Intubation Decision Tool' }],
     next: 'gbs-vent-management',
     summary: 'AVOID succinylcholine (lethal hyperkalemia from denervated muscle) — use rocuronium 1.2 mg/kg',
     safetyLevel: 'critical',

@@ -4,6 +4,7 @@ import { NM_INTUBATION_CALCULATOR as calc } from '../src/components/nm-intubatio
 import { readFileSync } from 'node:fs';
 
 const run = (v: Record<string, number>) => calc.computeResult!({ condition: 1, ...v });
+const COLOR_PRIMARY = '--color-primary';
 
 test('nothing entered: tier 3, not at threshold', () => {
   const r = run({});
@@ -17,12 +18,41 @@ test('FVC 18 mL/kg: tier 1; FVC 20 is included, 21 is not', () => {
   assert.equal(run({ fvc: 21 }).value, 'Tier 3');
 });
 
-test('NIF -25 alone: tier 2; magnitude 25 gives the same; -30 and -45 do not trigger', () => {
+test('NIF: |NIF| under 40 is tier 2 (either sign); -35 and -31 are tier 2; -40 and -45 are not', () => {
   assert.equal(run({ nif: -25 }).label, 'HIGH RISK, ICU NOW');
   assert.equal(run({ nif: 25 }).value, 'Tier 2');
-  assert.equal(run({ nif: -30 }).value, 'Tier 3');
-  assert.equal(run({ nif: 30 }).value, 'Tier 3');
+  assert.equal(run({ nif: -35 }).value, 'Tier 2');
+  assert.equal(run({ nif: 35 }).value, 'Tier 2');
+  assert.equal(run({ nif: -31 }).value, 'Tier 2');
+  assert.equal(run({ nif: -39 }).value, 'Tier 2');
+  assert.match(run({ nif: -35 }).description, /NIF weaker than -40 cmH2O \(EAN\/PNS 2023: elective ventilation should be considered imminently; Lawn 2001 used -30\)/);
+  assert.equal(run({ nif: -40 }).value, 'Tier 3');
   assert.equal(run({ nif: -45 }).value, 'Tier 3');
+  assert.equal(calc.fields.find(f => f.name === 'nif')!.allowNegative, true);
+});
+
+test('tier 3 colour is primary; nothing measured says so, measured values do not', () => {
+  const none = run({});
+  assert.equal(none.colorVar, COLOR_PRIMARY);
+  assert.match(none.description, /Nothing measured yet\. Enter FVC and NIF; the trend matters more than one value\./);
+  const measured = run({ fvc: 40, nif: -60, mep: 80 });
+  assert.equal(measured.value, 'Tier 3');
+  assert.ok(!/Nothing measured yet/.test(measured.description));
+});
+
+test('FVC fell 50% or more in under 24 h: tier 1', () => {
+  const r = run({ fvcHalf: 1 });
+  assert.equal(r.value, 'Tier 1');
+  assert.match(r.description, /FVC fall of 50% in under 24 h \(EAN\/PNS 2023: likely needs ventilation\)/);
+});
+
+test('no condition selected: prompt shown, no condition notes', () => {
+  const d = calc.computeResult!({ condition: 0 }).description;
+  assert.match(d, /\*\*CONDITION:\*\* Pick the condition above for GBS, MG or botulism notes\./);
+  assert.ok(!/GUILLAIN-BARRE:\*\*|MYASTHENIC CRISIS:\*\*|BOTULISM:\*\*/.test(d));
+  assert.equal(calc.fields[0].selectOptions![0].label, 'Select condition');
+  assert.equal(calc.fields[0].selectOptions![0].points, 0);
+  assert.match(calc.computeResult!({ condition: 2 }).description, /the larger 2008 series supports 45/);
 });
 
 test('MEP below 40, FVC fall, and any clinical sign each give tier 2', () => {
