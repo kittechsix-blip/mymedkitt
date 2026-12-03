@@ -191,7 +191,7 @@ export const SBOV_NODES: DecisionNode[] = [
     type: 'result',
     module: 3,
     title: 'Sigmoid Volvulus: Emergency Resection',
-    body: '**Urgent sigmoid resection** when endoscopic detorsion fails, or the colon is non-viable or perforated [9].\n\n**Upfront colectomy** is needed in 5-25% of patients who present with ischemia, perforation, peritonitis or septic shock [9].\n\n**Mortality risk factors:** age over 60, shock on admission, prior volvulus episode [9].\n\n**Also consider** subtotal colectomy if megacolon is present (see megacolon node) [9].',
+    body: '**Urgent sigmoid resection** when endoscopic detorsion fails, or the colon is non-viable or perforated [9].\n\n**Upfront colectomy** is needed in 5-25% of patients who present with ischemia, perforation, peritonitis or septic shock [9].\n\n**Mortality risk factors:** age over 60, shock on admission, prior volvulus episode [9].\n\n**Also consider** subtotal colectomy if megacolon is present (see [Megacolon with Volvulus](#/tree/bowel-obstruction-volvulus/node/bowel-obstruction-volvulus-sigmoid-megacolon)) [9].',
     recommendation: 'Emergency resection for nonviable, perforated or peritonitic sigmoid, or failed detorsion. Do not stop at detorsion.',
     citation: [9],
     confidence: 'recommended',
