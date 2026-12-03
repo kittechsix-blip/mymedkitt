@@ -165,7 +165,7 @@ function header(main, title) {
     home.appendChild(createPlateIcon('home'));
     home.setAttribute('aria-label', 'Home');
     home.addEventListener('click', () => { removeContextualToolbar(); router.navigate('/'); });
-    h.append(back, t, home);
+    h.append(back, home, t);
     main.appendChild(h);
 }
 function notFound(main, what) {

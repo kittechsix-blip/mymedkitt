@@ -2745,7 +2745,7 @@ body.critical-actions-open {
   border-radius: var(--radius-sm);
   padding: 10px 14px;
   font-size: 12px;
-  color: var(--color-text-secondary);
+  color: #39434B;
   line-height: 1.5;
   margin-bottom: 12px;
 }
@@ -7620,7 +7620,8 @@ body:has(.specialty-view__header) .app-header { display: none; }
   transform: translateY(1px) scale(.96); box-shadow: inset 0 1px 3px rgba(30,8,3,.5);
 }
 .consult-flow-header__pin[aria-pressed="true"] { background: linear-gradient(#FFFFFF, #F6EDE4); color: var(--color-primary); }
-.consult-flow-header__share { margin-left: auto; }
+.consult-flow-header__share, .consult-flow-header__home { margin-left: auto; }
+.consult-flow-header__share + .consult-flow-header__home { margin-left: 0; }
 .plate-icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 /* the full title, on its own row, serif, wrapping: never an ellipsis */
 .consult-flow-header__title {
@@ -7685,10 +7686,12 @@ body:has(.specialty-view__header) .app-header { display: none; }
 .btn-3d--critical, .btn-3d-danger {
   background: linear-gradient(to bottom, #C43030 0%, #B22222 55%, #8B1A1A 100%);
 }
-/* the amber "urgent" tier has no place in three colours: paper with a red edge */
+/* "urgent" keeps its pre-v4 orange fill for this release (the retint is the owner's call, see --color-warning):
+   it must stay visibly louder than an ordinary umber option. Restated here because .btn-3d above would otherwise win. */
 .btn-3d--urgent {
-  background: #FFFFFF; color: #8B1A1A; text-shadow: none; border: 1.5px solid #B22222;
-  box-shadow: 0 1px 2px rgba(36,16,4,.08);
+  background: linear-gradient(to bottom, #ffb74d 0%, #ffa502 40%, #e68a00 60%, #bf6f00 100%);
+  color: #FFFFFF; text-shadow: 0 1px 2px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.2), inset 0 -1px 0 rgba(0,0,0,0.2);
 }
 .btn-3d.selected-no, .btn-3d--black, .btn-3d-neutral {
   background: #FFFFFF; color: #141414; border: 1.5px solid #141414; text-shadow: none; box-shadow: 0 1px 2px rgba(36,16,4,.08);
