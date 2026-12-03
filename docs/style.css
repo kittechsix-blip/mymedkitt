@@ -7744,6 +7744,52 @@ body:has(.specialty-view__header) .app-header { display: none; }
 }
 .specialty-view__title { font-family: var(--font-serif); font-weight: 400; font-size: 24px; }
 
+/* ---------- Layout switch (Cards | Outline): last row of the consult plate ---------- */
+.layout-switch {
+  flex: 0 0 100%; display: flex; gap: 3px; padding: 3px; margin-top: 4px; border-radius: 8px;
+  background: rgba(30,8,3,.34);
+  box-shadow: inset 0 2px 4px rgba(30,8,3,.55), 0 1px 0 rgba(255,233,210,.22);
+}
+.layout-switch__key {
+  flex: 1 1 0; min-height: 44px; padding: 0 12px; border: 0; border-radius: 6px; background: transparent;
+  color: var(--plate-cream, #FFE9D2); font: 600 15px/1 var(--font-sans); cursor: pointer;
+  -webkit-tap-highlight-color: transparent; text-shadow: none;
+}
+.layout-switch__key--on {
+  color: #8A3324; background: linear-gradient(#FFFFFF, #F6EDE4);
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 1px 0 rgba(30,8,3,.3), 0 3px 5px -2px rgba(30,8,3,.55);
+}
+.layout-switch__key:not(.layout-switch__key--on):active { background: rgba(255,233,210,.16); }
+
+/* ---------- Pathway outline: the cards step aside, the legal disclaimer stays ---------- */
+.card-stack-container[data-layout="outline"] > :not(.wizard-disclaimer) { display: none; }
+.pathway-outline { margin: 10px 16px 24px; }
+/* wide screens: the outline sits in the same 820px column as the cards (Flow Rider reading-column cap) */
+@media (min-width: 768px) { .pathway-outline { width: min(788px, calc(100% - 32px)); margin-left: auto; margin-right: auto; } }
+.pathway-outline__section { margin: 22px 0 0; }
+.pathway-outline__section:first-child { margin-top: 12px; }
+.pathway-outline__heading {
+  margin: 0 0 10px; padding: 0 2px 8px; border-bottom: 2px solid #8A3324;
+  font: 400 26px/1.15 var(--font-serif); color: #141414; letter-spacing: -.005em;
+  display: flex; align-items: baseline; gap: 10px;
+}
+.pathway-outline__num { font: 500 13px/1 var(--font-mono); color: #5E6A74; flex: none; }
+.pathway-outline__list { display: flex; flex-direction: column; gap: 8px; }
+.pathway-outline__item {
+  background: #FFFFFF; border: 1px solid #E7D6C4; border-radius: 6px; padding: 12px 14px; cursor: pointer; min-height: 56px;
+  box-shadow: 0 1px 2px rgba(36,16,4,.06); -webkit-tap-highlight-color: transparent; scroll-margin-top: 150px;
+}
+.pathway-outline__item:active { transform: translateY(1px); }
+.pathway-outline__item--current { border-color: #8A3324; box-shadow: 0 0 0 1.5px #8A3324, 0 8px 18px -12px rgba(138,51,36,.5); }
+.pathway-outline__title { margin: 0; font: 400 21px/1.2 var(--font-serif); color: #141414; }
+.pathway-outline__item--current .pathway-outline__title { color: #8A3324; }
+.pathway-outline__here { margin-left: 4px; font: 600 13px/1 var(--font-sans); color: #8A3324; white-space: nowrap; }
+.pathway-outline__safety { margin-top: 4px; font: 600 13px/1.3 var(--font-sans); color: #8B1A1A; }
+.pathway-outline__answer { margin-top: 6px; font: 400 17px/25px var(--font-serif); color: #39434B; }
+.pathway-outline__answer p { margin: 0; }
+.pathway-outline__answer p + p { margin-top: 4px; }
+.pathway-outline__item:focus-visible { outline: 2px solid #8A3324; outline-offset: 2px; }
+
 /* ---------- cards: plain paper on the mat ---------- */
 .decision-card {
   border: 1px solid var(--card-edge); border-radius: 6px; box-shadow: var(--card-lift);

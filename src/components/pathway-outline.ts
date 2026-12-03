@@ -1,0 +1,196 @@
+// myMedKitt — Pathway outline: the whole consult on one page, behind a Cards | Outline layout switch.
+// Cards is the normal view. Outline lists every node (title + its summary) under the consult's section labels.
+
+import type { TreeConfig } from '../services/tree-service.js';
+import { buildOutline } from '../services/pathway-outline.js';
+import { renderBodyText } from './text-renderer.js';
+
+let open = false;
+let anchorId: string | null = null;
+let listening = false;
+
+export function isOutlineOpen(): boolean {
+  return open;
+}
+
+export interface LayoutSwitchHandlers {
+  onCards: () => void;
+  onOutline: () => void;
+}
+
+function paintSwitch(root: ParentNode = document): void {
+  root.querySelectorAll<HTMLButtonElement>('.layout-switch__key').forEach((b) => {
+    const on = (b.dataset.mode === 'outline') === open;
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.classList.toggle('layout-switch__key--on', on);
+  });
+}
+
+/** Append the Cards | Outline switch as the last row of the consult header plate. */
+export function renderLayoutSwitch(header: HTMLElement, handlers: LayoutSwitchHandlers): void {
+  const row = document.createElement('div');
+  row.className = 'layout-switch';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', 'Layout');
+  const keys: Array<[string, string, () => void]> = [
+    ['cards', 'Cards', handlers.onCards],
+    ['outline', 'Outline', handlers.onOutline],
+  ];
+  for (const [mode, label, handler] of keys) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'layout-switch__key';
+    b.dataset.mode = mode;
+    b.textContent = label;
+    b.addEventListener('click', handler);
+    row.appendChild(b);
+  }
+  header.appendChild(row);
+  paintSwitch(row);
+}
+
+function scrollToCurrent(container: HTMLElement): void {
+  const el = container.querySelector<HTMLElement>('.pathway-outline__item--current');
+  if (!el) return;
+  const header = container.querySelector<HTMLElement>('.consult-flow-header');
+  const hh = header ? header.getBoundingClientRect().height : 0;
+  const mRect = container.getBoundingClientRect();
+  const at = (node: Element, gap: number): number =>
+    container.scrollTop + (node.getBoundingClientRect().top - mRect.top) - hh - gap;
+  const sec = el.closest('.pathway-outline__section');
+  let top = sec ? at(sec, 10) : at(el, 70);
+  const elBottom = el.getBoundingClientRect().bottom - mRect.top - (top - container.scrollTop);
+  if (elBottom > container.clientHeight - 130) top = at(el, 90);
+  container.scrollTo({ top: Math.max(0, top), behavior: 'auto' });
+}
+
+/** Scroll the active card just below the sticky header, instantly. */
+function scrollActiveCard(container: HTMLElement): void {
+  const card = container.querySelector('.decision-card--active');
+  if (!card) return;
+  const header = container.querySelector<HTMLElement>('.consult-flow-header');
+  const hh = header ? header.getBoundingClientRect().height : 0;
+  const top = container.scrollTop + (card.getBoundingClientRect().top - container.getBoundingClientRect().top) - hh - 12;
+  container.scrollTo({ top: Math.max(0, top), behavior: 'auto' });
+}
+
+function build(config: TreeConfig, activeId: string | null, onPick: (id: string) => void): HTMLElement {
+  const root = document.createElement('section');
+  root.className = 'pathway-outline';
+  root.setAttribute('aria-label', 'Pathway outline');
+  for (const s of buildOutline(config.nodes, config.moduleLabels ?? [])) {
+    const sec = document.createElement('div');
+    sec.className = 'pathway-outline__section';
+    if (s.label) {
+      const h = document.createElement('h3');
+      h.className = 'pathway-outline__heading';
+      const num = document.createElement('span');
+      num.className = 'pathway-outline__num';
+      num.textContent = `§${s.module}`;
+      h.append(num, document.createTextNode(s.label));
+      sec.appendChild(h);
+    }
+    const list = document.createElement('div');
+    list.className = 'pathway-outline__list';
+    for (const it of s.items) {
+      const item = document.createElement('article');
+      item.className = 'pathway-outline__item';
+      item.dataset.nodeId = it.id;
+      item.tabIndex = 0;
+      item.setAttribute('role', 'button');
+      const title = document.createElement('h4');
+      title.className = 'pathway-outline__title';
+      title.textContent = it.title;
+      if (it.id === activeId) {
+        item.classList.add('pathway-outline__item--current');
+        item.setAttribute('aria-current', 'step');
+        const here = document.createElement('span');
+        here.className = 'pathway-outline__here';
+        here.textContent = '· You are here';
+        title.append(' ', here);
+      }
+      item.appendChild(title);
+      if (it.safety) {
+        const safety = document.createElement('div');
+        safety.className = 'pathway-outline__safety';
+        safety.textContent = it.safety === 'critical' ? 'Critical Safety Point' : 'Safety Consideration';
+        item.appendChild(safety);
+      }
+      if (it.summary) {
+        const answer = document.createElement('div');
+        answer.className = 'pathway-outline__answer';
+        renderBodyText(answer, it.summary);
+        item.appendChild(answer);
+      }
+      item.addEventListener('click', (e) => {
+        if ((e.target as Element).closest('a, button, .body-inline-link, .cite-link')) return;
+        onPick(it.id);
+      });
+      item.addEventListener('keydown', (e) => {
+        if (e.target !== item) return;
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPick(it.id); }
+      });
+      list.appendChild(item);
+    }
+    sec.appendChild(list);
+    root.appendChild(sec);
+  }
+  return root;
+}
+
+function insert(container: HTMLElement, config: TreeConfig, activeId: string | null): boolean {
+  const stack = container.querySelector('.card-stack-container');
+  if (!stack) return false;
+  container.querySelector('.pathway-outline')?.remove();
+  const root = build(config, activeId, (id) => {
+    closeOutline(container);
+    if (id === activeId) scrollActiveCard(container);
+    else window.dispatchEvent(new CustomEvent('medkitt-jump-node', { detail: id }));
+  });
+  stack.insertAdjacentElement('beforebegin', root);
+  stack.setAttribute('data-layout', 'outline');
+  return true;
+}
+
+function ensureListener(): void {
+  if (listening) return;
+  listening = true;
+  // Back (system gesture or browser button) dispatches a hashchange to dismiss overlays.
+  window.addEventListener('hashchange', () => {
+    if (!open) return;
+    const c = document.getElementById('main-content');
+    if (c) closeOutline(c);
+    else forget();
+  });
+}
+
+/** Forget the open state without touching the DOM (a different consult or a hard re-render). */
+export function forget(): void {
+  open = false;
+  anchorId = null;
+}
+
+export function openOutline(container: HTMLElement, config: TreeConfig, activeNodeId: string | null): void {
+  ensureListener();
+  open = true;
+  anchorId = activeNodeId;
+  if (!insert(container, config, activeNodeId)) { forget(); return; }
+  paintSwitch();
+  scrollToCurrent(container);
+}
+
+export function closeOutline(container: HTMLElement): void {
+  const wasOpen = open;
+  forget();
+  container.querySelector('.pathway-outline')?.remove();
+  container.querySelector('.card-stack-container')?.removeAttribute('data-layout');
+  paintSwitch();
+  if (wasOpen) scrollActiveCard(container);
+}
+
+/** After renderFlow rebuilt the page: keep the outline if the active card is still the one it was opened on. */
+export function reattachOutline(container: HTMLElement, config: TreeConfig, activeNodeId: string | null): void {
+  if (!open) return;
+  if (activeNodeId !== anchorId || !insert(container, config, activeNodeId)) { forget(); return; }
+  paintSwitch();
+}

@@ -22,6 +22,7 @@ export const OVERLAY_SELECTOR = [
   '.decision-map-overlay',
   '.rapid-overlay',
   '.asked-sheet-overlay',
+  '.pathway-outline',
 ].join(',');
 
 /** The open-consult slot the current consult screen holds. Stamped into every history entry as `mkSlot`. */

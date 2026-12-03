@@ -8,6 +8,7 @@ import { handleInlineLinkClick } from './text-renderer.js';
 import { renderContextualToolbar, removeContextualToolbar } from './contextual-toolbar.js';
 import { createPlateIcon } from './button-3d.js';
 import { createIcon } from './tool-icons.js';
+import { isOutlineOpen, renderLayoutSwitch, openOutline, closeOutline, reattachOutline, forget as forgetOutline } from './pathway-outline.js';
 import { createCriticalActionsButton } from './critical-actions.js';
 import { createRapidKey, openRapidCard } from './rapid-card.js';
 import { rapidLive } from '../services/rapid-service.js';
@@ -243,6 +244,7 @@ async function openConsultFlow(container, treeId, options) {
         jumpNodeListenerRegistered = true;
         window.addEventListener('medkitt-jump-node', ((e) => {
             if (controller && delegatedContainer) {
+                forgetOutline();
                 trackedJump(e.detail);
                 renderFlow(delegatedContainer);
                 // Scroll to the active card after jump
@@ -387,6 +389,7 @@ function renderFlow(container) {
             onOptionSelect: (i) => {
                 if (!controller)
                     return;
+                forgetOutline();
                 const nextNode = controller.selectOption(i);
                 // Track node visit for KittMD analytics
                 if (nextNode && currentTreeId) {
@@ -405,6 +408,7 @@ function renderFlow(container) {
             onContinue: () => {
                 if (!controller)
                     return;
+                forgetOutline();
                 const nextNode = controller.continueToNext();
                 // Track node visit for KittMD analytics
                 if (nextNode && currentTreeId) {
@@ -422,6 +426,7 @@ function renderFlow(container) {
             onInputContinue: (values) => {
                 if (!controller)
                     return;
+                forgetOutline();
                 const nextNode = controller.continueWithInput(values);
                 if (nextNode && currentTreeId) {
                     trackNodeVisit(currentTreeId, nextNode.id, nextNode);
@@ -457,6 +462,7 @@ function renderFlow(container) {
         landing = null;
     }
     container.appendChild(stackContainer);
+    reattachOutline(container, currentConfig, currentNode?.id ?? null);
     // Keep browser history in step with the cards on screen (back gesture support)
     syncConsultHistory(cardStack.length);
     // Contextual toolbar
@@ -829,6 +835,10 @@ function renderFlowHeader(container, categoryId) {
     backBtn.appendChild(createIcon('back', 'plate-icon'));
     backBtn.setAttribute('aria-label', 'Back');
     backBtn.addEventListener('click', () => {
+        if (isOutlineOpen()) {
+            closeOutline(container);
+            return;
+        }
         if (controller?.canGoBack() && canStepBackViaHistory()) {
             // We own the entry below: let popstate do the step so gesture and button stay in sync.
             stepBackViaHistory();
@@ -983,6 +993,16 @@ function renderFlowHeader(container, categoryId) {
     header.appendChild(homeBtn);
     header.appendChild(title);
     header.appendChild(progress);
+    // Row 4: Layout switch (Cards | Outline)
+    renderLayoutSwitch(header, {
+        onCards: () => { if (isOutlineOpen())
+            closeOutline(container); },
+        onOutline: () => {
+            if (!controller || !currentConfig || isOutlineOpen())
+                return;
+            openOutline(container, currentConfig, controller.getCurrentNode()?.id ?? null);
+        },
+    });
     container.appendChild(header);
 }
 /** Toast with Undo after Reset. Undo only applies while the stack is still empty. */
@@ -1031,6 +1051,7 @@ export function getConsultTitle(treeId) {
 function onInlineLinkClick(e) {
     handleInlineLinkClick(e, (nodeId) => {
         if (controller && delegatedContainer) {
+            forgetOutline();
             trackedJump(nodeId);
             renderFlow(delegatedContainer);
         }
