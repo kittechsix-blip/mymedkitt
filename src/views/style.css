@@ -97,11 +97,30 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* The app draws under the iPhone / iPad status bar (viewport-fit=cover, translucent
+   status bar). Nothing tappable may sit there: iOS blurs that zone and does not pass
+   taps through it. #app keeps clear of it and an umber band fills it, so the clock
+   and battery read in white. --safe-top is 0 where there is no status bar overlap. */
+:root { --safe-top: env(safe-area-inset-top, 0px); }
+
 #app {
   display: flex;
   flex-direction: column;
   height: 100vh;
   max-height: 100vh;
+  padding-top: var(--safe-top);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--safe-top);
+  background: #6E271A;
+  z-index: 90;
+  pointer-events: none;
 }
 
 /* ===================================================================
@@ -6056,7 +6075,7 @@ body.critical-actions-open {
 /* ---- Hubs home page ---- */
 .hubs-home {
   padding: 16px;
-  padding-top: calc(env(safe-area-inset-top, 0) + 12px);
+  padding-top: 12px;
 }
 .hubs-home__header {
   margin-bottom: 18px;
@@ -6202,7 +6221,7 @@ body.critical-actions-open {
 /* ---- Tricks home page ---- */
 .tricks-home {
   padding: 16px;
-  padding-top: calc(env(safe-area-inset-top, 0) + 12px);
+  padding-top: 12px;
 }
 .tricks-home__header {
   margin-bottom: 18px;
