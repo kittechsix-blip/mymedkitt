@@ -9,6 +9,7 @@ import { createDecisionCard } from './decision-card.js';
 import { handleInlineLinkClick } from './text-renderer.js';
 import { renderContextualToolbar, removeContextualToolbar } from './contextual-toolbar.js';
 import { createPlateIcon } from './button-3d.js';
+import { createIcon } from './tool-icons.js';
 import { createCriticalActionsButton } from './critical-actions.js';
 import { createRapidKey, openRapidCard } from './rapid-card.js';
 import { rapidLive } from '../services/rapid-service.js';
@@ -617,7 +618,7 @@ function renderConsultSearch(container: HTMLElement): void {
   // Toggle button (magnifying glass)
   const toggleBtn = document.createElement('button');
   toggleBtn.className = 'consult-search__toggle';
-  toggleBtn.innerHTML = '&#x1F50D;';
+  toggleBtn.appendChild(createIcon('search', 'plate-icon'));
   toggleBtn.setAttribute('aria-label', 'Search this consult');
   toggleBtn.addEventListener('click', () => {
     searchOpen = !searchOpen;
@@ -840,7 +841,7 @@ function renderFlowHeader(container: HTMLElement, categoryId: string): void {
   // Back button — scroll up or exit
   const backBtn = document.createElement('button');
   backBtn.className = 'consult-flow-header__back';
-  backBtn.textContent = '\u2190';
+  backBtn.appendChild(createIcon('back', 'plate-icon'));
   backBtn.setAttribute('aria-label', 'Back');
   backBtn.addEventListener('click', () => {
     if (controller?.canGoBack() && canStepBackViaHistory()) {
@@ -868,7 +869,7 @@ function renderFlowHeader(container: HTMLElement, categoryId: string): void {
   // Reset button — one tap; offers a short Undo when there was progress to lose
   const resetBtn = document.createElement('button');
   resetBtn.className = 'consult-flow-header__reset';
-  resetBtn.textContent = '\u21BA';
+  resetBtn.appendChild(createIcon('reset', 'plate-icon'));
   resetBtn.setAttribute('aria-label', 'Reset to start');
   resetBtn.addEventListener('click', () => {
     if (!controller || !currentEntryNodeId) return;

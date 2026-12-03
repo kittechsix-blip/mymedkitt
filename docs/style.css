@@ -7914,3 +7914,45 @@ body:has(.specialty-view__header) .app-header { display: none; }
 .drug-window .drug-section-warning .info-page-text { color: #8B1A1A; }
 .drug-window .drug-section-warning { border: 1px solid #E7D6C4; }
 .drug-window .info-page-section:has(.drug-section-danger) > .info-page-section-heading { color: var(--color-danger); }
+
+/* ===================================================================
+   ONE ICON LANGUAGE (t13)
+   Line icons (see components/tool-icons.ts): current text colour; umber only for the active
+   item; danger red only on a do-not tool (Stop / Contra / Avoid), where the emoji was already red.
+   =================================================================== */
+
+.tool-icon,
+.tab-icon {
+  display: block;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tool-icon { width: 22px; height: 22px; }
+.tool-icon--danger { color: var(--color-danger); }
+
+/* the rail keeps the emoji's 22px line box, so the rail does not grow or shrink */
+.contextual-toolbar__icon { display: flex; align-items: center; justify-content: center; height: 22px; }
+.contextual-toolbar__item--active .tool-icon { color: var(--color-primary); }
+.contextual-toolbar[data-consult="onc-drug-side-effects"] .contextual-toolbar__icon { font-size: 0; }
+.toolbar-tools-item__icon { display: flex; align-items: center; justify-content: center; }
+
+/* header buttons and search: same weight */
+.consult-search__toggle { color: var(--color-text-secondary); }
+.consult-search__toggle .plate-icon { width: 18px; height: 18px; }
+.dashboard-hero-search__icon { display: inline-flex; opacity: 1; color: var(--color-text-secondary); }
+.dashboard-hero-search__icon .plate-icon { width: 22px; height: 22px; }
+
+/* Home / Pharmacy / Med-Calc bar */
+.bottom-tab-bar { background: #FFFFFF; }
+.tab-item { color: var(--color-text-secondary); gap: 4px; }
+.tab-item .tab-icon { width: 24px; height: 24px; filter: none; }
+.tab-item.active { color: var(--color-primary); }
+.tab-item.active .tab-icon { filter: none; stroke-width: 2; }
+.tab-item-label { font-size: 11px; font-weight: 500; letter-spacing: 0; }
+.tab-item.active .tab-item-label { font-weight: 700; }
+.contextual-toolbar[data-consult="onc-drug-side-effects"] .contextual-toolbar__icon { height: 20px; }
+.contextual-toolbar[data-consult="onc-drug-side-effects"] .tool-icon { width: 20px; height: 20px; }

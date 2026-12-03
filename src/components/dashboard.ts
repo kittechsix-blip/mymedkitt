@@ -3,6 +3,7 @@
 
 import { getAllCategories, getCategoryColors } from '../services/category-service.js';
 import { buildSpecialtyGradient } from './button-3d.js';
+import { createIcon } from './tool-icons.js';
 import { router } from '../services/router.js';
 import { isSharedMode, getSharedTreeIds, grantFullAccess } from '../services/shared-mode.js';
 import type { Category } from '../models/types.js';
@@ -480,7 +481,7 @@ export function renderDashboard(container: HTMLElement): void {
 
   const searchIcon = document.createElement('span');
   searchIcon.className = 'dashboard-hero-search__icon';
-  searchIcon.textContent = '🔍';
+  searchIcon.appendChild(createIcon('search', 'plate-icon'));
   searchIcon.setAttribute('aria-hidden', 'true');
 
   const searchInput = document.createElement('input');

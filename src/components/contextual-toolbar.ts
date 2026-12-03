@@ -8,6 +8,7 @@ import { showInfoModal } from './info-page.js';
 import { showDrugModal } from './drug-store.js';
 import { FLAGS } from '../data/feature-flags.js';
 import { logTelemetry } from '../services/kittmd-analytics.js';
+import { createIcon, resolveToolIcon } from './tool-icons.js';
 import type { ConsultFlowController } from '../services/consult-flow-controller.js';
 
 let toolbarEl: HTMLElement | null = null;
@@ -83,7 +84,7 @@ export function renderContextualToolbar(
     toolsBtn.className = 'contextual-toolbar__item toolbar-tools-btn';
     const toolsIcon = document.createElement('span');
     toolsIcon.className = 'contextual-toolbar__icon';
-    toolsIcon.textContent = '\u{1F9F0}'; // 🧰
+    toolsIcon.appendChild(createIcon('toolbox'));
     const toolsLabel = document.createElement('span');
     toolsLabel.textContent = 'Tools ▾'; // Tools ▾
     toolsBtn.appendChild(toolsIcon);
@@ -100,7 +101,7 @@ export function renderContextualToolbar(
 
   const overflowIcon = document.createElement('span');
   overflowIcon.className = 'contextual-toolbar__icon';
-  overflowIcon.textContent = '\u2022\u2022\u2022';
+  overflowIcon.appendChild(createIcon('more'));
   const overflowLabel = document.createElement('span');
   overflowLabel.textContent = 'More';
 
@@ -124,7 +125,8 @@ function createToolbarButton(
   btn.className = 'contextual-toolbar__item';
   const icon = document.createElement('span');
   icon.className = 'contextual-toolbar__icon';
-  icon.textContent = item.icon;
+  const resolved = resolveToolIcon(item);
+  icon.appendChild(createIcon(resolved.name, 'tool-icon', resolved.danger));
   const label = document.createElement('span');
   label.textContent = item.label;
   btn.appendChild(icon);
@@ -351,7 +353,8 @@ function toggleToolsSheet(
     row.className = 'toolbar-tools-item';
     const icon = document.createElement('span');
     icon.className = 'toolbar-tools-item__icon';
-    icon.textContent = item.icon;
+    const resolved = resolveToolIcon(item);
+    icon.appendChild(createIcon(resolved.name, 'tool-icon', resolved.danger));
     const label = document.createElement('span');
     label.className = 'toolbar-tools-item__label';
     label.textContent = item.label;

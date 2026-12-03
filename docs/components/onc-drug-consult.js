@@ -8,6 +8,7 @@ import { router } from '../services/router.js';
 import { isTreeHidden } from '../data/feature-flags.js';
 import { renderContextualToolbar, removeContextualToolbar } from './contextual-toolbar.js';
 import { createPlateIcon } from './button-3d.js';
+import { createIcon } from './tool-icons.js';
 import { createCriticalActionsButton } from './critical-actions.js';
 import { renderInlineCitations } from './reference-table.js';
 import { renderBodyText } from './text-renderer.js';
@@ -152,7 +153,8 @@ class Refs {
 // -------------------------------------------------------------------
 function header(main, title) {
     const h = el('div', 'consult-flow-header');
-    const back = el('button', 'consult-flow-header__back', '←');
+    const back = el('button', 'consult-flow-header__back');
+    back.appendChild(createIcon('back', 'plate-icon'));
     back.setAttribute('aria-label', 'Back');
     back.addEventListener('click', () => {
         if (window.history.length > 1)
