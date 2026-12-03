@@ -8,6 +8,7 @@ import { create3DButton } from './button-3d.js';
 import { findDrugIdByName } from '../data/drug-store.js';
 import { showMseSummaryModal } from './mse-summary-modal.js';
 import { router } from '../services/router.js';
+import { markAnswerLine } from './answer-emphasis.js';
 /** Create a decision card DOM element for the given node */
 export function createDecisionCard(node, opts) {
     const card = document.createElement('div');
@@ -414,7 +415,9 @@ function renderBodyWithAccordion(container, node) {
         const summaryEl = document.createElement('p');
         summaryEl.className = 'card-summary';
         summaryEl.textContent = node.summary;
+        markAnswerLine(summaryEl);
         container.appendChild(summaryEl);
+        container.classList.add('decision-card--answer-first');
         // Full body in accordion
         if (node.body) {
             const details = document.createElement('details');
@@ -443,7 +446,9 @@ function renderBodyWithAccordion(container, node) {
             const body = document.createElement('div');
             body.className = 'decision-card__body';
             renderBodyText(body, node.body, { noDoseCalc: isDoseCalcOptedOut(node.id) });
+            markAnswerLine(body);
             container.appendChild(body);
+            container.classList.add('decision-card--answer-first');
         }
     }
 }

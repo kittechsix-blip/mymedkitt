@@ -7743,3 +7743,33 @@ body:has(.specialty-view__header) .app-header { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .btn-3d, .category-card-v2, .consult-flow-header__back { transition: none; }
 }
+
+/* ---------- the answer line as the hero (question and info cards) ----------
+   The card title steps back to a small label and the answer line is the largest thing on the card.
+   Doses and thresholds are picked out by weight only (span.card-dose, same characters, no colour). */
+.decision-card--answer-first > .decision-card__title {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-wrap: pretty;
+  color: var(--color-text-secondary);
+  margin: 0 0 12px;
+}
+.decision-card--answer-first > .card-answer {
+  font-size: 22px;
+  line-height: 1.42;
+  letter-spacing: -0.003em;
+  margin: 0 0 20px;
+  text-wrap: pretty;
+  hyphens: manual;
+}
+.decision-card--answer-first > .card-summary.card-answer { max-width: 34ch; }
+/* Long answers: one step smaller so they stay a few lines. */
+.decision-card--answer-first > .card-answer--long { font-size: 20px; line-height: 1.45; }
+.decision-card--answer-first > .decision-card__body.card-answer p { margin-bottom: 12px; }
+.decision-card--answer-first > .decision-card__body.card-answer p:last-child { margin-bottom: 0; }
+.card-dose { font-weight: 700; }
+.decision-card--answer-first > .safety-banner { margin-bottom: 16px; }
+.decision-card--answer-first > .card-accordion { margin-top: 4px; }

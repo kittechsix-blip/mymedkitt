@@ -11,6 +11,7 @@ import { showMseSummaryModal } from './mse-summary-modal.js';
 import type { DecisionNode, TreatmentRegimen, DrugRegimen, NodeInput } from '../models/types.js';
 import type { TreeConfig } from '../services/tree-service.js';
 import { router } from '../services/router.js';
+import { markAnswerLine } from './answer-emphasis.js';
 
 export interface CardOptions {
   state: 'active' | 'answered';
@@ -498,7 +499,9 @@ function renderBodyWithAccordion(container: HTMLElement, node: DecisionNode): vo
     const summaryEl = document.createElement('p');
     summaryEl.className = 'card-summary';
     summaryEl.textContent = node.summary;
+    markAnswerLine(summaryEl);
     container.appendChild(summaryEl);
+    container.classList.add('decision-card--answer-first');
 
     // Full body in accordion
     if (node.body) {
@@ -530,7 +533,9 @@ function renderBodyWithAccordion(container: HTMLElement, node: DecisionNode): vo
       const body = document.createElement('div');
       body.className = 'decision-card__body';
       renderBodyText(body, node.body, { noDoseCalc: isDoseCalcOptedOut(node.id) });
+      markAnswerLine(body);
       container.appendChild(body);
+      container.classList.add('decision-card--answer-first');
     }
   }
 }
