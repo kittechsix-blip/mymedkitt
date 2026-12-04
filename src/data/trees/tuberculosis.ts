@@ -158,7 +158,7 @@ export const TUBERCULOSIS_NODES: DecisionNode[] = [
     options: [
       {
         label: 'AFB (+) / NAA (+)',
-        description: 'Presumptive TB confirmed — initiate treatment',
+        description: 'Presumptive TB — initiate treatment; confirm with culture',
         next: 'tb-confirmed',
         urgency: 'critical',
       },
