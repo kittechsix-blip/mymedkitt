@@ -4755,14 +4755,6 @@ body.critical-actions-open {
   overflow: hidden;
 }
 
-.nihss-row-progress-fill {
-  display: block;
-  width: 0;
-  height: 100%;
-  background: #0f8f84;
-  transition: width 0.2s ease;
-}
-
 .nihss-row-note {
   margin: 0 2px 10px;
   color: #315d58;
@@ -4854,12 +4846,6 @@ body.critical-actions-open {
   width: 100%;
   min-height: 48px;
   margin: 4px 0 12px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .nihss-row-progress-fill {
-    transition: none;
-  }
 }
 
 .extubation-fast-detail-list {
@@ -8237,6 +8223,197 @@ body:has(.drug-plate) .app-header { display: none; }
   }
 }
 .main-content.calculator-container--nihss > .calculator-header.calculator-header--plate { width: min(calc(100% - 24px), 720px); margin: 0 auto 14px; }
+
+/* ===== g03: scored bedside tools (nihss, stroke-syndrome, extubation checklist) as one scoring instrument ===== */
+/* g03: the scored bedside tools (NIHSS, Stroke Syndrome, Extubation checklist) as one scoring instrument in the Framed brand.
+   Scope: .calculator-container--nihss (the app puts that class on exactly these three tools). Replaces the teal look, the grey progress line,
+   the heavy black item heads and the plain white rows. Nothing is added to or removed from the clinical text; the item code span and the progress slots come from calculator.ts. Colour: umber = where you are, red = the tool's own danger class,
+   amber = the tool's own warning class (same amber as the safety plates), green only where the tool itself says "clear". */
+
+.calculator-container--nihss {
+  --g-hi: #9C4430; --g-mid: #8A3324; --g-lo: #6E271A; --g-edge: #4A1C12; --g-cream: #FFE9D2;
+  --g-paper: linear-gradient(to bottom, #FFFFFF 0%, #FBF5EC 100%);
+  --o-band: #F6EBDD; --o-band-ink: #141414; --o-band-edge: #D9C3AC;
+}
+
+/* ================= the readout: the standard calculator instrument (band over paper) ================= */
+.calculator-container--nihss .calculator-score-display {
+  --pad: 18px;
+  display: block; width: min(calc(100% - 24px), 720px); max-width: none; margin: 8px auto 18px; padding: 0 var(--pad) var(--pad); text-align: left; overflow: hidden;
+  background: #FFFFFF; border: 1px solid #E7D6C4; border-left: 1px solid #E7D6C4; border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(36,16,4,.06), 0 12px 32px -18px rgba(36,16,4,.3); backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+.calculator-container--nihss .nihss-fast-score-display { padding-bottom: 0; }
+/* severity: only the tool's own colour class (the tool sets var(--color-danger)/(--color-warning) as the label's inline style, so the selector reads that); neutral until an item is answered (like the standard tools) */
+.calculator-container--nihss:has(.nihss-fast-sheet :is(.nihss-row-option, .nihss-fast-score-btn).active) .calculator-score-display:has(.calculator-result-label[style*="--color-danger"]) {
+  --o-band: #B22222; --o-band-ink: #FFFFFF; --o-band-edge: #8B1A1A;
+}
+.calculator-container--nihss:has(.nihss-fast-sheet :is(.nihss-row-option, .nihss-fast-score-btn).active) .calculator-score-display:has(.calculator-result-label[style*="--color-warning"]) {
+  --o-band: #E67E00; --o-band-ink: #2E1700; --o-band-edge: #8F4A00;
+}
+.calculator-container--nihss .calculator-score-number,
+.calculator-container--nihss .calculator-result-label {
+  background: var(--o-band); color: var(--o-band-ink) !important; margin-left: calc(var(--pad) * -1); margin-right: calc(var(--pad) * -1);
+  padding-left: var(--pad); padding-right: var(--pad); text-shadow: none; text-transform: none; letter-spacing: 0; text-align: left;
+}
+.calculator-container--nihss .calculator-score-number {
+  margin-top: 0; padding-top: 16px; padding-bottom: 2px; line-height: 1; font-weight: 600; font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums; font-size: clamp(56px, 17vw, 72px); letter-spacing: -.03em; overflow-wrap: anywhere;
+}
+.calculator-container--nihss .calculator-result-label {
+  margin-top: 0; margin-bottom: 0; padding-top: 4px; padding-bottom: 16px; font: 600 18px/1.3 var(--font-sans); border-bottom: 1px solid var(--o-band-edge);
+}
+.calculator-container--nihss .nihss-fast-score-display .calculator-result-label { border-bottom: 0; }
+.calculator-container--nihss .calculator-result-risk {
+  color: #141414; font-family: var(--font-serif); font-size: 18px; line-height: 27px; margin-top: 16px; overflow-wrap: anywhere;
+}
+.calculator-container--nihss .nihss-fast-score-display .calculator-result-risk { display: none; }
+.calculator-container--nihss .calculator-result-risk p > strong:first-child { color: #141414; font: 600 15px/1.3 var(--font-sans); }
+.calculator-container--nihss .calculator-copy-btn { display: none; }
+/* sticky (desktop) keeps working: the same compact band as the standard tools */
+.calculator-container--nihss .calculator-score-display--stuck { padding: 0 12px; --pad: 12px; background: var(--o-band); display: flex; align-items: baseline; flex-wrap: wrap; gap: 12px; }
+.calculator-container--nihss .calculator-score-display--stuck .calculator-score-number { font-size: 30px; padding: 8px 0; margin: 0; }
+.calculator-container--nihss .calculator-score-display--stuck .calculator-result-label { margin: 0; padding: 0; font-size: 16px; border-bottom: 0; }
+.calculator-container--nihss .calculator-score-display--stuck .calculator-result-risk { display: none; }
+
+/* ================= the sheet ================= */
+/* this app zeroes the mat padding on these sheets, so the sheet and readout keep their own inset (min(100% - 24px, 720px)) */
+.calculator-container--nihss .nihss-fast-sheet { width: min(calc(100% - 24px), 720px); max-width: none; margin: 0 auto; padding: 0; background: transparent; }
+.calculator-container--nihss .calculator-description { display: none; }
+
+/* status row: the count and the slots (or Reset and the count) */
+.calculator-container--nihss .nihss-fast-actions {
+  display: flex; align-items: center; gap: 12px; padding: 2px 2px 14px; margin: 0; border: 0;
+}
+.calculator-container--nihss .nihss-fast-completion {
+  flex: 0 0 auto; color: #39434B; font: 600 15px/1.2 var(--font-sans); font-variant-numeric: tabular-nums;
+}
+.calculator-container--nihss .nihss-row-progress {
+  position: relative; display: flex; gap: 3px; flex: 1 1 auto; height: 18px; overflow: visible; background: transparent; border-radius: 0;
+}
+.calculator-container--nihss .nihss-row-progress > .nihss-row-slot {
+  flex: 1 1 0; min-width: 0; height: 18px; border-radius: 2px; background: #E7D6C4; border: 1px solid #C9AE92;
+  box-shadow: inset 0 2px 3px rgba(36,16,4,.28); box-sizing: border-box; transition: background 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
+}
+.calculator-container--nihss .nihss-row-progress > .nihss-row-slot.is-on {
+  background: linear-gradient(to bottom, var(--g-hi), var(--g-lo)); border-color: #4A1C12;
+  box-shadow: inset 0 1px 0 rgba(255,233,210,.45), 0 1px 1px rgba(36,16,4,.35);
+}
+.calculator-container--nihss .nihss-row-note { margin: -6px 2px 12px; color: #5E6A74; font: 500 15px/1.3 var(--font-sans); }
+
+/* reset: a raised paper key */
+.calculator-container--nihss .nihss-fast-reset {
+  min-height: 48px; padding: 0 18px; border-radius: 6px; color: #5E2216; font: 600 15px/1 var(--font-sans);
+  background: var(--g-paper); border: 1px solid #D5BFA5; border-bottom-color: #A98B6D;
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 3px 0 #C9A58A, 0 6px 6px -3px rgba(36,16,4,.4); transition: transform 100ms var(--ease-out), box-shadow 100ms var(--ease-out);
+  touch-action: manipulation;
+}
+.calculator-container--nihss .nihss-fast-reset:active { transform: translateY(3px); box-shadow: inset 0 2px 4px rgba(36,16,4,.25), 0 0 0 #C9A58A; background: #F4E9DC; }
+.calculator-container--nihss .nihss-row-reset { display: block; width: 100%; margin: 6px 0 14px; }
+
+/* ================= each item: a milled frame, an umber head plate with the code on a stub, raised keys ================= */
+.calculator-container--nihss .nihss-fast-item {
+  --b: 5px; margin: 0 0 14px; padding: 0 0 10px; overflow: hidden; background: #FBF5EC; backdrop-filter: none; -webkit-backdrop-filter: none;
+  border-style: solid; border-width: var(--b); border-color: var(--mb-top) var(--mb-right) var(--mb-bottom) var(--mb-left); border-radius: 4px;
+  box-shadow: 0 0 0 1px var(--mb-edge), inset 0 0 0 1px rgba(255,226,198,.6), 0 10px 20px -10px rgba(36,16,4,.55), 0 2px 5px rgba(36,16,4,.16);
+}
+/* the head plate (NIHSS: the row; the other two: the heading itself) */
+.calculator-container--nihss .nihss-fast-item > .nihss-row-head,
+.calculator-container--nihss .nihss-fast-item > .nihss-fast-title {
+  display: flex; align-items: center; gap: 10px; box-sizing: border-box; min-height: 56px; margin: 0; padding: 6px 10px 6px 6px;
+  background: linear-gradient(to bottom, var(--g-hi) 0%, var(--g-mid) 55%, #722A1C 100%); border-bottom: 1px solid #5E2216;
+  box-shadow: inset 0 1px 0 rgba(255,233,210,.4), inset 0 -1px 0 rgba(30,8,3,.45);
+}
+.calculator-container--nihss .nihss-fast-title {
+  color: #FFFFFF; text-shadow: 0 1px 1px rgba(30,8,3,.35); font: 700 17px/1.2 var(--font-sans); letter-spacing: .01em; text-transform: none; overflow-wrap: anywhere;
+}
+.calculator-container--nihss .nihss-row-head > .nihss-fast-title { flex: 1 1 auto; min-width: 0; margin: 0; }
+.calculator-container--nihss .nihss-fast-title .nihss-fast-code {
+  display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; box-sizing: border-box; min-width: 46px; height: 44px; padding: 0 10px; border-radius: 4px;
+  color: #6E271A; font: 700 20px/1 var(--font-sans); font-variant-numeric: tabular-nums; letter-spacing: 0; text-shadow: none;
+  background: linear-gradient(to bottom, #FFF6EA 0%, #F2DEC6 100%); border: 1px solid #5E2216;
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 2px 0 #4A1C12, 0 4px 5px -1px rgba(30,8,3,.45);
+}
+.calculator-container--nihss .nihss-fast-title:has(.nihss-fast-code) { display: flex; align-items: center; gap: 12px; }
+.calculator-container--nihss .nihss-row-head > .nihss-fast-title:has(.nihss-fast-code) { background: none; }
+.calculator-container--nihss .nihss-fast-title .nihss-fast-sep { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.calculator-container--nihss .nihss-fast-title .nihss-fast-name { min-width: 0; }
+/* the item's own score, shown on the right of the plate as an inset window */
+.calculator-container--nihss .nihss-row-badge {
+  flex: 0 0 auto; min-width: 44px; height: 44px; padding: 0 10px; border-radius: 4px; box-sizing: border-box;
+  color: #FFE9D2; background: rgba(30,8,3,.4); border: 1px solid #4A1C12; box-shadow: inset 0 2px 4px rgba(30,8,3,.55), 0 1px 0 rgba(255,233,210,.25);
+  font: 700 22px/1 var(--font-sans); font-variant-numeric: tabular-nums;
+}
+.calculator-container--nihss .nihss-row-badge.scored { background: linear-gradient(to bottom, #FFF6EA, #F2DEC6); color: #6E271A; border-color: #4A1C12; box-shadow: inset 0 1px 0 #FFFFFF, 0 1px 2px rgba(30,8,3,.4); }
+
+.calculator-container--nihss .nihss-fast-prompt {
+  margin: 0; padding: 10px 12px 0; color: #39434B; font: 400 16px/1.4 var(--font-serif);
+}
+.calculator-container--nihss .nihss-row-options { gap: 8px; padding: 10px 10px 2px; }
+
+/* NIHSS options: a raised paper key, its score on a number stub at the left, a real press */
+.calculator-container--nihss .nihss-row-option {
+  --k-edge: #C9A58A; align-items: stretch; gap: 0; min-height: 56px; padding: 0; overflow: hidden; border-radius: 6px; color: #141414;
+  background: var(--g-paper); border: 1px solid #D5BFA5; border-bottom-color: #A98B6D;
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 3px 0 var(--k-edge), 0 6px 6px -3px rgba(36,16,4,.4);
+  transition: transform 100ms var(--ease-out), box-shadow 100ms var(--ease-out), background 100ms var(--ease-out);
+}
+.calculator-container--nihss .nihss-row-option:active { transform: translateY(3px); box-shadow: inset 0 2px 4px rgba(36,16,4,.25), 0 0 0 var(--k-edge); }
+.calculator-container--nihss .nihss-row-option-pts {
+  flex: 0 0 52px; display: flex; align-items: center; justify-content: center; color: #6E271A; font: 700 24px/1 var(--font-sans); font-variant-numeric: tabular-nums;
+  background: linear-gradient(to bottom, #F6EBDD, #E7D6C4); border-right: 1px solid #C9AE92; box-shadow: inset 0 1px 0 rgba(255,255,255,.7);
+}
+.calculator-container--nihss .nihss-row-option-label { flex: 1 1 auto; align-self: center; padding: 9px 12px; color: inherit; font: 600 16px/1.3 var(--font-sans); }
+/* lit: the chosen key is umber, its stub inverted (dark milled, cream numeral) */
+.calculator-container--nihss .nihss-row-option.active {
+  --k-edge: #4A1C12; color: #FFFFFF; background: linear-gradient(to bottom, var(--g-hi) 0%, var(--g-mid) 55%, var(--g-lo) 100%); border-color: #5E2216;
+  box-shadow: inset 0 1px 0 rgba(255,233,210,.42), inset 0 -1px 0 rgba(30,8,3,.4), 0 3px 0 var(--k-edge), 0 6px 8px -3px rgba(36,16,4,.4);
+}
+.calculator-container--nihss .nihss-row-option.active:active { box-shadow: inset 0 2px 3px rgba(30,8,3,.4), 0 0 0 var(--k-edge); }
+.calculator-container--nihss .nihss-row-option.active .nihss-row-option-pts {
+  color: #FFE9D2; background: linear-gradient(to bottom, #5E2216, #43160D); border-right: 1px solid #2A0D06; box-shadow: inset 0 2px 4px rgba(10,2,0,.55);
+}
+
+/* Stroke Syndrome and Extubation: the numbered keys / choice keys, then the app's own option text beneath, quiet */
+.calculator-container--nihss .nihss-fast-score-row {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; margin: 0; padding: 12px 10px 4px; border: 0; background: transparent; box-shadow: none; border-radius: 0; max-width: none;
+}
+.calculator-container--nihss .nihss-fast-score-btn {
+  --k-edge: #C9A58A; min-width: 0; height: auto; min-height: 56px; padding: 6px 8px; border-radius: 6px; color: #6E271A; font: 700 24px/1.15 var(--font-sans); font-variant-numeric: tabular-nums;
+  background: var(--g-paper); border: 1px solid #D5BFA5; border-bottom-color: #A98B6D;
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 3px 0 var(--k-edge), 0 6px 6px -3px rgba(36,16,4,.4);
+  transition: transform 100ms var(--ease-out), box-shadow 100ms var(--ease-out), background 100ms var(--ease-out); touch-action: manipulation;
+}
+.calculator-container--nihss .nihss-fast-score-btn:active { transform: translateY(3px); box-shadow: inset 0 2px 4px rgba(36,16,4,.25), 0 0 0 var(--k-edge); }
+.calculator-container--nihss .nihss-fast-score-btn.active {
+  --k-edge: #4A1C12; color: #FFFFFF; background: linear-gradient(to bottom, var(--g-hi) 0%, var(--g-mid) 55%, var(--g-lo) 100%); border-color: #5E2216;
+  box-shadow: inset 0 1px 0 rgba(255,233,210,.42), inset 0 -1px 0 rgba(30,8,3,.4), 0 3px 0 var(--k-edge), 0 6px 8px -3px rgba(36,16,4,.4);
+}
+.calculator-container--nihss .nihss-fast-score-btn.active:active { box-shadow: inset 0 2px 3px rgba(30,8,3,.4), 0 0 0 var(--k-edge); }
+.calculator-container--nihss .extubation-fast-choice { font: 600 16px/1.25 var(--font-sans); white-space: normal; }
+/* the extubation choices keep the tool's own meaning: clear = green, caution = amber, stop = red */
+.calculator-container--nihss .extubation-fast-choice[data-status="clear"].active { --k-edge: #0E3F0E; background: linear-gradient(to bottom, #2A8A2A, #1B6E1B 55%, #165A16); border-color: #0E3F0E; }
+.calculator-container--nihss .extubation-fast-choice[data-status="caution"].active { --k-edge: #8F4A00; color: #2E1700; background: linear-gradient(to bottom, #FFBE3D, #E67E00 60%, #E07A00); border-color: #8F4A00; }
+.calculator-container--nihss .extubation-fast-choice[data-status="stop"].active { --k-edge: #5A1010; background: linear-gradient(to bottom, #D23A3A, #B22222 55%, #8E1717); border-color: #5E0F0F; }
+.calculator-container--nihss .nihss-fast-option-list {
+  padding: 10px 14px 4px; color: #141414; font: 400 16px/1.4 var(--font-serif);
+}
+.calculator-container--nihss .nihss-fast-option-list > div + div { margin-top: 4px; }
+.calculator-container--nihss .extubation-fast-detail-list { display: grid; gap: 6px; }
+
+/* the note and citations keep their words; teal is gone */
+.calculator-container--nihss .calculator-threshold { color: #39434B; font: 400 15px/1.5 var(--font-serif); font-style: normal; text-align: left; padding: 8px 4px; }
+.calculator-container--nihss .calculator-citations { margin-left: 4px; margin-right: 4px; }
+
+.calculator-container--nihss :is(.nihss-row-option, .nihss-fast-score-btn, .nihss-fast-reset):focus-visible { outline: 3px solid #8A3324; outline-offset: 2px; }
+@media (max-width: 420px) {
+  .calculator-container--nihss .nihss-fast-title { font-size: 16px; }
+  .calculator-container--nihss .nihss-fast-prompt, .calculator-container--nihss .nihss-fast-option-list { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .calculator-container--nihss .nihss-row-option, .calculator-container--nihss .nihss-fast-score-btn, .calculator-container--nihss .nihss-fast-reset,
+  .calculator-container--nihss .nihss-row-progress > .nihss-row-slot { transition: none; }
+}
 
 /* ---------- the raised umber plate: Back key, title, subtitle (same ramp as the Med-Calc / Pharmacy plates) ---------- */
 .main-content > .calculator-header.calculator-header--plate {

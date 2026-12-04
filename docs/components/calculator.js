@@ -177,6 +177,22 @@ function computeNihssFastResult(values) {
         colorVar: result.colorVar,
     };
 }
+// Splits "1A / CONSCIOUSNESS" into code / separator / name spans; textContent stays identical to the input.
+function setFastTitle(el, text) {
+    const m = /^(\S+) \/ (.+)$/.exec(text);
+    if (!m) {
+        el.textContent = text;
+        return;
+    }
+    el.textContent = '';
+    const parts = [['nihss-fast-code', m[1]], ['nihss-fast-sep', ' / '], ['nihss-fast-name', m[2]]];
+    for (const [cls, t] of parts) {
+        const span = document.createElement('span');
+        span.className = cls;
+        span.textContent = t;
+        el.appendChild(span);
+    }
+}
 const NIHSS_FAST_LABELS = {
     'loc': { title: '1A / CONSCIOUSNESS' },
     'loc-questions': { title: '1B / ORIENTATION', prompt: 'Ask month and age' },
@@ -214,9 +230,14 @@ function renderNihssFastScoreSheet(container, onUpdate) {
     progress.setAttribute('aria-label', 'Items scored');
     progress.setAttribute('aria-valuemin', '0');
     progress.setAttribute('aria-valuemax', String(fields.length));
-    const progressFill = document.createElement('span');
-    progressFill.className = 'nihss-row-progress-fill';
-    progress.appendChild(progressFill);
+    const slots = new Map();
+    for (const field of fields) {
+        const slot = document.createElement('i');
+        slot.className = 'nihss-row-slot';
+        slot.setAttribute('aria-hidden', 'true');
+        slots.set(field.name, slot);
+        progress.appendChild(slot);
+    }
     statusRow.appendChild(progress);
     container.appendChild(statusRow);
     const note = document.createElement('div');
@@ -236,11 +257,11 @@ function renderNihssFastScoreSheet(container, onUpdate) {
             badge.textContent = isScored ? String(values[fieldName]) : '\u2013';
             badge.classList.toggle('scored', isScored);
         }
+        slots.get(fieldName)?.classList.toggle('is-on', isScored);
     };
     const updateCompletion = () => {
         completion.textContent = `${scored.size}/${fields.length} scored`;
         progress.setAttribute('aria-valuenow', String(scored.size));
-        progressFill.style.width = `${(scored.size / fields.length) * 100}%`;
         note.hidden = scored.size === 0 || scored.size === fields.length;
     };
     const setFieldValue = (fieldName, points) => {
@@ -259,7 +280,7 @@ function renderNihssFastScoreSheet(container, onUpdate) {
         head.className = 'nihss-row-head';
         const title = document.createElement('h2');
         title.className = 'nihss-fast-title';
-        title.textContent = meta.title;
+        setFastTitle(title, meta.title);
         head.appendChild(title);
         const badge = document.createElement('span');
         badge.className = 'nihss-row-badge';
@@ -861,7 +882,7 @@ function renderStrokeSyndromeFastSheet(container, onUpdate) {
         const meta = STROKE_SYNDROME_FAST_LABELS[field.name] || { title: field.label };
         const title = document.createElement('h2');
         title.className = 'nihss-fast-title';
-        title.textContent = meta.title;
+        setFastTitle(title, meta.title);
         item.appendChild(title);
         if (meta.prompt || field.description) {
             const prompt = document.createElement('div');
@@ -15830,7 +15851,7 @@ function renderExtubationFastChecklist(container, onUpdate) {
         item.className = 'nihss-fast-item extubation-fast-item';
         const title = document.createElement('h2');
         title.className = 'nihss-fast-title';
-        title.textContent = itemData.title;
+        setFastTitle(title, itemData.title);
         item.appendChild(title);
         const prompt = document.createElement('div');
         prompt.className = 'nihss-fast-prompt';
