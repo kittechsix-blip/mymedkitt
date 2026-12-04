@@ -47459,7 +47459,11 @@ export function renderCalculatorList(container: HTMLElement): void {
     });
   }
 
-  searchInput.addEventListener('input', () => renderList(searchInput.value));
+  searchInput.addEventListener('input', () => {
+    renderList(searchInput.value);
+    // The plate stays on screen while scrolled deep; show the top of the new ranking, not its tail.
+    container.scrollTop = 0;
+  });
   renderList('');
 }
 

@@ -3712,6 +3712,8 @@ body.critical-actions-open {
   box-shadow: inset 0 1px 3px rgba(36,16,4,.28), 0 1px 1px rgba(36,16,4,.2);
 }
 .calc-drawer-keys > .tree-card:focus-visible { outline: 3px solid #8A3324; outline-offset: 2px; }
+/* keyboard focus scrolls a key clear of the sticky plate (about 120px tall) */
+.calc-drawer-keys > .tree-card { scroll-margin-top: 140px; }
 .calc-drawer-keys .tree-card-title { color: #141414; font: 600 16px/1.25 var(--font-sans); }
 .calc-drawer-keys .tree-card-subtitle { color: #5E6A74; font: 400 13px/1.35 var(--font-sans); margin-top: 3px; }
 @media (prefers-reduced-motion: reduce) { .calc-drawer-keys > .tree-card { transition: none; } }
