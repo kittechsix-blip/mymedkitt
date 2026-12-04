@@ -831,6 +831,7 @@ const CORE_ASSETS = [
   './services/onc-search-pin.js',
   './services/open-consults.js',
   './services/pathway-outline.js',
+  './services/section-rail.js',
   './services/patient-context.js',
   './services/pins.js',
   './services/question-search.js',

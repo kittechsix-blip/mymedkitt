@@ -8068,6 +8068,38 @@ body:has(.drug-plate) .app-header { display: none; }
   flex: 0 0 100%; margin: 0; padding: 0 4px; background: none; border-radius: 0; text-align: left;
   font: 600 14px/18px var(--font-sans); color: var(--plate-cream);
 }
+
+/* the section rail replaces the step text: one slot per section, same 18px line (rail is 22px, -2px margins) */
+.consult-flow-header__progress[data-rail] { display: block; padding: 0 4px; height: 18px; overflow: visible; }
+.section-rail__sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.section-rail { list-style: none; margin: -2px 0; padding: 0; height: 22px; display: flex; align-items: stretch; gap: 3px; }
+.section-rail__seg {
+  --w: 26px;
+  flex: 0 0 calc(var(--w) - var(--rail-dw, 0px)); min-width: 0; display: flex; align-items: center; justify-content: center; gap: 7px;
+  border-radius: 4px; overflow: hidden; white-space: nowrap;
+  font: 700 12px/1 var(--font-sans); letter-spacing: 0;
+}
+.section-rail[data-count="7"] .section-rail__seg, .section-rail[data-count="8"] .section-rail__seg, .section-rail[data-count="9"] .section-rail__seg { --w: 22px; }
+.section-rail:is([data-count="10"],[data-count="11"],[data-count="12"],[data-count="13"],[data-count="14"]) .section-rail__seg { --w: 14px; }
+.section-rail:is([data-count="10"],[data-count="11"],[data-count="12"],[data-count="13"],[data-count="14"]) .section-rail__seg:not(.section-rail__seg--now) .section-rail__n { display: none; }
+/* empty slot: milled into the plate */
+.section-rail__seg--todo {
+  background: rgba(30,8,3,.38); color: rgba(255,233,210,.8);
+  box-shadow: inset 0 1px 3px rgba(30,8,3,.6), 0 1px 0 rgba(255,233,210,.16);
+}
+/* visited on this path: filled with cream */
+.section-rail__seg--done {
+  background: linear-gradient(to bottom, rgba(255,233,210,.62), rgba(255,226,198,.46)); color: #4A1A10;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.4), inset 0 -1px 0 rgba(30,8,3,.25);
+}
+/* where you are: the raised, lit key; carries the section's own name */
+.section-rail__seg--now {
+  flex: 1 1 0; justify-content: flex-start; padding: 0 9px 0 7px;
+  background: linear-gradient(#FFFFFF, #F6EDE4); color: var(--color-primary);
+  box-shadow: inset 0 -1px 0 rgba(138,51,36,.25), 0 1px 0 rgba(30,8,3,.4), 0 2px 5px -1px rgba(30,8,3,.5);
+}
+.section-rail__seg--now .section-rail__n { flex: 0 0 auto; }
+.section-rail__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 600; font-size: 12.5px; }
 .specialty-view__title { font-family: var(--font-serif); font-weight: 400; font-size: 24px; }
 
 /* ---------- Layout switch (Cards | Outline): last row of the consult plate ---------- */

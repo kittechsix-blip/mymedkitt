@@ -26,6 +26,7 @@ import type { TreeSession } from '../models/types.js';
 import { buildAskedStrip } from './search-landing-ui.js';
 import { takeSearchLanding } from '../services/search-asked.js';
 import type { AskedContext } from '../services/search-asked.js';
+import { buildSectionRail } from '../services/section-rail.js';
 import { LANDING_GAP_PX, LANDING_OPEN_SELECTOR, landingScrollTop } from '../services/search-landing.js';
 import {
   getSlot, createSlot, closeSlot, releaseSlot, findOtherFor, findLegacy, clearLegacy, listOpen, isEmptySlot, isClosed, rebaseStart,
@@ -43,6 +44,66 @@ import {
 
 let controller: ConsultFlowController | null = null;
 let currentConfig: TreeConfig | null = null;
+
+/**
+ * Replace the header's "Section N of M" text with a rail of one slot per section.
+ * Leaves the text line untouched when there is no text, no config, or the current section has no slot.
+ */
+function renderSectionRail(progress: HTMLElement, ctl: ConsultFlowController): void {
+  const orig = progress.textContent ?? '';
+  const node = ctl.getCurrentNode();
+  if (!orig || !currentConfig || !node) return;
+  const rail = buildSectionRail(
+    ctl.getEngine().getAllNodes(),
+    currentConfig.moduleLabels ?? [],
+    node.id,
+    ctl.getCardStack().map(c => c.nodeId),
+  );
+  if (!rail) return;
+  const sr = document.createElement('span');
+  sr.className = 'section-rail__sr';
+  sr.textContent = orig;
+  const ol = document.createElement('ol');
+  ol.className = 'section-rail';
+  ol.setAttribute('aria-hidden', 'true');
+  ol.dataset.count = String(rail.slots.length);
+  let nowLabel: HTMLElement | null = null;
+  for (const slot of rail.slots) {
+    const li = document.createElement('li');
+    li.className = `section-rail__seg section-rail__seg--${slot.state}`;
+    li.dataset.mod = String(slot.mod);
+    const num = document.createElement('span');
+    num.className = 'section-rail__n';
+    num.textContent = String(slot.mod);
+    li.appendChild(num);
+    if (slot.state === 'now' && slot.label) {
+      nowLabel = document.createElement('span');
+      nowLabel.className = 'section-rail__label';
+      nowLabel.textContent = slot.label;
+      li.appendChild(nowLabel);
+    }
+    ol.appendChild(li);
+  }
+  progress.replaceChildren(sr, ol);
+  progress.setAttribute('role', 'group');
+  progress.dataset.rail = '';
+  if (nowLabel) {
+    const label = nowLabel;
+    requestAnimationFrame(() => fitSectionRail(ol, label));
+  }
+}
+
+// Make the section's own name fit whole: shrink the other slots, then the type (never below 11px), then title it.
+const SECTION_RAIL_FIT_STEPS: ReadonlyArray<readonly [number, number]> = [[0, 12.5], [4, 12.5], [4, 11.5], [8, 11.5], [8, 11]];
+function fitSectionRail(ol: HTMLElement, label: HTMLElement): void {
+  for (const [dw, fs] of SECTION_RAIL_FIT_STEPS) {
+    ol.style.setProperty('--rail-dw', `${dw}px`);
+    label.style.fontSize = `${fs}px`;
+    if (label.scrollWidth <= label.clientWidth + 0.5) return;
+  }
+  if (label.parentElement) label.parentElement.title = label.textContent ?? '';
+}
+
 let currentEntryNodeId: string | null = null;
 let currentTreeId: string | null = null;
 let delegatedContainer: HTMLElement | null = null;
@@ -982,6 +1043,7 @@ function renderFlowHeader(container: HTMLElement, categoryId: string): void {
       progress.setAttribute('aria-label', `Section ${currentModule} of ${totalModules}`);
       progress.setAttribute('title', `Section ${currentModule} of ${totalModules}`);
     }
+    renderSectionRail(progress, controller);
   }
 
   // Share button
