@@ -95,9 +95,9 @@ export const MEDICAL_CLEARANCE_PSYCH_NODES: DecisionNode[] = [
     citation: [1, 2],
     options: [
       { label: 'Yes — red flags present', description: 'Needs organic workup', next: 'mcp-delirium-vs-psychosis', urgency: 'urgent' },
-      { label: 'No — no red flags', description: 'But unknown history or first episode', next: 'mcp-moderate-risk' },
+      { label: 'No — no red flags', description: 'None of the listed findings, history unknown or unverified. A first psychiatric episode counts as a red flag: choose Yes.', next: 'mcp-moderate-risk' },
     ],
-    summary: 'Red flags present = organic workup. No red flags but first episode = moderate workup.',
+    summary: 'Red flags present (including a first psychiatric episode) = organic workup. No red flags, history unknown = moderate workup.',
   },
 
   // =====================================================================
@@ -209,7 +209,7 @@ export const MEDICAL_CLEARANCE_PSYCH_NODES: DecisionNode[] = [
     type: 'info',
     module: 4,
     title: 'Moderate Risk Workup',
-    body: '**No red flags but first episode or unknown history:**\n\n**Reasonable workup:**\n• Fingerstick glucose\n• CBC, BMP\n• Toxicology screen\n• UA (especially elderly)\n• TSH\n\n**Clinical judgment drives additional testing.**\nThis is an intermediate approach — not as extensive as delirium but more than minimal.',
+    body: '**No red flags, but psychiatric history unknown or unverified:**\n\n**Reasonable workup:**\n• Fingerstick glucose\n• CBC, BMP\n• Toxicology screen\n• UA (especially elderly)\n• TSH\n\n**Clinical judgment drives additional testing.**\nThis is an intermediate approach — not as extensive as delirium but more than minimal.',
     citation: [1],
     next: 'mcp-disposition',
     summary: 'Moderate risk: glucose, CBC, BMP, tox, UA, TSH. Clinical judgment for more.',
