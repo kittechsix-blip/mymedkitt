@@ -8176,6 +8176,38 @@ body:has(.drug-plate) .app-header { display: none; }
   background: #FFFFFF; color: #141414; border: 1.5px solid #141414; text-shadow: none; box-shadow: 0 1px 2px rgba(36,16,4,.08);
 }
 .btn-3d--dimmed { background: #E7D6C4; color: #5E6A74; text-shadow: none; box-shadow: none; }
+/* e08: on a question card the options are a keypad of raised keys: key edge, a 3px press, label left with its
+   description beneath, a drawn chevron at the right edge (no text). Fills keep their meaning; urgent keeps its orange fill. */
+.decision-card--active > .decision-card__options > .btn-3d {
+  --key-edge: #4A1C12;
+  position: relative; overflow: hidden; border-radius: 4px; text-align: left; align-items: stretch; justify-content: flex-start;
+  flex-direction: column; gap: 0; min-height: 60px; padding: 11px 44px 11px 16px;
+  box-shadow: inset 0 1px 0 rgba(255,233,210,.42), inset 0 -1px 0 rgba(30,8,3,.4), 0 3px 0 var(--key-edge), 0 6px 8px -3px rgba(36,16,4,.4);
+  margin-bottom: 3px;
+}
+.decision-card--active > .decision-card__options > .btn-3d:active {
+  transform: translateY(3px); filter: none;
+  box-shadow: inset 0 2px 3px rgba(30,8,3,.4), 0 0 0 var(--key-edge);
+}
+.decision-card--active > .decision-card__options > .btn-3d.selected-yes,
+.decision-card--active > .decision-card__options > .btn-3d--green { --key-edge: #0E3F0E; }
+.decision-card--active > .decision-card__options > .btn-3d--critical { --key-edge: #5A1010; }
+.decision-card--active > .decision-card__options > .btn-3d--urgent { --key-edge: #8A5000; }
+.decision-card--active > .decision-card__options > .btn-3d.selected-no,
+.decision-card--active > .decision-card__options > .btn-3d--black,
+.decision-card--active > .decision-card__options > .btn-3d-neutral { --key-edge: #141414; }
+.decision-card--active > .decision-card__options > .btn-3d .option-label {
+  display: block; width: 100%; text-align: left; font-size: 17px; line-height: 22px; font-weight: 700;
+}
+.decision-card--active > .decision-card__options > .btn-3d .decision-card__option-desc {
+  display: block; text-align: left; font-size: 14px; line-height: 18px; font-weight: 400; opacity: .94; margin-top: 2px;
+}
+/* chevron at the key's right edge, drawn with borders (no glyph, no text) */
+.decision-card--active > .decision-card__options > .btn-3d::before {
+  content: ""; position: absolute; right: 20px; top: 50%; width: 9px; height: 9px; z-index: 1;
+  border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: translateY(-50%) rotate(45deg); opacity: .85;
+}
+.decision-card--active > .decision-card__options > .btn-3d--urgent::before { border-color: #FFFFFF; opacity: 1; }
 
 /* ---------- bottom chrome: paper, no glass ---------- */
 .contextual-toolbar {
@@ -8375,6 +8407,18 @@ body:has(.drug-plate) .app-header { display: none; }
 .decision-card--answer-first:not(:has(> .safety-banner)) > .decision-card__title:has(+ .decision-card__body.card-answer:not(.card-answer--long):not(:has(input, table, ol, ul, button.btn-3d, [data-step]))) {
   margin-bottom: 14px;
 }
+
+/* e08: question cards with options sit tighter so the answer keys are above the fold (padding/margins only). */
+.decision-card--active:has(> .decision-card__options) { padding-top: 14px; padding-bottom: 14px; }
+.decision-card--active:has(> .decision-card__options) > .decision-card__title { margin-bottom: 6px; }
+.decision-card--active.decision-card--answer-first:not(:has(> .safety-banner)):has(> .decision-card__options) > .card-summary.card-answer,
+.decision-card--active.decision-card--answer-first:not(:has(> .safety-banner)):has(> .decision-card__options) > .decision-card__body.card-answer:not(.card-answer--long):not(:has(input, table, ol, ul, button.btn-3d, [data-step])) {
+  margin: 0 0 10px; padding: 14px 16px 16px;
+}
+.decision-card--active:has(> .decision-card__options) > .card-accordion { margin: 0 0 8px; }
+.decision-card--active:has(> .decision-card__options) > .card-accordion .card-accordion__content { padding-bottom: 8px; }
+.decision-card--active:has(> .decision-card__options) > .reference-citations-inline { margin: 8px 0 4px; }
+.decision-card--active > .decision-card__options { margin-top: 10px; padding: 10px; gap: 10px; }
 
 /* ---------- the safety point as one callout (inside a card) ----------
    A safety banner may be restyled, never quieted. The label and the answer line it refers to read as ONE
