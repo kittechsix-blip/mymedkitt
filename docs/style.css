@@ -8605,7 +8605,8 @@ body:has(.drug-plate) .app-header { display: none; }
 .decision-card__options { margin-top: 18px; }
 /* References: a raised key that opens a milled shelf of numbered entries. Umber = where you are (the lit entry), never green. */
 /* ---- closed: a raised paper key, same 44px height as today's plain row ---- */
-.reference-citations-inline { border-top: 0; margin: 18px 0 8px; }
+.reference-citations-inline { margin: 18px 0 8px; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; }
+.reference-citation-text { color: #39434B; }
 .reference-citations-inline > summary {
   position: relative; box-sizing: border-box; min-height: 44px; padding: 0 12px; gap: 10px;
   display: flex; align-items: center;
@@ -8665,7 +8666,8 @@ body:has(.drug-plate) .app-header { display: none; }
 .reference-citations-inline .reference-citation-text a {
   position: relative; color: var(--color-primary) !important; text-decoration: underline; text-underline-offset: 2px;
 }
-.reference-citations-inline .reference-citation-text a::after { content: ""; position: absolute; inset: -14px -4px; }
+/* Tap area fills the line but never reaches the next line: a taller area made a tap on one link open the link below it. */
+.reference-citations-inline .reference-citation-text a::after { content: ""; position: absolute; inset: -2px -4px; }
 
 /* ---- the entry just tapped: lit umber, "where you are" (replaces the app's green flash) ---- */
 .reference-citations-inline .reference-citation-item.reference-citation-item--lit {
