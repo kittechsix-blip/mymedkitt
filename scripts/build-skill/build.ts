@@ -31,6 +31,7 @@ import { pathToFileURL } from "node:url";
 
 import { TREE_REGISTRY } from "../tree-registry.mjs";
 import { DEFAULT_CATEGORIES } from "../../src/data/categories.ts";
+import { FLAGS } from "../../src/data/feature-flags.ts";
 import {
   DISCLAIMER_VERSION,
   DISCLAIMER_EFFECTIVE_DATE,
@@ -437,7 +438,8 @@ async function build() {
   await fs.mkdir(workDir, { recursive: true });
 
   const registry = TREE_REGISTRY as Record<string, { prefix: string; entryNodeId: string; categoryId: string }>;
-  const allIds = Object.keys(registry);
+  // Consults held offline (FLAGS.hiddenTreeIds) are not shipped in the skill either.
+  const allIds = Object.keys(registry).filter((id) => !FLAGS.hiddenTreeIds.includes(id));
 
   // Per-consult references (the bulk — full baseline for all registered consults).
   const emittedConsults: Array<{ treeId: string; meta: { title: string; subtitle: string; category: string } }> = [];
