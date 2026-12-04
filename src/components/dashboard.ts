@@ -943,16 +943,16 @@ export function renderDashboard(container: HTMLElement): void {
     hubsCard.type = 'button';
     hubsCard.setAttribute('aria-label', 'Open Chief Complaint Hubs — triage by chief complaint: sick check, exclusions, rescue, imaging, disposition');
 
+    const hubsIcon = document.createElement('span');
+    hubsIcon.className = 'dashboard-key-icon';
+    hubsIcon.setAttribute('aria-hidden', 'true');
+    hubsIcon.appendChild(createIcon('compass', 'dashboard-key-icon__svg'));
+    hubsCard.appendChild(hubsIcon);
+
     const hubsTitle = document.createElement('div');
     hubsTitle.className = 'dashboard-hubs-card__title';
     hubsTitle.textContent = 'Chief Complaint Hubs';
     hubsCard.appendChild(hubsTitle);
-
-    const hubsArrow = document.createElement('div');
-    hubsArrow.className = 'dashboard-hubs-card__arrow';
-    hubsArrow.textContent = '→';
-    hubsArrow.setAttribute('aria-hidden', 'true');
-    hubsCard.appendChild(hubsArrow);
 
     hubsCard.addEventListener('click', () => router.navigate('/hubs'));
     dashboard.appendChild(hubsCard);
@@ -965,16 +965,16 @@ export function renderDashboard(container: HTMLElement): void {
     tricksCard.type = 'button';
     tricksCard.setAttribute('aria-label', 'Open Tricks of the Trade — clever bedside techniques by specialty: what it does, how to do it, what you need');
 
+    const tricksIcon = document.createElement('span');
+    tricksIcon.className = 'dashboard-key-icon';
+    tricksIcon.setAttribute('aria-hidden', 'true');
+    tricksIcon.appendChild(createIcon('toolbox', 'dashboard-key-icon__svg'));
+    tricksCard.appendChild(tricksIcon);
+
     const tricksTitle = document.createElement('div');
     tricksTitle.className = 'dashboard-tricks-card__title';
     tricksTitle.textContent = 'Tricks of the Trade';
     tricksCard.appendChild(tricksTitle);
-
-    const tricksArrow = document.createElement('div');
-    tricksArrow.className = 'dashboard-tricks-card__arrow';
-    tricksArrow.textContent = '\u2192';
-    tricksArrow.setAttribute('aria-hidden', 'true');
-    tricksCard.appendChild(tricksArrow);
 
     tricksCard.addEventListener('click', () => router.navigate('/tricks'));
     dashboard.appendChild(tricksCard);

@@ -895,7 +895,7 @@ body::before {
   /* two columns only so Chief Complaint Hubs and Tricks of the Trade can sit side by side; every other child spans both */
   display: grid;
   grid-template-columns: 1fr 1fr;
-  column-gap: 12px;
+  column-gap: 9px;
   align-content: start;
   padding: 16px;
   padding-bottom: 80px;
@@ -6497,14 +6497,6 @@ body.critical-actions-open {
   line-height: 1.4;
   padding-right: 24px;
 }
-.dashboard-hubs-card__arrow {
-  position: absolute;
-  bottom: 14px;
-  right: 18px;
-  font-size: 22px;
-  color: var(--color-umber);
-  font-weight: 700;
-}
 
 /* ---- Framed index pages: Chief Complaint Hubs, Tricks, a category's consult list ----
    Every screen one tap from Home is an index page: umber plate on top, one paper key per item in a milled-umber frame.
@@ -6652,14 +6644,6 @@ body:has(.hubs-home) .app-header, body:has(.tricks-home) .app-header { display: 
   opacity: 0.75;
   line-height: 1.4;
   padding-right: 24px;
-}
-.dashboard-tricks-card__arrow {
-  position: absolute;
-  bottom: 14px;
-  right: 18px;
-  font-size: 22px;
-  color: #E65100;
-  font-weight: 700;
 }
 
 /* ---- Tricks home page ---- */
@@ -8085,11 +8069,6 @@ button.rapid-key.rapid-key:active, button.rapid-search-key.rapid-search-key:acti
 }
 
 /* Recent answers: cards reached from Home search (services/recent-answers.ts). Rows reuse the Open consults row. */
-/* Recent answers straight under the search (no Open consults): its 44px heading row already adds space above the text. */
-.dashboard-hero-search:has(+ .open-consult-cap-message + .dashboard-recent-answers) {
-  margin-bottom: 14px;
-}
-
 .dashboard-recent-answers {
   margin-bottom: 24px;
 }
@@ -8918,7 +8897,7 @@ body:has(.drug-plate) .app-header { display: none; }
 .dashboard-header__title { font-family: var(--font-serif); font-weight: 400; font-size: 26px; line-height: 1.1; letter-spacing: -0.005em; color: #FFFFFF; text-shadow: none; }
 .dashboard-header__title-my { color: inherit; font-style: normal; font-weight: inherit; }
 .dashboard-hero-search {
-  margin: 0 -16px 20px; padding: 4px 16px 22px;
+  margin: 0 -16px 14px; padding: 4px 16px 16px;
   background: linear-gradient(to bottom, var(--plate-mid) 0%, var(--plate-lo) 100%);
   box-shadow: inset 0 -1px 0 rgba(30,8,3,.7), 0 10px 20px -10px rgba(36,16,4,.6);
 }
@@ -8927,13 +8906,16 @@ body:has(.drug-plate) .app-header { display: none; }
   font-family: var(--font-serif); font-weight: 400; font-size: 28px; line-height: 1.12; letter-spacing: -0.005em; color: #FFFFFF;
 }
 .dashboard-hero-search__field {
-  min-height: 64px; padding: 14px 18px; gap: 12px; border: 0; border-radius: 4px; background: #FFFFFF;
+  min-height: 56px; padding: 10px 14px; gap: 9px; border: 0; border-radius: 4px; background: #FFFFFF;
   box-shadow: inset 0 2px 5px rgba(30,8,3,.28), 0 1px 0 rgba(255,233,210,.35);
 }
 .dashboard-hero-search__field:focus-within { box-shadow: inset 0 2px 5px rgba(30,8,3,.28), 0 0 0 3px rgba(255,233,210,.85); }
-.dashboard-hero-search__input { font-size: 19px; line-height: 26px; }
+.dashboard-hero-search__input { font-size: 15px; line-height: 22px; letter-spacing: -0.01em; text-overflow: ellipsis; }
 .dashboard-hero-search__input::placeholder { color: var(--color-text-secondary); }
-.dashboard-hero-search__icon .plate-icon { width: 26px; height: 26px; }
+@media (max-width: 380px) {
+  .dashboard-hero-search__field { padding-left: 12px; padding-right: 10px; gap: 8px; }
+  .dashboard-hero-search__input { font-size: 14px; }
+}
 /* the status line sits on the plate: light type */
 .dashboard-hero-search__status,
 .dashboard-hero-search:has(.dashboard-hero-search__results:not([hidden])) .dashboard-hero-search__status { color: #FFE9D2; margin-left: 2px; margin-right: 2px; }
@@ -8997,8 +8979,10 @@ body:has(.drug-plate) .app-header { display: none; }
 /* the status line keeps its fixed box (no message coming or going moves a result row); the tie chooser lines up with the list */
 .dashboard-hero-search:has(.dashboard-hero-search__results:not([hidden])) .dashboard-hero-search__status { margin-top: 4px; }
 .dashboard-hero-search__chooser { left: 16px; right: 16px; }
-.dashboard-hubs-card__title, .dashboard-tricks-card__title { font-family: var(--font-serif); font-weight: 400; font-size: 19px; line-height: 1.12; margin: 0; flex: 1; min-width: 0; }
-.dashboard-hubs-card__arrow, .dashboard-tricks-card__arrow { position: static; font-size: 20px; line-height: 1; flex-shrink: 0; color: var(--color-umber); }
+.dashboard-hubs-card__title, .dashboard-tricks-card__title {
+  flex: 1 1 0; min-width: 0; margin: 0; font-family: var(--font-serif); font-weight: 400;
+  font-size: 14.5px; line-height: 17px; letter-spacing: 0; color: #141414; text-wrap: balance; overflow-wrap: normal; hyphens: none;
+}
 .dashboard-categories { margin: 0; gap: 14px; }
 .category-card-v2 {
   color: #141414; -webkit-backdrop-filter: none; backdrop-filter: none;
@@ -9024,10 +9008,40 @@ body:has(.drug-plate) .app-header { display: none; }
 .category-card-v2__name { color: #141414; text-shadow: none; letter-spacing: 0; font-size: 17px; }
 .category-card-v2__count { color: #5E6A74; text-shadow: none; }
 
-/* the two hero cards are quiet tiles: title and arrow only, side by side */
-.dashboard-hubs-card, .dashboard-tricks-card {
-  grid-column: auto; width: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  min-height: 64px; margin: 0 0 20px; padding: 10px 14px; box-shadow: none;
+/* the two hero cards are slim raised keys: drawn icon plate, name, chevron, side by side */
+.dashboard > .dashboard-hubs-card, .dashboard > .dashboard-tricks-card {
+  --kb: 4px;
+  grid-column: auto; width: auto;
+  display: flex; align-items: center; justify-content: flex-start; gap: 6px;
+  min-height: 56px; height: 56px; margin: 0 0 9px; padding: 0 5px 0 6px; box-sizing: border-box; min-width: 0;
+  border-width: var(--kb); border-radius: 5px; text-align: left; overflow: hidden;
+  background: linear-gradient(to bottom, #FFFFFF 0%, #FBF5EC 100%);
+  box-shadow: 0 0 0 1px var(--mb-edge), inset 0 0 0 1px rgba(255,226,198,.55),
+    inset 0 -3px 0 -1px rgba(169,139,109,.45), 0 6px 10px -6px rgba(36,16,4,.55), 0 2px 3px rgba(36,16,4,.16);
+}
+.dashboard > .dashboard-hubs-card:active, .dashboard > .dashboard-tricks-card:active {
+  transform: translateY(2px) scale(.985); background: linear-gradient(to bottom, #F3E8DA, #FBF5EC);
+  box-shadow: 0 0 0 1px var(--mb-edge), inset 0 0 0 1px rgba(255,226,198,.55),
+    inset 0 2px 5px rgba(36,16,4,.3), 0 1px 2px rgba(36,16,4,.3);
+}
+.dashboard > .dashboard-hubs-card:focus-visible, .dashboard > .dashboard-tricks-card:focus-visible { outline: 3px solid var(--color-umber); outline-offset: 2px; }
+.dashboard-key-icon {
+  flex: none; width: 26px; height: 26px; border-radius: 5px; display: grid; place-items: center; color: #FFFFFF;
+  background: linear-gradient(to bottom, var(--plate-hi), var(--plate-lo));
+  box-shadow: inset 0 1px 0 rgba(255,233,210,.4), inset 0 -1px 0 rgba(30,8,3,.6), 0 1px 3px -1px rgba(36,16,4,.5);
+}
+.dashboard-key-icon__svg {
+  width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.dashboard-hubs-card::after, .dashboard-tricks-card::after {
+  content: ""; flex: none; width: 8px; height: 8px; margin: 0;
+  border-right: 2.5px solid var(--color-umber); border-top: 2.5px solid var(--color-umber); transform: rotate(45deg);
+}
+@media (max-width: 380px) {
+  .dashboard > .dashboard-hubs-card, .dashboard > .dashboard-tricks-card { gap: 5px; padding: 0 5px 0 5px; }
+  .dashboard-key-icon { width: 24px; height: 24px; }
+  .dashboard-hubs-card__title, .dashboard-tricks-card__title { font-size: 14px; line-height: 16px; }
+  .dashboard-hubs-card::after, .dashboard-tricks-card::after { margin-right: 2px; width: 7px; height: 7px; }
 }
 
 .dashboard-hero-search__chooser { border-radius: 6px; box-shadow: var(--card-lift); }
@@ -9537,7 +9551,7 @@ body:has(.drug-plate) .app-header { display: none; }
 /* header buttons and search: same weight */
 .consult-search__toggle { color: var(--color-text-secondary); }
 .consult-search__toggle .plate-icon { width: 18px; height: 18px; }
-.dashboard-hero-search__icon { display: inline-flex; opacity: 1; color: var(--color-text-secondary); }
+.dashboard-hero-search__icon { display: grid; place-items: center; flex: none; opacity: 1; color: var(--color-text-secondary); }
 .dashboard-hero-search__icon .plate-icon { width: 22px; height: 22px; }
 
 /* Home / Pharmacy / Med-Calc bar */
