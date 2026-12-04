@@ -412,6 +412,20 @@ const STATUS_EXPIRED = 'Search is still loading, so nothing was opened. Tap a re
 const STATUS_LIMITED = 'Search is limited: the full index could not be loaded. Tap a result to open it.';
 const CHOOSER_LEAD = 'Two consults have a card with this title. Choose one, or press Enter for the first.';
 const CHOOSER_LEAD_TAP = 'Two consults have a card with this title. Choose one.';
+/** The drawn Return key: marks the result row, or the chooser key, that Enter opens. */
+function returnKeySvg() {
+    const ret = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    ret.setAttribute('viewBox', '0 0 24 24');
+    ret.setAttribute('aria-hidden', 'true');
+    ret.setAttribute('focusable', 'false');
+    ret.setAttribute('class', 'dashboard-hero-search__return');
+    for (const d of ['M18 6v5a2 2 0 0 1-2 2H6', 'M9.5 9.5L6 13l3.5 3.5']) {
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', d);
+        ret.appendChild(path);
+    }
+    return ret;
+}
 const CHOOSER_LABEL = 'Choose a consult';
 export function renderDashboard(container) {
     container.innerHTML = '';
@@ -636,6 +650,11 @@ export function renderDashboard(container) {
         el.setAttribute('aria-label', CHOOSER_LABEL);
         el.style.top = resultsList.offsetTop + 'px';
         const choices = [...tie];
+        const plate = document.createElement('div');
+        plate.className = 'dashboard-hero-search__chooser-plate';
+        plate.setAttribute('aria-hidden', 'true'); // the radiogroup's aria-label already announces it
+        plate.textContent = CHOOSER_LABEL;
+        el.appendChild(plate);
         const buttons = choices.map((c) => {
             const b = document.createElement('button');
             b.type = 'button';
@@ -647,7 +666,9 @@ export function renderDashboard(container) {
             const title = document.createElement('span');
             title.className = 'dashboard-hero-search__choice-title';
             title.textContent = c.result.label;
-            b.append(where, title);
+            const ret = returnKeySvg();
+            ret.classList.add('dashboard-hero-search__choice-return'); // shown only on the selected choice
+            b.append(where, title, ret);
             b.addEventListener('click', () => pickChoice(c));
             el.appendChild(b);
             return b;
@@ -790,19 +811,8 @@ export function renderDashboard(container) {
             li.appendChild(badge);
             li.appendChild(labelWrap);
             // The first row is the one Enter opens: a drawn Return key says so
-            if (idx === 0) {
-                const ret = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-                ret.setAttribute('viewBox', '0 0 24 24');
-                ret.setAttribute('aria-hidden', 'true');
-                ret.setAttribute('focusable', 'false');
-                ret.setAttribute('class', 'dashboard-hero-search__return');
-                for (const d of ['M18 6v5a2 2 0 0 1-2 2H6', 'M9.5 9.5L6 13l3.5 3.5']) {
-                    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-                    path.setAttribute('d', d);
-                    ret.appendChild(path);
-                }
-                li.appendChild(ret);
-            }
+            if (idx === 0)
+                li.appendChild(returnKeySvg());
             // RAPID key: only after the SAME full check as the card passes (approved + holds on live data, or local preview)
             const rapidMatch = r.type === 'consult' ? /^\/tree\/([^/]+)$/.exec(r.route) : null;
             if (rapidMatch && getRapidStrip(rapidMatch[1])) {

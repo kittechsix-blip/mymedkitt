@@ -36,7 +36,8 @@ test('renderResults: badge is an icon plate, first row is the lead, text stays v
   assert.ok(!/badge\.textContent\s*=\s*r\.type/.test(body));
   assert.ok(body.includes('kindPlate(r.type)'));
   assert.ok(body.includes('dashboard-hero-search__result--lead'));
-  assert.ok(body.includes('dashboard-hero-search__return'));
+  assert.ok(body.includes('returnKeySvg()')); // the lead row's Return key comes from the shared helper
+  assert.ok(dash.includes("'dashboard-hero-search__return'"));
   assert.ok(body.includes('label.textContent = r.label'));
   assert.ok(body.includes('sub.textContent = r.sublabel'));
   assert.ok(body.includes('preview.textContent = r.preview'));
