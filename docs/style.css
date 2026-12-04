@@ -1429,6 +1429,25 @@ body::before {
   width: auto;
 }
 
+/* Open: the field sits on a small umber plate attached under the header (inset white field, cream focus ring) */
+.consult-search--open {
+  position: relative; z-index: 40; margin-top: -1px; padding: 4px 12px 12px;
+  background: linear-gradient(to bottom, #5E2218 0%, var(--plate-lo, #6E271A) 100%);
+  border-radius: 0 0 12px 12px;
+  box-shadow: inset 0 1px 0 rgba(255,233,210,.16), 0 8px 12px -8px rgba(36,16,4,.6), 0 1px 0 rgba(30,8,3,.7);
+}
+.consult-search--open .consult-search__input {
+  height: 48px; padding: 0 14px; border-radius: 8px; font-size: 16px;
+  background: #FFFFFF; color: var(--color-text-primary);
+  border: 1px solid #2A0C06;
+  box-shadow: inset 0 2px 5px rgba(36,16,4,.4), inset 0 0 0 1px rgba(36,16,4,.08), 0 1px 0 rgba(255,233,210,.22);
+}
+.consult-search--open .consult-search__input:focus {
+  border-color: #2A0C06;
+  box-shadow: inset 0 2px 5px rgba(36,16,4,.4), 0 0 0 2px var(--plate-cream, #FFE9D2), 0 0 0 4px rgba(255,233,210,.28);
+}
+.consult-search--open .consult-search__input::placeholder { color: var(--color-text-muted); }
+
 .consult-search__results {
   display: none;
   position: absolute;
@@ -1443,6 +1462,19 @@ body::before {
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   z-index: 100;
+}
+
+/* Results hang from the plate in a milled frame with a paper tray */
+.consult-search .consult-search__results {
+  top: calc(100% - 2px); left: 12px; right: 12px;
+  padding: 10px 10px 4px;
+  max-height: min(430px, calc(100dvh - 330px));
+  background: var(--mat, #FAF4EB);
+  border-style: solid; border-width: 5px;
+  border-color: var(--mb-top) var(--mb-right) var(--mb-bottom) var(--mb-left);
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px var(--mb-edge), inset 0 0 0 1px rgba(255,226,198,.6),
+    inset 0 3px 8px -3px rgba(36,16,4,.3), 0 14px 24px -12px rgba(36,16,4,.55), 0 2px 5px rgba(36,16,4,.16);
 }
 
 .consult-search__result-item {
@@ -1466,6 +1498,28 @@ body::before {
   background: var(--color-surface-hover);
 }
 
+/* Each result: raised paper key, kind plate on its left edge */
+.consult-search .consult-search__result-item {
+  position: relative; display: grid; grid-template-columns: 58px minmax(0, 1fr) auto;
+  grid-template-areas: "kind title here" "kind context here"; align-items: center; column-gap: 10px;
+  min-height: 64px; margin: 0 0 8px; padding: 0 12px 0 0; overflow: hidden;
+  background: linear-gradient(to bottom, #FFFFFF 0%, #FBF5EC 100%);
+  border: 1px solid #D5BFA5; border-bottom-color: #A98B6D; border-radius: 6px;
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 1px 0 rgba(255,255,255,.55), 0 3px 4px -2px rgba(36,16,4,.4);
+  transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
+}
+.consult-search .consult-search__result-item:last-child { border-bottom: 1px solid #D5BFA5; border-bottom-color: #A98B6D; }
+.consult-search .consult-search__result-item:hover,
+.consult-search .consult-search__result-item:focus { background: linear-gradient(to bottom, #FFFFFF 0%, #F6EDE2 100%); }
+.consult-search .consult-search__result-item:focus-visible { outline: 3px solid var(--color-umber); outline-offset: 2px; }
+.consult-search .consult-search__result-item:active {
+  background: linear-gradient(to bottom, #FFFFFF 0%, #F6EDE2 100%);
+  transform: translateY(1px) scale(.985);
+  box-shadow: inset 0 2px 4px rgba(36,16,4,.28), 0 1px 1px rgba(36,16,4,.2);
+}
+.consult-search .consult-search__result-title { grid-area: title; padding: 9px 0 0; display: block; }
+.consult-search .consult-search__result-context { grid-area: context; padding: 0 0 9px; margin: 2px 0 0; }
+
 .consult-search__result-title {
   font-size: 14px;
   font-weight: 600;
@@ -1487,6 +1541,29 @@ body::before {
   flex-shrink: 0;
 }
 
+/* The kind plate: drawn icon + one plain word on umber */
+.consult-search .consult-search__result-badge {
+  grid-area: kind; align-self: stretch; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  padding: 6px 2px; border-radius: 0; margin-right: 0;
+  background: linear-gradient(to bottom, var(--plate-hi) 0%, var(--plate-mid) 55%, var(--plate-lo) 100%);
+  box-shadow: inset 0 1px 0 rgba(255,233,210,.4), inset -1px 0 0 rgba(30,8,3,.5);
+  font: 600 11px/1.1 var(--font-sans); text-transform: none; letter-spacing: 0; text-align: center;
+  color: var(--plate-cream) !important;
+}
+.consult-search .consult-search__kind-icon { width: 26px; height: 26px; }
+.consult-search .consult-search__kind-word { display: block; max-width: 100%; white-space: nowrap; }
+
+/* "You are here": the row for the card on screen, lit umber with a small umber tag */
+.consult-search .consult-search__result-item--here {
+  border-color: var(--color-umber);
+  box-shadow: 0 0 0 2px var(--color-umber), 0 0 14px 1px rgba(156,68,48,.5), inset 0 1px 0 #FFFFFF, 0 3px 4px -2px rgba(36,16,4,.4);
+}
+.consult-search .consult-search__here {
+  grid-area: here; align-self: center; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  max-width: 48px; font: 600 11px/1.1 var(--font-sans); text-align: center; color: var(--color-umber);
+}
+.consult-search .consult-search__here-icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
 .consult-search__result-context {
   font-size: 12px;
   color: var(--color-text-secondary);
@@ -1502,6 +1579,10 @@ body::before {
   font-size: 13px;
   color: var(--color-text-muted);
   text-align: center;
+}
+/* No results and "+ N more": quiet, on the paper tray */
+.consult-search .consult-search__empty {
+  padding: 10px 6px 12px; font-size: 13px; line-height: 1.35; color: var(--color-text-secondary); text-align: center; background: none;
 }
 
 /* -------------------------------------------------------------------

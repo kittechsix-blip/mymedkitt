@@ -10,6 +10,7 @@ import { handleInlineLinkClick } from './text-renderer.js';
 import { renderContextualToolbar, removeContextualToolbar } from './contextual-toolbar.js';
 import { createPlateIcon } from './button-3d.js';
 import { createIcon } from './tool-icons.js';
+import { nodeKindPlate } from './search-kind.js';
 import { isOutlineOpen, renderLayoutSwitch, openOutline, closeOutline, reattachOutline, forget as forgetOutline } from './pathway-outline.js';
 import { createCriticalActionsButton } from './critical-actions.js';
 import { createRapidKey, openRapidCard } from './rapid-card.js';
@@ -894,13 +895,33 @@ function renderResults(
     context.className = 'consult-search__result-context';
     context.textContent = matchContext;
 
+    // Kind plate: drawn icon + one plain word, first child of the row (not inside the title)
+    const plate = nodeKindPlate(node.type);
     const badge = document.createElement('span');
     badge.className = 'consult-search__result-badge';
-    badge.textContent = node.type;
+    badge.appendChild(createIcon(plate.icon, 'plate-icon consult-search__kind-icon'));
+    if (plate.word) {
+      const word = document.createElement('span');
+      word.className = 'consult-search__kind-word';
+      word.textContent = plate.word;
+      badge.appendChild(word);
+    }
 
-    title.appendChild(badge);
+    item.appendChild(badge);
     item.appendChild(title);
     item.appendChild(context);
+
+    // The card on screen: lit row + "You are here" tag
+    if (node.id === controller?.getCurrentNode()?.id) {
+      item.classList.add('consult-search__result-item--here');
+      const here = document.createElement('span');
+      here.className = 'consult-search__here';
+      here.appendChild(createIcon('pin', 'plate-icon consult-search__here-icon'));
+      const hereText = document.createElement('span');
+      hereText.textContent = 'You are here';
+      here.appendChild(hereText);
+      item.appendChild(here);
+    }
 
     item.addEventListener('click', () => {
       if (!controller) return;
