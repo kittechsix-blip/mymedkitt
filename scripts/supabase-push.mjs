@@ -409,8 +409,17 @@ if (!isUpdate) {
     subtitle: treeSubtitle,
     version: treeVersion,
     node_count: treeNodeCount,
+    entry_node_id: reg.entryNodeId,
     module_labels: moduleLabels,
   });
+
+  // Keep the primary category listing's entry node in step with the registry.
+  // Cross-listing rows are left alone (null = "use the tree's entry").
+  if (!isNoVisibility) {
+    await supaPatch('category_trees', `category_id=eq.${reg.categoryId}&tree_id=eq.${consultId}`, {
+      entry_node_id: reg.entryNodeId,
+    });
+  }
 }
 
 // 5. Drugs (if specified)
