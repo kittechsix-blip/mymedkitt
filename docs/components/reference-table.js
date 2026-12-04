@@ -139,7 +139,7 @@ function shelfSpan(cls, text) {
     return s;
 }
 /** The References key: drawn book, label, count plate, chevron. Text reads "References (N)". */
-function buildShelfSummary(summary, count) {
+export function buildShelfSummary(summary, count) {
     const svg = document.createElementNS(SVG_NS, 'svg');
     svg.setAttribute('viewBox', '0 0 24 24');
     svg.setAttribute('class', 'ref-shelf-book');

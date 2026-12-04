@@ -8879,8 +8879,9 @@ body:has(.drug-plate) .app-header { display: none; }
 /* ---- closed: a raised paper key, same 44px height as today's plain row ---- */
 .reference-citations-inline { margin: 18px 0 8px; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; }
 .reference-citation-text { color: #39434B; }
-.reference-citations-inline > summary {
-  position: relative; box-sizing: border-box; min-height: 44px; padding: 0 12px; gap: 10px;
+.reference-citations-inline > summary,
+.drug-window details.info-page-citations > summary {
+  list-style: none; position: relative; box-sizing: border-box; min-height: 44px; padding: 0 12px; gap: 10px;
   display: flex; align-items: center;
   font-family: var(--font-sans); font-weight: 600; font-size: 15px; line-height: 20px; color: #141414;
   background: linear-gradient(to bottom, #FFFFFF 0%, #FBF4EA 60%, #F1E4D3 100%);
@@ -8890,27 +8891,38 @@ body:has(.drug-plate) .app-header { display: none; }
   transition: transform .12s var(--ease-out, ease-out), box-shadow .12s var(--ease-out, ease-out);
 }
 .reference-citations-inline > summary:active,
-.reference-citations-inline[open] > summary {
+.reference-citations-inline[open] > summary,
+.drug-window details.info-page-citations > summary:active,
+.drug-window details.info-page-citations[open] > summary {
   transform: translateY(1px); border-bottom-width: 2px;
   background: linear-gradient(to bottom, #F1E4D3 0%, #F7EDE0 100%);
   box-shadow: inset 0 2px 4px rgba(36,16,4,.22);
 }
-.reference-citations-inline .ref-shelf-book { flex: none; width: 22px; height: 22px; color: var(--color-primary); }
-.reference-citations-inline .ref-shelf-label { flex: none; }
-.reference-citations-inline .ref-shelf-count {
+.reference-citations-inline .ref-shelf-book,
+.drug-window details.info-page-citations .ref-shelf-book { flex: none; width: 22px; height: 22px; color: var(--color-primary); }
+.reference-citations-inline .ref-shelf-label,
+.drug-window details.info-page-citations .ref-shelf-label { flex: none; }
+.reference-citations-inline .ref-shelf-count,
+.drug-window details.info-page-citations .ref-shelf-count {
   flex: none; display: inline-flex; align-items: center; justify-content: center;
   min-width: 26px; height: 22px; padding: 0 7px; box-sizing: border-box; border-radius: 4px;
   background: linear-gradient(to bottom, #9C4430 0%, #8A3324 55%, #6E271A 100%);
   color: #FFFFFF; font-weight: 700; font-size: 14px; line-height: 1; font-variant-numeric: tabular-nums;
   text-shadow: 0 1px 1px rgba(30,8,3,.35); box-shadow: 0 1px 2px rgba(36,16,4,.35), inset 0 1px 0 rgba(255,226,198,.35);
 }
-.reference-citations-inline .ref-shelf-paren { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
-.reference-citations-inline .ref-shelf-chev {
+.reference-citations-inline .ref-shelf-paren,
+.drug-window details.info-page-citations .ref-shelf-paren { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.reference-citations-inline .ref-shelf-chev,
+.drug-window details.info-page-citations .ref-shelf-chev {
   flex: none; margin-left: auto; width: 9px; height: 9px; box-sizing: border-box;
   border-right: 2.5px solid var(--color-primary); border-bottom: 2.5px solid var(--color-primary);
   transform: rotate(-45deg); transition: transform .18s var(--ease-out, ease-out);
 }
-.reference-citations-inline[open] .ref-shelf-chev { transform: rotate(45deg); margin-top: -3px; }
+.reference-citations-inline[open] .ref-shelf-chev,
+.drug-window details.info-page-citations[open] .ref-shelf-chev { transform: rotate(45deg); margin-top: -3px; }
+
+.reference-citations-inline > summary::-webkit-details-marker,
+.drug-window details.info-page-citations > summary::-webkit-details-marker { display: none; }
 
 /* ---- opened: entries in a milled frame ---- */
 .reference-citations-inline .reference-citation-list {
@@ -8954,7 +8966,8 @@ body:has(.drug-plate) .app-header { display: none; }
 .reference-citations-inline .reference-citation-item.reference-citation-item--lit + .reference-citation-item,
 .reference-citations-inline .reference-citation-item:has(+ .reference-citation-item.reference-citation-item--lit) { border-top-color: transparent; }
 @media (prefers-reduced-motion: reduce) {
-  .reference-citations-inline > summary, .reference-citations-inline .ref-shelf-chev { transition: none; }
+  .reference-citations-inline > summary, .reference-citations-inline .ref-shelf-chev,
+  .drug-window details.info-page-citations > summary, .drug-window details.info-page-citations .ref-shelf-chev { transition: none; }
 }
 
 /* ---------- raised buttons with a press ---------- */
@@ -9604,39 +9617,66 @@ body:has(.drug-plate) .app-header { display: none; }
 }
 .drug-window .modal-header .btn-text:active { background: rgba(30,8,3,.3); }
 .drug-window .modal-body { background: var(--mat, #FAF4EB); padding: 14px 16px 24px; }
+/* the keys, wells and plates below the first dose share these */
+.drug-window {
+  --k-hi: #FFFFFF; --k-lo: #FBF5EC; --k-edge: #D5BFA5; --k-edge-lo: #A98B6D; --k-ink: #141414; --k-umber: #8A3324;
+  --k-raise: inset 0 1px 0 #FFFFFF, 0 1px 0 rgba(255,255,255,.55), 0 3px 4px -2px rgba(36,16,4,.4);
+  --k-down: inset 0 1px 3px rgba(36,16,4,.28), 0 1px 1px rgba(36,16,4,.2);
+  --k-lit: linear-gradient(to bottom, #9C4430 0%, #8A3324 55%, #6E271A 100%);
+  --k-well: #F4E9DA;
+}
 
-/* route: a small plate with an umber edge */
+/* route: a small label plate with an umber edge */
 .drug-window .drug-route-badge {
   display: inline-block;
-  margin: 0 0 12px;
-  padding: 6px 12px;
+  margin: 0 0 8px;
+  padding: 6px 12px 6px 11px;
   min-height: 0;
-  background: #FFFFFF;
-  border: 1px solid var(--card-edge, #E7D6C4);
-  border-left: 4px solid var(--color-primary);
+  background: linear-gradient(to bottom, #FBF5EC, #F1E4D3);
+  border: 1px solid var(--k-edge);
+  border-left: 4px solid var(--k-umber);
   border-radius: 0 4px 4px 0;
+  box-shadow: inset 0 1px 2px rgba(36,16,4,.14), 0 1px 0 rgba(255,255,255,.7);
   font-size: 15px;
   line-height: 20px;
   font-weight: 600;
   color: var(--color-text-primary);
 }
 
-/* section headings: quiet sans labels with a hairline */
-.drug-window .info-page-section { margin-bottom: 18px; }
+/* section headings: the chapter heads of More Details */
+.drug-window .info-page-section { margin-bottom: 8px; }
 .drug-window .info-page-section-heading {
-  font-family: var(--font-sans);
-  font-size: 15px;
-  line-height: 20px;
-  font-weight: 700;
+  margin: 22px 0 12px;
+  padding: 0 0 7px;
+  font: 700 15.5px/21px var(--font-sans);
   color: var(--color-primary);
-  margin-bottom: 8px;
-  padding-bottom: 4px;
-  border-bottom: 1px solid var(--card-edge, #E7D6C4);
+  border-bottom: 1px solid #D9BFA8;
+  text-wrap: balance;
 }
+.drug-window .modal-body > .drug-route-badge + .info-page-section > .info-page-section-heading { margin-top: 14px; }
+.drug-window .info-page-section:has(.drug-section-danger) > .info-page-section-heading,
+.drug-window .info-page-section:has(.drug-section-warning) > .info-page-section-heading { margin-top: 0; }
+.drug-window .info-page-section:has(.drug-section-danger),
+.drug-window .info-page-section:has(.drug-section-warning) { margin-top: 18px; }
 /* the Indications list is the index of the plates below: keep every line, step it back */
 .drug-window .modal-body > .drug-route-badge + .info-page-section .info-page-text {
-  font-family: var(--font-sans); font-size: 14px; line-height: 20px; margin: 0; color: var(--color-text-secondary);
+  font-family: var(--font-sans); font-size: 15px; line-height: 21px; margin: 0; color: #39434B;
 }
+
+/* lists on hanging umber markers (the typed bullet stays in the text, hidden) */
+.drug-window p.info-page-text:has(> .drug-list-mk) { position: relative; padding-left: 22px; margin: 0 0 7px; }
+.drug-window .drug-list-mk {
+  position: absolute; left: 4px; top: 7px; width: 7px; height: 7px; overflow: hidden;
+  font-size: 0; line-height: 0; color: transparent; border-radius: 2px;
+  background: linear-gradient(to bottom, #9C4430, var(--k-umber) 60%, #722A1C); box-shadow: 0 1px 1px rgba(36,16,4,.3);
+}
+.drug-window .modal-body > .drug-route-badge + .info-page-section p.info-page-text:has(> .drug-list-mk) .drug-list-mk { top: 7.5px; }
+.drug-window .drug-section-danger p.info-page-text:has(> .drug-list-mk) .drug-list-mk,
+.drug-window .drug-section-warning p.info-page-text:has(> .drug-list-mk) .drug-list-mk { top: 8px; }
+.drug-window .drug-section-danger .drug-list-mk { background: linear-gradient(to bottom, #D23B3B, #B22222 60%, #861616); }
+.drug-window .drug-section-warning .drug-list-mk { background: linear-gradient(to bottom, #F2A33A, #E67E00 60%, #B86200); }
+.drug-window .info-page-text a { position: relative; color: var(--k-umber); text-decoration: underline; text-underline-offset: 3px; }
+.drug-window .info-page-text a::after { content: ""; position: absolute; inset: -12px -4px; }
 
 /* dosing: each indication is a milled-umber frame; the dose is the biggest thing on it */
 .drug-window .info-page-drug-card {
@@ -9671,6 +9711,7 @@ body:has(.drug-plate) .app-header { display: none; }
   color: var(--color-text-primary);
   letter-spacing: -0.003em;
   overflow-wrap: anywhere;
+  white-space: pre-line; /* the author's own line breaks (whitespace only; every character is as it was) */
 }
 .drug-window .info-page-drug-card > div:not(.info-page-drug-name):not(.info-page-drug-regimen) { margin: 8px 14px 0; }
 
@@ -9691,25 +9732,108 @@ body:has(.drug-plate) .app-header { display: none; }
   color: var(--color-primary);
 }
 
-/* pin: an outlined umber action */
-.drug-window .dose-pin-btn {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  margin: 6px 14px 12px;
-  padding: 0 16px;
-  background: none;
-  color: var(--color-primary);
-  border: 1px solid var(--color-primary);
-  border-radius: var(--radius-pill);
-  font-size: 14px;
-  font-weight: 600;
+/* pin: a raised key with a drawn pin; lit when pinned */
+.drug-window button.dose-pin-btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 48px; margin: 6px 14px 14px; padding: 0 18px 0 14px; cursor: pointer;
+  font: 700 15px/1 var(--font-sans); color: var(--k-ink); border-radius: 6px;
+  background: linear-gradient(to bottom, var(--k-hi) 0%, var(--k-lo) 100%); border: 1px solid var(--k-edge); border-bottom-color: var(--k-edge-lo);
+  box-shadow: var(--k-raise); transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out); -webkit-tap-highlight-color: transparent;
 }
-.drug-window .dose-pin-btn:disabled {
-  background: none;
-  color: var(--color-text-secondary);
-  border-color: var(--color-border);
-  opacity: 1;
+.drug-window button.dose-pin-btn:not(:disabled):active { transform: translateY(1px) scale(.985); background: linear-gradient(to bottom, #F3E8DA, var(--k-lo)); box-shadow: var(--k-down); }
+.drug-window button.dose-pin-btn:focus-visible { outline: 3px solid var(--k-umber); outline-offset: 2px; }
+.drug-window button.dose-pin-btn::before, .drug-window button.dose-calc-add-btn::before {
+  content: ''; flex: none; width: 20px; height: 20px; background: var(--k-umber);
+  -webkit-mask: var(--k-pin) center / contain no-repeat; mask: var(--k-pin) center / contain no-repeat;
+  --k-pin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 3.5h6l-.8 5.2c1.9.9 3.3 2.4 3.3 4.3H6.5c0-1.9 1.4-3.4 3.3-4.3z'/%3E%3Cpath d='M12 13v7.5'/%3E%3C/svg%3E");
+}
+/* pinned: the app's own disabled state, lit umber and pressed in (the words are the app's: "Pinned" with its tick) */
+.drug-window button.dose-pin-btn:disabled, .drug-window button.dose-calc-add-btn:disabled {
+  opacity: 1; cursor: default; color: #FFFFFF; text-shadow: 0 1px 1px rgba(30,8,3,.35);
+  background: var(--k-lit); border: 1px solid #5E2216; box-shadow: inset 0 2px 5px rgba(30,8,3,.5), 0 1px 0 rgba(255,255,255,.5);
+}
+.drug-window button.dose-pin-btn:disabled::before, .drug-window button.dose-calc-add-btn:disabled::before { background: #FFE9D2; }
+
+/* the dose calculator: inset fields, unit plates, a readout */
+.drug-window .dose-calc-panel {
+  margin-top: 10px; padding: 12px; background: var(--k-well); border: 1px solid var(--k-edge); border-radius: 4px;
+  box-shadow: inset 0 2px 6px rgba(36,16,4,.22), 0 1px 0 rgba(255,255,255,.8);
+}
+.drug-window .dose-calc-mode-row { gap: 6px; margin-bottom: 12px; }
+.drug-window button.dose-calc-mode-btn, .drug-window button.dose-calc-bracket-btn {
+  min-height: 48px; padding: 6px 4px; font: 600 13.5px/1.2 var(--font-sans); color: var(--k-ink); cursor: pointer; border-radius: 6px;
+  background: linear-gradient(to bottom, var(--k-hi) 0%, var(--k-lo) 100%); border: 1px solid var(--k-edge); border-bottom-color: var(--k-edge-lo);
+  box-shadow: var(--k-raise); transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out); -webkit-tap-highlight-color: transparent;
+}
+.drug-window button.dose-calc-mode-btn:active, .drug-window button.dose-calc-bracket-btn:active { transform: translateY(1px) scale(.985); box-shadow: var(--k-down); }
+.drug-window button.dose-calc-mode-btn.active, .drug-window button.dose-calc-bracket-btn.active {
+  color: #FFFFFF; text-shadow: 0 1px 1px rgba(30,8,3,.35); background: var(--k-lit); border-color: #5E2216; box-shadow: inset 0 2px 5px rgba(30,8,3,.5), 0 1px 0 rgba(255,255,255,.5);
+}
+.drug-window .dose-calc-bracket-label { color: #39434B; font-size: 14px; }
+.drug-window .dose-calc-bracket-row { gap: 6px; }
+
+/* weight: inset field joined to its unit plate, then a full-width key */
+.drug-window .dose-calc-input-row { flex-wrap: wrap; gap: 10px 0; align-items: stretch; }
+.drug-window .dose-calc-input-row .dose-calc-input {
+  flex: 1 1 0; min-width: 0; min-height: 48px; padding: 0 12px; font-size: 18px; color: #141414; background: #FFFFFF; color-scheme: light;
+  border: 1px solid #5E2216; border-radius: 4px; box-shadow: inset 0 2px 5px rgba(36,16,4,.3), 0 1px 0 rgba(255,255,255,.8);
+}
+.drug-window .dose-calc-input-row .dose-calc-input:focus { outline: 3px solid var(--k-umber); outline-offset: 1px; border-color: #5E2216; }
+.drug-window .dose-calc-input-row .dose-calc-input:has(+ .dose-calc-unit) { border-radius: 4px 0 0 4px; }
+.drug-window .dose-calc-unit {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 64px; padding: 0 12px; margin-left: -1px;
+  font: 600 14px/1 var(--font-sans); color: #5E2216; white-space: nowrap;
+  background: linear-gradient(to bottom, #F6EBDD, #E7D6C4); border: 1px solid #5E2216; border-radius: 0 4px 4px 0; box-shadow: inset 0 1px 0 rgba(255,255,255,.7);
+}
+.drug-window button.dose-calc-go-btn {
+  flex: 1 1 100%; min-height: 48px; padding: 0 16px; cursor: pointer; font: 700 16px/1 var(--font-sans); color: #FFFFFF; text-shadow: 0 1px 1px rgba(30,8,3,.35);
+  background: linear-gradient(to bottom, var(--plate-hi, #9C4430) 0%, var(--plate-mid, #8A3324) 55%, #722A1C 100%); border: 1px solid #5E2216; border-radius: 6px;
+  box-shadow: inset 0 1px 0 rgba(255,233,210,.4), inset 0 -1px 0 rgba(30,8,3,.45), 0 3px 4px -1px rgba(30,8,3,.5);
+  transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out); -webkit-tap-highlight-color: transparent;
+}
+.drug-window button.dose-calc-go-btn:active { transform: translateY(1px) scale(.985); box-shadow: inset 0 2px 5px rgba(30,8,3,.5); }
+.drug-window button.dose-calc-go-btn:focus-visible, .drug-window button.dose-calc-mode-btn:focus-visible { outline: 3px solid var(--k-umber); outline-offset: 2px; }
+.drug-window .weight-carry-chip {
+  display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; padding: 0 14px; font: 600 14px/1.2 var(--font-sans); color: var(--k-umber); cursor: pointer; border-radius: 6px;
+  background: linear-gradient(to bottom, var(--k-hi), var(--k-lo)); border: 1px solid var(--k-edge); border-bottom-color: var(--k-edge-lo); box-shadow: var(--k-raise);
+}
+.drug-window .dose-calc-broselow-row { min-height: 48px; box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 2px 3px -1px rgba(36,16,4,.35); }
+.drug-window .dose-calc-broselow-row:active { transform: translateY(1px); opacity: 1; }
+.drug-window .dose-calc-broselow-length-toggle { min-height: 44px; color: var(--k-umber); text-decoration: underline; text-underline-offset: 3px; }
+.drug-window .dose-calc-broselow-match { font-size: 13px; }
+
+/* the readout: a tan band for the label, the dose as the biggest thing, the arithmetic quiet beneath */
+.drug-window .dose-calc-results { margin-top: 14px; padding-top: 0; border-top: 0; }
+.drug-window .dose-calc-weight-summary { margin: 0 0 8px; padding: 0 2px; font: 600 14px/1.3 var(--font-sans); color: #39434B; }
+.drug-window .dose-calc-result-row {
+  margin: 0 0 10px; overflow: hidden; background: #FFFFFF; border: 1px solid var(--k-edge); border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(36,16,4,.08), 0 8px 18px -14px rgba(36,16,4,.45);
+}
+.drug-window .dose-calc-result-label {
+  margin: 0; padding: 8px 12px; text-transform: none; letter-spacing: 0; font: 600 14px/1.3 var(--font-sans); color: #141414;
+  background: #F6EBDD; border-bottom: 1px solid #D9C3AC;
+}
+.drug-window .dose-calc-result-value {
+  padding: 10px 12px 0; font: 600 28px/1.15 var(--font-sans); letter-spacing: -.01em; font-variant-numeric: tabular-nums; color: #141414; overflow-wrap: anywhere;
+}
+.drug-window .dose-calc-result-detail { margin: 0; padding: 4px 12px 0; font-size: 14px; line-height: 1.4; color: #39434B; }
+.drug-window .dose-calc-result-row > :last-child:not(.dose-calc-add-btn):not(.dose-calc-result-volume) { padding-bottom: 10px; }
+/* the volume line stays a red callout */
+.drug-window .dose-calc-result-volume { margin: 10px 10px 10px; padding: 6px 10px; font-size: 15px; line-height: 1.35; border-left: 4px solid #B22222; border-radius: 0 4px 4px 0; background: rgba(178,34,34,.12); color: #8B1A1A; }
+.drug-window .dose-calc-result-row > label.dose-calc-result-detail { display: block; padding-top: 10px; }
+.drug-window .dose-calc-result-row select.dose-calc-input { display: block; width: 100%; min-height: 48px; margin-top: 6px; border: 1px solid #5E2216; border-radius: 4px; background-color: #FFFFFF; box-shadow: inset 0 2px 5px rgba(36,16,4,.3); }
+.drug-window button.dose-calc-add-btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 48px; margin: 4px 10px 12px; padding: 0 16px 0 12px; cursor: pointer;
+  font: 700 15px/1 var(--font-sans); color: var(--k-ink); border-radius: 6px;
+  background: linear-gradient(to bottom, var(--k-hi) 0%, var(--k-lo) 100%); border: 1px solid var(--k-edge); border-bottom-color: var(--k-edge-lo); box-shadow: var(--k-raise);
+  transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out); -webkit-tap-highlight-color: transparent;
+}
+.drug-window button.dose-calc-add-btn:not(:disabled):active { transform: translateY(1px) scale(.985); box-shadow: var(--k-down); }
+.drug-window button.dose-calc-add-btn:focus-visible { outline: 3px solid var(--k-umber); outline-offset: 2px; }
+/* a row the app marks pinned: lit umber edge, same as a lit key */
+.drug-window .dose-calc-result-row--pinned { border-left: 5px solid var(--k-umber); }
+
+@media (prefers-reduced-motion: reduce) {
+  .drug-window button { transition: none; }
 }
 
 /* contraindications: the red callout (same rule + wash as the consult banners); dark danger ink
@@ -9738,7 +9862,31 @@ body:has(.drug-plate) .app-header { display: none; }
 /* the rest stays quiet */
 .drug-window .info-page-section:not(:has(.info-page-drug-card)):not(:has(.drug-section-danger)):not(:has(.drug-section-warning)):not(.drug-route-badge + .info-page-section) .info-page-text { font-size: 16px; line-height: 24px; }
 .drug-window .info-page-section-heading + .info-page-text { margin-top: 0; }
-.drug-window .info-page-citations summary { min-height: 44px; display: flex; align-items: center; }
+/* Monitoring and Clinical Notes: a paper plate under their chapter head */
+.drug-window .info-page-section:not(:has(.info-page-drug-card)):not(:has(.drug-section-danger)):not(:has(.drug-section-warning)):not(.drug-route-badge + .info-page-section) > p.info-page-text {
+  margin: 0; padding: 12px 14px; background: #FFFFFF; border: 1px solid var(--card-edge, #E7D6C4); border-left: 4px solid #D9BFA8; border-radius: 0 4px 4px 0;
+  box-shadow: 0 1px 2px rgba(36,16,4,.08), 0 8px 18px -14px rgba(36,16,4,.4);
+}
+
+
+/* References: the shelf key (shared with the consult shelf above) and its numbered entries */
+.drug-window details.info-page-citations { margin: 22px 0 8px; }
+.drug-window details.info-page-citations > summary:focus-visible { outline: 3px solid var(--k-umber); outline-offset: 2px; }
+.drug-window details.info-page-citations ol.calculator-citation-list {
+  list-style: none; counter-reset: drugcite; margin: 10px 0 0; padding: 4px 8px; background: #FFFFFF; box-sizing: border-box;
+  border-style: solid; border-width: 4px; border-radius: 4px; border-color: var(--mb-top) var(--mb-right) var(--mb-bottom) var(--mb-left);
+  box-shadow: 0 0 0 1px var(--mb-edge), inset 0 3px 8px -4px rgba(36,16,4,.3), 0 8px 16px -10px rgba(36,16,4,.5);
+}
+.drug-window details.info-page-citations ol.calculator-citation-list > li {
+  counter-increment: drugcite; display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 10px; align-items: start;
+  padding: 11px 6px; margin: 0; font-size: 15px; line-height: 1.45; color: #39434B; overflow-wrap: anywhere;
+}
+.drug-window details.info-page-citations ol.calculator-citation-list > li + li { border-top: 1px solid #E7D6C4; }
+.drug-window details.info-page-citations ol.calculator-citation-list > li::before {
+  content: counter(drugcite); box-sizing: border-box; min-width: 40px; height: 26px; display: inline-flex; align-items: center; justify-content: center; border-radius: 4px;
+  background: var(--k-lit); color: #FFFFFF; font: 700 13px/1 var(--font-sans); font-variant-numeric: tabular-nums; text-shadow: 0 1px 1px rgba(30,8,3,.35);
+  box-shadow: 0 1px 2px rgba(36,16,4,.35), inset 0 1px 0 rgba(255,226,198,.35);
+}
 
 /* ===================================================================
    ONE ICON LANGUAGE (t13)

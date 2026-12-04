@@ -7,6 +7,7 @@ import { localAnestheticVolume } from './la-combo-calculators.js';
 import { getAllDrugs, getDrug } from '../services/drug-service.js';
 import type { WeightCalc } from '../data/drug-store.js';
 import { router } from '../services/router.js';
+import { buildShelfSummary } from './reference-table.js';
 import { createIcon } from './tool-icons.js';
 import { PEDI_ZONES, findZoneByLength, estimateWeightFromAge, type PediZone } from './pedi-resus-engine.js';
 import { addToDosingList, isDoseInList } from '../services/dosing-list.js';
@@ -418,7 +419,7 @@ export function showDrugModal(drugId: string, indicationHint?: string): boolean 
     citSection.className = 'info-page-citations';
 
     const citSummary = document.createElement('summary');
-    citSummary.textContent = `References (${drug.citations.length})`;
+    buildShelfSummary(citSummary, drug.citations.length);
     citSection.appendChild(citSummary);
 
     const citList = document.createElement('ol');
@@ -1050,7 +1051,11 @@ function renderDrugSection(container: HTMLElement, heading: string, items: strin
   for (const item of items) {
     const p = document.createElement('p');
     p.className = 'info-page-text';
-    p.append('\u2022 ');
+    const mk = document.createElement('span');
+    mk.className = 'drug-list-mk';
+    mk.setAttribute('aria-hidden', 'true');
+    mk.textContent = '\u2022 ';
+    p.appendChild(mk);
     // [label](#/route) links render as anchors; everything else stays plain text
     const re = /\[([^\]]*)\]\((#\/(?:info|tree)\/[^)]*)\)/g;
     let last = 0;
