@@ -8603,14 +8603,85 @@ body:has(.drug-plate) .app-header { display: none; }
     inset 0 4px 12px -4px rgba(36,16,4,.3), 0 12px 26px -12px rgba(36,16,4,.55), 0 2px 5px rgba(36,16,4,.16);
 }
 .decision-card__options { margin-top: 18px; }
-/* References: a quiet row under a hairline, no frame (a frame would nest inside the card) */
-.reference-citations-inline { margin: 18px 0 8px; padding: 0; background: none; border: 0; border-top: 1px solid var(--card-edge); border-radius: 0; box-shadow: none; }
-.reference-citations-inline summary {
-  font-family: var(--font-sans); font-weight: 600; font-size: 15px; line-height: 20px; color: var(--color-text-secondary);
-  min-height: 44px; display: flex; align-items: center;
+/* References: a raised key that opens a milled shelf of numbered entries. Umber = where you are (the lit entry), never green. */
+/* ---- closed: a raised paper key, same 44px height as today's plain row ---- */
+.reference-citations-inline { border-top: 0; margin: 18px 0 8px; }
+.reference-citations-inline > summary {
+  position: relative; box-sizing: border-box; min-height: 44px; padding: 0 12px; gap: 10px;
+  display: flex; align-items: center;
+  font-family: var(--font-sans); font-weight: 600; font-size: 15px; line-height: 20px; color: #141414;
+  background: linear-gradient(to bottom, #FFFFFF 0%, #FBF4EA 60%, #F1E4D3 100%);
+  border: 1px solid #D9C3AC; border-bottom: 3px solid #BFA184; border-radius: 4px;
+  box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 5px 10px -6px rgba(36,16,4,.4);
+  -webkit-user-select: none; user-select: none; touch-action: manipulation;
+  transition: transform .12s var(--ease-out, ease-out), box-shadow .12s var(--ease-out, ease-out);
 }
-.reference-citation-text { color: #39434B; }
-.reference-citation-num { color: var(--color-primary); }
+.reference-citations-inline > summary:active,
+.reference-citations-inline[open] > summary {
+  transform: translateY(1px); border-bottom-width: 2px;
+  background: linear-gradient(to bottom, #F1E4D3 0%, #F7EDE0 100%);
+  box-shadow: inset 0 2px 4px rgba(36,16,4,.22);
+}
+.reference-citations-inline .ref-shelf-book { flex: none; width: 22px; height: 22px; color: var(--color-primary); }
+.reference-citations-inline .ref-shelf-label { flex: none; }
+.reference-citations-inline .ref-shelf-count {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  min-width: 26px; height: 22px; padding: 0 7px; box-sizing: border-box; border-radius: 4px;
+  background: linear-gradient(to bottom, #9C4430 0%, #8A3324 55%, #6E271A 100%);
+  color: #FFFFFF; font-weight: 700; font-size: 14px; line-height: 1; font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 1px rgba(30,8,3,.35); box-shadow: 0 1px 2px rgba(36,16,4,.35), inset 0 1px 0 rgba(255,226,198,.35);
+}
+.reference-citations-inline .ref-shelf-paren { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.reference-citations-inline .ref-shelf-chev {
+  flex: none; margin-left: auto; width: 9px; height: 9px; box-sizing: border-box;
+  border-right: 2.5px solid var(--color-primary); border-bottom: 2.5px solid var(--color-primary);
+  transform: rotate(-45deg); transition: transform .18s var(--ease-out, ease-out);
+}
+.reference-citations-inline[open] .ref-shelf-chev { transform: rotate(45deg); margin-top: -3px; }
+
+/* ---- opened: entries in a milled frame ---- */
+.reference-citations-inline .reference-citation-list {
+  margin-top: 10px; padding: 4px 8px; background: #FFFFFF; box-sizing: border-box;
+  border-style: solid; border-width: 4px; border-radius: 4px;
+  border-color: var(--mb-top, #C98B57) var(--mb-right, #6A3618) var(--mb-bottom, #43210D) var(--mb-left, #9A5A2E);
+  box-shadow: 0 0 0 1px var(--mb-edge, #1E0D04), inset 0 3px 8px -4px rgba(36,16,4,.3), 0 8px 16px -10px rgba(36,16,4,.5);
+}
+.reference-citations-inline .reference-citation-item {
+  display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 10px; align-items: start;
+  padding: 11px 6px; margin: 0; font-size: 15px; line-height: 1.45; border-radius: 3px;
+}
+.reference-citations-inline .reference-citation-item + .reference-citation-item { border-top: 1px solid #E7D6C4; }
+.reference-citations-inline .reference-citation-num {
+  box-sizing: border-box; min-width: 40px; height: 26px; padding: 0 4px; margin-top: 0;
+  display: inline-flex; align-items: center; justify-content: center; border-radius: 4px;
+  background: linear-gradient(to bottom, #9C4430 0%, #8A3324 55%, #6E271A 100%);
+  color: #FFFFFF; font-weight: 700; font-size: 13px; line-height: 1; font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 1px rgba(30,8,3,.35); box-shadow: 0 1px 2px rgba(36,16,4,.35), inset 0 1px 0 rgba(255,226,198,.35);
+}
+.reference-citations-inline .reference-citation-text {
+  display: block; min-width: 0; color: #39434B; overflow: visible; max-height: none;
+  -webkit-line-clamp: unset; overflow-wrap: anywhere;
+}
+.reference-citations-inline .reference-citation-text a {
+  position: relative; color: var(--color-primary) !important; text-decoration: underline; text-underline-offset: 2px;
+}
+.reference-citations-inline .reference-citation-text a::after { content: ""; position: absolute; inset: -14px -4px; }
+
+/* ---- the entry just tapped: lit umber, "where you are" (replaces the app's green flash) ---- */
+.reference-citations-inline .reference-citation-item.reference-citation-item--lit {
+  background: linear-gradient(to bottom, #9C4430 0%, #8A3324 55%, #722A1C 100%); border-radius: 3px;
+  box-shadow: 0 1px 0 rgba(255,226,198,.3) inset, 0 2px 6px -2px rgba(36,16,4,.5);
+}
+.reference-citations-inline .reference-citation-item.reference-citation-item--lit .reference-citation-text { color: #FFFFFF; }
+.reference-citations-inline .reference-citation-item.reference-citation-item--lit .reference-citation-text a { color: #FFE9D2 !important; }
+.reference-citations-inline .reference-citation-item.reference-citation-item--lit .reference-citation-num {
+  background: #FFE9D2; color: var(--color-primary); text-shadow: none; box-shadow: 0 1px 2px rgba(30,8,3,.4);
+}
+.reference-citations-inline .reference-citation-item.reference-citation-item--lit + .reference-citation-item,
+.reference-citations-inline .reference-citation-item:has(+ .reference-citation-item.reference-citation-item--lit) { border-top-color: transparent; }
+@media (prefers-reduced-motion: reduce) {
+  .reference-citations-inline > summary, .reference-citations-inline .ref-shelf-chev { transition: none; }
+}
 
 /* ---------- raised buttons with a press ---------- */
 .btn-3d {

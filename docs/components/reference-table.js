@@ -124,12 +124,56 @@ function renderTreeReference(container, data) {
 // -------------------------------------------------------------------
 // Render: Inline Citations (for use from result cards)
 // -------------------------------------------------------------------
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const BOOK_PATHS = [
+    'M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5v13c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z',
+    'M12 6v13.5',
+    'M14.6 9.4c1.1-.3 2.1-.3 3 0',
+    'M14.6 12.4c1.1-.3 2.1-.3 3 0',
+];
+function shelfSpan(cls, text) {
+    const s = document.createElement('span');
+    s.className = cls;
+    if (text !== undefined)
+        s.textContent = text;
+    return s;
+}
+/** The References key: drawn book, label, count plate, chevron. Text reads "References (N)". */
+function buildShelfSummary(summary, count) {
+    const svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('class', 'ref-shelf-book');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '1.8');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    for (const d of BOOK_PATHS) {
+        const p = document.createElementNS(SVG_NS, 'path');
+        p.setAttribute('d', d);
+        svg.appendChild(p);
+    }
+    const plate = shelfSpan('ref-shelf-count');
+    plate.append(shelfSpan('ref-shelf-paren', '('), document.createTextNode(String(count)), shelfSpan('ref-shelf-paren', ')'));
+    const chev = shelfSpan('ref-shelf-chev');
+    chev.setAttribute('aria-hidden', 'true');
+    summary.append(svg, shelfSpan('ref-shelf-label', 'References'), document.createTextNode(' '), plate, chev);
+}
+const LIT = 'reference-citation-item--lit';
+/** Light one reference entry (umber, stays until another is lit or the list closes). */
+export function lightCitation(item) {
+    document.querySelectorAll(`.reference-citations-inline .${LIT}`).forEach((e) => { if (e !== item)
+        e.classList.remove(LIT); });
+    if (item.closest('.reference-citations-inline'))
+        item.classList.add(LIT);
+}
 /** Render a citations panel showing specific citation numbers */
 export function renderInlineCitations(container, citationNums, citations) {
     const section = document.createElement('details');
     section.className = 'reference-citations-inline';
     const summary = document.createElement('summary');
-    summary.textContent = `\u25B8 References (${citationNums.length})`;
+    buildShelfSummary(summary, citationNums.length);
     section.appendChild(summary);
     const list = document.createElement('div');
     list.className = 'reference-citation-list';
@@ -151,6 +195,10 @@ export function renderInlineCitations(container, citationNums, citations) {
         list.appendChild(item);
     }
     section.appendChild(list);
+    section.addEventListener('toggle', () => {
+        if (!section.open)
+            list.querySelectorAll(`.${LIT}`).forEach((e) => e.classList.remove(LIT));
+    });
     container.appendChild(section);
 }
 // -------------------------------------------------------------------

@@ -4,6 +4,7 @@ import { showInfoModal } from './info-page.js';
 import { showDrugModal, buildWeightCalcPanel } from './drug-store.js';
 import { router } from '../services/router.js';
 import { markStepRuns } from './step-rail.js';
+import { lightCitation } from './reference-table.js';
 /** Append text to a parent element, converting **bold** markers to <strong> elements. */
 export function appendBoldAware(parent, text) {
     const boldPattern = /\*\*(.+?)\*\*/g;
@@ -172,8 +173,7 @@ function scrollToCardCitation(num) {
             if (!details.open)
                 details.open = true;
             target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            target.classList.add('cite-highlight');
-            setTimeout(() => target.classList.remove('cite-highlight'), 1500);
+            lightCitation(target);
             return;
         }
     }
