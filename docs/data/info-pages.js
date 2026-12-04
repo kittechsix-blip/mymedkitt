@@ -17,6 +17,7 @@ import { INFO_PAGES_BCT } from './new-content/blunt-chest-trauma-info.js';
 import { INFO_PAGES_SBOV } from './new-content/bowel-obstruction-volvulus-info.js';
 import { INFO_PAGES_SCADV } from './new-content/scad-vasospasm-info.js';
 import { INFO_PAGES_BT_REACTION } from './new-content/blood-transfusions-info.js';
+import { INFO_PAGES_VIR } from './new-content/vancomycin-info.js';
 // -------------------------------------------------------------------
 // DOAC for PE
 // -------------------------------------------------------------------
@@ -30470,6 +30471,7 @@ export const INFO_PAGES = {
     ...INFO_PAGES_SBOV,
     ...INFO_PAGES_SCADV,
     ...INFO_PAGES_BT_REACTION,
+    ...INFO_PAGES_VIR,
     'asystole-steps': {
         "id": "asystole-steps",
         "title": "Asystole: bedside steps",

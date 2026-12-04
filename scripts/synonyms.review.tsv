@@ -402,3 +402,4 @@ peaked = disorders	missed-word	[bedside] rank >40: "K 6.8 with peaked T waves wh
 waves = temporizing	missed-word	[bedside] rank >40: "K 6.8 with peaked T waves what do I give" -> Step 1: Temporizing Measures		
 waves = disorders	missed-word	[bedside] rank >40: "K 6.8 with peaked T waves what do I give" -> Step 1: Temporizing Measures	
 myxedema coma = decompensated hypothyroidism	mined	IBCC Decompensated Hypothyroidism (aka Myxedema Coma), https://emcrit.org/ibcc/myxedema/	y
+red man syndrome = vancomycin infusion reaction	mined	"Vancomycin Infusion Reaction" / "Formerly red man syndrome" (vanc-infusion-reaction page; Alvarez-Arango NEJM 2021 renames red man syndrome as infusion reaction)	y	

@@ -34,7 +34,7 @@ export const ANAPHYLAXIS_NODES: DecisionNode[] = [
     type: 'question',
     module: 1,
     title: 'Does This Meet Anaphylaxis Criteria?',
-    body: '**WAO 2020 Diagnostic Criteria — either criterion:**\n\n**Criterion 1:** Skin/mucosal involvement (urticaria, flushing, angioedema) PLUS at least one of:\n• Respiratory compromise (dyspnea, wheeze, stridor, hypoxemia)\n• Hypotension or end-organ dysfunction (syncope, incontinence, collapse)\n• Severe GI symptoms (crampy abdominal pain, repetitive vomiting)\n\n**Criterion 2:** Acute onset of **hypotension OR bronchospasm OR laryngeal involvement** (stridor, voice change, odynophagia) after exposure to a **known or highly probable allergen** for that patient (minutes to several hours), **even without typical skin involvement**\n\n[Differential Diagnosis](#/info/anaph-ddx)\n\n**Onset timing:** IV medications <30 min, insect stings ~15 min, food minutes to hours. [1][3][9]',
+    body: '**WAO 2020 Diagnostic Criteria — either criterion:**\n\n**Criterion 1:** Skin/mucosal involvement (urticaria, flushing, angioedema) PLUS at least one of:\n• Respiratory compromise (dyspnea, wheeze, stridor, hypoxemia)\n• Hypotension or end-organ dysfunction (syncope, incontinence, collapse)\n• Severe GI symptoms (crampy abdominal pain, repetitive vomiting)\n\n**Criterion 2:** Acute onset of **hypotension OR bronchospasm OR laryngeal involvement** (stridor, voice change, odynophagia) after exposure to a **known or highly probable allergen** for that patient (minutes to several hours), **even without typical skin involvement**\n\n[Differential Diagnosis](#/info/anaph-ddx)\n\n**Onset timing:** IV medications <30 min, insect stings ~15 min, food minutes to hours. [1][3][9]\n\nFlushing during a vancomycin infusion? See [Vancomycin Infusion Reaction](#/info/vanc-infusion-reaction).',
     citation: [1, 3, 9],
     images: [{ src: 'images/anaphylaxis/anaphylaxis-signs.png', alt: 'Signs and symptoms of anaphylaxis body diagram', caption: 'Anaphylaxis recognition: multi-system involvement required — skin (urticaria/angioedema) + respiratory or cardiovascular compromise (Wikimedia Commons, CC BY-SA 3.0)' }],
     options: [
@@ -61,7 +61,7 @@ export const ANAPHYLAXIS_NODES: DecisionNode[] = [
     type: 'result',
     module: 1,
     title: 'Mild Allergic Reaction — Not Anaphylaxis',
-    body: 'Isolated urticaria without respiratory compromise, hypotension, or multi-organ involvement.\n\n**Treatment:**\n• [Diphenhydramine](#/drug/diphenhydramine/anaphylaxis) 25-50 mg PO/IV\n• [Famotidine](#/drug/famotidine/anaphylaxis) 20 mg PO/IV\n• Observe 2-4 hours\n\n**LOW threshold to give epinephrine** — if any concern for progression, treat as anaphylaxis. [1][3]',
+    body: 'Isolated urticaria without respiratory compromise, hypotension, or multi-organ involvement.\n\n**Treatment:**\n• [Diphenhydramine](#/drug/diphenhydramine/anaphylaxis) 25-50 mg PO/IV\n• [Famotidine](#/drug/famotidine/anaphylaxis) 20 mg PO/IV\n• Observe 2-4 hours\n\n**LOW threshold to give epinephrine** — if any concern for progression, treat as anaphylaxis. [1][3]\n\nFlushing during a vancomycin infusion? See [Vancomycin Infusion Reaction](#/info/vanc-infusion-reaction).',
     recommendation: 'Mild allergic reaction. Treat with antihistamines, observe 2-4 hours. Reclassify if symptoms progress.',
     confidence: 'recommended',
     citation: [1, 3],

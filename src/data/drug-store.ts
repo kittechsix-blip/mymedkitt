@@ -7525,7 +7525,7 @@ const VANCOMYCIN: DrugEntry = {
     'Known hypersensitivity to vancomycin',
   ],
   cautions: [
-    'Red Man Syndrome — infuse over at least 1 hour',
+    'Vancomycin infusion reaction (formerly red man syndrome): infuse no faster than 10 mg/min or over at least 60 minutes, whichever is longer. If flushing occurs: stop, antihistamine, restart slower; not an allergy. See [Vancomycin Infusion Reaction](#/info/vanc-infusion-reaction)',
     'Nephrotoxicity — especially with concurrent aminoglycosides',
     'Ototoxicity with prolonged use',
   ],
@@ -7536,6 +7536,8 @@ const VANCOMYCIN: DrugEntry = {
     'Red Book: 2021-2024 Report of the Committee on Infectious Diseases. American Academy of Pediatrics.',
     'Tunkel AR, et al. IDSA Healthcare-Associated Ventriculitis and Meningitis Guideline. Clin Infect Dis. 2017;64(6):e34-e65.',
     'Stevens DL, Bisno AL, Chambers HF, et al. Practice guidelines for the diagnosis and management of skin and soft tissue infections: 2014 update by the Infectious Diseases Society of America. Clin Infect Dis. 2014;59(2):e10-e52.',
+    'Vancomycin hydrochloride for injection prescribing information (Dosage and Administration; Warnings). DailyMed, NLM. dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1bda7fa4-fdee-410a-a216-02cfbf91632f',
+    'Alvarez-Arango S, et al. Vancomycin Infusion Reaction - Moving beyond "Red Man Syndrome". N Engl J Med. 2021;384(14):1283-1286. doi:10.1056/NEJMp2031891.',
   ],
 };
 

@@ -61,6 +61,12 @@ export const GOLD: GoldQuestion[] = [
   { q: 'bronchiolitis management', expect: ['tree:bronchiolitis'] },
   { q: 'pediatric dka fluid', expect: ['calc:peds-dka-fluid-calc', 'tree:peds-dka'] },
   { q: 'pediatric skin and soft tissue infection antibiotics', expect: ['tree:peds-ssti'] },
+  // Vancomycin infusion reaction
+  { q: 'vancomycin flushing syndrome management', expect: ['info:vanc-infusion-reaction'] },
+  { q: 'red man syndrome', expect: ['info:vanc-infusion-reaction'] },
+  { q: 'vancomycin infusion reaction', expect: ['info:vanc-infusion-reaction'] },
+  { q: 'vanc flushing rash', expect: ['info:vanc-infusion-reaction'] },
+  { q: 'red man syndrome treatment', expect: ['info:vanc-infusion-reaction'] },
   // Drugs
   { q: 'etomidate dose', expect: ['drug:etomidate'] },
   { q: 'norepinephrine dose for septic shock', expect: ['drug:norepinephrine', 'tree:sepsis'] },

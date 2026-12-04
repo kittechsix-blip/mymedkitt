@@ -1023,7 +1023,20 @@ function renderDrugSection(container: HTMLElement, heading: string, items: strin
   for (const item of items) {
     const p = document.createElement('p');
     p.className = 'info-page-text';
-    p.textContent = '\u2022 ' + item;
+    p.append('\u2022 ');
+    // [label](#/route) links render as anchors; everything else stays plain text
+    const re = /\[([^\]]*)\]\((#\/[^)]*)\)/g;
+    let last = 0;
+    let m: RegExpExecArray | null;
+    while ((m = re.exec(item)) !== null) {
+      p.append(item.slice(last, m.index));
+      const a = document.createElement('a');
+      a.href = m[2];
+      a.textContent = m[1];
+      p.appendChild(a);
+      last = m.index + m[0].length;
+    }
+    p.append(item.slice(last));
     list.appendChild(p);
   }
 
