@@ -162,7 +162,7 @@ export const CCB_OD_NODES: DecisionNode[] = [
     type: 'info',
     module: 3,
     title: 'Glucagon',
-    body: '**[Glucagon](#/drug/glucagon/ccb toxicity)** 3-5 mg IV bolus [1][3]:\n\n• Bypasses the calcium channel via cAMP-mediated pathway\n• **Less effective in CCB than in beta-blocker toxicity**\n• May provide modest inotropic/chronotropic support\n• Still worth trying as a bridge while preparing other therapies\n\n**Dosing:**\n• Bolus: 3-5 mg IV\n• If response: infusion 2-5 mg/hr\n• Common side effect: nausea/vomiting — consider antiemetic\n\n**Do not rely on glucagon** — proceed rapidly to definitive therapies (HIET, vasopressors).',
+    body: '**[Glucagon](#/drug/glucagon/ccb toxicity)** 3-5 mg IV bolus [1][3]:\n\n• Bypasses the calcium channel via cAMP-mediated pathway\n• **Less effective in CCB than in beta-blocker toxicity**\n• May provide modest inotropic/chronotropic support\n• The 2017 expert consensus does not recommend or suggest glucagon for CCB poisoning [6]. If tried, it must never delay calcium, HIET or vasopressors\n\n**Dosing:**\n• Bolus: 3-5 mg IV\n• If response: infusion 2-5 mg/hr\n• Common side effect: nausea/vomiting — consider antiemetic\n\n**Do not rely on glucagon** — proceed rapidly to definitive therapies (HIET, vasopressors).',
     citation: [1, 3],
     treatment: {
       firstLine: {
