@@ -351,7 +351,7 @@ export const SEIZURE_HUB_CITATIONS: Citation[] = [
   { num: 3, text: 'Glauser T, Shinnar S, Gloss D, et al. Evidence-Based Guideline: Treatment of Convulsive Status Epilepticus in Children and Adults. Epilepsy Curr. 2016;16(1):48-61.' },
   { num: 4, text: 'Cryer PE, Axelrod L, Grossman AB, et al. Evaluation and management of adult hypoglycemic disorders: an Endocrine Society Clinical Practice Guideline. J Clin Endocrinol Metab. 2009;94(3):709-728.' },
   { num: 5, text: 'American College of Obstetricians and Gynecologists. Gestational Hypertension and Preeclampsia: ACOG Practice Bulletin No. 222. Obstet Gynecol. 2020;135(6):e237-e260.' },
-  { num: 6, text: 'Connolly ES, Rabinstein AA, Carhuapoma JR, et al. Guidelines for the Management of Aneurysmal Subarachnoid Hemorrhage. Stroke. 2012;43(6):1711-1737.' },
+  { num: 6, text: 'Hoh BL, Ko NU, Amin-Hanjani S, et al. 2023 Guideline for the Management of Patients With Aneurysmal Subarachnoid Hemorrhage. Stroke. 2023;54(7):e314-e370.' },
   { num: 7, text: 'Tunkel AR, Hartman BJ, Kaplan SL, et al. Practice guidelines for the management of bacterial meningitis. Clin Infect Dis. 2004;39(9):1267-1284.' },
   { num: 8, text: 'Chen HY, Albertson TE, Olson KR. Treatment of drug-induced seizures. Br J Clin Pharmacol. 2016;81(3):412-419.' },
   { num: 9, text: 'Rogawski MA. Update on the neurobiology of alcohol withdrawal seizures. Epilepsy Curr. 2005;5(6):225-230.' },
