@@ -9121,40 +9121,70 @@ body:has(.drug-plate) .app-header { display: none; }
 .decision-card--active:has(> .decision-card__options) > .reference-citations-inline { margin: 8px 0 4px; }
 .decision-card--active > .decision-card__options { margin-top: 10px; padding: 10px; gap: 10px; }
 
-/* ---------- the safety point as one callout (inside a card) ----------
-   A safety banner may be restyled, never quieted. The label and the answer line it refers to read as ONE
-   danger block: a 4px rule down the left edge and a red wash behind both (12%, as before), the label at 16px bold
-   in the danger red, the app's own icon kept. No text is added, moved or removed. Safety Consideration keeps the app's
-   amber at the same strength, with a darker label stop for contrast on the wash. The banner inside the MSE summary
-   modal keeps its own look. */
-.decision-card .safety-banner {
-  gap: 8px;
-  padding: 12px 14px 12px 12px;
-  margin: 8px 0 12px;
-  border: 0;
-  border-left: 4px solid var(--color-danger);
-  border-radius: 0 4px 4px 0;
-  font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 22px;
-  font-weight: 700;
-  letter-spacing: 0;
-}
-.decision-card .safety-banner--critical { background: rgba(178, 34, 34, 0.12); color: var(--color-danger); }
-.decision-card .safety-banner--warning { background: rgba(255, 165, 2, 0.12); border-left-color: #E67E00; color: #8F4A00; }
-.decision-card .safety-banner__icon { font-size: 18px; line-height: 22px; }
+/* ---------- safety points as warning plates (f05) ----------
+   A safety banner may be restyled, never quieted. The label is a raised plate in the banner's colour (red critical,
+   amber consideration) with a drawn symbol; the emoji stays in the DOM at font-size 0, so the accessible name is unchanged.
+   The answer directly under it sits on a framed paper plate with a 6px edge in the same colour. No words added, moved
+   or removed. .mse-summary-banner keeps its own look. */
 
-/* Banner + the answer line directly under it = one block: the wash and the rule continue, corners round only at the ends. */
-.decision-card .safety-banner:has(+ .card-answer) { margin-bottom: 0; padding-bottom: 6px; border-radius: 0 4px 0 0; }
-.decision-card .safety-banner + .card-answer {
-  max-width: none;
-  margin: 0 0 16px;
-  padding: 0 14px 12px 16px;
-  border-left: 4px solid var(--color-danger);
-  border-radius: 0 0 4px 0;
-  background: rgba(178, 34, 34, 0.12);
+.decision-card {
+  --sp-main: #B22222; --sp-hi: #D23A3A; --sp-lo: #8E1717; --sp-edge: #5E0F0F;
+  --sp-ink: #FFFFFF; --sp-wash: #FFF4F3; --sp-line: rgba(178, 34, 34, .5);
 }
-.decision-card .safety-banner--warning + .card-answer { background: rgba(255, 165, 2, 0.12); border-left-color: #E67E00; }
+.decision-card .safety-banner--warning,
+.decision-card .safety-banner--warning + .card-answer {
+  --sp-main: #E67E00; --sp-hi: #FFBE3D; --sp-lo: #E07A00; --sp-edge: #8F4A00;
+  --sp-ink: #2E1700; --sp-wash: #FFF7E6; --sp-line: rgba(230, 126, 0, .6);
+}
+
+/* the label: a raised plate */
+.decision-card .safety-banner:not(.mse-summary-banner) {
+  box-sizing: border-box; min-height: 48px;
+  gap: 10px; padding: 0 14px; margin: 8px 0 14px;
+  border: 0; border-radius: 6px;
+  font: 700 17px/22px var(--font-sans); letter-spacing: 0;
+  color: var(--sp-ink);
+  background:
+    linear-gradient(to bottom, rgba(255,255,255,.22), rgba(255,255,255,0) 46%),
+    linear-gradient(to bottom, var(--sp-hi) 0%, var(--sp-main) 55%, var(--sp-lo) 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.5), inset 0 -1px 0 rgba(30,8,3,.55),
+    0 0 0 1px var(--sp-edge), 0 6px 12px -6px rgba(36,16,4,.55);
+  text-shadow: none;
+}
+.decision-card .safety-banner--critical:not(.mse-summary-banner) { text-shadow: 0 1px 1px rgba(60,6,6,.4); }
+.decision-card .safety-banner--warning:not(.mse-summary-banner) { text-shadow: 0 1px 0 rgba(255,236,190,.45); }
+
+/* the drawn symbol replaces the emoji (emoji text stays in the DOM, size 0) */
+.decision-card .safety-banner:not(.mse-summary-banner) .safety-banner__icon {
+  flex: 0 0 26px; width: 26px; height: 26px; font-size: 0; line-height: 0; overflow: hidden;
+  background: center / 26px 26px no-repeat;
+}
+.decision-card .safety-banner--critical:not(.mse-summary-banner) .safety-banner__icon {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='13' r='10.5' fill='none' stroke='%23fff' stroke-width='2.6'/%3E%3Crect x='6.5' y='11' width='13' height='4' rx='1' fill='%23fff'/%3E%3C/svg%3E");
+}
+.decision-card .safety-banner--warning:not(.mse-summary-banner) .safety-banner__icon {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M13 3.2 24 22.4H2Z' fill='none' stroke='%232E1700' stroke-width='2.6' stroke-linejoin='round'/%3E%3Crect x='11.8' y='9.2' width='2.4' height='7' rx='1.2' fill='%232E1700'/%3E%3Ccircle cx='13' cy='19' r='1.5' fill='%232E1700'/%3E%3C/svg%3E");
+}
+.decision-card .safety-banner:not(.mse-summary-banner) .safety-banner__text { flex: 1; }
+
+/* label + answer = one warning plate: label on top, answer on a framed paper plate with a 6px edge */
+.decision-card .safety-banner:not(.mse-summary-banner):has(+ .card-answer) {
+  margin-bottom: 0; border-radius: 6px 6px 0 0; padding-bottom: 0;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 0 0 1px var(--sp-edge);
+}
+.decision-card .safety-banner:not(.mse-summary-banner) + .card-answer {
+  max-width: none; margin: 0 0 16px; padding: 14px 16px 16px 16px;
+  border: 1px solid var(--sp-line); border-top: 0; border-left: 6px solid var(--sp-main);
+  border-radius: 0 0 6px 6px; background: var(--sp-wash);
+  box-shadow: 0 0 0 1px rgba(255,255,255,.7) inset, 0 10px 14px -10px rgba(36,16,4,.5);
+}
+.decision-card .safety-banner--warning:not(.mse-summary-banner) + .card-answer { border-left-color: var(--sp-main); background: var(--sp-wash); }
+
+/* answer-first and result cards set their own banner margin; keep the plate's */
+.decision-card--answer-first > .safety-banner:not(.mse-summary-banner) { margin: 8px 0 14px; }
+.decision-card--answer-first > .safety-banner:not(.mse-summary-banner):has(+ .card-answer) { margin-bottom: 0; }
+.decision-card--result.decision-card--active > .safety-banner:not(.mse-summary-banner) { margin: 4px 0 14px; }
+.decision-card--result.decision-card--active > .safety-banner:not(.mse-summary-banner):has(+ .card-answer) { margin-bottom: 0; }
 
 /* RESULT CLOSING PLATE (d10). Placed after the Framed block and the decision-card/safety-banner overrides so these scoped rules win the cascade. */
 /* d10 - the end of a pathway looks like an end.
