@@ -3312,6 +3312,9 @@ body.critical-actions-open {
   content: ""; position: absolute; left: 3px; top: 10px; width: 6px; height: 6px; border-radius: 1px; background: var(--color-primary);
 }
 .info-sheet .info-sheet-mk--n { font: 700 15px/26px var(--font-sans); color: var(--color-primary); white-space: nowrap; overflow: visible; }
+/* numbered lines hang wider so "10." never touches the first word */
+.info-sheet p.info-sheet-li:has(> .info-sheet-mk--n) { padding-left: 30px; }
+.info-sheet .info-sheet-mk--n { width: 30px; }
 
 /* stop pages: each accordion row is a paper sheet */
 .info-sheet .info-page-stop-item {
@@ -3329,6 +3332,10 @@ body.critical-actions-open {
 
 /* an unheaded opening sheet (intro text) still needs breathing room at its top edge */
 .info-sheet .info-page-section:not(:has(> .info-page-section-heading)):not(:has(.info-page-comparison-wrap)) { padding-top: 12px; }
+
+/* a jumped-to or deep-linked section still flashes green over its paper */
+.info-sheet .info-page-section.cite-highlight,
+.info-sheet .info-page-section:has(.info-page-comparison-wrap).cite-highlight { background: rgba(34, 139, 34, 0.15); }
 
 /* ===================================================================
    REFERENCE TABLE

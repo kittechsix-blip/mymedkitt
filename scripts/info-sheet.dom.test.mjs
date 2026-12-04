@@ -108,3 +108,35 @@ test('no horizontal scroll at 375 wide', async () => {
   assert.deepEqual(errs, []);
   await ctx.close();
 });
+
+test('two-digit numbered markers leave a clear gap before the text', async () => {
+  const { page, ctx, errs } = await open('#/info/thorac-steps');
+  const r = await page.evaluate(() => {
+    const out = [];
+    for (const mk of document.querySelectorAll('.info-sheet .info-sheet-mk--n')) {
+      const t = mk.nextSibling; if (!t || t.nodeType !== 3 || !t.data.trim()) continue;
+      const range = document.createRange(); range.setStart(t, 0); range.setEnd(t, 1);
+      const w = document.createRange(); w.selectNodeContents(mk);
+      out.push({ mk: mk.textContent.trim(), gap: range.getBoundingClientRect().left - w.getBoundingClientRect().right });
+    }
+    return out;
+  });
+  assert.ok(r.some((x) => /^\d\d/.test(x.mk)), 'thorac-steps should carry a two-digit marker: ' + JSON.stringify(r.map((x) => x.mk)));
+  for (const x of r) assert.ok(x.gap >= 4, `marker ${x.mk} gap ${x.gap}`);
+  assert.deepEqual(errs, []);
+  await ctx.close();
+});
+
+test('a jumped-to section flashes green over its paper', async () => {
+  const { page, ctx, errs } = await open('#/info/sedation-options-use-cases');
+  const chips = page.locator('.info-sheet-toc__chip');
+  await chips.nth(1).click();
+  await page.waitForTimeout(450); // .cite-highlight fades in over 0.3s
+  const bg = await page.evaluate(() => {
+    const s = document.querySelector('.info-modal-body > .info-page-section.cite-highlight');
+    return s ? getComputedStyle(s).backgroundColor : null;
+  });
+  assert.equal(bg, 'rgba(34, 139, 34, 0.15)');
+  assert.deepEqual(errs, []);
+  await ctx.close();
+});
