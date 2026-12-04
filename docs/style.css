@@ -7923,7 +7923,8 @@ body:has(.calc-drawer-plate) .app-header { display: none; }
 
 /* More Details as chapters (classes set by components/detail-chapters.ts) */
 .card-accordion__content[data-chapters] { padding: 2px 16px 20px; }
-.card-accordion__content[data-chapters] > p { margin: 0 0 10px; }
+/* :where keeps this below the step rail ([data-step] margins) and the .chap-* rules */
+:where(.card-accordion__content[data-chapters]) > p:not([data-step]) { margin: 0 0 10px; }
 
 /* Chapter heading: sans, umber, on a hairline, with room above */
 .card-accordion__content > p.chap-h {
@@ -7967,10 +7968,10 @@ body:has(.calc-drawer-plate) .app-header { display: none; }
 .card-accordion__content > p.chap-kv > strong:first-child { font-family: var(--font-sans); font-size: 15px; color: var(--color-umber); }
 
 /* the lead line of the body (a whole-line bold sentence) gets a little air below */
-.card-accordion__content[data-chapters] > p:first-child:not(.chap-h):not(.chap-li) { margin-bottom: 14px; }
+.card-accordion__content[data-chapters] > p:first-child:not(.chap-h):not(.chap-li):not([data-step]) { margin-bottom: 14px; }
 
 /* superscript citations no longer stretch the line they sit on (tap area is unchanged: the app's ::after hit box) */
-.card-accordion__content[data-chapters] .cite-link { vertical-align: baseline; top: -0.5em; line-height: 0; margin-block: -22px; }  /* 44px floor kept; the box no longer inflates the line */
+.card-accordion__content[data-chapters] > p:not([data-step]) .cite-link { vertical-align: baseline; top: -0.5em; line-height: 0; margin-block: -22px; }  /* 44px floor kept; the box no longer inflates the line */
 
 /* ---------- category boxes: milled umber frame, never nested ---------- */
 .decision-card__options {
