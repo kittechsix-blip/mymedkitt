@@ -120,3 +120,40 @@ test('custom-render calculator (NIHSS) still gets a plate with a working Back ke
   assert.deepEqual(errs, []);
   await ctx.close();
 });
+
+async function measure(page, w) {
+  await page.setViewportSize({ width: w, height: 780 });
+  await page.waitForTimeout(100);
+  return page.evaluate(() => {
+    const r = (el) => { if (!el) return null; const b = el.getBoundingClientRect(); return { l: b.left, w: b.width, c: b.left + b.width / 2 }; };
+    const form = document.querySelector('.calculator-form') || document.querySelector('.nihss-fast-sheet');
+    return { plate: r(document.querySelector('.calculator-header--plate')), score: r(document.querySelector('.calculator-score-display')), form: r(form), frame: r(document.querySelector('.calculator-form:has(> .calculator-field)')),
+      scroll: [document.documentElement.scrollWidth, document.documentElement.clientWidth] };
+  });
+}
+
+test('anion gap at 1280: 720 reading column, plate lined up with result and frame', async () => {
+  const { page, ctx, errs } = await open();
+  await gotoCalc(page, 'anion-gap');
+  const m = await measure(page, 1280);
+  assert.ok(m.plate.w <= 720, 'plate width ' + m.plate.w);
+  assert.ok(Math.abs(m.plate.w - m.score.w) <= 1 && Math.abs(m.plate.l - m.score.l) <= 1, 'plate/result ' + JSON.stringify(m));
+  assert.ok(Math.abs(m.plate.w - m.frame.w) <= 1 && Math.abs(m.plate.l - m.frame.l) <= 1, 'plate/frame ' + JSON.stringify(m));
+  assert.ok(m.scroll[0] <= m.scroll[1]);
+  assert.deepEqual(errs, []);
+  await ctx.close();
+});
+
+test('NIHSS: score card centred over its form at 390 and 1280, form not double-inset', async () => {
+  const { page, ctx, errs } = await open();
+  await gotoCalc(page, 'nihss');
+  for (const w of [390, 1280]) {
+    const m = await measure(page, w);
+    assert.ok(Math.abs(m.score.c - m.form.c) <= 2, `w${w} centre ${JSON.stringify(m)}`);
+    assert.ok(Math.abs(m.plate.c - m.form.c) <= 2, `w${w} plate centre ${JSON.stringify(m)}`);
+    if (w === 390) assert.ok(m.form.w >= 360, 'form width ' + m.form.w);
+    assert.ok(m.scroll[0] <= m.scroll[1]);
+  }
+  assert.deepEqual(errs, []);
+  await ctx.close();
+});

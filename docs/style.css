@@ -4151,10 +4151,6 @@ body.critical-actions-open {
 
 /* ---- NIHSS Fast Score Sheet ---- */
 
-.calculator-container--nihss .btn-text {
-  margin-bottom: 8px;
-}
-
 .calculator-container--nihss .calculator-header {
   width: min(calc(100% - 24px), 720px);
   margin: 0 auto 8px;
@@ -7004,7 +7000,6 @@ a,
   background: #FAF4EB; color: #141414;
   overflow-anchor: none; /* the desktop stuck bar changes height; without this, scroll anchoring makes it flip full/compact on slow wheel scrolls */
 }
-.calculator-container--obsidian > .btn-text { color: #8A3324; }
 .calculator-container--obsidian .calculator-header { text-align: left; padding: 12px 4px 4px; }
 .calculator-container--obsidian .calculator-title { color: #141414; font-family: var(--font-serif); font-weight: 400; font-size: 32px; line-height: 1.1; letter-spacing: -.005em; }
 .calculator-container--obsidian .calculator-subtitle { color: #5E6A74; font-size: 15px; }
@@ -7874,6 +7869,22 @@ body:has(.drug-plate) .app-header { display: none; }
    Scoped by .main-content:has(> .calculator-header--plate); the frame applies only to forms that hold .calculator-field rows.
    =================================================================== */
 .main-content:has(> .calculator-header--plate) { padding: 16px 12px 16px; background: var(--mat); }
+/* tablet/desktop: keep the 720px reading column (same side padding as the centring rule above) */
+@media (min-width: 640px) {
+  .main-content:has(> .calculator-header--plate) {
+    padding-left: max(24px, calc((100% - 720px) / 2));
+    padding-right: max(24px, calc((100% - 720px) / 2));
+  }
+}
+/* the stroke sheets inset themselves (width: min(100% - 24px, 720px)); no mat padding on top of that, and the plate takes the sheet's width */
+.main-content.calculator-container--nihss:has(> .calculator-header--plate) { padding-left: 0; padding-right: 0; }
+@media (min-width: 640px) {
+  .main-content.calculator-container--nihss:has(> .calculator-header--plate) {
+    padding-left: max(24px, calc((100% - 720px) / 2));
+    padding-right: max(24px, calc((100% - 720px) / 2));
+  }
+}
+.main-content.calculator-container--nihss > .calculator-header.calculator-header--plate { width: min(calc(100% - 24px), 720px); margin: 0 auto 14px; }
 
 /* ---------- the raised umber plate: Back key, title, subtitle (same ramp as the Med-Calc / Pharmacy plates) ---------- */
 .main-content > .calculator-header.calculator-header--plate {
@@ -7909,7 +7920,7 @@ body:has(.drug-plate) .app-header { display: none; }
 .main-content:has(> .calculator-header--plate) > .calculator-explainer { padding: 0 4px 10px; }
 
 /* the readout lines up with the plate and the frame */
-.main-content:has(> .calculator-header--plate) .calculator-score-display { margin-left: 0; margin-right: 0; }
+.main-content.calculator-container--obsidian:has(> .calculator-header--plate) .calculator-score-display { margin-left: 0; margin-right: 0; }
 
 /* the sticky result bar keeps clear of the (now hidden) logo band */
 .main-content:has(> .calculator-header--plate) .calculator-score-display--sticky { top: 8px; }
