@@ -11,6 +11,7 @@ import { showMseSummaryModal } from './mse-summary-modal.js';
 import type { DecisionNode, TreatmentRegimen, DrugRegimen, NodeInput } from '../models/types.js';
 import type { TreeConfig } from '../services/tree-service.js';
 import { router } from '../services/router.js';
+import { splitLeadingBullet, isChapterLabel } from '../services/result-plate.js';
 
 export interface CardOptions {
   state: 'active' | 'answered';
@@ -411,6 +412,18 @@ function renderActiveResult(card: HTMLElement, node: DecisionNode, opts: CardOpt
   // Add result-specific class for confidence pulse animation
   card.classList.add('decision-card--result');
 
+  // Closing plate: the end of a pathway reads as an end (mark is drawn by CSS)
+  const plate = document.createElement('div');
+  plate.className = 'result-plate';
+  const plateMark = document.createElement('span');
+  plateMark.className = 'result-plate__mark';
+  plateMark.setAttribute('aria-hidden', 'true');
+  const plateText = document.createElement('span');
+  plateText.className = 'result-plate__text';
+  plateText.textContent = 'Pathway end';
+  plate.append(plateMark, plateText);
+  card.appendChild(plate);
+
   // Confidence badge — rendered as <h2> for a11y (screen readers retain heading nav at terminal nodes)
   if (node.confidence) {
     const badge = document.createElement('h2');
@@ -427,12 +440,15 @@ function renderActiveResult(card: HTMLElement, node: DecisionNode, opts: CardOpt
     card.appendChild(title);
   }
 
+  renderSafetyBanner(card, node);
+
   renderNodeImages(card, node);
 
   if (node.body) {
     const body = document.createElement('div');
     body.className = 'decision-card__body';
     renderBodyText(body, node.body, { noDoseCalc: isDoseCalcOptedOut(node.id) });
+    markResultBody(body);
     card.appendChild(body);
   }
 
@@ -440,6 +456,10 @@ function renderActiveResult(card: HTMLElement, node: DecisionNode, opts: CardOpt
   if (node.recommendation) {
     const rec = document.createElement('div');
     rec.className = 'result-recommendation';
+    const recLabel = document.createElement('span');
+    recLabel.className = 'result-recommendation__label';
+    recLabel.textContent = 'Recommendation';
+    rec.appendChild(recLabel);
     renderBodyText(rec, node.recommendation, { noDoseCalc: isDoseCalcOptedOut(node.id) });
     card.appendChild(rec);
   }
@@ -485,6 +505,31 @@ function renderActiveResult(card: HTMLElement, node: DecisionNode, opts: CardOpt
   actions.appendChild(homeBtn);
 
   card.appendChild(actions);
+}
+
+/** Mark structure on a result body: hanging bullets and chapter labels. textContent is unchanged. */
+function markResultBody(body: HTMLElement): void {
+  for (const p of Array.from(body.children)) {
+    if (p.tagName !== 'P') continue;
+    const first = p.firstChild;
+    const split = first && first.nodeType === Node.TEXT_NODE ? splitLeadingBullet(first.nodeValue ?? '') : null;
+    if (first && split) {
+      const frag = document.createDocumentFragment();
+      if (split.lead) frag.append(document.createTextNode(split.lead));
+      const span = document.createElement('span');
+      span.className = 'result-bullet';
+      span.textContent = split.glyph;
+      frag.append(span);
+      if (split.rest) frag.append(document.createTextNode(split.rest));
+      p.replaceChild(frag, first);
+      p.classList.add('result-bullet-line');
+      continue;
+    }
+    const kids = Array.from(p.children);
+    if (isChapterLabel(p.textContent ?? '', kids.map((k) => k.tagName), kids[0]?.textContent ?? '')) {
+      p.classList.add('result-chapter');
+    }
+  }
 }
 
 // -------------------------------------------------------------------

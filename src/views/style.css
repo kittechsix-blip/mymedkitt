@@ -8085,6 +8085,157 @@ body:has(.specialty-view__header) .app-header { display: none; }
 }
 .decision-card .safety-banner--warning + .card-answer { background: rgba(255, 165, 2, 0.12); border-left-color: #E67E00; }
 
+/* RESULT CLOSING PLATE (d10). Placed after the Framed block and the decision-card/safety-banner overrides so these scoped rules win the cascade. */
+/* d10 - the end of a pathway looks like an end.
+   A result card (.decision-card--result) is set as a closing plate: milled umber frame + inner ring, a "Pathway end"
+   plate across the top, the recommendation on the umber slab, step rails and bullets laid out, treatment as a paper dose
+   card (no blue), and the follow-on controls as keys. Every text node of the app is kept; the only words added are
+   the "Pathway end" plate and the "Recommendation" label (real markup). Colour: umber = where you are, green/red/amber only where the app already uses them. */
+
+.decision-card--result.decision-card--active {
+  --b: 6px;
+  position: relative;
+  margin: 6px 0 22px;
+  padding: 20px 20px 22px;
+  background: #FFFFFF;
+  border-style: solid; border-width: var(--b);
+  border-color: var(--mb-top) var(--mb-right) var(--mb-bottom) var(--mb-left);
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px var(--mb-edge), inset 0 0 0 1px rgba(255,226,198,.6),
+    0 14px 28px -12px rgba(36,16,4,.55), 0 2px 5px rgba(36,16,4,.16);
+}
+/* inner ring: the second line of the double frame, starting under the plate */
+.decision-card--result.decision-card--active::after {
+  content: ""; position: absolute; z-index: 0; pointer-events: none;
+  left: 5px; right: 5px; bottom: 5px; top: 54px;
+  border: 1.5px solid rgba(138,51,36,.5); border-radius: 2px;
+}
+.decision-card--result.decision-card--active > * { position: relative; z-index: 1; }
+
+/* "Pathway end": a plate across the top of the frame, with a terminus mark (ring + dot) */
+.decision-card--result.decision-card--active > .result-plate {
+  display: flex; align-items: center; box-sizing: border-box;
+  margin: -20px -20px 20px; height: 48px; padding: 0 20px 0 52px;
+  font: 700 15px/1 var(--font-sans); letter-spacing: 0; color: #FFFFFF; text-shadow: 0 1px 1px rgba(30,8,3,.35);
+  background:
+    linear-gradient(to bottom, rgba(255,233,210,.18), rgba(255,233,210,0) 42%),
+    linear-gradient(to bottom, var(--plate-hi) 0%, var(--plate-mid) 52%, var(--plate-lo) 100%);
+  box-shadow: inset 0 1px 0 rgba(255,233,210,.45), inset 0 -1px 0 rgba(30,8,3,.7);
+  position: relative; z-index: 2;
+}
+.decision-card--result.decision-card--active > .result-plate .result-plate__mark {
+  position: absolute; left: 18px; top: 50%; width: 20px; height: 20px; transform: translateY(-50%);
+  background: radial-gradient(circle at 50% 50%, var(--plate-cream) 0 3.5px, transparent 4px 8px, var(--plate-cream) 8.5px 10px, transparent 10.5px);
+}
+/* the little green tick that floated outside the card is replaced by the plate */
+.decision-card--result.decision-card--active .decision-card__result-badge::before,
+.decision-card--result.decision-card--active .decision-card__result-badge::after,
+.decision-card--result.decision-card--active .decision-card__title::before,
+.decision-card--result.decision-card--active .decision-card__title::after { display: none; }
+
+.decision-card--result.decision-card--active > .decision-card__title { margin: 0 0 14px; }
+.decision-card--result.decision-card--active > .decision-card__result-badge { margin: 0 0 16px; }
+.decision-card--result.decision-card--active > .safety-banner { margin: 4px 0 16px; }
+
+/* body: bullets hang, sub-headings read as chapter labels (marked by markResultBody; text unchanged) */
+.decision-card--result.decision-card--active .decision-card__body p.result-bullet-line { padding-left: 1.05em; margin-bottom: 6px; }
+.decision-card--result.decision-card--active .result-bullet {
+  display: inline-block; width: 1.05em; margin-left: -1.05em; color: var(--color-umber); font-weight: 700;
+}
+.decision-card--result.decision-card--active .decision-card__body p.result-chapter {
+  margin: 20px 0 10px; padding: 0 0 6px; border-bottom: 1px solid var(--card-edge);
+  font: 700 16px/22px var(--font-sans); color: var(--color-umber); letter-spacing: 0;
+}
+.decision-card--result.decision-card--active .decision-card__body p.result-chapter strong { font-weight: inherit; color: inherit; }
+.decision-card--result.decision-card--active .decision-card__body > p.result-chapter:first-child { margin-top: 4px; }
+
+/* the recommendation: the umber slab (same recipe as the answer slab) */
+.decision-card--result.decision-card--active > .result-recommendation {
+  position: relative; margin: 22px 0 20px; padding: 16px 20px 20px;
+  border: 0; border-radius: 6px; color: #FFFFFF;
+  background:
+    linear-gradient(to bottom, rgba(255,233,210,.18), rgba(255,233,210,0) 42%),
+    linear-gradient(to bottom, var(--plate-hi) 0%, var(--plate-mid) 52%, var(--plate-lo) 100%);
+  box-shadow: inset 0 1px 0 rgba(255,233,210,.45), inset 0 -1px 0 rgba(30,8,3,.7),
+    0 1px 0 rgba(255,233,210,.25), 0 14px 24px -14px rgba(36,16,4,.65), 0 2px 4px rgba(36,16,4,.18);
+}
+.decision-card--result.decision-card--active > .result-recommendation .result-recommendation__label {
+  display: block; margin-bottom: 8px;
+  font: 700 14px/20px var(--font-sans); letter-spacing: 0; color: var(--plate-cream);
+}
+.decision-card--result.decision-card--active > .result-recommendation p {
+  margin: 0; font-family: var(--font-serif); font-size: 21px; line-height: 1.42; color: #FFFFFF; text-wrap: pretty;
+}
+.decision-card--result.decision-card--active > .result-recommendation * { color: inherit; }
+.decision-card--result.decision-card--active > .result-recommendation :is(a, .body-inline-link, .dose-calc-link, .cite-link) {
+  color: var(--plate-cream); background: none; text-decoration: underline; text-underline-offset: 3px;
+}
+.decision-card--result.decision-card--active > .result-recommendation .dose-calc-link { font-weight: 700; }
+
+/* treatment: a paper dose card, no sky blue */
+.decision-card--result.decision-card--active .treatment-section { margin: 4px 0 8px; }
+.decision-card--result.decision-card--active .treatment-heading {
+  margin: 0 0 12px; padding: 0 0 6px; border-bottom: 1px solid var(--card-edge);
+  font: 700 16px/22px var(--font-sans); color: var(--color-umber);
+}
+.decision-card--result.decision-card--active .dosing-summary {
+  background: var(--mat); border: 1px solid var(--card-edge); border-left: 4px solid var(--color-umber);
+  border-radius: 4px; padding: 8px 14px; box-shadow: inset 0 1px 0 #FFFFFF;
+}
+.decision-card--result.decision-card--active .dosing-summary-row { padding: 8px 0; }
+.decision-card--result.decision-card--active .dosing-summary-row:not(:last-child) {
+  margin-bottom: 0; padding-bottom: 8px; border-bottom: 1px solid var(--card-edge);
+}
+.decision-card--result.decision-card--active .dosing-label {
+  min-width: 44px; font: 700 14px/22px var(--font-sans); text-transform: none; letter-spacing: 0; color: var(--color-umber);
+}
+.decision-card--result.decision-card--active .dosing-pcn .dosing-label { color: var(--color-umber); }
+.decision-card--result.decision-card--active .dosing-value { font: 600 16px/1.4 var(--font-sans); }
+.decision-card--result.decision-card--active .dosing-value:not([data-confidence]),
+.decision-card--result.decision-card--active .dosing-pcn .dosing-value:not([data-confidence]) { color: var(--color-text-primary); }
+.decision-card--result.decision-card--active .drug-regimen-card {
+  background: #FFFFFF; border: 1px solid var(--card-edge); border-radius: 4px; padding: 14px 16px; margin: 12px 0;
+  box-shadow: 0 1px 2px rgba(36,16,4,.06);
+}
+.decision-card--result.decision-card--active .drug-regimen-card:not([data-confidence]) { border-left: 4px solid var(--color-umber); }
+.decision-card--result.decision-card--active .drug-regimen-name { font-size: 17px; line-height: 24px; margin-bottom: 8px; }
+.decision-card--result.decision-card--active .treatment-expandable > summary {
+  min-height: 44px; display: flex; align-items: center; font-weight: 600;
+}
+
+/* follow-on controls as keys */
+.decision-card--result.decision-card--active .reference-link {
+  display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box;
+  min-height: 52px; margin: 18px 0 0; padding: 0 16px; text-align: center;
+  font: 600 16px/1.2 var(--font-sans); color: #39434B;
+  background: linear-gradient(to bottom, #FFFFFF 0%, #FBF5EC 100%);
+  border: 1px solid #D5BFA5; border-bottom-color: #A98B6D; border-radius: 6px;
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 1px 0 rgba(255,255,255,.55), 0 3px 4px -2px rgba(36,16,4,.4);
+  transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
+}
+.decision-card--result.decision-card--active .result-actions { margin-top: 14px; gap: 12px; flex-wrap: nowrap; align-items: stretch; }
+.decision-card--result.decision-card--active .result-actions > .btn-3d { flex: 1 1 0 !important; min-height: 52px; font-size: 17px; }
+.decision-card--result.decision-card--active .result-actions > .btn-text {
+  flex: 1.2 1 0; display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 6px; text-align: center; white-space: nowrap;
+  font: 600 14.5px/1.2 var(--font-sans); color: #39434B;
+  background: linear-gradient(to bottom, #FFFFFF 0%, #FBF5EC 100%);
+  border: 1px solid #D5BFA5; border-bottom-color: #A98B6D; border-radius: 6px;
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 1px 0 rgba(255,255,255,.55), 0 3px 4px -2px rgba(36,16,4,.4);
+  transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
+}
+.decision-card--result.decision-card--active .reference-link:active,
+.decision-card--result.decision-card--active .result-actions > .btn-text:active {
+  transform: translateY(1px) scale(.98);
+  box-shadow: inset 0 1px 3px rgba(36,16,4,.28), 0 1px 1px rgba(36,16,4,.2);
+  background: linear-gradient(to bottom, #F3E8DA, #FBF5EC);
+}
+@media (prefers-reduced-motion: reduce) {
+  .decision-card--result.decision-card--active .reference-link,
+  .decision-card--result.decision-card--active .result-actions > .btn-text { transition: none; }
+}
+.decision-card--result.decision-card--active .drug-regimen-name,
+.decision-card--result.decision-card--active .drug-regimen-name .body-inline-link { text-align: left; }
+
 /* ===================================================================
    DRUG WINDOW — a dose you can read from the doorway (t19)
    Structure only: the dose field is set larger as a WHOLE field, the indication

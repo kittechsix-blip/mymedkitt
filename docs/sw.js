@@ -834,6 +834,7 @@ const CORE_ASSETS = [
   './services/rapid-service.js',
   './services/rapid-verify.js',
   './services/recent-answers.js',
+  './services/result-plate.js',
   './services/router.js',
   './services/sanitize.js',
   './services/search-asked.js',
