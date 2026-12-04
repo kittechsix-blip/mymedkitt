@@ -295,6 +295,18 @@ async function loadHardcodedFallback(treeId: string): Promise<TreeConfig | null>
       const m = await import('../data/trees/occipital-nerve-block.js');
       return { nodes: m.OCCIPITAL_NERVE_BLOCK_NODES, entryNodeId: 'onb-start', categoryId: 'procedures', moduleLabels: m.OCCIPITAL_NERVE_BLOCK_MODULE_LABELS, citations: m.OCCIPITAL_NERVE_BLOCK_CITATIONS, criticalActions: m.OCCIPITAL_NERVE_BLOCK_CRITICAL_ACTIONS };
     },
+    'auricular-hematoma-drainage': async () => {
+      const m = await import('../data/trees/auricular-hematoma-drainage.js');
+      return { nodes: m.AURICULAR_HEMATOMA_DRAINAGE_NODES, entryNodeId: 'ahd-start', categoryId: 'procedures', moduleLabels: m.AURICULAR_HEMATOMA_DRAINAGE_MODULE_LABELS, citations: m.AURICULAR_HEMATOMA_DRAINAGE_CITATIONS, criticalActions: m.AURICULAR_HEMATOMA_DRAINAGE_CRITICAL_ACTIONS };
+    },
+    'laceration-repair': async () => {
+      const m = await import('../data/trees/laceration-repair.js');
+      return { nodes: m.LACERATION_REPAIR_NODES, entryNodeId: 'lac-start', categoryId: 'procedures', moduleLabels: m.LACERATION_REPAIR_MODULE_LABELS, citations: m.LACERATION_REPAIR_CITATIONS, criticalActions: m.LACERATION_REPAIR_CRITICAL_ACTIONS };
+    },
+    'ring-removal': async () => {
+      const m = await import('../data/trees/ring-removal.js');
+      return { nodes: m.RING_REMOVAL_NODES, entryNodeId: 'ring-start', categoryId: 'procedures', moduleLabels: m.RING_REMOVAL_MODULE_LABELS, citations: m.RING_REMOVAL_CITATIONS, criticalActions: m.RING_REMOVAL_CRITICAL_ACTIONS };
+    },
     'facial-nerve-block': async () => {
       const m = await import('../data/trees/facial-nerve-block.js');
       return { nodes: m.FACIAL_NERVE_BLOCK_NODES, entryNodeId: 'fnb-start', categoryId: 'procedures', moduleLabels: m.FACIAL_NERVE_BLOCK_MODULE_LABELS, citations: m.FACIAL_NERVE_BLOCK_CITATIONS, criticalActions: m.FACIAL_NERVE_BLOCK_CRITICAL_ACTIONS };
