@@ -7,6 +7,7 @@ import { localAnestheticVolume } from './la-combo-calculators.js';
 import { getAllDrugs, getDrug } from '../services/drug-service.js';
 import type { WeightCalc } from '../data/drug-store.js';
 import { router } from '../services/router.js';
+import { createIcon } from './tool-icons.js';
 import { PEDI_ZONES, findZoneByLength, estimateWeightFromAge, type PediZone } from './pedi-resus-engine.js';
 import { addToDosingList, isDoseInList } from '../services/dosing-list.js';
 import { trackDrugView } from '../services/kittmd-analytics.js';
@@ -69,33 +70,37 @@ function rankedDrugSearch<T extends DrugLike>(drugs: T[], query: string): T[] {
 export function renderDrugList(container: HTMLElement): void {
   container.innerHTML = '';
 
-  // Back button
+  // Raised umber plate: back key, drawn pill key, title
+  const plate = document.createElement('div');
+  plate.className = 'category-view-header drug-plate';
+
   const backBtn = document.createElement('button');
-  backBtn.className = 'btn-text';
+  backBtn.className = 'btn-text drug-plate-back';
   backBtn.textContent = '\u2190 Categories';
   backBtn.addEventListener('click', () => router.navigate('/'));
-  container.appendChild(backBtn);
+  plate.appendChild(backBtn);
 
-  // Header
-  const header = document.createElement('div');
-  header.className = 'category-view-header';
-
-  const icon = document.createElement('span');
-  icon.className = 'category-view-icon';
-  icon.setAttribute('aria-hidden', 'true');
-  icon.textContent = '\uD83D\uDC8A'; // 💊
+  const pillKey = document.createElement('span');
+  pillKey.className = 'drug-plate-icon';
+  pillKey.setAttribute('aria-hidden', 'true');
+  pillKey.appendChild(createIcon('pill', 'plate-icon'));
 
   const name = document.createElement('h2');
   name.className = 'category-view-name';
   name.textContent = 'Drug Reference';
 
-  header.appendChild(icon);
-  header.appendChild(name);
-  container.appendChild(header);
+  plate.appendChild(pillKey);
+  plate.appendChild(name);
+  container.appendChild(plate);
 
-  // Search bar
+  // Search field (pinned under the plate while the index scrolls)
   const searchWrap = document.createElement('div');
-  searchWrap.className = 'calculator-search-wrap';
+  searchWrap.className = 'calculator-search-wrap drug-plate-field';
+
+  const mag = document.createElement('span');
+  mag.className = 'drug-plate-mag';
+  mag.setAttribute('aria-hidden', 'true');
+  mag.appendChild(createIcon('search', 'plate-icon'));
 
   const searchInput = document.createElement('input');
   searchInput.type = 'search';
@@ -103,12 +108,13 @@ export function renderDrugList(container: HTMLElement): void {
   searchInput.placeholder = 'Search drugs\u2026';
   searchInput.setAttribute('aria-label', 'Search drugs');
 
+  searchWrap.appendChild(mag);
   searchWrap.appendChild(searchInput);
   container.appendChild(searchWrap);
 
   // Drug list
   const list = document.createElement('div');
-  list.className = 'tree-list';
+  list.className = 'tree-list drug-formulary';
   container.appendChild(list);
 
   const allDrugs = getAllDrugs();
@@ -130,7 +136,20 @@ export function renderDrugList(container: HTMLElement): void {
       return;
     }
 
+    let lastLetter = '';
     for (const drug of filtered) {
+      if (!query) {
+        const first = (drug.name.trim()[0] || '#').toUpperCase();
+        const letter = /[A-Z]/.test(first) ? first : '#';
+        if (letter !== lastLetter) {
+          const divider = document.createElement('div');
+          divider.className = 'drug-letter';
+          divider.setAttribute('aria-hidden', 'true');
+          divider.textContent = letter;
+          list.appendChild(divider);
+          lastLetter = letter;
+        }
+      }
       const card = document.createElement('button');
       card.className = 'tree-card';
       card.setAttribute('aria-label', `${drug.name} \u2014 ${drug.drugClass}`);

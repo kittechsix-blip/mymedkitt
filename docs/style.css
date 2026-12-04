@@ -7818,7 +7818,105 @@ body, .main-content, #app, .dashboard { background: var(--mat); }
 .app-header { background: var(--mat); -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom: 0; padding: 8px 20px 4px; }
 body:has(.consult-flow-header) .app-header,
 body:has(.specialty-view__header) .app-header,
-body:has(.calc-drawer-plate) .app-header { display: none; }
+body:has(.calc-drawer-plate) .app-header,
+body:has(.drug-plate) .app-header { display: none; }
+
+/* ---------- Pharmacy: framed formulary ---------- */
+/* Pharmacy (Drug Reference) as a framed formulary. Scoped to .drug-plate / .drug-formulary. */
+
+
+/* ---- the raised umber plate: title row on top, search field below (the Home plate, split so only the field stays on screen) ---- */
+.drug-plate {
+  display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 12px; row-gap: 8px;
+  margin: 0; padding: calc(10px) 16px 8px; color: #FFFFFF;
+  background:
+    linear-gradient(to bottom, rgba(255,233,210,.18), rgba(255,233,210,0) 60%),
+    linear-gradient(to bottom, var(--plate-hi) 0%, var(--plate-mid) 100%);
+  box-shadow: inset 0 1px 0 rgba(255,233,210,.45);
+}
+.drug-plate .drug-plate-back {
+  grid-column: 1 / -1; justify-self: start;
+  min-height: 44px; padding: 0 16px 0 12px; border-radius: 8px;
+  display: inline-flex; align-items: center; font-size: 15px; font-weight: 600; font-family: var(--font-sans); color: #FFFFFF;
+  background: rgba(255,233,210,.14);
+  box-shadow: inset 0 1px 0 rgba(255,233,210,.35), inset 0 -1px 0 rgba(30,8,3,.5), 0 1px 2px rgba(30,8,3,.3);
+  transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
+}
+.drug-plate .drug-plate-back:active { transform: translateY(1px) scale(.96); box-shadow: inset 0 1px 3px rgba(30,8,3,.5); }
+.drug-plate-icon {
+  width: 48px; height: 48px; border-radius: 8px; display: grid; place-items: center; color: #FFFFFF;
+  background: rgba(255,233,210,.14);
+  box-shadow: inset 0 1px 0 rgba(255,233,210,.35), inset 0 -1px 0 rgba(30,8,3,.5), 0 1px 2px rgba(30,8,3,.3);
+}
+.drug-plate-icon .plate-icon { width: 30px; height: 30px; }
+.drug-plate .category-view-name {
+  margin: 0; font-family: var(--font-serif); font-weight: 400; font-size: 30px; line-height: 1.05; letter-spacing: -0.005em; color: #FFFFFF;
+}
+
+/* the field: white, inset into the plate, sticky so it stays at the top while the index scrolls */
+.drug-plate-field {
+  position: sticky; top: 0; z-index: 5; margin: 0; padding: 4px 16px 16px; display: block;
+  background: linear-gradient(to bottom, var(--plate-mid) 0%, var(--plate-lo) 100%);
+  box-shadow: inset 0 -1px 0 rgba(30,8,3,.7), 0 10px 20px -10px rgba(36,16,4,.6);
+}
+.drug-plate-field .drug-plate-mag { position: absolute; left: 32px; top: 4px; height: 56px; display: grid; place-items: center; color: var(--color-text-secondary); pointer-events: none; }
+.drug-plate-field .drug-plate-mag .plate-icon { width: 24px; height: 24px; }
+.drug-plate-field .calculator-search-input {
+  min-height: 56px; padding: 12px 16px 12px 52px; font-size: 19px; line-height: 26px;
+  border: 0; border-radius: 4px; background: #FFFFFF;
+  box-shadow: inset 0 2px 5px rgba(30,8,3,.28), 0 1px 0 rgba(255,233,210,.35);
+}
+.drug-plate-field .calculator-search-input:focus { outline: none; box-shadow: inset 0 2px 5px rgba(30,8,3,.28), 0 0 0 3px rgba(255,233,210,.85); }
+.drug-plate-field .calculator-search-input::placeholder { color: var(--color-text-secondary); }
+
+/* ---- the index: raised paper keys in milled frames, dividers as small umber plates ---- */
+.drug-formulary { gap: 10px; padding: 14px 16px 28px; }
+.drug-formulary .tree-card {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: center;
+  min-height: 64px; padding: 10px 14px; text-align: left; color: #141414;
+  background:
+    repeating-linear-gradient(0deg, rgba(120,80,40,.035) 0 1px, transparent 1px 3px),
+    linear-gradient(to bottom, #FFFFFF 0%, #FBF4EA 60%, #F4E8D8 100%);
+  border-style: solid; border-width: 3px; border-radius: 6px;
+  border-color: var(--mb-top) var(--mb-right) var(--mb-bottom) var(--mb-left);
+  box-shadow:
+    inset 0 0 0 1px rgba(255,233,210,.9), inset 0 2px 0 rgba(255,255,255,1), inset 0 -3px 4px -1px rgba(106,54,24,.16),
+    0 0 0 1px var(--mb-edge), 0 2px 0 1px #6A3618, 0 4px 0 1px #43210D, 0 5px 0 1px var(--mb-edge),
+    0 10px 12px -4px rgba(36,16,4,.4);
+  margin-bottom: 5px;
+  transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
+}
+.drug-formulary .tree-card:hover { border-color: var(--mb-top) var(--mb-right) var(--mb-bottom) var(--mb-left); box-shadow: inherit; }
+.drug-formulary .tree-card:active {
+  transform: translateY(3px);
+  box-shadow: inset 0 0 0 1px rgba(255,233,210,.9), inset 0 3px 6px rgba(36,16,4,.25), 0 0 0 1px var(--mb-edge), 0 2px 0 1px #43210D, 0 3px 5px rgba(36,16,4,.3);
+}
+.drug-formulary .tree-card-title { grid-column: 1; font-size: 17px; line-height: 22px; font-weight: 700; color: #141414; }
+.drug-formulary .tree-card-subtitle {
+  grid-column: 1; margin-top: 1px; font-size: 13px; line-height: 18px; color: var(--color-text-secondary);
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; line-clamp: 1; overflow: hidden;
+}
+/* route: a small raised plate at the right edge of the key */
+.drug-formulary .tree-card-count {
+  grid-column: 2; grid-row: 1 / span 2; align-self: center; margin: 0; max-width: 112px;
+  padding: 4px 8px; border-radius: 3px; font-size: 12px; line-height: 15px; font-weight: 700; text-align: center; color: #FFFFFF;
+  background: linear-gradient(to bottom, var(--plate-hi) 0%, var(--plate-mid) 55%, var(--plate-lo) 100%);
+  box-shadow: inset 0 1px 0 rgba(255,233,210,.4), inset 0 -1px 0 rgba(30,8,3,.45);
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+}
+
+/* letter dividers: a small raised umber plate, sticky under the search plate */
+.drug-letter {
+  display: flex; align-items: center; justify-content: center; align-self: flex-start; margin: 8px 0 0;
+  width: 44px; height: 36px; font-family: var(--font-serif); font-size: 24px; line-height: 1; color: #FFFFFF; text-shadow: 0 1px 1px rgba(30,8,3,.35);
+  border-radius: 4px;
+  background: linear-gradient(to bottom, var(--plate-hi) 0%, var(--plate-mid) 55%, var(--plate-lo) 100%);
+  box-shadow: inset 0 1px 0 rgba(255,233,210,.45), inset 0 -1px 0 rgba(30,8,3,.6), 0 3px 6px -2px rgba(36,16,4,.5);
+}
+.drug-formulary .empty-state { padding: 24px 0; text-align: center; font-family: var(--font-serif); font-size: 20px; color: var(--color-text-secondary); }
+
+/* the browser's own clear (x) button is blue: dim it to ink so the plate keeps to umber, green, red and neutrals */
+.drug-plate-field .calculator-search-input::-webkit-search-cancel-button { filter: grayscale(1) brightness(.35); width: 22px; height: 22px; }
 
 /* ---------- the raised umber plate ---------- */
 .consult-flow-header,
