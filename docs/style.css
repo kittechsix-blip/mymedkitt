@@ -7921,6 +7921,57 @@ body:has(.calc-drawer-plate) .app-header { display: none; }
 .card-accordion { border-radius: 4px; }
 .card-accordion__trigger { min-height: 44px; display: flex; align-items: center; font-family: var(--font-sans); font-weight: 600; font-size: 15px; }
 
+/* More Details as chapters (classes set by components/detail-chapters.ts) */
+.card-accordion__content[data-chapters] { padding: 2px 16px 20px; }
+.card-accordion__content[data-chapters] > p { margin: 0 0 10px; }
+
+/* Chapter heading: sans, umber, on a hairline, with room above */
+.card-accordion__content > p.chap-h {
+  margin: 28px 0 12px;
+  padding: 0 0 7px;
+  border-bottom: 1px solid #D9BFA8;
+  font-family: var(--font-sans); font-size: 15.5px; line-height: 21px; font-weight: 700;
+  color: var(--color-umber);
+  letter-spacing: 0;
+  text-wrap: balance;
+  scroll-margin-top: 80px;
+}
+.card-accordion__content > p.chap-h:first-child { margin-top: 4px; }
+/* the top of a stack of headings drops its rule: one rule per stack */
+.card-accordion__content > p.chap-h:has(+ p.chap-h2) { border-bottom: 0; padding-bottom: 0; margin-bottom: 4px; }
+.card-accordion__content > p.chap-h > strong { font-weight: 700; color: inherit; }
+.card-accordion__content > p.chap-h .cite-link { font-weight: 500; }
+
+/* A heading stacked directly under another heading (empty chapter): same look, tighter, so two rules never sit on top of each other */
+.card-accordion__content > p.chap-h2 {
+  margin: 16px 0 12px; padding: 0 0 7px; border-bottom: 1px solid #D9BFA8;
+  font-family: var(--font-sans); font-size: 15.5px; line-height: 21px; font-weight: 700;
+  color: var(--color-umber); text-wrap: balance;
+}
+.card-accordion__content > p.chap-h2 > strong { font-weight: 700; color: inherit; }
+
+/* Bullets: hanging umber marker, the typed glyph is hidden (still in the text) */
+.card-accordion__content > p.chap-li {
+  position: relative; padding-left: 24px; margin: 0 0 7px; line-height: 26px; text-wrap: pretty;
+}
+.card-accordion__content > p.chap-li > .chap-mk {
+  position: absolute; left: 4px; top: 10px; width: 7px; height: 7px; overflow: hidden;
+  font-size: 0; line-height: 0; color: transparent; border-radius: 2px;
+  background: linear-gradient(to bottom, var(--color-primary-light), var(--color-umber) 60%, #722A1C);
+  box-shadow: 0 1px 1px rgba(36,16,4,.3);
+}
+/* last bullet of a group: breathing room before the next heading comes from the heading's own margin */
+
+/* label: value lines */
+.card-accordion__content > p.chap-kv { margin: 16px 0 10px; padding-left: 12px; border-left: 3px solid #D9BFA8; }
+.card-accordion__content > p.chap-kv > strong:first-child { font-family: var(--font-sans); font-size: 15px; color: var(--color-umber); }
+
+/* the lead line of the body (a whole-line bold sentence) gets a little air below */
+.card-accordion__content[data-chapters] > p:first-child:not(.chap-h):not(.chap-li) { margin-bottom: 14px; }
+
+/* superscript citations no longer stretch the line they sit on (tap area is unchanged: the app's ::after hit box) */
+.card-accordion__content[data-chapters] .cite-link { vertical-align: baseline; top: -0.5em; line-height: 0; margin-block: -22px; }  /* 44px floor kept; the box no longer inflates the line */
+
 /* ---------- category boxes: milled umber frame, never nested ---------- */
 .decision-card__options {
   --b: 6px;

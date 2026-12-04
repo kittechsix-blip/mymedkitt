@@ -2,6 +2,7 @@
 // Renders a single decision node as a card in the card stack.
 // Active cards show full content + 3D buttons. Answered cards show compact summary.
 import { renderBodyText } from './text-renderer.js';
+import { markChapters } from './detail-chapters.js';
 import { isDoseCalcOptedOut } from '../data/dose-calc-optout.js';
 import { renderInlineCitations } from './reference-table.js';
 import { create3DButton } from './button-3d.js';
@@ -488,6 +489,7 @@ function renderBodyWithAccordion(container, node) {
             const content = document.createElement('div');
             content.className = 'card-accordion__content';
             renderBodyText(content, node.body, { noDoseCalc: isDoseCalcOptedOut(node.id) });
+            markChapters(content);
             // Pearls callout inside accordion
             if (node.pearls) {
                 const pearlBox = document.createElement('div');
