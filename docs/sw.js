@@ -824,6 +824,7 @@ const CORE_ASSETS = [
   './services/consult-flow-controller.js',
   './services/consult-history.js',
   './services/consult-usage.js',
+  './services/home-shelves.js',
   './services/dosing-list.js',
   './services/drug-service.js',
   './services/history-steps.js',

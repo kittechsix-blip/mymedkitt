@@ -5952,145 +5952,57 @@ body.critical-actions-open {
   display: block;
 }
 
-/* Recents Row */
-.dashboard-recents {
-  margin-bottom: 24px;
-}
+/* Home shelves: Recent and Most used as two milled-umber shelves of raised paper keys. Umber + neutrals only. */
 
-.dashboard-recents__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 4px 12px;
-}
+.dashboard-shelves { display: flex; flex-direction: column; gap: 10px; margin: 0 0 12px; }
 
-.dashboard-recents__title {
-  font-size: 13px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: var(--color-text-muted);
+/* the shelf: a milled frame, a pale head band, a paper tray that scrolls sideways */
+.dashboard-shelf {
+  --b: 4px; overflow: hidden; background: #FBF5EC;
+  border-style: solid; border-width: var(--b); border-color: var(--mb-top) var(--mb-right) var(--mb-bottom) var(--mb-left);
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px var(--mb-edge), inset 0 0 0 1px rgba(255,226,198,.6), 0 8px 14px -9px rgba(36,16,4,.55), 0 2px 4px rgba(36,16,4,.14);
 }
-
-.dashboard-recents__hint {
-  margin: -6px 4px 10px;
-  font-size: 13px;
-  line-height: 1.3;
-  color: var(--color-text-secondary);
+.dashboard-shelf__head {
+  margin: 0; padding: 4px 12px 3px; min-height: 26px; box-sizing: border-box; display: flex; align-items: center;
+  background: #F1E4D3; border-bottom: 1px solid #D5BFA5;
+  font: 600 13px/1.2 var(--font-sans); letter-spacing: 0; text-transform: none; color: #141414;
 }
-
-.dashboard-recents__see-all {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--color-primary);
-  text-decoration: none;
-  cursor: pointer;
-  border: none;
-  background: none;
-  padding: 0;
+.dashboard-shelf__tray {
+  display: flex; gap: 8px; overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity; scrollbar-width: none; padding: 8px 8px 9px;
 }
+.dashboard-shelf__tray::-webkit-scrollbar { display: none; }
 
-.dashboard-recents__scroll {
-  display: flex;
-  gap: 12px;
-  overflow-x: auto;
-  padding: 4px 0;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  -webkit-overflow-scrolling: touch;
+/* the key: raised paper, whole title (two lines), one umber plate underneath */
+.dashboard-shelf__key {
+  position: relative; flex: 0 0 128px; width: 128px; min-width: 0; min-height: 66px; box-sizing: border-box; scroll-snap-align: start;
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 4px;
+  padding: 6px 8px 7px; text-decoration: none; color: #141414; -webkit-tap-highlight-color: transparent;
+  background: linear-gradient(to bottom, #FFFFFF 0%, #FBF5EC 100%);
+  border: 1px solid #D5BFA5; border-bottom-color: #A98B6D; border-radius: 6px;
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 1px 0 rgba(255,255,255,.55), 0 3px 4px -2px rgba(36,16,4,.4);
+  transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
 }
-
-.dashboard-recents__scroll::-webkit-scrollbar {
-  display: none;
+.dashboard-shelf__key:active {
+  transform: translateY(1px) scale(.985); background: linear-gradient(to bottom, #F3E8DA, #FBF5EC);
+  box-shadow: inset 0 2px 4px rgba(36,16,4,.28), 0 1px 1px rgba(36,16,4,.2);
 }
-
-.dashboard-recent-item {
-  flex-shrink: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  width: 72px;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
+.dashboard-shelf__key:focus-visible { outline: 3px solid var(--color-umber); outline-offset: 2px; }
+.dashboard-shelf__title {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; max-width: 100%;
+  font: 600 13px/1.2 var(--font-sans); letter-spacing: 0; overflow-wrap: break-word;
 }
-
-.dashboard-recent-item__icon {
-  width: 52px;
-  height: 52px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--color-surface-card);
-  border: 1px solid var(--color-border);
-  border-radius: 14px;
-  font-size: 22px;
-  box-shadow: var(--shadow-sm);
-  transition: all 0.15s ease;
+.dashboard-shelf__key[data-pinned] .dashboard-shelf__title { padding-right: 16px; }
+.dashboard-shelf__plate {
+  align-self: flex-start; max-width: 100%; box-sizing: border-box; padding: 2px 7px 3px; border-radius: 3px;
+  background: var(--color-umber); color: #FFFFFF; text-shadow: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font: 600 11px/1.15 var(--font-sans); letter-spacing: 0; font-variant-numeric: tabular-nums;
+  box-shadow: inset 0 1px 0 rgba(255,226,198,.35), 0 1px 0 rgba(255,255,255,.6);
 }
-
-/* Glassmorphic 3D Icon Style */
-.dashboard-recent-item__icon--glass {
-  border-radius: 50%;
-  border: none;
-  box-shadow:
-    0 4px 12px rgba(0, 0, 0, 0.25),
-    0 1px 3px rgba(0, 0, 0, 0.15),
-    inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.15);
-  position: relative;
-  overflow: hidden;
-}
-
-/* Glossy highlight overlay */
-.dashboard-recent-item__icon--glass::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 10%;
-  right: 10%;
-  height: 45%;
-  background: linear-gradient(
-    to bottom,
-    rgba(255, 255, 255, 0.35) 0%,
-    rgba(255, 255, 255, 0.1) 50%,
-    transparent 100%
-  );
-  border-radius: 50% 50% 40% 40%;
-  pointer-events: none;
-}
-
-/* Medical cross icon */
-.dashboard-recent-item__cross {
-  width: 22px;
-  height: 22px;
-  color: rgba(255, 255, 255, 0.95);
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
-  position: relative;
-  z-index: 1;
-}
-
-.dashboard-recent-item:active .dashboard-recent-item__icon {
-  transform: scale(0.95);
-  box-shadow:
-    0 2px 6px rgba(0, 0, 0, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
-}
-
-.dashboard-recent-item__label {
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--color-text-secondary);
-  text-align: center;
-  line-height: 1.2;
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-}
-
+.dashboard-shelf__star { position: absolute; top: 6px; right: 6px; width: 14px; height: 14px; fill: var(--color-umber); }
+.dashboard-shelf__plate--empty { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .dashboard-shelf__key { transition: none; } }
 /* Category Cards V2 — Glass Morphism */
 .dashboard-categories {
   display: flex;

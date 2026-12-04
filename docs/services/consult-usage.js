@@ -22,5 +22,5 @@ export function getMostUsed() {
         .sort((a, b) => b[1].n - a[1].n || b[1].last - a[1].last);
     if (rows.length < MIN_CONSULTS)
         return [];
-    return rows.slice(0, TOP_N).map(([id, c]) => ({ id, title: c.title, categoryId: c.categoryId }));
+    return rows.slice(0, TOP_N).map(([id, c]) => ({ id, title: c.title, categoryId: c.categoryId, n: c.n }));
 }

@@ -1,8 +1,7 @@
 // myMedKitt — Dashboard V2 (Command Center)
 // Hero search bar, recents row, clean category cards, quick actions
 
-import { getAllCategories, getCategoryColors } from '../services/category-service.js';
-import { buildSpecialtyGradient } from './button-3d.js';
+import { getAllCategories } from '../services/category-service.js';
 import { createIcon } from './tool-icons.js';
 import { kindPlate } from './search-kind.js';
 import { router } from '../services/router.js';
@@ -21,9 +20,10 @@ import { showShareModal } from './share-modal.js';
 import { sinkTrack } from '../services/kittmd-analytics.js';
 import { rankBucket, resultBucket } from '../services/telemetry.js';
 import { getPins } from '../services/pins.js';
+import { buildShelves, parseRecents, type Shelf, type ShelfKey } from '../services/home-shelves.js';
 import { createRapidSearchKey } from './rapid-card.js';
 import { getRapidStrip, primeRapid, rapidShown } from '../services/rapid-service.js';
-import { getMostUsed, type UsedConsult } from '../services/consult-usage.js';
+import { getMostUsed } from '../services/consult-usage.js';
 import {
   listOpen, closeSlot, isStale, formatAge, colourName, colourHex,
   OPEN_FROM_HOME_KEY, OPEN_CAP_MESSAGE_KEY, OPEN_CAP_MESSAGE, STALE_MS,
@@ -58,7 +58,7 @@ function getRecents(): RecentItem[] {
   try {
     const stored = localStorage.getItem(RECENTS_KEY);
     if (!stored) return [];
-    return JSON.parse(stored) as RecentItem[];
+    return parseRecents(JSON.parse(stored)) as RecentItem[];
   } catch {
     return [];
   }
@@ -71,68 +71,48 @@ export function addRecentConsult(id: string, title: string, categoryId: string =
   localStorage.setItem(RECENTS_KEY, JSON.stringify(recents));
 }
 
-interface ConsultRowItem {
-  id: string;
-  title: string;
-  categoryId: string;
-}
+const SHELF_STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z';
 
-/** One consult tile (icon + label) shared by the Pinned, Most used and Recent rows. */
-function buildConsultItem(entry: ConsultRowItem, colors: ReturnType<typeof getCategoryColors>): HTMLElement {
-  const item = document.createElement('div');
-  item.className = 'dashboard-recent-item';
-
-  // Glassmorphic 3D icon with category color
-  const iconBox = document.createElement('div');
-  iconBox.className = 'dashboard-recent-item__icon dashboard-recent-item__icon--glass';
-  const catColor = colors[entry.categoryId || 'emergency-medicine'];
-  iconBox.style.background = buildSpecialtyGradient(catColor?.card || '#4a90d9');
-
-  // Medical cross SVG (static markup, no dynamic strings)
-  iconBox.innerHTML = `
-    <svg viewBox="0 0 24 24" class="dashboard-recent-item__cross">
-      <path d="M19 11h-6V5a1 1 0 0 0-2 0v6H5a1 1 0 0 0 0 2h6v6a1 1 0 0 0 2 0v-6h6a1 1 0 0 0 0-2z" fill="currentColor"/>
-    </svg>
-  `;
-
-  const label = document.createElement('span');
-  label.className = 'dashboard-recent-item__label';
-  label.textContent = entry.title;
-
-  item.appendChild(iconBox);
-  item.appendChild(label);
-  item.addEventListener('click', () => {
-    router.navigate(`/tree/${entry.id}`);
-  });
-  return item;
-}
-
-/** A titled horizontal row of consult tiles, with an optional one-line hint. */
-function buildConsultRow(title: string, entries: ConsultRowItem[], hint?: string): HTMLElement {
-  const section = document.createElement('div');
-  section.className = 'dashboard-recents';
-
-  const header = document.createElement('div');
-  header.className = 'dashboard-recents__header';
-  const titleEl = document.createElement('span');
-  titleEl.className = 'dashboard-recents__title';
-  titleEl.textContent = title;
-  header.appendChild(titleEl);
-  section.appendChild(header);
-
-  if (hint) {
-    const hintEl = document.createElement('p');
-    hintEl.className = 'dashboard-recents__hint';
-    hintEl.textContent = hint;
-    section.appendChild(hintEl);
+/** One key on a Home shelf: a real link to the consult, title, specialty / count plate, star when pinned. */
+function buildShelfKey(key: ShelfKey): HTMLElement {
+  const a = document.createElement('a');
+  a.className = 'dashboard-shelf__key';
+  a.href = '#/tree/' + encodeURIComponent(key.id);
+  if (key.pinned) a.dataset.pinned = '';
+  a.setAttribute('aria-label', key.title + (key.plate ? ', ' + key.plate : '') + (key.pinned ? ', pinned' : ''));
+  const title = document.createElement('span');
+  title.className = 'dashboard-shelf__title';
+  title.textContent = key.title;
+  const plate = document.createElement('span');
+  plate.className = 'dashboard-shelf__plate' + (key.plate ? '' : ' dashboard-shelf__plate--empty');
+  plate.textContent = key.plate || ' ';
+  a.append(title, plate);
+  if (key.pinned) {
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('class', 'dashboard-shelf__star');
+    svg.setAttribute('aria-hidden', 'true');
+    const path = document.createElementNS(NS, 'path');
+    path.setAttribute('d', SHELF_STAR);
+    svg.appendChild(path);
+    a.appendChild(svg);
   }
+  return a;
+}
 
-  const scroll = document.createElement('div');
-  scroll.className = 'dashboard-recents__scroll';
-  const colors = getCategoryColors();
-  for (const entry of entries) scroll.appendChild(buildConsultItem(entry, colors));
-  section.appendChild(scroll);
-  return section;
+function buildShelf(shelf: Shelf): HTMLElement {
+  const sec = document.createElement('section');
+  sec.className = 'dashboard-shelf';
+  sec.dataset.shelf = shelf.kind;
+  const head = document.createElement('h2');
+  head.className = 'dashboard-shelf__head';
+  head.textContent = shelf.label;
+  const tray = document.createElement('div');
+  tray.className = 'dashboard-shelf__tray';
+  tray.append(...shelf.keys.map(buildShelfKey));
+  sec.append(head, tray);
+  return sec;
 }
 
 // ===================================================================
@@ -938,22 +918,19 @@ export function renderDashboard(container: HTMLElement): void {
   };
   document.addEventListener('click', dashboardOutsideClick);
 
-  // ---- Pinned / Most used / Recents rows ----
-  const pins = getPins();
-  let mostUsed: UsedConsult[] = [];
-  if (pins.length > 0) {
-    dashboard.appendChild(buildConsultRow('Pinned', pins));
-  } else {
-    mostUsed = getMostUsed();
-    if (mostUsed.length > 0) {
-      dashboard.appendChild(buildConsultRow('Most used', mostUsed, 'Pin a consult with the star to keep it here'));
-    }
-  }
-  // A consult shows once: Pinned / Most used win, Recent skips those ids.
-  const shownIds = new Set([...mostUsed.map(m => m.id), ...pins.map(p => p.id)]);
-  const recents = getRecents().filter(r => !shownIds.has(r.id));
-  if (recents.length > 0) {
-    dashboard.appendChild(buildConsultRow('Recent', recents));
+  // ---- Recent / Most used shelves ----
+  const categoryList = getAllCategories();
+  const shelves = buildShelves(
+    getRecents(),
+    getPins(),
+    getMostUsed(),
+    id => categoryList.find(c => c.id === id)?.name ?? '',
+  );
+  if (shelves.length > 0) {
+    const wrap = document.createElement('div');
+    wrap.className = 'dashboard-shelves';
+    wrap.append(...shelves.map(buildShelf));
+    dashboard.appendChild(wrap);
   }
 
   // ---- Chief Complaint Hubs hero card ----

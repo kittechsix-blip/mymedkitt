@@ -19,6 +19,7 @@ export interface UsedConsult {
   id: string;
   title: string;
   categoryId: string;
+  n: number;
 }
 
 function readCounts(): Record<string, OpenCount> {
@@ -39,5 +40,5 @@ export function getMostUsed(): UsedConsult[] {
     .filter(([, c]) => c && typeof c.n === 'number' && c.n >= MIN_OPENS)
     .sort((a, b) => b[1].n - a[1].n || b[1].last - a[1].last);
   if (rows.length < MIN_CONSULTS) return [];
-  return rows.slice(0, TOP_N).map(([id, c]) => ({ id, title: c.title, categoryId: c.categoryId }));
+  return rows.slice(0, TOP_N).map(([id, c]) => ({ id, title: c.title, categoryId: c.categoryId, n: c.n }));
 }
