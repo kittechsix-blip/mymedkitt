@@ -450,6 +450,7 @@ function renderDrug(body, data, refs, d) {
     const card = el('article', 'onc-card');
     // identity: generic and brands are one visual unit; the patient says the brand
     const id = el('section', 'onc-identity');
+    const plate = el('div', 'onc-identity__plate');
     const names = el('h1', 'onc-identity__names');
     names.appendChild(el('span', 'onc-identity__name', d.generic));
     // a brand that is just another brand plus a formulation suffix ("Jevtana Kit" beside "Jevtana") is not shown twice
@@ -471,7 +472,8 @@ function renderDrug(body, data, refs, d) {
         paintBrands(false);
         names.appendChild(brandEl);
     }
-    id.appendChild(names);
+    plate.appendChild(names);
+    id.appendChild(plate);
     // secondary brand line: discontinued brands and brands of the same drug for non-oncologic products, one small line that truncates with "+N more"
     const secondary = [
         ...(d.formerBrands ?? []).map((name) => ({ name, group: 'former' })),
@@ -519,7 +521,7 @@ function renderDrug(body, data, refs, d) {
         for (const c of chipClasses)
             row.appendChild(chipLink(c.name, routeFor('class', c.id)));
         row.appendChild(refs.chips([refs.fromSource(d.label)])); // the FDA label this card is anchored to
-        id.appendChild(row);
+        plate.appendChild(row);
     }
     const mech = d.mechanism ?? classes[0]?.mechanism;
     if (mech) {
@@ -630,8 +632,12 @@ function renderDrug(body, data, refs, d) {
             writeOpen(d.id, open);
         }));
     };
-    for (const e of effects)
-        addRow(card, e);
+    if (effects.length) {
+        const frame = el('div', 'onc-effects');
+        for (const e of effects)
+            addRow(frame, e);
+        card.appendChild(frame);
+    }
     // effects the label lists only from post-approval reports: a collapsed second group, same rows, same links
     if (reported.length) {
         const GROUP = '__reported';
