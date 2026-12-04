@@ -499,6 +499,36 @@ function closeDecisionMap(): void {
   }
 }
 
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+/** Drawn kind marks for the Decision Map (18x18 viewBox). */
+const DECISION_MAP_MARKS: Record<string, string> = {
+  question: 'M9 16V9.5M9 9.5L4.5 4M9 9.5L13.5 4M4.5 4h0M13.5 4h0',
+  info: 'M5 2.5h6l3 3v10H5zM11 2.5v3h3M7.5 9h4.5M7.5 11.5h4.5M7.5 14h3',
+  result: 'M5 16V2.5M5 3h9l-2 3.2L14 9.5H5',
+};
+
+function buildKindMark(kind: string, pathD: string): SVGSVGElement {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 18 18');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+  const path = document.createElementNS(SVG_NS, 'path');
+  path.setAttribute('d', pathD);
+  svg.appendChild(path);
+  if (kind === 'question') {
+    for (const [cx, cy] of [[4.5, 4], [13.5, 4], [9, 16]]) {
+      const dot = document.createElementNS(SVG_NS, 'circle');
+      dot.setAttribute('cx', String(cx));
+      dot.setAttribute('cy', String(cy));
+      dot.setAttribute('r', '1.6');
+      dot.setAttribute('class', 'dot');
+      svg.appendChild(dot);
+    }
+  }
+  return svg;
+}
+
 /** Toggle the full-screen Decision Map */
 function toggleDecisionMap(
   controller: ConsultFlowController,
@@ -612,7 +642,18 @@ function toggleDecisionMap(
       // Node type badge
       const typeBadge = document.createElement('span');
       typeBadge.className = 'decision-map__node-type';
-      typeBadge.textContent = node.type;
+      const kind = String(node.type).trim().toLowerCase();
+      const markPath = Object.prototype.hasOwnProperty.call(DECISION_MAP_MARKS, kind) ? DECISION_MAP_MARKS[kind] : undefined;
+      if (markPath) {
+        typeBadge.classList.add('decision-map__node-type--mark', `decision-map__node-type--${kind}`);
+        typeBadge.appendChild(buildKindMark(kind, markPath));
+        const word = document.createElement('span');
+        word.className = 'decision-map__node-type-word';
+        word.textContent = node.type;
+        typeBadge.appendChild(word);
+      } else {
+        typeBadge.textContent = node.type;
+      }
 
       nodeBtn.appendChild(indicator);
       nodeBtn.appendChild(nodeTitle);
