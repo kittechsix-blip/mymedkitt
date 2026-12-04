@@ -393,5 +393,6 @@ export const TREE_REGISTRY = {
   'ards': { prefix: 'ARDS', entryNodeId: 'ards-start', categoryId: 'critical-care' },
   'blunt-chest-trauma': { prefix: 'BCT', entryNodeId: 'blunt-chest-trauma-start', categoryId: 'trauma-surg' },
   'bowel-obstruction-volvulus': { prefix: 'SBOV', entryNodeId: 'bowel-obstruction-volvulus-start', categoryId: 'gastroenterology' },
-  'scad-vasospasm': { prefix: 'SCADV', entryNodeId: 'scad-vasospasm-start', categoryId: 'cardiology' },
+  'scad-vasospasm': { prefix: 'SCADV', entryNodeId: 'scad-vasospasm-start', categoryId: 'cardiology' },  'dexmedetomidine': { prefix: 'DEXMEDETOMIDINE', entryNodeId: 'dex-start', categoryId: 'pharmacist' },
+  'parkinson-ed': { prefix: 'PARKINSON_ED', entryNodeId: 'pd-start', categoryId: 'neurology' },
 };
