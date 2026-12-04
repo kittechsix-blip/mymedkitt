@@ -1025,7 +1025,7 @@ function renderDrugSection(container: HTMLElement, heading: string, items: strin
     p.className = 'info-page-text';
     p.append('\u2022 ');
     // [label](#/route) links render as anchors; everything else stays plain text
-    const re = /\[([^\]]*)\]\((#\/[^)]*)\)/g;
+    const re = /\[([^\]]*)\]\((#\/(?:info|tree)\/[^)]*)\)/g;
     let last = 0;
     let m: RegExpExecArray | null;
     while ((m = re.exec(item)) !== null) {

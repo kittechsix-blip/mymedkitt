@@ -7525,7 +7525,7 @@ const VANCOMYCIN: DrugEntry = {
     'Known hypersensitivity to vancomycin',
   ],
   cautions: [
-    'Vancomycin infusion reaction (formerly red man syndrome): infuse no faster than 10 mg/min or over at least 60 minutes, whichever is longer. If flushing occurs: stop, antihistamine, restart slower; not an allergy. See [Vancomycin Infusion Reaction](#/info/vanc-infusion-reaction)',
+    'Vancomycin infusion reaction (formerly red man syndrome): infuse no faster than 10 mg/min or over at least 60 minutes, whichever is longer. If flushing or itch alone: stop, antihistamine, restart slower; not an allergy. Hypotension, bronchospasm or stridor: treat as anaphylaxis. See [Vancomycin Infusion Reaction](#/info/vanc-infusion-reaction)',
     'Nephrotoxicity — especially with concurrent aminoglycosides',
     'Ototoxicity with prolonged use',
   ],

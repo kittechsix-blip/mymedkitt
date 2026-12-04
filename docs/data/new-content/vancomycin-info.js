@@ -17,7 +17,7 @@ export const INFO_PAGES_VIR = {
         sections: [
             {
                 heading: 'What it is',
-                body: '• A rate-related reaction from histamine release, not an allergy. It occurs without prior sensitization and independent of IgE. [2][4]\n• The 2026 review calls direct mast cell activation through MRGPRX2 the best explanation; the mechanism is likely, not proven. [4]\n• Use the term "infusion reaction": it is non-immune, usually infusion-rate dependent, and preventable with rate changes, antihistamine premedication, or both. [3]\n• Reported in 4-47% of exposed patients. [4]',
+                body: '• A rate-related reaction from histamine release, not an allergy. It occurs without prior sensitization and independent of IgE. [2][3][4]\n• The 2026 review calls direct mast cell activation through MRGPRX2 the best explanation; the mechanism is likely, not proven. [4]\n• Use the term "infusion reaction": it is non-immune, usually infusion-rate dependent, and preventable with rate changes, antihistamine premedication, or both. [3]\n• Reported in 4-47% of exposed patients. [4]',
             },
             {
                 heading: 'Recognize it',
@@ -25,7 +25,7 @@ export const INFO_PAGES_VIR = {
             },
             {
                 heading: 'Do this now',
-                body: '• Stop the infusion. Stopping usually results in prompt cessation of the reaction. [1][2]\n• Diphenhydramine 50 mg IV or PO can abort most reactions. [2]\n• The 2026 review notes current guidance favors nonsedating, high-dose antihistamines over diphenhydramine for non-IgE immediate reactions. It gives no dose in the text reviewed, so none is listed here. [4]\n• Hypotension: IV fluids; vasopressors if severe. [2]\n• Rapid bolus (over several minutes) can cause exaggerated hypotension, including shock and rarely cardiac arrest. [1]',
+                body: '• Stop the infusion. Stopping usually results in prompt cessation of the reaction. [1][2]\n• Diphenhydramine 50 mg IV or PO can abort most reactions. [2]\n• The 2026 review notes current guidance favors nonsedating, high-dose antihistamines over diphenhydramine for non-IgE immediate reactions. It gives no dose in the text reviewed, so none is listed here. [4]\n• Hypotension: IV fluids; vasopressors if severe. [2]\n• Hypotension that does not respond promptly, bronchospasm, or stridor: treat as anaphylaxis and give epinephrine per the [Anaphylaxis](#/tree/anaphylaxis) pathway. [4]\n• Rapid bolus (over several minutes) can cause exaggerated hypotension, including shock and rarely cardiac arrest. [1]',
             },
             {
                 heading: 'Restart',

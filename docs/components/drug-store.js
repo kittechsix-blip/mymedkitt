@@ -843,7 +843,7 @@ function renderDrugSection(container, heading, items, extraClass) {
         p.className = 'info-page-text';
         p.append('\u2022 ');
         // [label](#/route) links render as anchors; everything else stays plain text
-        const re = /\[([^\]]*)\]\((#\/[^)]*)\)/g;
+        const re = /\[([^\]]*)\]\((#\/(?:info|tree)\/[^)]*)\)/g;
         let last = 0;
         let m;
         while ((m = re.exec(item)) !== null) {
