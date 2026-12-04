@@ -127,6 +127,7 @@ const CORE_ASSETS = [
   './components/text-renderer.js',
   './components/toast.js',
   './components/tool-icons.js',
+  './components/search-kind.js',
   './components/trick-icons.js',
   './components/tricks-home.js',
   './components/us-iv.js',

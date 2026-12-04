@@ -8576,8 +8576,62 @@ body:has(.drug-plate) .app-header { display: none; }
 /* the status line sits on the plate: light type */
 .dashboard-hero-search__status,
 .dashboard-hero-search:has(.dashboard-hero-search__results:not([hidden])) .dashboard-hero-search__status { color: #FFE9D2; margin-left: 2px; margin-right: 2px; }
-/* results drop below the plate, on paper */
-.dashboard-hero-search__results { top: calc(100% + 10px); left: 16px; right: 16px; }
+/* the list: a milled frame hanging from the search plate, paper tray inside */
+.dashboard-hero-search .dashboard-hero-search__results {
+  top: calc(100% - 2px); left: 16px; right: 16px;
+  padding: 10px 10px 4px;
+  background: var(--mat, #FAF4EB);
+  border-style: solid; border-width: 5px;
+  border-color: var(--mb-top) var(--mb-right) var(--mb-bottom) var(--mb-left);
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px var(--mb-edge), inset 0 0 0 1px rgba(255,226,198,.6),
+    inset 0 3px 8px -3px rgba(36,16,4,.3), 0 14px 24px -12px rgba(36,16,4,.55), 0 2px 5px rgba(36,16,4,.16);
+}
+
+/* each suggestion: a raised paper key with an umber kind plate on its left edge */
+.dashboard-hero-search .dashboard-hero-search__result {
+  position: relative; display: flex; align-items: stretch; gap: 10px;
+  min-height: 64px; margin: 0 0 8px; padding: 0 12px 0 0; overflow: hidden;
+  background: linear-gradient(to bottom, #FFFFFF 0%, #FBF5EC 100%);
+  border: 1px solid #D5BFA5; border-bottom-color: #A98B6D; border-radius: 6px;
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 1px 0 rgba(255,255,255,.55), 0 3px 4px -2px rgba(36,16,4,.4);
+  transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
+}
+.dashboard-hero-search .dashboard-hero-search__result:hover,
+.dashboard-hero-search .dashboard-hero-search__result:focus { background: linear-gradient(to bottom, #FFFFFF 0%, #F6EDE2 100%); }
+.dashboard-hero-search .dashboard-hero-search__result:focus-visible { outline: 3px solid var(--color-umber); outline-offset: 2px; }
+.dashboard-hero-search .dashboard-hero-search__result:active {
+  transform: translateY(1px) scale(.985);
+  box-shadow: inset 0 2px 4px rgba(36,16,4,.28), 0 1px 1px rgba(36,16,4,.2);
+}
+.dashboard-hero-search .dashboard-hero-search__label-wrap { align-self: center; padding: 9px 0; }
+
+/* the kind plate: a drawn icon (and one plain word) on umber, replacing the INFO / NODE / DRUG pill */
+.dashboard-hero-search .dashboard-hero-search__badge {
+  flex: 0 0 58px; align-self: stretch; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  padding: 6px 2px; border-radius: 0;
+  background: linear-gradient(to bottom, var(--plate-hi) 0%, var(--plate-mid) 55%, var(--plate-lo) 100%);
+  box-shadow: inset 0 1px 0 rgba(255,233,210,.4), inset -1px 0 0 rgba(30,8,3,.5);
+  font: 600 11px/1.1 var(--font-sans); text-transform: none; letter-spacing: 0; text-align: center;
+  color: var(--plate-cream);
+}
+.dashboard-hero-search .dashboard-hero-search__kind-icon { width: 26px; height: 26px; }
+.dashboard-hero-search .dashboard-hero-search__kind-word { display: block; max-width: 100%; white-space: nowrap; }
+
+/* the lead suggestion (the one Enter opens): lit umber edge and a drawn Return key */
+.dashboard-hero-search .dashboard-hero-search__result--lead {
+  border-color: var(--color-umber);
+  box-shadow: 0 0 0 2px var(--color-umber), 0 0 14px 1px rgba(156,68,48,.5), inset 0 1px 0 #FFFFFF, 0 3px 4px -2px rgba(36,16,4,.4);
+}
+.dashboard-hero-search .dashboard-hero-search__result--lead:active {
+  box-shadow: 0 0 0 2px var(--color-umber), inset 0 2px 4px rgba(36,16,4,.28);
+}
+.dashboard-hero-search .dashboard-hero-search__return {
+  flex: 0 0 auto; align-self: center; width: 28px; height: 24px; box-sizing: border-box; padding: 2px 3px;
+  color: var(--color-umber); background: #FFFFFF; border: 1px solid var(--color-umber); border-bottom-width: 2px; border-radius: 4px;
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+@media (prefers-reduced-motion: reduce) { .dashboard-hero-search .dashboard-hero-search__result { transition: none; } .dashboard-hero-search .dashboard-hero-search__result:active { transform: none; } }
 .dashboard-hero-search:has(.dashboard-hero-search__results:not([hidden])) { padding-bottom: 6px; }
 /* the status line keeps its fixed box (no message coming or going moves a result row); the tie chooser lines up with the list */
 .dashboard-hero-search:has(.dashboard-hero-search__results:not([hidden])) .dashboard-hero-search__status { margin-top: 4px; }
@@ -8615,12 +8669,6 @@ body:has(.drug-plate) .app-header { display: none; }
   min-height: 64px; margin: 0 0 20px; padding: 10px 14px; box-shadow: none;
 }
 
-/* search-result type chips: umber (place) or neutral slate, told apart by their label, never by a fourth hue */
-.dashboard-hero-search__badge--consult,
-.dashboard-hero-search__badge--drug,
-.dashboard-hero-search__badge--calculator,
-.dashboard-hero-search__badge--node,
-.dashboard-hero-search__badge--trick { background: var(--color-umber); }
 .dashboard-hero-search__chooser { border-radius: 6px; box-shadow: var(--card-lift); }
 
 /* the Critical control keeps its size, colour and place; its label is shown as the app writes it, not in capitals */

@@ -3,6 +3,7 @@
 import { getAllCategories, getCategoryColors } from '../services/category-service.js';
 import { buildSpecialtyGradient } from './button-3d.js';
 import { createIcon } from './tool-icons.js';
+import { kindPlate } from './search-kind.js';
 import { router } from '../services/router.js';
 import { isSharedMode, getSharedTreeIds, grantFullAccess } from '../services/shared-mode.js';
 import { getAllDrugs } from '../services/drug-service.js';
@@ -760,14 +761,21 @@ export function renderDashboard(container) {
             resultsList.hidden = false;
             return;
         }
-        for (const r of results) {
+        for (const [idx, r] of results.entries()) {
             const li = document.createElement('li');
-            li.className = 'dashboard-hero-search__result';
+            li.className = idx === 0 ? 'dashboard-hero-search__result dashboard-hero-search__result--lead' : 'dashboard-hero-search__result';
             li.setAttribute('role', 'option');
             li.tabIndex = 0;
             const badge = document.createElement('span');
             badge.className = `dashboard-hero-search__badge dashboard-hero-search__badge--${r.type}`;
-            badge.textContent = r.type;
+            const plate = kindPlate(r.type);
+            badge.appendChild(createIcon(plate.icon, 'plate-icon dashboard-hero-search__kind-icon'));
+            if (plate.word) {
+                const word = document.createElement('span');
+                word.className = 'dashboard-hero-search__kind-word';
+                word.textContent = plate.word;
+                badge.appendChild(word);
+            }
             const labelWrap = document.createElement('span');
             labelWrap.className = 'dashboard-hero-search__label-wrap';
             const label = document.createElement('span');
@@ -789,6 +797,20 @@ export function renderDashboard(container) {
             }
             li.appendChild(badge);
             li.appendChild(labelWrap);
+            // The first row is the one Enter opens: a drawn Return key says so
+            if (idx === 0) {
+                const ret = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                ret.setAttribute('viewBox', '0 0 24 24');
+                ret.setAttribute('aria-hidden', 'true');
+                ret.setAttribute('focusable', 'false');
+                ret.setAttribute('class', 'dashboard-hero-search__return');
+                for (const d of ['M18 6v5a2 2 0 0 1-2 2H6', 'M9.5 9.5L6 13l3.5 3.5']) {
+                    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                    path.setAttribute('d', d);
+                    ret.appendChild(path);
+                }
+                li.appendChild(ret);
+            }
             // RAPID key: only after the SAME full check as the card passes (approved + holds on live data, or local preview)
             const rapidMatch = r.type === 'consult' ? /^\/tree\/([^/]+)$/.exec(r.route) : null;
             if (rapidMatch && getRapidStrip(rapidMatch[1])) {
@@ -823,7 +845,6 @@ export function renderDashboard(container) {
                     sp.style.textOverflow = 'clip';
                     sp.style.webkitLineClamp = 'unset';
                 });
-                badge.style.color = r.zone.textHex;
                 label.style.fontWeight = '800';
             }
             li.addEventListener('click', () => {
