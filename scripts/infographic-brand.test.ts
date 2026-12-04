@@ -50,3 +50,15 @@ test('the frame CSS recolours the chrome only: umber accent, no clinical classes
   assert.ok(!FRAME_CSS.includes('--mech'));
   for (const c of ['t-danger', 't-normal', 't-caution', 'ig-scope']) assert.ok(!FRAME_CSS.includes(c), c);
 });
+
+test('cream --bg is set only in light-theme rules, never on bare :root (OS dark mode keeps the figure dark)', () => {
+  assert.ok(!/:root\s*(,[^{]*)?\{[^}]*--bg/.test(FRAME_CSS.replace(/:root\[data-theme=light\]\s*\{[^}]*\}/, '').replace(/@media \(prefers-color-scheme: light\)[^]*?\}\s*\}/, '')), 'bare :root must not set --bg');
+});
+
+test('dark theme gets the light umber accent, and --bg is never set inside a dark rule', () => {
+  assert.ok(/:root\[data-theme=dark\]\s*\{\s*--accent: #E8B4A4/.test(FRAME_CSS));
+  assert.ok(/prefers-color-scheme: dark\)\s*\{[^}]*--accent: #E8B4A4/.test(FRAME_CSS));
+  const darkRules = FRAME_CSS.match(/((?<!:not\()\[data-theme=dark\]|prefers-color-scheme: dark)[^{]*\{[^}]*\}/g) ?? [];
+  assert.ok(darkRules.length >= 2);
+  for (const r of darkRules) assert.ok(!r.includes('--bg'), r);
+});

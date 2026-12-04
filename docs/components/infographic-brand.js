@@ -4,14 +4,21 @@
 // (A <style> element is allowed by the infographics' CSP; an external <link> would not be.)
 export const FRAME_STYLE_ID = 'mk-brand-frame';
 export const FRAME_CSS = `
-:root, :root[data-theme=light], :root[data-theme=dark] { --accent: #8A3324; --bg: #FAF4EB; }
+:root { --accent: #8A3324; }
+:root[data-theme=light] { --accent: #8A3324; --bg: #FAF4EB; }
+@media (prefers-color-scheme: light) { :root:not([data-theme=dark]) { --bg: #FAF4EB; } }
+:root[data-theme=dark] { --accent: #E8B4A4; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { --accent: #E8B4A4; } }
-input[type=range] { accent-color: #8A3324; }
-:focus-visible { outline: 2px solid #8A3324; outline-offset: 2px; }
-.ig-ctl-row input[type=number]:focus, .ig-select-ctl select:focus { outline: 2px solid #8A3324; outline-offset: 1px; border-color: #8A3324; }
-/* the shape pill becomes a small cream plate */
-.ig-shape-badge { text-transform: capitalize; letter-spacing: .02em; font-weight: 600; color: #8A3324; background: #FFF8EE; border: 1px solid #E7D6C4; box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 1px 2px rgba(36,16,4,.12); }
-.ig-header { border-bottom-color: #E7D6C4; }
+input[type=range] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ig-ctl-row input[type=number]:focus, .ig-select-ctl select:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+/* light only: the shape pill becomes a small cream plate, the header rule warms up (dark keeps the figure's own) */
+:root[data-theme=light] .ig-shape-badge { text-transform: capitalize; letter-spacing: .02em; font-weight: 600; color: #8A3324; background: #FFF8EE; border: 1px solid #E7D6C4; box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 1px 2px rgba(36,16,4,.12); }
+:root[data-theme=light] .ig-header { border-bottom-color: #E7D6C4; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme=dark]) .ig-shape-badge { text-transform: capitalize; letter-spacing: .02em; font-weight: 600; color: #8A3324; background: #FFF8EE; border: 1px solid #E7D6C4; box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 1px 2px rgba(36,16,4,.12); }
+  :root:not([data-theme=dark]) .ig-header { border-bottom-color: #E7D6C4; }
+}
 /* mode tabs: the Cards | Outline key switch (recessed umber trough, selected key raised and lit) */
 .ig-modebar {
   top: 8px; gap: 3px; padding: 3px; margin: 10px 0 18px; border-radius: 10px; background: #6E271A;
