@@ -78,7 +78,8 @@ export const MEDICAL_CLEARANCE_PSYCH_NODES = [
         type: 'question',
         module: 2,
         title: 'Red Flag Assessment',
-        body: '**Are ANY red flags present?**',
+        body: '**Are ANY red flags present?**\n\n**Historical:**\n• Age >40 with first psychiatric symptoms\n• Acute onset (hours-days vs weeks-months)\n• No prior psychiatric history\n• Recent head trauma\n• Known medical illness (cancer, HIV, thyroid)\n• New medications or recent changes\n\n**Clinical:**\n• Visual hallucinations (vs auditory)\n• Fluctuating consciousness\n• Disorientation (time, place, person)\n• Abnormal vital signs\n• Focal neurologic findings\n• Signs of intoxication/withdrawal',
+        citation: [1, 2],
         options: [
             { label: 'Yes — red flags present', description: 'Needs organic workup', next: 'mcp-delirium-vs-psychosis', urgency: 'urgent' },
             { label: 'No — no red flags', description: 'But unknown history or first episode', next: 'mcp-moderate-risk' },
