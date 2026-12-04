@@ -1,7 +1,8 @@
 // myMedKitt — Section rail model (pure, no DOM).
 // One slot per distinct section (module >= 1) of a consult, sorted by number.
 // A slot is 'done' only if an answered card of that section is on the path; never derived from the number alone.
-/** Returns null when the current node's section has no slot (module 0 / missing / unknown node). */
+/** answeredNodeIds: cards the clinician moved through on this path (not ones the app skipped on its own).
+ *  Returns null when the current node's section has no slot (module 0 / missing / unknown node). */
 export function buildSectionRail(nodes, moduleLabels, currentNodeId, answeredNodeIds) {
     const modOf = new Map();
     const mods = new Set();
@@ -21,9 +22,13 @@ export function buildSectionRail(nodes, moduleLabels, currentNodeId, answeredNod
         if (m !== undefined && m >= 1)
             done.add(m);
     }
-    const slots = [...mods].sort((a, b) => a - b).map((mod) => ({
+    const sorted = [...mods].sort((a, b) => a - b);
+    // Names only when the label list is numbered like the sections (label i = section i+1). A list with a leading
+    // module-0 or blank entry would put each section's neighbour's name on it, so those rails show numbers only.
+    const aligned = moduleLabels.length === sorted[sorted.length - 1];
+    const slots = sorted.map((mod) => ({
         mod,
-        label: moduleLabels[mod - 1] ?? '',
+        label: aligned ? (moduleLabels[mod - 1] ?? '') : '',
         state: mod === nowMod ? 'now' : done.has(mod) ? 'done' : 'todo',
     }));
     return { slots };

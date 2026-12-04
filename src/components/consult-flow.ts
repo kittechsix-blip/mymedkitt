@@ -57,7 +57,7 @@ function renderSectionRail(progress: HTMLElement, ctl: ConsultFlowController): v
     ctl.getEngine().getAllNodes(),
     currentConfig.moduleLabels ?? [],
     node.id,
-    ctl.getCardStack().map(c => c.nodeId),
+    ctl.getCardStack().filter(c => !c.autoAdvanced).map(c => c.nodeId),
   );
   if (!rail) return;
   const sr = document.createElement('span');
@@ -85,7 +85,7 @@ function renderSectionRail(progress: HTMLElement, ctl: ConsultFlowController): v
     ol.appendChild(li);
   }
   progress.replaceChildren(sr, ol);
-  progress.setAttribute('role', 'group');
+  progress.removeAttribute('aria-label'); // the hidden span carries the same words; one announcement, not two
   progress.dataset.rail = '';
   if (nowLabel) {
     const label = nowLabel;
@@ -1043,7 +1043,8 @@ function renderFlowHeader(container: HTMLElement, categoryId: string): void {
       progress.setAttribute('aria-label', `Section ${currentModule} of ${totalModules}`);
       progress.setAttribute('title', `Section ${currentModule} of ${totalModules}`);
     }
-    renderSectionRail(progress, controller);
+    // The rail draws absolute sections; the path-rank line (consults under 3 sections) would contradict it, so it stays text.
+    if (progress.textContent === `Section ${currentModule} of ${totalModules}`) renderSectionRail(progress, controller);
   }
 
   // Share button

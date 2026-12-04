@@ -36,9 +36,19 @@ test('answered module 0 nodes and unknown ids are ignored; current is never done
   assert.deepEqual(r.slots.map(s => s.state), ['todo', 'now']);
 });
 
-test('missing label is an empty string', () => {
-  const r = buildSectionRail([n('a', 1), n('b', 2)], ['A'], 'a', [])!;
+test('an empty label in an aligned list is an empty string', () => {
+  const r = buildSectionRail([n('a', 1), n('b', 2)], ['A', ''], 'a', [])!;
   assert.deepEqual(r.slots.map(s => s.label), ['A', '']);
+});
+
+test('labels not numbered like the sections are not shown (never a neighbour\'s name)', () => {
+  const nodes = [n('z', 0), n('a', 1), n('b', 2)];
+  // module-0 style list: label 0 = "Intro" would otherwise land on section 1
+  assert.deepEqual(buildSectionRail(nodes, ['Intro', 'A', 'B'], 'a', [])!.slots.map(s => s.label), ['', '']);
+  // leading blank entry
+  assert.deepEqual(buildSectionRail([n('a', 1), n('b', 2)], ['', 'A', 'B'], 'b', [])!.slots.map(s => s.label), ['', '']);
+  // too short
+  assert.deepEqual(buildSectionRail([n('a', 1), n('b', 2)], ['A'], 'a', [])!.slots.map(s => s.label), ['', '']);
 });
 
 test('Back (answered removed) un-fills', () => {
