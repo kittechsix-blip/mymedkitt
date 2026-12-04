@@ -2,6 +2,7 @@
 // Renders a single decision node as a card in the card stack.
 // Active cards show full content + 3D buttons. Answered cards show compact summary.
 import { renderBodyText } from './text-renderer.js';
+import { setAnswerLines } from './answer-lines.js';
 import { markChapters } from './detail-chapters.js';
 import { isDoseCalcOptedOut } from '../data/dose-calc-optout.js';
 import { renderInlineCitations } from './reference-table.js';
@@ -476,6 +477,7 @@ function renderBodyWithAccordion(container, node) {
         summaryEl.className = 'card-summary';
         summaryEl.textContent = node.summary;
         markAnswerLine(summaryEl);
+        setAnswerLines(summaryEl, { noDoseCalc: isDoseCalcOptedOut(node.id) });
         container.appendChild(summaryEl);
         container.classList.add('decision-card--answer-first');
         // Full body in accordion
@@ -508,6 +510,7 @@ function renderBodyWithAccordion(container, node) {
             body.className = 'decision-card__body';
             renderBodyText(body, node.body, { noDoseCalc: isDoseCalcOptedOut(node.id) });
             markAnswerLine(body);
+            setAnswerLines(body, { noDoseCalc: isDoseCalcOptedOut(node.id) });
             container.appendChild(body);
             container.classList.add('decision-card--answer-first');
         }

@@ -26,6 +26,22 @@ export function appendBoldAware(parent, text) {
         parent.appendChild(document.createTextNode(text));
     }
 }
+/** Weight-dose token: number[-range] unit/kg[/day|hr|h|min|dose]. Capture groups: 1 = number, 2 = unit, 3 = time suffix.
+ *  Shared by the inline renderer here and by the answer line (answer-lines.ts) so both find the same doses. */
+export const WEIGHT_DOSE_SOURCE = '(\\d+\\.?\\d*(?:\\s*[-\u2013]\\s*\\d+\\.?\\d*)?)\\s*(mg|mcg|units?|U|mL|mEq|g)\\/kg(?:\\/(day|hr?|min|dose))?';
+/** The tap-to-calculate weight-dose button (class dose-calc-link). `doseText` is the visible text, e.g. "0.1 U/kg/hr". */
+export function makeDoseCalcButton(doseText, dosePerKg, unit, timeSuffix) {
+    const btn = document.createElement('button');
+    btn.className = 'dose-calc-link';
+    btn.textContent = doseText;
+    btn.setAttribute('aria-label', `Calculate ${doseText} dose`);
+    btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        showInlineDoseCalc(btn, dosePerKg, unit === 'U' ? 'units' : unit, timeSuffix);
+    });
+    return btn;
+}
 /** Render body text with line breaks preserved. Supports [text](#/info/id), [text](#/drug/id),
  *  [text](#/calculator/id), [text](#/tree/id), [text](https://url) links, and [N] citation refs. */
 export function renderBodyText(container, text, opts = {}) {
@@ -60,7 +76,7 @@ function renderLineWithLinksAndCitations(container, line) {
     //   4) Weight-dose:      optional ** + number unit/kg/time + **   → groups 6,7,8,9,10
     // Bold span comes first so **[Drug](#/drug/x)** is captured as a single bold token,
     // then its inner content is recursively rendered (preserving inline links/citations).
-    const combinedPattern = /\*\*([\s\S]+?)\*\*|\[([^\]]+)\]\(([^)]+)\)|(\[(\d+(?:\s*,\s*\d+)*)\])|(\*\*)?(\d+\.?\d*(?:\s*[-–]\s*\d+\.?\d*)?)\s*(mg|mcg|units?|U|mL|mEq|g)\/kg(?:\/(day|hr?|min|dose))?(\*\*)?/g;
+    const combinedPattern = new RegExp('\\*\\*([\\s\\S]+?)\\*\\*|\\[([^\\]]+)\\]\\(([^)]+)\\)|(\\[(\\d+(?:\\s*,\\s*\\d+)*)\\])|(\\*\\*)?' + WEIGHT_DOSE_SOURCE + '(\\*\\*)?', 'g');
     let lastIndex = 0;
     let match;
     while ((match = combinedPattern.exec(line)) !== null) {
@@ -138,15 +154,7 @@ function renderLineWithLinksAndCitations(container, line) {
             const dosePerKg = parseFloat(match[7]);
             const unit = match[8] === 'U' ? 'units' : match[8]; // normalize U → units
             const timeSuffix = match[9]; // day, hr, h, min, dose — or undefined
-            const btn = document.createElement('button');
-            btn.className = 'dose-calc-link';
-            btn.textContent = doseText;
-            btn.setAttribute('aria-label', `Calculate ${doseText} dose`);
-            btn.addEventListener('click', (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                showInlineDoseCalc(btn, dosePerKg, unit, timeSuffix);
-            });
+            const btn = makeDoseCalcButton(doseText, dosePerKg, unit, timeSuffix);
             if (boldOpen && boldClose) {
                 const strong = document.createElement('strong');
                 strong.appendChild(btn);

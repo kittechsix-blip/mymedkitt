@@ -9403,18 +9403,82 @@ body:has(.drug-plate) .app-header { display: none; }
     inset 0 1px 0 rgba(255,233,210,.45), inset 0 -1px 0 rgba(30,8,3,.7),
     0 1px 0 rgba(255,233,210,.25), 0 14px 24px -14px rgba(36,16,4,.65), 0 2px 4px rgba(36,16,4,.18);
 }
-.decision-card--answer-first:not(:has(> .safety-banner)) > .card-summary.card-answer *,
-.decision-card--answer-first:not(:has(> .safety-banner)) > .decision-card__body.card-answer:not(.card-answer--long):not(:has(input, table, ol, ul, button.btn-3d, [data-step])) * {
+.decision-card--answer-first:not(:has(> .safety-banner)) > .card-summary.card-answer *:not(.answer-plate),
+.decision-card--answer-first:not(:has(> .safety-banner)) > .decision-card__body.card-answer:not(.card-answer--long):not(:has(input, table, ol, ul, button.btn-3d, [data-step])) *:not(.answer-plate) {
   color: inherit;
 }
 /* tappable things inside the slab: cream and underlined, so they still read as taps on umber */
-.decision-card--answer-first:not(:has(> .safety-banner)) > .card-summary.card-answer :is(a, .body-inline-link, .dose-calc-link, .cite-link),
-.decision-card--answer-first:not(:has(> .safety-banner)) > .decision-card__body.card-answer:not(.card-answer--long):not(:has(input, table, ol, ul, button.btn-3d, [data-step])) :is(a, .body-inline-link, .dose-calc-link, .cite-link) {
+.decision-card--answer-first:not(:has(> .safety-banner)) > .card-summary.card-answer :is(a, .body-inline-link, .dose-calc-link:not(.answer-plate), .cite-link),
+.decision-card--answer-first:not(:has(> .safety-banner)) > .decision-card__body.card-answer:not(.card-answer--long):not(:has(input, table, ol, ul, button.btn-3d, [data-step])) :is(a, .body-inline-link, .dose-calc-link:not(.answer-plate), .cite-link) {
   color: var(--plate-cream);
   background: none;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+/* ---- the main point set one action per line (answer-lines.ts): one sentence per line, hairline between, square marker in the margin,
+   doses with a unit on small Plex Mono plates. Presentation only: no text is added, hidden or moved. ---- */
+.decision-card > .card-answer {
+  --line-rule: var(--sp-line, rgba(138, 51, 36, .32));
+  --line-mark: var(--sp-main, #8A3324);
+}
+/* on the umber slab the rule and marker go cream */
+.decision-card--answer-first:not(:has(> .safety-banner)) > .card-answer {
+  --line-rule: rgba(255, 233, 210, .34);
+  --line-mark: var(--plate-cream);
+}
+.decision-card > .card-answer--lines { max-width: none; }
+.decision-card > .card-answer--lines.card-summary,
+.decision-card > .card-answer--lines > p { margin: 0; padding: 0; }
+.decision-card > .card-answer--lines :is(.card-summary, p):has(> .answer-line), .decision-card > .card-answer--lines:has(> .answer-line) { display: block; }
+.decision-card > .card-answer--lines .answer-line {
+  display: block; position: relative; box-sizing: border-box;
+  padding: 12px 0 12px 22px;
+  border-top: 1px solid var(--line-rule);
+  font-size: 20px; line-height: 1.5; letter-spacing: -.002em; text-wrap: pretty;
+}
+.decision-card > .card-answer--lines .answer-line:first-child { border-top: 0; padding-top: 2px; }
+.decision-card > .card-answer--lines .answer-line:last-child { padding-bottom: 2px; }
+.decision-card > .card-answer--lines.card-answer--long .answer-line { font-size: 19px; }
+.decision-card > .card-answer--lines .answer-line::before {
+  content: ""; position: absolute; left: 3px; top: calc(12px + .66em - 3px);
+  width: 8px; height: 8px; border-radius: 1.5px; background: var(--line-mark);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .55);
+}
+.decision-card > .card-answer--lines .answer-line:first-child::before { top: calc(2px + .66em - 3px); }
+.decision-card--answer-first:not(:has(> .safety-banner)) > .card-answer--lines .answer-line::before { box-shadow: 0 1px 0 rgba(30, 8, 3, .5); }
+
+/* the data plate: dark ink on cream, also on the umber slab. The weight-dose plate is the dose-calc button (tappable):
+   same plate, plus an umber dotted underline and a focus ring. Selectors carry enough weight to beat the slab link rule above. */
+.decision-card > .card-answer .answer-plate {
+  display: inline-block; white-space: nowrap; box-sizing: border-box;
+  min-height: 0; margin: 0 .04em; padding: .08em .34em .1em;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace; font-weight: 500; font-size: .68em; line-height: 1.25; letter-spacing: 0;
+  vertical-align: .06em;
+  color: #141414; -webkit-text-fill-color: #141414;
+  background: linear-gradient(to bottom, #FFFFFF 0%, #FBF4EA 58%, #F1E4D3 100%);
+  border: 1px solid rgba(138, 51, 36, .42); border-radius: 4px;
+  box-shadow: inset 0 1px 0 #fff, 0 1px 0 rgba(106, 54, 24, .32);
+  text-decoration: none;
+}
+.decision-card > .card-answer button.answer-plate--calc.dose-calc-link {
+  cursor: pointer; align-items: baseline;
+  color: #141414; background: linear-gradient(to bottom, #FFFFFF 0%, #FBF4EA 58%, #F1E4D3 100%);
+  text-decoration: underline dotted var(--plate-mid, #9C4430); text-decoration-thickness: 2px; text-underline-offset: 3px;
+  -webkit-tap-highlight-color: transparent;
+}
+/* the plate rule zeroes min-height/padding; the tap target comes back as an invisible 44px+ hit area around the plate */
+.decision-card > .card-answer button.answer-plate--calc.dose-calc-link { position: relative; }
+.decision-card > .card-answer button.answer-plate--calc.dose-calc-link::after { content: ""; position: absolute; inset: -13px -4px; }
+.decision-card > .card-answer button.answer-plate--calc.dose-calc-link:active { transform: translateY(1px); box-shadow: inset 0 1px 0 #fff; }
+.decision-card > .card-answer button.answer-plate--calc.dose-calc-link:focus-visible { outline: 3px solid var(--plate-mid, #9C4430); outline-offset: 2px; box-shadow: 0 0 0 5px #fff; }
+/* the plate keeps its own colours inside the safety-banner cards and the slab (the slab turns every child's colour to inherit) */
+.decision-card--answer-first:not(:has(> .safety-banner)) > .card-answer .answer-plate { color: #141414; }
+.decision-card--answer-first:not(:has(> .safety-banner)) > .card-answer button.answer-plate--calc.dose-calc-link {
+  color: #141414;
+  background: linear-gradient(to bottom, #FFFFFF 0%, #FBF4EA 58%, #F1E4D3 100%);
+  text-decoration: underline dotted var(--plate-mid, #9C4430); text-decoration-thickness: 2px; text-underline-offset: 3px;
+}
+
 /* a little more air between the title label and the slab */
 .decision-card--answer-first:not(:has(> .safety-banner)) > .decision-card__title:has(+ .card-summary.card-answer),
 .decision-card--answer-first:not(:has(> .safety-banner)) > .decision-card__title:has(+ .decision-card__body.card-answer:not(.card-answer--long):not(:has(input, table, ol, ul, button.btn-3d, [data-step]))) {
