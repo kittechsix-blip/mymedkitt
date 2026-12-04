@@ -1,20 +1,16 @@
 // myMedKitt — Chief Complaint Hubs home
 //
 // Lists every tree with `type: 'hub'` from the categories registry,
-// rendered as category-colored cards.
-//
-// COLOR RULE: each hub adopts the color of its `displayCategoryId` if set,
-// else falls back to its canonical `categoryId`. This keeps a hub's
-// presentation aligned with the specialty it triages to (e.g., headache-hub
-// uses Neurology color even though canonical category is Emergency Medicine).
+// rendered as framed paper keys (one umber frame, drawn compass icon; no
+// per-specialty colour — hue carries clinical meaning elsewhere in the app).
 //
 // HIDDEN GATE: hubs in `FLAGS.hiddenTreeIds` are filtered out of the list,
 // matching the rest of the app's hidden-gate behavior (PLAN.md R16).
 // Hubs in `FLAGS.hiddenHubs` are also filtered (R14).
-import { getAllCategories, getCategoryColors } from '../services/category-service.js';
+import { getAllCategories } from '../services/category-service.js';
 import { router } from '../services/router.js';
 import { isSharedMode } from '../services/shared-mode.js';
-import { buildSpecialtyGradient } from './button-3d.js';
+import { createIcon } from './tool-icons.js';
 import { FLAGS } from '../data/feature-flags.js';
 function listVisibleHubs() {
     const seen = new Set();
@@ -30,10 +26,7 @@ function listVisibleHubs() {
                 continue;
             if (FLAGS.hiddenHubs.includes(tree.id))
                 continue;
-            hubs.push({
-                tree,
-                displayCategoryId: tree.displayCategoryId || tree.categoryId,
-            });
+            hubs.push({ tree });
         }
     }
     // Alphabetical by title — same convention as consults / categories
@@ -67,7 +60,6 @@ export function renderHubsHome(container) {
     const grid = document.createElement('div');
     grid.className = 'hubs-home__grid';
     const hubs = listVisibleHubs();
-    const colors = getCategoryColors();
     if (hubs.length === 0) {
         const empty = document.createElement('div');
         empty.className = 'hubs-home__empty';
@@ -77,18 +69,16 @@ export function renderHubsHome(container) {
         grid.appendChild(empty);
     }
     else {
-        for (const { tree, displayCategoryId } of hubs) {
+        for (const { tree } of hubs) {
             const card = document.createElement('button');
             card.className = 'hub-card';
             card.type = 'button';
             card.setAttribute('aria-label', `Open ${tree.title}`);
-            const colorEntry = colors[displayCategoryId];
-            if (colorEntry) {
-                card.style.background = buildSpecialtyGradient(colorEntry.card);
-                if (colorEntry.textColor) {
-                    card.style.color = colorEntry.textColor;
-                }
-            }
+            const keyIcon = document.createElement('span');
+            keyIcon.className = 'key-icon';
+            keyIcon.setAttribute('aria-hidden', 'true');
+            keyIcon.appendChild(createIcon('compass', 'key-icon__svg'));
+            card.appendChild(keyIcon);
             const cardTitle = document.createElement('div');
             cardTitle.className = 'hub-card__title';
             cardTitle.textContent = tree.title;

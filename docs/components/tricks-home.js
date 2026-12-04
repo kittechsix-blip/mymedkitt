@@ -14,6 +14,8 @@ import { router } from '../services/router.js';
 import { TRICK_SPECIALTIES, getTrickSpecialty, getTrickList, getTrickSpecialtiesByCategory } from '../data/tricks-registry.js';
 import { getInfoPage } from '../services/info-service.js';
 import { showInfoModal } from './info-page.js';
+import { createIcon } from './tool-icons.js';
+import { trickIconFor } from './trick-icons.js';
 /** Build the full alphabetical list of every trick across all specialties. */
 function allTricks() {
     const out = [];
@@ -96,27 +98,25 @@ function trickRow(title, blurb, specialtyLabel, onClick) {
         main.appendChild(tag);
     }
     row.appendChild(main);
-    const chev = document.createElement('span');
-    chev.className = 'trick-row__chevron';
-    chev.setAttribute('aria-hidden', 'true');
-    chev.textContent = '\u203A';
-    row.appendChild(chev);
     row.addEventListener('click', onClick);
     return row;
 }
-/** Build one tappable specialty card (gradient, icon, label, subtitle, live count). */
+/** The drawn icon plate for a specialty (decorative; the label carries the meaning). */
+function keyIcon(label, head = false) {
+    const plate = document.createElement('span');
+    plate.className = head ? 'key-icon key-icon--head' : 'key-icon';
+    plate.setAttribute('aria-hidden', 'true');
+    plate.appendChild(createIcon(trickIconFor(label), 'key-icon__svg'));
+    return plate;
+}
+/** Build one tappable specialty card (icon plate, label, subtitle, live count). */
 function buildSpecialtyCard(spec) {
     const count = getTrickList(getInfoPage(spec.infoPageId)).length;
     const card = document.createElement('button');
     card.className = 'trick-card';
     card.type = 'button';
     card.setAttribute('aria-label', `Open ${spec.label} tricks`);
-    card.style.background = `linear-gradient(135deg, ${spec.color} 0%, ${shade(spec.color, -18)} 100%)`;
-    const icon = document.createElement('div');
-    icon.className = 'trick-card__icon';
-    icon.textContent = spec.icon;
-    icon.setAttribute('aria-hidden', 'true');
-    card.appendChild(icon);
+    card.appendChild(keyIcon(spec.label));
     const cardTitle = document.createElement('div');
     cardTitle.className = 'trick-card__title';
     cardTitle.textContent = spec.label;
@@ -235,7 +235,8 @@ export function renderTricksSpecialty(container, specialtyId, anchorId) {
     header.appendChild(makeBack('Back to Tricks', '/tricks'));
     const title = document.createElement('h1');
     title.className = 'tricks-home__title';
-    title.textContent = `${spec.icon} ${spec.label}`;
+    title.appendChild(keyIcon(spec.label, true));
+    title.appendChild(document.createTextNode(spec.label));
     header.appendChild(title);
     const subtitle = document.createElement('p');
     subtitle.className = 'tricks-home__subtitle';
@@ -284,17 +285,4 @@ export function renderTricksSpecialty(container, specialtyId, anchorId) {
     if (anchorId) {
         openTrick(spec.infoPageId, anchorId);
     }
-}
-/** Darken (negative pct) or lighten a hex color for the gradient end-stop. */
-function shade(hex, pct) {
-    const m = hex.replace('#', '');
-    const num = parseInt(m.length === 3 ? m.split('').map((c) => c + c).join('') : m, 16);
-    let r = (num >> 16) & 0xff;
-    let g = (num >> 8) & 0xff;
-    let b = num & 0xff;
-    const factor = pct / 100;
-    r = Math.round(Math.min(255, Math.max(0, r + r * factor)));
-    g = Math.round(Math.min(255, Math.max(0, g + g * factor)));
-    b = Math.round(Math.min(255, Math.max(0, b + b * factor)));
-    return `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)}`;
 }

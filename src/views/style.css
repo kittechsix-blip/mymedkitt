@@ -1140,7 +1140,7 @@ body::before {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 16px 20px;
+  padding: 12px 12px 16px;
   color: #FFFFFF;
   text-shadow: 0 1px 2px rgba(0,0,0,0.3);
 }
@@ -1182,29 +1182,38 @@ body::before {
 }
 
 .specialty-view__search {
-  padding: 12px 20px;
+  padding: 16px 16px 4px;
 }
 
 .specialty-view__search input {
   width: 100%;
+  min-height: 52px;
   padding: 12px 16px;
   font-size: 16px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-surface-card);
+  border: 0;
+  border-radius: 4px;
+  background: #FFFFFF;
+  box-shadow: inset 0 2px 5px rgba(30,8,3,.22), 0 0 0 1px var(--card-edge), 0 1px 0 rgba(255,255,255,.8);
   color: var(--color-text-primary);
 }
 
 .specialty-view__search input:focus {
   outline: none;
-  border-color: var(--color-primary);
+  box-shadow: inset 0 2px 5px rgba(30,8,3,.22), 0 0 0 2px var(--color-umber);
 }
 
+/* a category's consult list: each consult is a framed paper key (the key look is shared with hubs, see "Framed index pages") */
 .specialty-view__list {
-  padding: 8px 16px 80px;
+  padding: 16px 16px 90px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 14px;
+}
+.specialty-view__list > .btn-3d { grid-template-columns: 1fr; justify-items: start; }
+.specialty-view__list > .btn-3d .option-label { font: 700 17px/1.25 var(--font-sans); color: #141414; text-align: left; }
+.specialty-view__list > .btn-3d .decision-card__option-desc {
+  display: block; margin: 2px 0 0; padding: 0; opacity: 1; text-align: left; white-space: normal;
+  font: 400 13.5px/1.4 var(--font-sans); color: var(--color-text-secondary);
 }
 
 /* ===================================================================
@@ -6310,42 +6319,92 @@ body.critical-actions-open {
   font-weight: 700;
 }
 
+/* ---- Framed index pages: Chief Complaint Hubs, Tricks, a category's consult list ----
+   Every screen one tap from Home is an index page: umber plate on top, one paper key per item in a milled-umber frame.
+   No per-specialty colour (hue carries clinical meaning); drawn icons only. */
+
+/* the key: milled frame, paper face, press. Shared by hub cards, trick cards/rows and the category consult list. */
+.hub-card, .trick-card, .trick-row, .specialty-view__list > .btn-3d {
+  position: relative; display: grid; align-items: center; column-gap: 12px; row-gap: 3px;
+  width: 100%; min-height: 64px; margin: 0; padding: 14px 40px 14px 14px;
+  text-align: left; cursor: pointer;
+  color: #141414; text-shadow: none; letter-spacing: 0;
+  background: #FFFFFF;
+  border-style: solid; border-width: 5px;
+  border-color: var(--mb-top) var(--mb-right) var(--mb-bottom) var(--mb-left);
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px var(--mb-edge), inset 0 0 0 1px rgba(255,226,198,.6),
+    inset 0 3px 8px -3px rgba(36,16,4,.3), 0 10px 20px -10px rgba(36,16,4,.55), 0 2px 5px rgba(36,16,4,.16);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
+}
+.hub-card:active, .trick-card:active, .trick-row:active, .specialty-view__list > .btn-3d:active {
+  transform: translateY(1px) scale(.985); background: #F3EBE2;
+  box-shadow: 0 0 0 1px var(--mb-edge), inset 0 0 0 1px rgba(255,226,198,.6),
+    inset 0 3px 8px -3px rgba(36,16,4,.3), 0 3px 6px -3px rgba(36,16,4,.5);
+}
+/* the drawn chevron on every key: same taps, a visible "this opens" */
+.hub-card::after, .trick-card::after, .trick-row::after, .specialty-view__list > .btn-3d::after {
+  content: ""; position: absolute; right: 14px; top: 50%; width: 9px; height: 9px; margin-top: -6px;
+  border-right: 2.5px solid var(--color-umber); border-top: 2.5px solid var(--color-umber); transform: rotate(45deg);
+  background: none; box-shadow: none; opacity: 1;
+}
+.hub-card::before, .trick-card::before, .trick-row::before, .specialty-view__list > .btn-3d::before { display: none; }
+
+/* the drawn icon plate on hub and trick-specialty keys (and, smaller, in a Tricks specialty title) */
+.key-icon {
+  grid-area: i; align-self: start; width: 40px; height: 40px; border-radius: 6px; display: grid; place-items: center;
+  color: #FFFFFF; background: linear-gradient(to bottom, var(--plate-hi), var(--plate-lo));
+  box-shadow: inset 0 1px 0 rgba(255,233,210,.4), inset 0 -1px 0 rgba(30,8,3,.6), 0 2px 4px -1px rgba(36,16,4,.4);
+}
+.key-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.key-icon--head {
+  width: 36px; height: 36px; flex: none; background: rgba(255,233,210,.16);
+  box-shadow: inset 0 1px 0 rgba(255,233,210,.35), inset 0 -1px 0 rgba(30,8,3,.5), 0 1px 2px rgba(30,8,3,.3);
+}
+
+/* the count chip on a hub or trick-specialty key */
+.hub-card__count, .trick-card__count {
+  grid-area: c; justify-self: start; margin-top: 4px; padding: 2px 9px; border-radius: 999px;
+  font: 600 12px/18px var(--font-sans); letter-spacing: 0; color: var(--color-umber);
+  background: #F6ECE0; border: 1px solid var(--card-edge);
+}
+
+/* the plate that opens an index page: umber, with the Home / back key (the app logo band is hidden here) */
+.hubs-home__header, .tricks-home__header {
+  margin: 0 -16px 20px; padding: 12px 16px 20px;
+  background:
+    linear-gradient(to bottom, rgba(255,233,210,.18), rgba(255,233,210,0) 40%),
+    linear-gradient(to bottom, var(--plate-hi) 0%, var(--plate-mid) 48%, var(--plate-lo) 100%);
+  box-shadow: inset 0 1px 0 rgba(255,233,210,.45), inset 0 -1px 0 rgba(30,8,3,.7),
+    0 1px 0 rgba(255,233,210,.25), 0 8px 18px -8px rgba(36,16,4,.6);
+  color: #FFFFFF;
+}
+body:has(.hubs-home) .app-header, body:has(.tricks-home) .app-header { display: none; }
+.hubs-home__back, .tricks-home__back {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; min-width: 44px; margin: 0 0 8px; padding: 0 14px 0 12px;
+  border-radius: 8px; border: 0; cursor: pointer; font: 600 15px/1 var(--font-sans); color: #FFFFFF;
+  background: rgba(255,233,210,.14);
+  box-shadow: inset 0 1px 0 rgba(255,233,210,.35), inset 0 -1px 0 rgba(30,8,3,.5), 0 1px 2px rgba(30,8,3,.3);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
+}
+.hubs-home__back:active, .tricks-home__back:active { transform: translateY(1px) scale(.96); box-shadow: inset 0 1px 3px rgba(30,8,3,.5); }
+.hubs-home__title, .tricks-home__title {
+  margin: 2px 2px 8px; font-family: var(--font-serif); font-weight: 400; font-size: 30px; line-height: 1.1;
+  letter-spacing: -0.005em; color: #FFFFFF; text-wrap: balance;
+}
+.tricks-home__title:has(.key-icon--head) { display: flex; align-items: center; gap: 12px; }
+.hubs-home__subtitle, .tricks-home__subtitle { margin: 0 2px; color: var(--plate-cream); font-size: 15px; line-height: 1.45; }
+
 /* ---- Hubs home page ---- */
 .hubs-home {
-  padding: 16px;
-  padding-top: 12px;
-}
-.hubs-home__header {
-  margin-bottom: 18px;
-}
-.hubs-home__back {
-  background: none;
-  border: none;
-  color: var(--color-text-secondary);
-  font-size: 15px;
-  padding: 6px 0;
-  margin-bottom: 8px;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-.hubs-home__title {
-  font-size: 26px;
-  font-weight: 700;
-  color: var(--color-text-primary);
-  margin: 4px 0 6px;
-}
-.hubs-home__subtitle {
-  font-size: 14px;
-  color: var(--color-text-primary);
-  opacity: 0.75;
-  line-height: 1.45;
-  margin: 0;
+  padding: 0 16px 16px;
 }
 .hubs-home__grid {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  margin-top: 18px;
 }
 .hubs-home__empty {
   text-align: center;
@@ -6353,49 +6412,9 @@ body.critical-actions-open {
   font-size: 14px;
   padding: 32px 12px;
 }
-.hub-card {
-  position: relative;
-  display: block;
-  width: 100%;
-  padding: 18px 20px;
-  border: none;
-  border-radius: 16px;
-  text-align: left;
-  cursor: pointer;
-  color: #FFFFFF;
-  background: var(--color-surface-card);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
-  -webkit-tap-highlight-color: transparent;
-  transition: transform 0.1s ease, box-shadow 0.1s ease;
-}
-.hub-card:active {
-  transform: translateY(1px);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
-}
-.hub-card__title {
-  font-size: 19px;
-  font-weight: 700;
-  line-height: 1.25;
-  margin-bottom: 6px;
-}
-.hub-card__sub {
-  font-size: 13px;
-  opacity: 0.92;
-  line-height: 1.4;
-  padding-right: 90px; /* reserve room for count badge */
-}
-.hub-card__count {
-  position: absolute;
-  bottom: 14px;
-  right: 16px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.3px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.18);
-  color: inherit;
-}
+.hub-card { grid-template-columns: 40px 1fr; grid-template-areas: "i t" "i s" "i c"; }
+.hub-card__title { grid-area: t; margin: 0; font: 700 17px/1.25 var(--font-sans); color: #141414; }
+.hub-card__sub { grid-area: s; padding: 0; font: 400 13.5px/1.4 var(--font-sans); color: var(--color-text-secondary); }
 
 
 /* ===================================================================
@@ -6458,137 +6477,59 @@ body.critical-actions-open {
 
 /* ---- Tricks home page ---- */
 .tricks-home {
-  padding: 16px;
-  padding-top: 12px;
-}
-.tricks-home__header {
-  margin-bottom: 18px;
-}
-.tricks-home__back {
-  background: none;
-  border: none;
-  color: var(--color-text-secondary);
-  font-size: 15px;
-  padding: 6px 0;
-  margin-bottom: 8px;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-.tricks-home__title {
-  font-size: 26px;
-  font-weight: 700;
-  color: var(--color-text-primary);
-  margin: 4px 0 6px;
-}
-.tricks-home__subtitle {
-  font-size: 14px;
-  color: var(--color-text-primary);
-  opacity: 0.75;
-  line-height: 1.45;
-  margin: 0;
+  padding: 0 16px 16px;
 }
 .tricks-home__groups {
-  margin-top: 18px;
+  margin-top: 20px;
   display: flex;
   flex-direction: column;
-  gap: 26px;
+  gap: 22px;
 }
+/* the sub-group label is a small plate: sentence case, umber slab, white type */
 .tricks-home__category-title {
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--color-text-primary);
-  opacity: 0.55;
-  margin: 0 0 10px;
+  display: inline-block; margin: 0 0 12px; padding: 6px 14px 7px; border-radius: 4px;
+  font: 600 14px/18px var(--font-sans); letter-spacing: 0; text-transform: none; color: #FFFFFF;
+  background: linear-gradient(to bottom, var(--plate-hi), var(--plate-lo));
+  box-shadow: inset 0 1px 0 rgba(255,233,210,.4), inset 0 -1px 0 rgba(30,8,3,.6), 0 2px 4px -1px rgba(36,16,4,.4);
 }
 .tricks-home__grid {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  margin-top: 18px;
 }
-.tricks-home__category .tricks-home__grid {
-  margin-top: 0;
-}
-.trick-card {
-  position: relative;
-  display: block;
-  width: 100%;
-  padding: 18px 20px 18px 64px;
-  border: none;
-  border-radius: 16px;
-  text-align: left;
-  cursor: pointer;
-  color: #FFFFFF;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
-  -webkit-tap-highlight-color: transparent;
-  transition: transform 0.1s ease, box-shadow 0.1s ease;
-}
-.trick-card:active {
-  transform: translateY(1px);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
-}
-.trick-card__icon {
-  position: absolute;
-  top: 18px;
-  left: 20px;
-  font-size: 26px;
-  line-height: 1;
-}
-.trick-card__title {
-  font-size: 19px;
-  font-weight: 700;
-  line-height: 1.25;
-  margin-bottom: 6px;
-}
-.trick-card__sub {
-  font-size: 13px;
-  opacity: 0.92;
-  line-height: 1.4;
-  padding-right: 90px;
-}
-.trick-card__count {
-  position: absolute;
-  bottom: 14px;
-  right: 16px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.3px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.18);
-  color: inherit;
-}
+.trick-card { grid-template-columns: 40px 1fr; grid-template-areas: "i t" "i s" "i c"; }
+.trick-card__title { grid-area: t; margin: 0; font: 700 17px/1.25 var(--font-sans); color: #141414; }
+.trick-card__sub { grid-area: s; padding: 0; font: 400 13.5px/1.4 var(--font-sans); color: var(--color-text-secondary); }
 
 /* ---- Tricks search box ---- */
 .tricks-search {
-  margin: 0 0 16px;
+  margin: 0 0 4px;
 }
 .tricks-search__input {
   width: 100%;
   box-sizing: border-box;
-  min-height: 44px;
-  padding: 10px 14px;
-  font-size: 15px;
-  border: 1px solid var(--border-color, #d8dee4);
-  border-radius: 10px;
-  background: var(--surface, #fff);
+  min-height: 52px;
+  padding: 12px 16px;
+  font-size: 16px;
+  border: 0;
+  border-radius: 4px;
+  background: #FFFFFF;
+  box-shadow: inset 0 2px 5px rgba(30,8,3,.22), 0 0 0 1px var(--card-edge), 0 1px 0 rgba(255,255,255,.8);
   color: var(--color-text-primary, #000000);
   -webkit-appearance: none;
   appearance: none;
 }
 .tricks-search__input:focus {
   outline: none;
-  border-color: #E65100;
-  box-shadow: 0 0 0 3px rgba(230, 81, 0, 0.15);
+  box-shadow: inset 0 2px 5px rgba(30,8,3,.22), 0 0 0 2px var(--color-umber);
 }
 
 /* ---- Tricks directory (scannable list) ---- */
 .tricks-directory {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
+  margin-top: 16px;
 }
 .tricks-directory__empty {
   color: var(--color-text-secondary, #5E6A74);
@@ -6596,42 +6537,19 @@ body.critical-actions-open {
   padding: 18px 4px;
   text-align: center;
 }
-.trick-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  min-height: 44px;
-  text-align: left;
-  padding: 12px 14px;
-  border: 1px solid var(--border-color, #e5e7eb);
-  border-left: 4px solid #E65100;
-  border-radius: 10px;
-  background: var(--surface, #fff);
-  cursor: pointer;
-  transition: background 0.12s ease, box-shadow 0.12s ease;
-}
-.trick-row:hover {
-  background: var(--color-bg);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
-}
-.trick-row:active {
-  background: #FFEFE2;
-}
+/* a trick row inside a specialty / search list: the same key, text only */
+.trick-row { display: block; min-height: 56px; }
 .trick-row__main {
-  flex: 1;
   min-width: 0;
 }
 .trick-row__title {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--color-text-primary, #000000);
-  line-height: 1.3;
+  font: 700 16px/1.3 var(--font-sans);
+  color: #141414;
 }
 .trick-row__blurb {
   margin-top: 3px;
-  font-size: 13px;
-  color: var(--text-secondary, #5b6470);
+  font-size: 13.5px;
+  color: var(--color-text-secondary);
   line-height: 1.35;
 }
 .trick-row__tag {
@@ -6640,16 +6558,14 @@ body.critical-actions-open {
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.2px;
-  color: #E65100;
-  background: rgba(230, 81, 0, 0.1);
+  color: var(--color-umber);
+  background: #F6ECE0;
+  border: 1px solid var(--card-edge);
   padding: 2px 8px;
   border-radius: 999px;
 }
-.trick-row__chevron {
-  flex: 0 0 auto;
-  font-size: 22px;
-  line-height: 1;
-  color: #c0673a;
+@media (prefers-reduced-motion: reduce) {
+  .hub-card, .trick-card, .trick-row, .specialty-view__list > .btn-3d, .hubs-home__back, .tricks-home__back { transition: none; }
 }
 
 
