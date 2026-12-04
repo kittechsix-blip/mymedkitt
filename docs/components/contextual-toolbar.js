@@ -9,6 +9,7 @@ import { FLAGS } from '../data/feature-flags.js';
 import { logTelemetry } from '../services/kittmd-analytics.js';
 import { createIcon, resolveToolIcon } from './tool-icons.js';
 import { isToolForCard, toolPageKey, currentToolPage } from './rail-active.js';
+import { brandInfographicDoc } from './infographic-brand.js';
 let toolbarEl = null;
 let decisionMapEl = null;
 let toolsSheetEl = null;
@@ -318,6 +319,7 @@ function openInfographicOverlay(consultId) {
             // Use the infographic's own <title> for the overlay header.
             if (doc.title)
                 title.textContent = doc.title;
+            brandInfographicDoc(doc);
             // Same-origin: intercept internal/external link taps at capture phase.
             doc.addEventListener('click', handleInfographicLink, true);
         }
@@ -329,6 +331,22 @@ function openInfographicOverlay(consultId) {
     panel.appendChild(frame);
     overlay.appendChild(panel);
     document.body.appendChild(overlay);
+    // Brand the figure as early as its document allows (avoids a flash of plain blue); bounded poll.
+    let brandTries = 0;
+    const brandEarly = () => {
+        if (infographicEl !== overlay || ++brandTries > 120)
+            return;
+        let done = false;
+        try {
+            done = brandInfographicDoc(frame.contentDocument);
+        }
+        catch {
+            done = false;
+        }
+        if (!done)
+            requestAnimationFrame(brandEarly);
+    };
+    requestAnimationFrame(brandEarly);
     // Close on any navigation — body-level overlay, outside the routed view
     // (FlowRider 2026-07-28).
     window.addEventListener('hashchange', closeInfographic);
