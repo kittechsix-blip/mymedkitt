@@ -6004,6 +6004,100 @@ body.critical-actions-open {
   display: block;
 }
 
+/* Open consults on Home as a bay of tagged slots (RSI batch-07 g01): the milled frame of the Recent / Most used shelves, each consult a raised
+   paper key whose left edge is a tall tag in the consult's own colour (set inline by dashboard.ts, never overridden here), and a separate small
+   close key with a drawn X (the app's x character is hidden; its aria-label stays). Scoped to .dashboard-open-consults because the Recent
+   answers rows reuse .open-consult-row. */
+
+.dashboard-open-consults {
+  --b: 4px; overflow: hidden; margin: 0 0 12px; background: #FBF5EC;
+  border-style: solid; border-width: var(--b); border-color: var(--mb-top) var(--mb-right) var(--mb-bottom) var(--mb-left);
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px var(--mb-edge), inset 0 0 0 1px rgba(255,226,198,.6), 0 8px 14px -9px rgba(36,16,4,.55), 0 2px 4px rgba(36,16,4,.14);
+}
+.dashboard-open-consults .dashboard-open-consults__title {
+  margin: 0; padding: 4px 12px 3px; min-height: 26px; box-sizing: border-box; display: flex; align-items: center;
+  background: #F1E4D3; border-bottom: 1px solid #D5BFA5;
+  font: 600 13px/1.2 var(--font-sans); letter-spacing: 0; text-transform: none; color: #141414;
+}
+.dashboard-open-consults .dashboard-open-consults__list { gap: 8px; padding: 8px 8px 9px; }
+
+/* one slot: the key (opens) and, apart from it, the close key */
+.dashboard-open-consults .open-consult-item__top { align-items: center; gap: 12px; }
+.dashboard-open-consults .open-consult-row {
+  position: relative; display: flex; align-items: stretch; gap: 0; padding: 0; min-height: 76px; overflow: hidden; text-align: left;
+  color: #141414; -webkit-tap-highlight-color: transparent;
+  background: linear-gradient(to bottom, #FFFFFF 0%, #FBF5EC 100%);
+  border: 1px solid #D5BFA5; border-bottom-color: #A98B6D; border-radius: 6px;
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 1px 0 rgba(255,255,255,.55), 0 3px 4px -2px rgba(36,16,4,.4);
+  transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
+}
+.dashboard-open-consults .open-consult-row:active {
+  transform: translateY(1px) scale(.992); background: linear-gradient(to bottom, #F3E8DA, #FBF5EC);
+  box-shadow: inset 0 2px 4px rgba(36,16,4,.28), 0 1px 1px rgba(36,16,4,.2);
+}
+.dashboard-open-consults .open-consult-row:focus-visible { outline: 3px solid var(--color-umber); outline-offset: 2px; }
+.dashboard-open-consults .open-consult-row--stale { opacity: .6; filter: grayscale(1); }
+
+/* the tag: a tall slab down the left edge, colour set inline by the app */
+.dashboard-open-consults .open-consult-chip--row {
+  flex: 0 0 14px; width: 14px; height: auto; margin: 0; align-self: stretch; border-radius: 0; border-right: 1px solid rgba(36,16,4,.45);
+  box-shadow: inset 1px 0 0 rgba(255,255,255,.35), inset -2px 0 2px rgba(36,16,4,.22);
+}
+
+.dashboard-open-consults .open-consult-row__body { gap: 3px; padding: 10px 12px 10px 12px; justify-content: center; }
+.dashboard-open-consults .open-consult-row__line { overflow-wrap: break-word; }
+.dashboard-open-consults .open-consult-row__title { font: 700 17px/1.2 var(--font-sans); color: #141414; }
+.dashboard-open-consults .open-consult-row__waiting {
+  font: 500 14px/1.3 var(--font-sans); color: #141414;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+}
+.dashboard-open-consults .open-consult-row__last { font: 400 12px/1.35 var(--font-sans); color: #5E6A74; }
+.dashboard-open-consults .open-consult-row__times { font: 400 11px/1.3 var(--font-sans); color: #7A858E; font-variant-numeric: tabular-nums; }
+
+/* the close key: small, raised, its X drawn inside the key (the app's x character is hidden, its aria-label stays) */
+.dashboard-open-consults .open-consult-close {
+  position: relative; flex: 0 0 44px; width: 44px; height: 44px; min-height: 44px; padding: 0; box-sizing: border-box;
+  font-size: 0; line-height: 0; color: transparent; -webkit-tap-highlight-color: transparent;
+  background: linear-gradient(to bottom, #FFFFFF 0%, #F3E8DA 100%);
+  border: 1px solid #D5BFA5; border-bottom-color: #A98B6D; border-radius: 6px;
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 3px 4px -2px rgba(36,16,4,.4);
+  transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
+}
+.dashboard-open-consults .open-consult-close::before,
+.dashboard-open-consults .open-consult-close::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 16px; height: 2.5px; margin: -1.25px 0 0 -8px; border-radius: 2px;
+  background: var(--color-umber); transform: rotate(45deg);
+}
+.dashboard-open-consults .open-consult-close::after { transform: rotate(-45deg); }
+.dashboard-open-consults .open-consult-close:active {
+  transform: translateY(1px) scale(.97); background: linear-gradient(to bottom, #F3E8DA, #FBF5EC);
+  box-shadow: inset 0 2px 4px rgba(36,16,4,.28), 0 1px 1px rgba(36,16,4,.2);
+}
+.dashboard-open-consults .open-consult-close:focus-visible { outline: 3px solid var(--color-umber); outline-offset: 2px; }
+
+/* the confirmation the app asks for, kept: a pale plate under its slot with two raised keys */
+.dashboard-open-consults .open-consult-confirm:not([hidden]) {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0 0; padding: 8px 10px;
+  background: #F1E4D3; border: 1px solid #D5BFA5; border-radius: 6px; box-shadow: inset 0 2px 5px -3px rgba(36,16,4,.3);
+}
+.dashboard-open-consults .open-consult-bar__text { flex: 1 1 100%; font: 600 13px/1.3 var(--font-sans); color: #141414; }
+.dashboard-open-consults .open-consult-btn {
+  flex: 1 1 0; min-height: 44px; padding: 6px 12px; font: 600 13px/1.2 var(--font-sans); color: #141414; -webkit-tap-highlight-color: transparent;
+  background: linear-gradient(to bottom, #FFFFFF 0%, #FBF5EC 100%);
+  border: 1px solid #D5BFA5; border-bottom-color: #A98B6D; border-radius: 6px;
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 3px 4px -2px rgba(36,16,4,.4);
+}
+.dashboard-open-consults .open-consult-btn--confirm {
+  color: #FFFFFF; background: linear-gradient(to bottom, #A6432F 0%, var(--color-umber) 100%); border-color: #5E2216;
+  box-shadow: inset 0 1px 0 rgba(255,226,198,.4), 0 3px 4px -2px rgba(36,16,4,.5);
+}
+.dashboard-open-consults .open-consult-btn:active { transform: translateY(1px); box-shadow: inset 0 2px 4px rgba(36,16,4,.28); }
+.dashboard-open-consults .open-consult-btn:focus-visible { outline: 3px solid var(--color-umber); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-open-consults .open-consult-row, .dashboard-open-consults .open-consult-close { transition: none; }
+}
+
 /* Home shelves: Recent and Most used as two milled-umber shelves of raised paper keys. Umber + neutrals only. */
 
 .dashboard-shelves { display: flex; flex-direction: column; gap: 10px; margin: 0 0 12px; }
