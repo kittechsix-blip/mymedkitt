@@ -80,6 +80,7 @@ const CORE_ASSETS = [
   './components/burn-tools/tbsa-paths.js',
   './components/burn-tools/tools.js',
   './components/button-3d.js',
+  './components/calc-drawer.js',
   './components/calculator.js',
   './components/comparison-numbers.js',
   './components/consult-flow.js',

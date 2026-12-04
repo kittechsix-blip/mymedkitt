@@ -31,6 +31,7 @@ import { router } from '../services/router.js';
 import { getFreshPatientContext, getContextFieldTime, setPatientContext, clearPatientContext, formatEnteredTime } from '../services/patient-context.js';
 import { trackCalcOpen, trackCalcSubmit } from '../services/kittmd-analytics.js';
 import { renderBodyText, handleInlineLinkClick } from './text-renderer.js';
+import { groupForDrawer, drawerCountText } from './calc-drawer.js';
 
 // -------------------------------------------------------------------
 // Calculator Interfaces
@@ -47352,24 +47353,24 @@ export function renderCalculatorList(container: HTMLElement): void {
   backBtn.addEventListener('click', () => router.navigate('/'));
   container.appendChild(backBtn);
 
-  // Header
+  // Plate: header + count + search
+  const plate = document.createElement('div');
+  plate.className = 'calc-drawer-plate';
+
   const header = document.createElement('div');
   header.className = 'category-view-header';
-
-  const icon = document.createElement('span');
-  icon.className = 'category-view-icon';
-  icon.setAttribute('aria-hidden', 'true');
-  icon.textContent = '\uD83E\uDDEE'; // 🧮
 
   const name = document.createElement('h2');
   name.className = 'category-view-name';
   name.textContent = 'Medical Calculators';
 
-  header.appendChild(icon);
-  header.appendChild(name);
-  container.appendChild(header);
+  const countEl = document.createElement('span');
+  countEl.className = 'calc-drawer-count';
 
-  // Search bar
+  header.appendChild(name);
+  header.appendChild(countEl);
+  plate.appendChild(header);
+
   const searchWrap = document.createElement('div');
   searchWrap.className = 'calculator-search-wrap';
 
@@ -47380,11 +47381,12 @@ export function renderCalculatorList(container: HTMLElement): void {
   searchInput.setAttribute('aria-label', 'Search calculators');
 
   searchWrap.appendChild(searchInput);
-  container.appendChild(searchWrap);
+  plate.appendChild(searchWrap);
+  container.appendChild(plate);
 
   // Calculator list
   const list = document.createElement('div');
-  list.className = 'tree-list';
+  list.className = 'tree-list calc-drawer';
   container.appendChild(list);
 
   const allCalcs = getAllCalculators();
@@ -47396,6 +47398,8 @@ export function renderCalculatorList(container: HTMLElement): void {
       ? rankedCalcSearch(allCalcs, query)
       : allCalcs;
 
+    countEl.textContent = drawerCountText(filtered.length, query !== '');
+
     if (filtered.length === 0) {
       const empty = document.createElement('div');
       empty.className = 'empty-state';
@@ -47406,27 +47410,53 @@ export function renderCalculatorList(container: HTMLElement): void {
       return;
     }
 
-    for (const calc of filtered) {
-      const card = document.createElement('button');
-      card.className = 'tree-card';
-      card.setAttribute('aria-label', `${calc.title} \u2014 ${calc.subtitle}`);
+    groupForDrawer(filtered, query).forEach((group, gi) => {
+      const section = document.createElement('section');
+      section.className = 'calc-drawer-group' + (group.name.length > 1 ? ' calc-drawer-group--word' : '');
+      const headId = `calc-drawer-h-${gi}`;
+      section.setAttribute('aria-labelledby', headId);
 
-      card.addEventListener('click', () => {
-        router.navigate(`/calculator/${calc.id}`);
-      });
+      const head = document.createElement('div');
+      head.className = 'calc-drawer-group__head';
+      const letter = document.createElement('h3');
+      letter.className = 'calc-drawer-group__letter';
+      letter.id = headId;
+      letter.textContent = group.name;
+      const n = document.createElement('span');
+      n.className = 'calc-drawer-group__n';
+      n.textContent = String(group.items.length);
+      head.appendChild(letter);
+      head.appendChild(n);
 
-      const title = document.createElement('div');
-      title.className = 'tree-card-title';
-      title.textContent = calc.title;
+      const keys = document.createElement('div');
+      keys.className = 'calc-drawer-keys';
 
-      const subtitle = document.createElement('div');
-      subtitle.className = 'tree-card-subtitle';
-      subtitle.textContent = calc.subtitle;
+      for (const calc of group.items) {
+        const card = document.createElement('button');
+        card.className = 'tree-card';
+        card.setAttribute('aria-label', `${calc.title} \u2014 ${calc.subtitle}`);
 
-      card.appendChild(title);
-      card.appendChild(subtitle);
-      list.appendChild(card);
-    }
+        card.addEventListener('click', () => {
+          router.navigate(`/calculator/${calc.id}`);
+        });
+
+        const title = document.createElement('div');
+        title.className = 'tree-card-title';
+        title.textContent = calc.title;
+
+        const subtitle = document.createElement('div');
+        subtitle.className = 'tree-card-subtitle';
+        subtitle.textContent = calc.subtitle;
+
+        card.appendChild(title);
+        card.appendChild(subtitle);
+        keys.appendChild(card);
+      }
+
+      section.appendChild(head);
+      section.appendChild(keys);
+      list.appendChild(section);
+    });
   }
 
   searchInput.addEventListener('input', () => renderList(searchInput.value));

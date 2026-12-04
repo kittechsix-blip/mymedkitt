@@ -3621,7 +3621,8 @@ body.critical-actions-open {
    visually centering the card within .main-content. */
 @media (min-width: 640px) {
   .main-content:has(> .calculator-header),
-  .main-content:has(> .calculator-search-wrap) {
+  .main-content:has(> .calculator-search-wrap),
+  .main-content:has(> .calc-drawer-plate) {
     padding-left: max(24px, calc((100% - 720px) / 2));
     padding-right: max(24px, calc((100% - 720px) / 2));
   }
@@ -3647,6 +3648,74 @@ body.critical-actions-open {
   outline: none;
   border-color: var(--color-primary);
 }
+
+/* ---- Calculator drawer (#/calculators only; Pharmacy keeps the plain list) ---- */
+.main-content:has(> .calc-drawer-plate) > .btn-text { min-height: 44px; padding: 0 4px; color: #8A3324; font-weight: 600; }
+@media (max-width: 639px) {
+  .main-content:has(> .calc-drawer-plate) { padding: 10px 12px 16px; }
+}
+
+/* ---------- the front plate: title, count, search ---------- */
+.calc-drawer-plate {
+  position: sticky; top: 0; z-index: 6; margin: 0 0 18px; padding: 12px 14px 14px;
+  background: linear-gradient(to bottom, var(--plate-hi) 0%, var(--plate-mid) 55%, #722A1C 100%);
+  border-radius: 6px; border: 1px solid #5E2216;
+  box-shadow: inset 0 1px 0 rgba(255,233,210,.4), inset 0 -1px 0 rgba(30,8,3,.45), 0 10px 22px -10px rgba(36,16,4,.55), 0 2px 5px rgba(36,16,4,.2);
+}
+.calc-drawer-plate .category-view-header { padding: 0 0 10px; gap: 10px; align-items: baseline; }
+.calc-drawer-plate .category-view-name {
+  color: #FFFFFF; font-family: var(--font-serif); font-weight: 400; font-size: 28px; line-height: 1.1; letter-spacing: -.005em; text-shadow: 0 1px 1px rgba(30,8,3,.35);
+}
+.calc-drawer-count { margin-left: auto; color: #FFE9D2; font: 600 13px/1 var(--font-sans); white-space: nowrap; }
+.calc-drawer-plate .calculator-search-wrap { margin: 0; }
+.calc-drawer-plate .calculator-search-input {
+  min-height: 48px; padding: 0 16px; font-size: 16px; color: #141414; background: #FFFFFF;
+  border: 1px solid #5E2216; border-radius: 4px;
+  box-shadow: inset 0 2px 5px rgba(36,16,4,.3), 0 1px 0 rgba(255,233,210,.35);
+}
+.calc-drawer-plate .calculator-search-input::placeholder { color: #5E6A74; }
+.calc-drawer-plate .calculator-search-input:focus { outline: 3px solid #FFE9D2; outline-offset: 1px; border-color: #5E2216; }
+
+/* ---------- letter plates: a milled-umber frame each, never nested ---------- */
+.main-content .tree-list.calc-drawer { gap: 22px; }
+.calc-drawer-group {
+  --b: 5px; overflow: hidden; background: #FBF5EC;
+  border-style: solid; border-width: var(--b); border-color: var(--mb-top) var(--mb-right) var(--mb-bottom) var(--mb-left);
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px var(--mb-edge), inset 0 0 0 1px rgba(255,226,198,.6), 0 10px 20px -10px rgba(36,16,4,.55), 0 2px 5px rgba(36,16,4,.16);
+}
+.calc-drawer-group__head {
+  display: flex; align-items: baseline; justify-content: space-between; padding: 8px 14px 6px;
+  background: #F1E4D3; border-bottom: 1px solid #D5BFA5;
+  box-shadow: inset 0 2px 5px -3px rgba(36,16,4,.3);
+}
+.calc-drawer-group__letter { margin: 0; font: 400 30px/1 var(--font-serif); color: #8A3324; }
+.calc-drawer-group--word .calc-drawer-group__letter { font-size: 22px; }
+.calc-drawer-group__n { font: 600 13px/1 var(--font-sans); color: #5E6A74; font-variant-numeric: tabular-nums; }
+.calc-drawer-keys { display: flex; flex-direction: column; gap: 9px; padding: 11px 10px 12px; }
+
+/* ---------- each calculator is a raised paper key ---------- */
+.calc-drawer-keys > .tree-card {
+  position: relative; min-height: 56px; padding: 10px 40px 10px 14px; border-radius: 6px;
+  background: linear-gradient(to bottom, #FFFFFF 0%, #FBF5EC 100%);
+  border: 1px solid #D5BFA5; border-bottom-color: #A98B6D;
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 1px 0 rgba(255,255,255,.55), 0 3px 4px -2px rgba(36,16,4,.4);
+  transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
+}
+.calc-drawer-keys > .tree-card::after {
+  content: ''; position: absolute; right: 16px; top: 50%; width: 8px; height: 8px; margin-top: -5px;
+  border-right: 2px solid #8A3324; border-top: 2px solid #8A3324; transform: rotate(45deg);
+}
+.calc-drawer-keys > .tree-card:hover { border-color: #D5BFA5; border-bottom-color: #A98B6D; box-shadow: inset 0 1px 0 #FFFFFF, 0 3px 4px -2px rgba(36,16,4,.4); }
+.calc-drawer-keys > .tree-card:active {
+  transform: translateY(1px) scale(.985); background: linear-gradient(to bottom, #F3E8DA, #FBF5EC);
+  box-shadow: inset 0 1px 3px rgba(36,16,4,.28), 0 1px 1px rgba(36,16,4,.2);
+}
+.calc-drawer-keys > .tree-card:focus-visible { outline: 3px solid #8A3324; outline-offset: 2px; }
+.calc-drawer-keys .tree-card-title { color: #141414; font: 600 16px/1.25 var(--font-sans); }
+.calc-drawer-keys .tree-card-subtitle { color: #5E6A74; font: 400 13px/1.35 var(--font-sans); margin-top: 3px; }
+@media (prefers-reduced-motion: reduce) { .calc-drawer-keys > .tree-card { transition: none; } }
+
 
 /* ---- Calculator Header ---- */
 
@@ -7699,7 +7768,8 @@ body, .main-content, #app, .dashboard { background: var(--mat); }
    (the band is only a link home and the logo; the plate carries a Home button). */
 .app-header { background: var(--mat); -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom: 0; padding: 8px 20px 4px; }
 body:has(.consult-flow-header) .app-header,
-body:has(.specialty-view__header) .app-header { display: none; }
+body:has(.specialty-view__header) .app-header,
+body:has(.calc-drawer-plate) .app-header { display: none; }
 
 /* ---------- the raised umber plate ---------- */
 .consult-flow-header,
