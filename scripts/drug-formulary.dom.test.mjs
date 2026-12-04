@@ -94,3 +94,18 @@ test('Med-Calc is unchanged: no drug plate, app header not hidden by it', async 
   assert.deepEqual(errs, []);
   await ctx.close();
 });
+
+test('Typing after scrolling keeps the first result under the pinned field', async () => {
+  const { page, ctx, errs } = await open('#/drugs');
+  await page.evaluate(async () => { document.querySelector('.main-content').scrollTop = 1200; await new Promise((x) => setTimeout(x, 100)); });
+  await page.locator('.drug-plate-field input').fill('ket');
+  await page.waitForTimeout(100);
+  const r = await page.evaluate(() => {
+    const card = document.querySelector('.drug-formulary .tree-card').getBoundingClientRect();
+    return { cardTop: card.top, cardBottom: card.bottom, fieldBottom: document.querySelector('.drug-plate-field').getBoundingClientRect().bottom, vh: innerHeight };
+  });
+  assert.ok(r.cardTop >= r.fieldBottom - 1, `first card hidden above field: ${JSON.stringify(r)}`);
+  assert.ok(r.cardBottom <= r.vh, 'first card inside viewport');
+  assert.deepEqual(errs, []);
+  await ctx.close();
+});

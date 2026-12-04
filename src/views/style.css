@@ -7879,14 +7879,16 @@ body:has(.drug-plate) .app-header { display: none; }
     linear-gradient(to bottom, #FFFFFF 0%, #FBF4EA 60%, #F4E8D8 100%);
   border-style: solid; border-width: 3px; border-radius: 6px;
   border-color: var(--mb-top) var(--mb-right) var(--mb-bottom) var(--mb-left);
-  box-shadow:
+  --drug-key-shadow:
     inset 0 0 0 1px rgba(255,233,210,.9), inset 0 2px 0 rgba(255,255,255,1), inset 0 -3px 4px -1px rgba(106,54,24,.16),
     0 0 0 1px var(--mb-edge), 0 2px 0 1px #6A3618, 0 4px 0 1px #43210D, 0 5px 0 1px var(--mb-edge),
     0 10px 12px -4px rgba(36,16,4,.4);
+  box-shadow: var(--drug-key-shadow);
   margin-bottom: 5px;
   transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
 }
-.drug-formulary .tree-card:hover { border-color: var(--mb-top) var(--mb-right) var(--mb-bottom) var(--mb-left); box-shadow: inherit; }
+.drug-formulary .tree-card:hover { border-color: var(--mb-top) var(--mb-right) var(--mb-bottom) var(--mb-left); box-shadow: var(--drug-key-shadow); }
+@media (prefers-reduced-motion: reduce) { .drug-formulary .tree-card, .drug-plate .drug-plate-back { transition: none; } }
 .drug-formulary .tree-card:active {
   transform: translateY(3px);
   box-shadow: inset 0 0 0 1px rgba(255,233,210,.9), inset 0 3px 6px rgba(36,16,4,.25), 0 0 0 1px var(--mb-edge), 0 2px 0 1px #43210D, 0 3px 5px rgba(36,16,4,.3);
@@ -7897,7 +7899,7 @@ body:has(.drug-plate) .app-header { display: none; }
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; line-clamp: 1; overflow: hidden;
 }
 /* route: a small raised plate at the right edge of the key */
-.drug-formulary .tree-card-count {
+.drug-formulary .tree-card-count { overflow-wrap: anywhere;
   grid-column: 2; grid-row: 1 / span 2; align-self: center; margin: 0; max-width: 112px;
   padding: 4px 8px; border-radius: 3px; font-size: 12px; line-height: 15px; font-weight: 700; text-align: center; color: #FFFFFF;
   background: linear-gradient(to bottom, var(--plate-hi) 0%, var(--plate-mid) 55%, var(--plate-lo) 100%);

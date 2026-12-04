@@ -124,14 +124,24 @@ export function renderDrugList(container) {
             subtitle.textContent = drug.drugClass;
             const routeEl = document.createElement('div');
             routeEl.className = 'tree-card-count';
-            routeEl.textContent = drug.route;
+            // same text; a line-break opportunity after each slash so a long route wraps between routes, not mid-word
+            drug.route.split('/').forEach((part, i) => {
+                if (i > 0)
+                    routeEl.append('/', document.createElement('wbr'));
+                routeEl.append(part);
+            });
             card.appendChild(title);
             card.appendChild(subtitle);
             card.appendChild(routeEl);
             list.appendChild(card);
         }
     }
-    searchInput.addEventListener('input', () => renderList(searchInput.value));
+    searchInput.addEventListener('input', () => {
+        renderList(searchInput.value);
+        // keep the first result directly under the pinned field, not scrolled out of sight above it
+        if (container.scrollTop > plate.offsetHeight)
+            container.scrollTop = plate.offsetHeight;
+    });
     renderList('');
 }
 // -------------------------------------------------------------------
