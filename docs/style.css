@@ -8642,7 +8642,6 @@ body:has(.drug-plate) .app-header { display: none; }
   box-shadow: 0 0 0 1px var(--mb-edge), inset 0 0 0 1px rgba(255,226,198,.6), 0 10px 20px -12px rgba(36,16,4,.5), 0 2px 4px rgba(36,16,4,.14);
   overflow: hidden;
 }
-.drug-window .info-page-drug-card:last-of-type { border-bottom: 3px solid var(--mb-bottom); }
 .drug-window .info-page-drug-name {
   margin: 0;
   padding: 8px 14px;
@@ -8665,22 +8664,16 @@ body:has(.drug-plate) .app-header { display: none; }
   letter-spacing: -0.003em;
   overflow-wrap: anywhere;
 }
-.drug-window .info-page-drug-card > div:not(.info-page-drug-name):not(.info-page-drug-regimen) { margin: 0 14px; }
+.drug-window .info-page-drug-card > div:not(.info-page-drug-name):not(.info-page-drug-regimen) { margin: 8px 14px 0; }
 
-/* the indication the search matched: same frame, plain paper, label is CSS content, not DOM text */
+/* the indication the search matched: the same frame thickened by an umber ring; label is CSS content, not DOM text */
 .drug-window .info-page-drug-card.dose-matched {
   outline: none !important;
-  margin: 0 0 14px;
-  padding: 0;
-  background: #FFFFFF;
-  border: 3px solid;
-  border-color: var(--mb-top) var(--mb-right) var(--mb-bottom) var(--mb-left);
-  border-radius: 4px;
+  box-shadow: 0 0 0 1px var(--mb-edge), 0 0 0 4px var(--color-primary), 0 2px 4px rgba(36,16,4,.14);
 }
 .drug-window .info-page-drug-card.dose-matched::before {
   content: 'Matched your search';
   display: block;
-  order: -1;
   margin: 0;
   padding: 6px 14px 0;
   background: #FFFFFF;
