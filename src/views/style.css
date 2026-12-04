@@ -8773,6 +8773,44 @@ body:has(.drug-plate) .app-header { display: none; }
 .tab-item.active .tab-icon { filter: none; stroke-width: 2; }
 .tab-item-label { font-size: 11px; font-weight: 500; letter-spacing: 0; }
 .tab-item.active .tab-item-label { font-weight: 700; }
+
+/* e01 (RSI batch 5): the bottom tabs as raised keys, the same family as the consult tool rail (.contextual-toolbar).
+   Recessed tan plate, ivory keys with a milled edge, the tab you are on is the lit umber key. */
+.bottom-tab-bar {
+  gap: 5px; justify-content: stretch; align-items: stretch;
+  padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+  background: #EDDFCF;
+  border-top: 1px solid #C9AE92;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7), inset 0 6px 8px -6px rgba(36,16,4,.22), 0 -10px 22px -12px rgba(36,16,4,.4);
+}
+.bottom-tab-bar > a.tab-item {
+  flex: 1 1 0; min-width: 0; min-height: 54px; padding: 6px 6px; gap: 3px;
+  justify-content: center; align-items: center;
+  color: #39434B; font: 600 11px/1.15 var(--font-sans); letter-spacing: 0;
+  background: linear-gradient(to bottom, #FFFFFF 0%, #FBF5EC 100%);
+  border: 1px solid #D5BFA5; border-bottom-color: #A98B6D; border-radius: 6px;
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 1px 0 rgba(255,255,255,.55), 0 3px 4px -2px rgba(36,16,4,.4);
+  transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
+  touch-action: manipulation;
+}
+.bottom-tab-bar > a.tab-item .tab-icon { width: 22px; height: 22px; filter: none; stroke-width: 1.8; }
+.bottom-tab-bar > a.tab-item .tab-item-label { font-size: 11px; font-weight: 600; letter-spacing: 0; line-height: 1.15; }
+.bottom-tab-bar > a.tab-item:active {
+  transform: translateY(1px) scale(.97);
+  box-shadow: inset 0 1px 3px rgba(36,16,4,.28), 0 1px 1px rgba(36,16,4,.2);
+  background: linear-gradient(to bottom, #F3E8DA, #FBF5EC);
+}
+/* the tab you are on: the lit umber key */
+.bottom-tab-bar > a.tab-item.active {
+  color: #FFFFFF; text-shadow: 0 1px 1px rgba(30,8,3,.35);
+  background: linear-gradient(to bottom, #9C4430 0%, #8A3324 55%, #722A1C 100%);
+  border-color: #6E271A; border-bottom-color: #43150C;
+  box-shadow: inset 0 1px 0 rgba(255,233,210,.4), inset 0 -1px 0 rgba(30,8,3,.45), 0 3px 4px -2px rgba(36,16,4,.5);
+}
+.bottom-tab-bar > a.tab-item.active .tab-icon { filter: none; stroke-width: 2; }
+.bottom-tab-bar > a.tab-item.active .tab-item-label { font-weight: 700; }
+.bottom-tab-bar > a.tab-item.active:active { background: linear-gradient(to bottom, #722A1C, #8A3324); box-shadow: inset 0 1px 3px rgba(30,8,3,.5); }
+@media (prefers-reduced-motion: reduce) { .bottom-tab-bar > a.tab-item { transition: none; } .bottom-tab-bar > a.tab-item:active { transform: none; } }
 .contextual-toolbar[data-consult="onc-drug-side-effects"] .contextual-toolbar__icon { height: 20px; }
 .contextual-toolbar[data-consult="onc-drug-side-effects"] .tool-icon { width: 20px; height: 20px; }
 
