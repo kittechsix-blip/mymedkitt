@@ -999,7 +999,12 @@ export function renderDashboard(container) {
         content.className = 'category-card-v2__content';
         const name = document.createElement('div');
         name.className = 'category-card-v2__name';
-        name.textContent = cat.name;
+        // break hints after each slash so "Neurology/Neurosurgery" wraps at the slash, not inside a word; textContent is unchanged
+        cat.name.split('/').forEach((part, i, parts) => {
+            name.append(part);
+            if (i < parts.length - 1)
+                name.append('/', document.createElement('wbr'));
+        });
         const count = document.createElement('div');
         count.className = 'category-card-v2__count';
         const n = cat.decisionTrees.length;
