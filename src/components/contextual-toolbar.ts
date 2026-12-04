@@ -502,13 +502,13 @@ function closeDecisionMap(): void {
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
 /** Drawn kind marks for the Decision Map (18x18 viewBox). */
-const DECISION_MAP_MARKS: Record<string, string> = {
+export const DECISION_MAP_MARKS: Record<string, string> = {
   question: 'M9 16V9.5M9 9.5L4.5 4M9 9.5L13.5 4M4.5 4h0M13.5 4h0',
   info: 'M5 2.5h6l3 3v10H5zM11 2.5v3h3M7.5 9h4.5M7.5 11.5h4.5M7.5 14h3',
   result: 'M5 16V2.5M5 3h9l-2 3.2L14 9.5H5',
 };
 
-function buildKindMark(kind: string, pathD: string): SVGSVGElement {
+export function buildKindMark(kind: string, pathD: string): SVGSVGElement {
   const svg = document.createElementNS(SVG_NS, 'svg');
   svg.setAttribute('viewBox', '0 0 18 18');
   svg.setAttribute('aria-hidden', 'true');

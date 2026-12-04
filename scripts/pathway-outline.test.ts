@@ -47,3 +47,11 @@ test('a real consult (Brugada): every node appears once, in order', async () => 
   const out = buildOutline(BRUGADA_SYNDROME_NODES, []);
   assert.deepEqual(out.flatMap(s => s.items.map(i => i.id)), BRUGADA_SYNDROME_NODES.map((x: DecisionNode) => x.id));
 });
+
+test('kind maps question and result, everything else is info', () => {
+  const out = buildOutline([
+    n('a', 1, { type: 'question' }), n('b', 1, { type: 'result' }),
+    n('c', 1, { type: 'info' }), n('d', 1, { type: 'input' }),
+  ], []);
+  assert.deepEqual(out[0].items.map(i => i.kind), ['question', 'result', 'info', 'info']);
+});

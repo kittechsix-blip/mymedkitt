@@ -5,6 +5,7 @@ import type { DecisionNode } from '../models/types.js';
 
 export interface OutlineItem {
   id: string;
+  kind: 'question' | 'result' | 'info';
   title: string;
   summary: string | null;
   safety: 'critical' | 'warning' | null;
@@ -27,6 +28,7 @@ export function buildOutline(nodes: readonly DecisionNode[], moduleLabels: reado
     }
     current.items.push({
       id: node.id,
+      kind: node.type === 'question' ? 'question' : node.type === 'result' ? 'result' : 'info',
       title: node.title || node.id,
       summary: node.summary || null,
       safety: node.safetyLevel === 'critical' || node.safetyLevel === 'warning' ? node.safetyLevel : null,

@@ -11,6 +11,7 @@ export function buildOutline(nodes, moduleLabels) {
         }
         current.items.push({
             id: node.id,
+            kind: node.type === 'question' ? 'question' : node.type === 'result' ? 'result' : 'info',
             title: node.title || node.id,
             summary: node.summary || null,
             safety: node.safetyLevel === 'critical' || node.safetyLevel === 'warning' ? node.safetyLevel : null,

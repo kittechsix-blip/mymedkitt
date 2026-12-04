@@ -2,6 +2,7 @@
 // Cards is the normal view. Outline lists every node (title + its summary) under the consult's section labels.
 import { buildOutline } from '../services/pathway-outline.js';
 import { renderBodyText } from './text-renderer.js';
+import { buildKindMark, DECISION_MAP_MARKS } from './contextual-toolbar.js';
 import { OVERLAY_CLOSE_FLAG } from '../services/consult-history.js';
 let open = false;
 let anchorId = null;
@@ -87,6 +88,12 @@ function build(config, activeId, onPick) {
             item.dataset.nodeId = it.id;
             item.tabIndex = 0;
             item.setAttribute('role', 'button');
+            const stn = document.createElement('i');
+            stn.className = `pathway-outline__stn pathway-outline__stn--${it.kind}`;
+            stn.setAttribute('aria-hidden', 'true');
+            if (it.kind !== 'info')
+                stn.appendChild(buildKindMark(it.kind, DECISION_MAP_MARKS[it.kind]));
+            item.appendChild(stn);
             const title = document.createElement('h4');
             title.className = 'pathway-outline__title';
             title.textContent = it.title;
