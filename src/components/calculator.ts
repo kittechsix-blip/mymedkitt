@@ -47537,16 +47537,29 @@ export function renderCalculator(container: HTMLElement, calculatorId: string): 
     addScrollIndicator(container);
   }
 
-  // Back button
-  const backBtn = document.createElement('button');
-  backBtn.className = 'btn-text';
-  backBtn.textContent = '\u2190 Back';
-  backBtn.addEventListener('click', () => history.back());
-  container.appendChild(backBtn);
-
-  // Header
+  // Header: the raised plate. The Back key is its first child.
   const header = document.createElement('div');
-  header.className = 'calculator-header';
+  header.className = 'calculator-header calculator-header--plate';
+
+  const backBtn = document.createElement('button');
+  backBtn.className = 'btn-text calculator-plate-back';
+  backBtn.setAttribute('aria-label', 'Back');
+  const chev = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  chev.setAttribute('viewBox', '0 0 24 24');
+  chev.setAttribute('class', 'calculator-plate-back__chev');
+  chev.setAttribute('aria-hidden', 'true');
+  chev.setAttribute('fill', 'none');
+  chev.setAttribute('stroke', 'currentColor');
+  chev.setAttribute('stroke-width', '2.2');
+  chev.setAttribute('stroke-linecap', 'round');
+  chev.setAttribute('stroke-linejoin', 'round');
+  const chevPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  chevPath.setAttribute('d', 'M15 5l-7 7 7 7');
+  chev.appendChild(chevPath);
+  backBtn.appendChild(chev);
+  backBtn.appendChild(document.createTextNode('Back'));
+  backBtn.addEventListener('click', () => history.back());
+  header.appendChild(backBtn);
 
   const title = document.createElement('h1');
   title.className = 'calculator-title';
@@ -48136,18 +48149,28 @@ function addCopyButton(display: HTMLElement, title: string, label: string, descr
 
   const copyBtn = document.createElement('button');
   copyBtn.className = 'calculator-copy-btn';
-  copyBtn.innerHTML = '📋 Copy Result';
+  const icon = document.createElement('span');
+  icon.className = 'calculator-copy-btn__icon';
+  icon.setAttribute('aria-hidden', 'true');
+  const labelEl = document.createElement('span');
+  labelEl.className = 'calculator-copy-btn__label';
+  copyBtn.appendChild(icon);
+  copyBtn.appendChild(labelEl);
+  const setState = (state: 'copy' | 'done' | 'fail'): void => {
+    copyBtn.dataset.state = state;
+    labelEl.textContent = state === 'done' ? 'Copied!' : state === 'fail' ? 'Copy failed' : 'Copy Result';
+  };
+  setState('copy');
   copyBtn.addEventListener('click', async () => {
     const text = `${title}: ${label}\n${description}\n\nCalculated via myMedKitt`;
     try {
       await navigator.clipboard.writeText(text);
-      copyBtn.innerHTML = '✓ Copied!';
-      setTimeout(() => { copyBtn.innerHTML = '📋 Copy Result'; }, 2000);
+      setState('done');
     } catch {
       // Fallback for older browsers
-      copyBtn.innerHTML = '⚠ Copy failed';
-      setTimeout(() => { copyBtn.innerHTML = '📋 Copy Result'; }, 2000);
+      setState('fail');
     }
+    setTimeout(() => setState('copy'), 2000);
   });
   display.appendChild(copyBtn);
 }
