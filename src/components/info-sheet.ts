@@ -60,3 +60,72 @@ export function buildSheetStrip(sections: HTMLElement[], header: HTMLElement): H
   nav.appendChild(row);
   return nav;
 }
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const TRICK_LABEL: Record<string, string> = { 'Accomplishes:': 'lead', 'How to:': 'how', 'Equipment:': 'equip' };
+
+/** Drawn book mark for the Source line (no words, decorative). */
+function trickBook(): SVGElement {
+  const s = document.createElementNS(SVG_NS, 'svg');
+  s.setAttribute('viewBox', '0 0 24 24');
+  s.setAttribute('class', 'workshop-card__book');
+  s.setAttribute('aria-hidden', 'true');
+  s.setAttribute('fill', 'none');
+  s.setAttribute('stroke', 'currentColor');
+  s.setAttribute('stroke-width', '1.8');
+  s.setAttribute('stroke-linecap', 'round');
+  s.setAttribute('stroke-linejoin', 'round');
+  for (const d of ['M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5v13c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z', 'M12 6v13.5']) {
+    const p = document.createElementNS(SVG_NS, 'path');
+    p.setAttribute('d', d);
+    s.appendChild(p);
+  }
+  return s;
+}
+
+/**
+ * Dress a Tricks of the Trade section as a workshop card. Classes and one decorative svg only:
+ * no text is changed, moved or removed. Classifies direct `p.info-page-text` children by the labels the
+ * data already carries ("Accomplishes:", "How to:", "Equipment:", "_Source:"). Idempotent.
+ */
+export function dressTrickCard(sec: HTMLElement): void {
+  if (sec.classList.contains('workshop-card')) return;
+  sec.classList.add('workshop-card');
+  let inHow = false;
+  let last: HTMLElement | null = null;
+  const flush = (): void => {
+    if (last) last.setAttribute('data-last', '');
+    last = null;
+    inHow = false;
+  };
+  for (const el of Array.from(sec.children) as HTMLElement[]) {
+    if (el.tagName !== 'P' || !el.classList.contains('info-page-text')) continue;
+    const first = el.firstElementChild;
+    const label = first && first.tagName === 'STRONG' ? (first.textContent ?? '').trim() : '';
+    const kind = TRICK_LABEL[label];
+    if (kind) {
+      flush();
+      el.classList.add('workshop-card__' + kind);
+      inHow = kind === 'how';
+      continue;
+    }
+    if (/^_Source:/.test((el.textContent ?? '').trim())) {
+      flush();
+      el.classList.add('workshop-card__source');
+      el.insertBefore(trickBook(), el.firstChild);
+      continue;
+    }
+    const mk = el.querySelector(':scope > .info-sheet-mk--n') as HTMLElement | null;
+    if (inHow && mk) {
+      const n = parseInt(mk.textContent ?? '', 10);
+      if (n > 0) {
+        el.classList.add('workshop-card__step');
+        mk.setAttribute('data-n', String(n));
+        last = el;
+        continue;
+      }
+    }
+    flush();
+  }
+  flush();
+}

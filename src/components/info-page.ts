@@ -5,7 +5,7 @@
 import { getInfoPage } from '../services/info-service.js';
 import { showDrugModal } from './drug-store.js';
 import { wrapNumericRuns } from './comparison-numbers.js';
-import { buildSheetStrip, markListLine } from './info-sheet.js';
+import { buildSheetStrip, dressTrickCard, markListLine } from './info-sheet.js';
 import type { InfoComparisonTable, InfoPage, InfoPageImage, Pictograph } from '../data/info-pages.js';
 
 // -------------------------------------------------------------------
@@ -559,6 +559,9 @@ export function showInfoModal(pageId: string, anchorId?: string): boolean {
         }
       }
     }
+
+    // Tricks of the Trade: each headed trick becomes a workshop card (classes only, text untouched).
+    if (section.heading && page.id.startsWith('tricks-')) dressTrickCard(sectionEl);
 
     if (section.drugTable) {
       for (const drug of section.drugTable) {

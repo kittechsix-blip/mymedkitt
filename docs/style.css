@@ -3625,6 +3625,70 @@ body.critical-actions-open {
 .info-sheet .info-page-section.cite-highlight,
 .info-sheet .info-page-section:has(.info-page-comparison-wrap).cite-highlight { background: rgba(34, 139, 34, 0.15); }
 
+/* Tricks of the Trade: a trick as a workshop card (info page ids tricks-*; classes added by dressTrickCard).
+   Heading on a raised umber plate; "How to" steps on a number-disc rail; Equipment on a recessed framed plate;
+   Source as a small milled-frame shelf line. Red is not used: nothing in the trick markup marks a warning. */
+.info-sheet .info-page-section.workshop-card { position: relative; padding: 0 16px 14px; overflow: hidden; }
+
+/* the title: a raised umber plate heading the card */
+.info-sheet .info-page-section.workshop-card > .info-page-section-heading {
+  margin: 0 -17px 14px; padding: 12px 16px 13px; border-bottom: 0; border-radius: 5px 5px 0 0;
+  font-weight: 600; font-size: 21px; line-height: 25px; color: #FFFFFF; text-shadow: 0 1px 1px rgba(30,8,3,.4);
+  background:
+    linear-gradient(to bottom, rgba(255,233,210,.18), rgba(255,233,210,0) 42%),
+    linear-gradient(to bottom, var(--plate-hi) 0%, var(--plate-mid) 50%, var(--plate-lo) 100%);
+  box-shadow: inset 0 1px 0 rgba(255,233,210,.45), inset 0 -1px 0 rgba(30,8,3,.7), 0 5px 10px -6px rgba(36,16,4,.55);
+}
+.info-sheet .info-page-section.workshop-card > br { display: none; }
+
+/* the green deep-link flash becomes a quiet cream wash (green means clinically safe) */
+.info-sheet .info-page-section.workshop-card.cite-highlight { background: #FBF4EA; }
+
+/* the small label plates: Accomplishes / How to / Equipment */
+.info-sheet .info-page-section.workshop-card :is(.workshop-card__lead, .workshop-card__how, .workshop-card__equip) > strong:first-child {
+  display: inline-block; box-sizing: border-box; min-height: 24px; margin: 0 6px 0 0; padding: 1px 9px; vertical-align: 2px; border-radius: 4px;
+  font: 700 14px/22px var(--font-sans); color: #FFFFFF; text-shadow: 0 1px 1px rgba(30,8,3,.35);
+  background: linear-gradient(to bottom, var(--color-primary-light) 0%, var(--color-umber) 55%, #722A1C 100%);
+  box-shadow: inset 0 1px 0 rgba(255,226,198,.35), 0 1px 2px rgba(36,16,4,.35);
+}
+.info-sheet .info-page-section.workshop-card .workshop-card__lead { margin: 0 0 14px; line-height: 27px; }
+.info-sheet .info-page-section.workshop-card .workshop-card__how { margin: 0 0 12px; line-height: 27px; }
+/* "How to:" alone on its line, steps follow: the label plate stands alone */
+.info-sheet .info-page-section.workshop-card .workshop-card__how:has(+ .workshop-card__step) { margin-bottom: 14px; }
+
+/* the step rail: number discs on a hairline, same as the consult rail */
+.info-sheet .info-page-section.workshop-card p.workshop-card__step.info-sheet-li {
+  position: relative; margin: 0 0 16px; padding: 4px 0 0 48px; min-height: 36px; line-height: 26px;
+}
+.info-sheet .info-page-section.workshop-card p.workshop-card__step[data-last] { margin-bottom: 14px; }
+.info-sheet .info-page-section.workshop-card p.workshop-card__step .info-sheet-mk--n {
+  position: absolute; left: 0; top: 0; width: 36px; height: 36px; border-radius: 50%; font-size: 0; line-height: 0; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(to bottom, var(--color-primary-light) 0%, var(--color-umber) 55%, #722A1C 100%);
+  box-shadow: inset 0 1px 0 rgba(255,233,210,.4), inset 0 -1px 0 rgba(30,8,3,.45), 0 1px 0 rgba(30,8,3,.25), 0 3px 6px -2px rgba(36,16,4,.35);
+}
+.info-sheet .info-page-section.workshop-card p.workshop-card__step .info-sheet-mk--n::before {
+  content: attr(data-n); font: 700 16px/1 var(--font-sans); font-variant-numeric: tabular-nums; color: #FFFFFF; text-shadow: 0 1px 1px rgba(30,8,3,.35);
+}
+.info-sheet .info-page-section.workshop-card p.workshop-card__step:not([data-last])::before {
+  content: ""; position: absolute; left: 17px; top: 40px; bottom: -18px; width: 2px; border-radius: 1px; background: #D9BFA8;
+}
+
+/* equipment: a recessed framed plate */
+.info-sheet .info-page-section.workshop-card .workshop-card__equip {
+  margin: 4px 0 12px; padding: 10px 12px 11px; border-radius: 5px; line-height: 25px;
+  background: #F8EFE2; box-shadow: inset 0 2px 5px rgba(36,16,4,.2), 0 0 0 1px #D9C3AC, 0 1px 0 rgba(255,255,255,.9);
+}
+
+/* source: a small shelf line in a milled frame */
+.info-sheet .info-page-section.workshop-card .workshop-card__source {
+  display: flex; align-items: flex-start; gap: 9px; margin: 6px 0 0; padding: 8px 10px; box-sizing: border-box; border-radius: 4px;
+  font: 400 14px/20px var(--font-sans); color: #39434B; overflow-wrap: anywhere; background: #FFFFFF;
+  border: 3px solid; border-color: var(--mb-top, #C98B57) var(--mb-right, #6A3618) var(--mb-bottom, #43210D) var(--mb-left, #9A5A2E);
+  box-shadow: 0 0 0 1px var(--mb-edge, #1E0D04), inset 0 2px 5px -3px rgba(36,16,4,.3);
+}
+.info-sheet .info-page-section.workshop-card .workshop-card__book { flex: none; width: 20px; height: 20px; margin-top: 0; color: var(--color-primary); }
+
 /* ===================================================================
    REFERENCE TABLE
    =================================================================== */

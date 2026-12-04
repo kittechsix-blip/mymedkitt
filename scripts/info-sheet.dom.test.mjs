@@ -140,3 +140,61 @@ test('a jumped-to section flashes green over its paper', async () => {
   assert.deepEqual(errs, []);
   await ctx.close();
 });
+
+// dressTrickCard: workshop-card classes on a Tricks of the Trade section, built the way info-page.ts builds it.
+async function dressInPage(lineSets) {
+  const ctx = await browser.newContext({ serviceWorkers: 'block' });
+  const page = await ctx.newPage();
+  await page.goto(base + 'app.html');
+  const out = await page.evaluate(async (sets) => {
+    const { dressTrickCard, markListLine } = await import('/components/info-sheet.js');
+    const res = [];
+    for (const lines of sets) {
+      const sec = document.createElement('div'); sec.className = 'info-page-section';
+      const h = document.createElement('h2'); h.className = 'info-page-section-heading'; h.textContent = 'Trick'; sec.appendChild(h);
+      for (const [label, rest] of lines) {
+        const p = document.createElement('p'); p.className = 'info-page-text';
+        if (label) { const b = document.createElement('strong'); b.textContent = label; p.appendChild(b); p.appendChild(document.createTextNode(rest)); }
+        else p.appendChild(document.createTextNode(rest));
+        markListLine(p); sec.appendChild(p);
+      }
+      document.body.appendChild(sec);
+      const before = sec.textContent;
+      dressTrickCard(sec);
+      const once = sec.querySelectorAll('svg').length;
+      dressTrickCard(sec);
+      const ps = [...sec.querySelectorAll(':scope > p')];
+      res.push({
+        cls: sec.className, same: sec.textContent === before, twice: sec.querySelectorAll('svg').length, once,
+        pcls: ps.map((p) => p.className),
+        ns: [...sec.querySelectorAll('.info-sheet-mk--n')].map((m) => m.dataset.n),
+        last: ps.map((p) => p.hasAttribute('data-last')),
+        svgHidden: [...sec.querySelectorAll('svg')].map((s) => s.getAttribute('aria-hidden')),
+        svgInSource: !!sec.querySelector('p.workshop-card__source > svg.workshop-card__book'),
+      });
+    }
+    return res;
+  }, lineSets);
+  await ctx.close();
+  return out;
+}
+
+test('dressTrickCard: classes, step numbers, last step, one aria-hidden svg, text unchanged, idempotent', async () => {
+  const [full, dental] = await dressInPage([
+    [['Accomplishes:', ' a thing'], ['How to:', ''], [null, '1. a'], [null, '2. b'], ['Equipment:', ' x'], [null, '_Source: y_']],
+    [['How to:', ' do it in one run-in paragraph.'], [null, '_Source: z_']],
+  ]);
+  assert.ok(full.cls.includes('workshop-card'));
+  assert.deepEqual(full.pcls.map((c) => c.replace('info-page-text', '').replace('info-sheet-li', '').trim()),
+    ['workshop-card__lead', 'workshop-card__how', 'workshop-card__step', 'workshop-card__step', 'workshop-card__equip', 'workshop-card__source']);
+  assert.deepEqual(full.ns, ['1', '2']);
+  assert.deepEqual(full.last, [false, false, false, true, false, false]);
+  assert.equal(full.once, 1); assert.equal(full.twice, 1);
+  assert.deepEqual(full.svgHidden, ['true']);
+  assert.ok(full.svgInSource);
+  assert.ok(full.same, 'textContent unchanged');
+  assert.ok(dental.pcls[0].includes('workshop-card__how'));
+  assert.ok(!dental.pcls.some((c) => c.includes('workshop-card__step')));
+  assert.ok(!dental.last.some(Boolean));
+  assert.ok(dental.same);
+});
