@@ -139,7 +139,7 @@ try {
 
     console.log('(c) opening DKA again from Home creates a second slot; Go to it lands on the first');
     await goHome(page);
-    const recent = page.locator('.dashboard-recent-item', { hasText: /Ketoacidosis|DKA/ }).first();
+    const recent = page.locator('.dashboard-shelf__key', { hasText: /Ketoacidosis|DKA/ }).first();
     if (await recent.count()) await recent.click();
     if (!/#\/tree\/dka$/.test(page.url())) await openTree(page, 'dka');
     await page.waitForSelector('.open-consult-note--other');
