@@ -774,7 +774,7 @@ export const TUBERCULOSIS_MODULE_LABELS = [
 
 export const TUBERCULOSIS_CITATIONS: Citation[] = [
   { num: 1, text: 'Bernardo J. Diagnosis of pulmonary tuberculosis disease in adults. UpToDate. Updated Jan 30, 2026.' },
-  { num: 2, text: 'Sterling TR. Treatment of drug-susceptible pulmonary tuberculosis in nonpregnant adults without HIV infection. UpToDate. Updated Nov 10, 2025.' },
+  { num: 2, text: 'Saukkonen JJ, Duarte R, Munsiff SS, et al. Updates on the Treatment of Drug-Susceptible and Drug-Resistant Tuberculosis: An Official ATS/CDC/ERS/IDSA Clinical Practice Guideline. Am J Respir Crit Care Med. 2025;211(1):15-33. doi:10.1164/rccm.202410-2096ST' },
   { num: 3, text: 'Horsburgh CR. Treatment of tuberculosis infection (latent tuberculosis) in nonpregnant adults without HIV infection. UpToDate. Updated Jan 30, 2026.' },
   { num: 4, text: 'Heysell SK. Treatment of drug-resistant pulmonary tuberculosis in adults. UpToDate. Updated Jan 7, 2026.' },
   { num: 5, text: 'Brust JCM. Treatment of pulmonary tuberculosis in adults with HIV infection: Follow-up after initiation of therapy. UpToDate. Updated Feb 17, 2026.' },
