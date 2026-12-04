@@ -141,7 +141,8 @@ export const PEDIATRIC_ARTHRITIS_NODES: DecisionNode[] = [
     ],
     options: [
       { label: '0 criteria', description: 'Low risk (<0.2%)', next: 'peds-arth-low-risk-hip' },
-      { label: '1-2 criteria', description: 'Intermediate risk (3-40%)', next: 'peds-arth-intermediate-hip' },
+      { label: '1 criterion', description: 'Low-intermediate risk (~3%): stratify by CRP and weight-bearing', next: 'peds-arth-intermediate-hip' },
+      { label: '2 criteria', description: 'Intermediate-high risk (~40%): arthrocentesis favored over observation', next: 'peds-arth-tap-decision', urgency: 'urgent' },
       { label: '3-4+ criteria', description: 'High risk (>93%)', next: 'peds-arth-septic-workup', urgency: 'critical' },
     ],
 
