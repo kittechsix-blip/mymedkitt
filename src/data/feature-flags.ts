@@ -40,7 +40,8 @@ export const FLAGS: FeatureFlags = {
   // Andy's clinical review.
   // 2026-05-23: optic-neuropathy-hub + optic-neuritis built + Supabase-pushed.
   // Clinical review approved. Flag flipped — both live.
-  hiddenTreeIds: [],
+  // Held offline 2026-12-04 pending a clinical correction (antibiotic line). Remove this line to restore.
+  hiddenTreeIds: ['auricular-hematoma-drainage'],
   hiddenHubs: [],
 };
 

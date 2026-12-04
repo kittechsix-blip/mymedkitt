@@ -4,6 +4,7 @@
  */
 
 import { getAllCategories } from './category-service.js';
+import { isTreeHidden } from '../data/feature-flags.js';
 import { getAllDrugs } from './drug-service.js';
 import { getAllCalculators } from '../components/calculator.js';
 import { sanitizeSearchInput } from './sanitize.js';
@@ -206,7 +207,9 @@ async function loadNodeIndex(): Promise<void> {
     // Relative path resolves correctly under GitHub Pages base path. The
     // service worker precaches this asset (regenerated via deploy-cache-sync).
     const data = await fetchIndexJson<NodeIndexFile>('data/search-node-index.json');
-    nodeDocs = data.nodes.map(n => ({
+    // Consults held offline by FLAGS.hiddenTreeIds must not surface through node hits either.
+    const visibleNodes = data.nodes.filter(n => !isTreeHidden(n.treeId));
+    nodeDocs = visibleNodes.map(n => ({
       id: `node-${n.treeId}-${n.id}`,
       type: 'node' as const,
       title: n.title,
@@ -229,7 +232,7 @@ async function loadNodeIndex(): Promise<void> {
       specialtyId: t.specialtyId,
       anchorId: t.anchorId,
     }));
-    rawNodes = data.nodes;
+    rawNodes = visibleNodes;
     rawTricks = data.tricks ?? [];
     questionIndexStale = true;
     readiness.invalidate();
