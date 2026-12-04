@@ -198,3 +198,19 @@ test('dressTrickCard: classes, step numbers, last step, one aria-hidden svg, tex
   assert.ok(!dental.last.some(Boolean));
   assert.ok(dental.same);
 });
+
+test('workshop cards only on Tricks of the Trade sheets; "Do NOT use if:" gets its label plate', async () => {
+  const other = await open('#/info/sedation-options-use-cases');
+  assert.equal(await other.page.locator('.workshop-card').count(), 0, 'a non-tricks info page must not be dressed');
+  assert.deepEqual(other.errs, []);
+  await other.ctx.close();
+  const tk = await open('#/info/tricks-urology');
+  const r = await tk.page.evaluate(() => ({
+    cards: document.querySelectorAll('.info-sheet .workshop-card').length,
+    avoid: [...document.querySelectorAll('.workshop-card__avoid > strong:first-child')].map((s) => s.textContent.trim()),
+  }));
+  assert.ok(r.cards > 0, 'tricks sheet should carry workshop cards');
+  assert.ok(r.avoid.includes('Do NOT use if:'), JSON.stringify(r.avoid));
+  assert.deepEqual(tk.errs, []);
+  await tk.ctx.close();
+});

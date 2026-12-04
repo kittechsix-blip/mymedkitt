@@ -60,7 +60,7 @@ export function buildSheetStrip(sections, header) {
     return nav;
 }
 const SVG_NS = 'http://www.w3.org/2000/svg';
-const TRICK_LABEL = { 'Accomplishes:': 'lead', 'How to:': 'how', 'Equipment:': 'equip' };
+const TRICK_LABEL = { 'Accomplishes:': 'lead', 'How to:': 'how', 'Do NOT use if:': 'avoid', 'Equipment:': 'equip' };
 /** Drawn book mark for the Source line (no words, decorative). */
 function trickBook() {
     const s = document.createElementNS(SVG_NS, 'svg');
