@@ -98,6 +98,7 @@ const CORE_ASSETS = [
   './components/hubs-home.js',
   './components/hyperglycemia-calculators.js',
   './components/info-page.js',
+  './components/info-sheet.js',
   './components/io-anatomy.js',
   './components/kawasaki-calculators.js',
   './components/la-combo-calculators.js',

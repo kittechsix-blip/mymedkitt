@@ -3230,6 +3230,106 @@ body.critical-actions-open {
   padding: 8px 0;
 }
 
+/* Info pages as framed reference sheets. Scoped to .info-sheet (set by showInfoModal on the info overlay only; drug windows untouched). */
+.info-sheet .info-modal-panel {
+  background: var(--mat);
+}
+
+/* title on an umber plate, with the page's own subtitle */
+.info-sheet .modal-header {
+  align-items: flex-start; gap: 10px; padding: 14px 12px 14px 16px; border-bottom: 0;
+  background:
+    linear-gradient(to bottom, rgba(255,233,210,.18), rgba(255,233,210,0) 40%),
+    linear-gradient(to bottom, var(--plate-hi) 0%, var(--plate-mid) 48%, var(--plate-lo) 100%);
+  box-shadow: inset 0 1px 0 rgba(255,233,210,.45), inset 0 -1px 0 rgba(30,8,3,.7), 0 8px 18px -10px rgba(36,16,4,.6);
+  color: #FFFFFF;
+}
+.info-sheet .modal-header h3 {
+  font-family: var(--font-serif); font-weight: 400; font-size: 25px; line-height: 1.12; letter-spacing: -0.005em;
+  color: #FFFFFF; overflow-wrap: anywhere; text-wrap: balance;
+}
+.info-sheet .info-modal-subtitle { margin-top: 4px; font-size: 14px; line-height: 18px; color: var(--plate-cream); }
+.info-sheet .modal-header .btn-text {
+  flex-shrink: 0; width: 44px; height: 44px; padding: 0; border-radius: 8px; display: flex; align-items: center; justify-content: center;
+  background: rgba(255,233,210,.14); color: #FFFFFF; font-size: 18px;
+  box-shadow: inset 0 1px 0 rgba(255,233,210,.35), inset 0 -1px 0 rgba(30,8,3,.5), 0 1px 2px rgba(30,8,3,.3);
+  transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
+}
+.info-sheet .modal-header .btn-text:active { transform: translateY(1px) scale(.96); box-shadow: inset 0 1px 3px rgba(30,8,3,.5); }
+
+.info-sheet .info-modal-body { padding: 16px 14px 20px; }
+
+/* "On this page": the page's own headings, an optional jump */
+.info-sheet .info-sheet-toc { margin: 0 0 14px; }
+.info-sheet .info-sheet-toc__label { flex: 0 0 auto; align-self: center; font: 600 14px/18px var(--font-sans); color: var(--color-text-secondary); padding-right: 2px; }
+.info-sheet .info-sheet-toc__row {
+  display: flex; gap: 8px; flex-wrap: nowrap; align-items: stretch; overflow-x: auto; margin: 0 -14px; padding: 2px 14px 8px; scroll-padding: 0 14px;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.info-sheet .info-sheet-toc__row::-webkit-scrollbar { display: none; }
+.info-sheet .info-sheet-toc__chip {
+  flex: 0 0 auto; max-width: 78%; min-height: 44px; padding: 0 14px; border-radius: 4px;
+  border: 1px solid var(--card-edge); background: #FFFFFF; color: var(--color-primary-dark);
+  font: 600 14px/18px var(--font-sans); text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  box-shadow: inset 0 -2px 0 var(--card-edge), 0 1px 2px rgba(36,16,4,.08);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
+}
+.info-sheet .info-sheet-toc__chip:active { transform: translateY(1px) scale(.98); box-shadow: inset 0 1px 2px rgba(36,16,4,.2); }
+.info-sheet .info-sheet-toc__chip:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+
+/* each section is a paper sheet; the heading sits on a hairline */
+.info-sheet .info-page-section {
+  background: #FFFFFF; border: 1px solid var(--card-edge); border-radius: 6px; box-shadow: var(--card-lift);
+  padding: 0 16px 10px; margin: 0 0 14px;
+}
+.info-sheet .info-page-section-heading {
+  font-family: var(--font-serif); font-weight: 600; font-size: 21px; line-height: 26px; letter-spacing: -0.003em;
+  color: var(--color-primary-dark); margin: 0 0 10px; padding: 14px 0 9px; border-bottom: 1px solid var(--card-edge);
+  text-wrap: balance;
+}
+.info-sheet .info-page-text { margin-bottom: 4px; }
+
+/* a section that holds a framed table plate goes straight onto the mat (no plate in a sheet) */
+.info-sheet .info-page-section:has(.info-page-comparison-wrap) {
+  background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; margin-bottom: 18px;
+}
+.info-sheet .info-page-section:has(.info-page-comparison-wrap) > .info-page-section-heading { margin-bottom: 12px; padding-top: 4px; border-bottom-color: #C9AE92; }
+
+/* drug cards inside a sheet: quiet rows, not boxes in a box */
+.info-sheet .info-page-drug-card {
+  background: none; border: 0; border-top: 1px solid var(--card-edge); border-radius: 0; padding: 10px 0 10px 12px; margin: 0; position: relative;
+}
+.info-sheet .info-page-drug-card::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 3px; border-radius: 2px; background: var(--color-primary); }
+.info-sheet .info-page-drug-card:first-of-type { border-top: 0; }
+.info-sheet .info-page-drug-name { font-family: var(--font-serif); font-weight: 600; font-size: 18px; }
+.info-sheet .info-page-drug-regimen { color: #39434B; font-size: 15px; line-height: 21px; }
+
+/* hanging umber markers: the typed "- " / bullet / "1." stays in the text, drawn as a marker */
+.info-sheet p.info-sheet-li { position: relative; padding-left: 18px; }
+.info-sheet .info-sheet-mk { position: absolute; left: 0; top: 0; width: 18px; font-size: 0; line-height: 26px; }
+.info-sheet .info-sheet-mk:not(.info-sheet-mk--n)::before {
+  content: ""; position: absolute; left: 3px; top: 10px; width: 6px; height: 6px; border-radius: 1px; background: var(--color-primary);
+}
+.info-sheet .info-sheet-mk--n { font: 700 15px/26px var(--font-sans); color: var(--color-primary); white-space: nowrap; overflow: visible; }
+
+/* stop pages: each accordion row is a paper sheet */
+.info-sheet .info-page-stop-item {
+  background: #FFFFFF; border: 1px solid var(--card-edge); border-radius: 6px; box-shadow: var(--card-lift);
+  padding: 0 14px; margin: 0 0 10px;
+}
+.info-sheet .info-page-stop-item:last-of-type { border-bottom: 1px solid var(--card-edge); }
+.info-sheet .info-page-stop-heading { min-height: 44px; align-items: center; font-family: var(--font-serif); font-weight: 600; font-size: 19px; color: var(--color-primary-dark); }
+.info-sheet .info-page-stop-heading::after { color: var(--color-primary); }
+
+/* citations quiet at the foot */
+.info-sheet .info-page-citations { margin: 8px 0 0; border-top: 1px solid var(--card-edge); }
+.info-sheet .info-page-citations summary { min-height: 44px; display: flex; align-items: center; font: 600 14px/20px var(--font-sans); color: var(--color-text-secondary); }
+.info-sheet .reference-disclaimer { border-top: 0; margin-top: 4px; padding: 12px 0 4px; }
+
+/* an unheaded opening sheet (intro text) still needs breathing room at its top edge */
+.info-sheet .info-page-section:not(:has(> .info-page-section-heading)):not(:has(.info-page-comparison-wrap)) { padding-top: 12px; }
+
 /* ===================================================================
    REFERENCE TABLE
    =================================================================== */

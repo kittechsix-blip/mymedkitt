@@ -4,6 +4,7 @@
 import { getInfoPage } from '../services/info-service.js';
 import { showDrugModal } from './drug-store.js';
 import { wrapNumericRuns } from './comparison-numbers.js';
+import { buildSheetStrip, markListLine } from './info-sheet.js';
 // -------------------------------------------------------------------
 // Body Text with Clickable Footnotes
 // -------------------------------------------------------------------
@@ -373,7 +374,7 @@ export function showInfoModal(pageId, anchorId) {
     // readers announce it correctly, and trap Tab focus inside the panel while
     // open so keyboard users can't drift into the underlying consult content.
     overlayEl = document.createElement('div');
-    overlayEl.className = 'modal-overlay info-modal-overlay active';
+    overlayEl.className = 'modal-overlay info-modal-overlay info-sheet active';
     overlayEl.setAttribute('role', 'dialog');
     overlayEl.setAttribute('aria-modal', 'true');
     overlayEl.setAttribute('data-info-page-id', page.id);
@@ -475,6 +476,7 @@ export function showInfoModal(pageId, anchorId) {
                         const p = document.createElement('p');
                         p.className = 'info-page-text';
                         renderInfoBodyLine(p, line);
+                        markListLine(p);
                         bodyEl.appendChild(p);
                     }
                 }
@@ -506,6 +508,7 @@ export function showInfoModal(pageId, anchorId) {
                     const p = document.createElement('p');
                     p.className = 'info-page-text';
                     renderInfoBodyLine(p, line);
+                    markListLine(p);
                     sectionEl.appendChild(p);
                 }
             }
@@ -534,6 +537,13 @@ export function showInfoModal(pageId, anchorId) {
             }
         }
         body.appendChild(sectionEl);
+    }
+    // "On this page" strip: pages with 3+ headed sections (never stop pages)
+    if (!isStopPage) {
+        const headed = Array.from(body.children).filter((el) => el.classList.contains('info-page-section') && !!el.querySelector(':scope > .info-page-section-heading'));
+        const strip = buildSheetStrip(headed, header);
+        if (strip)
+            body.insertBefore(strip, body.firstChild);
     }
     // Citations
     const citSection = document.createElement('details');
