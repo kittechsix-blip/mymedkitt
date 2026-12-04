@@ -118,7 +118,8 @@ export const PEDIATRIC_ARTHRITIS_NODES = [
         ],
         options: [
             { label: '0 criteria', description: 'Low risk (<0.2%)', next: 'peds-arth-low-risk-hip' },
-            { label: '1-2 criteria', description: 'Intermediate risk (3-40%)', next: 'peds-arth-intermediate-hip' },
+            { label: '1 criterion', description: 'Low-intermediate risk (~3%): stratify by CRP and weight-bearing', next: 'peds-arth-intermediate-hip' },
+            { label: '2 criteria', description: 'Intermediate-high risk (~40%): arthrocentesis favored over observation', next: 'peds-arth-tap-decision', urgency: 'urgent' },
             { label: '3-4+ criteria', description: 'High risk (>93%)', next: 'peds-arth-septic-workup', urgency: 'critical' },
         ],
         summary: 'Kocher: 0=<0.2%, 1=3%, 2=40%, 3=93%, 4=99.6%; CRP >20 strongest predictor; CRP <20 + weight-bearing = <1% risk',
@@ -417,7 +418,7 @@ export const PEDIATRIC_ARTHRITIS_NODES = [
         type: 'info',
         module: 4,
         title: 'Lyme Arthritis Management',
-        body: '**Lyme arthritis is the most common late Lyme manifestation in children.**\n\n**Diagnosis:**\n- Clinical presentation in endemic area\n- Two-tier serologic testing (ELISA then Western blot)\n- Rapid tests (Sofia IgG) now available with good sensitivity\n\n**Treatment:**\n\n**Children <8 years:**\n| Drug | Dose | Duration |\n|------|------|----------|\n| [Amoxicillin](#/drug/amoxicillin/uti) | 50 mg/kg/day divided TID (max 500 mg TID) | 28 days |\n| Alt: Azithromycin | 10 mg/kg day 1, then 5 mg/kg days 2-10 | 10 days |\n\n**Children >=8 years:**\n| Drug | Dose | Duration |\n|------|------|----------|\n| [Doxycycline](#/drug/doxycycline/cap atypical) | 4.4 mg/kg/day divided BID (max 100 mg BID) | 28 days |\n| Alt: Amoxicillin | 50 mg/kg/day divided TID | 28 days |\n\n**Note:** Short-course doxycycline (<=21 days) is now considered safe in all pediatric ages.\n\n**If treatment failure:**\n- Minimal response to oral antibiotics: IV ceftriaxone 2-4 weeks\n- Consider NSAID trial for antibiotic-refractory Lyme arthritis\n\n**Pearl:** Symptoms may persist for weeks after starting antibiotics - this does not indicate treatment failure. [8]',
+        body: '**Lyme arthritis is the most common late Lyme manifestation in children.**\n\n**Diagnosis:**\n- Clinical presentation in endemic area\n- Two-tier serologic testing (ELISA then Western blot)\n- Rapid tests (Sofia IgG) now available with good sensitivity\n\n**Treatment:**\n\n**Children <8 years:**\n| Drug | Dose | Duration |\n|------|------|----------|\n| [Amoxicillin](#/drug/amoxicillin/uti) | 50 mg/kg/day divided TID (max 500 mg TID) | 28 days |\n| Alt: Cefuroxime axetil | 30 mg/kg/day divided BID (max 500 mg BID) | 28 days |\n\n**Children >=8 years:**\n| Drug | Dose | Duration |\n|------|------|----------|\n| [Doxycycline](#/drug/doxycycline/cap atypical) | 4.4 mg/kg/day divided BID (max 100 mg BID) | 28 days |\n| Alt: Amoxicillin | 50 mg/kg/day divided TID | 28 days |\n\n**Note:** Short-course doxycycline (<=21 days) is now considered safe in all pediatric ages.\n\n**If treatment failure:**\n- Minimal response to oral antibiotics: IV ceftriaxone 2-4 weeks\n- Consider NSAID trial for antibiotic-refractory Lyme arthritis\n\n**Pearl:** Symptoms may persist for weeks after starting antibiotics - this does not indicate treatment failure. [8]',
         citation: [8],
         treatment: {
             firstLine: {

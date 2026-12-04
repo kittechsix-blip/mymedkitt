@@ -140,7 +140,7 @@ export const TUBERCULOSIS_NODES = [
         options: [
             {
                 label: 'AFB (+) / NAA (+)',
-                description: 'Presumptive TB confirmed — initiate treatment',
+                description: 'Presumptive TB — initiate treatment; confirm with culture',
                 next: 'tb-confirmed',
                 urgency: 'critical',
             },
@@ -598,7 +598,7 @@ export const TUBERCULOSIS_NODES = [
         type: 'info',
         module: 5,
         title: 'BPaL / BPaLM Regimens',
-        body: '[MDR-TB Drug Guide](#/info/tb-mdr-guide) — detailed drug dosing and monitoring.\n\n**BPaL Regimen (Bedaquiline + Pretomanid + Linezolid):** [4]\n• [Bedaquiline](#/drug/bedaquiline/mdr-tb) 400 mg daily × 2 weeks, then 200 mg 3×/week × 24 weeks\n• [Pretomanid](#/drug/pretomanid/mdr-tb) 200 mg daily × 26 weeks\n• [Linezolid](#/drug/linezolid/mdr-tb) 1200 mg daily × 26 weeks (reduce to 600 mg if toxicity)\n• **Total duration: 26 weeks (6 months)**\n\n**BPaLM Regimen (add Moxifloxacin):** [4]\n• Same as BPaL PLUS [Moxifloxacin](#/drug/moxifloxacin/mdr-tb) 400 mg daily\n• Use when fluoroquinolone susceptibility is confirmed\n• May improve outcomes and allow linezolid dose reduction\n\n**Key monitoring:** [4]\n• **QTc** — bedaquiline AND moxifloxacin both prolong QTc\n  → Baseline ECG, then at least monthly\n  → Hold if QTc >500 ms\n• **CBC weekly** — linezolid causes thrombocytopenia and anemia\n• **Visual acuity + neuropathy assessment** monthly — linezolid toxicity\n• **LFTs** monthly — hepatotoxicity from bedaquiline/pretomanid',
+        body: '[MDR-TB Drug Guide](#/info/tb-mdr-guide) — detailed drug dosing and monitoring.\n\n**BPaL Regimen (Bedaquiline + Pretomanid + Linezolid):** [4]\n• [Bedaquiline](#/drug/bedaquiline/mdr-tb) 400 mg daily × 2 weeks, then 200 mg 3×/week × 24 weeks\n• [Pretomanid](#/drug/pretomanid/mdr-tb) 200 mg daily × 26 weeks\n• [Linezolid](#/drug/linezolid/mdr-tb) 600 mg daily × 26 weeks (preferred; 1200 mg daily is a label alternative with more myelosuppression and neuropathy; reduce or interrupt for toxicity)\n• **Total duration: 26 weeks (6 months)**\n\n**BPaLM Regimen (add Moxifloxacin):** [4]\n• Same as BPaL PLUS [Moxifloxacin](#/drug/moxifloxacin/mdr-tb) 400 mg daily\n• Use when fluoroquinolone susceptibility is confirmed\n• May improve outcomes and allow linezolid dose reduction\n\n**Key monitoring:** [4]\n• **QTc** — bedaquiline AND moxifloxacin both prolong QTc\n  → Baseline ECG, then at least monthly\n  → Hold if QTc >500 ms\n• **CBC weekly** — linezolid causes thrombocytopenia and anemia\n• **Visual acuity + neuropathy assessment** monthly — linezolid toxicity\n• **LFTs** monthly — hepatotoxicity from bedaquiline/pretomanid',
         citation: [4],
         treatment: {
             firstLine: {
@@ -730,7 +730,7 @@ export const TUBERCULOSIS_MODULE_LABELS = [
 ];
 export const TUBERCULOSIS_CITATIONS = [
     { num: 1, text: 'Bernardo J. Diagnosis of pulmonary tuberculosis disease in adults. UpToDate. Updated Jan 30, 2026.' },
-    { num: 2, text: 'Sterling TR. Treatment of drug-susceptible pulmonary tuberculosis in nonpregnant adults without HIV infection. UpToDate. Updated Nov 10, 2025.' },
+    { num: 2, text: 'Saukkonen JJ, Duarte R, Munsiff SS, et al. Updates on the Treatment of Drug-Susceptible and Drug-Resistant Tuberculosis: An Official ATS/CDC/ERS/IDSA Clinical Practice Guideline. Am J Respir Crit Care Med. 2025;211(1):15-33. doi:10.1164/rccm.202410-2096ST' },
     { num: 3, text: 'Horsburgh CR. Treatment of tuberculosis infection (latent tuberculosis) in nonpregnant adults without HIV infection. UpToDate. Updated Jan 30, 2026.' },
     { num: 4, text: 'Heysell SK. Treatment of drug-resistant pulmonary tuberculosis in adults. UpToDate. Updated Jan 7, 2026.' },
     { num: 5, text: 'Brust JCM. Treatment of pulmonary tuberculosis in adults with HIV infection: Follow-up after initiation of therapy. UpToDate. Updated Feb 17, 2026.' },

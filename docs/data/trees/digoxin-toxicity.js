@@ -375,7 +375,7 @@ export const DIGOXIN_TOXICITY_MODULE_LABELS = [
 export const DIGOXIN_TOXICITY_CITATIONS = [
     { num: 1, text: 'Hauptman PJ, et al. Digitalis. Circulation. 1999;99(9):1265-1270. PMID 10069797' },
     { num: 2, text: 'Hack JB. Digoxin. In: Goldfrank\'s Toxicologic Emergencies, 11th ed. McGraw-Hill. 2019.' },
-    { num: 3, text: 'Lapostolle F, et al. Digoxin-specific Fab fragments as single first-line therapy in digitalis poisoning. Crit Care Med. 2008;36(11):3014-3018. PMID 18824903' },
-    { num: 4, text: 'Chan BS, et al. Digoxin Poisoning. Clin Toxicol. 2022;60(5):533-548. PMID 35285386' },
+    { num: 3, text: 'Lapostolle F, et al. Digoxin-specific Fab fragments as single first-line therapy in digitalis poisoning. Crit Care Med. 2008;36(11):3014-3018. PMID 18824911' },
+    { num: 4, text: 'Chan BS, Buckley NA. Digoxin-specific antibody fragments in the treatment of digoxin toxicity. Clin Toxicol (Phila). 2014;52(8):824-836. PMID 25089630' },
     { num: 5, text: 'Levine M, et al. The effects of intravenous calcium in patients with digoxin toxicity. J Emerg Med. 2011;40(1):41-46. PMID 19201134' },
 ];

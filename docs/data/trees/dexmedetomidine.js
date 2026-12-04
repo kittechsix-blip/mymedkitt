@@ -40,7 +40,7 @@ export const DEXMEDETOMIDINE_NODES = [
             },
             {
                 label: 'Pediatric procedural sedation',
-                description: 'Off-label IN or IV for cooperative cooperative procedures',
+                description: 'IN or IV for non-painful procedures',
                 next: 'dex-pediatric',
             },
             {
