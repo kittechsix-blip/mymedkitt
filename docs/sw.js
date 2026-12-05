@@ -89,6 +89,7 @@ const CORE_ASSETS = [
   './components/consult-flow.js',
   './components/contextual-toolbar.js',
   './components/critical-actions.js',
+  './components/cut-scale.js',
   './components/dashboard.js',
   './components/decision-card.js',
   './components/detail-chapters.js',

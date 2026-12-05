@@ -631,6 +631,84 @@ body::before {
   color: var(--color-text-primary);
 }
 
+/* --- Cut points as a scale (j02): components/cut-scale.ts --- */
+/* j02: cut-point bands drawn as a scale. Milled-umber frame (same family as the pipe tables), cut points in Plex Mono, meanings in the sans.
+   Neutral cells only: no band is tinted by its number or its word. Text is never changed; separators stay in the text but are visually hidden. */
+.rsi-hide {
+  position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.rsi-lead, .rsi-tail { display: block; }
+.rsi-lead.rsi-hide { display: inline; }
+.rsi-lead { margin: 0 0 10px; }
+.rsi-tail { margin: 10px 0 0; }
+.rsi-has-scale { display: block; }
+.rsi-has-scale.answer-line::before { display: none; }
+.decision-card > .card-answer--lines .answer-line.rsi-has-scale { padding-left: 0; }
+
+.rsi-scale {
+  --b: 3px;
+  position: relative; box-sizing: border-box; display: flex; max-width: 100%;
+  margin: 6px 0 4px;
+  border-style: solid; border-width: var(--b);
+  border-color: #C98B57 #6A3618 #43210D #9A5A2E;
+  border-radius: 4px; background: #FFFFFF; overflow: hidden;
+  box-shadow: 0 0 0 1px #1E0D04, inset 0 0 0 1px rgba(255, 226, 198, .6), 0 8px 16px -10px rgba(36, 16, 4, .55), 0 2px 4px rgba(36, 16, 4, .14);
+  font-style: normal; letter-spacing: 0; text-align: left; hyphens: manual;
+}
+/* inside the slab, everything in the scale is dark ink on paper cells (the slab turns descendants white) */
+.rsi-scale, .rsi-scale * { color: #141414 !important; -webkit-text-fill-color: #141414; text-shadow: none; }
+
+.rsi-cut {
+  font: 500 16px/1.2 'IBM Plex Mono', var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -.01em;
+  white-space: nowrap; background: #F8F0E4; padding: 9px 8px 8px; text-align: center;
+}
+.rsi-lab {
+  font: 600 14px/1.3 var(--font-sans); letter-spacing: 0; background: #FFFFFF; padding: 8px 8px 9px; text-align: center;
+  overflow-wrap: anywhere; hyphens: manual;
+}
+
+/* strip: one joined cell per band, in typed order */
+.rsi-scale--strip > .rsi-seg { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; border-left: 1px solid #D5BFA5; position: relative; }
+.rsi-scale--strip > .rsi-seg:first-of-type { border-left: 0; }
+.rsi-scale--strip > .rsi-seg > .rsi-lab { flex: 1 1 auto; }
+.rsi-scale--strip > .rsi-seg > .rsi-cut { border-bottom: 1px solid #E7D6C4; }
+.rsi-scale--strip > .rsi-seg.rsi-seg--lab-first > .rsi-cut { border-bottom: 0; border-top: 1px solid #E7D6C4; }
+
+/* tight strip: same cells, cut points one step smaller so a long range such as (7.25-7.30) still sits in its own cell */
+.rsi-scale--tight .rsi-cut { font-size: 13px; padding: 8px 4px 7px; }
+.rsi-scale--tight .rsi-lab { font-size: 13.5px; padding: 8px 4px 9px; }
+
+/* ladder: cut point on a tan plate at the left, meaning beside it, one rung per band */
+.rsi-scale--ladder { display: grid; grid-template-columns: max-content minmax(0, 1fr); }
+.rsi-scale--ladder > .rsi-seg, .rsi-scale--run > .rsi-rung { display: contents; }
+.rsi-scale--ladder .rsi-cut { display: flex; align-items: center; justify-content: center; border-top: 1px solid #E7D6C4; padding: 10px 12px; min-height: 44px; box-sizing: border-box; text-align: center; border-right: 1px solid #E7D6C4; }
+.rsi-scale--ladder .rsi-lab { display: block; text-align: left; border-top: 1px solid #E7D6C4; padding: 10px 12px; min-height: 44px; box-sizing: border-box; font-weight: 500; font-size: 14px; display: flex; align-items: center; }
+.rsi-scale--ladder > :is(.rsi-seg, .rsi-rung):first-of-type > :is(.rsi-cut, .rsi-lab) { border-top: 0; }
+.rsi-scale--ladder .rsi-seg--lab-first > .rsi-lab { background: #F8F0E4; font-weight: 600; justify-content: center; border-right: 1px solid #E7D6C4; }
+.rsi-scale--ladder .rsi-seg--lab-first > .rsi-cut { background: #FFFFFF; text-align: left; justify-content: flex-start; border-right: 0; }
+.rsi-scale--run { margin: 10px 0 12px; }
+.rsi-scale--run > .rsi-rung { margin: 0; padding: 0; }
+.rsi-scale--run .rsi-lab .cite-link, .rsi-scale--run .rsi-lab .body-inline-link { min-height: 0; }
+
+/* a card-level plate that sat on a bullet (the app's own .answer-plate) inside a cut: plain, the cell is the plate */
+.rsi-cut .answer-plate { display: inline; background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; font: inherit !important; }
+
+@media (max-width: 340px) { .rsi-cut { font-size: 14.5px; padding-left: 5px; padding-right: 5px; } .rsi-lab { font-size: 13px; padding-left: 5px; padding-right: 5px; } }
+
+/* runs and ladders carry longer meanings: smaller mono, wrap the meaning at spaces, keep citation marks whole */
+.rsi-scale--ladder .rsi-cut { font-size: 14.5px; padding: 10px 10px; }
+.rsi-scale--run .rsi-cut { white-space: normal; max-width: 106px; }
+.rsi-scale--ladder .rsi-lab { overflow-wrap: break-word; font-size: 14px; line-height: 1.35; }
+.rsi-scale .cite-link { white-space: nowrap; display: inline; overflow-wrap: normal; }
+
+/* keep the screen as full as today: lead and tail sit a step smaller than the slab type, tight to the scale */
+.rsi-has-scale > .rsi-lead { margin-bottom: 8px; }
+.rsi-has-scale > .rsi-tail { margin-top: 8px; font-size: .84em; line-height: 1.38; }
+.card-answer .rsi-scale { margin-top: 4px; margin-bottom: 2px; }
+/* the app's own bullet mark inside a rung stays in the text, but out of the layout */
+.rsi-scale .chap-mk { display: none; }
+
 /* --- Pearl Callout (inside accordion) --- */
 
 .pearl-callout {
