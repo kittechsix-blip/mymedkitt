@@ -2983,6 +2983,15 @@ export const DEFAULT_CATEGORIES = [
                 entryNodeId: 'wrist-start',
             },
             {
+                id: 'ankle-fractures',
+                title: 'Ankle Injury — ED Evaluation',
+                subtitle: 'Ottawa Ankle Rules → Classification → Syndesmosis → Bimalleolar/Trimalleolar → Treatment → Disposition',
+                categoryId: 'orthopedics',
+                version: '1.0',
+                nodeCount: 15,
+                entryNodeId: 'af-start',
+            },
+            {
                 id: 'fingertip-infections',
                 title: 'Fingertip Infections',
                 subtitle: 'Photo Triage → Paronychia → Felon → Whitlow → Subungual → Escalation',
