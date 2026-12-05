@@ -281,5 +281,5 @@ export const NEUROGENIC_SHOCK_CITATIONS: Citation[] = [
   { num: 6, text: 'Kwon BK, Tetreault LA, Martin AR, et al. A Clinical Practice Guideline for the Management of Patients With Acute Spinal Cord Injury: Recommendations on Hemodynamic Management. Global Spine J. 2024;14(3_suppl):187S-211S. doi:10.1177/21925682231202348. (MAP lower 75-80, upper 90-95 mmHg, 3-7 days; weak recommendation, very-low evidence; no vasopressor recommendation.)' },
   { num: 7, text: 'Hurlbert RJ, et al. Pharmacological Therapy for Acute SCI. Neurosurgery. 2013;72 Suppl 2:93-105.' },
   { num: 8, text: 'Ditunno JF, et al. Spinal Shock Revisited. Spinal Cord. 2004;42(7):383-95.' },
-  { num: 9, text: 'Jones CF, et al. Bulbocavernosus Reflex Has No Prognostic Utility. J Neurotrauma. 2023.' },
+  { num: 9, text: 'Ali M, et al. Bulbocavernosus Reflex Has No Prognostic Features During the Acute Evaluation of Spinal Cord Injuries. J Neurotrauma. 2023;40(17-18):1970-1975. doi:10.1089/neu.2022.0412.' },
 ];
