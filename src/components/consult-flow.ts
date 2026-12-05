@@ -631,10 +631,6 @@ function renderOpenBar(container: HTMLElement): void {
   bar.className = 'open-consult-bar';
   bar.style.setProperty('--slot-tag', colourHex(slot));
   bar.style.setProperty('--slot-ink', slotInk(colourHex(slot)));
-  const chip = document.createElement('span');
-  chip.className = 'open-consult-chip';
-  chip.style.background = colourHex(slot);
-  chip.setAttribute('aria-hidden', 'true');
   const text = document.createElement('span');
   text.className = 'open-consult-bar__text';
   const actions = document.createElement('span');
@@ -667,7 +663,7 @@ function renderOpenBar(container: HTMLElement): void {
     keep.addEventListener('click', () => { closeConfirming = false; renderFlow(container); });
     actions.append(yes, keep);
   }
-  bar.append(chip, text, actions);
+  bar.append(text, actions);
   container.appendChild(bar);
 
   // Same consult already open elsewhere, and this one has no answer yet: offer the way back to it.
