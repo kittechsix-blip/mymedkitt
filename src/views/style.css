@@ -709,6 +709,61 @@ body::before {
 /* the app's own bullet mark inside a rung stays in the text, but out of the layout */
 .rsi-scale .chap-mk { display: none; }
 
+/* --- Arrow chains drawn as a sequence (j03): components/arrow-chains.ts --- */
+/* j03: arrow chains drawn as one flat unit, no raised keys anywhere.
+   - fits on one row: a quiet inset track, flat segments, the typed arrow clearly drawn between
+   - longer: a vertical run on a rail, one step per row, a node per step, the typed arrow turned to point down between nodes
+   Text is the surface's own (colour inherited). Nothing is raised, nothing has a shadow, nothing looks pressable. */
+.rsi-chain {
+  --rsi-tone: var(--color-primary, #8A3324);      /* nodes, rail arrows, track arrows */
+  --rsi-track: rgba(138, 51, 36, .09);
+  --rsi-track-edge: rgba(138, 51, 36, .22);
+  --rsi-pad: 4px;
+}
+.rsi-ch__chip { color: inherit; background: none; border: 0; box-shadow: none; padding: 0; font: inherit; cursor: default; }
+.rsi-ch__arrow { font-family: var(--font-sans, system-ui, sans-serif); font-weight: 700; color: var(--rsi-tone); -webkit-text-fill-color: var(--rsi-tone); }
+.rsi-chain--lead::before { content: ""; display: block; height: 2px; }
+
+/* ---------- one row: flat track ---------- */
+.rsi-chain--h {
+  display: inline-flex; align-items: center; vertical-align: middle; max-width: 100%; box-sizing: border-box;
+  padding: 3px 10px; margin: 2px 0; border-radius: 6px;
+  background: var(--rsi-track); box-shadow: inset 0 1px 2px var(--rsi-track-edge);
+}
+.rsi-chain--h .rsi-ch__step { display: inline-flex; align-items: center; white-space: nowrap; }
+.rsi-chain--h .rsi-ch__arrow { padding: 0 .45em; font-size: 1.2em; line-height: 1; }
+.rsi-chain--h .rsi-ch__chip { white-space: nowrap; }
+
+/* ---------- longer: vertical run on a rail ---------- */
+.rsi-chain--v { display: block; position: relative; margin: 4px 0 4px 8px; padding-left: 24px; }
+.rsi-chain--v .rsi-ch__step { display: block; position: relative; padding: var(--rsi-pad) 0; }
+.rsi-chain--v .rsi-ch__step::before {            /* the node */
+  content: ""; position: absolute; left: -24px; top: calc(var(--rsi-pad) + .62em); width: 9px; height: 9px;
+  border-radius: 50%; background: var(--rsi-tone); box-shadow: 0 0 0 2px var(--rsi-ring, transparent);
+}
+.rsi-chain--v .rsi-ch__arrow {                    /* the typed arrow, turned down, on the rail between two nodes */
+  position: absolute; left: -29px; width: 20px; height: 14px; top: calc(var(--rsi-pad) + .62em + 18px);
+  display: flex; align-items: center; justify-content: center; padding: 0; font-size: 16px; line-height: 14px;
+  transform: rotate(90deg);
+}
+
+/* ---------- surfaces ---------- */
+/* umber slab (main point, no safety banner): cream rail and track on the umber */
+.decision-card--answer-first:not(:has(> .safety-banner)) > .card-answer .rsi-chain {
+  --rsi-tone: var(--plate-cream, #FFE9D2); --rsi-track: rgba(30, 8, 3, .28); --rsi-track-edge: rgba(30, 8, 3, .45);
+}
+/* red safety plate */
+.decision-card .safety-banner--critical + .card-answer .rsi-chain { --rsi-tone: var(--sp-main, #B22222); --rsi-track: rgba(178, 34, 34, .08); --rsi-track-edge: rgba(178, 34, 34, .28); }
+/* amber safety plate: darker amber-brown, plain amber would be 2.6:1 on its wash */
+.decision-card .safety-banner--warning + .card-answer .rsi-chain { --rsi-tone: var(--sp-edge, #8F4A00); --rsi-track: rgba(230, 126, 0, .10); --rsi-track-edge: rgba(143, 74, 0, .3); }
+/* the slab sets colour:inherit on every child except plates; keep ours inherited too */
+.decision-card .card-answer .rsi-ch__chip { color: inherit !important; }
+.decision-card .card-answer .rsi-ch__arrow { color: var(--rsi-tone) !important; }
+.rsi-ch__chip :is(a, .body-inline-link, .cite-link) { text-decoration: underline; text-underline-offset: 3px; }
+
+/* bullets in More Details: the chain sits in the bullet's own line */
+.card-accordion__content > p.chap-li:has(> .rsi-chain--v) > .chap-mk { top: 12px; }
+
 /* --- Pearl Callout (inside accordion) --- */
 
 .pearl-callout {

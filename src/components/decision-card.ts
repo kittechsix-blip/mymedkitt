@@ -7,6 +7,7 @@ import { setAnswerLines } from './answer-lines.js';
 import { markChapters } from './detail-chapters.js';
 import { typesetBlock, typesetInline } from './card-typeset.js';
 import { drawCutScales } from './cut-scale.js';
+import { drawArrowChains } from './arrow-chains.js';
 import { isDoseCalcOptedOut } from '../data/dose-calc-optout.js';
 import { renderInlineCitations } from './reference-table.js';
 import { create3DButton } from './button-3d.js';
@@ -74,6 +75,8 @@ export function createDecisionCard(node: DecisionNode, opts: CardOptions): HTMLE
 
   // Cut points drawn as a scale (j02): last, after typeset; presentation only, never allowed to break a card.
   try { drawCutScales(card); } catch { /* leave the card as built */ }
+  // Arrow chains drawn as a sequence (j03): after the scales; same rule, never allowed to break a card.
+  try { drawArrowChains(card); } catch { /* leave the card as built */ }
 
   return card;
 }
