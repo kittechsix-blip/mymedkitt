@@ -688,7 +688,7 @@ export const ANGIOEDEMA_CITATIONS: Citation[] = [
   { num: 5, text: 'Bernstein JA, et al. Angioedema in the emergency department: a practical guide to differential diagnosis and management. Int J Emerg Med. 2017;10(1):15.' },
   { num: 6, text: 'Depetri F, et al. Angioedema and emergency medicine: from pathophysiology to diagnosis and treatment. Eur J Intern Med. 2019;59:8-13.' },
   { num: 7, text: 'Ishoo E, et al. Predicting airway risk in angioedema: staging system based on presentation. Otolaryngol Head Neck Surg. 1999;121(3):263-268.' },
-  { num: 8, text: 'Das C, et al. Evaluation of staging criteria for disposition and airway intervention in emergency department angioedema patients. Acute Med Surg. 2021;8(1):e704.' },
+  { num: 8, text: 'Dass C, et al. Evaluation of staging criteria for disposition and airway intervention in emergency department angioedema patients. Acute Med Surg. 2021;8(1):e704. https://pmc.ncbi.nlm.nih.gov/articles/PMC8548721' },
   { num: 9, text: 'Sandefur BJ, et al. Emergency department intubations in patients with angioedema: a report from the National Emergency Airway Registry. J Emerg Med. 2021;61(5):481-488.' },
   { num: 10, text: 'Banerji A, et al. Epidemiology of ACE inhibitor angioedema utilizing a large electronic health record. J Allergy Clin Immunol Pract. 2017;5(3):744-749.' },
   { num: 11, text: 'Craig TJ, et al. C1 esterase inhibitor concentrate in 1085 hereditary angioedema attacks — final results of the I.M.P.A.C.T.2 study. Allergy. 2011;66(12):1604-1611.' },
