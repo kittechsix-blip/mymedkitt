@@ -349,7 +349,7 @@ export const PEDS_ELECTROLYTE_CITATIONS: Citation[] = [
   { num: 6, text: 'Emrath ET, Fortenberry JD, Travers C, et al. Resuscitation with Balanced Fluids is Associated with Improved Survival in Pediatric Severe Sepsis. Crit Care Med. 2017;45(7):1177-1183.' },
   { num: 7, text: 'Feld LG, Neuspiel DR, Foster BA, et al. Clinical Practice Guideline: Maintenance Intravenous Fluids in Children. Pediatrics. 2018;142(6):e20183083.' },
   { num: 8, text: 'Moritz ML, Ayus JC. Maintenance Intravenous Fluids in Acutely Ill Patients. N Engl J Med. 2015;373(14):1350-1360. + Moritz ML, Ayus JC. New aspects in the pathogenesis, prevention, and treatment of hyponatremic encephalopathy in children. Pediatr Nephrol. 2010;25(7):1225-1238.' },
-  { num: 9, text: 'Verbalis JG, Goldsmith SR, Greenberg A, et al. Diagnosis, Evaluation, and Treatment of Hyponatremia: Expert Panel Recommendations. Am J Med. 2013;126(10 Suppl 1):S1-S42.' },
+  { num: 9, text: 'Verbalis JG, Goldsmith SR, Greenberg A, et al. Diagnosis, Evaluation, and Treatment of Hyponatremia: Expert Panel Recommendations. Am J Med. 2013;126(10 Suppl 1):S1-S42. doi:10.1016/j.amjmed.2013.07.006. PMID: 24074529.' },
   { num: 10, text: 'Adrogue HJ, Madias NE. Hyponatremia. N Engl J Med. 2000;342(21):1581-1589.' },
   { num: 11, text: 'Sterns RH. Disorders of Plasma Sodium — Causes, Consequences, and Correction. N Engl J Med. 2015;372(1):55-65.' },
   { num: 12, text: 'Adrogue HJ, Madias NE. Hypernatremia. N Engl J Med. 2000;342(20):1493-1499. + Greenbaum LA. Electrolyte and Acid-Base Disorders. In: Kliegman RM, Nelson Textbook of Pediatrics. 21st ed.' },
