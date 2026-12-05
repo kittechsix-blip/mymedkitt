@@ -114,7 +114,7 @@ Awake techniques require **15-30 minutes** of preparation. If you don't have thi
 
 **Treatment While Preparing:**
 - Epinephrine 0.3-0.5 mg IM (if allergic)
-- Icatibant 30 mg SQ (if hereditary/ACEi-induced)
+- Icatibant 30 mg SQ (hereditary angioedema only; no benefit over placebo in ACEi-induced angioedema; never delay airway management for drug therapy)
 - Methylprednisolone 125 mg IV
 - Diphenhydramine 50 mg IV (if allergic)
 
