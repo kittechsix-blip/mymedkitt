@@ -137,3 +137,41 @@ test('a typeset line with *italic* inside a meaning still draws; text identical'
   assert.ok(r.same && r.again); assert.equal(r.rungs, 3);
   await ctx.close();
 });
+
+/** Run drawCutScales with Element.replaceChildren stubbed by `stub(orig, nth, args)`; the stub is removed before the restore can matter. */
+const forced = (page, lines, mode) => page.evaluate(([ls, m]) => {
+  const card = document.createElement('div'); card.className = 'decision-card';
+  const el = document.createElement('div'); el.className = 'decision-card__body'; card.appendChild(el);
+  for (const l of ls) { const p = document.createElement('p'); p.innerHTML = l; el.appendChild(p); }
+  const htmlBefore = card.innerHTML, before = card.textContent;
+  const orig = Element.prototype.replaceChildren; let n = 0;
+  Element.prototype.replaceChildren = function (...a) {
+    n++;
+    if (m === 'throw' && n === 2) { Element.prototype.replaceChildren = orig; throw new Error('forced'); }
+    if (m === 'mismatch' && a.some((x) => x.classList?.contains('rsi-scale'))) { Element.prototype.replaceChildren = orig; a[0].append('X'); }
+    return orig.apply(this, a);
+  };
+  try { window.__draw(card); } finally { Element.prototype.replaceChildren = orig; }
+  return { same: card.textContent === before, html: card.innerHTML === htmlBefore, scales: card.querySelectorAll('.rsi-scale, [data-rsi-j02]').length };
+}, [lines, mode]);
+
+test('restore path: a throw midway through a run leaves the original lines, text and no half-filled wrapper', async () => {
+  const { ctx, page } = await open();
+  const r = await forced(page, ['• <10%: Severe, <strong>TTP</strong> confirmed', '• 10-20%: Possible TTP, repeat testing', '• >20%: Unlikely TTP'], 'throw');
+  assert.ok(r.same, 'textContent'); assert.equal(r.scales, 0);
+  await ctx.close();
+});
+
+test('restore path: text that would differ puts the original nodes back (inline strip)', async () => {
+  const { ctx, page } = await open();
+  const r = await forced(page, ['PEF ≥70% = discharge, 50-69% = observe, <50% = admit, <25% = <em>ICU</em> now'], 'mismatch');
+  assert.ok(r.same, 'textContent'); assert.equal(r.scales, 0);
+  await ctx.close();
+});
+
+test('feet / inches are not a band meaning ("> 5" over "ft for age")', async () => {
+  const { ctx, page } = await open();
+  const r = await run(page, ['Use the rule if height > 5 ft for age >= 2 years, < 5 ft for age < 2 years']);
+  assert.ok(r.untouched);
+  await ctx.close();
+});

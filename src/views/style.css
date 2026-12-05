@@ -661,7 +661,7 @@ body::before {
 
 .rsi-cut {
   font: 500 16px/1.2 'IBM Plex Mono', var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -.01em;
-  white-space: nowrap; background: #F8F0E4; padding: 9px 8px 8px; text-align: center;
+  white-space: normal; overflow-wrap: anywhere; min-width: 0; background: #F8F0E4; padding: 9px 8px 8px; text-align: center;
 }
 .rsi-lab {
   font: 600 14px/1.3 var(--font-sans); letter-spacing: 0; background: #FFFFFF; padding: 8px 8px 9px; text-align: center;
@@ -682,11 +682,11 @@ body::before {
 /* ladder: cut point on a tan plate at the left, meaning beside it, one rung per band */
 .rsi-scale--ladder { display: grid; grid-template-columns: max-content minmax(0, 1fr); }
 .rsi-scale--ladder > .rsi-seg, .rsi-scale--run > .rsi-rung { display: contents; }
-.rsi-scale--ladder .rsi-cut { display: flex; align-items: center; justify-content: center; border-top: 1px solid #E7D6C4; padding: 10px 12px; min-height: 44px; box-sizing: border-box; text-align: center; border-right: 1px solid #E7D6C4; }
-.rsi-scale--ladder .rsi-lab { display: block; text-align: left; border-top: 1px solid #E7D6C4; padding: 10px 12px; min-height: 44px; box-sizing: border-box; font-weight: 500; font-size: 14px; display: flex; align-items: center; }
+.rsi-scale--ladder .rsi-cut { display: block; align-content: center; min-width: 0; border-top: 1px solid #E7D6C4; padding: 10px 12px; min-height: 44px; box-sizing: border-box; text-align: center; border-right: 1px solid #E7D6C4; }
+.rsi-scale--ladder .rsi-lab { display: block; text-align: left; border-top: 1px solid #E7D6C4; padding: 10px 12px; min-height: 44px; box-sizing: border-box; font-weight: 500; font-size: 14px; align-content: center; min-width: 0; }
 .rsi-scale--ladder > :is(.rsi-seg, .rsi-rung):first-of-type > :is(.rsi-cut, .rsi-lab) { border-top: 0; }
-.rsi-scale--ladder .rsi-seg--lab-first > .rsi-lab { background: #F8F0E4; font-weight: 600; justify-content: center; border-right: 1px solid #E7D6C4; }
-.rsi-scale--ladder .rsi-seg--lab-first > .rsi-cut { background: #FFFFFF; text-align: left; justify-content: flex-start; border-right: 0; }
+.rsi-scale--ladder .rsi-seg--lab-first > .rsi-lab { background: #F8F0E4; font-weight: 600; text-align: center; border-right: 1px solid #E7D6C4; }
+.rsi-scale--ladder .rsi-seg--lab-first > .rsi-cut { background: #FFFFFF; text-align: left; border-right: 0; }
 .rsi-scale--run { margin: 10px 0 12px; }
 .rsi-scale--run > .rsi-rung { margin: 0; padding: 0; }
 .rsi-scale--run .rsi-lab .cite-link, .rsi-scale--run .rsi-lab .body-inline-link { min-height: 0; }
@@ -698,8 +698,8 @@ body::before {
 
 /* runs and ladders carry longer meanings: smaller mono, wrap the meaning at spaces, keep citation marks whole */
 .rsi-scale--ladder .rsi-cut { font-size: 14.5px; padding: 10px 10px; }
-.rsi-scale--run .rsi-cut { white-space: normal; max-width: 106px; }
-.rsi-scale--ladder .rsi-lab { overflow-wrap: break-word; font-size: 14px; line-height: 1.35; }
+.rsi-scale--run .rsi-cut { max-width: 106px; }
+.rsi-scale--ladder .rsi-lab { overflow-wrap: anywhere; font-size: 14px; line-height: 1.35; }
 .rsi-scale .cite-link { white-space: nowrap; display: inline; overflow-wrap: normal; }
 
 /* keep the screen as full as today: lead and tail sit a step smaller than the slab type, tight to the scale */
@@ -9799,7 +9799,8 @@ body:has(.drug-plate) .app-header { display: none; }
 .card-accordion__content > p.chap-li {
   position: relative; padding-left: 24px; margin: 0 0 7px; line-height: 26px; text-wrap: pretty;
 }
-.card-accordion__content > p.chap-li > .chap-mk {
+.card-accordion__content > p.chap-li > .chap-mk,
+.card-accordion__content > p.chap-li > .rsi-lead > .chap-mk {
   position: absolute; left: 4px; top: 10px; width: 7px; height: 7px; overflow: hidden;
   font-size: 0; line-height: 0; color: transparent; border-radius: 2px;
   background: linear-gradient(to bottom, var(--color-primary-light), var(--color-umber) 60%, #722A1C);
@@ -9823,7 +9824,8 @@ body:has(.drug-plate) .app-header { display: none; }
 
 /* ---- card bodies: the More Details bullets, heads and label lines, same recipe ---- */
 .decision-card__body[data-ts] > p.chap-li { position: relative; padding-left: 23px; margin: 0 0 9px; text-wrap: pretty; }
-.decision-card__body[data-ts] > p.chap-li > .chap-mk {
+.decision-card__body[data-ts] > p.chap-li > .chap-mk,
+.decision-card__body[data-ts] > p.chap-li > .rsi-lead > .chap-mk {
   position: absolute; left: 4px; top: 11px; width: 8px; height: 8px; overflow: hidden;
   font-size: 0; line-height: 0; color: transparent; border-radius: 2px;
   background: linear-gradient(to bottom, var(--color-primary-light), var(--color-umber) 60%, #722A1C);
@@ -9844,7 +9846,8 @@ body:has(.drug-plate) .app-header { display: none; }
 .decision-card__body[data-ts] > p.chap-kv > strong:first-child { font-family: var(--font-sans); font-size: 16px; color: var(--color-umber); }
 /* the umber recommendation slab: same square marker, in cream, on the slab */
 .result-recommendation[data-ts] > p.chap-li { position: relative; padding-left: 24px; margin: 0 0 8px; text-wrap: pretty; }
-.result-recommendation[data-ts] > p.chap-li > .chap-mk {
+.result-recommendation[data-ts] > p.chap-li > .chap-mk,
+.result-recommendation[data-ts] > p.chap-li > .rsi-lead > .chap-mk {
   position: absolute; left: 3px; top: 11px; width: 8px; height: 8px; overflow: hidden;
   font-size: 0; line-height: 0; color: transparent; border-radius: 2px;
   background: var(--plate-cream, #FFE2C6); box-shadow: 0 1px 1px rgba(30,8,3,.45);

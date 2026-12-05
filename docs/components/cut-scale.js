@@ -18,7 +18,7 @@ const WEIGHTDOSE = /\d\s*(?:mg|mcg|µg|units?|U|mL|mEq|g)\/kg/;
 const HASBAND = /[<>≤≥]|\d\s?[-–]\s?[<>≤≥]?\d|\+$/;
 const MAX_LABEL = 60;
 // a band's meaning is a classification, not the rest of a sentence about time, dose, counts or sensitivity
-const BAD_FIRST = /^(?:min|mins|minutes?|h|hr|hrs|hours?|d|days?|wk|wks|weeks?|mo|months?|yr|yrs|years?|yo|y|sec|secs|seconds?|s|v|of|in|for|after|before|on|to|with|without|per|at|by|and|or|from|until|than|if|when|puffs?|kg|g|mg|mcg|ml|mm|cm|apart|sensitivity|specificity|po|iv|im|sc|x|times|doses?|mmol|meq|bpm|breaths?|beats?|cells?|points?|pts?|units?|mmhg)\b/i;
+const BAD_FIRST = /^(?:min|mins|minutes?|h|hr|hrs|hours?|d|days?|wk|wks|weeks?|mo|months?|yr|yrs|years?|yo|y|sec|secs|seconds?|s|v|of|in|for|after|before|on|to|with|without|per|at|by|and|or|from|until|than|if|when|puffs?|kg|g|mg|mcg|ml|mm|cm|ft|feet|foot|inch|inches|apart|sensitivity|specificity|po|iv|im|sc|x|times|doses?|mmol|meq|bpm|breaths?|beats?|cells?|points?|pts?|units?|mmhg)\b/i;
 const BAD_ANY = /\b(?:mortality|sensitiv\w*|specific\w*|sens|success|recover\w*|incidence|complications?|prehospital|overall|annual|prevalence|width|length|peripheral|central|primary|secondary|conj|limbal|start|puffs?|survival|recurrence)\b/i;
 const BAD_INSIDE = /[=→]|,\s*\d|\|/;
 const BRACKET_WORDS = /^(?:normal|abnormal|mild|moderate|severe|small|medium|large|low|intermediate|high|very high|critical|minimal|minor|major|borderline|trace|marked|elevated|reduced|negative|positive|unlikely|likely|equivocal|probable|improving)$/i;
@@ -506,11 +506,18 @@ export function scanCutScales(card) {
         const r = parseBands(T);
         if (r) {
             const before = norm(u.textContent);
-            const kids = Array.from(u.childNodes);
-            const ok = drawInline(u, T, r);
+            const snap = Array.from(u.childNodes).map((k) => k.cloneNode(true)); // taken before anything is split or moved
+            let ok = false;
+            let threw = false;
+            try {
+                ok = drawInline(u, T, r);
+            }
+            catch {
+                threw = true;
+            }
             if (!ok || norm(u.textContent) !== before || u.textContent !== T) {
-                if (ok) {
-                    u.replaceChildren(...kids);
+                if (threw || ok) {
+                    u.replaceChildren(...snap);
                     u.removeAttribute(MARK);
                     u.classList.remove('rsi-has-scale');
                 }
@@ -545,7 +552,7 @@ export function scanCutScales(card) {
             continue;
         }
         const snap = run.map((x) => x.unit.textContent);
-        const kids = run.map((x) => Array.from(x.unit.childNodes));
+        const orig = run.map((x) => Array.from(x.unit.childNodes).map((k) => k.cloneNode(true))); // before any split
         let drawn = false;
         try {
             drawn = drawRun(run);
@@ -559,12 +566,18 @@ export function scanCutScales(card) {
             continue;
         }
         stat.declined++;
-        if (drawn) {
-            // text differed: put the original nodes back and the lines back where they were
-            const wrap = run[0].unit.parentElement;
-            run.forEach((x, i) => { x.unit.replaceChildren(...kids[i]); x.unit.classList.remove('rsi-rung'); x.unit.removeAttribute(MARK); wrap.before(x.unit); });
-            wrap.remove();
-        }
+        // put the original nodes back and the lines back where they were (also after a throw midway)
+        const prevEl = run[0].unit.previousElementSibling;
+        const wrap = run[0].unit.closest('.rsi-scale--run') ?? (prevEl?.classList.contains('rsi-scale--run') ? prevEl : null);
+        run.forEach((x, i) => {
+            if (wrap)
+                x.unit.replaceChildren(...orig[i]);
+            x.unit.classList.remove('rsi-rung');
+            x.unit.removeAttribute(MARK);
+            if (wrap)
+                wrap.before(x.unit);
+        });
+        wrap?.remove();
     }
     return stat;
 }
