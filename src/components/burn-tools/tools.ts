@@ -39,7 +39,7 @@ export function mountTbsa(container: HTMLElement, session = burnSession, onChang
     <div class="bk-row bk-seg" role="group" aria-label="Body surface"><button data-view="front">Front</button><button data-view="back">Back</button></div>
     <div class="bk-row bk-tools"><button data-action="paint">${icon('paint')}Paint</button><button data-action="erase">${icon('erase')}Erase</button><button data-action="undo">${icon('undo')}Undo</button></div>
     <div class="bk-brushbox"><div class="bk-cap" aria-hidden="true">Brush size</div><div class="bk-keys bk-brush" role="group" aria-label="Brush size"><button type="button" data-brush-key="6">Fine</button><button type="button" data-brush-key="12">Medium</button><button type="button" data-brush-key="24">Broad</button></div></div>
-    <label class="bk-sr">Brush size<select data-brush tabindex="-1" aria-hidden="true"><option value="6">Fine</option><option value="12" selected>Medium</option><option value="24">Broad</option></select></label>
+    <label class="bk-sr" aria-hidden="true">Brush size<select data-brush tabindex="-1" aria-hidden="true"><option value="6">Fine</option><option value="12" selected>Medium</option><option value="24">Broad</option></select></label>
     </div></div>
     <small>Paint partial- and full-thickness burns only. Superficial redness is excluded. Front and back are added together. The outlined regions are the exact calculation map.</small>
     <div class="bk-row"><button data-action="clear">Clear this side</button><button data-action="reset">Reset both sides</button></div>

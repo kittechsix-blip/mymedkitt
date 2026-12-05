@@ -8717,6 +8717,13 @@ body:has(.drug-plate) .app-header { display: none; }
   .main-content .bk-tool .bk-seg > button { font-size: 12px; padding: 2px 3px; }
   .bk-tool .bk-window output .bk-result { font-size: 28px; }
 .bk-tool .bk-fields > .bk-grid { gap: 8px; padding: 10px; }
+  /* the fluid-given field takes the full row so its digits clear the unit slot */
+  .bk-tool .bk-fields:has(> [data-parkland]:not([hidden])) > [data-volume-label] { grid-column: 1 / -1; }
+  /* brush keys keep a 44px target: a tighter deck and key gap give them the width */
+  .main-content:has(> .calculator-form > .bk-tool[data-docked]) { --mh: clamp(320px, calc(100svh - 372px), 400px); }
+  .bk-tool .bk-deck { gap: 6px; padding: 6px; }
+  .bk-tool .bk-brush { gap: 3px; }
+  .main-content .bk-tool .bk-brush button { font-size: 10.5px; padding: 0; }
 }
 
 /* Formula caption sits like a field label; the keys are the raised keys above */
