@@ -9739,6 +9739,71 @@ body:has(.drug-plate) .app-header { display: none; }
 /* superscript citations no longer stretch the line they sit on (tap area is unchanged: the app's ::after hit box) */
 .card-accordion__content[data-chapters] > p:not([data-step]) .cite-link { vertical-align: baseline; top: -0.5em; line-height: 0; margin-block: -22px; }  /* 44px floor kept; the box no longer inflates the line */
 
+/* ---------- Card typeset (j04): components/card-typeset.ts ---------- */
+/* marker characters: hidden, kept in the DOM (textContent unchanged) */
+.ts-sr { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- card bodies: the More Details bullets, heads and label lines, same recipe ---- */
+.decision-card__body[data-ts] > p.chap-li { position: relative; padding-left: 23px; margin: 0 0 9px; text-wrap: pretty; }
+.decision-card__body[data-ts] > p.chap-li > .chap-mk {
+  position: absolute; left: 4px; top: 11px; width: 8px; height: 8px; overflow: hidden;
+  font-size: 0; line-height: 0; color: transparent; border-radius: 2px;
+  background: linear-gradient(to bottom, var(--color-primary-light), var(--color-umber) 60%, #722A1C);
+  box-shadow: 0 1px 1px rgba(36,16,4,.3);
+}
+.decision-card__body[data-ts] > p.chap-h,
+.decision-card__body[data-ts] > p.chap-h2 {
+  margin: 18px 0 10px; padding: 0 0 6px; border-bottom: 1px solid #D9BFA8;
+  font-family: var(--font-sans); font-size: 16px; line-height: 22px; font-weight: 700;
+  color: var(--color-umber); text-wrap: balance;
+}
+.decision-card__body[data-ts] > p.chap-h:first-child { margin-top: 4px; }
+.decision-card__body[data-ts] > p.chap-h:has(+ p.chap-h2) { border-bottom: 0; padding-bottom: 0; margin-bottom: 4px; }
+.decision-card__body[data-ts] > p.chap-h2 { margin-top: 14px; }
+.decision-card__body[data-ts] > p.chap-h > strong,
+.decision-card__body[data-ts] > p.chap-h2 > strong { font-weight: 700; color: inherit; }
+.decision-card__body[data-ts] > p.chap-kv { margin: 16px 0 10px; padding-left: 12px; border-left: 3px solid #D9BFA8; }
+.decision-card__body[data-ts] > p.chap-kv > strong:first-child { font-family: var(--font-sans); font-size: 16px; color: var(--color-umber); }
+/* the umber recommendation slab: same square marker, in cream, on the slab */
+.result-recommendation[data-ts] > p.chap-li { position: relative; padding-left: 24px; margin: 0 0 8px; text-wrap: pretty; }
+.result-recommendation[data-ts] > p.chap-li > .chap-mk {
+  position: absolute; left: 3px; top: 11px; width: 8px; height: 8px; overflow: hidden;
+  font-size: 0; line-height: 0; color: transparent; border-radius: 2px;
+  background: var(--plate-cream, #FFE2C6); box-shadow: 0 1px 1px rgba(30,8,3,.45);
+}
+
+/* a bullet run keeps its rhythm: the paragraph after the last bullet gets a little air */
+.decision-card__body[data-ts] > p.chap-li + p:not(.chap-li) { margin-top: 14px; }
+.card-accordion__content > p.chap-li + p:not(.chap-li):not(.chap-h):not(.chap-h2):not(.ts-hr) { margin-top: 14px; }
+
+/* a head set by "#" in More Details wears the app's own chapter head (chap-h is already styled there); the
+   hairline and margins come from the app. */
+
+/* ---- --- / *** / ___ : a thin rule (the dashes stay in the DOM, hidden) ---- */
+:is(.decision-card__body, .card-accordion__content)[data-ts] > p.ts-hr {
+  position: relative; height: 0; margin: 20px 4px; padding: 0; border: 0; border-top: 1px solid #D9BFA8; font-size: 0; line-height: 0; overflow: visible;
+}
+:is(.decision-card__body, .card-accordion__content)[data-ts] > p.ts-hr + p.ts-hr { display: none; }
+
+/* ---- > callout: a paper plate with a 5px edge. Brand umber; amber/red only where the line itself carries a warning (same tokens as the safety plates) ---- */
+:is(.decision-card__body, .card-accordion__content)[data-ts] > p.ts-q {
+  --q-main: var(--color-umber); --q-wash: #FBF3EC; --q-line: rgba(138,51,36,.3);
+  margin: 6px 0 12px; padding: 7px 10px 7px 12px; text-wrap: pretty;
+  border: 1px solid var(--q-line); border-left: 4px solid var(--q-main); border-radius: 2px 6px 6px 2px;
+  background: var(--q-wash);
+  box-shadow: 0 1px 0 rgba(255,255,255,.7) inset;
+}
+:is(.decision-card__body, .card-accordion__content)[data-ts] > p.ts-q--warn { --q-main: #E67E00; --q-wash: #FFF7E6; --q-line: rgba(230,126,0,.55); }
+:is(.decision-card__body, .card-accordion__content)[data-ts] > p.ts-q--crit { --q-main: #B22222; --q-wash: #FFF4F3; --q-line: rgba(178,34,34,.45); }
+/* consecutive ">" lines of one tone read as one plate (classes set in card-typeset.ts) */
+:is(.decision-card__body, .card-accordion__content)[data-ts] > p.ts-q--more { margin-bottom: 0 !important; border-bottom-width: 0; border-radius: 2px 6px 0 0; }
+:is(.decision-card__body, .card-accordion__content)[data-ts] > p.ts-q--next { margin-top: 0 !important; border-top-width: 0; box-shadow: none; border-radius: 0 0 6px 2px; padding-top: 5px; }
+:is(.decision-card__body, .card-accordion__content)[data-ts] > p.ts-q--next.ts-q--more { border-radius: 0; }
+
+/* ---- *italic* and ~~strike~~ ---- */
+em[data-ts-kind="italic"] { font-style: italic; }
+del[data-ts-kind="strike"] { text-decoration: line-through; text-decoration-thickness: 1px; text-decoration-color: rgba(30,12,4,.6); color: inherit; }
+
 /* ---------- category boxes: milled umber frame, never nested ---------- */
 .decision-card__options {
   --b: 6px;
