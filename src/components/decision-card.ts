@@ -5,6 +5,7 @@
 import { renderBodyText, showImageLightbox } from './text-renderer.js';
 import { setAnswerLines } from './answer-lines.js';
 import { markChapters } from './detail-chapters.js';
+import { typesetBlock, typesetInline } from './card-typeset.js';
 import { isDoseCalcOptedOut } from '../data/dose-calc-optout.js';
 import { renderInlineCitations } from './reference-table.js';
 import { create3DButton } from './button-3d.js';
@@ -148,6 +149,7 @@ function renderAnsweredCard(card: HTMLElement, node: DecisionNode, opts: CardOpt
     const body = document.createElement('div');
     body.className = 'decision-card__body';
     renderBodyText(body, node.body, { noDoseCalc: isDoseCalcOptedOut(node.id) });
+    typesetBlock(body);
     expandedContent.appendChild(body);
   }
 
@@ -321,6 +323,7 @@ function renderActiveInput(card: HTMLElement, node: DecisionNode, opts: CardOpti
     const body = document.createElement('div');
     body.className = 'decision-card__body';
     renderBodyText(body, node.body, { noDoseCalc: isDoseCalcOptedOut(node.id) });
+    typesetBlock(body);
     card.appendChild(body);
   }
 
@@ -471,6 +474,7 @@ function renderActiveResult(card: HTMLElement, node: DecisionNode, opts: CardOpt
     renderBodyText(body, node.body, { noDoseCalc: isDoseCalcOptedOut(node.id) });
     markResultBody(body);
     card.appendChild(body);
+    typesetBlock(body); // after append: it reads .decision-card--result from the card
   }
 
   // Recommendation
@@ -482,6 +486,7 @@ function renderActiveResult(card: HTMLElement, node: DecisionNode, opts: CardOpt
     recLabel.textContent = 'Recommendation';
     rec.appendChild(recLabel);
     renderBodyText(rec, node.recommendation, { noDoseCalc: isDoseCalcOptedOut(node.id) });
+    typesetBlock(rec);
     card.appendChild(rec);
   }
 
@@ -588,6 +593,7 @@ function renderMainPoint(container: HTMLElement, node: DecisionNode): void {
     summaryEl.textContent = node.summary;
     markAnswerLine(summaryEl);
     setAnswerLines(summaryEl, { noDoseCalc: isDoseCalcOptedOut(node.id) });
+    typesetInline(summaryEl);
     container.appendChild(summaryEl);
     container.classList.add('decision-card--answer-first');
   } else if (node.body) {
@@ -598,6 +604,7 @@ function renderMainPoint(container: HTMLElement, node: DecisionNode): void {
     markAnswerLine(body);
     setAnswerLines(body, { noDoseCalc: isDoseCalcOptedOut(node.id) });
     container.appendChild(body);
+    typesetBlock(body); // after append: it reads .decision-card--result from the card
     container.classList.add('decision-card--answer-first');
   }
 }
@@ -624,6 +631,7 @@ function buildMoreDetails(node: DecisionNode): HTMLElement | null {
     pearlBox.textContent = node.pearls;
     content.appendChild(pearlBox);
   }
+  typesetBlock(content);
 
   details.appendChild(content);
   return details;
@@ -829,6 +837,7 @@ function renderTreatment(container: HTMLElement, treatment: TreatmentRegimen): v
     const monBody = document.createElement('div');
     monBody.className = 'treatment-monitoring';
     renderBodyText(monBody, treatment.monitoring);
+    typesetInline(monBody);
     monDetails.appendChild(monBody);
     section.appendChild(monDetails);
   }
@@ -886,6 +895,7 @@ function renderDrugCard(drug: DrugRegimen): HTMLElement {
     const notes = document.createElement('div');
     notes.className = 'drug-regimen-notes';
     renderBodyText(notes, drug.notes);
+    typesetInline(notes);
     card.appendChild(notes);
   }
 
