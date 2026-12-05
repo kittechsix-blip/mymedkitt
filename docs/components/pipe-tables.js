@@ -183,12 +183,18 @@ const widths = new WeakMap();
 let ro = null;
 function watch(wrap) {
     if (!ro && typeof ResizeObserver !== 'undefined') {
+        // layout() changes --bleed, which resizes the observed plate; running it inside the callback would raise
+        // "ResizeObserver loop completed" on window (logged as a JS error), so re-lay out on the next frame instead.
+        const pending = new Set();
         ro = new ResizeObserver((es) => es.forEach((e) => {
             const w = e.contentRect.width;
-            if (w && widths.get(e.target) !== w) {
-                widths.set(e.target, w);
-                layout(e.target);
-            }
+            const el = e.target;
+            if (!w || widths.get(el) === w || pending.has(el))
+                return;
+            widths.set(el, w);
+            pending.add(el);
+            requestAnimationFrame(() => { pending.delete(el); if (el.isConnected)
+                layout(el); });
         }));
     }
     ro?.observe(wrap);

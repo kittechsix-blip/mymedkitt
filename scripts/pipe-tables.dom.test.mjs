@@ -143,3 +143,15 @@ test('a card rendered before it is attached (as decision cards are) still gets i
   assert.deepEqual(await rows(page), DKA_ROWS);
   await ctx.close();
 });
+
+test('a plate that bleeds into wide padding raises no window error (no ResizeObserver loop)', async () => {
+  const { ctx, page } = await open(390);
+  await page.evaluate(() => { window.__winErrs = []; window.addEventListener('error', (e) => window.__winErrs.push(String(e.message))); document.getElementById('host').style.padding = '0 60px'; });
+  await render(page, DKA);
+  await page.waitForFunction(() => document.querySelector('.pipe-table')?.dataset.mode);
+  await page.waitForTimeout(400);
+  const r = await page.evaluate(() => ({ bleed: parseFloat(document.querySelector('.pipe-table').style.getPropertyValue('--bleed')), errs: window.__winErrs }));
+  assert.ok(r.bleed > 0, `expected a bleed, got ${r.bleed}`);
+  assert.deepEqual(r.errs, []);
+  await ctx.close();
+});
