@@ -31,7 +31,7 @@ import { buildSectionRail } from '../services/section-rail.js';
 import { LANDING_GAP_PX, LANDING_OPEN_SELECTOR, landingScrollTop } from '../services/search-landing.js';
 import {
   getSlot, createSlot, closeSlot, releaseSlot, findOtherFor, findLegacy, clearLegacy, listOpen, isEmptySlot, isClosed, rebaseStart,
-  colourName, colourHex, formatAge, positionSig, OPEN_FROM_HOME_KEY, OPEN_CAP_MESSAGE_KEY,
+  colourName, colourHex, slotInk, formatAge, positionSig, OPEN_FROM_HOME_KEY, OPEN_CAP_MESSAGE_KEY,
 } from '../services/open-consults.js';
 import {
   beginConsultHistory,
@@ -629,6 +629,8 @@ function renderOpenBar(container: HTMLElement): void {
 
   const bar = document.createElement('div');
   bar.className = 'open-consult-bar';
+  bar.style.setProperty('--slot-tag', colourHex(slot));
+  bar.style.setProperty('--slot-ink', slotInk(colourHex(slot)));
   const chip = document.createElement('span');
   chip.className = 'open-consult-chip';
   chip.style.background = colourHex(slot);
@@ -673,6 +675,10 @@ function renderOpenBar(container: HTMLElement): void {
   if (other) {
     const note = document.createElement('div');
     note.className = 'open-consult-note open-consult-note--other';
+    const swatch = document.createElement('span');
+    swatch.className = 'open-consult-swatch';
+    swatch.setAttribute('aria-hidden', 'true');
+    swatch.style.background = colourHex(other);
     const msg = document.createElement('span');
     msg.textContent = `Another ${getConsultTitle(currentTreeId) || other.title} consult is open: ${colourName(other)}` +
       (other.waitingOn ? `, waiting on: ${other.waitingOn}.` : '.');
@@ -693,7 +699,7 @@ function renderOpenBar(container: HTMLElement): void {
         controller.getEngine().bindSlot(emptyId);
       }
     });
-    note.append(msg, go);
+    note.append(swatch, msg, go);
     container.appendChild(note);
   }
 }

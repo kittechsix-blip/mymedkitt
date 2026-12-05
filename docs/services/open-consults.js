@@ -30,6 +30,15 @@ export function colourName(slot) {
 export function colourHex(slot) {
     return (SLOT_COLOURS[slot.colour] ?? SLOT_COLOURS[0]).hex;
 }
+/** UI only: the ink for text on a slot colour, white or near-black, whichever has more WCAG contrast. A bad hex gets white. */
+export function slotInk(hex) {
+    const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex || '');
+    if (!m)
+        return '#FFFFFF';
+    const lin = (h) => { const v = parseInt(h, 16) / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+    const L = 0.2126 * lin(m[1]) + 0.7152 * lin(m[2]) + 0.0722 * lin(m[3]);
+    return 1.05 / (L + 0.05) >= (L + 0.05) / 0.053 ? '#FFFFFF' : '#1E0803';
+}
 /** A slot is empty when it has no history, no answers and is still on the node it started at (a jump makes it non-empty). */
 export function isEmptySlot(slot) {
     return (slot.session.history.length === 0 &&

@@ -6066,6 +6066,71 @@ body.critical-actions-open {
   color: var(--color-text-primary);
 }
 
+/* In-consult open-consult strip (RSI batch-07 g02): one slim instrument under the header plate.
+   Row 1: the consult's own colour as a tag holding the sentence, "Close this consult" as a raised key.
+   Row 2 (same consult open twice): the notice, a small swatch of the other consult's colour, "Go to it" as a raised key.
+   --slot-tag / --slot-ink are set inline by renderOpenBar. Scoped to the in-consult bar and note, so Home and the resume note are untouched. */
+.open-consult-bar, .open-consult-note--other {
+  margin: 0; padding: 1px 10px 1px 12px; min-height: 46px; border-radius: 0;
+  justify-content: space-between;
+  background: #EDDFCF; color: var(--color-text-primary);
+  font: 13px/1.35 var(--font-sans);
+}
+.open-consult-bar {
+  position: relative; z-index: 2; margin-top: -1px;
+  border: 0; border-bottom: 1px solid #C9AE92;
+  box-shadow: inset 0 7px 8px -6px rgba(36,16,4,.34), inset 0 -1px 0 rgba(255,255,255,.6);
+}
+.open-consult-bar:has(+ .open-consult-note--other) { border-bottom-color: #D9C4AC; }
+.open-consult-note--other {
+  border: 0; border-bottom: 1px solid #C9AE92; padding-top: 2px; padding-bottom: 2px; min-height: 48px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 6px 8px -8px rgba(36,16,4,.5);
+}
+/* the dot is part of the tag in the open bar */
+.open-consult-bar:not(.open-consult-bar--closed) .open-consult-chip { display: none; }
+.open-consult-bar:not(.open-consult-bar--closed) .open-consult-bar__text {
+  flex: 0 1 auto; min-width: 0; padding: 5px 10px; border-radius: 6px;
+  background: var(--slot-tag, #475569); color: var(--slot-ink, #FFFFFF);
+  font-weight: 700; font-size: 13px; line-height: 1.25; text-wrap: balance;
+  border: 1px solid rgba(30,8,3,.45);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), inset 0 -1px 0 rgba(30,8,3,.25), 0 1px 0 rgba(255,255,255,.55);
+}
+.open-consult-bar--closed .open-consult-bar__text { flex: 1 1 auto; font-weight: 600; }
+.open-consult-bar .open-consult-bar__actions { flex: 0 0 auto; flex-wrap: nowrap; gap: 8px; }
+/* with the "for good?" question the keys drop under the tag */
+.open-consult-bar:has(.open-consult-btn--confirm) { flex-wrap: wrap; padding-top: 6px; padding-bottom: 6px; }
+.open-consult-bar:has(.open-consult-btn--confirm) .open-consult-bar__text { flex: 1 1 100%; }
+.open-consult-bar:has(.open-consult-btn--confirm) .open-consult-bar__actions { flex: 1 1 100%; justify-content: flex-start; }
+
+/* the keys: raised ivory, milled edge, a press */
+.open-consult-bar .open-consult-btn, .open-consult-note--other .open-consult-btn {
+  min-height: 44px; padding: 0 14px; white-space: nowrap; flex: 0 0 auto;
+  font: 600 13px/1.1 var(--font-sans); color: var(--color-primary-dark);
+  background: linear-gradient(to bottom, #FFFFFF 0%, #FBF5EC 100%);
+  border: 1px solid #D5BFA5; border-bottom-color: #A98B6D; border-radius: 6px;
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 1px 0 rgba(255,255,255,.55), 0 3px 4px -2px rgba(36,16,4,.4);
+  transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
+  touch-action: manipulation;
+}
+.open-consult-bar .open-consult-btn:active, .open-consult-note--other .open-consult-btn:active {
+  transform: translateY(1px) scale(.97); background: linear-gradient(to bottom, #F3E8DA, #FBF5EC);
+  box-shadow: inset 0 1px 3px rgba(36,16,4,.28), 0 1px 1px rgba(36,16,4,.2);
+}
+.open-consult-bar .open-consult-btn:focus-visible, .open-consult-note--other .open-consult-btn:focus-visible { outline: 3px solid var(--color-umber, #8A3324); outline-offset: 2px; }
+.open-consult-bar .open-consult-btn--confirm {
+  color: #FFFFFF; text-shadow: 0 1px 1px rgba(30,8,3,.35);
+  background: linear-gradient(to bottom, #9C4430 0%, #8A3324 55%, #722A1C 100%);
+  border-color: #6E271A; border-bottom-color: #43150C;
+  box-shadow: inset 0 1px 0 rgba(255,233,210,.4), inset 0 -1px 0 rgba(30,8,3,.45), 0 3px 4px -2px rgba(36,16,4,.5);
+}
+/* second row: a swatch of the other consult's colour, then the app's sentence whole */
+.open-consult-note--other > span:not(.open-consult-swatch) { flex: 1 1 auto; min-width: 0; font-size: 13px; line-height: 1.35; }
+.open-consult-swatch { flex: 0 0 auto; width: 14px; height: 14px; border-radius: 4px; border: 1px solid rgba(30,8,3,.5); box-shadow: inset 0 1px 0 rgba(255,255,255,.35); }
+@media (prefers-reduced-motion: reduce) {
+  .open-consult-bar .open-consult-btn, .open-consult-note--other .open-consult-btn { transition: none; }
+  .open-consult-bar .open-consult-btn:active, .open-consult-note--other .open-consult-btn:active { transform: none; }
+}
+
 .open-consult-note--resume {
   margin: 0 0 12px;
   display: block;
@@ -6409,6 +6474,8 @@ body.critical-actions-open {
      (~1434px at 1440px viewport), producing uncomfortably long line
      lengths for clinical text. (Flow Rider 2026-05-29) */
   .consult-flow-header,
+  .open-consult-bar,
+  .open-consult-note--other,
   .consult-search,
   .card-stack-container {
     max-width: 820px;
