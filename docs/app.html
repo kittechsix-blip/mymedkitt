@@ -99,143 +99,159 @@
       background: #ee5a5a;
     }
 
-    /* Legal Disclaimer Splash Screen */
+    /* Legal Disclaimer Splash Screen: Framed brand (umber plate, paper sheet in a milled frame, raised keys) */
     .legal-splash-overlay {
       position: fixed;
       top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(15, 15, 26, 0.98);
+      background: #FAF4EB;
       z-index: 10002;
       display: flex;
-      align-items: center;
+      align-items: stretch;
       justify-content: center;
-      padding: calc(12px + env(safe-area-inset-top, 0px)) 12px calc(12px + env(safe-area-inset-bottom, 0px));
-      backdrop-filter: blur(10px);
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       box-sizing: border-box;
-      min-height: 100vh;
-      min-height: 100dvh;
       overscroll-behavior: contain;
     }
     .legal-splash-overlay.legal-splash-hidden { display: none !important; }
     .legal-splash-modal {
-      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-      border: 2px solid #ff6b6b;
-      border-radius: 16px;
       max-width: 600px;
       width: 100%;
-      height: calc(100vh - 24px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
-      height: calc(100dvh - 24px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
-      max-height: 760px;
-      min-height: 0;
-      overflow: hidden;
+      min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       box-sizing: border-box;
-      padding: 24px 24px calc(16px + env(safe-area-inset-bottom, 0px));
-      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 107, 107, 0.3);
+      padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
     }
     .legal-splash-header,
-    .legal-splash-content,
     .legal-splash-actions,
     .legal-splash-footer { flex-shrink: 0; }
-    .legal-splash-header { text-align: center; margin-bottom: 24px; }
+
+    /* the raised umber plate: mark, badge, title, subtitle */
+    .legal-splash-header {
+      display: grid; grid-template-columns: 60px minmax(0, 1fr); column-gap: 14px; row-gap: 2px; align-items: center;
+      padding: calc(16px + env(safe-area-inset-top, 0px)) 16px 16px; color: #FFFFFF;
+      background:
+        linear-gradient(to bottom, rgba(255,233,210,.18), rgba(255,233,210,0) 60%),
+        linear-gradient(to bottom, #9C4430 0%, #8A3324 55%, #6E271A 100%);
+      box-shadow: inset 0 1px 0 rgba(255,233,210,.45), inset 0 -1px 0 rgba(30,8,3,.7), 0 10px 20px -10px rgba(36,16,4,.6);
+    }
     .legal-splash-icon {
-      width: 64px; height: 64px; margin: 0 auto 16px;
-      background: rgba(255, 107, 107, 0.1); border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
+      grid-row: 1 / span 2; width: 60px; height: 60px; border-radius: 8px; overflow: hidden; background: #1E0D04;
+      box-shadow: 0 0 0 2px #C98B57, 0 0 0 3px #1E0D04, 0 3px 6px rgba(30,8,3,.5);
     }
-    .legal-splash-icon svg { width: 32px; height: 32px; color: #ff6b6b; }
-    .legal-splash-title { font-size: 24px; font-weight: 700; color: #ff6b6b; margin: 0 0 8px; }
-    .legal-splash-subtitle { font-size: 14px; color: #a0a0b0; margin: 0; }
+    .legal-splash-icon img { display: block; width: 100%; height: 100%; object-fit: cover; }
     .fda-warning-badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(255, 107, 107, 0.15); color: #ff6b6b;
-      padding: 6px 12px; border-radius: 20px;
-      font-size: 11px; font-weight: 600; text-transform: uppercase;
-      letter-spacing: 0.5px; margin-bottom: 16px;
+      justify-self: start; align-self: end; padding: 4px 10px; border-radius: 4px;
+      font-size: 13px; font-weight: 600; letter-spacing: 0.01em; color: #FFE9D2;
+      background: rgba(30,8,3,.32); box-shadow: inset 0 1px 2px rgba(30,8,3,.5), 0 1px 0 rgba(255,233,210,.25);
     }
-    .legal-splash-content {
-      background: rgba(0, 0, 0, 0.3); border-radius: 12px;
-      padding: 20px; margin-bottom: 16px;
-      flex: 0 0 auto;
-      min-height: 0;
-      max-height: 132px;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
+    .legal-splash-title {
+      align-self: start; margin: 0; font-family: var(--font-serif); font-weight: 500; font-size: 27px; line-height: 1.1;
+      letter-spacing: -0.005em; color: #FFFFFF;
     }
-    .legal-splash-content h3 { color: #fff; font-size: 14px; font-weight: 600; margin: 0 0 12px; text-transform: uppercase; letter-spacing: 0.5px; }
-    .legal-splash-content p { color: #c0c0d0; font-size: 13px; line-height: 1.6; margin: 0 0 12px; }
-    .legal-checkbox-list {
-      list-style: none;
-      padding: 0;
-      margin: 0 0 16px;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      overscroll-behavior: contain;
-      flex: 1 1 0;
-      min-height: 0;
-      padding-right: 2px;
+    .legal-splash-subtitle {
+      grid-column: 1 / -1; margin: 12px 0 0; font-family: var(--font-sans); font-size: 15px; line-height: 1.4; color: #FFE9D2;
     }
+
+    /* the paper sheet in a milled umber frame: the one scrolling area */
+    .legal-splash-sheet {
+      flex: 1 1 0; min-height: 120px; margin: 16px 14px 12px; padding: 14px 14px 4px;
+      overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+      border-style: solid; border-width: 5px; border-color: #C98B57 #6A3618 #43210D #9A5A2E; border-radius: 4px;
+      background-color: #FFFFFF;
+      background-image:
+        linear-gradient(#FFFFFF 30%, rgba(255,255,255,0)), linear-gradient(rgba(255,255,255,0), #FFFFFF 70%),
+        radial-gradient(farthest-side at 50% 0, rgba(36,16,4,.32), rgba(36,16,4,0)),
+        radial-gradient(farthest-side at 50% 100%, rgba(36,16,4,.32), rgba(36,16,4,0));
+      background-repeat: no-repeat; background-position: center top, center bottom, center top, center bottom;
+      background-size: 100% 36px, 100% 36px, 100% 12px, 100% 12px;
+      background-attachment: local, local, scroll, scroll;
+      box-shadow: 0 0 0 1px #1E0D04, inset 0 0 0 1px rgba(255,226,198,.6), 0 10px 20px -10px rgba(36,16,4,.55), 0 2px 5px rgba(36,16,4,.16);
+      scrollbar-width: auto; scrollbar-color: #8A3324 #F1E4D3;
+    }
+    .legal-splash-sheet::-webkit-scrollbar { width: 10px; }
+    .legal-splash-sheet::-webkit-scrollbar-track { background: #F1E4D3; }
+    .legal-splash-sheet::-webkit-scrollbar-thumb { background: #8A3324; border-radius: 5px; border: 2px solid #F1E4D3; }
+    .legal-splash-content { padding: 0 0 12px; }
+    .legal-splash-content:focus-visible { outline: 3px solid #8A3324; outline-offset: 2px; }
+    .legal-splash-content h3 { margin: 0 0 8px; font-family: var(--font-serif); font-weight: 500; font-size: 22px; line-height: 1.15; color: #8A3324; }
+    .legal-splash-content p { margin: 0; font-family: var(--font-serif); font-size: 18px; line-height: 1.45; color: #141414; }
+    .legal-checkbox-list { list-style: none; padding: 0; margin: 0; }
     .legal-checkbox-item {
-      display: flex; align-items: flex-start; gap: 12px; padding: 16px;
-      background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 8px; margin-bottom: 12px; cursor: pointer; transition: all 0.2s ease;
+      display: flex; align-items: flex-start; gap: 14px; margin: 0; padding: 14px 6px; min-height: 64px;
+      border-top: 1px solid #E7D6C4; cursor: pointer; transition: background-color 120ms ease;
     }
-    .legal-checkbox-item:hover { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.2); }
-    .legal-checkbox-item.checked { background: rgba(76, 175, 80, 0.1); border-color: rgba(76, 175, 80, 0.3); }
-    .legal-checkbox-item input[type="checkbox"] { width: 24px; height: 24px; margin: 0; flex-shrink: 0; cursor: pointer; accent-color: #4caf50; }
-    .legal-checkbox-text { font-size: 13px; color: #e0e0f0; line-height: 1.5; }
-    .legal-checkbox-text strong { color: #fff; display: block; margin-bottom: 4px; }
-    .legal-splash-actions { display: flex; flex-direction: column; gap: 12px; }
+    .legal-checkbox-item:hover { background: #FBF5EC; }
+    .legal-checkbox-item.checked { background: #F0FFF0; }
+    .legal-checkbox-item:focus-within { outline: 3px solid #8A3324; outline-offset: -3px; }
+    .legal-checkbox-item input[type="checkbox"] { width: 28px; height: 28px; margin: 2px 0 0; flex-shrink: 0; cursor: pointer; accent-color: #228B22; }
+    .legal-checkbox-text { font-family: var(--font-serif); font-size: 17px; line-height: 1.4; color: #141414; }
+    .legal-checkbox-text strong { display: block; margin-bottom: 3px; font-family: var(--font-sans); font-size: 16px; font-weight: 700; color: #141414; }
+
+    /* keys */
+    .legal-splash-actions { display: flex; flex-direction: column; gap: 10px; padding: 0 14px; }
     .legal-splash-btn {
-      width: 100%; padding: 16px 24px; border: none; border-radius: 8px;
-      font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.2s ease; font-family: inherit;
+      width: 100%; min-height: 48px; padding: 12px 16px; border-radius: 4px; cursor: pointer;
+      font-family: var(--font-sans); font-size: 16px; font-weight: 600; line-height: 1.25;
+      -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+      transition: transform 120ms cubic-bezier(.23,1,.32,1), box-shadow 120ms cubic-bezier(.23,1,.32,1);
     }
-    .legal-splash-btn-primary { background: linear-gradient(135deg, #4caf50 0%, #45a049 100%); color: #fff; }
-    .legal-splash-btn-primary:hover:not(:disabled) { background: linear-gradient(135deg, #45a049 0%, #3d8b40 100%); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3); }
-    .legal-splash-btn-primary:disabled { background: #3a3a4a; color: #6a6a7a; cursor: not-allowed; }
-    .legal-splash-btn-secondary { background: transparent; color: #a0a0b0; border: 1px solid rgba(255, 255, 255, 0.2); }
-    .legal-splash-btn-secondary:hover { background: rgba(255, 255, 255, 0.05); color: #fff; }
+    .legal-splash-btn:focus-visible { outline: 3px solid #8A3324; outline-offset: 3px; }
+    /* Check All: a raised paper key in a milled frame */
     .legal-splash-btn-check-all {
-      background: transparent; color: #a0a0b0; border: 1px dashed rgba(255, 255, 255, 0.2);
-      padding: 10px 20px; border-radius: 6px; font-size: 13px; font-weight: 500;
-      cursor: pointer; transition: all 0.2s ease; width: 100%; font-family: inherit; margin-bottom: 4px;
+      color: #141414; background: #FFFFFF; border-style: solid; border-width: 4px;
+      border-color: #C98B57 #6A3618 #43210D #9A5A2E;
+      box-shadow: 0 0 0 1px #1E0D04, inset 0 0 0 1px rgba(255,226,198,.6), inset 0 3px 8px -3px rgba(36,16,4,.3), 0 6px 12px -6px rgba(36,16,4,.55);
     }
-    .legal-splash-btn-check-all:hover { background: rgba(255, 255, 255, 0.05); color: #fff; border-color: rgba(255, 255, 255, 0.3); }
-    .legal-splash-footer { text-align: center; margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
-    .legal-splash-footer p { font-size: 11px; color: #707080; margin: 0; }
-    @media (max-height: 720px) {
-      .legal-splash-header { margin-bottom: 12px; }
-      .legal-splash-icon { width: 48px; height: 48px; margin-bottom: 10px; }
-      .legal-splash-icon svg { width: 26px; height: 26px; }
-      .legal-splash-title { font-size: 20px; }
-      .fda-warning-badge { margin-bottom: 10px; }
-      .legal-splash-content { padding: 14px; margin-bottom: 12px; }
-      .legal-checkbox-item { padding: 12px; margin-bottom: 8px; }
-      .legal-splash-footer { margin-top: 10px; padding-top: 10px; }
+    .legal-splash-btn-check-all:hover { background: #FBF5EC; }
+    .legal-splash-btn-check-all:active { transform: translateY(1px) scale(.985); background: #F3EBE2; }
+    /* Acknowledge: the large raised umber key, same jewel as the RAPID key */
+    .legal-splash-btn-primary {
+      min-height: 68px; margin-bottom: 6px; border: 2px solid; border-color: #C98B57 #6A3618 #43210D #9A5A2E; border-radius: 8px;
+      color: #FFFFFF; font-size: 18px; font-weight: 700; text-shadow: 0 1px 0 rgba(255,233,210,.25), 0 2px 2px rgba(30,8,3,.6);
+      background:
+        radial-gradient(120% 90% at 50% -20%, rgba(255,233,210,.55) 0%, rgba(255,233,210,0) 55%),
+        linear-gradient(to bottom, #B4553B 0%, #9C4430 28%, #8A3324 56%, #6E271A 100%);
+      box-shadow: inset 0 0 0 1px rgba(255,233,210,.55), inset 0 2px 0 rgba(255,244,232,.55), inset 0 -4px 6px -2px rgba(30,8,3,.55),
+        0 0 0 1px #1E0D04, 0 1px 0 1px #5E2418, 0 2px 0 1px #5E2418, 0 3px 0 1px #47190F, 0 4px 0 1px #47190F, 0 5px 0 1px #2F1009, 0 6px 0 1px #1E0D04,
+        0 10px 12px -2px rgba(36,16,4,.5), 0 18px 26px -10px rgba(36,16,4,.6);
     }
+    .legal-splash-btn-primary:hover:not(:disabled) {
+      background:
+        radial-gradient(120% 90% at 50% -20%, rgba(255,233,210,.7) 0%, rgba(255,233,210,0) 55%),
+        linear-gradient(to bottom, #BC5C41 0%, #A44934 28%, #8F3626 56%, #732A1C 100%);
+    }
+    .legal-splash-btn-primary:active:not(:disabled) {
+      transform: translateY(5px);
+      box-shadow: inset 0 0 0 1px rgba(255,233,210,.45), inset 0 3px 6px rgba(30,8,3,.55), 0 0 0 1px #1E0D04, 0 1px 0 1px #1E0D04, 0 2px 4px rgba(36,16,4,.45);
+    }
+    /* not yet available: a flat tan key, words still at full legibility */
+    .legal-splash-btn-primary:disabled {
+      margin-bottom: 0; color: #39434B; text-shadow: none; background: #E9DCCB; border-color: #CDB9A2; cursor: not-allowed;
+      box-shadow: inset 0 2px 4px rgba(36,16,4,.18);
+    }
+    /* Exit: a quiet flat key */
+    .legal-splash-btn-secondary { color: #39434B; background: #FFFFFF; border: 1px solid #CDB9A2; box-shadow: 0 1px 2px rgba(36,16,4,.12); }
+    .legal-splash-btn-secondary:hover { background: #F3EBE2; color: #141414; }
+    .legal-splash-btn-secondary:active { transform: translateY(1px) scale(.985); background: #F3EBE2; }
+
+    .legal-splash-footer { text-align: center; margin: 10px 14px 0; padding: 10px 0 0; border-top: 1px solid #E7D6C4; }
+    .legal-splash-footer p { font-size: 12px; line-height: 1.4; color: #5E6A74; margin: 0; }
+    /* short screens: tighten the plate, drop the footer, keep the sheet usable */
     @media (max-height: 620px) {
-      .legal-splash-header { margin-bottom: 8px; }
-      .legal-splash-icon { display: none; }
-      .legal-splash-title { font-size: 18px; }
-      .legal-splash-subtitle { font-size: 12px; }
-      .fda-warning-badge { margin-bottom: 8px; }
-      .legal-splash-content { padding: 10px; margin-bottom: 8px; max-height: 76px; }
-      .legal-splash-actions { gap: 8px; }
-      .legal-splash-btn { padding: 12px 16px; }
+      .legal-splash-header { padding-bottom: 10px; }
+      .legal-splash-title { font-size: 22px; }
+      .legal-splash-subtitle { margin-top: 8px; font-size: 14px; }
+      .legal-splash-sheet { margin: 10px 14px 10px; }
       .legal-splash-footer { display: none; }
     }
-    @media (max-width: 430px) {
-      .legal-splash-overlay {
-        padding: calc(8px + env(safe-area-inset-top, 0px)) 8px calc(8px + env(safe-area-inset-bottom, 0px));
-      }
-      .legal-splash-modal {
-        border-radius: 12px;
-        padding: 18px 14px calc(12px + env(safe-area-inset-bottom, 0px));
-      }
-      .legal-splash-btn { padding: 14px 16px; }
+    /* landscape phone: the keys sit below the fold, so a drag on the sheet must chain to the page */
+    @media (max-height: 430px) {
+      .legal-splash-sheet { overscroll-behavior: auto; }
     }
+    @media (prefers-reduced-motion: reduce) { .legal-splash-btn, .legal-checkbox-item { transition: none; } }
   </style>
 </head>
 <body>
@@ -244,15 +260,14 @@
     <div class="legal-splash-modal">
       <div class="legal-splash-header">
         <div class="legal-splash-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="32" height="32">
-            <path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
-          </svg>
+          <img src="assets/app-icon-192.png" alt="" aria-hidden="true" width="60" height="60">
         </div>
         <span class="fda-warning-badge">Not FDA Cleared</span>
         <h1 class="legal-splash-title">Important Legal Notice</h1>
         <p class="legal-splash-subtitle">Please read and acknowledge before using MedKitt</p>
       </div>
-      <div class="legal-splash-content">
+      <div class="legal-splash-sheet">
+      <div class="legal-splash-content" tabindex="0">
         <h3>Required Acknowledgments</h3>
         <p>MedKitt is a clinical decision support tool designed to assist licensed healthcare professionals. By proceeding, you acknowledge and agree to the following:</p>
       </div>
@@ -286,6 +301,7 @@
           </span>
         </li>
       </ul>
+      </div>
       <div class="legal-splash-actions">
         <button id="splash-check-all" class="legal-splash-btn legal-splash-btn-check-all">Check All</button>
         <button id="splash-acknowledge" class="legal-splash-btn legal-splash-btn-primary" disabled>I Acknowledge and Agree — Enter MedKitt</button>
