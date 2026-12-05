@@ -403,7 +403,7 @@ export const HOP_KILLERS_NODES: DecisionNode[] = [
     calculatorLinks: [
       { id: 'hop-rv-failure-intubation', label: 'RV Failure Intubation Guide' },
     ],
-    summary: 'Low PEEP (≤5), low Vt, avoid breath-stacking — permissive hypercapnia acceptable',
+    summary: 'Low PEEP (5-8), Vt 6-8 mL/kg, Pplat <30, avoid breath-stacking. Avoid hypercarbia and hypoxia: both raise PVR',
     safetyLevel: 'critical',
   },
 
