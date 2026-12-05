@@ -1,6 +1,7 @@
 import { FIRST_TRIMESTER_LOSS_ASSESSMENT_CALCULATOR } from '../data/first-trimester-loss-assessment.js';
 import { RENAL_COLIC_DISPOSITION_CALCULATOR } from '../data/renal-colic-disposition.js';
 import { BELL_PALSY_PROGNOSIS_CALCULATOR } from '../data/bell-palsy-prognosis.js';
+import { buildScaleModel, appendScoreScale } from './score-scale.js';
 import { HEARING_FORK_CALCULATOR } from './hearing-fork.js';
 import { HG_PLAN_BUILDER_CALCULATOR, HG_BASAL_START_CALCULATOR, HG_BASAL_TITRATE_CALCULATOR, HG_MEAL_CORRECTION_CALCULATOR } from './hyperglycemia-calculators.js';
 import { IO_ANATOMY_TOOL } from './io-anatomy.js';
@@ -45920,6 +45921,7 @@ export function renderCalculator(container, calculatorId) {
     const isFastStrokeCalculator = calculatorId === 'nihss' || calculatorId === 'stroke-syndrome-calculator' || calculatorId === 'extubation-readiness-checklist';
     container.classList.toggle('calculator-container--nihss', isFastStrokeCalculator);
     container.classList.toggle('calculator-container--obsidian', !calc.customRender && !isFastStrokeCalculator);
+    container.classList.toggle('calculator-container--scale', scaleModelOf(calc) !== null);
     // Add custom scroll indicator for TBSA calculators (iOS hides native scrollbar)
     if (calculatorId.startsWith('tbsa')) {
         addScrollIndicator(container);
@@ -46305,6 +46307,32 @@ function renderSelectField(container, field, values, onChange) {
     selectRow.appendChild(select);
     container.appendChild(selectRow);
 }
+let ageSafeCache = null;
+/** age is the only number the app carries between calculators; it is integer-safe only if no calculator's age box takes decimals as points. */
+function ageIsIntegerSafe() {
+    if (ageSafeCache === null) {
+        ageSafeCache = Object.values(CALCULATORS).every((c) => (c.fields || []).every((f) => !(f.type === 'number' && f.name === 'age' && f.valueIsPoints)));
+    }
+    return ageSafeCache;
+}
+const SCALE_MODELS = new WeakMap();
+function scaleModelOf(calc) {
+    let m = SCALE_MODELS.get(calc);
+    if (m === undefined) {
+        m = buildScaleModel(calc, ageIsIntegerSafe());
+        SCALE_MODELS.set(calc, m);
+    }
+    return m;
+}
+/** Test hook: the scale model the renderer uses for a registry calculator (null if it does not qualify). */
+export function scoreScaleModel(calculatorId) {
+    const calc = CALCULATORS[calculatorId];
+    return calc ? scaleModelOf(calc) : null;
+}
+/** Test hook: registry keys that draw the scale. */
+export function scoreScaleIds() {
+    return Object.keys(CALCULATORS).filter((k) => scaleModelOf(CALCULATORS[k]) !== null);
+}
 /** Band tone from the colour variable the app's own result already carries. The number is never used. */
 export function resultTone(colorVar) {
     if (colorVar === '--color-danger' || colorVar === '--color-critical')
@@ -46420,6 +46448,10 @@ function updateScore(calc, values, display) {
         // Feature 5: Copy Results Button (standard sum-based)
         addCopyButton(display, calc.title, `${result.label} (${score} points)`, result.mortality);
     }
+    // The whole score scale, with the band the app picked above lit.
+    const scale = scaleModelOf(calc);
+    if (scale)
+        appendScoreScale(display, scale, result ? calc.results.indexOf(result) : -1, resultTone);
 }
 // Feature 5: Copy Results Button helper
 function addCopyButton(display, title, label, description) {

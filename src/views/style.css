@@ -7856,6 +7856,88 @@ a,
 .calculator-container--obsidian .calculator-score-display--stuck .calculator-mortality,
 .calculator-container--obsidian .calculator-score-display--stuck .calculator-copy-btn { display: none; }
 
+/* The whole score scale, with the patient's band lit.
+   Scope: .calculator-score-display--scale (added by score-scale.ts to sum-scored calculators with 3+ bands). Restyle of the app's own result nodes plus one added .score-scale. */
+
+/* ---------- the card: a compact band (numeral, label, Copy key) over the scale ---------- */
+.calculator-container--obsidian .calculator-score-display--scale:not(.calculator-score-display--stuck) {
+  --pad: 0px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "num lab copy" "scale scale scale" "mort mort mort";
+  align-items: center; margin: 8px 0 14px; padding: 0; overflow: hidden; background: var(--o-band); border: 2px solid var(--o-band-edge);
+  box-shadow: 0 1px 2px rgba(36,16,4,.08), 0 10px 18px -12px rgba(36,16,4,.4); transition: background 140ms var(--ease-out);
+}
+.calculator-container--obsidian .calculator-score-display--scale:not(.calculator-score-display--stuck) > .calculator-score-number {
+  grid-area: num; margin: 0; padding: 10px 6px 10px 16px; background: transparent; font-size: 52px; line-height: 1; white-space: nowrap; font-weight: 600; letter-spacing: -.03em;
+}
+.calculator-container--obsidian .calculator-score-display--scale:not(.calculator-score-display--stuck) > .calculator-score-number.calculator-score-number--long { font-size: 24px; white-space: normal; padding: 10px 6px 10px 16px; font-family: var(--font-serif); }
+.calculator-container--obsidian .calculator-score-display--scale:not(.calculator-score-display--stuck) > .calculator-score-number .calculator-score-unit { font-size: 15px; margin-left: 4px; }
+.calculator-container--obsidian .calculator-score-display--scale:not(.calculator-score-display--stuck) > .calculator-risk-badge {
+  grid-area: lab; margin: 0; padding: 10px 6px 10px 6px; background: transparent; border: 0 !important; flex-direction: column; gap: 1px; min-width: 0;
+}
+.calculator-container--obsidian .calculator-score-display--scale:not(.calculator-score-display--stuck) > .calculator-risk-badge .calculator-risk-class { font-size: 17px; line-height: 1.2; overflow-wrap: anywhere; }
+.calculator-container--obsidian .calculator-score-display--scale:not(.calculator-score-display--stuck) > .calculator-risk-badge .calculator-risk-level { font-size: 14px; line-height: 1.25; overflow-wrap: anywhere; }
+.calculator-container--obsidian .calculator-score-display--scale:not(.calculator-score-display--stuck) > .calculator-copy-btn { grid-area: copy; width: auto; margin: 0 10px 0 0; padding: 0 12px; gap: 6px; font-size: 14px; white-space: nowrap; }
+.calculator-container--obsidian .calculator-score-display--scale:not(.calculator-score-display--stuck) > .calculator-mortality { grid-area: mort; margin: 0; padding: 12px 16px 14px; background: #FFFFFF; border-top: 1px solid var(--o-band-edge); font-size: 17px; line-height: 24px; }
+.calculator-container--obsidian .calculator-score-display--scale:not(.calculator-score-display--stuck)[data-scale-dup] > .calculator-mortality { display: none; }
+
+/* ---------- the scale ---------- */
+.calculator-container--obsidian .calculator-score-display--scale:not(.calculator-score-display--stuck) > .score-scale { grid-area: scale; background: #FFFFFF; border-top: 2px solid var(--o-band-edge); padding: 6px 8px 8px 0; min-width: 0; }
+.calculator-container--obsidian .score-scale__row {
+  --tone: #BBA58E; position: relative; display: grid; grid-template-columns: 84px minmax(0, 1fr); column-gap: 8px; align-items: center; align-content: center; text-align: left; width: 100%; box-sizing: border-box; min-height: 44px; margin: 0; padding: 7px 14px 7px 12px;
+  background: transparent; color: #5E6A74; border: 0; border-left: 8px solid var(--tone); border-radius: 0; font: 400 14px/1.3 var(--font-sans); cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.calculator-container--obsidian .score-scale__row[data-tone="red"] { --tone: #B22222; }
+.calculator-container--obsidian .score-scale__row[data-tone="green"] { --tone: #1B6E1B; }
+.calculator-container--obsidian .score-scale__row + .score-scale__row { box-shadow: inset 0 1px 0 #EADBCA; }
+.calculator-container--obsidian .score-scale__row:not([data-lit]) { border-left-color: color-mix(in srgb, var(--tone) 55%, #FFFFFF); }
+.calculator-container--obsidian .score-scale__rng { grid-column: 1; grid-row: 1; font: 500 12.5px/1.4 'IBM Plex Mono', var(--font-mono); font-variant-numeric: tabular-nums; color: #5E6A74; white-space: nowrap; }
+.calculator-container--obsidian .score-scale__txt { grid-column: 2; grid-row: 1; min-width: 0; overflow-wrap: anywhere; }
+.calculator-container--obsidian .score-scale__lab { font-weight: 600; color: #39434B; }
+.calculator-container--obsidian .score-scale__risk { font-weight: 400; color: #5E6A74; }
+.calculator-container--obsidian .score-scale__row > .score-scale__mort { display: none; grid-column: 2; grid-row: 2; margin-top: 3px; font: 400 15px/21px var(--font-serif); color: #141414; overflow-wrap: anywhere; }
+.calculator-container--obsidian .score-scale__row[data-open] > .score-scale__mort { display: block; }
+
+/* the matched band: umber "where you are" frame, full colour, full text */
+.calculator-container--obsidian .score-scale__row[data-lit] { background: #FBF5EC; color: #141414; z-index: 1; box-shadow: inset 0 0 0 2px #8A3324, 0 2px 6px -2px rgba(36,16,4,.4); border-radius: 0 4px 4px 0; margin: 2px 0; }
+.calculator-container--obsidian .score-scale__row[data-lit] .score-scale__lab { color: #141414; font-weight: 700; }
+.calculator-container--obsidian .score-scale__row[data-lit] .score-scale__risk { color: #39434B; font-weight: 500; }
+.calculator-container--obsidian .score-scale__row[data-lit] > .score-scale__rng { color: #8A3324; font-weight: 600; }
+.calculator-container--obsidian .score-scale__row[data-lit]::after { content: ""; position: absolute; right: -1px; top: 14px; width: 0; height: 0; border: 7px solid transparent; border-right: 9px solid #8A3324; border-left: 0; }
+.calculator-container--obsidian .score-scale__row:not([data-lit]):active { background: #FBF5EC; }
+.calculator-container--obsidian .score-scale__row:focus-visible { outline: 3px solid #8A3324; outline-offset: -3px; }
+
+/* ---------- many bands: a two-line graduated strip, the picked band's text beneath ---------- */
+.calculator-container--obsidian .score-scale[data-mode="strip"] { padding: 10px; }
+.calculator-container--obsidian .score-scale__strip { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 4px; }
+.calculator-container--obsidian .score-scale__strip .score-scale__row {
+  display: flex; align-items: center; justify-content: center; text-align: center; min-height: 46px; padding: 6px 2px; border: 0; border-top: 6px solid var(--tone); border-radius: 3px; margin: 0; box-shadow: none;
+  background: #FAF4EB; font: 600 13.5px/1.2 var(--font-sans); color: #5E6A74;
+}
+.calculator-container--obsidian .score-scale__strip .score-scale__row:not([data-lit]) { border-top-color: color-mix(in srgb, var(--tone) 55%, #FFFFFF); }
+.calculator-container--obsidian .score-scale__strip .score-scale__row > .score-scale__lab { color: inherit; font: inherit; max-width: 100%; }
+.calculator-container--obsidian .score-scale__strip .score-scale__row[data-lit] { background: #FBF5EC; color: #141414; box-shadow: inset 0 0 0 2px #8A3324; border-radius: 3px; margin: 0; }
+.calculator-container--obsidian .score-scale__strip .score-scale__row[data-lit]::after { display: none; }
+.calculator-container--obsidian .score-scale__strip .score-scale__row[data-sel]:not([data-lit]) { box-shadow: inset 0 0 0 1.5px #A98B6D; background: #FFFFFF; color: #141414; }
+.calculator-container--obsidian .score-scale__strip .score-scale__hid { display: none; }
+.calculator-container--obsidian .score-scale__pane { display: grid; grid-template-columns: 84px minmax(0, 1fr); column-gap: 8px; padding: 10px 4px 2px 4px; }
+.calculator-container--obsidian .score-scale__pane[data-empty] { display: none; }
+.calculator-container--obsidian .score-scale__pane[data-norange] { grid-template-columns: minmax(0, 1fr); }
+.calculator-container--obsidian .score-scale__pane[data-norange] > .score-scale__risk, .calculator-container--obsidian .score-scale__pane[data-norange] > .score-scale__mort { grid-column: 1; }
+.calculator-container--obsidian .score-scale__pane > .score-scale__rng { grid-column: 1; grid-row: 1; font-weight: 600; color: #8A3324; }
+.calculator-container--obsidian .score-scale__pane > .score-scale__risk { grid-column: 2; grid-row: 1; font: 600 15px/1.3 var(--font-sans); color: #141414; overflow-wrap: anywhere; }
+.calculator-container--obsidian .score-scale__pane > .score-scale__mort { grid-column: 2; grid-row: 2; margin-top: 4px; font: 400 15px/21px var(--font-serif); color: #141414; overflow-wrap: anywhere; }
+
+/* ---------- the interpretation note beneath the form: the reading column, not grey centred italic ---------- */
+.calculator-container--obsidian.calculator-container--scale > .calculator-threshold { text-align: left; font: 400 15px/1.5 var(--font-serif); font-style: normal; color: #39434B; padding: 12px 4px 8px; }
+
+@media (max-width: 359px) {
+  .calculator-container--obsidian .score-scale__row, .calculator-container--obsidian .score-scale__pane { grid-template-columns: 70px minmax(0, 1fr); }
+  .calculator-container--obsidian .score-scale__strip .score-scale__row { display: flex; }
+  .calculator-container--obsidian .calculator-score-display--scale:not(.calculator-score-display--stuck) > .calculator-score-number { font-size: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .calculator-container--obsidian .calculator-score-display--scale:not(.calculator-score-display--stuck) { transition: none; } }
+/* the compact bar on the desktop sticky state stays as it is: no scale there */
+.calculator-container--obsidian .calculator-score-display--stuck > .score-scale { display: none; }
+
 /* ---------- inputs in Framed ---------- */
 .calculator-container--obsidian .calculator-form { padding: 0 4px; }
 .calculator-container--obsidian .calculator-field { background: #FFFFFF; border: 1px solid #E7D6C4; border-radius: 6px; box-shadow: 0 1px 2px rgba(36,16,4,.06); padding: 14px 16px; }
