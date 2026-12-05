@@ -105,7 +105,7 @@ export const NEUROGENIC_SHOCK_NODES = [
         type: 'info',
         module: 4,
         title: 'Bradycardia Management',
-        body: '**Target HR:** >60 bpm with adequate perfusion\n\n**FIRST LINE: Anticholinergics**\n\n**Atropine:**\n• **Dose:** 0.4-0.6 mg IV q4h PRN\n• **Max:** 3 mg total\n• Often inadequate in neurogenic shock\n\n**Glycopyrrolate:**\n• Alternative to atropine\n• 0.1-0.2 mg IV\n• Less CNS penetration\n\n**SECOND LINE (Refractory):**\n\n**Methylxanthines:**\n• Aminophylline IV for acute management\n• Theophylline PO for ongoing\n• For atropine-refractory bradycardia\n\n**Isoproterenol:**\n• Pure β-agonist\n• Targeted chronotropic effect\n• 2-10 mcg/min IV infusion\n\n**Pacing:**\n• Transcutaneous for immediate stabilization\n• Transvenous for sustained symptomatic bradycardia [1][5]',
+        body: '**Target HR:** >60 bpm with adequate perfusion\n\n**FIRST LINE: Anticholinergics**\n\n**Atropine:**\n• **Dose:** 1 mg IV bolus, repeat q3-5 min for symptomatic bradycardia\n• **Max:** 3 mg total\n• Often inadequate in neurogenic shock\n\n**Glycopyrrolate:**\n• Alternative to atropine\n• 0.1-0.2 mg IV\n• Less CNS penetration\n\n**SECOND LINE (Refractory):**\n\n**Methylxanthines:**\n• Aminophylline IV for acute management\n• Theophylline PO for ongoing\n• For atropine-refractory bradycardia\n\n**Isoproterenol:**\n• Pure β-agonist\n• Targeted chronotropic effect\n• 2-10 mcg/min IV infusion\n\n**Pacing:**\n• Transcutaneous for immediate stabilization\n• Transvenous for sustained symptomatic bradycardia [1][5]',
         citation: [1, 5],
         calculatorLinks: [
             { id: 'neuro-shock-brady-protocol', label: 'Brady Protocol' },

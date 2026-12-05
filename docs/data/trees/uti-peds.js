@@ -20,7 +20,7 @@ export const UTI_PEDS_NODES = [
         type: 'question',
         module: 1,
         title: 'Patient Age',
-        body: '**Inclusion criteria:** Pediatric patient with suspected urinary tract infection.\n\n**UTI definition:** >50,000 CFU/mL in catheter-obtained specimen OR ≥100,000 CFU/mL in clean catch specimen, with pyuria on urinalysis.\n\n**Note — Exclusion criteria:** Immunocompromised patients, indwelling urinary catheter, known complex urologic anatomy (unless first presentation), and patients <7 days of life should be managed off-pathway with specialist consultation.',
+        body: '**Inclusion criteria:** Pediatric patient with suspected urinary tract infection.\n\n**UTI definition:** >50,000 CFU/mL in catheter-obtained specimen OR ≥100,000 CFU/mL in clean catch specimen, with pyuria on urinalysis.\n\n**Note — Exclusion criteria (2 months to 18 years, First Febrile UTI pathway):** Known genitourinary anatomical abnormality, known immunodeficiency or immunosuppressant therapy, uncorrected hemodynamically unstable complex heart disease, prior febrile UTI with a pathogen other than E. coli or with E. coli resistant to empiric therapy, or clinical instability (septic shock) should be managed off-pathway with specialist consultation.\n\n**Neonatal pathway (<48 wks PMA, >7 days old):** excluded only for history of Candida infection (consult ID), concomitant bacteremia or meningitis, >48 weeks PMA, or <7 days of age. Urinary tract abnormality, indwelling catheter, recent instrumentation, recent antibiotics and immunosuppression do NOT exclude a neonate; they define complicated UTI (10-day course).',
         citation: [1, 2, 3],
         options: [
             {
@@ -457,7 +457,7 @@ export const UTI_PEDS_NODES = [
         type: 'question',
         module: 5,
         title: 'VCUG Criteria',
-        body: '**Criteria for obtaining VCUG:**\n• Hydronephrosis\n• Scarring\n• Dilated pelvis\n• Dilated ureter\n• Recommended by reviewing pediatric radiologist\n• Chronic hypertension +/- poor growth\n• Urinary pathogen other than E. coli\n• ESBL-producing E. coli',
+        body: '**Criteria for obtaining VCUG:**\n• Recurrence of febrile UTI (VCUG indicated even if RBUS is normal)\n• Hydronephrosis\n• Scarring\n• Dilated pelvis\n• Dilated ureter\n• Recommended by reviewing pediatric radiologist\n• Chronic hypertension +/- poor growth\n• Urinary pathogen other than E. coli\n• ESBL-producing E. coli',
         citation: [1, 5, 6],
         options: [
             {
