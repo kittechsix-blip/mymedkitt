@@ -510,6 +510,13 @@ export function calcDose(wc, weightKg) {
 export function fmtNum(n) {
     return n % 1 === 0 ? String(n) : n.toFixed(2).replace(/0+$/, '').replace(/\.$/, '');
 }
+/** Fill a result value: same text as `prefix + num + suffix`, with the number and unit in one span. */
+function setDoseValue(el, prefix, num, suffix) {
+    const span = document.createElement('span');
+    span.className = 'dose-calc-result-num';
+    span.textContent = num;
+    el.append(prefix, span, suffix);
+}
 /** Build the dose result display for all WeightCalc entries */
 function renderDoseResults(resultsEl, calcs, weightKg, weightSource, drugCtx) {
     resultsEl.innerHTML = '';
@@ -534,7 +541,7 @@ function renderDoseResults(resultsEl, calcs, weightKg, weightSource, drugCtx) {
         const doseEl = document.createElement('div');
         doseEl.className = 'dose-calc-result-value';
         if (wc.dailyDivided) {
-            doseEl.textContent = `Give ${fmtNum(dose)} ${wc.unit} per dose`;
+            setDoseValue(doseEl, 'Give ', doseStr, ' per dose');
             row.appendChild(doseEl);
             const detail = document.createElement('div');
             detail.className = 'dose-calc-result-detail';
@@ -542,6 +549,8 @@ function renderDoseResults(resultsEl, calcs, weightKg, weightSource, drugCtx) {
             if (capped)
                 detailText += ` \u2192 capped at ${fmtNum(wc.maxDose)} ${wc.unit}/dose`;
             detail.textContent = detailText;
+            if (capped)
+                detail.classList.add('dose-calc-result-detail--cap');
             row.appendChild(detail);
             const dailyTotal = dose * wc.dailyDivided;
             const dailyNote = document.createElement('div');
@@ -558,7 +567,7 @@ function renderDoseResults(resultsEl, calcs, weightKg, weightSource, drugCtx) {
             }
         }
         else {
-            doseEl.textContent = wc.localAnestheticPercents ? `Dose ceiling: ${fmtNum(dose)} ${wc.unit}` : `Give ${fmtNum(dose)} ${wc.unit}`;
+            setDoseValue(doseEl, wc.localAnestheticPercents ? 'Dose ceiling: ' : 'Give ', doseStr, '');
             row.appendChild(doseEl);
             const detail = document.createElement('div');
             detail.className = 'dose-calc-result-detail';
@@ -566,6 +575,8 @@ function renderDoseResults(resultsEl, calcs, weightKg, weightSource, drugCtx) {
             if (capped)
                 detailText += ` \u2192 max ${fmtNum(wc.maxDose)} ${wc.unit}`;
             detail.textContent = detailText;
+            if (capped)
+                detail.classList.add('dose-calc-result-detail--cap');
             row.appendChild(detail);
             // Volume line for concentration-based drugs
             if (wc.concentration) {

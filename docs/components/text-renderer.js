@@ -283,12 +283,14 @@ export function handleInlineLinkClick(e, onNodeJump) {
 // Inline Dose Calculator Popup
 // -------------------------------------------------------------------
 let activeDosePopup = null;
+let activeDosePopupCleanup = null;
 /** Show a floating dose calculator popup near the tapped dose link.
  *  Pre-fills the dose/unit from the matched pattern — user only enters weight
  *  (via direct kg, Broselow tape, or age estimation). */
 function showInlineDoseCalc(_anchor, dosePerKg, unit, timeSuffix) {
     // Dismiss any existing popup
     if (activeDosePopup) {
+        activeDosePopupCleanup?.();
         activeDosePopup.remove();
         activeDosePopup = null;
     }
@@ -310,8 +312,15 @@ function showInlineDoseCalc(_anchor, dosePerKg, unit, timeSuffix) {
     header.className = 'dose-popup-header';
     const title = document.createElement('div');
     title.className = 'dose-popup-title';
-    title.textContent = `Dose: ${label}`;
+    const titleKick = document.createElement('span');
+    titleKick.className = 'dose-popup-kick';
+    titleKick.textContent = 'Dose:';
+    const titleDose = document.createElement('span');
+    titleDose.className = 'dose-popup-dose';
+    titleDose.textContent = label;
+    title.append(titleKick, ' ', titleDose);
     const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
     closeBtn.className = 'dose-popup-close';
     closeBtn.textContent = '×';
     closeBtn.setAttribute('aria-label', 'Close calculator');
@@ -322,10 +331,80 @@ function showInlineDoseCalc(_anchor, dosePerKg, unit, timeSuffix) {
     overlay.appendChild(popup);
     document.body.appendChild(overlay);
     activeDosePopup = overlay;
-    const dismiss = () => {
+    // Carried weight chip: label it as an earlier entry, and mark it once tapped.
+    const chip = calcPanel.querySelector('.weight-carry-chip');
+    if (chip) {
+        const tag = document.createElement('span');
+        tag.className = 'weight-carry-chip__tag';
+        tag.textContent = 'From earlier entry';
+        chip.prepend(tag);
+        chip.addEventListener('click', () => {
+            tag.textContent = 'In use';
+            chip.classList.add('weight-carry-chip--used');
+        });
+    }
+    // Weight outside the field's own limits: a note only; the value and the calculation are untouched.
+    calcPanel.querySelectorAll('input.dose-calc-input').forEach((inp) => {
+        inp.addEventListener('input', () => {
+            const section = inp.closest('.dose-calc-input-section');
+            let note = section?.querySelector('.dose-calc-range-note') ?? null;
+            const v = parseFloat(inp.value);
+            const lo = parseFloat(inp.min);
+            const hi = parseFloat(inp.max);
+            const out = inp.value !== '' && Number.isFinite(v) && Number.isFinite(lo) && Number.isFinite(hi) && (v < lo || v > hi);
+            if (!out) {
+                note?.remove();
+                return;
+            }
+            if (!note) {
+                note = document.createElement('div');
+                note.className = 'dose-calc-range-note';
+                note.setAttribute('role', 'status');
+                inp.closest('.dose-calc-input-row')?.after(note);
+            }
+            const aria = inp.getAttribute('aria-label') || '';
+            const u = /\bkg\b/i.test(aria) ? ' kg' : /\bcm\b/i.test(aria) ? ' cm' : '';
+            note.textContent = `Outside this field's limits: ${inp.min} to ${inp.max}${u}`;
+        });
+    });
+    // Bring a fresh answer into view.
+    const resultsEl = calcPanel.querySelector('.dose-calc-results');
+    const resultsObserver = resultsEl ? new MutationObserver(() => {
+        if (resultsEl && resultsEl.style.display !== 'none') {
+            requestAnimationFrame(() => resultsEl.scrollIntoView({ block: 'nearest' }));
+        }
+    }) : null;
+    if (resultsEl && resultsObserver)
+        resultsObserver.observe(resultsEl, { childList: true });
+    // Keep the sheet above the on-screen keyboard.
+    const vv = window.visualViewport;
+    const fit = () => {
+        if (!vv)
+            return;
+        popup.style.setProperty('--dose-sheet-vvh', `${vv.height}px`);
+        popup.style.setProperty('--dose-sheet-vvb', `${Math.max(0, window.innerHeight - vv.height - vv.offsetTop)}px`);
+    };
+    if (vv) {
+        vv.addEventListener('resize', fit);
+        vv.addEventListener('scroll', fit);
+        fit();
+    }
+    const cleanup = () => {
+        resultsObserver?.disconnect();
+        if (vv) {
+            vv.removeEventListener('resize', fit);
+            vv.removeEventListener('scroll', fit);
+        }
         window.removeEventListener('hashchange', dismiss);
+    };
+    activeDosePopupCleanup = cleanup;
+    const dismiss = () => {
+        cleanup();
         overlay.remove();
-        activeDosePopup = null;
+        if (activeDosePopup === overlay) {
+            activeDosePopup = null;
+            activeDosePopupCleanup = null;
+        }
     };
     closeBtn.addEventListener('click', dismiss);
     overlay.addEventListener('click', (e) => {
