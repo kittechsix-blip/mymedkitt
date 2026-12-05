@@ -286,7 +286,7 @@ export const MISFITS_PEDS_NODES: DecisionNode[] = [
         notes: 'Covers GBS, Listeria, E. coli. Add Acyclovir if HSV suspected.',
       },
       alternative: {
-        drug: 'Ceftriaxone (if >7 days and no jaundice)',
+        drug: 'Ceftriaxone (term neonate only; NOT if ≤28 days and receiving or expected to receive calcium-containing IV fluids/TPN, hyperbilirubinemic, or premature <41 weeks postmenstrual age)',
         dose: '50 mg/kg',
         route: 'IV',
         frequency: 'q24h',
