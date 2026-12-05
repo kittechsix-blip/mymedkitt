@@ -706,6 +706,6 @@ export const ANGIOEDEMA_CITATIONS: Citation[] = [
   { num: 23, text: 'Rosenbaum S, et al. Clinical practice statement: what is the emergency department management of patients with angioedema secondary to an ACE-inhibitor? J Emerg Med. 2021;61(1):105-112.' },
   { num: 24, text: 'Lacuesta G, et al. Angioedema. Allergy Asthma Clin Immunol. 2024;20(Suppl 3):65.' },
   { num: 25, text: 'Kesh S, Bernstein JA. Isolated angioedema: a review of classification and update on management. Ann Allergy Asthma Immunol. 2022;129(6):692-702.' },
-  { num: 26, text: 'Zirkle M, Bhattacharyya N. Clinical predictors of endotracheal intubation in emergency department patients with angioedema. Am J Emerg Med. 2023;65:99-104.' },
+  { num: 26, text: 'Arthur J, et al. Clinical predictors of endotracheal intubation in patients presenting to the emergency department with angioedema. Am J Emerg Med. 2023;63:44-49. doi:10.1016/j.ajem.2022.10.017' },
   { num: 27, text: 'Farkas J. Angioedema. Internet Book of Critical Care. EMCrit Project.' },
 ];
