@@ -69,3 +69,29 @@ test('lightbox: Escape closes it, then Escape is no longer intercepted', async (
   assert.deepEqual(errs, []);
   await ctx.close();
 });
+
+test('lightbox over an info page: Escape closes only the lightbox, the info modal stays', async () => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 780 }, serviceWorkers: 'block' });
+  await ctx.addInitScript(() => { localStorage.setItem('medkitt-legal-acknowledged', 'true'); localStorage.setItem('medkitt-legal-acknowledged-date', new Date().toISOString()); localStorage.setItem('medkitt-banner-dismissed', 'true'); });
+  const page = await ctx.newPage(); const errs = []; page.on('pageerror', (e) => errs.push(String(e)));
+  await page.goto(base + 'app.html#/info/burns-escharotomy');
+  await page.waitForSelector('.modal-overlay', { timeout: 8000 });
+  const modals = () => page.locator('.modal-overlay').count();
+  const before = await modals();
+  assert.ok(before >= 1, 'info modal open');
+  await page.evaluate(async () => {
+    const { handleInlineLinkClick } = await import('/components/text-renderer.js');
+    const btn = document.createElement('button');
+    btn.setAttribute('data-link-type', 'image');
+    btn.setAttribute('data-link-id', 'radiculopathies/tendon-reflex-exam.webp');
+    document.body.appendChild(btn);
+    handleInlineLinkClick({ target: btn, preventDefault() {}, stopPropagation() {} });
+    btn.remove();
+  });
+  assert.equal(await page.locator('.image-lightbox-overlay').count(), 1);
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('.image-lightbox-overlay').count(), 0);
+  assert.equal(await modals(), before, 'info modal still open after the lightbox Escape');
+  assert.deepEqual(errs, []);
+  await ctx.close();
+});
