@@ -213,8 +213,14 @@ function showImageLightbox(imageSrc: string, caption: string): void {
   overlay.appendChild(captionEl);
   document.body.appendChild(overlay);
 
+  const onKey = (e: KeyboardEvent): void => {
+    if (!overlay.isConnected) { document.removeEventListener('keydown', onKey, true); return; }
+    // The lightbox is the top layer: it owns Escape, so an info modal or consult beneath stays open.
+    if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); dismiss(); }
+  };
   const dismiss = (): void => {
     window.removeEventListener('hashchange', dismiss);
+    document.removeEventListener('keydown', onKey, true);
     overlay.remove();
   };
   closeBtn.addEventListener('click', dismiss);
@@ -223,6 +229,7 @@ function showImageLightbox(imageSrc: string, caption: string): void {
   // Close on any navigation — the lightbox is on document.body, outside the routed
   // view, so it would otherwise persist over the next consult (FlowRider 2026-07-28).
   window.addEventListener('hashchange', dismiss);
+  document.addEventListener('keydown', onKey, true);
 }
 
 /** Handle clicks on inline links via event delegation (most reliable on iOS Safari).

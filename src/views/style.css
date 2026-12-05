@@ -2588,52 +2588,82 @@ body.critical-actions-open {
   vertical-align: baseline;
 }
 
-/* Image lightbox */
+/* Image lightbox (enlarge view: dark ground, raised close key, caption on a small plate) */
 .image-lightbox-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.88);
+  background: #151515;
   z-index: 9999;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 16px;
-  padding-top: calc(16px + env(safe-area-inset-top));
-  padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  justify-content: space-between;
+  padding: calc(86px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));
   gap: 12px;
 }
 
+/* raised close key, 44px, top right */
 .image-lightbox-close {
   position: absolute;
-  top: calc(12px + env(safe-area-inset-top));
-  right: 16px;
-  background: rgba(255,255,255,0.15);
-  border: none;
-  color: #fff;
-  font-size: 28px;
-  line-height: 1;
+  top: calc(30px + env(safe-area-inset-top));
+  right: 12px;
   width: 44px;
   height: 44px;
-  border-radius: 50%;
+  border-radius: 6px;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
+  color: #39434B;
+  font: 400 26px/1 var(--font-sans);
+  padding: 0 0 3px;
+  background: linear-gradient(to bottom, #FFFFFF 0%, #FBF5EC 100%);
+  border: 1px solid #D5BFA5;
+  border-bottom-color: #A98B6D;
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 0 0 1px rgba(0,0,0,.5), 0 3px 5px -1px rgba(0,0,0,.6);
+  transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
+}
+
+.image-lightbox-close:active {
+  transform: translateY(1px) scale(.97);
+  background: linear-gradient(to bottom, #F3E8DA, #FBF5EC);
+  box-shadow: inset 0 1px 3px rgba(36,16,4,.28), 0 0 0 1px rgba(0,0,0,.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image-lightbox-close { transition: none; }
 }
 
 .image-lightbox-img {
+  flex: 0 1 auto;
+  min-height: 0;
+  width: auto;
+  height: auto;
   max-width: 100%;
-  max-height: calc(100vh - 140px);
+  max-height: 100%;
   object-fit: contain;
-  border-radius: 8px;
+  border-radius: 0;
+  background: #FFFFFF;
+  margin: auto 0;
 }
 
+/* caption on a small plate at the bottom */
 .image-lightbox-caption {
-  color: rgba(255,255,255,0.8);
-  font-size: 14px;
-  text-align: center;
-  max-width: 320px;
+  flex: 0 0 auto;
+  margin: 0;
+  max-width: 360px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 14px 12px;
+  text-align: left;
+  font: 400 14px/20px var(--font-sans);
+  color: #39434B;
+  text-wrap: pretty;
+  background: #F1E4D3;
+  border: 3px solid;
+  border-color: var(--mb-top) var(--mb-right) var(--mb-bottom) var(--mb-left);
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px var(--mb-edge), 0 8px 18px -8px rgba(0,0,0,.7);
 }
 
 .cite-link {
@@ -3017,19 +3047,57 @@ body.critical-actions-open {
    IMAGES
    =================================================================== */
 
+/* the plate: a milled-umber frame, a white mat, a label strip beneath.
+   Only the surround is styled; the image keeps its file, natural proportion and object-fit: contain. */
 .wizard-images {
-  margin: 12px 0;
+  margin: 14px 0 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
 }
 
 .wizard-image-figure {
-  margin: 8px 0;
+  --b: 5px;
+  margin: 0 0 4px;
+  max-width: none;
+  overflow: hidden;
+  background: #FFFFFF;
+  border-style: solid;
+  border-width: var(--b);
+  border-color: var(--mb-top) var(--mb-right) var(--mb-bottom) var(--mb-left);
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px var(--mb-edge), inset 0 0 0 1px rgba(255,226,198,.6),
+    0 10px 20px -10px rgba(36,16,4,.55), 0 2px 5px rgba(36,16,4,.16);
 }
 
-.wizard-image {
-  width: 100%;
-  max-width: 100%;
-  border-radius: var(--radius-sm);
+.wizard-image-figure > .wizard-image {
+  box-sizing: border-box;
   display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 0;
+  background: #FFFFFF;
+  padding: 12px;
+  box-shadow: inset 0 3px 8px -4px rgba(36,16,4,.22);
+}
+
+.wizard-image-figure > .wizard-image-caption {
+  margin: 0;
+  padding: 10px 14px 12px;
+  text-align: left;
+  text-wrap: pretty;
+  font: 400 13px/19px var(--font-sans);
+  color: #39434B;
+  background: #F1E4D3;
+  border-top: 1px solid #D5BFA5;
+  box-shadow: inset 0 2px 5px -3px rgba(36,16,4,.3);
+}
+
+/* an image with no caption: the plate is just frame and mat */
+.wizard-image-figure > .wizard-image:last-child {
+  box-shadow: none;
 }
 
 /* Desktop: cap consult figures so they don't push controls below the fold */
@@ -3039,13 +3107,6 @@ body.critical-actions-open {
     margin-left: auto;
     margin-right: auto;
   }
-}
-
-.wizard-image-caption {
-  font-size: 13px;
-  color: var(--color-text-secondary);
-  margin-top: 4px;
-  text-align: center;
 }
 
 /* ===================================================================
