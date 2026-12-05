@@ -513,7 +513,7 @@ export const UTI_PEDS_NODES: DecisionNode[] = [
     type: 'question',
     module: 5,
     title: 'VCUG Criteria',
-    body: '**Criteria for obtaining VCUG:**\n• Hydronephrosis\n• Scarring\n• Dilated pelvis\n• Dilated ureter\n• Recommended by reviewing pediatric radiologist\n• Chronic hypertension +/- poor growth\n• Urinary pathogen other than E. coli\n• ESBL-producing E. coli',
+    body: '**Criteria for obtaining VCUG:**\n• Recurrence of febrile UTI (VCUG indicated even if RBUS is normal)\n• Hydronephrosis\n• Scarring\n• Dilated pelvis\n• Dilated ureter\n• Recommended by reviewing pediatric radiologist\n• Chronic hypertension +/- poor growth\n• Urinary pathogen other than E. coli\n• ESBL-producing E. coli',
     citation: [1, 5, 6],
     options: [
       {
