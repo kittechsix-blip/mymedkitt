@@ -22,7 +22,9 @@ export type ToneFn = (colorVar: string | undefined) => string;
 
 /** Sum-scored with three or more bands. */
 export function qualifiesForScale(calc: CalculatorDefinition): boolean {
-  return !calc.computeResult && !calc.customRender && Array.isArray(calc.results) && Array.isArray(calc.fields) && calc.results.length >= 3;
+  // A band with min >= max can never be picked (the app's rule is min <= score < max) and has no printable range: no scale.
+  return !calc.computeResult && !calc.customRender && Array.isArray(calc.results) && Array.isArray(calc.fields) && calc.results.length >= 3
+    && calc.results.every((r) => !(r.min >= r.max));
 }
 
 /**
@@ -34,7 +36,8 @@ export function rangeText(min: number | null | undefined, max: number | null | u
   const hi0 = max == null || !Number.isFinite(max) || max >= 999 ? null : max;
   if (lo0 == null && hi0 == null) return '';
   if (integer) {
-    const lo = lo0 == null ? null : Math.ceil(lo0);
+    // a bottom bound below the lowest reachable score (e.g. a -100 sentinel) is open in practice
+    const lo = lo0 == null || (integer.floor != null && lo0 < integer.floor) ? null : Math.ceil(lo0);
     const hi = hi0 == null ? null : Math.ceil(hi0) - 1;
     if (lo == null) return integer.floor === hi ? String(hi) : `≤${hi}`;
     if (hi == null) return `≥${lo}`;

@@ -108,3 +108,20 @@ function rawResults(_id, m) {
   for (const g of m.groups) for (const i of g.idx) out[i] = { min: g.min, max: g.max };
   return out;
 }
+
+test('calculators with an empty band (min >= max) draw no scale; no printed range is empty', () => {
+  for (const id of ['hunt-hess', 'modified-fisher']) assert.equal(scoreScaleModel(id), null, id);
+  for (const id of scoreScaleIds()) {
+    const m = scoreScaleModel(id);
+    for (const g of m.groups) {
+      assert.ok(!(g.min >= g.max), `${id} ${g.label}`);
+      const rt = rangeText(g.min, g.max, m.integer ? { floor: m.floor } : null);
+      assert.ok(!/^(-?[\d.]+) to <\1$/.test(rt), `${id} ${rt}`);
+    }
+  }
+});
+
+test('a bottom bound below the lowest reachable score prints as open (AAS -100 sentinel)', () => {
+  assert.equal(rangeText(-100, 11, { floor: -2 }), '≤10');
+  assert.equal(rangeText(0, 4, { floor: 0 }), '0–3');
+});
