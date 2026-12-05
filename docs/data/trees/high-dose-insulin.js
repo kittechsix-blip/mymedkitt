@@ -175,7 +175,7 @@ export const HIGH_DOSE_INSULIN_NODES = [
         type: 'info',
         module: 2,
         title: 'Potassium Replacement',
-        body: 'HDI shifts potassium intracellularly; hypokalemia is expected and usually reflects redistribution rather than total body depletion.\n\nApproach:\n- If K <3.0 mEq/L, begin IV potassium replacement immediately\n- Continue HDI when shock is life-threatening, with frequent K/ECG monitoring\n- Target commonly used during HDI: K about 3.0-3.5 mEq/L; some older protocols targeted higher values\n- Avoid overcorrection; rebound hyperkalemia may occur when insulin is weaned\n\nUse local IV potassium replacement policy and central access for higher infusion rates.',
+        body: 'HDI shifts potassium intracellularly; hypokalemia is expected and usually reflects redistribution rather than total body depletion.\n\nApproach:\n- If K <3.0 mEq/L, begin IV potassium replacement immediately\n- Continue HDI when shock is life-threatening, with frequent K/ECG monitoring\n- Cited thresholds: replace when K <3.0 mEq/L (Ontario Poison Centre 2024); Woodward 2014 repletes below 2.8 mEq/L to maintain 2.8-3.2 mEq/L. Do not replete to normal\n- Avoid overcorrection; rebound hyperkalemia may occur when insulin is weaned\n\nUse local IV potassium replacement policy and central access for higher infusion rates.',
         citation: [2, 4],
         next: 'hdi-insulin-bolus',
         summary: 'Start K replacement for K <3.0; avoid excessive replacement because HDI causes redistribution.',
