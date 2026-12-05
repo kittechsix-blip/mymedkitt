@@ -143,7 +143,7 @@ export const PEA_ARREST_NODES = [
         calculatorLinks: [{ id: 'weight-dose', label: 'Weight-Based Calculator' }],
         next: 'pea-causes-wide',
         images: [{ src: 'images/cardiac-arrest/wide-pea-ecg.png', alt: 'Wide complex PEA ECG', caption: 'Wide QRS >120ms — sodium channel blockade pattern' }],
-        summary: 'Empiric NaHCO3 1-2 mEq/kg IV push + calcium gluconate 1g IV immediately; lipid emulsion if TCA suspected',
+        summary: 'Empiric NaHCO3 1-2 mEq/kg IV push + calcium chloride 1 g IV (or calcium gluconate 3 g IV) immediately; lipid emulsion if TCA suspected',
         safetyLevel: 'critical',
     },
     {
@@ -319,7 +319,7 @@ export const PEA_ARREST_NODES = [
         type: 'info',
         module: 4,
         title: 'Hypovolemia',
-        body: '**Hypovolemia: collapsed IVC → rapid volume resuscitation.**\n\n**Immediate actions:**\n• Rapid 1-2L crystalloid IV bolus\n• IO access if IV access delayed\n• Identify and address bleeding source\n\n**If hemorrhagic:**\n• Activate massive transfusion protocol\n• Permissive hypotension target (SBP 80-90) once ROSC\n• TXA 1g IV if within 3 hours of injury\n\n**If non-hemorrhagic:**\n• Sepsis → broad-spectrum antibiotics\n• Anaphylaxis → [Epinephrine](#/drug/epinephrine/anaphylaxis) IM\n• Adrenal crisis → hydrocortisone 100 mg IV',
+        body: '**Hypovolemia: collapsed IVC → rapid volume resuscitation.**\n\n**Immediate actions:**\n• Rapid 1-2L crystalloid IV bolus\n• IO access if IV access delayed\n• Identify and address bleeding source\n\n**If hemorrhagic:**\n• Activate massive transfusion protocol\n• Permissive hypotension target (SBP 80-90) once ROSC\n• TXA 1g IV if within 3 hours of injury\n\n**If non-hemorrhagic:**\n• Sepsis → broad-spectrum antibiotics\n• Anaphylaxis → [Epinephrine](#/drug/epinephrine/cardiac arrest) 1 mg IV/IO every 3-5 min per ACLS + rapid IV crystalloid (IM/autoinjector anaphylaxis dosing is not adequate in arrest)\n• Adrenal crisis → hydrocortisone 100 mg IV',
         citation: [5, 7],
         next: 'pea-cpr',
         summary: 'Rapid 1-2L crystalloid; if hemorrhagic: MTP + TXA; if sepsis: broad-spectrum abx; if anaphylaxis: IM epinephrine',

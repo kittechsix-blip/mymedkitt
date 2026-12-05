@@ -154,7 +154,7 @@ export const MISFITS_PEDS_NODES = [
         type: 'result',
         module: 2,
         title: 'Congenital Adrenal Hyperplasia (CAH)',
-        body: '**CONGENITAL ADRENAL HYPERPLASIA - ADRENAL CRISIS**\n\n21-hydroxylase deficiency (most common). Cannot make cortisol or aldosterone.\n\n**PRESENTATION**\n• Typically presents at 1-2 weeks of life\n• Lethargy, poor feeding, vomiting\n• Dehydration, shock\n• **Classic labs:** Hyponatremia, hyperkalemia, hypoglycemia\n• Hyperpigmentation (ACTH effect)\n• **Ambiguous genitalia in females** (virilization)\n\n**CLASSIC TRIAD:**\n1. Hyponatremia (salt-wasting)\n2. Hyperkalemia\n3. Hypoglycemia\n\n**LAB CONFIRMATION:**\n• 17-hydroxyprogesterone (elevated)\n• Cortisol (low)\n• ACTH (elevated)\n\n**EMERGENCY TREATMENT:**\n\n**1. FLUID RESUSCITATION**\nNS 20 mL/kg boluses for shock\n\n**2. DEXTROSE**\nD10W or D10NS for hypoglycemia\n\n**3. STRESS-DOSE STEROIDS**\n[Hydrocortisone](#/drug/hydrocortisone) 25 mg IV (neonates) or 2 mg/kg\n• Life-saving in adrenal crisis\n• Give immediately if CAH suspected\n\n**4. TREAT HYPERKALEMIA**\nIf K >6.5 or ECG changes: calcium, insulin/glucose, kayexalate',
+        body: '**CONGENITAL ADRENAL HYPERPLASIA - ADRENAL CRISIS**\n\n21-hydroxylase deficiency (most common). Cannot make cortisol or aldosterone.\n\n**PRESENTATION**\n• Typically presents at 1-2 weeks of life\n• Lethargy, poor feeding, vomiting\n• Dehydration, shock\n• **Classic labs:** Hyponatremia, hyperkalemia, hypoglycemia\n• Hyperpigmentation (ACTH effect)\n• **Ambiguous genitalia in females** (virilization)\n\n**CLASSIC TRIAD:**\n1. Hyponatremia (salt-wasting)\n2. Hyperkalemia\n3. Hypoglycemia\n\n**LAB CONFIRMATION:**\n• 17-hydroxyprogesterone (elevated)\n• Cortisol (low)\n• ACTH (elevated)\n\n**EMERGENCY TREATMENT:**\n\n**1. FLUID RESUSCITATION**\nNS 20 mL/kg boluses for shock\n\n**2. DEXTROSE**\nD10W or D10NS for hypoglycemia\n\n**3. STRESS-DOSE STEROIDS**\n[Hydrocortisone](#/drug/hydrocortisone) 25 mg IV (neonates) or 2 mg/kg\n• Life-saving in adrenal crisis\n• Give immediately if CAH suspected\n\n**4. TREAT HYPERKALEMIA**\nIf K >6.5 or ECG changes: calcium gluconate; insulin + dextrose only once glucose is corrected and checked frequently (hypoglycemia is part of this crisis). Do NOT give kayexalate (sodium polystyrene sulfonate) to a sick neonate (label: contraindicated with reduced gut motility; never orally in neonates).',
         recommendation: 'CAH crisis: NS boluses, D10 for hypoglycemia, Hydrocortisone 25 mg IV immediately. Check 17-OHP to confirm.',
         confidence: 'definitive',
         citation: [1, 7],
@@ -266,7 +266,7 @@ export const MISFITS_PEDS_NODES = [
                 notes: 'Covers GBS, Listeria, E. coli. Add Acyclovir if HSV suspected.',
             },
             alternative: {
-                drug: 'Ceftriaxone (if >7 days and no jaundice)',
+                drug: 'Ceftriaxone (term neonate only; NOT if ≤28 days and receiving or expected to receive calcium-containing IV fluids/TPN, hyperbilirubinemic, or premature <41 weeks postmenstrual age)',
                 dose: '50 mg/kg',
                 route: 'IV',
                 frequency: 'q24h',
