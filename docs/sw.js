@@ -98,6 +98,7 @@ const CORE_ASSETS = [
   './components/htne-bp-target.js',
   './components/hubs-home.js',
   './components/hyperglycemia-calculators.js',
+  './components/indication-keys.js',
   './components/info-page.js',
   './components/info-sheet.js',
   './components/infographic-brand.js',

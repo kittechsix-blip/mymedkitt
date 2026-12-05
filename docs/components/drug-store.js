@@ -9,6 +9,7 @@ import { buildShelfSummary } from './reference-table.js';
 import { createIcon } from './tool-icons.js';
 import { PEDI_ZONES, findZoneByLength, estimateWeightFromAge } from './pedi-resus-engine.js';
 import { addToDosingList, isDoseInList } from '../services/dosing-list.js';
+import { matchIndicationKeys, wideFlags } from './indication-keys.js';
 import { trackDrugView } from '../services/kittmd-analytics.js';
 import { getFreshPatientContext, getContextFieldTime, setPatientContext, formatEnteredTime } from '../services/patient-context.js';
 /**
@@ -211,7 +212,8 @@ export function showDrugModal(drugId, indicationHint) {
     routeBadge.textContent = `Route: ${drug.route}`;
     body.appendChild(routeBadge);
     // Indications
-    renderDrugSection(body, 'Indications', drug.indications);
+    const indList = renderDrugSection(body, 'Indications', drug.indications);
+    const doseCards = [];
     // Dosing
     if (drug.dosing.length > 0) {
         const dosingSection = document.createElement('div');
@@ -274,6 +276,7 @@ export function showDrugModal(drugId, indicationHint) {
             });
             card.appendChild(pinBtn);
             dosingSection.appendChild(card);
+            doseCards.push(card);
         }
         body.appendChild(dosingSection);
     }
@@ -350,6 +353,59 @@ export function showDrugModal(drugId, indicationHint) {
         citSection.appendChild(citList);
         body.appendChild(citSection);
     }
+    // Indication keys: an indication that names exactly one dose card becomes a button that scrolls to it
+    const indKeys = [];
+    const markHere = (card) => {
+        doseCards.forEach((c) => c.classList.remove('dose-here'));
+        indKeys.forEach((k) => {
+            if (!k)
+                return;
+            k.classList.remove('drug-ind-key--here');
+            k.removeAttribute('aria-current');
+        });
+        if (!card)
+            return;
+        card.classList.add('dose-here');
+        const k = indKeys.find((key) => key && key.dataset.card === String(doseCards.indexOf(card)));
+        if (k) {
+            k.classList.add('drug-ind-key--here');
+            k.setAttribute('aria-current', 'true');
+        }
+    };
+    if (doseCards.length > 0) {
+        const ps = [...indList.querySelectorAll(':scope > p.info-page-text')];
+        const linkRe = /\[[^\]]*\]\(#\/[^)]*\)/;
+        const map = matchIndicationKeys(drug.indications.map((t) => t.replace(/\[([^\]]*)\]\(#\/[^)]*\)/g, '$1')), drug.dosing.map((d) => d.indication));
+        const wide = wideFlags(drug.indications.map((t) => t.replace(/\[([^\]]*)\]\(#\/[^)]*\)/g, '$1')));
+        indList.parentElement?.classList.add('drug-ind-finder');
+        indList.classList.add('drug-ind-keys');
+        ps.forEach((p, i) => {
+            if (wide[i])
+                p.classList.add('drug-ind-wide');
+            const cardIdx = map[i];
+            if (cardIdx < 0 || linkRe.test(drug.indications[i])) {
+                p.classList.add('drug-ind-plain');
+                indKeys.push(null);
+                return;
+            }
+            const key = document.createElement('button');
+            key.type = 'button';
+            key.className = 'info-page-text drug-ind-key' + (wide[i] ? ' drug-ind-wide' : '');
+            key.dataset.card = String(cardIdx);
+            key.setAttribute('aria-label', `Go to dose for ${p.textContent?.replace(/^\u2022\s*/, '').trim() ?? ''}`);
+            while (p.firstChild)
+                key.appendChild(p.firstChild);
+            key.addEventListener('click', () => {
+                const target = doseCards[cardIdx];
+                markHere(target);
+                const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                const top = header.getBoundingClientRect().bottom + 8;
+                panel.scrollBy({ top: target.getBoundingClientRect().top - top, behavior: reduce ? 'auto' : 'smooth' });
+            });
+            p.replaceWith(key);
+            indKeys.push(key);
+        });
+    }
     panel.appendChild(body);
     overlayEl.appendChild(panel);
     document.body.appendChild(overlayEl);
@@ -369,6 +425,7 @@ export function showDrugModal(drugId, indicationHint) {
                     match.classList.add('dose-matched');
                     overlayEl?.classList.add('has-match');
                 }
+                markHere(match);
                 match.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }, 100);
         }
@@ -892,4 +949,5 @@ function renderDrugSection(container, heading, items, extraClass) {
     }
     section.appendChild(list);
     container.appendChild(section);
+    return list;
 }
