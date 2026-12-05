@@ -569,7 +569,7 @@ export const ACETAMINOPHEN_OD_CRITICAL_ACTIONS = [
     { text: 'Check APAP level at 4 hours post-ingestion and plot on Rumack-Matthew nomogram', nodeId: 'apap-acute-strat' },
     { text: 'High-dose NAC for massive OD: double/triple Bag 3 rate (12.5-25 mg/kg/hr)', nodeId: 'apap-high-nac' },
     { text: 'Fomepizole 15 mg/kg IV for massive ingestion (>30g or level >300 line)', nodeId: 'apap-fomepizole' },
-    { text: 'Hemodialysis if APAP >900 mcg/mL or pH <7.1 + lactate >3', nodeId: 'apap-dialysis' },
+    { text: 'Hemodialysis (continue NAC at an increased rate) if APAP ≥900 mcg/mL WITH acidosis or altered mental status due to acetaminophen; consult toxicology', nodeId: 'apap-dialysis' },
     { text: 'Continue NAC indefinitely until APAP <10 + INR <2 + ALT improving', nodeId: 'apap-nac-stop' },
     { text: 'King\'s College Criteria: pH <7.3 or (INR >6.5 + Cr >3.4 + grade III encephalopathy) → transplant referral', nodeId: 'apap-kings' },
 ];
