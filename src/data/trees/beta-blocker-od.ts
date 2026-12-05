@@ -116,7 +116,7 @@ export const BETA_BLOCKER_OD_NODES: DecisionNode[] = [
     type: 'info',
     module: 2,
     title: 'Calcium — Inotropic Support',
-    body: '**Calcium** improves myocardial contractility by increasing intracellular calcium availability [1][4].\n\n**Dosing (choose one):**\n• **[Calcium Gluconate](#/drug/calcium-gluconate/beta blocker)** 3g (30 mL of 10%) IV over 10-20 min\n• **[Calcium Chloride](#/drug/calcium-chloride/beta blocker)** 1g (10 mL of 10%) IV over 10-20 min — 3x more elemental Ca²⁺ but caustic (central line preferred)\n\n**May repeat** q10-20 min as needed [4].\n\n**Infusion:** 0.6-1.5 mEq Ca²⁺/kg/hr (gluconate or chloride) once response achieved.\n\n**Monitoring:**\n• Ionized calcium — target 2x normal (~2.0-2.5 mmol/L)\n• Watch for hypercalcemia symptoms (confusion, arrhythmias)\n• Check magnesium (often depleted)',
+    body: '**Calcium** improves myocardial contractility by increasing intracellular calcium availability [1][4].\n\n**Dosing (choose one):**\n• **[Calcium Gluconate](#/drug/calcium-gluconate/beta blocker)** 3g (30 mL of 10%) IV over 10-20 min\n• **[Calcium Chloride](#/drug/calcium-chloride/beta blocker)** 1g (10 mL of 10%) IV over 10-20 min — 3x more elemental Ca²⁺ but caustic (central line preferred)\n\n**May repeat** q10-20 min as needed [4].\n\n**Infusion:** 10% calcium gluconate 0.6-1.2 mL/kg/hr, or 10% calcium chloride 0.2-0.4 mL/kg/hr (central line), once response achieved.\n\n**Monitoring:**\n• Ionized calcium — target 2x normal (~2.0-2.5 mmol/L)\n• Watch for hypercalcemia symptoms (confusion, arrhythmias)\n• Check magnesium (often depleted)',
     citation: [1, 4],
     treatment: {
       firstLine: {
