@@ -450,7 +450,7 @@ export const DIC_CITATIONS: Citation[] = [
   { num: 10, text: 'Falanga A, Schieppati F, Russo D. Cancer tissue procoagulant mechanisms and the hypercoagulable state of patients with cancer. Semin Thromb Hemost. 2015;41(7):756-764.' },
   { num: 11, text: 'Lo-Coco F, Avvisati G, Vignetti M, et al. Retinoic acid and arsenic trioxide for acute promyelocytic leukemia. N Engl J Med. 2013;369(2):111-121.' },
   { num: 12, text: 'Sankar A, Bhatti S, Olutoye OA, et al. Disseminated intravascular coagulation in obstetrics: a contemporary clinical review. Am J Obstet Gynecol MFM. 2024;6(2):101230.' },
-  { num: 13, text: 'Spahn DR, Bouillon B, Cerny V, et al. The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition. Crit Care. 2023;27(1):80.' },
+  { num: 13, text: 'Rossaint R, Afshari A, Bouillon B, et al. The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition. Crit Care. 2023;27(1):80. doi:10.1186/s13054-023-04327-7' },
   { num: 14, text: 'Thachil J, Adelborg K, Connors JM, et al. ISTH SSC subcommittee guidance on prothrombin complex concentrate use in the bleeding patient. J Thromb Haemost. 2023;21(5):1238-1247.' },
   { num: 15, text: 'PROPER-3 trial: fixed-dose (1,000 IU) 4-factor PCC vs variable-dose (weight- and INR-based) 4-factor PCC for vitamin K antagonist-related bleeding. Intracranial hemorrhage excluded from the trial.' },
 ];
