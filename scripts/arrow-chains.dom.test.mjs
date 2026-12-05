@@ -184,6 +184,27 @@ test('idempotent: a second draw changes nothing; a bullet line (typeset marker) 
   await ctx.close();
 });
 
+test('two rules in one run of text: a sentence end inside the ladder declines (ct-pe-ddimer)', async () => {
+  const { ctx, page } = await open();
+  const r = await run(page, ['0 items → cutoff 1000 µg/L FEU. ≥1 item → cutoff 500 µg/L FEU.', 'Cutoff 0.5 → 1.0 → 2.0 mg/L now']);
+  assert.equal(r.chains.length, 1, 'decimals do not split; only the decimal line draws');
+  assert.ok(/0\.5 → 1\.0 → 2\.0/.test(r.chains[0].text));
+  const a = await page.evaluate(() => ({ s: window.__analyze('0 items → cutoff 1000 FEU. ≥1 item → cutoff 500 FEU.'), t: window.__analyze('A → B → C. D → E → F').chains.length, ab: window.__analyze('Use e.g. a → b → c now').chains.length }));
+  assert.equal(a.s.chains.length, 0); assert.equal(a.t, 2); assert.equal(a.ab, 0, 'backstop: ". " inside a step declines');
+  await ctx.close();
+});
+
+test('an emphasis run inside a longer sentence declines; a lone emphasis block or a SPAN host still draws (hh-co-verdict)', async () => {
+  const { ctx, page } = await open();
+  const emb = await run(page, [{ html: 'Half-life is <strong>~4-5 h on room air → ~60-90 min on O2 → ~20-30 min on HBO</strong>.' }]);
+  assert.ok(emb.untouched); assert.equal(emb.chains.length, 0);
+  const lone = await run(page, [{ html: '<strong>epi → fluids → pressor → ECMO</strong>' }]);
+  assert.equal(lone.chains.length, 1);
+  const span = await run(page, [{ html: 'Ladder: <span class="answer-line">Oxytocin → Methergine → Hemabate → Miso.</span>' }]);
+  assert.equal(span.chains.length, 1); assert.ok(span.same);
+  await ctx.close();
+});
+
 test('resize re-measures: a chain that fits at 1280 goes vertical at 320 and back', async () => {
   const { ctx, page } = await open(1280);
   await run(page, ['Ladder: first thing here → second thing here → third thing here → fourth thing here']);

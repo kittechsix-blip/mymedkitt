@@ -11,7 +11,7 @@ const SENT = '\u0001'; // stands for an atom that ends a clause (br, block eleme
 /** Clause boundaries inside S: ; sentence-end periods, spaced dashes, barrier atoms. Returns [start,end) ranges of clause text. */
 function clausesOf(S) {
     const cuts = [];
-    const re = /\u0001|;|\.(?=\s+[A-Z(\[]|\s*$)|\s[—–]\s/g;
+    const re = /\u0001|;|\.(?=\s+[^a-z\s]|\s*$)|\s[—–]\s/g;
     let m;
     while ((m = re.exec(S)))
         cuts.push([m.index, m.index + m[0].length]);
@@ -134,6 +134,11 @@ export function analyzeText(S, plates = []) {
             declined.push('long');
             continue;
         }
+        // backstop: a sentence end inside a step means two rules, not one run
+        if (segs.some(([a, b]) => /\.\s/.test(S.slice(a, b)))) {
+            declined.push('sentence');
+            continue;
+        }
         chains.push({ segs, arrows, tail: tailAt, prefix: a0 > cs ? S.slice(cs, a0).trim().length > 0 : false });
     }
     return { chains, declined, clausesWithArrows: withArrows };
@@ -141,6 +146,7 @@ export function analyzeText(S, plates = []) {
 // ------------------------------------------------------------------ DOM part
 const MARK = 'data-rsi-j03';
 const INLINE = new Set(['A', 'SPAN', 'STRONG', 'EM', 'B', 'I', 'SUP', 'SUB', 'CODE', 'BUTTON', 'ABBR', 'SMALL', 'MARK', 'U']);
+const EMPHASIS = new Set(['STRONG', 'EM', 'B', 'I']);
 const BLOCK_OK = new Set(['P', 'LI', 'TD', 'DIV', 'SPAN', 'STRONG', 'EM', 'B', 'I', 'BLOCKQUOTE', 'DD', 'FIGCAPTION']);
 const SKIP = 'button, a, h1, h2, h3, h4, h5, h6, summary, th, input, textarea, select, label, .btn-3d, .decision-card__options, .contextual-toolbar, .consult-flow-header, nav, [role="tab"], [role="button"], .rsi-chain, .rsi-scale, .rsi-has-scale, [data-rsi-j02], .answer-plate, .cite-link, .body-inline-link, sup, sub, script, style';
 function buildAtoms(block) {
@@ -258,6 +264,14 @@ function processBlock(block, stats) {
     const { atoms, S } = buildAtoms(block);
     if (!ARROW_RE.test(S))
         return false;
+    // an emphasis run inside a longer sentence is part of that sentence, not a list of steps (span hosts stay allowed)
+    if (EMPHASIS.has(block.tagName)) {
+        const host = block.parentElement;
+        if (!host || (host.textContent || '').trim() !== (block.textContent || '').trim()) {
+            stats.declined++;
+            return false;
+        }
+    }
     const res = analyzeText(S, plateRanges(atoms));
     if (!res.clausesWithArrows)
         return false;
@@ -276,7 +290,8 @@ function processBlock(block, stats) {
         ok = false;
     }
     if (ok) {
-        const snap = Array.from(block.childNodes).map((k) => k.cloneNode(true));
+        const kids = Array.from(block.childNodes); // the original nodes, put back as they were if the real apply fails
+        const vals = kids.map((k) => (k.nodeType === Node.TEXT_NODE ? k.nodeValue || '' : null));
         const before = block.textContent;
         try {
             ok = apply(atoms, res.chains) && block.textContent === before;
@@ -285,7 +300,7 @@ function processBlock(block, stats) {
             ok = false;
         }
         if (!ok)
-            block.replaceChildren(...snap); // put the original nodes back
+            block.replaceChildren(...kids.map((k, i) => (vals[i] === null ? k : document.createTextNode(vals[i])))); // elements by identity: handlers survive
     }
     if (!ok) {
         stats.error++;
