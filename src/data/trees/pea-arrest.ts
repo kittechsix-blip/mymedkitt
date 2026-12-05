@@ -167,7 +167,7 @@ export const PEA_ARREST_NODES: DecisionNode[] = [
     next: 'pea-causes-wide',
     images: [{ src: 'images/cardiac-arrest/wide-pea-ecg.png', alt: 'Wide complex PEA ECG', caption: 'Wide QRS >120ms — sodium channel blockade pattern' }],
 
-    summary: 'Empiric NaHCO3 1-2 mEq/kg IV push + calcium gluconate 1g IV immediately; lipid emulsion if TCA suspected',
+    summary: 'Empiric NaHCO3 1-2 mEq/kg IV push + calcium chloride 1 g IV (or calcium gluconate 3 g IV) immediately; lipid emulsion if TCA suspected',
     safetyLevel: 'critical',
   },
 
