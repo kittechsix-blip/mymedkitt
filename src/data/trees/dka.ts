@@ -661,7 +661,7 @@ export const DKA_NODES: DecisionNode[] = [
     body: '**Once K >3.3, insulin infusion can now be started safely.**\n\nBut REMEMBER: Insulin will lower K further. You must:\n• Continue potassium supplementation DURING insulin therapy\n• Target serum K 4-5 mEq/L during acute phase; withhold potassium once K >5.0 (normal renal function) [1]\n• Check K q1-2h × 4-6 hrs, then q4h\n• Adjust K supplementation based on trending\n\n**Proceed to DKA insulin protocol (next node).**',
     citation: [1, 5],
     next: 'dka-insulin-start',
-    summary: 'K+ now >3.3 — safe to start insulin, but continue K+ repletion concurrently. Target K+ >5 during treatment.',
+    summary: 'K+ now >3.5: safe to start insulin, but continue K+ repletion concurrently. Target K+ 4-5 mEq/L; withhold potassium once K+ >5.0.',
   },
 
   {
