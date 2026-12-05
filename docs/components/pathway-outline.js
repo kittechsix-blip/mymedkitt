@@ -56,9 +56,10 @@ function scrollToCurrent(container) {
 }
 /** Scroll the active card just below the sticky header, instantly. */
 function scrollActiveCard(container) {
-    const card = container.querySelector('.decision-card--active');
-    if (!card)
+    const active = container.querySelector('.decision-card--active');
+    if (!active)
         return;
+    const card = active.closest('.active-card-wrap') ?? active;
     const header = container.querySelector('.consult-flow-header');
     const hh = header ? header.getBoundingClientRect().height : 0;
     const top = container.scrollTop + (card.getBoundingClientRect().top - container.getBoundingClientRect().top) - hh - 12;

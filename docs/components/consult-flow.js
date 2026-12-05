@@ -25,7 +25,9 @@ import { takeSearchLanding } from '../services/search-asked.js';
 import { buildSectionRail } from '../services/section-rail.js';
 import { LANDING_GAP_PX, LANDING_OPEN_SELECTOR, landingScrollTop } from '../services/search-landing.js';
 import { getSlot, createSlot, closeSlot, releaseSlot, findOtherFor, findLegacy, clearLegacy, listOpen, isEmptySlot, isClosed, rebaseStart, colourName, colourHex, slotInk, formatAge, positionSig, OPEN_FROM_HOME_KEY, OPEN_CAP_MESSAGE_KEY, } from '../services/open-consults.js';
-import { beginConsultHistory, historySlotId, setConsultSlot, syncConsultHistory, canStepBackViaHistory, stepBackViaHistory, leaveConsultHistory, } from '../services/consult-history.js';
+import { beginConsultHistory, historySlotId, setConsultSlot, syncConsultHistory, canStepBackViaHistory, stepBackViaHistory, leaveConsultHistory, OVERLAY_SELECTOR, } from '../services/consult-history.js';
+import { buildCardNav, showCardNavHint, attachCardSwipe } from './card-nav.js';
+import { cardKeyAction } from '../services/swipe-gesture.js';
 let controller = null;
 let currentConfig = null;
 /**
@@ -88,6 +90,21 @@ let currentEntryNodeId = null;
 let currentTreeId = null;
 let delegatedContainer = null;
 let jumpNodeListenerRegistered = false;
+let cardKeyListenerRegistered = false;
+/** A history step-back is in flight (popstate has not landed): a second Back must wait, not exit the consult. */
+let backPending = false;
+let backPendingTimer = null;
+/** Arrow to refocus once the step-back render lands. */
+let pendingFocus = null;
+function setBackPending(on) {
+    backPending = on;
+    if (backPendingTimer !== null) {
+        window.clearTimeout(backPendingTimer);
+        backPendingTimer = null;
+    }
+    if (on)
+        backPendingTimer = window.setTimeout(() => { backPending = false; backPendingTimer = null; pendingFocus = null; }, 1000);
+}
 let searchOpen = false;
 let resetUndoToast = null;
 /** Where the header back button returns on a deep-linked page, set only by components/onc-drug-consult.ts. */
@@ -119,6 +136,8 @@ function sessionSigNow() {
 }
 /** The consult screen is being left (any route change): dismiss its Undo toast, and let go of its slot (an empty one is discarded). */
 export function leaveConsultScreen() {
+    setBackPending(false);
+    pendingFocus = null;
     resetUndoToast?.dismiss();
     resetUndoToast = null;
     const id = controller?.getEngine().getSlotId();
@@ -150,7 +169,8 @@ const CONSULT_TITLE_OVERRIDES = {
  * title behind .consult-flow-header (position:sticky, z-index:50) — bedside
  * decisions could land on answer buttons before the user saw the question.
  */
-function scrollCardBelowHeader(card) {
+function scrollCardBelowHeader(cardEl) {
+    const card = cardEl.closest('.active-card-wrap') ?? cardEl;
     const main = document.getElementById('main-content');
     if (!main) {
         card.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -170,6 +190,7 @@ function scrollCardBelowHeader(card) {
  * Only the search landing calls this; walking the consult goes through scrollCardBelowHeader.
  */
 function landSearchResult(card) {
+    const wrap = card.closest('.active-card-wrap') ?? card;
     card.querySelectorAll(LANDING_OPEN_SELECTOR).forEach(d => { d.open = true; });
     const main = document.getElementById('main-content');
     if (!main) {
@@ -184,7 +205,7 @@ function landSearchResult(card) {
     // The header is sticky, so where its bottom edge sits depends on the scroll position: measure again
     // after each jump (two passes settle it; a third is a guard) instead of trusting the first reading.
     // With a "You asked" strip above the card, the strip sits just under the header and the card follows it.
-    const anchor = card.previousElementSibling?.classList.contains('asked-strip') ? card.previousElementSibling : card;
+    const anchor = wrap.previousElementSibling?.classList.contains('asked-strip') ? wrap.previousElementSibling : wrap;
     for (let pass = 0; pass < 3; pass++) {
         const headerBottom = header ? header.getBoundingClientRect().bottom : main.getBoundingClientRect().top;
         const cardTop = anchor.getBoundingClientRect().top;
@@ -223,6 +244,8 @@ export async function renderConsultFlow(container, treeId, options) {
 async function openConsultFlow(container, treeId, options) {
     const requestedRoute = window.location.hash;
     forgetOutline(); // a newly opened consult always starts in Cards
+    setBackPending(false);
+    pendingFocus = null;
     // One-shot: consumed here so a stale value can never redirect a later visit or another consult.
     returnRoute = null;
     jumpBack = [];
@@ -318,6 +341,11 @@ async function openConsultFlow(container, treeId, options) {
             }
         }));
     }
+    // ArrowLeft / ArrowRight step the active card (one listener for the life of the page)
+    if (!cardKeyListenerRegistered) {
+        cardKeyListenerRegistered = true;
+        document.addEventListener('keydown', onCardKey);
+    }
     // Check for category-specific entry point override
     const entryOverride = sessionStorage.getItem('medkitt-tree-entry');
     sessionStorage.removeItem('medkitt-tree-entry');
@@ -371,11 +399,16 @@ async function openConsultFlow(container, treeId, options) {
     // Back gesture = Back button: one history entry per card (see services/consult-history.ts)
     flowStage = 'history';
     beginConsultHistory(treeId, (steps) => {
+        setBackPending(false);
         if (!controller || !delegatedContainer)
             return;
         for (let i = 0; i < steps && controller.canGoBack(); i++)
             controller.goBack();
         renderFlow(delegatedContainer);
+        if (pendingFocus) {
+            focusNav(pendingFocus);
+            pendingFocus = null;
+        }
     });
     flowStage = 'render';
     renderFlow(container);
@@ -394,6 +427,146 @@ async function openConsultFlow(container, treeId, options) {
                 setTimeout(() => activeCard.classList.remove('search-landing-flash'), 2200);
             }
         });
+    }
+}
+/** Fold of the three forward handlers (option, continue, input): same side effects, same order. */
+function advance(container, step) {
+    if (!controller)
+        return;
+    forgetOutline();
+    const nextNode = step();
+    // Track node visit for KittMD analytics
+    if (nextNode && currentTreeId) {
+        trackNodeVisit(currentTreeId, nextNode.id, nextNode);
+    }
+    renderFlow(container);
+    // Auto-scroll to new card
+    requestAnimationFrame(() => {
+        const cards = container.querySelectorAll('.decision-card--active');
+        const last = cards[cards.length - 1];
+        if (last) {
+            scrollCardBelowHeader(last);
+        }
+    });
+}
+/** What Back can do right now (the same moves goBackOneCard makes). */
+function canNavBack() {
+    return !!controller && (controller.canGoBack() || jumpBack.length > 0);
+}
+/** Step one card back. False when there is nothing to step to (the first card). */
+function goBackOneCard(container) {
+    if (backPending)
+        return true; // a step is already on its way
+    if (controller?.canGoBack() && canStepBackViaHistory()) {
+        // We own the entry below: let popstate do the step so gesture and button stay in sync.
+        setBackPending(true);
+        stepBackViaHistory();
+        return true;
+    }
+    if (controller?.canGoBack()) {
+        controller.goBack();
+        renderFlow(container);
+        return true;
+    }
+    if (controller && jumpBack.length) {
+        // a page reached by an in-page link: Back goes to the page it was opened from, then on to the card
+        controller.jumpToNode(jumpBack.pop());
+        if (delegatedContainer)
+            renderFlow(delegatedContainer);
+        return true;
+    }
+    return false;
+}
+function showNavHint(text) {
+    const nav = delegatedContainer?.querySelector('.card-nav');
+    if (nav)
+        showCardNavHint(nav, text);
+}
+function blockedHint(dir) {
+    if (dir === 'back') {
+        showNavHint('First card. Use Exit to leave.');
+        return;
+    }
+    const st = controller?.forwardState();
+    if (st?.kind !== 'blocked')
+        return;
+    showNavHint(st.reason === 'choose' ? 'Choose an answer to continue'
+        : st.reason === 'confirm-input' ? 'Tap Continue to confirm'
+            : st.reason === 'acknowledge' ? 'Tap Continue to acknowledge'
+                : 'End of pathway');
+}
+/** Next: re-apply the remembered answer, or Continue on an info card; otherwise say why not. */
+function goForward(container) {
+    if (!controller)
+        return;
+    const st = controller.forwardState();
+    if (st.kind === 'continue')
+        advance(container, () => controller.continueToNext());
+    else if (st.kind === 'redo')
+        advance(container, () => controller.redo());
+    else
+        blockedHint('forward');
+}
+/** After an arrow-button or key move, keep focus on the same-direction arrow in the new render. */
+function focusNav(dir) {
+    delegatedContainer?.querySelector(`.card-nav__btn[data-dir="${dir}"]`)?.focus({ preventScroll: true });
+}
+/** Focus the arrow after a move: now when the card changed at once, or from the step-back handler when a history step is pending. */
+function refocusAfterMove(dir) {
+    if (backPending)
+        pendingFocus = dir;
+    else
+        focusNav(dir);
+}
+function navHandlers(container) {
+    const fromNav = () => !!document.activeElement?.closest('.card-nav');
+    return {
+        canBack: canNavBack,
+        forward: () => controller ? controller.forwardState() : { kind: 'blocked', reason: 'end' },
+        onBack: () => {
+            const focus = fromNav();
+            if (!goBackOneCard(container))
+                blockedHint('back');
+            else if (focus)
+                refocusAfterMove('back');
+        },
+        onForward: () => {
+            const focus = fromNav();
+            goForward(container);
+            if (focus)
+                focusNav('forward');
+        },
+        onBlocked: blockedHint,
+        suspended: () => isOutlineOpen(),
+    };
+}
+function onCardKey(ev) {
+    const container = delegatedContainer;
+    if (!controller || !container)
+        return;
+    const target = ev.target instanceof Element ? ev.target : null;
+    const dir = cardKeyAction(ev, {
+        editableTarget: !!target?.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"]),[role=slider],[role=listbox],[role=tablist],.pipe-table__scroll'),
+        overlayOpen: !!document.querySelector(OVERLAY_SELECTOR),
+        onConsultCard: window.location.hash.startsWith('#/tree/') && !isOutlineOpen() && !!container.querySelector('.active-card-wrap'),
+    });
+    if (!dir)
+        return;
+    ev.preventDefault();
+    if (dir === 'back') {
+        if (!goBackOneCard(container)) {
+            blockedHint('back');
+            return;
+        }
+        refocusAfterMove('back');
+    }
+    else {
+        if (controller.forwardState().kind === 'blocked') {
+            blockedHint('forward');
+            return;
+        }
+        goForward(container);
+        focusNav('forward');
     }
 }
 /** Render the full card stack + active card + header + toolbar */
@@ -439,66 +612,17 @@ function renderFlow(container) {
         if (resumeNote)
             stackContainer.appendChild(buildResumeNote(resumeNote));
         const sessionAnswers = controller.getEngine().getSession()?.answers;
+        const fwd = controller.forwardState();
         const activeCard = createDecisionCard(currentNode, {
             state: 'active',
             config: currentConfig,
             treeId: currentTreeId ?? undefined,
             entryNodeId: currentEntryNodeId ?? undefined,
             answers: sessionAnswers,
-            onOptionSelect: (i) => {
-                if (!controller)
-                    return;
-                forgetOutline();
-                const nextNode = controller.selectOption(i);
-                // Track node visit for KittMD analytics
-                if (nextNode && currentTreeId) {
-                    trackNodeVisit(currentTreeId, nextNode.id, nextNode);
-                }
-                renderFlow(container);
-                // Auto-scroll to new card
-                requestAnimationFrame(() => {
-                    const cards = container.querySelectorAll('.decision-card--active');
-                    const last = cards[cards.length - 1];
-                    if (last) {
-                        scrollCardBelowHeader(last);
-                    }
-                });
-            },
-            onContinue: () => {
-                if (!controller)
-                    return;
-                forgetOutline();
-                const nextNode = controller.continueToNext();
-                // Track node visit for KittMD analytics
-                if (nextNode && currentTreeId) {
-                    trackNodeVisit(currentTreeId, nextNode.id, nextNode);
-                }
-                renderFlow(container);
-                requestAnimationFrame(() => {
-                    const cards = container.querySelectorAll('.decision-card--active');
-                    const last = cards[cards.length - 1];
-                    if (last) {
-                        scrollCardBelowHeader(last);
-                    }
-                });
-            },
-            onInputContinue: (values) => {
-                if (!controller)
-                    return;
-                forgetOutline();
-                const nextNode = controller.continueWithInput(values);
-                if (nextNode && currentTreeId) {
-                    trackNodeVisit(currentTreeId, nextNode.id, nextNode);
-                }
-                renderFlow(container);
-                requestAnimationFrame(() => {
-                    const cards = container.querySelectorAll('.decision-card--active');
-                    const last = cards[cards.length - 1];
-                    if (last) {
-                        scrollCardBelowHeader(last);
-                    }
-                });
-            },
+            rememberedOptionIndex: fwd.kind === 'redo' ? fwd.optionIndex : undefined,
+            onOptionSelect: (i) => advance(container, () => controller.selectOption(i)),
+            onContinue: () => advance(container, () => controller.continueToNext()),
+            onInputContinue: (values) => advance(container, () => controller.continueWithInput(values)),
             onStartOver: () => {
                 if (!controller || !currentEntryNodeId)
                     return;
@@ -515,7 +639,12 @@ function renderFlow(container) {
             stackContainer.appendChild(buildAskedStrip(landing.asked));
         else
             landing = null;
-        stackContainer.appendChild(activeCard);
+        const handlers = navHandlers(container);
+        const wrap = document.createElement('div');
+        wrap.className = 'active-card-wrap';
+        wrap.append(buildCardNav(handlers), activeCard);
+        attachCardSwipe(wrap, activeCard, handlers);
+        stackContainer.appendChild(wrap);
     }
     else {
         landing = null;
@@ -913,47 +1042,41 @@ function renderResults(matches, resultsEl, container) {
 function renderFlowHeader(container, categoryId) {
     const header = document.createElement('div');
     header.className = 'consult-flow-header';
-    // Back button — scroll up or exit
-    const backBtn = document.createElement('button');
-    backBtn.className = 'consult-flow-header__back';
-    backBtn.appendChild(createIcon('back', 'plate-icon'));
-    backBtn.setAttribute('aria-label', 'Back');
-    backBtn.addEventListener('click', () => {
-        if (isOutlineOpen()) {
-            closeOutline(container);
-            return;
-        }
-        if (controller?.canGoBack() && canStepBackViaHistory()) {
-            // We own the entry below: let popstate do the step so gesture and button stay in sync.
-            stepBackViaHistory();
-        }
-        else if (controller?.canGoBack()) {
-            controller.goBack();
-            renderFlow(container);
-        }
-        else if (returnRoute && jumpBack.length) {
-            // a page reached by an in-page link: Back goes to the page it was opened from, then on to the card
-            controller?.jumpToNode(jumpBack.pop());
-            if (delegatedContainer)
-                renderFlow(delegatedContainer);
-        }
-        else if (returnRoute) {
+    // Exit button — leaves the consult (never steps back a card; Back/Next live on the card)
+    const sourceCategoryId = sessionStorage.getItem('medkitt-source-category') || categoryId;
+    const exitCat = sourceCategoryId ? getAllCategories().find(c => c.id === sourceCategoryId) : undefined;
+    const exitBtn = document.createElement('button');
+    exitBtn.type = 'button';
+    exitBtn.className = 'consult-flow-header__exit';
+    exitBtn.appendChild(createIcon('exit', 'plate-icon'));
+    const exitLabel = document.createElement('span');
+    exitLabel.className = 'consult-flow-header__btn-label';
+    exitLabel.textContent = 'Exit';
+    exitBtn.appendChild(exitLabel);
+    exitBtn.setAttribute('aria-label', returnRoute
+        ? 'Exit consult, return to previous page'
+        : sourceCategoryId ? `Exit consult to ${exitCat?.name ?? sourceCategoryId}` : 'Exit consult to Home');
+    exitBtn.addEventListener('click', () => {
+        if (backPending)
+            return; // a step-back is still landing; leaving now would be undone by it
+        removeContextualToolbar();
+        if (returnRoute) {
             const back = returnRoute;
             returnRoute = null;
-            removeContextualToolbar();
             router.navigate(back);
         }
         else {
-            removeContextualToolbar();
             const sourceCategory = sessionStorage.getItem('medkitt-source-category') || categoryId;
             router.navigate(sourceCategory ? `/category/${sourceCategory}` : '/');
         }
     });
-    // Reset button — one tap; offers a short Undo when there was progress to lose
+    // Start over button — one tap; offers a short Undo when there was progress to lose
     const resetBtn = document.createElement('button');
+    resetBtn.type = 'button';
     resetBtn.className = 'consult-flow-header__reset';
-    resetBtn.appendChild(createIcon('reset', 'plate-icon'));
-    resetBtn.setAttribute('aria-label', 'Reset to start');
+    resetBtn.textContent = 'Start over';
+    resetBtn.setAttribute('aria-label', 'Start over from the first card');
+    resetBtn.disabled = !controller || (controller.getCardStack().length === 0 && controller.getCurrentNode()?.id === currentEntryNodeId);
     resetBtn.addEventListener('click', () => {
         if (!controller || !currentEntryNodeId)
             return;
@@ -1073,8 +1196,8 @@ function renderFlowHeader(container, categoryId) {
         removeContextualToolbar();
         router.navigate('/');
     });
-    // Row 1: back, reset, pin ... share, home. Row 2: full title. Row 3: "Section N of M".
-    header.appendChild(backBtn);
+    // Row 1: exit, start over, pin ... share, home. Row 2: full title. Row 3: "Section N of M".
+    header.appendChild(exitBtn);
     header.appendChild(resetBtn);
     header.appendChild(pinBtn);
     header.appendChild(shareBtn);

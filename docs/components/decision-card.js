@@ -192,6 +192,13 @@ function buildOptionsContainer(node, opts) {
             description: opt.description,
             onClick: () => opts.onOptionSelect?.(i),
         });
+        if (i === opts.rememberedOptionIndex) {
+            btn.classList.add('btn-3d--remembered');
+            const tag = document.createElement('span');
+            tag.className = 'btn-3d__remembered';
+            tag.textContent = 'Last answer';
+            btn.appendChild(tag);
+        }
         optionsContainer.appendChild(btn);
     }
     return optionsContainer;

@@ -177,10 +177,11 @@ This is where the major redesign lives.
 
 ```
 ┌─────────────────────────────────┐
-│ ← ↺    A-Fib RVR          🏠  │  ← SPECIALTY-COLORED header
-│  Back Reset              Home   │     Back = scroll up one card
-│                                 │     Reset = jump to first card
+│ Exit  Start over  A-Fib RVR  🏠 │  ← SPECIALTY-COLORED header
+│                                 │     Exit = leave the consult (stays open)
+│                                 │     Start over = first card (with Undo)
 │                🔍               │     Home = dashboard
+│                                 │     Back / Next arrows live on the card
 ├─────────────────────────────────┤  ← search icon (scope: this consult)
 │                                 │
 │  PEARL WHITE BACKGROUND         │
@@ -288,8 +289,10 @@ Search appears as an **icon** (magnifying glass) in the subheader of every scree
 ### 4.1 Top Header Bar (Universal — present on ALL screens except splash)
 | Element | Position | Action |
 |---------|----------|--------|
-| Back button (←) | Left | Scrolls up one card (in consult) or goes back one screen |
-| Reset button (↺) | Left (consult only) | Jumps to beginning of current consult |
+| Exit button | Left (consult only) | Leaves the consult to where you came from; the consult stays open and resumable |
+| Start over button | Left (consult only) | Jumps to the first card of the current consult, with a short Undo |
+| Card Back/Next arrows | Above the active card (consult only) | Step one card; swipe right/left and the ←/→ keys do the same; Next re-applies your last answer after going back, never a guess. On critical safety cards Next and swipe do not advance; the clinician taps Continue. |
+| Back button (←) | Left (non-consult screens) | Goes back one screen |
 | Screen title | Center | Displays current context (specialty name, consult name, etc.) |
 | Home button (🏠) | Right | Returns to dashboard |
 | Search icon (🔍) | Subheader | Taps to expand search bar |
@@ -307,8 +310,7 @@ Search appears as an **icon** (magnifying glass) in the subheader of every scree
 ### 4.3 No Confirmation Dialogs
 - All navigation is **instant** — no "are you sure?" prompts
 - Home goes straight to dashboard
-- Back scrolls up one card
-- Reset goes to first card
+- Back arrow / swipe right / OS back step one card; Exit leaves (consult stays open); Start over has Undo
 - Fast, decisive, zero friction
 
 ---

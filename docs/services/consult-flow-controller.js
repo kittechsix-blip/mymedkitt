@@ -2,9 +2,12 @@
 // Thin wrapper around TreeEngine that maintains a cardStack[] for rendering
 // all answered + current cards simultaneously. TreeEngine is UNCHANGED.
 import { TreeEngine } from './tree-engine.js';
+import { ForwardMemory, forwardStateFor } from './forward-steps.js';
 export class ConsultFlowController {
     constructor(nodes, consultTitle = '') {
         this.cardStack = [];
+        /** Answers given before stepping back, so Next can re-apply them (see forward-steps.ts). */
+        this.forward = new ForwardMemory();
         this.engine = new TreeEngine(nodes);
         // Display snapshot saved beside the session so Home can list open consults without loading a tree.
         // Strings are copied verbatim from the tree data.
@@ -33,10 +36,12 @@ export class ConsultFlowController {
     startConsult(treeId, entryNodeId) {
         this.engine.startTree(treeId, entryNodeId);
         this.cardStack = [];
+        this.forward.clear();
         // Don't add current node to stack — it's rendered separately as the active card
     }
     /** Restore session: rebuild card stack from engine history + answers */
     restoreSession(treeId) {
+        this.forward.clear();
         const restored = this.engine.restoreSession(treeId);
         if (!restored)
             return false;
@@ -92,6 +97,8 @@ export class ConsultFlowController {
         if (!currentNode)
             return null;
         const selectedLabel = currentNode.options?.[optionIndex]?.label;
+        const lenBefore = this.cardStack.length;
+        const taken = { nodeId: currentNode.id, kind: 'option', optionIndex, label: selectedLabel ?? '' };
         // Push current card to answered stack
         this.cardStack.push({
             nodeId: currentNode.id,
@@ -102,6 +109,7 @@ export class ConsultFlowController {
         // Navigate engine
         this.engine.selectOption(optionIndex);
         this.autoSkipIfNeeded();
+        this.recordForward(taken, lenBefore);
         return this.engine.getCurrentNode();
     }
     /** Continue to next node (info nodes) */
@@ -109,6 +117,8 @@ export class ConsultFlowController {
         const currentNode = this.engine.getCurrentNode();
         if (!currentNode)
             return null;
+        const lenBefore = this.cardStack.length;
+        const taken = { nodeId: currentNode.id, kind: 'continue' };
         // Push info card to answered stack (no selection)
         this.cardStack.push({
             nodeId: currentNode.id,
@@ -116,6 +126,7 @@ export class ConsultFlowController {
         });
         this.engine.continueToNext();
         this.autoSkipIfNeeded();
+        this.recordForward(taken, lenBefore);
         return this.engine.getCurrentNode();
     }
     /**
@@ -128,6 +139,8 @@ export class ConsultFlowController {
         const currentNode = this.engine.getCurrentNode();
         if (!currentNode)
             return null;
+        const lenBefore = this.cardStack.length;
+        const taken = { nodeId: currentNode.id, kind: 'input', values: [...values] };
         const session = this.engine.getSession();
         if (session) {
             session.answers[currentNode.id] = values;
@@ -139,7 +152,24 @@ export class ConsultFlowController {
         });
         this.engine.continueToNext();
         this.autoSkipIfNeeded();
+        this.recordForward(taken, lenBefore);
         return this.engine.getCurrentNode();
+    }
+    /** Tell the forward memory a forward move happened (the cards auto-skipped after it are the entries past the one just pushed). */
+    recordForward(taken, lenBefore) {
+        const autoSkipped = this.cardStack.slice(lenBefore + 1).map(e => e.nodeId);
+        this.forward.recordAdvance(taken, autoSkipped, this.engine.getCurrentNode()?.id ?? null);
+    }
+    /** Skippable info nodes are passed automatically in expert mode, except safety-level cards, which the clinician must see. */
+    skipsAutomatically(node) {
+        return !!(node.skippable && node.type === 'info' && node.next && !node.safetyLevel);
+    }
+    /** A critical safety card: Next and swipe never pass it; the clinician taps its own Continue. */
+    heldBySafety(node) {
+        return node.type === 'info' && !!node.next && node.safetyLevel === 'critical';
+    }
+    get forwardSize() {
+        return this.forward.size;
     }
     /** Auto-skip skippable info nodes for expert mode */
     autoSkipIfNeeded() {
@@ -148,7 +178,7 @@ export class ConsultFlowController {
             const node = this.engine.getCurrentNode();
             if (!node)
                 break;
-            if (node.skippable && node.type === 'info' && node.next && !node.safetyLevel) {
+            if (this.skipsAutomatically(node)) {
                 this.cardStack.push({ nodeId: node.id, node, autoAdvanced: true });
                 this.engine.continueToNext();
                 skips++;
@@ -161,22 +191,63 @@ export class ConsultFlowController {
     /** Go back one step */
     goBack() {
         if (this.cardStack.length > 0) {
-            this.cardStack.pop();
+            const entry = this.cardStack.pop();
+            const step = this.stepFor(entry);
+            if (step)
+                this.forward.push(step);
+            else
+                this.forward.clear();
         }
         return this.engine.goBack();
+    }
+    /** The step that carried the clinician past this card, or null when none is known (an answerless landing card). */
+    stepFor(entry) {
+        if (entry.autoAdvanced)
+            return { nodeId: entry.nodeId, kind: 'continue' };
+        if (entry.selectedOptionIndex !== undefined) {
+            const label = entry.node.options?.[entry.selectedOptionIndex]?.label;
+            return label === undefined ? null : { nodeId: entry.nodeId, kind: 'option', optionIndex: entry.selectedOptionIndex, label };
+        }
+        if (entry.node.type === 'input') {
+            const ans = this.engine.getSession()?.answers[entry.nodeId];
+            return { nodeId: entry.nodeId, kind: 'input', values: Array.isArray(ans) ? ans.map(String) : [] };
+        }
+        if (entry.node.type === 'info' && !(entry.node.options && entry.node.options.length > 0)) {
+            return { nodeId: entry.nodeId, kind: 'continue' };
+        }
+        return null;
+    }
+    peekForward() {
+        return this.forward.peek(this.engine.getCurrentNode()?.id ?? null);
+    }
+    forwardState() {
+        const node = this.engine.getCurrentNode();
+        return forwardStateFor(node, this.peekForward(), !!node && this.heldBySafety(node));
+    }
+    /** Re-apply the remembered answer (or Continue). Returns null when there is nothing safe to redo. */
+    redo() {
+        const st = this.forwardState();
+        if (st.kind === 'redo')
+            return this.selectOption(st.optionIndex);
+        if (st.kind === 'continue')
+            return this.continueToNext();
+        return null;
     }
     /** Reset to beginning */
     reset(entryNodeId) {
         this.cardStack = [];
+        this.forward.clear();
         return this.engine.goToEntry(entryNodeId);
     }
     /** Jump to a specific node (clears history) */
     jumpToNode(nodeId) {
         this.cardStack = [];
+        this.forward.clear();
         return this.engine.jumpToNode(nodeId);
     }
     /** Land on a node without erasing answers or history (see TreeEngine.landOnNode); keeps cardStack in step with history. */
     landOnNode(nodeId) {
+        this.forward.clear();
         const before = this.engine.getSession();
         const prevLen = before ? before.history.length : 0;
         const left = before ? before.currentNodeId : '';

@@ -1333,21 +1333,7 @@ body::before {
   z-index: 50;
 }
 
-.consult-flow-header__back {
-  width: 36px;
-  height: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: none;
-  background: rgba(255,255,255,0.15);
-  border-radius: 50%;
-  cursor: pointer;
-  color: #FFFFFF;
-  font-size: 16px;
-  -webkit-tap-highlight-color: transparent;
-}
-
+.consult-flow-header__back,
 .consult-flow-header__reset,
 .consult-flow-header__pin {
   width: 36px;
@@ -1413,6 +1399,7 @@ body::before {
    36px visual circles (keeps the header bar from crowding at 375px). The
    transparent ::after overlay extends the hit area beyond the visible icon. */
 .consult-flow-header__back,
+.consult-flow-header__exit,
 .consult-flow-header__reset,
 .consult-flow-header__pin,
 .consult-flow-header__share,
@@ -1421,6 +1408,7 @@ body::before {
 }
 
 .consult-flow-header__back::after,
+.consult-flow-header__exit::after,
 .consult-flow-header__reset::after,
 .consult-flow-header__pin::after,
 .consult-flow-header__share::after,
@@ -9490,7 +9478,7 @@ body:has(.drug-plate) .app-header { display: none; }
   color: #FFFFFF; text-shadow: none;
 }
 .consult-flow-header { gap: 8px; padding: 10px 12px 12px; }
-.consult-flow-header__back, .consult-flow-header__reset, .consult-flow-header__pin,
+.consult-flow-header__back, .consult-flow-header__exit, .consult-flow-header__reset, .consult-flow-header__pin,
 .consult-flow-header__share, .consult-flow-header__home,
 .specialty-view__back, .specialty-view__home {
   width: 44px; height: 44px; border-radius: 8px; flex-shrink: 0;
@@ -9498,7 +9486,7 @@ body:has(.drug-plate) .app-header { display: none; }
   box-shadow: inset 0 1px 0 rgba(255,233,210,.35), inset 0 -1px 0 rgba(30,8,3,.5), 0 1px 2px rgba(30,8,3,.3);
   color: #FFFFFF; transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
 }
-.consult-flow-header__back:active, .consult-flow-header__reset:active, .consult-flow-header__pin:active,
+.consult-flow-header__back:active, .consult-flow-header__exit:active, .consult-flow-header__reset:active, .consult-flow-header__pin:active,
 .consult-flow-header__share:active, .consult-flow-header__home:active,
 .specialty-view__back:active, .specialty-view__home:active {
   transform: translateY(1px) scale(.96); box-shadow: inset 0 1px 3px rgba(30,8,3,.5);
@@ -9506,6 +9494,50 @@ body:has(.drug-plate) .app-header { display: none; }
 .consult-flow-header__pin[aria-pressed="true"] { background: linear-gradient(#FFFFFF, #F6EDE4); color: var(--color-primary); }
 .consult-flow-header__share, .consult-flow-header__home { margin-left: auto; }
 .consult-flow-header__share + .consult-flow-header__home { margin-left: 0; }
+/* Exit and Start over: auto-width text pills (36px tall, 44px hit area from ::after) */
+.consult-flow-header__exit, .consult-flow-header__reset {
+  width: auto; height: 36px; padding: 0 10px; border: none; border-radius: 18px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  font: 600 13px/1 var(--font-sans); white-space: nowrap; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.consult-flow-header__exit::after, .consult-flow-header__reset::after { width: 100%; min-width: 44px; height: 44px; }
+.consult-flow-header__exit .plate-icon { width: 18px; height: 18px; }
+.consult-flow-header__reset:disabled { opacity: .45; cursor: default; }
+@media (max-width: 360px) {
+  .consult-flow-header { gap: 4px; padding: 10px 8px 12px; }
+  .consult-flow-header__pin, .consult-flow-header__share, .consult-flow-header__home { width: 40px; }
+  .consult-flow-header__exit, .consult-flow-header__reset { padding: 0 8px; }
+}
+
+/* ---------- card navigation: Back / Next row above the active card ---------- */
+.active-card-wrap { touch-action: pan-y pinch-zoom; }
+.active-card-wrap .pipe-table__scroll, .active-card-wrap .info-page-comparison-wrap,
+.active-card-wrap .pz-tabs, .active-card-wrap .info-sheet-toc__row { touch-action: pan-x pan-y pinch-zoom; }
+.card-nav { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; margin: 0 0 6px; }
+.card-nav__btn {
+  min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  padding: 0 10px; border-radius: 8px; border: 1px solid var(--color-border);
+  background: var(--color-surface-card); color: var(--color-primary);
+  font: 600 13px/1 var(--font-sans); cursor: pointer; touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.card-nav__btn .plate-icon { width: 18px; height: 18px; }
+.card-nav__btn--off { opacity: .4; cursor: default; }
+.card-nav__btn--armed { background: var(--color-primary); color: var(--color-primary-foreground); border-color: var(--color-primary); }
+.card-nav__btn:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.card-nav__hint { font-size: 13px; line-height: 1.3; color: var(--color-text-muted); text-align: center; min-height: 2.6em; display: flex; align-items: center; justify-content: center; }
+.consult-flow-header__btn-label { white-space: nowrap; }
+.btn-3d--remembered { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.decision-card--active.is-dragging { transition: none; }
+.decision-card--active.is-settling { transition: transform 180ms cubic-bezier(.23, 1, .32, 1); }
+.btn-3d__remembered {
+  display: inline-block; margin-left: 8px; font-size: 12px; font-weight: 600; line-height: 1.2;
+  padding: 1px 6px; border-radius: 4px; border: 1px solid currentColor; opacity: .85; white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .decision-card--active.is-dragging, .decision-card--active.is-settling { transform: none !important; transition: none; }
+}
 .plate-icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 /* the full title, on its own row, serif, wrapping: never an ellipsis */
 .consult-flow-header__title {
@@ -10126,7 +10158,7 @@ body:has(.drug-plate) .app-header { display: none; }
 .tree-card { border-radius: 6px; box-shadow: var(--card-lift); }
 
 @media (prefers-reduced-motion: reduce) {
-  .btn-3d, .category-card-v2, .consult-flow-header__back { transition: none; }
+  .btn-3d, .category-card-v2, .consult-flow-header__back, .consult-flow-header__exit { transition: none; }
 }
 
 /* ---------- the answer line as the hero (question and info cards) ----------
