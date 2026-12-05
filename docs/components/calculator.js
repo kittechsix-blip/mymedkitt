@@ -1777,11 +1777,36 @@ const CORRECTED_NA_CALCULATOR = {
 // -------------------------------------------------------------------
 // BurnKitt TBSA and Fluids — identical engine/UI, ported by sync-burn-tools.mjs.
 // Existing calculator IDs are retained so consult links and other tools stay intact.
+// Burn tools: dock the page's Back key and title into the tool's own plate (and, for fluids, the description into the fields frame).
+// The page header stays in the DOM, hidden, so its subtitle and the app-header rule that keys off it keep working. Idempotent; no-op if anything is missing.
+function dockBurnChrome(form, withNote = false) {
+    const tool = form.querySelector('.bk-tool');
+    const page = form.parentElement;
+    const header = page?.querySelector(':scope > .calculator-header');
+    if (!tool || !page || !header || tool.hasAttribute('data-docked'))
+        return;
+    const back = header.querySelector('.calculator-plate-back');
+    const title = header.querySelector('.calculator-title');
+    const backSlot = tool.querySelector('[data-slot="back"]');
+    const titleSlot = tool.querySelector('[data-slot="title"]');
+    if (!back || !title || !backSlot || !titleSlot)
+        return;
+    backSlot.append(back);
+    titleSlot.append(title);
+    header.hidden = true;
+    if (withNote) {
+        const desc = page.querySelector(':scope > .calculator-description');
+        const noteSlot = tool.querySelector('[data-slot="note"]');
+        if (desc && noteSlot)
+            noteSlot.append(desc);
+    }
+    tool.setAttribute('data-docked', '');
+}
 const TBSA_ADULT_CALCULATOR = {
     id: 'tbsa-adult', title: 'TBSA Calculator', subtitle: 'Adult / Pediatric · Front + Back',
     description: 'Paint partial- and full-thickness burns on the anatomical map.',
     fields: [], results: [], thresholdNote: '', citations: [],
-    customRender: (container) => { mountTbsa(container, burnSession); },
+    customRender: (container) => { mountTbsa(container, burnSession); dockBurnChrome(container); },
 };
 const TBSA_PEDS_CALCULATOR = {
     ...TBSA_ADULT_CALCULATOR, id: 'tbsa-peds', title: 'TBSA Calculator · Pediatric',
@@ -1789,21 +1814,22 @@ const TBSA_PEDS_CALCULATOR = {
         if (burnSession.tbsa === null)
             burnSession.mode = 'peds';
         mountTbsa(container, burnSession);
+        dockBurnChrome(container);
     },
 };
 const PARKLAND_CALCULATOR = {
     id: 'burn-parkland', title: 'Fluid Resuscitation', subtitle: 'Parkland / Dell Seton / Rule of 10s',
     description: 'Uses the TBSA drawn in the burn tool. Review the selected protocol and actual fluid already given.',
     fields: [], results: [], thresholdNote: '', citations: [],
-    customRender: (container) => { mountFluids(container, burnSession, 'parkland'); },
+    customRender: (container) => { mountFluids(container, burnSession, 'parkland'); dockBurnChrome(container, true); },
 };
 const RULE_OF_10_CALCULATOR = {
     ...PARKLAND_CALCULATOR, id: 'burn-rule-of-10', title: 'Fluid Resuscitation · Rule of 10s',
-    customRender: (container) => { mountFluids(container, burnSession, 'rule-of-10'); },
+    customRender: (container) => { mountFluids(container, burnSession, 'rule-of-10'); dockBurnChrome(container, true); },
 };
 const DELL_SETON_CALCULATOR = {
     ...PARKLAND_CALCULATOR, id: 'burn-dell-seton', title: 'Fluid Resuscitation · Dell Seton',
-    customRender: (container) => { mountFluids(container, burnSession, 'dell-seton'); },
+    customRender: (container) => { mountFluids(container, burnSession, 'dell-seton'); dockBurnChrome(container, true); },
 };
 // -------------------------------------------------------------------
 // ICH Score Calculator

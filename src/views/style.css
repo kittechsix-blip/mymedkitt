@@ -8506,6 +8506,225 @@ body:has(.drug-plate) .app-header { display: none; }
     padding-right: max(24px, calc((100% - 720px) / 2));
   }
 }
+/* ===================================================================
+   Burn tools (TBSA map, fluid resuscitation) as one instrument (Framed). Scope: .bk-tool, and the page that carries a docked tool:
+   .main-content:has(> .calculator-form > .bk-tool[data-docked]). The page header stays in the DOM, hidden (so the app-header rule above still matches);
+   its Back key and title are docked into the tool plate by dockBurnChrome() in calculator.ts. Selected state is umber, never orange.
+   .btn-3d--urgent is not used here and is not touched.
+   =================================================================== */
+.main-content:has(> .calculator-form > .bk-tool[data-docked]) { --mh: clamp(340px, calc(100svh - 372px), 520px); display: flex; flex-direction: column; background: var(--mat); }
+.main-content:has(> .calculator-form > .bk-tool[data-docked]) > * { flex: 0 0 auto; }
+.main-content:has(> .calculator-form > .bk-tool[data-docked]) > .calculator-form { order: 1; padding: 0; }
+.main-content:has(> .calculator-form > .bk-tool[data-docked]) > .calculator-header { display: none; }
+.main-content:has(> .calculator-form > .bk-tool[data-docked]) > .calculator-description { order: 2; margin: 2px 0 0; padding: 10px 4px 4px; text-align: left; color: #5E6A74; font: 400 15px/22px var(--font-serif); }
+.main-content:has(> .calculator-form > .bk-tool[data-docked]) > .calculator-threshold, .main-content:has(> .calculator-form > .bk-tool[data-docked]) > .calculator-citations { order: 3; }
+.main-content:has(> .calculator-form > .bk-tool[data-docked]) > .calculator-threshold:empty { display: none; }
+
+.bk-tool[data-docked] { max-width: none; margin: 0; gap: 10px; color: #141414; font-family: var(--font-sans); }
+.bk-slot { display: contents; }
+.bk-tool .bk-sr, .bk-tool .bk-sr > span { position: absolute !important; width: 1px; height: 1px; margin: -1px !important; padding: 0 !important; overflow: hidden; clip: rect(0 0 0 0); border: 0 !important; white-space: nowrap; }
+.bk-tool .bk-fields > .bk-note { grid-column: 1 / -1; }
+.bk-tool .bk-fields > .bk-note { padding: 0; border-bottom: 1px solid #E7D6C4; }
+.bk-tool .bk-fields > .bk-note > .calculator-description { margin: 0; padding: 10px 12px; color: #5E6A74; font: 400 15px/21px var(--font-serif); text-align: left; }
+.bk-tool .bk-fields > .bk-note:empty { display: none; }
+
+/* ================= the raised umber plate ================= */
+.bk-tool .bk-plate {
+  position: sticky; top: 0; z-index: 6; margin: 0; padding: 6px 8px 8px;
+  background: linear-gradient(to bottom, var(--plate-hi) 0%, var(--plate-mid) 55%, #722A1C 100%);
+  border-radius: 6px; border: 1px solid #5E2216;
+  box-shadow: inset 0 1px 0 rgba(255,233,210,.4), inset 0 -1px 0 rgba(30,8,3,.45), 0 10px 22px -10px rgba(36,16,4,.55), 0 2px 5px rgba(36,16,4,.2);
+  display: grid; gap: 6px;
+}
+.bk-tool .bk-plate--fluid { position: relative; }
+.bk-tool .bk-plate-top { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.bk-tool .bk-plate .calculator-plate-back {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 44px; min-height: 44px; padding: 0; margin: 0;
+  border: 0; border-radius: 8px; cursor: pointer; color: #FFFFFF; background: rgba(255,233,210,.14);
+  box-shadow: inset 0 1px 0 rgba(255,233,210,.35), inset 0 -1px 0 rgba(30,8,3,.5), 0 1px 2px rgba(30,8,3,.3);
+  transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out); -webkit-tap-highlight-color: transparent;
+}
+.bk-tool .bk-plate .calculator-plate-back:active { transform: translateY(1px) scale(.96); box-shadow: inset 0 1px 3px rgba(30,8,3,.5); }
+.bk-tool .bk-plate .calculator-plate-back:focus-visible { outline: 3px solid #FFE9D2; outline-offset: 2px; }
+.bk-tool .bk-ic { width: 20px; height: 20px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bk-tool .bk-plate .calculator-plate-back .bk-ic { width: 22px; height: 22px; }
+.bk-tool .bk-plate .calculator-plate-back__chev { width: 22px; height: 22px; stroke-width: 2; }
+.bk-tool .bk-plate .calculator-plate-back { font-size: 0; }
+
+/* fluids: title sits beside the Back key on the plate */
+.bk-tool .bk-plate--fluid .calculator-title { margin: 0; padding: 0 2px; color: #FFFFFF; text-shadow: 0 1px 1px rgba(30,8,3,.35); font: 400 26px/1.1 var(--font-serif); letter-spacing: -.005em; overflow-wrap: anywhere; }
+
+/* ================= segmented keys on the plate ================= */
+.main-content .bk-tool .bk-seg { display: flex; flex: 1 1 auto; gap: 0; min-width: 0; padding: 3px; background: rgba(30,8,3,.38); border-radius: 10px; box-shadow: inset 0 2px 4px rgba(20,6,2,.55), 0 1px 0 rgba(255,233,210,.25); }
+.main-content .bk-tool .bk-seg > button {
+  flex: 1 1 0; min-width: 0; min-height: 44px; margin: 0; padding: 2px 6px; border: 0; border-radius: 8px; cursor: pointer; text-align: center; white-space: normal;
+  color: #FFE9D2; background: transparent; box-shadow: none; font: 600 12.5px/1.2 var(--font-sans); letter-spacing: 0;
+  transition: transform 120ms var(--ease-out), background 120ms var(--ease-out); -webkit-tap-highlight-color: transparent;
+}
+.main-content .bk-tool .bk-seg > button[aria-pressed="false"] { background: linear-gradient(#FFFFFF, #F1E6D8); color: #3A1A10; box-shadow: 0 2px 0 #B79A82, inset 0 1px 0 #fff; margin-bottom: 2px; }
+.main-content .bk-tool .bk-seg > button[aria-pressed="false"]:active { transform: translateY(2px); box-shadow: 0 0 0 #B79A82, inset 0 1px 3px rgba(36,16,4,.3); }
+.main-content .bk-tool .bk-seg > button[aria-pressed="true"] {
+  background: linear-gradient(#5E2216, #4A190F); color: #FFFFFF; border: 0; box-shadow: inset 0 2px 5px rgba(10,3,1,.6), inset 0 0 0 1px rgba(255,233,210,.18); position: relative;
+}
+.main-content .bk-tool .bk-seg > button[aria-pressed="true"]::after { content: ''; position: absolute; left: 22%; right: 22%; bottom: 4px; height: 2px; border-radius: 1px; background: #FFE9D2; opacity: .85; }
+.main-content .bk-tool .bk-seg > button:focus-visible { outline: 3px solid #FFE9D2; outline-offset: 1px; }
+.bk-tool .bk-plate .bk-seg--proto { flex: none; }
+.bk-tool .bk-plate .bk-seg--proto > button { font-size: 14px; }
+
+/* ================= the reading window (TBSA) ================= */
+.bk-tool .bk-window {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 6px 12px 8px; min-width: 0;
+  background: #FBF5EC; border: 1px solid #5E2216; border-radius: 4px; color-scheme: light;
+  box-shadow: inset 0 2px 5px rgba(36,16,4,.3), 0 1px 0 rgba(255,233,210,.45);
+}
+.bk-tool .bk-window .calculator-title { flex: 1 0 100%; margin: 0; padding: 0; color: #6E271A; font: 600 12.5px/1.1 var(--font-sans); text-shadow: none; letter-spacing: 0; }
+.bk-tool .bk-window output { flex: 1 1 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; margin: 0; padding: 0; background: transparent; border: 0; border-radius: 0; box-shadow: none; }
+.bk-tool .bk-window output .bk-result { font: 500 32px/1 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: -.03em; color: #141414; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bk-tool .bk-window output [data-subtotal] { flex: 0 1 auto; max-width: 46%; text-align: right; text-wrap: balance; font: 400 12px/1.3 'IBM Plex Mono', ui-monospace, monospace; color: #5E2216; }
+
+/* ================= the deck: map well + tool strip in one milled frame ================= */
+.bk-tool .bk-deck {
+  --b: 5px; display: flex; align-items: stretch; gap: 10px; margin: 0; padding: 8px; background: #FBF5EC; min-width: 0;
+  border-style: solid; border-width: var(--b); border-color: var(--mb-top) var(--mb-right) var(--mb-bottom) var(--mb-left); border-radius: 4px;
+  box-shadow: 0 0 0 1px var(--mb-edge), inset 0 0 0 1px rgba(255,226,198,.6), 0 10px 20px -10px rgba(36,16,4,.55), 0 2px 5px rgba(36,16,4,.16);
+}
+.bk-tool .bk-well { flex: 0 0 auto; position: relative; width: calc(var(--mh) * .4); height: var(--mh); overflow: hidden; background: #FFFFFF; border-radius: 3px; box-shadow: inset 0 0 0 1px #D8C4B0, inset 0 2px 6px rgba(36,16,4,.12); }
+.bk-tool .bk-well canvas.bk-canvas {
+  position: absolute; left: calc(var(--mh) * -.1); top: calc(var(--mh) * -.01667); width: calc(var(--mh) * .6); height: auto; max-width: none;
+  border: 0; border-radius: 0; background: transparent; cursor: crosshair; touch-action: none;
+}
+.bk-tool .bk-side { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.bk-tool .bk-side > * { margin: 0; }
+.bk-tool .bk-cap { margin: 0 0 4px; padding: 0 2px; color: #5E2216; font: 600 12.5px/1.2 var(--font-sans); }
+
+/* strip: view pair (on paper), tool keys, brush keys, all raised paper keys; selected = umber */
+
+.main-content .bk-tool .bk-side .bk-seg { flex: none; background: #EADBCB; box-shadow: inset 0 2px 4px rgba(36,16,4,.28), 0 1px 0 #fff; }
+.main-content .bk-tool .bk-side .bk-seg > button { font-size: 14px; padding: 2px 4px; }
+.main-content .bk-tool .bk-side .bk-seg > button[aria-pressed="true"] { background: linear-gradient(var(--plate-hi), var(--plate-lo)); box-shadow: inset 0 2px 5px rgba(30,8,3,.5), inset 0 0 0 1px rgba(255,233,210,.25); }
+.bk-tool .bk-tools { display: flex; flex-direction: column; gap: 6px; }
+.bk-tool .bk-tools > * { flex: none; }
+.main-content .bk-tool .bk-keys button, .main-content .bk-tool .bk-tools > button {
+  display: flex; align-items: center; justify-content: flex-start; gap: 8px; width: 100%; min-height: 44px; margin: 0; padding: 0 10px; text-align: left;
+  border: 1px solid #B79A82; border-radius: 8px; cursor: pointer; color: #3A1A10; font: 600 14px/1.1 var(--font-sans);
+  background: linear-gradient(#FFFFFF, #F1E6D8); box-shadow: 0 2px 0 #B79A82, inset 0 1px 0 #fff; -webkit-tap-highlight-color: transparent;
+  transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
+}
+.main-content .bk-tool .bk-keys button:active, .main-content .bk-tool .bk-tools > button:active { transform: translateY(2px); box-shadow: 0 0 0 #B79A82, inset 0 1px 3px rgba(36,16,4,.3); }
+.main-content .bk-tool .bk-keys button[aria-pressed="true"], .main-content .bk-tool .bk-tools > button[aria-pressed="true"] {
+  background: linear-gradient(var(--plate-hi), var(--plate-lo)); color: #FFFFFF; border-color: #5E2216;
+  box-shadow: inset 0 2px 5px rgba(30,8,3,.5), inset 0 0 0 1px rgba(255,233,210,.25); transform: translateY(1px);
+}
+.main-content .bk-tool .bk-tools > button[data-action=undo] { margin-top: 0; }
+.main-content .bk-tool .bk-keys button:focus-visible, .main-content .bk-tool .bk-tools > button:focus-visible, .main-content .bk-tool input:focus-visible, .main-content .bk-tool select:focus-visible { outline: 3px solid var(--color-umber); outline-offset: 2px; }
+.bk-tool .bk-brush { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+.main-content .bk-tool .bk-brush button { flex-direction: column; justify-content: center; gap: 4px; padding: 0 2px; text-align: center; font-size: 11.5px; letter-spacing: 0; min-width: 0; }
+.bk-tool .bk-brush button::before { content: ''; flex: 0 0 auto; width: 18px; height: 18px; --r: 4px; background: radial-gradient(circle, currentColor var(--r), transparent calc(var(--r) + .6px)); }
+.bk-tool .bk-brush button[data-brush-key="12"]::before { --r: 6.5px; }
+.bk-tool .bk-brush button[data-brush-key="24"]::before { --r: 8.6px; }
+
+/* peds age select: a styled select in the strip */
+.main-content .bk-tool .bk-side > label[data-age-wrap] { display: grid; gap: 3px; color: #5E2216; font: 600 12.5px/1.2 var(--font-sans); }
+.main-content .bk-tool select:not(.bk-sr) {
+  min-height: 44px; padding: 0 28px 0 10px; color: #141414; font: 600 14px/1.1 var(--font-sans); color-scheme: light; width: 100%; appearance: none; -webkit-appearance: none;
+  background: #FFFFFF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A3324' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 6px center / 18px;
+  border: 1px solid #5E2216; border-radius: 4px; box-shadow: inset 0 2px 5px rgba(36,16,4,.3), 0 1px 0 rgba(255,255,255,.8);
+}
+
+/* the quiet rest: method note, Clear / Reset, manual override, details */
+.bk-tool[data-docked] > div > small, .bk-tool[data-docked] small { color: #5E6A74; font: 400 14px/20px var(--font-serif); padding: 0 4px; }
+.main-content .bk-tool .bk-row:not(.bk-seg):not(.bk-tools) { gap: 10px; }
+.main-content .bk-tool .bk-row:not(.bk-seg):not(.bk-tools) > button { min-height: 44px; border: 1px solid #B79A82; border-radius: 8px; color: #3A1A10; font: 600 14px/1.1 var(--font-sans); background: linear-gradient(#FFFFFF, #F1E6D8); box-shadow: 0 2px 0 #B79A82, inset 0 1px 0 #fff; }
+.main-content .bk-tool .bk-row:not(.bk-seg):not(.bk-tools) > button:active { transform: translateY(2px); box-shadow: 0 0 0 #B79A82; }
+.main-content .bk-tool input[type=number] {
+  min-height: 48px; padding: 0 12px; font: 500 18px/1 'IBM Plex Mono', ui-monospace, monospace; color: #141414; background: #FFFFFF; color-scheme: light;
+  border: 1px solid #5E2216; border-radius: 4px; box-shadow: inset 0 2px 5px rgba(36,16,4,.3), 0 1px 0 rgba(255,255,255,.8);
+}
+.main-content .bk-tool input[type=number]::placeholder { font: 400 14px/1 var(--font-sans); color: #7A6E66; }
+.main-content .bk-tool label { color: #3A1A10; font: 600 13px/1.25 var(--font-sans); }
+.bk-tool [data-error]:empty { display: none; }
+.bk-tool [data-error] { color: var(--color-danger); font-weight: 600; }
+.bk-tool[data-docked] details { background: #FFFFFF; border: 1px solid var(--color-border); border-radius: 8px; padding: 0 12px; }
+.bk-tool[data-docked] details > summary { color: var(--color-umber); }
+.bk-tool[data-docked] details a { color: var(--color-umber); }
+.bk-tool[data-docked] table { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+
+/* ================= fluids: instrument fields frame ================= */
+.bk-tool .bk-fields {
+  --b: 5px; display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 0; padding: 0; overflow: hidden; background: #FBF5EC; min-width: 0;
+  border-style: solid; border-width: var(--b); border-color: var(--mb-top) var(--mb-right) var(--mb-bottom) var(--mb-left); border-radius: 4px;
+  box-shadow: 0 0 0 1px var(--mb-edge), inset 0 0 0 1px rgba(255,226,198,.6), 0 10px 20px -10px rgba(36,16,4,.55), 0 2px 5px rgba(36,16,4,.16);
+}
+.bk-tool .bk-fields > .bk-grid { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px 12px 14px; border-bottom: 1px solid #E7D6C4; }
+.bk-tool .bk-fields > [data-parkland] { display: contents; }
+.bk-tool .bk-fields > [data-parkland][hidden] { display: none !important; }
+.bk-tool .bk-fields > [data-parkland].bk-card { background: transparent; border: 0; padding: 0; }
+.bk-tool .bk-fields label { margin: 0; }
+.bk-tool .bk-fields > [data-parkland] > label, .bk-tool .bk-fields > [data-parkland] > .bk-formula, .bk-tool .bk-fields > [data-volume-label], .bk-tool .bk-fields > [data-crrt-label] { padding: 12px; border-bottom: 1px solid #E7D6C4; display: grid; gap: 6px; align-content: end; }
+.bk-tool .bk-fields > [data-parkland] > .bk-formula { grid-column: 1 / -1; }
+.bk-tool .bk-fields > [data-volume-label] { grid-column: 1 / -1; }
+.bk-tool .bk-fields:has(> [data-parkland]:not([hidden])) > [data-volume-label] { grid-column: auto; }
+.bk-tool .bk-fields > [data-crrt-label] { grid-column: 1 / -1; border-bottom: 0; display: flex; align-items: center; gap: 12px; min-height: 52px; }
+.bk-tool .bk-fields > [data-crrt-label] input { width: 26px; height: 26px; min-height: 26px; flex: 0 0 auto; accent-color: var(--color-umber); }
+.bk-tool .bk-fields > :last-child { border-bottom: 0; }
+.bk-tool .bk-formula-keys { display: grid; gap: 6px; }
+.bk-tool .bk-formula-keys button { justify-content: flex-start; padding: 0 12px; }
+.bk-tool .bk-formula-keys button::before { content: ''; flex: 0 0 auto; width: 12px; height: 12px; border-radius: 50%; border: 2px solid currentColor; box-sizing: border-box; }
+.bk-tool .bk-formula-keys button[aria-pressed="true"]::before { background: currentColor; box-shadow: inset 0 0 0 2px var(--color-umber); }
+
+/* number + unit: one joined field, unit in a fixed slot */
+.bk-tool label.bk-has-unit { position: relative; }
+.bk-tool label.bk-has-unit .bk-name { display: block; }
+.bk-tool label.bk-has-unit input { padding-right: 64px; }
+.bk-tool label.bk-has-unit .bk-unit {
+  position: absolute; right: 1px; bottom: 1px; width: 56px; height: 46px; display: flex; align-items: center; justify-content: center;
+  color: #5E2216; font: 600 13px/1 var(--font-sans); background: linear-gradient(#F6EBDD, #E7D6C4); border-left: 1px solid #5E2216; border-radius: 0 3px 3px 0; pointer-events: none;
+}
+.bk-tool .bk-fields > [data-volume-label] .bk-unit, .bk-tool .bk-fields > [data-parkland] > label .bk-unit { right: 13px; bottom: 13px; }
+.bk-tool label.bk-has-unit .bk-unit { box-shadow: inset 0 1px 0 rgba(255,255,255,.7); }
+.bk-tool .bk-fields input[type=number] { width: 100%; }
+
+/* 24-hour strip: umber, not orange */
+.bk-tool .bk-strip { background: #FFFFFF; border: 1px solid #D8C4B0; border-radius: 6px; padding: 12px; }
+.bk-tool .bk-strip figcaption strong, .bk-tool .bk-strip-periods strong { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-weight: 500; }
+.bk-tool .bk-strip-track { border-color: var(--color-umber); }
+.bk-tool .bk-strip-track b + b { border-left-color: var(--color-umber); }
+.bk-tool .bk-strip-elapsed { background: var(--color-umber); }
+.bk-tool .bk-strip-now span { background: var(--color-umber); }
+.bk-tool .bk-strip-now i { border-top-color: var(--color-umber); }
+.bk-tool .bk-strip-periods div + div { border-left-color: #D8C4B0; }
+
+/* the result: a framed display, the number and its unit on one line */
+.bk-tool .bk-readout.bk-card {
+  --b: 5px; margin: 0; padding: 14px 14px 16px; background: #FBF5EC; color: #141414; font: 400 16px/24px var(--font-serif); min-width: 0; overflow-wrap: anywhere;
+  border-style: solid; border-width: var(--b); border-color: var(--mb-top) var(--mb-right) var(--mb-bottom) var(--mb-left); border-radius: 4px;
+  box-shadow: 0 0 0 1px var(--mb-edge), inset 0 0 0 1px rgba(255,226,198,.6), 0 10px 20px -10px rgba(36,16,4,.55), 0 2px 5px rgba(36,16,4,.16);
+}
+.bk-tool .bk-readout.bk-card > .bk-result {
+  display: block; margin: 2px 0 10px; padding: 10px 12px; background: #FFFFFF; border: 1px solid #5E2216; border-radius: 4px; color: #141414;
+  font: 500 clamp(22px, 7.4vw, 30px)/1.1 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: -.03em; white-space: nowrap; overflow-x: auto; font-variant-numeric: tabular-nums;
+  box-shadow: inset 0 2px 5px rgba(36,16,4,.3), 0 1px 0 rgba(255,255,255,.8);
+}
+.bk-tool .bk-readout h3 { margin: 0 0 6px; color: #6E271A; font: 600 15px/1.25 var(--font-sans); }
+.bk-tool .bk-readout p { margin: 0 0 8px; }
+.bk-tool .bk-readout p > strong:first-child { font-family: var(--font-sans); font-size: 14px; color: #3A1A10; }
+.bk-tool .bk-readout a { color: var(--color-umber); }
+.bk-tool .bk-readout.bk-warning { border-left: 5px solid #B22222; }
+.bk-tool .bk-readout:not(:has(.bk-result)):not(:has(h3)) { font: 500 14px/20px var(--font-sans); color: #5E2216; }
+
+/* long protocol names and narrow phones */
+@media (max-width: 379px) {
+  .main-content .bk-tool .bk-seg > button { font-size: 12px; padding: 2px 3px; }
+  .bk-tool .bk-window output .bk-result { font-size: 28px; }
+.bk-tool .bk-fields > .bk-grid { gap: 8px; padding: 10px; }
+}
+
+/* Formula caption sits like a field label; the keys are the raised keys above */
+.bk-tool .bk-formula { display: grid; gap: 6px; }
+.bk-tool .bk-formula .bk-cap { margin: 0; padding: 0; color: #3A1A10; font: 600 13px/1.25 var(--font-sans); }
+.bk-tool .bk-formula-keys button { width: 100%; }
+
+
 /* the stroke sheets inset themselves (width: min(100% - 24px, 720px)); no mat padding on top of that, and the plate takes the sheet's width */
 .main-content.calculator-container--nihss:has(> .calculator-header--plate) { padding-left: 0; padding-right: 0; }
 @media (min-width: 640px) {

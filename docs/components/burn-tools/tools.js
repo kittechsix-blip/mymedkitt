@@ -7,8 +7,8 @@ export function createBurnSession() {
 // In-memory only: retained while moving between tools, cleared on reload.
 export const burnSession = createBurnSession();
 const css = `
-.bk-tool{font-family:inherit;font-size:15px;line-height:1.45;color:#26211e;max-width:560px;margin:auto;display:grid;gap:12px}.bk-tool *{box-sizing:border-box}.bk-tool button,.bk-tool input,.bk-tool select{font:inherit;min-height:44px;border:1px solid #c9b8aa;border-radius:10px;padding:8px 12px;background:white;color:#26211e;max-width:100%}.bk-tool button{cursor:pointer;box-shadow:0 2px 0 #c9b8aa;font-weight:600}.bk-tool button[aria-pressed=true]{background:#BF5700;color:white;border-color:#BF5700}.bk-tool button:focus-visible,.bk-tool input:focus-visible,.bk-tool select:focus-visible{outline:3px solid #BF5700;outline-offset:2px}.bk-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.bk-row>*{flex:1}.bk-tool label{display:grid;gap:4px;font-size:13px;font-weight:600}.bk-tool input{width:100%;min-width:0}.bk-card{background:#fff;border:1px solid #ddcfc4;border-radius:14px;padding:14px}.bk-tool p{margin:0 0 8px}.bk-tool p:last-child{margin-bottom:0}.bk-tool h3{font-size:16px;margin:0 0 8px}.bk-tool small{font-size:12px;color:#60544b}.bk-result{font-size:30px;font-weight:750;font-variant-numeric:tabular-nums}.bk-warning{border-left:4px solid #B22222}.bk-canvas{display:block;width:100%;height:auto;touch-action:none;user-select:none;background:#fff;border:1px solid #ddcfc4;border-radius:14px;cursor:crosshair}.bk-tool details>summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600}.bk-tool ul{padding-left:20px;margin:8px 0}.bk-tool .bk-check{display:flex;align-items:center;gap:10px}.bk-check input{width:20px;height:20px;min-height:20px}.bk-muted{color:#60544b}.bk-tool output{display:block}.bk-tool table{width:100%;font-size:12px;border-collapse:collapse}.bk-tool td,.bk-tool th{padding:5px;text-align:left;border-bottom:1px solid #eee}.bk-tool .bk-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
-.bk-strip{margin:0;display:grid;gap:6px}.bk-strip figcaption strong{font-size:18px;font-variant-numeric:tabular-nums}.bk-strip-now{position:relative;height:30px}.bk-strip-now span{position:absolute;top:0;white-space:nowrap;background:#26211e;color:#fff;font-size:12px;font-weight:700;line-height:1;padding:5px 9px;border-radius:999px}.bk-strip-now i{position:absolute;bottom:0;border:6px solid transparent;border-top-color:#26211e;border-bottom-width:0;transform:translateX(-50%)}.bk-strip-track{position:relative;display:flex;height:16px;border:2px solid #BF5700;border-radius:8px;overflow:hidden;background:#fff}.bk-strip-track b+b{border-left:2px solid #BF5700}.bk-strip-elapsed{position:absolute;top:0;bottom:0;left:0;background:#BF5700;opacity:.4}.bk-strip-axis{position:relative;height:16px;font-size:12px;color:#60544b}.bk-strip-axis span{position:absolute;top:0;white-space:nowrap}.bk-strip-periods{display:flex}.bk-strip-periods div{min-width:0;display:grid;padding-right:6px}.bk-strip-periods div+div{padding-left:8px;border-left:2px solid #ddcfc4}.bk-strip-periods strong{font-size:18px;font-variant-numeric:tabular-nums}
+.bk-tool{font-family:inherit;font-size:15px;line-height:1.45;color:#26211e;max-width:560px;margin:auto;display:grid;gap:12px}.bk-tool *{box-sizing:border-box}.bk-tool button,.bk-tool input,.bk-tool select{font:inherit;min-height:44px;border:1px solid #c9b8aa;border-radius:10px;padding:8px 12px;background:white;color:#26211e;max-width:100%}.bk-tool button{cursor:pointer;box-shadow:0 2px 0 #c9b8aa;font-weight:600}.bk-tool button[aria-pressed=true]{background:#8A3324;color:white;border-color:#8A3324}.bk-tool button:focus-visible,.bk-tool input:focus-visible,.bk-tool select:focus-visible{outline:3px solid #8A3324;outline-offset:2px}.bk-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.bk-row>*{flex:1}.bk-tool label{display:grid;gap:4px;font-size:13px;font-weight:600}.bk-tool input{width:100%;min-width:0}.bk-card{background:#fff;border:1px solid #ddcfc4;border-radius:14px;padding:14px}.bk-tool p{margin:0 0 8px}.bk-tool p:last-child{margin-bottom:0}.bk-tool h3{font-size:16px;margin:0 0 8px}.bk-tool small{font-size:12px;color:#60544b}.bk-result{font-size:30px;font-weight:750;font-variant-numeric:tabular-nums}.bk-warning{border-left:4px solid #B22222}.bk-canvas{display:block;width:100%;height:auto;touch-action:none;user-select:none;background:#fff;border:1px solid #ddcfc4;border-radius:14px;cursor:crosshair}.bk-tool details>summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600}.bk-tool ul{padding-left:20px;margin:8px 0}.bk-tool .bk-check{display:flex;align-items:center;gap:10px}.bk-check input{width:20px;height:20px;min-height:20px}.bk-muted{color:#60544b}.bk-tool output{display:block}.bk-tool table{width:100%;font-size:12px;border-collapse:collapse}.bk-tool td,.bk-tool th{padding:5px;text-align:left;border-bottom:1px solid #eee}.bk-tool .bk-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.bk-strip{margin:0;display:grid;gap:6px}.bk-strip figcaption strong{font-size:18px;font-variant-numeric:tabular-nums}.bk-strip-now{position:relative;height:30px}.bk-strip-now span{position:absolute;top:0;white-space:nowrap;background:#26211e;color:#fff;font-size:12px;font-weight:700;line-height:1;padding:5px 9px;border-radius:999px}.bk-strip-now i{position:absolute;bottom:0;border:6px solid transparent;border-top-color:#26211e;border-bottom-width:0;transform:translateX(-50%)}.bk-strip-track{position:relative;display:flex;height:16px;border:2px solid #8A3324;border-radius:8px;overflow:hidden;background:#fff}.bk-strip-track b+b{border-left:2px solid #8A3324}.bk-strip-elapsed{position:absolute;top:0;bottom:0;left:0;background:#8A3324;opacity:.4}.bk-strip-axis{position:relative;height:16px;font-size:12px;color:#60544b}.bk-strip-axis span{position:absolute;top:0;white-space:nowrap}.bk-strip-periods{display:flex}.bk-strip-periods div{min-width:0;display:grid;padding-right:6px}.bk-strip-periods div+div{padding-left:8px;border-left:2px solid #ddcfc4}.bk-strip-periods strong{font-size:18px;font-variant-numeric:tabular-nums}
 `;
 function shell(container, html) {
     container.innerHTML = '';
@@ -24,18 +24,25 @@ function shell(container, html) {
     container.append(root);
     return root;
 }
+const ICONS = { paint: 'M4 20c0-3 2-4 4-4M8 16l9-9a2.1 2.1 0 013 3l-9 9a4 4 0 01-3 1z', erase: 'M4 15l8-9 8 8-5 5H9zM9 20h11M8.5 11.5l6 6', undo: 'M9 7L4 12l5 5M4 12h10a6 6 0 010 12' };
+const icon = (name) => `<svg class="bk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[name]}"/></svg>`;
+// "Weight (kg)": name and unit in separate spans; the parentheses stay in the DOM (visually hidden) so textContent and the accessible name are unchanged.
+const unitLabel = (name, unit) => `<span class="bk-name">${name}</span><span class="bk-paren bk-sr">(</span><span class="bk-unit">${unit}</span><span class="bk-paren bk-sr">)</span>`;
 function numeric(input) { return input.value.trim() === '' ? NaN : Number(input.value); }
 function fmt(n) { return n.toLocaleString('en-US', { maximumFractionDigits: 1 }); }
 function clean(session) { session.paint.front.fill(0); session.paint.back.fill(0); session.tbsa = null; session.manual = false; }
 export function mountTbsa(container, session = burnSession, onChange) {
     const root = shell(container, `
-    <div class="bk-row" role="group" aria-label="Body proportions"><button data-mode="adult">Adult · Rule of 9s</button><button data-mode="peds">Pediatric · Lund-Browder</button></div>
+    <div class="bk-plate"><div class="bk-plate-top"><div class="bk-slot" data-slot="back"></div><div class="bk-row bk-seg" role="group" aria-label="Body proportions"><button data-mode="adult">Adult · Rule of 9s</button><button data-mode="peds">Pediatric · Lund-Browder</button></div></div>
+    <div class="bk-window"><div class="bk-slot" data-slot="title"></div><output class="bk-card" aria-live="polite"><strong class="bk-result" data-total></strong><div data-subtotal></div></output></div></div>
+    <div class="bk-deck"><div class="bk-well"><canvas class="bk-canvas" width="${WIDTH}" height="${HEIGHT}" aria-label="Paint burned skin on body diagram"></canvas></div>
+    <div class="bk-side">
     <label data-age-wrap>Patient age group<select data-age>${LUND_BROWDER_AGES.map((a, i) => `<option value="${i}">${a.label}</option>`).join('')}</select></label>
-    <output class="bk-card" aria-live="polite"><strong class="bk-result" data-total></strong><div data-subtotal></div></output>
-    <div class="bk-row" role="group" aria-label="Body surface"><button data-view="front">Front</button><button data-view="back">Back</button></div>
-    <div class="bk-row"><button data-action="paint">Paint</button><button data-action="erase">Erase</button><button data-action="undo">Undo</button></div>
-    <label>Brush size<select data-brush><option value="6">Fine</option><option value="12" selected>Medium</option><option value="24">Broad</option></select></label>
-    <canvas class="bk-canvas" width="${WIDTH}" height="${HEIGHT}" aria-label="Paint burned skin on body diagram"></canvas>
+    <div class="bk-row bk-seg" role="group" aria-label="Body surface"><button data-view="front">Front</button><button data-view="back">Back</button></div>
+    <div class="bk-row bk-tools"><button data-action="paint">${icon('paint')}Paint</button><button data-action="erase">${icon('erase')}Erase</button><button data-action="undo">${icon('undo')}Undo</button></div>
+    <div class="bk-brushbox"><div class="bk-cap" aria-hidden="true">Brush size</div><div class="bk-keys bk-brush" role="group" aria-label="Brush size"><button type="button" data-brush-key="6">Fine</button><button type="button" data-brush-key="12">Medium</button><button type="button" data-brush-key="24">Broad</button></div></div>
+    <label class="bk-sr">Brush size<select data-brush tabindex="-1" aria-hidden="true"><option value="6">Fine</option><option value="12" selected>Medium</option><option value="24">Broad</option></select></label>
+    </div></div>
     <small>Paint partial- and full-thickness burns only. Superficial redness is excluded. Front and back are added together. The outlined regions are the exact calculation map.</small>
     <div class="bk-row"><button data-action="clear">Clear this side</button><button data-action="reset">Reset both sides</button></div>
     <label>Manual TBSA override (%)<input data-manual type="number" inputmode="decimal" min="0" max="100" step="0.1" placeholder="0"></label>
@@ -46,6 +53,8 @@ export function mountTbsa(container, session = burnSession, onChange) {
     const manual = root.querySelector('[data-manual]');
     const age = root.querySelector('[data-age]');
     const ageWrap = root.querySelector('[data-age-wrap]');
+    const brush = root.querySelector('[data-brush]');
+    const syncBrush = () => root.querySelectorAll('[data-brush-key]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.brushKey === brush.value)));
     const error = root.querySelector('[data-error]');
     const history = [];
     let erasing = false, active = null, last = null;
@@ -65,6 +74,7 @@ export function mountTbsa(container, session = burnSession, onChange) {
         age.value = String(session.age);
         ageWrap.hidden = session.mode !== 'peds';
         ageWrap.style.display = ageWrap.hidden ? 'none' : '';
+        syncBrush();
         root.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === session.mode)));
         root.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === session.view)));
         root.querySelector('[data-action=paint]').setAttribute('aria-pressed', String(!erasing));
@@ -90,6 +100,7 @@ export function mountTbsa(container, session = burnSession, onChange) {
     });
     root.querySelectorAll('[data-view]').forEach(b => b.onclick = () => { if (active !== null)
         return; session.view = b.dataset.view; refresh(); });
+    root.querySelectorAll('[data-brush-key]').forEach(b => b.onclick = () => { brush.value = b.dataset.brushKey; syncBrush(); });
     age.onchange = () => { session.age = Number(age.value); refresh(true); };
     root.querySelectorAll('[data-action]').forEach(b => b.onclick = () => {
         if (active !== null)
@@ -131,7 +142,7 @@ export function mountTbsa(container, session = burnSession, onChange) {
     function draw(e) {
         const p = point(e);
         const from = last ?? p;
-        stroke(bodyModel(session.mode, session.view), session.paint[session.view], from.x, from.y, p.x, p.y, Number(root.querySelector('[data-brush]').value), erasing);
+        stroke(bodyModel(session.mode, session.view), session.paint[session.view], from.x, from.y, p.x, p.y, Number(brush.value), erasing);
         last = p;
     }
     canvas.onpointerdown = e => { if (active !== null || !e.isPrimary || e.button !== 0)
@@ -176,13 +187,15 @@ export function mountTbsa(container, session = burnSession, onChange) {
 }
 export function mountFluids(container, session = burnSession, initialTab = 'dell-seton', onChange) {
     const root = shell(container, `
-    <div class="bk-row" role="group" aria-label="Fluid protocol"><button data-tab="dell-seton">Dell Seton</button><button data-tab="parkland">Parkland</button><button data-tab="rule-of-10">Rule of 10s</button></div>
-    <div class="bk-grid"><label>Weight (kg)<input data-weight type="number" inputmode="decimal" min="0" step="any" placeholder="Enter weight"></label><label>TBSA (%)<input data-tbsa type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="Enter TBSA"></label></div>
+    <div class="bk-plate bk-plate--fluid"><div class="bk-plate-top"><div class="bk-slot" data-slot="back"></div><div class="bk-slot" data-slot="title"></div></div>
+    <div class="bk-row bk-seg bk-seg--proto" role="group" aria-label="Fluid protocol"><button data-tab="dell-seton">Dell Seton</button><button data-tab="parkland">Parkland</button><button data-tab="rule-of-10">Rule of 10s</button></div></div>
+    <div class="bk-fields"><div class="bk-note" data-slot="note"></div>
+    <div class="bk-grid"><label class="bk-has-unit">${unitLabel('Weight ', 'kg')}<input data-weight type="number" inputmode="decimal" min="0" step="any" placeholder="Enter weight"></label><label class="bk-has-unit">${unitLabel('TBSA ', '%')}<input data-tbsa type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="Enter TBSA"></label></div>
+    <div data-parkland class="bk-card"><div class="bk-formula"><div class="bk-cap" aria-hidden="true">Formula</div><select data-multiplier class="bk-sr" tabindex="-1" aria-hidden="true"><option value="4">Classic Parkland · 4 mL/kg/%</option><option value="3">Pediatric starting formula · 3 mL/kg/%</option></select><div class="bk-keys bk-formula-keys" role="group" aria-label="Formula"><button type="button" data-multiplier-key="4">Classic Parkland · 4 mL/kg/%</button><button type="button" data-multiplier-key="3">Pediatric starting formula · 3 mL/kg/%</button></div></div><label>Hours since burn<input data-hours type="number" inputmode="decimal" min="0" max="24" step="any" placeholder="Enter hours"></label></div>
+    <label data-volume-label class="bk-has-unit">${unitLabel('Total resuscitation fluid already given since burn ', 'mL')}<input data-volume type="number" inputmode="decimal" min="0" step="any" value="0"></label>
+    <label data-crrt-label class="bk-check"><input data-crrt type="checkbox">CRRT has started</label></div>
     <figure data-strip class="bk-card bk-strip" aria-label="24-hour fluid plan from time of burn"></figure>
-    <div data-parkland class="bk-card"><label>Formula<select data-multiplier><option value="4">Classic Parkland · 4 mL/kg/%</option><option value="3">Pediatric starting formula · 3 mL/kg/%</option></select></label><label>Hours since burn<input data-hours type="number" inputmode="decimal" min="0" max="24" step="any" placeholder="Enter hours"></label></div>
-    <label data-volume-label>Total resuscitation fluid already given since burn (mL)<input data-volume type="number" inputmode="decimal" min="0" step="any" value="0"></label>
-    <label data-crrt-label class="bk-check"><input data-crrt type="checkbox">CRRT has started</label>
-    <output data-result class="bk-card" aria-live="polite"></output>
+    <output data-result class="bk-card bk-readout" aria-live="polite"></output>
     <details data-source><summary>Dell Seton protocol and source</summary>
     <p>Institutional protocol transcribed in myMedKitt’s Burns → Dell-Seton (DSMC-UT) Burn Protocol, attributed to Jayson D. Aydelotte, MD, FACS, Burn Medical Director.</p>
     <p><strong>&lt;20%:</strong> No protocol-driven burn fluid resuscitation. Assess other hydration needs separately.</p>
@@ -202,6 +215,7 @@ export function mountFluids(container, session = burnSession, initialTab = 'dell
     function refresh() {
         const w = numeric(weight), t = numeric(tbsa), v = numeric(volume), h = numeric(hours);
         root.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tab === tab)));
+        root.querySelectorAll('[data-multiplier-key]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.multiplierKey === multiplier.value)));
         visible('[data-parkland]', tab === 'parkland');
         visible('[data-volume-label]', tab !== 'rule-of-10');
         visible('[data-crrt-label]', tab === 'dell-seton');
@@ -268,6 +282,7 @@ export function mountFluids(container, session = burnSession, initialTab = 'dell
     const saveFluids = () => { session.fluids = { volume: volume.value, hours: hours.value, crrt: crrt.checked, multiplier: multiplier.value }; refresh(); };
     volume.oninput = hours.oninput = saveFluids;
     crrt.onchange = multiplier.onchange = saveFluids;
+    root.querySelectorAll('[data-multiplier-key]').forEach(b => b.onclick = () => { multiplier.value = b.dataset.multiplierKey; saveFluids(); });
     refresh();
     return () => root.remove();
 }
