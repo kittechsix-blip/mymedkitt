@@ -687,10 +687,14 @@ function makeFigureOpenable(imgEl: HTMLImageElement, caption: string): void {
   imgEl.setAttribute('role', 'button');
   imgEl.setAttribute('tabindex', '0');
   imgEl.setAttribute('aria-label', 'Open full size image: ' + imgEl.alt);
-  const open = (): void => showImageLightbox(imgEl.src, caption);
+  const open = (): void => {
+    // one viewer at a time: focus stays on the figure behind it, so a second Enter must not stack another
+    if (document.querySelector('.image-lightbox-overlay')) return;
+    showImageLightbox(imgEl.src, caption);
+  };
   imgEl.addEventListener('click', open);
   imgEl.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) open(); }
   });
 }
 
