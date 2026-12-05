@@ -3101,9 +3101,9 @@ const BURNS_ESCHAROTOMY: InfoPage = {
     {
       heading: 'Cut-Line Map: Where to Incise',
       image: {
-        src: 'images/burns/burns-escharotomy-cut-lines.svg',
-        alt: 'Escharotomy cut-line map showing red incision paths on chest, arms, hands, legs, and feet',
-        caption: 'Red = actual escharotomy incisions. Black = neurovascular danger zones to mark and avoid before cutting.',
+        src: 'images/burns/burns-escharotomy-lines-commons.svg',
+        alt: 'Escharotomy incision lines on the neck, chest, arms and legs, with labeled nerves and vessels to avoid: radial sensory branch, ulnar nerve, radial nerve, cephalic vein, long and short saphenous veins, posterior tibial vessels, common peroneal and sural nerves',
+        caption: 'Dashed red = escharotomy incision lines. Black = nerves and vessels to avoid. Hand and digit incisions: see Extremity Technique. Image: MillaAndriana08, Wikimedia Commons, CC BY-SA 4.0.',
       },
       body: 'Use the map as the procedural anchor. **Mark the intended cut lines before incision.** For limbs, cut the **medial and lateral mid-axial lines** between flexor and extensor surfaces. For chest/trunk restriction, cut the **bilateral anterior/mid-axillary lines** from clavicle to costal margin and connect across the costal margin when needed. For hand involvement, use **dorsal intermetacarpal incisions** rather than palmar cuts. The bedside question is: does the circumferential eschar behave like a tourniquet? If perfusion or ventilation is threatened, open the eschar now and involve burn surgery early.',
     },
@@ -3130,6 +3130,10 @@ const BURNS_ESCHAROTOMY: InfoPage = {
     {
       heading: 'Fasciotomy Indications',
       body: '• Persistent vascular compromise **after adequate escharotomy**\n• **Electrical burns** (deep tissue injury exceeds surface appearance)\n• Compartment pressure >30 mmHg post-escharotomy\n• **Requires OR and surgical consultation** — not a bedside procedure\n• 4-compartment fasciotomy of the leg is most common',
+    },
+    {
+      heading: 'Image Credits',
+      body: '\u2022 **Escharotomy incision lines:** MillaAndriana08, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Escharatomy_and_fasciotomy_milla_andriana.svg). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Unmodified.',
     },
   ],
   citations: [
