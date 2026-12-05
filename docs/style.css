@@ -3106,6 +3106,16 @@ body.critical-actions-open {
   margin-bottom: 16px;
 }
 
+/* point-first cards (question/info with choices or Continue): the figure sits between the main point and the choices.
+   With choices the figure is height-capped (whole image, object-fit: contain) and opens the full-size viewer on tap. */
+.decision-card--point-first > .wizard-images { margin: 2px 0 10px; gap: 12px; }
+.decision-card--figure-capped .wizard-image-figure { margin-bottom: 0; }
+.decision-card--figure-capped .wizard-image-figure > .wizard-image {
+  width: 100%; height: 170px; max-height: 170px; object-fit: contain; padding: 6px; cursor: zoom-in;
+}
+.decision-card--figure-capped .wizard-image-figure > .wizard-image-caption { padding: 7px 12px 8px; }
+.decision-card--figure-capped .wizard-image-figure > .wizard-image:focus-visible { outline: 3px solid var(--color-primary, #8A3324); outline-offset: -3px; }
+
 /* Desktop: cap consult figures so they don't push controls below the fold */
 @media (min-width: 768px) {
   .wizard-image-figure {
@@ -10021,6 +10031,31 @@ body:has(.drug-plate) .app-header { display: none; }
 .decision-card--active:has(> .decision-card__options) > .card-accordion .card-accordion__content { padding-bottom: 8px; }
 .decision-card--active:has(> .decision-card__options) > .reference-citations-inline { margin: 8px 0 4px; }
 .decision-card--active > .decision-card__options { margin-top: 10px; padding: 10px; gap: 10px; }
+
+/* i02 point-first cards: the title is the headline; padding-only tightening, no font size reduced. */
+.decision-card.decision-card--point-first.decision-card--point-first.decision-card--point-first.decision-card--active > .decision-card__title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: -0.005em;
+  color: var(--color-text-primary, #141414);
+  text-wrap: balance; overflow-wrap: break-word; hyphens: manual;
+  margin: 0 0 10px; padding: 0;
+  background: none; border: 0; box-shadow: none;
+}
+.decision-card.decision-card--point-first.decision-card--point-first.decision-card--point-first.decision-card--active { padding: 14px 14px 16px; margin-bottom: 12px; }
+.decision-card.decision-card--point-first.decision-card--point-first.decision-card--point-first.decision-card--active > .card-answer { margin-bottom: 10px; }
+.decision-card.decision-card--point-first.decision-card--point-first.decision-card--point-first.decision-card--active > .card-summary.card-answer,
+.decision-card.decision-card--point-first.decision-card--point-first.decision-card--point-first.decision-card--active > .decision-card__body.card-answer:not(.card-answer--long):not(:has(input, table, ol, ul, button.btn-3d, [data-step])) {
+  padding: 12px 16px 14px; margin-bottom: 10px;
+}
+.decision-card.decision-card--point-first.decision-card--point-first.decision-card--point-first.decision-card--active > .card-answer--lines .answer-line { padding-top: 8px; padding-bottom: 8px; }
+.decision-card.decision-card--point-first.decision-card--point-first.decision-card--point-first.decision-card--active > .card-answer--lines .answer-line:first-child { padding-top: 2px; }
+.decision-card.decision-card--point-first.decision-card--point-first.decision-card--point-first.decision-card--active > .card-answer--lines .answer-line:last-child { padding-bottom: 2px; }
+.decision-card.decision-card--point-first.decision-card--point-first.decision-card--point-first.decision-card--active > .card-answer--lines .answer-line::before { top: calc(8px + .66em - 3px); }
+.decision-card.decision-card--point-first.decision-card--point-first.decision-card--point-first.decision-card--active > .card-answer--lines .answer-line:first-child::before { top: calc(2px + .66em - 3px); }
+.decision-card.decision-card--point-first.decision-card--point-first.decision-card--point-first.decision-card--active > .decision-card__options { margin-top: 0; padding: 8px; gap: 8px; }
+.decision-card.decision-card--point-first.decision-card--point-first.decision-card--point-first.decision-card--active > .decision-card__options > .btn-3d { padding-top: 9px; padding-bottom: 9px; }
+.decision-card.decision-card--point-first.decision-card--point-first.decision-card--point-first.decision-card--active > .decision-card__options + * { margin-top: 18px; }
+.decision-card.decision-card--point-first.decision-card--point-first.decision-card--point-first.decision-card--active > .safety-banner:not(.mse-summary-banner) { margin-top: 0; }
 
 /* ---------- safety points as warning plates (f05) ----------
    A safety banner may be restyled, never quieted. The label is a raised plate in the banner's colour (red critical,

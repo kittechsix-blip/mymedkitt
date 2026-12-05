@@ -2,7 +2,7 @@
 // Renders a single decision node as a card in the card stack.
 // Active cards show full content + 3D buttons. Answered cards show compact summary.
 
-import { renderBodyText } from './text-renderer.js';
+import { renderBodyText, showImageLightbox } from './text-renderer.js';
 import { setAnswerLines } from './answer-lines.js';
 import { markChapters } from './detail-chapters.js';
 import { isDoseCalcOptedOut } from '../data/dose-calc-optout.js';
@@ -188,6 +188,17 @@ function renderActiveQuestion(card: HTMLElement, node: DecisionNode, opts: CardO
   // Safety banner (always visible, above everything)
   renderSafetyBanner(card, node);
 
+  const hasOptions = !!node.options;
+  if (hasOptions) {
+    // Point-first order: main point, figures, choices, then the supporting blocks.
+    card.classList.add('decision-card--point-first', 'decision-card--figure-capped');
+    renderMainPoint(card, node);
+    renderNodeImages(card, node, true);
+    card.appendChild(buildOptionsContainer(node, opts));
+    appendSupporting(card, node, opts, buildMoreDetails(node));
+    return;
+  }
+
   // Images (before body so visual examples appear above explanatory text)
   renderNodeImages(card, node);
 
@@ -201,29 +212,38 @@ function renderActiveQuestion(card: HTMLElement, node: DecisionNode, opts: CardO
   if (node.citation?.length && opts.config) {
     renderInlineCitations(card, node.citation, opts.config.citations);
   }
+}
 
-  // Option buttons
-  if (node.options) {
-    const optionsContainer = document.createElement('div');
-    optionsContainer.className = 'decision-card__options';
+/** The option buttons of a question (or branching info) card. */
+function buildOptionsContainer(node: DecisionNode, opts: CardOptions): HTMLElement {
+  const optionsContainer = document.createElement('div');
+  optionsContainer.className = 'decision-card__options';
 
-    for (let i = 0; i < node.options.length; i++) {
-      const opt = node.options[i];
+  const options = node.options ?? [];
+  for (let i = 0; i < options.length; i++) {
+    const opt = options[i];
 
-      let variant: 'charcoal' | 'critical' | 'urgent' = 'charcoal';
-      if (opt.urgency === 'critical') variant = 'critical';
-      else if (opt.urgency === 'urgent') variant = 'urgent';
+    let variant: 'charcoal' | 'critical' | 'urgent' = 'charcoal';
+    if (opt.urgency === 'critical') variant = 'critical';
+    else if (opt.urgency === 'urgent') variant = 'urgent';
 
-      const btn = create3DButton(opt.label, {
-        variant,
-        description: opt.description,
-        onClick: () => opts.onOptionSelect?.(i),
-      });
+    const btn = create3DButton(opt.label, {
+      variant,
+      description: opt.description,
+      onClick: () => opts.onOptionSelect?.(i),
+    });
 
-      optionsContainer.appendChild(btn);
-    }
+    optionsContainer.appendChild(btn);
+  }
+  return optionsContainer;
+}
 
-    card.appendChild(optionsContainer);
+/** Everything that follows the choices on a point-first card, in the old relative order. */
+function appendSupporting(card: HTMLElement, node: DecisionNode, opts: CardOptions, details: HTMLElement | null): void {
+  if (details) card.appendChild(details);
+  renderCalcLinks(card, node);
+  if (node.citation?.length && opts.config) {
+    renderInlineCitations(card, node.citation, opts.config.citations);
   }
 }
 
@@ -240,6 +260,30 @@ function renderActiveInfo(card: HTMLElement, node: DecisionNode, opts: CardOptio
   // Safety banner (always visible, above everything)
   renderSafetyBanner(card, node);
 
+  // Branching options (Flow Rider FLAG fix 2026-05-06):
+  // type: 'info' nodes can carry an options[] array for branching decisions
+  // (e.g. RHF rhf-start: Unstable / Stable / Intubated / PAH crisis).
+  // Previously renderActiveInfo only rendered node.next, dead-ending any
+  // info node with options[].
+  const hasOptions = !!node.options && node.options.length > 0;
+  if (hasOptions || node.next) {
+    // Point-first order: main point, figures, choices (or Continue), then the supporting blocks.
+    card.classList.add('decision-card--point-first');
+    if (hasOptions) card.classList.add('decision-card--figure-capped');
+    renderMainPoint(card, node);
+    renderNodeImages(card, node, hasOptions);
+    if (hasOptions) {
+      card.appendChild(buildOptionsContainer(node, opts));
+    } else {
+      card.appendChild(create3DButton('Continue \u2192', {
+        variant: 'charcoal',
+        onClick: () => opts.onContinue?.(),
+      }));
+    }
+    appendSupporting(card, node, opts, buildMoreDetails(node));
+    return;
+  }
+
   renderNodeImages(card, node);
 
   // Summary + accordion body OR plain body
@@ -249,40 +293,6 @@ function renderActiveInfo(card: HTMLElement, node: DecisionNode, opts: CardOptio
 
   if (node.citation?.length && opts.config) {
     renderInlineCitations(card, node.citation, opts.config.citations);
-  }
-
-  // Branching options (Flow Rider FLAG fix 2026-05-06):
-  // type: 'info' nodes can carry an options[] array for branching decisions
-  // (e.g. RHF rhf-start: Unstable / Stable / Intubated / PAH crisis).
-  // Previously renderActiveInfo only rendered node.next, dead-ending any
-  // info node with options[].
-  if (node.options && node.options.length > 0) {
-    const optionsContainer = document.createElement('div');
-    optionsContainer.className = 'decision-card__options';
-
-    for (let i = 0; i < node.options.length; i++) {
-      const opt = node.options[i];
-
-      let variant: 'charcoal' | 'critical' | 'urgent' = 'charcoal';
-      if (opt.urgency === 'critical') variant = 'critical';
-      else if (opt.urgency === 'urgent') variant = 'urgent';
-
-      const btn = create3DButton(opt.label, {
-        variant,
-        description: opt.description,
-        onClick: () => opts.onOptionSelect?.(i),
-      });
-
-      optionsContainer.appendChild(btn);
-    }
-
-    card.appendChild(optionsContainer);
-  } else if (node.next) {
-    const continueBtn = create3DButton('Continue \u2192', {
-      variant: 'charcoal',
-      onClick: () => opts.onContinue?.(),
-    });
-    card.appendChild(continueBtn);
   }
 }
 
@@ -555,6 +565,13 @@ function renderSafetyBanner(container: HTMLElement, node: DecisionNode): void {
 
 /** Need-to-Know: Render body with summary + accordion, or plain body if no summary */
 function renderBodyWithAccordion(container: HTMLElement, node: DecisionNode): void {
+  renderMainPoint(container, node);
+  const details = buildMoreDetails(node);
+  if (details) container.appendChild(details);
+}
+
+/** The always-visible main point: the summary paragraph, or the plain body when there is no summary. */
+function renderMainPoint(container: HTMLElement, node: DecisionNode): void {
   if (node.summary) {
     // Summary paragraph (always visible)
     const summaryEl = document.createElement('p');
@@ -564,44 +581,43 @@ function renderBodyWithAccordion(container: HTMLElement, node: DecisionNode): vo
     setAnswerLines(summaryEl, { noDoseCalc: isDoseCalcOptedOut(node.id) });
     container.appendChild(summaryEl);
     container.classList.add('decision-card--answer-first');
-
-    // Full body in accordion
-    if (node.body) {
-      const details = document.createElement('details');
-      details.className = 'card-accordion';
-      const summary = document.createElement('summary');
-      summary.className = 'card-accordion__trigger';
-      summary.textContent = 'More Details';
-      details.appendChild(summary);
-
-      const content = document.createElement('div');
-      content.className = 'card-accordion__content';
-      renderBodyText(content, node.body, { noDoseCalc: isDoseCalcOptedOut(node.id) });
-      markChapters(content);
-
-      // Pearls callout inside accordion
-      if (node.pearls) {
-        const pearlBox = document.createElement('div');
-        pearlBox.className = 'pearl-callout';
-        pearlBox.textContent = node.pearls;
-        content.appendChild(pearlBox);
-      }
-
-      details.appendChild(content);
-      container.appendChild(details);
-    }
-  } else {
+  } else if (node.body) {
     // No summary — render body as normal (backward compatible)
-    if (node.body) {
-      const body = document.createElement('div');
-      body.className = 'decision-card__body';
-      renderBodyText(body, node.body, { noDoseCalc: isDoseCalcOptedOut(node.id) });
-      markAnswerLine(body);
-      setAnswerLines(body, { noDoseCalc: isDoseCalcOptedOut(node.id) });
-      container.appendChild(body);
-      container.classList.add('decision-card--answer-first');
-    }
+    const body = document.createElement('div');
+    body.className = 'decision-card__body';
+    renderBodyText(body, node.body, { noDoseCalc: isDoseCalcOptedOut(node.id) });
+    markAnswerLine(body);
+    setAnswerLines(body, { noDoseCalc: isDoseCalcOptedOut(node.id) });
+    container.appendChild(body);
+    container.classList.add('decision-card--answer-first');
   }
+}
+
+/** The "More Details" accordion (full body + pearls) that goes with a summary; null when there is none. */
+function buildMoreDetails(node: DecisionNode): HTMLElement | null {
+  if (!node.summary || !node.body) return null;
+  const details = document.createElement('details');
+  details.className = 'card-accordion';
+  const summary = document.createElement('summary');
+  summary.className = 'card-accordion__trigger';
+  summary.textContent = 'More Details';
+  details.appendChild(summary);
+
+  const content = document.createElement('div');
+  content.className = 'card-accordion__content';
+  renderBodyText(content, node.body, { noDoseCalc: isDoseCalcOptedOut(node.id) });
+  markChapters(content);
+
+  // Pearls callout inside accordion
+  if (node.pearls) {
+    const pearlBox = document.createElement('div');
+    pearlBox.className = 'pearl-callout';
+    pearlBox.textContent = node.pearls;
+    content.appendChild(pearlBox);
+  }
+
+  details.appendChild(content);
+  return details;
 }
 
 /** Feature 2: Progressive Disclosure Tabs (When to Use, Pearls, Evidence) */
@@ -635,7 +651,7 @@ function renderProgressiveTabs(container: HTMLElement, node: DecisionNode): void
   container.appendChild(tabsContainer);
 }
 
-function renderNodeImages(container: HTMLElement, node: DecisionNode): void {
+function renderNodeImages(container: HTMLElement, node: DecisionNode, openable = false): void {
   if (!node.images || node.images.length === 0) return;
 
   const gallery = document.createElement('div');
@@ -651,6 +667,7 @@ function renderNodeImages(container: HTMLElement, node: DecisionNode): void {
     imgEl.className = 'wizard-image';
     imgEl.loading = 'lazy';
     figure.appendChild(imgEl);
+    if (openable) makeFigureOpenable(imgEl, img.caption || img.alt);
 
     if (img.caption) {
       const caption = document.createElement('figcaption');
@@ -663,6 +680,18 @@ function renderNodeImages(container: HTMLElement, node: DecisionNode): void {
   }
 
   container.appendChild(gallery);
+}
+
+/** A height-capped card figure opens the app's full-size viewer on tap, Enter or Space. */
+function makeFigureOpenable(imgEl: HTMLImageElement, caption: string): void {
+  imgEl.setAttribute('role', 'button');
+  imgEl.setAttribute('tabindex', '0');
+  imgEl.setAttribute('aria-label', 'Open full size image: ' + imgEl.alt);
+  const open = (): void => showImageLightbox(imgEl.src, caption);
+  imgEl.addEventListener('click', open);
+  imgEl.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+  });
 }
 
 function renderCalcLinks(container: HTMLElement, node: DecisionNode): void {

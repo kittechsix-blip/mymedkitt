@@ -190,7 +190,7 @@ function scrollToCardCitation(num: string): void {
 }
 
 /** Show a fullscreen image lightbox. imageSrc is relative to docs/ (e.g. 'images/ugib/blakemore-tube.jpg'). */
-function showImageLightbox(imageSrc: string, caption: string): void {
+export function showImageLightbox(imageSrc: string, caption: string): void {
   const overlay = document.createElement('div');
   overlay.className = 'image-lightbox-overlay';
 

@@ -187,7 +187,7 @@ function scrollToCardCitation(num) {
     }
 }
 /** Show a fullscreen image lightbox. imageSrc is relative to docs/ (e.g. 'images/ugib/blakemore-tube.jpg'). */
-function showImageLightbox(imageSrc, caption) {
+export function showImageLightbox(imageSrc, caption) {
     const overlay = document.createElement('div');
     overlay.className = 'image-lightbox-overlay';
     const img = document.createElement('img');
