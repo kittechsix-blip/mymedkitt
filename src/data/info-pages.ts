@@ -14492,7 +14492,7 @@ const TIF_UTLEY_STEPS: InfoPage = {
   sections: [
     {
       heading: 'Overview',
-      body: 'The Utley maneuver is the lifesaving bedside intervention when cuff hyperinflation fails to control TIF hemorrhage. **Success rate >80%** for controlling hemorrhage via direct digital tamponade of the innominate artery.',
+      body: '[See the Utley maneuver picture](#/tree/tracheo-innominate-fistula/node/tif-finger-tamponade)\n\nThe Utley maneuver is the lifesaving bedside intervention when cuff hyperinflation fails to control TIF hemorrhage. **Success rate >80%** for controlling hemorrhage via direct digital tamponade of the innominate artery.',
     },
     {
       heading: 'Step 1: Secure Airway',

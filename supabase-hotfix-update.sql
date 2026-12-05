@@ -1,17 +1,13 @@
 -- =====================================================================
 -- MedKitt — Auto-generated UPDATE SQL for changed nodes
--- Generated: 2026-12-04
+-- Generated: 2026-12-05
 -- Review carefully, then paste into Supabase SQL Editor.
 -- =====================================================================
 
 BEGIN;
 
--- Node: mcp-red-flag-check (2 field(s) changed)
-UPDATE decision_nodes SET data = '{"type":"question","module":2,"title":"Red Flag Assessment","body":"**Are ANY red flags present?**\n\n**Historical:**\n• Age >40 with first psychiatric symptoms\n• Acute onset (hours-days vs weeks-months)\n• No prior psychiatric history\n• Recent head trauma\n• Known medical illness (cancer, HIV, thyroid)\n• New medications or recent changes\n\n**Clinical:**\n• Visual hallucinations (vs auditory)\n• Fluctuating consciousness\n• Disorientation (time, place, person)\n• Abnormal vital signs\n• Focal neurologic findings\n• Signs of intoxication/withdrawal","citation":[1,2],"options":[{"label":"Yes — red flags present","description":"Needs organic workup","next":"mcp-delirium-vs-psychosis","urgency":"urgent"},{"label":"No — no red flags","description":"None of the listed findings, history unknown or unverified. A first psychiatric episode counts as a red flag: choose Yes.","next":"mcp-moderate-risk"}],"summary":"Red flags present (including a first psychiatric episode) = organic workup. No red flags, history unknown = moderate workup."}'::jsonb
-WHERE id = 'mcp-red-flag-check' AND tree_id = 'medical-clearance-psych';
-
--- Node: mcp-moderate-risk (1 field(s) changed)
-UPDATE decision_nodes SET data = '{"type":"info","module":4,"title":"Moderate Risk Workup","body":"**No red flags, but psychiatric history unknown or unverified:**\n\n**Reasonable workup:**\n• Fingerstick glucose\n• CBC, BMP\n• Toxicology screen\n• UA (especially elderly)\n• TSH\n\n**Clinical judgment drives additional testing.**\nThis is an intermediate approach — not as extensive as delirium but more than minimal.","citation":[1],"next":"mcp-disposition","summary":"Moderate risk: glucose, CBC, BMP, tox, UA, TSH. Clinical judgment for more."}'::jsonb
-WHERE id = 'mcp-moderate-risk' AND tree_id = 'medical-clearance-psych';
+-- Node: trach-bleeding-massive (2 field(s) changed)
+UPDATE decision_nodes SET data = '{"type":"info","module":5,"title":"Massive Trach Hemorrhage","body":"**MASSIVE HEMORRHAGE - TIF protocol:**\n\n**Step 1: Hyperinflate the cuff**\n- Inject 50 mL air into cuff (adult)\n- Creates tamponade against innominate artery\n- If uncuffed tube: replace with cuffed ETT\n\n**Step 2: If cuff hyperinflation fails - UTLEY MANEUVER**\n[See the Utley maneuver: picture and step-by-step](#/tree/tracheo-innominate-fistula/node/tif-utley-technique)\n- Insert finger into tracheostomy stoma\n- Apply digital compression of innominate artery against posterior sternum\n- Maintain pressure until OR\n\n**Step 3: Resuscitate**\n- Activate massive transfusion protocol\n- Reverse anticoagulation\n- Aggressive suctioning of blood\n\n**Definitive treatment:**\n- Emergency OR for median sternotomy\n- Innominate artery ligation and resection\n- Cardiothoracic surgery consultation STAT\n\n**Do NOT attempt interventional radiology - mortality too high.** [4][6][7][8]","citation":[4,6,7,8],"next":"trach-disposition-ent","images":[{"src":"images/tracheo-innominate-fistula/cuff-hyperinflation.svg","alt":"Tracheostomy cuff hyperinflated with 50 mL of air to tamponade the innominate artery","caption":"Step 1: hyperinflate the cuff to tamponade the innominate artery."},{"src":"images/tracheo-innominate-fistula/utley-maneuver.svg","alt":"Utley maneuver showing a finger inserted through the tracheostomy stoma compressing the innominate artery against the posterior sternum","caption":"Step 2 (Utley): finger through stoma compresses the innominate artery against the sternum."}],"summary":"Hyperinflate cuff 50mL, Utley maneuver if fails (finger compression against sternum), emergency sternotomy","safetyLevel":"critical"}'::jsonb
+WHERE id = 'trach-bleeding-massive' AND tree_id = 'trach-emergency';
 
 COMMIT;
