@@ -365,7 +365,7 @@ export const PEA_ARREST_NODES: DecisionNode[] = [
     type: 'info',
     module: 4,
     title: 'Hypovolemia',
-    body: '**Hypovolemia: collapsed IVC → rapid volume resuscitation.**\n\n**Immediate actions:**\n• Rapid 1-2L crystalloid IV bolus\n• IO access if IV access delayed\n• Identify and address bleeding source\n\n**If hemorrhagic:**\n• Activate massive transfusion protocol\n• Permissive hypotension target (SBP 80-90) once ROSC\n• TXA 1g IV if within 3 hours of injury\n\n**If non-hemorrhagic:**\n• Sepsis → broad-spectrum antibiotics\n• Anaphylaxis → [Epinephrine](#/drug/epinephrine/anaphylaxis) IM\n• Adrenal crisis → hydrocortisone 100 mg IV',
+    body: '**Hypovolemia: collapsed IVC → rapid volume resuscitation.**\n\n**Immediate actions:**\n• Rapid 1-2L crystalloid IV bolus\n• IO access if IV access delayed\n• Identify and address bleeding source\n\n**If hemorrhagic:**\n• Activate massive transfusion protocol\n• Permissive hypotension target (SBP 80-90) once ROSC\n• TXA 1g IV if within 3 hours of injury\n\n**If non-hemorrhagic:**\n• Sepsis → broad-spectrum antibiotics\n• Anaphylaxis → [Epinephrine](#/drug/epinephrine/cardiac arrest) 1 mg IV/IO every 3-5 min per ACLS + rapid IV crystalloid (IM/autoinjector anaphylaxis dosing is not adequate in arrest)\n• Adrenal crisis → hydrocortisone 100 mg IV',
     citation: [5, 7],
     next: 'pea-cpr',
 
