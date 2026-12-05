@@ -749,7 +749,7 @@ export const SALICYLATE_NODES: DecisionNode[] = [
 ];
 
 export const SALICYLATE_CRITICAL_ACTIONS = [
-  { text: 'Sodium bicarbonate 150 mEq (3 amps) in 1L D5W at 200-250 mL/hr for urine alkalinization', nodeId: 'sal-bicarb-bolus' },
+  { text: 'Sodium bicarbonate 150 mEq (3 amps) in 1L D5W at 150-200 mL/hr, titrated to urine output 2-3 mL/kg/hr, for urine alkalinization', nodeId: 'sal-bicarb-bolus' },
   { text: 'Target urine pH 7.5-8.0 (recheck q2-4h) to enhance renal elimination', nodeId: 'sal-alkalinize-monitor' },
   { text: 'Hemodialysis for severe toxicity (EXTRIP): altered MS, ARDS/pulmonary edema requiring O2, standard therapy failing, or pH ≤7.20; by level regardless of symptoms — >100 mg/dL (recommended) or >90 mg/dL (suggested), lower threshold >80 mg/dL if impaired kidney function', nodeId: 'sal-hd-indications' },
   { text: 'Avoid acetazolamide — lowers serum pH and displaces salicylate from albumin (increases free toxic drug)', nodeId: 'sal-bicarb-bolus' },
