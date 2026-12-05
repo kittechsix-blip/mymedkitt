@@ -350,6 +350,9 @@ function showInlineDoseCalc(
     tag.className = 'weight-carry-chip__tag';
     tag.textContent = 'From earlier entry';
     chip.prepend(tag);
+    // Show it above the weight field (DOM order, so reading order matches and mode switches cannot undo it).
+    const row = chip.parentElement?.querySelector(':scope > .dose-calc-input-row');
+    if (row) row.before(chip);
     chip.addEventListener('click', () => {
       tag.textContent = 'In use';
       chip.classList.add('weight-carry-chip--used');
@@ -357,25 +360,29 @@ function showInlineDoseCalc(
   }
 
   // Weight outside the field's own limits: a note only; the value and the calculation are untouched.
-  calcPanel.querySelectorAll<HTMLInputElement>('input.dose-calc-input').forEach((inp) => {
-    inp.addEventListener('input', () => {
-      const section = inp.closest('.dose-calc-input-section');
-      let note = section?.querySelector<HTMLElement>('.dose-calc-range-note') ?? null;
-      const v = parseFloat(inp.value);
-      const lo = parseFloat(inp.min);
-      const hi = parseFloat(inp.max);
-      const out = inp.value !== '' && Number.isFinite(v) && Number.isFinite(lo) && Number.isFinite(hi) && (v < lo || v > hi);
-      if (!out) { note?.remove(); return; }
-      if (!note) {
-        note = document.createElement('div');
-        note.className = 'dose-calc-range-note';
-        note.setAttribute('role', 'status');
-        inp.closest('.dose-calc-input-row')?.after(note);
-      }
-      const aria = inp.getAttribute('aria-label') || '';
-      const u = /\bkg\b/i.test(aria) ? ' kg' : /\bcm\b/i.test(aria) ? ' cm' : '';
-      note.textContent = `Outside this field's limits: ${inp.min} to ${inp.max}${u}`;
-    });
+  const checkLimits = (inp: HTMLInputElement): void => {
+    const section = inp.closest('.dose-calc-input-section');
+    let note = section?.querySelector<HTMLElement>('.dose-calc-range-note') ?? null;
+    const v = parseFloat(inp.value);
+    const lo = parseFloat(inp.min);
+    const hi = parseFloat(inp.max);
+    const out = inp.value !== '' && Number.isFinite(v) && Number.isFinite(lo) && Number.isFinite(hi) && (v < lo || v > hi);
+    if (!out) { note?.remove(); return; }
+    if (!note) {
+      note = document.createElement('div');
+      note.className = 'dose-calc-range-note';
+      note.setAttribute('role', 'status');
+      inp.closest('.dose-calc-input-row')?.after(note);
+    }
+    const aria = inp.getAttribute('aria-label') || '';
+    const u = /\bkg\b/i.test(aria) ? ' kg' : /\bcm\b/i.test(aria) ? ' cm' : '';
+    note.textContent = `Outside this field's limits: ${inp.min} to ${inp.max}${u}`;
+  };
+  const limitInputs = calcPanel.querySelectorAll<HTMLInputElement>('input.dose-calc-input');
+  limitInputs.forEach((inp) => inp.addEventListener('input', () => checkLimits(inp)));
+  // An age-group key resets the field and its limits without an input event: re-check after the app's own handler.
+  calcPanel.addEventListener('click', (e) => {
+    if ((e.target as Element).closest('.dose-calc-bracket-btn')) limitInputs.forEach(checkLimits);
   });
 
   // Bring a fresh answer into view.

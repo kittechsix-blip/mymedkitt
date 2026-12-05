@@ -4259,7 +4259,7 @@ body.critical-actions-open {
 }
 .dose-popup-panel .dose-popup-title { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; color: #FFFFFF; font-family: var(--k-mono); }
 .dose-popup-panel .dose-popup-title .dose-popup-kick { font: 600 13px/1.1 var(--font-sans); color: var(--plate-cream, #FFE9D2); letter-spacing: 0; }
-.dose-popup-panel .dose-popup-title .dose-popup-dose { font: 500 27px/1.12 var(--k-mono); letter-spacing: -.02em; white-space: nowrap; overflow-wrap: normal; font-variant-numeric: tabular-nums; text-shadow: 0 1px 1px rgba(30,8,3,.4); }
+.dose-popup-panel .dose-popup-title .dose-popup-dose { font: 500 min(27px, 6.9vw)/1.12 var(--k-mono); letter-spacing: -.02em; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; text-shadow: 0 1px 1px rgba(30,8,3,.4); }
 .dose-popup-panel button.dose-popup-close {
   flex: 0 0 auto; width: 48px; height: 48px; padding: 0; display: flex; align-items: center; justify-content: center; cursor: pointer;
   font: 400 30px/1 var(--font-sans); color: #FFFFFF; border-radius: 8px; border: 1px solid rgba(30,8,3,.55);
@@ -4289,7 +4289,6 @@ body.critical-actions-open {
 
 /* ---------- 3. the weight field: big mono numerals, the unit in a fixed slot, no spinner ---------- */
 .dose-popup-panel .dose-calc-input-section { margin: 0; }
-.dose-popup-panel .dose-calc-input-section:has(> .dose-calc-input-row) { display: flex; flex-direction: column; }
 .dose-popup-panel .dose-calc-input-row { display: flex; flex-wrap: nowrap; gap: 0; align-items: stretch; }
 .dose-popup-panel .dose-calc-input-row .dose-calc-input {
   flex: 1 1 0; min-width: 0; min-height: 58px; padding: 0 12px; margin: 0; text-align: right; color: var(--k-ink); background: #FFFFFF; color-scheme: light;
@@ -4298,7 +4297,7 @@ body.critical-actions-open {
   -moz-appearance: textfield; appearance: textfield;
 }
 .dose-popup-panel .dose-calc-input::-webkit-outer-spin-button, .dose-popup-panel .dose-calc-input::-webkit-inner-spin-button { -webkit-appearance: none; appearance: none; margin: 0; display: none; }
-.dose-popup-panel .dose-calc-input:focus { position: relative; z-index: 2; outline: none; border-color: var(--k-edge-dk); box-shadow: inset 0 2px 5px rgba(36,16,4,.3), 0 0 0 3px rgba(138,51,36,.55); }
+.dose-popup-panel .dose-calc-input:focus { position: relative; z-index: 2; outline: 2px solid transparent; border-color: var(--k-edge-dk); box-shadow: inset 0 2px 5px rgba(36,16,4,.3), 0 0 0 3px rgba(138,51,36,.55); }
 .dose-popup-panel .dose-calc-input-row .dose-calc-input:has(+ .dose-calc-unit) { border-radius: 6px 0 0 6px; }
 .dose-popup-panel .dose-calc-input:has(+ .dose-calc-unit)::placeholder { color: transparent; }
 .dose-popup-panel .dose-calc-input.dose-calc-input-wide { text-align: left; font-size: 22px; }
@@ -4322,7 +4321,7 @@ body.critical-actions-open {
 
 /* a carried weight: the app's own chip, a full-width key above the field; lit when it is the weight in use */
 .dose-popup-panel .weight-carry-chip {
-  order: -1; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; margin: 0 0 10px; padding: 6px 14px 6px 8px; text-align: left; cursor: pointer;
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; margin: 0 0 10px; padding: 6px 14px 6px 8px; text-align: left; cursor: pointer;
   font: 600 16px/1.2 var(--font-sans); color: var(--k-ink); border-radius: 6px;
   background: linear-gradient(to bottom, var(--k-hi), var(--k-lo)); border: 1px solid var(--k-edge); border-bottom-color: var(--k-edge-lo); box-shadow: var(--k-raise);
   transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out); -webkit-tap-highlight-color: transparent;
@@ -4386,7 +4385,6 @@ body.critical-actions-open {
 .dose-popup-panel button.dose-calc-add-btn:disabled { color: #FFFFFF; opacity: 1; background: var(--k-lit); border-color: var(--k-edge-dk); box-shadow: inset 0 2px 5px rgba(30,8,3,.5); }
 
 @media (max-width: 359px) {
-  .dose-popup-panel .dose-popup-title .dose-popup-dose { font-size: 23px; }
   .dose-popup-panel button.dose-calc-go-btn { min-width: 96px; }
   .dose-popup-panel .dose-calc-input-row .dose-calc-input { font-size: 28px; }
 }

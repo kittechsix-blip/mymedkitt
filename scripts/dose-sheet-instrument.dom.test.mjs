@@ -96,11 +96,21 @@ test('carried weight chip: tag "From earlier entry", then "In use" after tap', a
   await chip.click();
   assert.equal(await page.locator('.dose-popup-panel .weight-carry-chip__tag').textContent(), 'In use');
   assert.equal(await page.locator('.dose-popup-panel .weight-carry-chip--used').count(), 1);
+  // The key sits above the weight field, and stays there after a Broselow round trip.
+  const above = () => page.evaluate(() => {
+    const c = document.querySelector('.dose-popup-panel .weight-carry-chip').getBoundingClientRect();
+    const r = document.querySelector('.dose-popup-panel .dose-calc-input-row').getBoundingClientRect();
+    return c.bottom <= r.top;
+  });
+  assert.equal(await above(), true);
+  await page.click('.dose-popup-panel .dose-calc-mode-btn:has-text("Broselow")');
+  await page.click('.dose-popup-panel .dose-calc-mode-btn:has-text("Enter Weight")');
+  assert.equal(await above(), true);
   await close();
   await page.evaluate(() => sessionStorage.clear());
 });
 
-test('close removes the popup and listeners do not leak on reopen', async () => {
+test('close removes the popup, and reopening leaves exactly one', async () => {
   await open();
   await close();
   assert.equal(await page.locator('.dose-popup-panel').count(), 0);
@@ -109,4 +119,17 @@ test('close removes the popup and listeners do not leak on reopen', async () => 
   assert.equal(await page.locator('.dose-popup-panel').count(), 1);
   await close();
   assert.equal(await page.locator('.dose-popup-panel').count(), 0);
+});
+
+test('age-group key clears a limits note left by the previous group', async () => {
+  await open();
+  await page.click('.dose-popup-panel .dose-calc-mode-btn:has-text("Age")');
+  const keys = page.locator('.dose-popup-panel .dose-calc-bracket-btn');
+  await keys.first().click();
+  const age = page.locator('.dose-popup-panel input[aria-label="Patient age"]');
+  await age.fill('999');
+  assert.equal(await page.locator('.dose-popup-panel .dose-calc-range-note').count(), 1);
+  await keys.nth(1).click();
+  assert.equal(await page.locator('.dose-popup-panel .dose-calc-range-note').count(), 0);
+  await close();
 });
