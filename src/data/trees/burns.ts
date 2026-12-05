@@ -1010,7 +1010,7 @@ export const BURNS_CRITICAL_ACTIONS = [
   { text: 'Parkland formula: 4 mL × weight (kg) × %TBSA in first 24h (give half in first 8h)', nodeId: 'burn-parkland' },
   { text: 'Early intubation if facial burns, stridor, hoarseness - airway edema peaks at 12-24h', nodeId: 'burn-airway-assess' },
   { text: 'Escharotomy within 6 hours for circumferential burns with vascular compromise', nodeId: 'burn-eschar-extremity' },
-  { text: 'CO poisoning: 100% O₂ via NRB, target SpO₂ >95%, check carboxyhemoglobin level', nodeId: 'burn-co-treatment' },
+  { text: 'CO poisoning: 100% O₂ via NRB regardless of SpO₂ (pulse oximetry reads COHb as oxyhemoglobin); measure carboxyhemoglobin by co-oximetry and continue O₂ until symptom-free and COHb normalized', nodeId: 'burn-co-treatment' },
   { text: 'Cyanide antidote (hydroxocobalamin 5 g IV) if lactate >8 + enclosed space fire', nodeId: 'burn-cyanide-rx' },
   { text: 'Chemical burns: irrigate copiously (20-30 min minimum) before neutralization attempts', nodeId: 'burn-chem-start' },
   { text: 'HF burns: calcium gluconate gel topically + IV calcium for systemic toxicity', nodeId: 'burn-chem-hf' },
