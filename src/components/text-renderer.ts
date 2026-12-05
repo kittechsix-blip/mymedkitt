@@ -6,6 +6,7 @@ import { showDrugModal, buildWeightCalcPanel } from './drug-store.js';
 import type { WeightCalc } from '../data/drug-store.js';
 import { router } from '../services/router.js';
 import { markStepRuns } from './step-rail.js';
+import { drawPipeTables } from './pipe-tables.js';
 import { lightCitation } from './reference-table.js';
 
 /** Append text to a parent element, converting **bold** markers to <strong> elements. */
@@ -65,6 +66,7 @@ export function renderBodyText(container: HTMLElement, text: string, opts: { noD
       made.push(p);
     }
     markStepRuns(made);
+    drawPipeTables(container);
   } finally {
     suppressDoseCalc = prev;
   }

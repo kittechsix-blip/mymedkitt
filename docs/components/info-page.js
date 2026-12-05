@@ -4,6 +4,7 @@
 import { getInfoPage } from '../services/info-service.js';
 import { showDrugModal } from './drug-store.js';
 import { wrapNumericRuns } from './comparison-numbers.js';
+import { drawPipeTables } from './pipe-tables.js';
 import { buildSheetStrip, dressTrickCard, markListLine } from './info-sheet.js';
 // -------------------------------------------------------------------
 // Body Text with Clickable Footnotes
@@ -541,6 +542,8 @@ export function showInfoModal(pageId, anchorId) {
         }
         body.appendChild(sectionEl);
     }
+    // Pipe tables in the section paragraphs (incl. stop-page bodies) become real tables; text is never changed
+    drawPipeTables(body);
     // "On this page" strip: pages with 3+ headed sections (never stop pages)
     if (!isStopPage) {
         const headed = Array.from(body.children).filter((el) => el.classList.contains('info-page-section') && !!el.querySelector(':scope > .info-page-section-heading'));

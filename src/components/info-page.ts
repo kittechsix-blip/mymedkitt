@@ -5,6 +5,7 @@
 import { getInfoPage } from '../services/info-service.js';
 import { showDrugModal } from './drug-store.js';
 import { wrapNumericRuns } from './comparison-numbers.js';
+import { drawPipeTables } from './pipe-tables.js';
 import { buildSheetStrip, dressTrickCard, markListLine } from './info-sheet.js';
 import type { InfoComparisonTable, InfoPage, InfoPageImage, Pictograph } from '../data/info-pages.js';
 
@@ -594,6 +595,9 @@ export function showInfoModal(pageId: string, anchorId?: string): boolean {
 
     body.appendChild(sectionEl);
   }
+
+  // Pipe tables in the section paragraphs (incl. stop-page bodies) become real tables; text is never changed
+  drawPipeTables(body);
 
   // "On this page" strip: pages with 3+ headed sections (never stop pages)
   if (!isStopPage) {
