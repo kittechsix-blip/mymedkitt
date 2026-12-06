@@ -100,3 +100,31 @@ test('long recommendation gets 18px paragraphs', async () => {
   assert.deepEqual(errs, []);
   await ctx.close();
 });
+
+test('amber Safety Consideration bar: recommendation joined, amber edge', async () => {
+  const { ctx, page, errs } = await open('abdominal-pain-hub/node/ap-aaa-excluded');
+  const r = await info(page);
+  assert.equal(r.pos, 'bar');
+  assert.equal(r.recIdx, r.bannerIdx + 1);
+  const edge = await page.evaluate(() => getComputedStyle(document.querySelector('.decision-card--active > .result-recommendation')).borderLeftColor);
+  assert.equal(edge, 'rgb(230, 126, 0)');
+  assert.deepEqual(errs, []);
+  await ctx.close();
+});
+
+// the cream bullet marker belongs to the umber slab; on the bar's paper wash it must take the bar's edge colour
+for (const route of ['ear-fb/node/earfb-battery', 'penile-zipper-release/node/pzr-urology-now']) {
+  test('bar recommendation with bullets: markers visible on the paper wash ' + route, async () => {
+    const { ctx, page, errs } = await open(route);
+    const m = await page.evaluate(() => {
+      const rec = document.querySelector('.decision-card--active > .result-recommendation');
+      const mk = [...rec.querySelectorAll(':scope > p.chap-li .chap-mk')];
+      return { pos: rec.dataset.recPos, n: mk.length, bgs: [...new Set(mk.map((e) => getComputedStyle(e).backgroundColor))], wash: getComputedStyle(rec).backgroundColor };
+    });
+    assert.equal(m.pos, 'bar');
+    assert.ok(m.n > 0, 'has bullet markers');
+    for (const bg of m.bgs) { assert.notEqual(bg, 'rgb(255, 233, 210)'); assert.notEqual(bg, m.wash); }
+    assert.deepEqual(errs, []);
+    await ctx.close();
+  });
+}

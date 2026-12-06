@@ -11017,6 +11017,8 @@ del[data-ts-kind="strike"] { text-decoration: line-through; text-decoration-thic
 .decision-card--result.decision-card--active > .result-recommendation[data-rec-pos="bar"] :is(a, .body-inline-link, .dose-calc-link, .cite-link) {
   color: var(--rec-link); text-decoration: underline; text-underline-offset: 3px;
 }
+.decision-card--result.decision-card--active > .result-recommendation[data-rec-pos="bar"] > p.chap-li > .chap-mk,
+.decision-card--result.decision-card--active > .result-recommendation[data-rec-pos="bar"] > p.chap-li > .rsi-lead > .chap-mk { background: var(--sp-edge); box-shadow: none; }
 /* long recommendations: one step smaller (no clamp, nothing hidden) */
 .decision-card--result.decision-card--active > .result-recommendation[data-rec-long] p { font-size: 18px; line-height: 1.45; margin-bottom: 8px; }
 .decision-card--result.decision-card--active > .result-recommendation[data-rec-long] p:last-child { margin-bottom: 0; }
