@@ -666,103 +666,84 @@ function renderCalcLinks(container, node) {
 function renderTreatment(container, treatment) {
     const section = document.createElement('div');
     section.className = 'treatment-section';
+    const sheet = document.createElement('div');
+    sheet.className = 'order-sheet';
     const heading = document.createElement('h2');
     heading.className = 'treatment-heading';
     heading.textContent = 'Treatment';
-    section.appendChild(heading);
-    // Dosing Summary Bar - quick glance at key doses
-    const summary = document.createElement('div');
-    summary.className = 'dosing-summary';
-    // First line dosing row with confidence attribute
-    const firstLineRow = document.createElement('div');
-    firstLineRow.className = 'dosing-summary-row';
-    if (treatment.firstLine.confidence) {
-        firstLineRow.setAttribute('data-confidence', treatment.firstLine.confidence);
-    }
-    const firstLineConfAttr = treatment.firstLine.confidence ? ` data-confidence="${treatment.firstLine.confidence}"` : '';
-    firstLineRow.innerHTML = `<span class="dosing-label">1st:</span> <span class="dosing-value"${firstLineConfAttr}>${treatment.firstLine.drug} ${treatment.firstLine.dose} ${treatment.firstLine.route}</span>`;
-    summary.appendChild(firstLineRow);
-    if (treatment.alternative) {
-        const altRow = document.createElement('div');
-        altRow.className = 'dosing-summary-row';
-        if (treatment.alternative.confidence) {
-            altRow.setAttribute('data-confidence', treatment.alternative.confidence);
-        }
-        const altConfAttr = treatment.alternative.confidence ? ` data-confidence="${treatment.alternative.confidence}"` : '';
-        altRow.innerHTML = `<span class="dosing-label">Alt:</span> <span class="dosing-value"${altConfAttr}>${treatment.alternative.drug} ${treatment.alternative.dose} ${treatment.alternative.route}</span>`;
-        summary.appendChild(altRow);
-    }
-    if (treatment.pcnAllergy) {
-        const pcnRow = document.createElement('div');
-        pcnRow.className = 'dosing-summary-row dosing-pcn';
-        if (treatment.pcnAllergy.confidence) {
-            pcnRow.setAttribute('data-confidence', treatment.pcnAllergy.confidence);
-        }
-        const pcnConfAttr = treatment.pcnAllergy.confidence ? ` data-confidence="${treatment.pcnAllergy.confidence}"` : '';
-        pcnRow.innerHTML = `<span class="dosing-label">PCN\u2205:</span> <span class="dosing-value"${pcnConfAttr}>${treatment.pcnAllergy.drug} ${treatment.pcnAllergy.dose}</span>`;
-        summary.appendChild(pcnRow);
-    }
-    if (treatment.otherOption) {
-        const otherRow = document.createElement('div');
-        otherRow.className = 'dosing-summary-row';
-        if (treatment.otherOption.confidence) {
-            otherRow.setAttribute('data-confidence', treatment.otherOption.confidence);
-        }
-        const otherConfAttr = treatment.otherOption.confidence ? ` data-confidence="${treatment.otherOption.confidence}"` : '';
-        otherRow.innerHTML = `<span class="dosing-label">Other:</span> <span class="dosing-value"${otherConfAttr}>${treatment.otherOption.drug} ${treatment.otherOption.dose}</span>`;
-        summary.appendChild(otherRow);
-    }
-    section.appendChild(summary);
-    section.appendChild(renderDrugCard(treatment.firstLine));
-    if (treatment.alternative) {
-        const altDetails = document.createElement('details');
-        altDetails.className = 'treatment-expandable';
-        const altSummary = document.createElement('summary');
-        altSummary.textContent = '\u25B8 Alternative regimen';
-        altDetails.appendChild(altSummary);
-        altDetails.appendChild(renderDrugCard(treatment.alternative));
-        section.appendChild(altDetails);
-    }
-    if (treatment.pcnAllergy) {
-        const pcnDetails = document.createElement('details');
-        pcnDetails.className = 'treatment-expandable';
-        const pcnSummary = document.createElement('summary');
-        pcnSummary.textContent = '\u25B8 PCN allergy alternatives';
-        pcnDetails.appendChild(pcnSummary);
-        pcnDetails.appendChild(renderDrugCard(treatment.pcnAllergy));
-        section.appendChild(pcnDetails);
-    }
-    if (treatment.otherOption) {
-        const otherDetails = document.createElement('details');
-        otherDetails.className = 'treatment-expandable';
-        const otherSummary = document.createElement('summary');
-        otherSummary.textContent = '\u25B8 Other option';
-        otherDetails.appendChild(otherSummary);
-        otherDetails.appendChild(renderDrugCard(treatment.otherOption));
-        section.appendChild(otherDetails);
+    sheet.appendChild(heading);
+    const orders = [
+        ['1st', treatment.firstLine],
+        ['Alternative regimen', treatment.alternative],
+        ['PCN allergy alternatives', treatment.pcnAllergy],
+        ['Other option', treatment.otherOption],
+    ];
+    for (const [tag, drug] of orders) {
+        if (drug)
+            sheet.appendChild(renderOrder(tag, drug));
     }
     if (treatment.monitoring) {
-        const monDetails = document.createElement('details');
-        monDetails.className = 'treatment-expandable';
-        const monSummary = document.createElement('summary');
-        monSummary.textContent = '\u25B8 Follow-up monitoring';
-        monDetails.appendChild(monSummary);
+        const monitor = document.createElement('div');
+        monitor.className = 'order-sheet__monitor';
+        const label = document.createElement('span');
+        label.className = 'order-sheet__monitor-label';
+        label.textContent = 'Follow-up monitoring';
+        monitor.appendChild(label);
         const monBody = document.createElement('div');
         monBody.className = 'treatment-monitoring';
         renderBodyText(monBody, treatment.monitoring);
         typesetInline(monBody);
-        monDetails.appendChild(monBody);
-        section.appendChild(monDetails);
+        monitor.appendChild(monBody);
+        sheet.appendChild(monitor);
     }
+    section.appendChild(sheet);
     container.appendChild(section);
 }
-function renderDrugCard(drug) {
-    const card = document.createElement('div');
-    card.className = 'drug-regimen-card';
-    // Apply confidence attribute to the card for left border coloring
-    if (drug.confidence) {
-        card.setAttribute('data-confidence', drug.confidence);
+/** Fill a value element. "a | b" becomes stacked tiers only when every piece is non-empty;
+ *  the literal bars stay in the DOM (hidden) so textContent is byte-identical to the data. */
+function fillOrderValue(el, text) {
+    const parts = text.split('|');
+    if (parts.length < 2 || parts.some((p) => !p.trim())) {
+        el.textContent = text;
+        return;
     }
+    parts.forEach((p, i) => {
+        if (i) {
+            const bar = document.createElement('span');
+            bar.className = 'order-sheet__bar';
+            bar.textContent = '|';
+            el.appendChild(bar);
+        }
+        const tier = document.createElement('span');
+        tier.className = 'order-sheet__tier';
+        tier.textContent = p;
+        el.appendChild(tier);
+    });
+}
+function orderCell(label, value) {
+    const cell = document.createElement('div');
+    cell.className = 'order-sheet__cell';
+    if (value.length > 30 || value.includes('|'))
+        cell.classList.add('order-sheet__cell--wide');
+    const l = document.createElement('span');
+    l.className = 'order-sheet__label';
+    l.textContent = label;
+    const v = document.createElement('span');
+    v.className = 'order-sheet__value';
+    fillOrderValue(v, value);
+    cell.append(l, v);
+    return cell;
+}
+function renderOrder(tag, drug) {
+    const order = document.createElement('section');
+    order.className = 'order-sheet__order';
+    order.setAttribute('aria-label', `${tag}: ${drug.drug}`);
+    const head = document.createElement('div');
+    head.className = 'order-sheet__head';
+    const tagEl = document.createElement('span');
+    tagEl.className = 'order-sheet__tag';
+    tagEl.textContent = tag;
+    head.appendChild(tagEl);
     const drugName = document.createElement('div');
     drugName.className = 'drug-regimen-name';
     const drugStoreId = findDrugIdByName(drug.drug);
@@ -777,32 +758,41 @@ function renderDrugCard(drug) {
     else {
         drugName.textContent = drug.drug;
     }
-    card.appendChild(drugName);
-    const doseRow = document.createElement('div');
-    doseRow.className = 'drug-regimen-dose';
-    const doseSpan = document.createElement('span');
-    doseSpan.className = 'dose-highlight';
-    // Apply confidence attribute to dose highlight for color coding
-    if (drug.confidence) {
-        doseSpan.setAttribute('data-confidence', drug.confidence);
+    head.appendChild(drugName);
+    order.appendChild(head);
+    const hasRoute = typeof drug.route === 'string' && drug.route !== '';
+    const dose = document.createElement('div');
+    dose.className = 'order-sheet__dose';
+    if (drug.confidence)
+        dose.setAttribute('data-confidence', drug.confidence);
+    const doseLabel = document.createElement('span');
+    doseLabel.className = 'order-sheet__label';
+    doseLabel.textContent = hasRoute ? 'Dose' : 'Dose and route';
+    const doseValue = document.createElement('span');
+    doseValue.className = 'order-sheet__value';
+    fillOrderValue(doseValue, hasRoute ? drug.dose : `${drug.dose} ${drug.route ?? ''}`.trim());
+    dose.append(doseLabel, doseValue);
+    order.appendChild(dose);
+    const cells = document.createElement('div');
+    cells.className = 'order-sheet__cells';
+    if (hasRoute)
+        cells.appendChild(orderCell('Route', drug.route));
+    cells.appendChild(orderCell('Frequency', drug.frequency));
+    cells.appendChild(orderCell('Duration', drug.duration));
+    // short values: one row, widths in proportion to the text; long values wrap
+    const kids = Array.from(cells.children);
+    const lens = kids.map((k) => (k.querySelector('.order-sheet__value')?.textContent ?? '').length);
+    if (lens.reduce((a, b) => a + b, 0) <= 36 && !kids.some((k) => k.classList.contains('order-sheet__cell--wide'))) {
+        cells.classList.add('order-sheet__cells--row');
+        kids.forEach((k, i) => { k.style.flexGrow = String(Math.max(lens[i], 8)); });
     }
-    doseSpan.textContent = `${drug.dose} ${drug.route}`;
-    doseRow.appendChild(doseSpan);
-    card.appendChild(doseRow);
-    const freqRow = document.createElement('div');
-    freqRow.className = 'drug-regimen-detail';
-    freqRow.textContent = `Frequency: ${drug.frequency}`;
-    card.appendChild(freqRow);
-    const durRow = document.createElement('div');
-    durRow.className = 'drug-regimen-detail';
-    durRow.textContent = `Duration: ${drug.duration}`;
-    card.appendChild(durRow);
+    order.appendChild(cells);
     if (drug.notes) {
         const notes = document.createElement('div');
         notes.className = 'drug-regimen-notes';
         renderBodyText(notes, drug.notes);
         typesetInline(notes);
-        card.appendChild(notes);
+        order.appendChild(notes);
     }
-    return card;
+    return order;
 }
