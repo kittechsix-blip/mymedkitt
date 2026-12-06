@@ -38,11 +38,11 @@ function registerRoute(route: HTMLElement): void {
   observer?.observe(route);
   if (!fontsHooked && typeof document !== 'undefined' && document.fonts?.ready) {
     fontsHooked = true;
-    document.fonts.ready.then(() => {
-      document.querySelectorAll<HTMLElement>('.list-route').forEach((r) => {
-        if (r.isConnected) markRoute(r);
-      });
-    });
+    const markAll = (): void => {
+      document.querySelectorAll<HTMLElement>('.list-route').forEach((r) => markRoute(r));
+    };
+    document.fonts.ready.then(markAll);
+    document.fonts.addEventListener?.('loadingdone', markAll);
   }
 }
 

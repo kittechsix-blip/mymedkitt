@@ -1466,7 +1466,7 @@ body::before {
   flex: none; display: block; width: 6px; height: 2px; margin: 7px 2px 0; overflow: hidden;
   font-size: 0; line-height: 0; color: transparent; background: rgba(138,51,36,.5); border-radius: 1px;
 }
-.list-route__seg--eol > .list-route__link { visibility: hidden; }
+.list-route__seg--eol > .list-route__link { background: transparent; } /* rail hidden at a line end; the arrow stays readable to screen readers */
 
 /* ===================================================================
    CONSULT FLOW HEADER

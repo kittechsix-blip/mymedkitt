@@ -39,12 +39,11 @@ function registerRoute(route) {
     observer?.observe(route);
     if (!fontsHooked && typeof document !== 'undefined' && document.fonts?.ready) {
         fontsHooked = true;
-        document.fonts.ready.then(() => {
-            document.querySelectorAll('.list-route').forEach((r) => {
-                if (r.isConnected)
-                    markRoute(r);
-            });
-        });
+        const markAll = () => {
+            document.querySelectorAll('.list-route').forEach((r) => markRoute(r));
+        };
+        document.fonts.ready.then(markAll);
+        document.fonts.addEventListener?.('loadingdone', markAll);
     }
 }
 export function drawListRoute(el) {
