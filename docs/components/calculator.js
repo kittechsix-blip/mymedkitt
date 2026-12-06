@@ -2453,7 +2453,7 @@ const WINTERS_FORMULA_CALCULATOR = {
         return {
             value: `${low}–${high} mmHg`,
             label,
-            description: `**EXPECTED PCO2:** 1.5 × ${hco3} + 8 = **${Math.round(expectedPco2 * 10) / 10} mmHg**\n\n**EXPECTED RANGE:** ${low}–${high} mmHg\n\n**ACTUAL PCO2:** ${pco2} mmHg\n\n**INTERPRETATION:** ${interpretation}`,
+            description: `**EXPECTED PCO2:** 1.5 × ${hco3} + 8 = **${Math.round(expectedPco2 * 10) / 10} mmHg**\n\n**EXPECTED RANGE:** ${low}–${high} mmHg\n\n**ACTUAL PCO2:** ${pco2} mmHg\n\n**INTERPRETATION:** ${interpretation}\n\n[Osmolal gap limitations and sources](#/info/ab-differential)`,
             colorVar,
         };
     },
@@ -2471,9 +2471,10 @@ const OSMOLAR_GAP_CALCULATOR = {
         { name: 'etoh', label: 'Ethanol Level (optional)', type: 'number', points: 0, valueIsPoints: true, unit: 'mg/dL', description: 'Enter 0 if not measured — unmeasured EtOH will falsely elevate the gap' },
     ],
     results: [],
-    thresholdNote: 'Gap > 10: elevated — consider toxic alcohol. Gap > 50: almost certainly toxic ingestion. Include EtOH if available to avoid false positive.',
+    thresholdNote: 'An elevated gap is nonspecific; a normal gap does not exclude poisoning. Include measured ethanol. A large gap warrants urgent assessment, not an automatic antidote order.',
     citations: [
-        'Emmett M, Narins RG. Clinical use of the anion gap. Medicine. 1977;56(1):38-54.',
+        'Kraut JA, Kurtz I. Toxic alcohol ingestions. CJASN. 2008;3:208-225. https://doi.org/10.2215/CJN.03220807',
+        'Elevated osmol gaps in patients with alcoholic ketoacidosis. Clinical Toxicology. 2024. https://doi.org/10.1080/15563650.2024.2397053',
     ],
     computeResult: (values) => {
         const measuredOsm = values['measured-osm'] || 0;
@@ -2498,17 +2499,17 @@ const OSMOLAR_GAP_CALCULATOR = {
         if (gap <= 10) {
             label = 'Normal';
             colorVar = '--color-primary';
-            interpretation = 'No significant osmolar gap. Toxic alcohol ingestion is unlikely (though late presentations after metabolism may have a closed gap with persistent AG acidosis).';
+            interpretation = 'No significant osmolal gap by this cutoff. A normal gap does NOT exclude toxic alcohol poisoning, especially after delayed presentation. Interpret exposure, symptoms, acid-base status and specific levels together.';
         }
         else if (gap <= 50) {
             label = 'Elevated';
             colorVar = '--color-warning';
-            interpretation = 'Elevated osmolar gap. Consider: methanol, ethylene glycol, isopropanol, propylene glycol (lorazepam/diazepam/phenytoin infusions), mannitol, lithium.';
+            interpretation = 'Elevated osmolal gap is nonspecific. Consider toxic alcohols, ethanol, alcoholic ketoacidosis and other osmoles. Interpret alongside exposure, acid-base status and specific levels; seek toxicology advice when poisoning is plausible.';
         }
         else {
             label = 'Highly Elevated';
             colorVar = '--color-danger';
-            interpretation = 'Osmolar gap > 50 — almost certainly toxic alcohol ingestion. Initiate fomepizole. Consult toxicology and nephrology.';
+            interpretation = 'Markedly elevated osmolal gap warrants urgent assessment but is NOT diagnostic of toxic alcohol poisoning; alcoholic ketoacidosis and other osmoles may also produce a large gap. Seek toxicology/nephrology guidance. Antidote treatment depends on suspected agent and clinical evidence, not this number alone.';
         }
         return {
             value: `${gap} mOsm/kg`,

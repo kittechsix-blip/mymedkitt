@@ -6132,7 +6132,7 @@ const POTASSIUM_ACETATE: DrugEntry = {
   dosing: [
     {
       indication: 'DKA — preferred potassium salt',
-      regimen: '20-30 mEq per LITRE of IV fluid — a CONCENTRATION in the bag, not an hourly rate. Separate RATE ceiling: 10 mEq/hr peripheral, 10-20 mEq/hr only via central line with continuous cardiac monitoring.\n\nPreferred over KCl in DKA to reduce chloride load and prevent hyperchloremic non-anion gap metabolic acidosis (NAGMA).\n\nGoal: Maintain K 4-5 mEq/L; withhold potassium once K >5.0 mEq/L.\nCheck K q1-2h × 6 hours, then q4h minimum.\n\nIf K <3.3: 10 mEq/hr (10-20 mEq/hr only via central line with cardiac monitoring) — HOLD insulin until K >3.3.',
+      regimen: '20-30 mEq per LITRE of IV fluid — a CONCENTRATION in the bag, not an hourly rate. Separate RATE ceiling: 10 mEq/hr peripheral, 10-20 mEq/hr only via central line with continuous cardiac monitoring.\n\nPreferred over KCl in DKA to reduce chloride load and prevent hyperchloremic non-anion gap metabolic acidosis (NAGMA).\n\nGoal: Maintain K 4-5 mEq/L; withhold potassium once K >5.0 mEq/L.\nCheck K q1-2h × 6 hours, then q4h minimum.\n\nIf K <3.5: 10 mEq/hr (10-20 mEq/hr only via central line with cardiac monitoring) — HOLD insulin until K >3.5.',
     },
     {
       indication: 'DKA — hemodialysis patient',
@@ -6166,11 +6166,11 @@ const POTASSIUM_CHLORIDE_IV: DrugEntry = {
   indications: ['Severe hypokalemia (K+ ≤2.5 mEq/L)', 'Hypokalemia with arrhythmia or paralysis', 'DKA potassium repletion'],
   dosing: [
     {
-      indication: 'DKA — K+ <3.3 (HOLD insulin)',
-      regimen: '10 mEq/hr IV — a RATE, not a bag concentration. Up to 10-20 mEq/hr ONLY with central venous access + continuous cardiac monitoring; peripheral ceiling is 10 mEq/hr at max 40 mEq/L. HOLD insulin until K+ >3.3 — fatal arrhythmias if K falls further with insulin.\n\nGoal: Bring K to 3.3-3.5 before starting insulin.\nCheck K q1-2h during repletion — often need 40-80 mEq to raise K by 0.5-1 mEq/L.\n\nAlternative: Potassium acetate preferred to reduce chloride load and NAGMA risk.',
+      indication: 'DKA — K+ <3.5 (HOLD insulin)',
+      regimen: '10 mEq/hr IV — a RATE, not a bag concentration. Up to 10-20 mEq/hr ONLY with central venous access + continuous cardiac monitoring; peripheral ceiling is 10 mEq/hr at max 40 mEq/L. HOLD insulin until K+ >3.5 — fatal arrhythmias if K falls further with insulin.\n\nGoal: Bring K to >3.5 before starting insulin.\nCheck K q1-2h during repletion — often need 40-80 mEq to raise K by 0.5-1 mEq/L.\n\nAlternative: Potassium acetate preferred to reduce chloride load and NAGMA risk.',
     },
     {
-      indication: 'DKA — K+ 3.3-5.3 (concurrent with insulin)',
+      indication: 'DKA — K+ >3.5 to <5.0 (concurrent with insulin)',
       regimen: '20-30 mEq of potassium per LITRE of IV fluid — a CONCENTRATION in the bag, not an hourly rate. Separate RATE ceiling: 10 mEq/hr peripheral, 10-20 mEq/hr only via central line with cardiac monitoring. Goal: Maintain K 4-5 mEq/L; withhold potassium once K >5.0 mEq/L.\n\nGive concurrently with insulin drip — insulin rapidly shifts K intracellularly.\nCheck K q1-2h × 6 hours, then q4h minimum.',
     },
     {
@@ -6473,7 +6473,7 @@ const REGULAR_INSULIN: DrugEntry = {
   dosing: [
     {
       indication: 'DKA — IV infusion',
-      regimen: '0.1 U/kg/hr IV infusion (max 15 U/hr). Prepare: 100 units in 100 mL NS = 1 U/mL.\n\nTitration:\n• Goal glucose drop: 50-70 mg/dL/hr\n• If dropping too slowly (<50/hr): increase to 0.15 U/kg/hr\n• If dropping too fast (>100/hr): decrease rate, increase dextrose\n• When glucose ~250: reduce to 0.05 U/kg/hr (holding rate)\n\nCRITICAL: NEVER stop insulin even if glucose <100 — give more dextrose instead. Continue until acidosis resolved (AG <12, HCO3 >18, pH >7.3).',
+      regimen: '0.1 U/kg/hr IV infusion (max 15 U/hr). Prepare: 100 units in 100 mL NS = 1 U/mL.\n\nTitration:\n• Goal glucose drop: 50-70 mg/dL/hr\n• If dropping too slowly (<50/hr): increase to 0.15 U/kg/hr\n• If dropping too fast (>100/hr): decrease rate, increase dextrose\n• When glucose ~250: reduce to 0.05 U/kg/hr (holding rate)\n\nCRITICAL: NEVER stop insulin even if glucose <100 — give more dextrose instead. Continue until acidosis resolved (BHB <0.6 mmol/L plus pH ≥7.3 or bicarbonate ≥18 mmol/L).',
       weightCalc: { dosePerKg: 0.1, unit: 'units', label: 'DKA drip (per hour)' },
     },
     {
@@ -6569,12 +6569,12 @@ const INSULIN_LISPRO: DrugEntry = {
     },
     {
       indication: 'DKA SC protocol - maintenance q2h',
-      regimen: 'After priming dose, give maintenance every 2 hours:\n\n**Maintenance dose:** 0.2 U/kg SC q2h\n\nExample: 70 kg patient → 14 units q2h\n\nContinue until DKA resolved (AG <12, HCO3 >18, pH >7.3).\n\n**Hold if K+ <3.3 mEq/L** - replete potassium first.',
+      regimen: 'After priming dose, give maintenance every 2 hours:\n\n**Maintenance dose:** 0.2 U/kg SC q2h\n\nExample: 70 kg patient → 14 units q2h\n\nContinue until DKA resolved (BHB <0.6 mmol/L plus pH ≥7.3 or bicarbonate ≥18 mmol/L).\n\n**Hold if K+ <3.5 mEq/L** - replete potassium first.',
       weightCalc: { dosePerKg: 0.2, unit: 'units', label: 'DKA maintenance q2h' },
     },
     {
       indication: 'DKA SC protocol - maintenance q1h',
-      regimen: 'Alternative hourly dosing (more frequent monitoring required):\n\n**Maintenance dose:** 0.1 U/kg SC every hour\n\nExample: 70 kg patient → 7 units q1h\n\nContinue until DKA resolved. Hold if K+ <3.3 mEq/L.',
+      regimen: 'Alternative hourly dosing (more frequent monitoring required):\n\n**Maintenance dose:** 0.1 U/kg SC every hour\n\nExample: 70 kg patient → 7 units q1h\n\nContinue until DKA resolved. Hold if K+ <3.5 mEq/L.',
       weightCalc: { dosePerKg: 0.1, unit: 'units', label: 'DKA maintenance q1h' },
     },
     {
@@ -14146,7 +14146,7 @@ const INSULIN_REGULAR: DrugEntry = {
   dosing: [
     {
       indication: 'DKA (adult)',
-      regimen: '0.1 units/kg IV bolus, then 0.1 units/kg/hr continuous infusion. Bolus is OPTIONAL — many protocols (and 2024 ADA consensus) skip the bolus and start the infusion at 0.14 units/kg/hr if no bolus is given.\n\nADJUST: target glucose drop ~50–75 mg/dL/hr. Once glucose <200 mg/dL, ADD dextrose-containing fluids (D5 ½NS or D5NS) and consider reducing insulin to 0.02–0.05 units/kg/hr. Continue infusion until BOTH the anion gap closes AND bicarbonate ≥18, NOT just until glucose normalizes.\n\nTRANSITION: When the patient can eat AND anion gap has closed AND HCO3 ≥18, give long-acting subcutaneous insulin (e.g., glargine 0.25 units/kg) with a 1–2 hour OVERLAP before stopping the IV infusion (prevents rebound DKA from short half-life of IV insulin).\n\nELECTROLYTES: Hold insulin if K <3.3 mEq/L until potassium replaced — insulin drives K intracellular and worsens hypokalemia. Replace K when K <5.3.',
+      regimen: '0.1 units/kg IV bolus, then 0.1 units/kg/hr continuous infusion. Bolus is OPTIONAL — many protocols (and 2024 ADA consensus) skip the bolus and start the infusion at 0.14 units/kg/hr if no bolus is given.\n\nADJUST: target glucose drop ~50–75 mg/dL/hr. Once glucose <200 mg/dL, ADD dextrose-containing fluids (D5 ½NS or D5NS) and consider reducing insulin to 0.02–0.05 units/kg/hr. Continue until biochemical DKA resolution: BHB <0.6 mmol/L plus pH ≥7.3 or bicarbonate ≥18 mmol/L. Do not use anion-gap closure or glucose normalization alone.\n\nTRANSITION: After biochemical resolution and assessment of clinical stability, potassium and nutrition, give long-acting subcutaneous insulin (e.g., glargine 0.25 units/kg) with a 1–2 hour OVERLAP before stopping the IV infusion (prevents rebound DKA from short half-life of IV insulin).\n\nELECTROLYTES: Hold insulin if K <3.5 mEq/L until potassium replaced — insulin drives K intracellular and worsens hypokalemia. Replace K when K <5.0.',
       weightCalc: [
         { dosePerKg: 0.1, unit: 'units', label: 'IV bolus (optional)' },
         { dosePerKg: 0.1, unit: 'units', label: 'Per hour infusion' },
@@ -14164,7 +14164,7 @@ const INSULIN_REGULAR: DrugEntry = {
     },
     {
       indication: 'Euglycemic DKA (SGLT2 inhibitor)',
-      regimen: '0.1 units/kg/hr IV WITH concurrent dextrose-containing fluids from the start (D5NS or D10NS) — patients have ketoacidosis with normal/near-normal glucose, so dextrose is needed immediately to allow safe insulin dosing. Continue until anion gap closes. Hold the SGLT2 inhibitor.',
+      regimen: '0.1 units/kg/hr IV WITH concurrent dextrose-containing fluids from the start (D5NS or D10NS) — patients have ketoacidosis with normal/near-normal glucose, so dextrose is needed immediately to allow safe insulin dosing. Continue until BHB <0.6 mmol/L plus pH ≥7.3 or bicarbonate ≥18 mmol/L; ensure a safe subcutaneous transition. Hold the SGLT2 inhibitor.',
       weightCalc: { dosePerKg: 0.1, unit: 'units', label: 'Per hour infusion (with dextrose)' },
     },
     {
@@ -14180,19 +14180,19 @@ const INSULIN_REGULAR: DrugEntry = {
   contraindications: [
     'Active hypoglycemia',
     'Known hypersensitivity to regular insulin (rare)',
-    'Hold IV insulin in DKA if K <3.3 mEq/L until potassium is replaced',
+    'Hold IV insulin in DKA if K <3.5 mEq/L until potassium is replaced',
   ],
   cautions: [
     'HYPOGLYCEMIA — most common adverse effect. Monitor glucose hourly during IV infusion; check at 30 min and 1 hr after IV push for hyperK.',
-    'HYPOKALEMIA — insulin drives K intracellularly. Check K before starting and serially during DKA/HHS. Replace if K <5.3 mEq/L; HOLD insulin if K <3.3.',
+    'HYPOKALEMIA — insulin drives K intracellularly. Check K before starting and serially during DKA/HHS. Replace if K <5.0 mEq/L; HOLD insulin if K <3.5.',
     'CEREBRAL EDEMA in pediatric DKA — avoid bolus, avoid rapid glucose drop (>100 mg/dL/hr), avoid aggressive fluid resuscitation. Watch for declining mental status, headache, bradycardia.',
     'IV infusion adsorbs to plastic tubing — flush IV line with 20 mL of insulin-containing fluid before starting (saturates binding sites)',
     'SC absorption variable — temperature, exercise, injection site rotation all affect kinetics',
     'TRANSITION OVERLAP — IV insulin half-life is ~7 minutes; SC long-acting takes 1–2 hr to reach therapeutic effect. Always overlap to prevent rebound DKA.',
     'In SGLT2-induced euglycemic DKA, glucose is normal but anion gap is wide — the diagnosis is missed without checking pH, bicarb, and ketones',
   ],
-  monitoring: 'Hourly fingerstick glucose during IV infusion. Electrolytes (K, Mg, PO4) q2–4 hr in DKA/HHS. Anion gap q2–4 hr (treatment endpoint). Bicarbonate. pH. Mental status (especially pediatric — cerebral edema). Urine output. For hyperK: glucose at 30 min, 1 hr, 2 hr, 4 hr after dose.',
-  notes: 'In DKA, the endpoint is anion gap closure and bicarbonate ≥18, NOT glucose normalization. Stopping insulin when glucose hits 200 mg/dL while the anion gap is still wide leads to rebound ketoacidosis. Always add dextrose to fluids when glucose <200 to allow continued insulin therapy. SGLT2-induced euglycemic DKA is a growing problem — flozins (canagliflozin, dapagliflozin, empagliflozin) cause DKA with normal glucose; diagnosis requires checking pH/anion gap/ketones in any flozin user with vomiting or abdominal pain. For severe hyperkalemia, dose regular insulin by hypoglycemia risk and give it WITH 25 g dextrose (D50W 50 mL) unless glucose >250 mg/dL: 5 units (or 0.1 units/kg, max 10) if eGFR <60, dialysis-dependent, pre-treatment glucose <150 mg/dL, weight <60 kg, or no diabetes; 10 units if normal renal function AND adequate glucose. Check glucose at 30, 60, 120 and 240 minutes. 5 units lowers K+ as much with less hypoglycemia (LaRue 2017; Moussavi 2021), while 10 units lowers K+ more (Finder 2022; Pierce 2020) — hence the branch.',
+  monitoring: 'Hourly fingerstick glucose during IV infusion. Electrolytes (K, Mg, PO4) q2–4 hr in DKA/HHS. Blood beta-hydroxybutyrate and acid-base status (DKA resolution assessment). Bicarbonate. pH. Mental status (especially pediatric — cerebral edema). Urine output. For hyperK: glucose at 30 min, 1 hr, 2 hr, 4 hr after dose.',
+  notes: 'In DKA, biochemical resolution is BHB <0.6 mmol/L plus pH ≥7.3 or bicarbonate ≥18 mmol/L, not anion-gap closure or glucose normalization alone. Safe transition also requires clinical assessment and basal insulin overlap. Always add dextrose to fluids when glucose <200 to allow continued insulin therapy. SGLT2-induced euglycemic DKA is a growing problem — flozins (canagliflozin, dapagliflozin, empagliflozin) cause DKA with normal glucose; diagnosis requires checking pH/anion gap/ketones in any flozin user with vomiting or abdominal pain. For severe hyperkalemia, dose regular insulin by hypoglycemia risk and give it WITH 25 g dextrose (D50W 50 mL) unless glucose >250 mg/dL: 5 units (or 0.1 units/kg, max 10) if eGFR <60, dialysis-dependent, pre-treatment glucose <150 mg/dL, weight <60 kg, or no diabetes; 10 units if normal renal function AND adequate glucose. Check glucose at 30, 60, 120 and 240 minutes. 5 units lowers K+ as much with less hypoglycemia (LaRue 2017; Moussavi 2021), while 10 units lowers K+ more (Finder 2022; Pierce 2020) — hence the branch.',
   citations: [
     'ADA. Hyperglycemic Crises in Adults With Diabetes: A Consensus Report by the American Diabetes Association. 2024.',
     'Kitabchi AE, et al. Hyperglycemic crises in adult patients with diabetes. Diabetes Care. 2009;32(7):1335-1343.',

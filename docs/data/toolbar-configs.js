@@ -1110,6 +1110,8 @@ export const TOOLBAR_CONFIGS = {
         { id: 'age-adj-ddimer', label: 'D-dimer', icon: '🧪', action: 'calculator', target: 'age-adjusted-ddimer' },
     ],
     'acid-base': [
+        { id: 'find-cause', label: 'Find Cause', icon: '🔎', action: 'jump', target: 'ab-etiology' },
+        { id: 'ketones', label: 'Ketones', icon: '🧪', action: 'overlay', target: 'ab-lactate-ketones' },
         { id: 'anion-gap', label: 'AG', icon: '\uD83E\uDDEA', action: 'calculator', target: 'anion-gap' },
         { id: 'delta-gap', label: 'Delta', icon: '\u0394', action: 'calculator', target: 'delta-gap' },
         { id: 'winters', label: "Winter's", icon: '\uD83C\uDF21\uFE0F', action: 'calculator', target: 'winters-formula' },

@@ -5812,7 +5812,7 @@ const AB_SUMMARY: InfoPage = {
     },
     {
       heading: 'Traditional Pathway',
-      body: '[Assess pH](#/node/ab-trad-ph) — acidemia / alkalemia / normal\n[Determine pCO2](#/node/ab-acid-co2) — respiratory vs metabolic primary\n[Calculate Anion Gap](#/node/ab-met-acid) — AG = Na − (Cl + HCO3), correct for albumin\n[Apply Delta Gap](#/node/ab-delta) — detect mixed metabolic disorders\n[Winter\'s Formula](#/node/ab-winters) — check respiratory compensation\n[Treatment & Disposition](#/node/ab-treatment)',
+      body: '[Assess pH](#/node/ab-trad-ph) — acidemia / alkalemia / normal\n[Determine pCO2](#/node/ab-acid-co2) — respiratory vs metabolic primary\n[Calculate Anion Gap](#/node/ab-met-acid) — AG = Na − (Cl + HCO3), correct for albumin\n[Find the acid source](#/node/ab-etiology) — lactate, ketones, kidney dysfunction, toxins or mixed causes\n[Apply Delta Gap](#/node/ab-delta) — detect mixed metabolic disorders\n[Winter\'s Formula](#/node/ab-winters) — check respiratory compensation\n[Treatment & Disposition](#/node/ab-treatment)',
     },
     {
       heading: 'Stewart Pathway',
@@ -5867,39 +5867,69 @@ const AB_COMPENSATION: InfoPage = {
 };
 
 const AB_DIFFERENTIAL: InfoPage = {
-  id: 'ab-differential',
-  title: 'Acid-Base Differential Diagnosis',
-  subtitle: 'Comprehensive Etiologies by Disturbance Type',
-  sections: [
+  "id": "ab-differential",
+  "title": "Acid-Base: Find the Cause",
+  "subtitle": "Clinical clues • discriminating tests • treatment pathways",
+  "sections": [
     {
-      heading: 'Anion Gap Metabolic Acidosis (MUDPILES)',
-      body: '• **M**ethanol\n• **U**remia (renal failure — phosphate, sulfate, hippurate)\n• **D**iabetic ketoacidosis (also SGLT2 inhibitor-induced euglycemic DKA)\n• **P**araldehyde / Phenformin\n• **I**ron / INH (isoniazid) — both also cause lactic acidosis\n• **L**actic acidosis (Type A: hypoperfusion; Type B: aerobic glycolysis)\n• **E**thylene glycol\n• **S**alicylates (also causes concurrent respiratory alkalosis)\n\n**Most HAGMA is ultimately attributable to lactate, ketone bodies, or renal acids.** [1]',
+      "heading": "Start with the pattern, then identify the cause",
+      "body": "[Open the high-gap cause pathway](#/node/ab-etiology). Stabilize first. Interpret the blood gas, electrolytes and albumin-corrected gap together. A normal pH can hide opposing disorders. Check for more than one cause. [2][5]"
     },
     {
-      heading: 'Non-Anion Gap (Hyperchloremic) Metabolic Acidosis',
-      body: '**GI losses (negative urine AG):**\n• Diarrhea (most common)\n• Pancreatic/biliary fistula\n• Ureteroenterostomy\n\n**Renal (positive urine AG — RTA):**\n• Type I (Distal): urine pH > 5.5 — autoimmune, sickle cell, cirrhosis, idiopathic\n• Type II (Proximal): urine pH < 5.5 — myeloma, Wilson\'s, Vit D deficiency, heavy metals\n• Type IV (Hyperkalemic): urine pH < 5.5 — aldosterone deficiency, diabetes\n\n**Iatrogenic:**\n• Normal saline resuscitation (>2L in <24h)\n• Acetazolamide',
+      "heading": "High gap: ketones",
+      "body": "**Test:** quantitative blood beta-hydroxybutyrate, glucose, venous pH/bicarbonate.\n\n**DKA clues:** diabetes, missed insulin, acute infection or SGLT2 inhibitor use. Normal glucose does not exclude euglycemic DKA. [DKA treatment](#/tree/dka).\n\n**Alcoholic ketoacidosis clues:** alcohol use followed by vomiting and poor intake; glucose often low/normal and ethanol may be absent. Diabetes can coexist.\n\n**Starvation clues:** prolonged reduced intake, often with less severe acidosis; pregnancy or illness may amplify it.\n\n[Interpret ketones and distinguish treatment](#/info/ab-lactate-ketones). A ketone value alone does not identify which disease is present. [1][3]"
     },
     {
-      heading: 'Metabolic Alkalosis',
-      body: '**Chloride-responsive (UCl < 20):**\n• Vomiting / NG suction\n• Diuretic use (after effect)\n• Post-hypercapnia\n• Laxative abuse\n\n**Chloride-resistant (UCl > 20):**\n• Primary hyperaldosteronism\n• Cushing syndrome\n• Bartter / Gitelman syndrome\n• Severe hypokalemia\n• Licorice ingestion',
+      "heading": "High gap: lactate",
+      "body": "**Test:** lactate, followed by clinical reassessment and a repeat level when elevated or concern persists.\n\n**Discriminate:** hypoperfusion/hypoxemia versus seizures, catecholamines/beta-agonists, liver dysfunction, metformin accumulation or thiamine deficiency. Elevated lactate does not equal sepsis and does not mandate fluid without assessment.\n\n[Sepsis](#/tree/sepsis) • [Cardiogenic shock](#/tree/cardiogenic-shock) • [Mesenteric ischemia](#/tree/mesenteric-ischemia) • [Lactate differential](#/info/ab-lactic-differential). Lactate can be normal early in regional ischemia. [2]"
     },
     {
-      heading: 'Respiratory Acidosis',
-      body: '**Acute:** Airway obstruction, CNS depression (opioids, sedatives, stroke), neuromuscular disease (GBS, myasthenia), pneumothorax, massive PE, acute chest wall trauma\n\n**Chronic:** COPD, obesity hypoventilation, kyphoscoliosis, chronic neuromuscular disease',
+      "heading": "High gap: kidney dysfunction",
+      "body": "**Test:** creatinine compared with baseline, urine output, potassium and urinalysis; evaluate obstruction when suggested by history/examination.\n\nMild creatinine elevation alone should not explain away marked acute acidosis. Kidney injury can coexist with DKA, lactate accumulation or poisoning. Severe/refractory acidemia, pulmonary edema, uremic symptoms or dangerous potassium require urgent specialist assessment.\n\n[Renal cause assessment](#/node/ab-cause-renal) • [Potassium emergencies](#/tree/potassium). [2][5]"
     },
     {
-      heading: 'Respiratory Alkalosis',
-      body: '**Acute:** Anxiety, pain, PE, early sepsis, salicylates, pregnancy, hepatic failure\n\n**Chronic:** High altitude, chronic liver disease, pregnancy',
+      "heading": "High gap: poisoning and less common causes",
+      "body": "**Salicylates:** respiratory alkalosis plus gap acidosis, tachypnea, tinnitus, GI symptoms; obtain specific and serial levels as indicated. [Salicylate toxicity](#/tree/salicylate).\n\n**Toxic alcohols:** visual symptoms, kidney injury, exposure or unexplained severe acidosis; obtain measured osmolality, ethanol and specific levels. Normal osmolal gap does not exclude late poisoning. [Toxic alcohols](#/tree/toxic-alcohols).\n\n**Short bowel + episodic neurologic symptoms:** consider specific D-lactate testing; routine lactate measures L-lactate.\n\n**Acetaminophen exposure + malnutrition/unexplained gap:** consider 5-oxoproline after common causes are assessed. Seek toxicology advice. [2][6]"
     },
     {
-      heading: 'Narrow / Negative Anion Gap (Uncommon)',
-      body: '• Hypoalbuminemia (most common — correct AG for albumin)\n• Bromide intoxication (displaces Cl in lab assays)\n• Multiple myeloma (paraproteins exist as cations)\n• Hypercalcemia, hypermagnesemia\n• Lithium intoxication\n• Free water excess (dilutional)',
+      "heading": "Normal-gap acidosis: GI loss, chloride or impaired renal acid excretion",
+      "body": "**History first:** [diarrhea](#/tree/diarrhea), GI drainage, recent saline, kidney disease and drugs (including acetazolamide).\n\nIf unexplained, check potassium and consider urine electrolytes, pH and direct urine ammonium when available. A negative urine anion gap supports ammonium excretion and often GI loss; a positive value can suggest impaired excretion but is not diagnostic of renal tubular acidosis. Ketonuria, low sodium delivery and renal disease can invalidate this inference.\n\n**RTA clues:** distal RTA often has low potassium and inability to acidify urine; proximal RTA urine pH varies with serum bicarbonate and may fall below 5.5; type IV usually has hyperkalemia. Urine pH alone is insufficient. [Normal-gap assessment](#/node/ab-nagma) • [Potassium](#/tree/potassium) • [Adrenal insufficiency](#/tree/adrenal-insufficiency) when clinically suspected. [2][4]"
     },
+    {
+      "heading": "Metabolic alkalosis: urine chloride, blood pressure and medication timing",
+      "body": "**Low urine chloride (<20 mmol/L):** vomiting/NG losses, remote diuretic effect or post-hypercapnia; assess volume and potassium.\n\n**Urine chloride ≥20 mmol/L:** active diuretics, mineralocorticoid effect or renal salt-wasting. High blood pressure favors mineralocorticoid excess; normal/low pressure and persistent renal losses suggest other causes. Active diuretics can raise urine chloride despite volume depletion.\n\n[Urine chloride pathway](#/node/ab-met-alk) • [Potassium assessment](#/tree/potassium). Interpret with volume status, medication timing and kidney function; no automatic saline decision from the urine result alone. [5]"
+    },
+    {
+      "heading": "Respiratory disorders: explain the ventilation change",
+      "body": "**Respiratory acidosis:** assess mental status, airway, work of breathing, opioids/sedatives, obstruction and neuromuscular weakness. Acute deterioration can overlay chronic CO2 retention. [COPD exacerbation](#/tree/copd-exacerbation) • [Asthma exacerbation](#/tree/asthma-exacerbation).\n\n**Respiratory alkalosis:** evaluate pain, hypoxemia, pulmonary embolism, sepsis, salicylates, pregnancy and liver disease before attributing to anxiety. [Sepsis](#/tree/sepsis) • [Salicylate toxicity](#/tree/salicylate).\n\n[Compensation rules](#/info/ab-compensation) identify a second process; they do not identify its cause. [5]"
+    }
   ],
-  citations: [
-    { num: 1, text: 'Emmett M, Narins RG. Clinical use of the anion gap. Medicine. 1977;56(1):38-54.' },
-    { num: 2, text: 'Hamm LL et al. Acid-base homeostasis. Clin J Am Soc Nephrol. 2015;10(12):2232-2242.' },
-  ],
+  "citations": [
+    {
+      "num": 1,
+      "text": "Umpierrez GE et al. Hyperglycemic Crises in Adults With Diabetes: A Consensus Report. Diabetes Care. 2024;47:1257-1275. https://doi.org/10.2337/dci24-0032"
+    },
+    {
+      "num": 2,
+      "text": "Jung B et al. Diagnosis and management of metabolic acidosis: guidelines from a French expert panel. Ann Intensive Care. 2019;9:92. https://doi.org/10.1186/s13613-019-0563-2"
+    },
+    {
+      "num": 3,
+      "text": "McGuire LC et al. Alcoholic ketoacidosis. Emerg Med J. 2006;23:417-420. https://doi.org/10.1136/emj.2004.017590"
+    },
+    {
+      "num": 4,
+      "text": "Berend K. Review of the Diagnostic Evaluation of Normal Anion Gap Metabolic Acidosis. Kidney Dis. 2017;3:149-159. https://pmc.ncbi.nlm.nih.gov/articles/PMC5757610/"
+    },
+    {
+      "num": 5,
+      "text": "Hamm LL et al. Acid-base homeostasis. Clin J Am Soc Nephrol. 2015;10:2232-2242. https://doi.org/10.2215/CJN.07400715"
+    },
+    {
+      "num": 6,
+      "text": "Kraut JA, Kurtz I. Toxic alcohol ingestions: clinical features, diagnosis, and management. Clin J Am Soc Nephrol. 2008;3:208-225. https://doi.org/10.2215/CJN.03220807"
+    }
+  ]
 };
 
 const AB_ABG_VBG: InfoPage = {
@@ -5928,39 +5958,61 @@ const AB_ABG_VBG: InfoPage = {
 };
 
 const AB_LACTATE_KETONES: InfoPage = {
-  id: 'ab-lactate-ketones',
-  title: 'Lactate & Ketone Pathophysiology',
-  subtitle: 'Mechanisms of Lactic Acidosis and Ketoacidosis',
-  sections: [
+  "id": "ab-lactate-ketones",
+  "title": "Ketones: What the Result Means",
+  "subtitle": "Blood beta-hydroxybutyrate • urine strips • DKA versus AKA",
+  "sections": [
     {
-      heading: 'Lactate Metabolism',
-      body: 'Lactate serves as a fuel for cellular metabolism, including brain and myocardium. It is the conjugate base of lactic acid. Accumulation does not necessarily result in acidosis as long as buffer systems compensate. Mortality is associated with lactic acidosis (buffer failure), not simple hyperlactatemia. [1]\n\nThe liver clears ~70% of lactate via the Cori cycle (gluconeogenesis). The kidneys clear the remainder via gluconeogenesis and urinary excretion.',
+      "heading": "Which ketone test should I order?",
+      "body": "**Prefer quantitative blood beta-hydroxybutyrate** when ketoacidosis is suspected. Urine nitroprusside strips detect acetoacetate, not beta-hydroxybutyrate, the predominant ketone in DKA and often AKA.\n\n• Negative or weak urine ketones do not safely exclude ketoacidosis when the clinical picture is concerning.\n• Early DKA may be underestimated by urine strips.\n• During recovery, beta-hydroxybutyrate becomes acetoacetate, so urine ketones can remain positive or appear worse despite improvement.\n• Do not use urine ketones to determine DKA resolution. [1][3]"
     },
     {
-      heading: 'Type A Lactic Acidosis — Tissue Hypoxia',
-      body: 'Poor perfusion and acute tissue hypoxia drive anaerobic glycolysis.\n\n**Causes:** Septic shock, cardiogenic shock, hemorrhagic shock, mesenteric ischemia, seizures, cardiac arrest, severe hypoxemia.\n\n44% of ICU patients with acidosis have a lactic acidosis — this subgroup has the highest mortality (56%). [1]',
+      "heading": "Adult DKA: use all three diagnostic domains",
+      "body": "**Diabetes/glucose:** known diabetes or glucose ≥200 mg/dL.\n\n**Ketosis:** blood beta-hydroxybutyrate ≥3.0 mmol/L; urine ketones ≥2+ may substitute when blood testing is unavailable.\n\n**Acidosis:** pH <7.3 and/or bicarbonate <18 mmol/L. [1]\n\nKetosis alone does not prove DKA. Vomiting can create a concurrent alkalosis and mask the pH change; review bicarbonate, gap and clinical context.\n\n**Near-normal glucose does not exclude DKA**, especially with SGLT2 inhibitors, insulin, reduced intake or pregnancy. [Open DKA treatment](#/tree/dka)."
     },
     {
-      heading: 'Type B Lactic Acidosis — Aerobic Glycolysis',
-      body: 'Lactate generated WITHOUT overt hypoperfusion or hypoxia.\n\n**Mechanisms:**\n• Hyperadrenergic states (sepsis hyperdynamic phase, pheochromocytoma) — beta-2 receptor activation increases glycolysis, overwhelms TCA cycle\n• Exogenous epinephrine/vasopressors — same mechanism\n• Metformin — reduces hepatic gluconeogenesis, impairs lactate clearance\n• Hepatic failure — reduced Cori cycle capacity\n• Malignancy (Warburg effect)\n• Thiamine deficiency — impaired pyruvate dehydrogenase\n\n**D-lactic acidosis:** Seen in short-gut syndrome/jejunoileal bypass. Colonic bacteria metabolize carbohydrates to D-lactate, which standard L-lactate assays do NOT measure. Presents as AG acidosis with normal serum lactate.',
+      "heading": "Alcoholic versus starvation versus diabetic ketoacidosis",
+      "body": "**Alcoholic:** heavy alcohol use, vomiting and poor intake; glucose often low/normal but can be elevated; ethanol may be undetectable.\n\n**Starvation:** prolonged inadequate intake; assess malnutrition and pregnancy, where severe ketoacidosis can occur.\n\n**Diabetic:** known diabetes, insulin omission, SGLT2 use or hyperglycemia supports DKA, but no one history or glucose result reliably separates overlapping cases.\n\nIf alcohol use and diabetes coexist, do not withhold indicated DKA treatment merely because glucose is normal. Check lactate and kidney function for additional contributors. [1][3]"
     },
     {
-      heading: 'Ketone Metabolism',
-      body: 'Ketone bodies (acetoacetate, beta-hydroxybutyrate, acetone) are produced via beta-oxidation of fatty acids in the liver when carbohydrates are scarce.\n\nIn healthy fed states, ketone levels rarely exceed 0.1-2 mmol/L. Fasting raises levels ~20× normal. Ketoacidosis occurs when levels exceed ~70× normal, overwhelming buffer capacity.\n\nKetosis (elevated ketones) ≠ ketoacidosis (ketones + acidemia).',
+      "heading": "Treatment differs: avoid reflex insulin for every ketone result",
+      "body": "**DKA:** use the [DKA protocol](#/tree/dka). Check potassium before insulin; if K <3.5 mmol/L, replace potassium and delay insulin until K is >3.5 mmol/L. [1]\n\n**Uncomplicated AKA:** carbohydrate/dextrose-containing fluids, volume replacement and thiamine when indicated; monitor and replace potassium, magnesium and phosphate. Give thiamine before or with carbohydrate when feasible, but do not delay urgent glucose for hypoglycemia. Insulin is generally unnecessary unless concurrent DKA or another indication exists and can cause hypoglycemia. [3]\n\n**Starvation:** carbohydrate and nutrition with electrolyte monitoring; assess refeeding risk in prolonged malnutrition. [Eating disorders / refeeding guidance](#/tree/eating-disorders)."
     },
     {
-      heading: 'Diabetic Ketoacidosis (DKA)',
-      body: 'Severe acidemia in DKA is NOT solely from ketone bodies. Concomitant hypovolemia, renal failure, and lactic acidosis compound the acidemia. [2]\n\nNet bicarbonate loss occurs via both buffering AND renal excretion of ketone body salts (sodium/potassium ketonuria). This indirect bicarbonate loss may not be reflected in the AG and often becomes apparent only after volume re-expansion with saline.\n\n**Euglycemic DKA:** Can occur with SGLT2 inhibitors — severe ketoacidosis with near-normal glucose. Maintain high suspicion in patients on empagliflozin, dapagliflozin, canagliflozin.\n\n**Pitfall:** Check K+ before starting insulin — patients with K+ < 3.3 should receive potassium supplementation FIRST.',
+      "heading": "Follow response, not the urine strip",
+      "body": "Use serial examination, blood ketones, electrolytes and acid-base status. DKA resolution is defined by blood ketones <0.6 mmol/L plus venous pH ≥7.3 or bicarbonate ≥18 mmol/L; glucose should ideally also be <200 mg/dL. [1]\n\nA residual normal-gap hyperchloremic acidosis can persist after ketones resolve. Neither urine ketones nor anion gap alone should decide resolution.\n\nPersistent/worsening acidosis, ongoing vomiting or unexplained findings require reassessment for infection, toxins, kidney dysfunction and mixed disorders. [Find another cause](#/node/ab-etiology)."
     },
     {
-      heading: 'Alcoholic Ketoacidosis (AKA)',
-      body: 'Complex but often rapidly reversible. Chronic alcohol consumers have depleted glycogen stores. Without adequate glycogenolysis, starvation and hormonal cascades → increased lipolysis → fatty acid oxidation → ketogenesis → acidemia.\n\nPatients may present with absent serum ethanol levels. Shares the parallel insults of profound hypovolemia and lactic acidosis seen in DKA.\n\n**Treatment:** Dextrose-containing IV fluids (D5NS or D5LR) + thiamine 100mg IV + volume repletion. Most patients improve rapidly (3-4 hours). Insulin is NOT indicated.',
-    },
+      "heading": "Lactate and ketones may both be elevated",
+      "body": "A positive lactate does not close the differential. Hypoperfusion, infection, renal dysfunction and ketoacidosis may coexist. [Lactate assessment](#/node/ab-cause-lactate) • [Detailed lactate differential](#/info/ab-lactic-differential). [1][2]"
+    }
   ],
-  citations: [
-    { num: 1, text: 'Gunnerson KJ et al. Lactate versus non-lactate metabolic acidosis: a retrospective outcome evaluation of critically ill patients. Crit Care. 2006;10(1):R22.' },
-    { num: 2, text: 'Kamel KS, Halperin ML. Acid-base problems in diabetic ketoacidosis. NEJM. 2015;372(6):546-554.' },
-  ],
+  "citations": [
+    {
+      "num": 1,
+      "text": "Umpierrez GE et al. Hyperglycemic Crises in Adults With Diabetes: A Consensus Report. Diabetes Care. 2024;47:1257-1275. https://doi.org/10.2337/dci24-0032"
+    },
+    {
+      "num": 2,
+      "text": "Jung B et al. Diagnosis and management of metabolic acidosis: guidelines from a French expert panel. Ann Intensive Care. 2019;9:92. https://doi.org/10.1186/s13613-019-0563-2"
+    },
+    {
+      "num": 3,
+      "text": "McGuire LC et al. Alcoholic ketoacidosis. Emerg Med J. 2006;23:417-420. https://doi.org/10.1136/emj.2004.017590"
+    },
+    {
+      "num": 4,
+      "text": "Berend K. Review of the Diagnostic Evaluation of Normal Anion Gap Metabolic Acidosis. Kidney Dis. 2017;3:149-159. https://pmc.ncbi.nlm.nih.gov/articles/PMC5757610/"
+    },
+    {
+      "num": 5,
+      "text": "Hamm LL et al. Acid-base homeostasis. Clin J Am Soc Nephrol. 2015;10:2232-2242. https://doi.org/10.2215/CJN.07400715"
+    },
+    {
+      "num": 6,
+      "text": "Kraut JA, Kurtz I. Toxic alcohol ingestions: clinical features, diagnosis, and management. Clin J Am Soc Nephrol. 2008;3:208-225. https://doi.org/10.2215/CJN.03220807"
+    }
+  ]
 };
 
 const AB_LACTIC_DIFFERENTIAL: InfoPage = {
@@ -5974,15 +6026,15 @@ const AB_LACTIC_DIFFERENTIAL: InfoPage = {
     },
     {
       heading: 'TYPE A — Tissue Hypoxia / Hypoperfusion',
-      body: '**Shock (all forms):**\n• Septic shock\n• Cardiogenic shock\n• Hypovolemic / hemorrhagic shock\n• Obstructive shock (massive PE, cardiac tamponade, tension pneumothorax)\n\n**Regional / tissue ischemia:**\n• Mesenteric ischemia (lactate may be normal early — do NOT exclude)\n• Acute limb ischemia, compartment syndrome\n• Necrotizing soft tissue infection\n• Major burns, crush injury / trauma\n• Volvulus, incarcerated bowel\n\n**Global oxygen delivery failure:**\n• Cardiac arrest / post-ROSC\n• Severe hypoxemia (PaO₂ very low)\n• Severe anemia\n• Carbon monoxide poisoning (impaired O₂ delivery)\n\n**Markedly increased demand:**\n• Generalized seizures / status epilepticus (usually clears in 1-2 h)\n• Extreme exertion, severe shivering\n• Severe asthma / heavy work of breathing (overlaps Type B from β-agonists)',
+      body: '**Shock (all forms):**\n• [Septic shock](#/tree/sepsis)\n• [Cardiogenic shock](#/tree/cardiogenic-shock)\n• Hypovolemic / hemorrhagic shock\n• Obstructive shock (massive PE, cardiac tamponade, tension pneumothorax)\n\n**Regional / tissue ischemia:**\n• [Mesenteric ischemia](#/tree/mesenteric-ischemia) (lactate may be normal early — do NOT exclude)\n• Acute limb ischemia, compartment syndrome\n• Necrotizing soft tissue infection\n• Major burns, crush injury / trauma\n• Volvulus, incarcerated bowel\n\n**Global oxygen delivery failure:**\n• Cardiac arrest / post-ROSC\n• Severe hypoxemia (PaO₂ very low)\n• Severe anemia\n• Carbon monoxide poisoning (impaired O₂ delivery)\n\n**Markedly increased demand:**\n• Generalized seizures / status epilepticus (usually clears in 1-2 h)\n• Extreme exertion, severe shivering\n• Severe asthma / heavy work of breathing (overlaps Type B from β-agonists)',
     },
     {
       heading: 'TYPE B1 — Underlying Disease',
-      body: '• **Sepsis** (hyperdynamic/early phase — accelerated aerobic glycolysis, Na⁺/K⁺-ATPase upregulation, often before hypoperfusion)\n• **Hepatic failure / cirrhosis** — impaired lactate clearance (Cori cycle)\n• **Malignancy** — leukemia, lymphoma, bulky solid tumors (Warburg effect / aerobic glycolysis); consider in unexplained lactate\n• **Thiamine (B1) deficiency** — impaired pyruvate dehydrogenase; alcoholics, malnutrition, hyperemesis, bariatric, TPN without thiamine\n• **Diabetes mellitus / DKA**\n• **Pheochromocytoma** (catecholamine-driven glycolysis)\n• **Severe renal failure** (reduced clearance)\n• **HIV / AIDS** (disease and antiretroviral-related)',
+      body: '• **Sepsis** (hyperdynamic/early phase — accelerated aerobic glycolysis, Na⁺/K⁺-ATPase upregulation, often before hypoperfusion)\n• **Hepatic failure / cirrhosis** — impaired lactate clearance (Cori cycle)\n• **Malignancy** — leukemia, lymphoma, bulky solid tumors (Warburg effect / aerobic glycolysis); consider in unexplained lactate\n• **Thiamine (B1) deficiency** — impaired pyruvate dehydrogenase; alcoholics, malnutrition, hyperemesis, bariatric, TPN without thiamine\n• [Diabetic ketoacidosis](#/tree/dka)\n• **Pheochromocytoma** (catecholamine-driven glycolysis)\n• **Severe renal failure** (reduced clearance)\n• **HIV / AIDS** (disease and antiretroviral-related)',
     },
     {
       heading: 'TYPE B2 — Drugs & Toxins',
-      body: '**Mitochondrial / clearance-impairing:**\n• **Metformin** (MALA) — inhibits gluconeogenesis + Complex I; risk ↑ with renal failure, sepsis, contrast\n• **Linezolid** — disrupts mitochondrial protein synthesis (prolonged use)\n• **Propofol** (propofol infusion syndrome — high dose/prolonged)\n• **NRTIs** (stavudine, didanosine, zidovudine) — mitochondrial γ-polymerase toxicity\n\n**Catecholaminergic (β₂-driven glycolysis):**\n• Epinephrine (endogenous or infused), norepinephrine\n• β₂-agonists — albuterol, terbutaline\n• Theophylline, cocaine / sympathomimetics\n\n**Toxic alcohols & osmoles (check osmolar gap):**\n• Methanol, ethylene glycol\n• Propylene glycol — diluent in IV lorazepam, diazepam, phenobarbital, nitroglycerin\n• Ethanol (impairs gluconeogenesis; AKA)\n\n**Other:** Salicylates, acetaminophen (massive ingestion / "5-HT" picture), isoniazid, iron, cyanide, toluene, niacin; IV fructose/sorbitol/xylitol, TPN.',
+      body: '**Mitochondrial / clearance-impairing:**\n• **Metformin** (MALA) — inhibits gluconeogenesis + Complex I; risk ↑ with renal failure, sepsis, contrast\n• **Linezolid** — disrupts mitochondrial protein synthesis (prolonged use)\n• **Propofol** (propofol infusion syndrome — high dose/prolonged)\n• **NRTIs** (stavudine, didanosine, zidovudine) — mitochondrial γ-polymerase toxicity\n\n**Catecholaminergic (β₂-driven glycolysis):**\n• Epinephrine (endogenous or infused), norepinephrine\n• β₂-agonists — albuterol, terbutaline\n• Theophylline, cocaine / sympathomimetics\n\n**Toxic alcohols & osmoles (check osmolar gap):**\n• [Methanol, ethylene glycol](#/tree/toxic-alcohols)\n• Propylene glycol — diluent in IV lorazepam, diazepam, phenobarbital, nitroglycerin\n• Ethanol (impairs gluconeogenesis; AKA)\n\n**Other:** [Salicylates](#/tree/salicylate), acetaminophen (massive ingestion; chronic exposure with malnutrition can cause 5-oxoproline acidosis), isoniazid, iron, cyanide, toluene, niacin; IV fructose/sorbitol/xylitol, TPN.',
     },
     {
       heading: 'TYPE B3 — Inborn Errors of Metabolism',
@@ -5994,7 +6046,7 @@ const AB_LACTIC_DIFFERENTIAL: InfoPage = {
     },
     {
       heading: 'ED Workup Pearls',
-      body: '• **Repeat / trend lactate** — clearance predicts outcome better than a single value.\n• Venous lactate is adequate for screening; a tourniquet, delayed processing, or struggling/seizing limb falsely elevates it.\n• **Normal lactate does not exclude mesenteric ischemia** early.\n• Unexplained Type B lactate → review the med list (metformin, propofol, linezolid, β-agonists, propylene-glycol vehicles), give empiric **thiamine**, and consider occult malignancy.\n• Treat the cause — bicarbonate does not improve hemodynamics and is reserved for pH ≤ 7.20 with AKI (BICAR-ICU).',
+      body: '• **Repeat / trend lactate** — interpret the trajectory with perfusion, oxygenation and the cause; do not give fluids solely to normalize a number.\n• Venous lactate is adequate for screening; a tourniquet, delayed processing, or struggling/seizing limb falsely elevates it.\n• **Normal lactate does not exclude mesenteric ischemia** early.\n• Unexplained Type B lactate → review the med list (metformin, propofol, linezolid, β-agonists, propylene-glycol vehicles), give empiric **thiamine**, and consider occult malignancy.\n• Treat the cause — [bicarbonate indications and limitations](#/node/ab-treatment) depend on the cause and clinical context.',
     },
   ],
   citations: [
@@ -13491,11 +13543,11 @@ const DKA_SC_INSULIN_GUIDE: InfoPage = {
     },
     {
       heading: 'Maintenance Dosing',
-      body: '**Option A — Hourly SC dosing:**\n• [Insulin lispro](#/drug/insulin-lispro/DKA SC q1h): **0.1 U/kg SC every hour** — [Calculate dose](#/drug/insulin-lispro/DKA SC q1h)\n• Example: 70 kg → 7 units q1h\n• More frequent monitoring required\n\n**Option B — Every-2-hour dosing (preferred):**\n• [Insulin lispro](#/drug/insulin-lispro/DKA SC q2h): **0.2 U/kg SC every 2 hours** — [Calculate dose](#/drug/insulin-lispro/DKA SC q2h)\n• Example: 70 kg → 14 units q2h\n• Easier to manage, similar efficacy\n\n**Continue until DKA resolution criteria met** (AG <12, HCO3 >18, pH >7.3, tolerating PO)',
+      body: '**Option A — Hourly SC dosing:**\n• [Insulin lispro](#/drug/insulin-lispro/DKA SC q1h): **0.1 U/kg SC every hour** — [Calculate dose](#/drug/insulin-lispro/DKA SC q1h)\n• Example: 70 kg → 7 units q1h\n• More frequent monitoring required\n\n**Option B — Every-2-hour dosing (preferred):**\n• [Insulin lispro](#/drug/insulin-lispro/DKA SC q2h): **0.2 U/kg SC every 2 hours** — [Calculate dose](#/drug/insulin-lispro/DKA SC q2h)\n• Example: 70 kg → 14 units q2h\n• Easier to manage, similar efficacy\n\n**Continue until DKA resolution criteria met** (BHB <0.6 mmol/L plus pH ≥7.3 or bicarbonate ≥18 mmol/L)',
     },
     {
       heading: 'Monitoring Schedule',
-      body: '• **Glucose:** q1-2h until stable, then q2-4h\n• **K+ check:** Before each insulin dose (hold if <3.3 mEq/L)\n• **BMP:** q2-4h (Na, K, Cl, HCO3)\n• **BOHB:** q4h if available\n• **VBG/ABG:** q2-4h to assess pH recovery\n\n**K+ Rules (same as IV protocol):**\n• K+ <3.3 → Hold insulin, replete 20-40 mEq K+ over 1h, recheck\n• K+ 3.3-5.3 → Continue insulin, add K+ to IVF\n• K+ >5.3 → Continue insulin, hold K+ repletion',
+      body: '• **Glucose:** q1-2h until stable, then q2-4h\n• **K+ check:** Before each insulin dose (hold if <3.5 mEq/L)\n• **BMP:** q2-4h (Na, K, Cl, HCO3)\n• **BOHB:** q4h if available\n• **VBG/ABG:** q2-4h to assess pH recovery\n\n**K+ Rules (same as IV protocol):**\n• K+ <3.5 → Hold insulin, replete 20-40 mEq K+ over 1h, recheck\n• K+ >3.5 to <5.0 → Continue insulin, add K+ to IVF\n• K+ >5.3 → Continue insulin, hold K+ repletion',
     },
     {
       heading: 'When Glucose Reaches 200-250 mg/dL',
@@ -13503,11 +13555,11 @@ const DKA_SC_INSULIN_GUIDE: InfoPage = {
     },
     {
       heading: 'Escalation to IV Insulin',
-      body: '**Convert to IV insulin if:**\n• Glucose not improving after 2-3 SC doses\n• Clinical deterioration (worsening mental status, hemodynamic instability)\n• Persistent acidosis despite SC insulin\n• K+ <3.3 mEq/L requiring aggressive repletion\n• Patient unable to tolerate PO fluids\n• Provider discretion\n\n**Transition:** Start [Regular insulin](#/drug/regular-insulin/DKA) IV drip at 0.1 U/kg/hr. No bolus needed when transitioning from SC.',
+      body: '**Convert to IV insulin if:**\n• Glucose not improving after 2-3 SC doses\n• Clinical deterioration (worsening mental status, hemodynamic instability)\n• Persistent acidosis despite SC insulin\n• K+ <3.5 mEq/L requiring aggressive repletion\n• Patient unable to tolerate PO fluids\n• Provider discretion\n\n**Transition:** Start [Regular insulin](#/drug/regular-insulin/DKA) IV drip at 0.1 U/kg/hr. No bolus needed when transitioning from SC.',
     },
     {
       heading: 'Transition to Maintenance Therapy',
-      body: '**Once DKA resolved** (AG <12, HCO3 >18, pH >7.3, tolerating PO):\n\n1. Start **[insulin glargine (Lantus)](#/drug/insulin-glargine/DKA basal)** 0.25 U/kg SC if not already given — [Calculate dose](#/drug/insulin-glargine/DKA basal)\n2. Continue rapid-acting insulin with meals\n3. Overlap SC rapid-acting × 1-2 hours after first basal dose\n4. Ensure endocrine follow-up within 1-2 weeks',
+      body: '**Once DKA resolved** (BHB <0.6 mmol/L plus pH ≥7.3 or bicarbonate ≥18 mmol/L):\n\n1. Start **[insulin glargine (Lantus)](#/drug/insulin-glargine/DKA basal)** 0.25 U/kg SC if not already given — [Calculate dose](#/drug/insulin-glargine/DKA basal)\n2. Continue rapid-acting insulin with meals\n3. Overlap SC rapid-acting × 1-2 hours after first basal dose\n4. Ensure endocrine follow-up within 1-2 weeks',
     },
     {
       heading: 'Evidence Base',
@@ -21107,7 +21159,7 @@ const KCLINF_DKA_TOOL: InfoPage = {
   sections: [
     {
       heading: 'DKA/HHS',
-      body: '- K <3.3 mEq/L: hold insulin; give K 10 mEq/hr until K >=3.3 (10-20 mEq/hr only via central line with cardiac monitoring)\n- K 3.3-5.2: add 20-30 mEq K per LITRE of IV fluid while insulin runs (concentration, not rate)\n- K >5.2: hold K initially; recheck q2h and start when K falls\n- Consider chloride/phosphate/acetate mix based on phosphate and acid-base status',
+      body: '- K <3.5 mEq/L: hold insulin; give K 10 mEq/hr until K >3.5 (10-20 mEq/hr only via central line with cardiac monitoring)\n- K >3.5 to <5.0: add 20-30 mEq K per LITRE of IV fluid while insulin runs (concentration, not rate)\n- K >5.2: hold K initially; recheck q2h and start when K falls\n- Consider chloride/phosphate/acetate mix based on phosphate and acid-base status',
     },
   ],
   citations: [
@@ -21122,7 +21174,7 @@ const KCLINF_STOP_TOOL: InfoPage = {
   sections: [
     {
       heading: 'Hard stops',
-      body: '- No pump\n- No line tracing\n- IV push order\n- Rate/concentration cannot be verified\n- Hyperkalemia or anuria without specialist plan\n- Insulin in DKA/HHS when K <3.3 before replacement is running',
+      body: '- No pump\n- No line tracing\n- IV push order\n- Rate/concentration cannot be verified\n- Hyperkalemia or anuria without specialist plan\n- Insulin in DKA/HHS when K <3.5 before replacement is running',
     },
   ],
   citations: [

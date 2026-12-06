@@ -1,7 +1,7 @@
 // MedKitt — Acid-Base Disorders (Traditional & Stewart Approaches)
 // Initial Assessment → Primary Disorder → Metabolic Acidosis Workup → Met Alkalosis & Mixed → Stewart Approach → Treatment & Disposition
 // 6 modules: Initial Assessment → Primary Disorder Identification → Metabolic Acidosis Workup → Metabolic Alkalosis & Mixed → Stewart Approach → Treatment & Disposition
-// 34 nodes total.
+// Includes cause-finding branches and linked treatment pathways.
 export const ACID_BASE_NODES = [
     // =====================================================================
     // MODULE 1: INITIAL ASSESSMENT
@@ -198,12 +198,110 @@ export const ACID_BASE_NODES = [
         type: 'info',
         module: 3,
         title: 'High Anion Gap Metabolic Acidosis',
-        body: '[Differential Diagnosis](#/info/ab-differential) — MUDPILES mnemonic and full etiologies.\n\n**Check:** Lactate, beta-hydroxybutyrate (BHB), toxicology screen.\n\n[Lactate & Ketone Pathophysiology](#/info/ab-lactate-ketones)\n\nProceed to Delta Gap to assess for mixed metabolic disorders.',
+        body: "**An elevated anion gap identifies unmeasured anions, not their cause.** Check the laboratory reference range and albumin correction.\n\n**Initial tests:** quantitative blood beta-hydroxybutyrate, glucose, lactate, electrolytes/bicarbonate, creatinine/BUN and a blood gas. Review perfusion, oxygenation, medications, diabetes, alcohol use, nutrition and exposures.\n\n**If poisoning is plausible or the gap is unexplained:** measured serum osmolality with a simultaneous ethanol level, salicylate level, and specific toxic-alcohol levels when available. A routine urine drug screen does not exclude these poisonings.\n\nNext: identify the likely acid source. More than one cause may coexist. [20][21]\n\n[Compare causes](#/info/ab-differential) • [Interpret ketones](#/info/ab-lactate-ketones)",
         calculatorLinks: [{ id: 'osmolar-gap', label: 'Osmolar Gap Calculator' }],
-        citation: [5, 7, 16],
-        next: 'ab-delta',
-        summary: 'HAGMA confirmed — check lactate, BHB, tox screen, then proceed to Delta Gap for mixed disorders',
+        citation: [20, 21],
+        next: "ab-etiology",
+        summary: "Identify the source: lactate, ketones, renal acids, toxins, or a combination",
         skippable: true,
+    },
+    {
+        id: "ab-etiology",
+        type: "question",
+        module: 3,
+        title: "High Anion Gap: Find the Cause",
+        body: "**Which findings may explain the gap?** These are working hypotheses, not mutually exclusive diagnoses. Treat instability while investigating.\n\n[Compare causes and tests](#/info/ab-differential) • [Blood versus urine ketones](#/info/ab-lactate-ketones)\n\nIf lactate or ketones do not explain the clinical severity, investigate a second process. [20][21]",
+        citation: [
+            20,
+            21
+        ],
+        options: [
+            {
+                label: "Elevated ketones or diabetes / alcohol / fasting history",
+                next: "ab-cause-ketones"
+            },
+            {
+                label: "Elevated lactate or impaired perfusion",
+                next: "ab-cause-lactate"
+            },
+            {
+                label: "Kidney dysfunction or reduced urine output",
+                next: "ab-cause-renal"
+            },
+            {
+                label: "Possible medication or toxin exposure",
+                next: "ab-cause-toxins"
+            },
+            {
+                label: "Mixed findings or cause still unclear",
+                next: "ab-cause-unexplained"
+            },
+            {
+                label: "Cause established: assess mixed disorders",
+                next: "ab-delta"
+            }
+        ]
+    },
+    {
+        id: "ab-cause-ketones",
+        type: "info",
+        module: 3,
+        title: "Ketones: DKA, Alcoholic or Starvation Ketoacidosis",
+        body: "**Check quantitative blood beta-hydroxybutyrate, glucose and acid-base status together.** An elevated ketone result alone does not establish DKA.\n\n**Adult DKA requires all three:**\n• Glucose ≥200 mg/dL **or known diabetes**, regardless of current glucose.\n• Beta-hydroxybutyrate ≥3.0 mmol/L (or urine ketones ≥2+ if blood testing is unavailable).\n• Venous pH <7.3 and/or bicarbonate <18 mmol/L. [20]\n\n**Euglycemic DKA:** near-normal glucose does not exclude DKA, especially with SGLT2 inhibitors, insulin use, reduced intake or pregnancy. Vomiting can mask acidemia with a concurrent alkalosis.\n\n**Alcoholic ketoacidosis:** heavy alcohol use followed by vomiting and poor intake; glucose often low/normal but may be elevated. Ethanol may already be undetectable. Diabetes and alcoholic ketoacidosis can coexist.\n\n**Starvation:** prolonged reduced carbohydrate intake; often less severe, but pregnancy or acute illness can cause severe ketoacidosis. Do not label severe unexplained acidosis as fasting alone. [20][22]\n\n**Management differs:** [DKA treatment](#/tree/dka) uses insulin, fluids and electrolyte management. If potassium is <3.5 mmol/L, replace potassium and delay insulin until it is >3.5 mmol/L. Uncomplicated AKA generally needs carbohydrate, thiamine and volume/electrolyte replacement, not routine insulin. [20][22]\n\n[Ketone testing and AKA treatment details](#/info/ab-lactate-ketones)\n\n[Assess another cause](#/node/ab-etiology) • [Compare causes](#/info/ab-differential)\n\nContinue to assess mixed metabolic disorders.",
+        citation: [
+            20,
+            22
+        ],
+        next: "ab-delta"
+    },
+    {
+        id: "ab-cause-lactate",
+        type: "info",
+        module: 3,
+        title: "Elevated Lactate: Find the Driver",
+        body: "**First assess perfusion and oxygen delivery:** blood pressure, mental status, capillary refill, urine output, oxygenation and the examination. Lactate is not specific for sepsis.\n\n• Suspected infection: [Sepsis](#/tree/sepsis).\n• Pump failure: [Cardiogenic shock](#/tree/cardiogenic-shock).\n• Pain out of proportion or ischemic concern: [Mesenteric ischemia](#/tree/mesenteric-ischemia). A normal lactate does not exclude early disease.\n\n**If perfusion appears adequate:** review recent seizures, strenuous muscle activity, beta-agonists/epinephrine, metformin with kidney dysfunction, liver disease and thiamine deficiency. Persistent unexplained elevation warrants reassessment, not attribution to a benign drug effect by default.\n\nRepeat lactate after treatment and reassess the patient. Elevated lactate can coexist with DKA, AKA or renal failure; also check blood ketones when indicated. A small lactate elevation should not end the evaluation of marked gap acidosis. [21][24]\n\n[Lactate differential and targeted workup](#/info/ab-lactic-differential)\n\n[Assess another cause](#/node/ab-etiology) • [Compare causes](#/info/ab-differential)\n\nContinue to assess mixed metabolic disorders.",
+        citation: [
+            21,
+            24
+        ],
+        next: "ab-delta"
+    },
+    {
+        id: "ab-cause-renal",
+        type: "info",
+        module: 3,
+        title: "Kidney Dysfunction: Cause, Consequence or Both?",
+        body: "Compare creatinine with baseline and trend urine output. Assess volume status, nephrotoxic medications, urinalysis and possible obstruction. Kidney dysfunction can both retain acids and amplify ketoacidosis, lactic acidosis or medication toxicity.\n\n**Do not attribute an acute large gap to a mildly elevated creatinine alone.** Check lactate and beta-hydroxybutyrate and review exposures. Early renal dysfunction may cause normal-gap acidosis; advanced failure may produce a high gap. [4][21]\n\n**Urgent nephrology assessment:** severe/refractory acidemia, dangerous [hyperkalemia](#/tree/potassium), pulmonary edema or uremic complications. Dialysis decisions depend on the clinical syndrome, not one creatinine cutoff.\n\n[Bicarbonate indications and limits](#/node/ab-treatment)\n\n[Assess another cause](#/node/ab-etiology) • [Compare causes](#/info/ab-differential)\n\nContinue to assess mixed metabolic disorders.",
+        citation: [
+            4,
+            21
+        ],
+        next: "ab-delta"
+    },
+    {
+        id: "ab-cause-toxins",
+        type: "info",
+        module: 3,
+        title: "Possible Poisoning: Order Specific Tests",
+        body: "**Salicylates:** tachypnea, tinnitus, nausea, fever or altered mental status; respiratory alkalosis plus gap acidosis is a clue. Order a salicylate concentration and serial levels when suspicion persists. A near-normal pH may conceal a dangerous mixed disorder. [Salicylate pathway](#/tree/salicylate). [2]\n\n**Methanol / ethylene glycol:** exposure history, visual symptoms, kidney injury or unexplained severe gap acidosis. Obtain measured osmolality, ethanol and specific levels if available; call toxicology/Poison Control early. [Toxic alcohol pathway](#/tree/toxic-alcohols).\n\n**Neither a normal osmolal gap nor a normal anion gap excludes toxic alcohol poisoning.** The osmolal gap may fall as parent alcohol is metabolized and the anion gap rises. An elevated osmolal gap is not specific. Do not delay indicated antidote or specialist-directed dialysis for a send-out level. [21][25]\n\n**Isopropanol** typically causes ketosis without gap acidosis; acidosis should prompt assessment for shock or another cause. Review other drugs such as metformin, salicylates and prolonged acetaminophen exposure in a malnourished patient. Routine urine toxicology screening is insufficient.\n\n[Assess another cause](#/node/ab-etiology) • [Compare causes](#/info/ab-differential)\n\nContinue to assess mixed metabolic disorders.",
+        citation: [
+            2,
+            21,
+            25
+        ],
+        next: "ab-delta"
+    },
+    {
+        id: "ab-cause-unexplained",
+        type: "info",
+        module: 3,
+        title: "Mixed or Unexplained Gap: Recheck the Assumptions",
+        body: "**Reassess in parallel:** perfusion/oxygenation, blood lactate, quantitative beta-hydroxybutyrate, kidney function, glucose and targeted toxin levels. Confirm the sample and compare trends; use the local anion-gap reference range and account for albumin.\n\n**Common overlaps:** infection triggering DKA; alcohol-associated illness with lactic acidosis; vomiting causing alkalosis despite ketoacidosis; renal injury reducing acid or drug clearance. A normal pH does not exclude a serious mixed disorder.\n\n**If still unexplained:** consider D-lactate with short bowel and episodic neurologic symptoms (standard lactate measures L-lactate), pyroglutamic/5-oxoproline acidosis with relevant acetaminophen exposure and malnutrition, or occult poisoning. Discuss specialized testing with toxicology/nephrology. [21]\n\nContinue serial clinical/laboratory assessment. Escalate for instability, worsening acidemia or uncertainty requiring monitored treatment.\n\n[Assess another cause](#/node/ab-etiology) • [Compare causes](#/info/ab-differential)\n\nContinue to assess mixed metabolic disorders.",
+        citation: [
+            20,
+            21
+        ],
+        next: "ab-delta"
     },
     {
         id: 'ab-delta',
@@ -305,10 +403,10 @@ export const ACID_BASE_NODES = [
         type: 'result',
         module: 3,
         title: 'Non-Anion Gap (Hyperchloremic) Acidosis',
-        body: '**AG is normal (8-12).** Acidosis is due to bicarbonate loss or impaired acid excretion without accumulation of unmeasured anions.\n\n**Calculate Urine Anion Gap** = UNa + UK - UCl\n\n**Negative urine AG** (< 0): GI bicarbonate loss (diarrhea most common).\n**Positive urine AG** (> 0): Renal tubular acidosis — differentiate by urine pH.\n\n[Differential Diagnosis](#/info/ab-differential) — full RTA types and NAGMA causes.\n[Fluid Selection Guide](#/info/ab-fluids-guide) — NS-induced hyperchloremic acidosis.',
-        recommendation: 'Treat the underlying cause. For diarrheal losses: isotonic bicarbonate replacement. For RTA: oral bicarbonate supplementation (Type I/II) or fludrocortisone (Type IV). Switch from NS to balanced crystalloid if iatrogenic.',
+        body: "**Confirm normal albumin-corrected gap using the local reference range.** Review recent saline, diarrhea/GI losses, kidney dysfunction and medications before ordering urine tests. [21][23]\n\n• [Diarrhea](#/tree/diarrhea) or GI drainage: bicarbonate loss.\n• Recent chloride-rich fluids: iatrogenic hyperchloremia; review [fluid choice](#/info/ab-fluids-guide).\n• Persistent unexplained acidosis: evaluate renal acid excretion, potassium and urine pH; consider renal tubular acidosis (RTA).\n\n**Urine anion gap = urine Na + K − Cl:** a negative value supports increased ammonium excretion (often GI loss); a positive value can suggest impaired excretion. **It does not diagnose RTA by itself.** It is unreliable with ketonuria or other unmeasured urinary anions, low distal sodium delivery and some kidney disease. Direct urine ammonium, if available, is preferable.\n\nLow potassium suggests distal/proximal RTA or GI losses. Hyperkalemia suggests impaired aldosterone activity, medications or kidney dysfunction; use the [Potassium consult](#/tree/potassium). Urine pH alone cannot classify RTA. [23]\n\n[Full differential and next tests](#/info/ab-differential)",
+        recommendation: "Treat the identified cause and electrolyte/volume abnormalities. Persistent unexplained acidosis warrants renal evaluation; do not automatically prescribe fludrocortisone from a positive urine anion gap.",
         confidence: 'recommended',
-        citation: [4, 7, 13],
+        citation: [4, 13, 21, 23],
     },
     // =====================================================================
     // MODULE 4: METABOLIC ALKALOSIS & MIXED
@@ -323,43 +421,43 @@ export const ACID_BASE_NODES = [
         options: [
             {
                 label: 'UCl < 20 mEq/L (Chloride-Responsive)',
-                description: 'Volume-depleted — will respond to saline',
+                description: 'Often chloride depletion; assess volume status before fluids',
                 next: 'ab-met-alk-resp',
             },
             {
-                label: 'UCl > 20 mEq/L (Chloride-Resistant)',
-                description: 'Not volume-depleted — will NOT respond to saline',
+                label: 'UCl ≥20 mEq/L (Interpret with volume / medication history)',
+                description: 'Active diuretics, mineralocorticoid effect or renal salt-wasting',
                 next: 'ab-met-alk-resist',
             },
         ],
-        summary: 'Urine chloride differentiates chloride-responsive (<20, give NS) from chloride-resistant (>20, won\'t respond to saline)',
+        summary: "Urine chloride <20 versus ≥20: interpret with volume status, blood pressure, potassium and diuretic timing.",
     },
     {
         id: 'ab-met-alk-resp',
         type: 'result',
         module: 4,
         title: 'Chloride-Responsive Metabolic Alkalosis',
-        body: 'Urine Cl < 20 mEq/L. The kidneys are avidly retaining chloride, indicating volume depletion.\n\nSee [Differential Diagnosis](#/info/ab-differential) for common causes (vomiting, diuretics, post-hypercapnia).',
-        recommendation: 'Volume resuscitate with NS (replenishes chloride). Replace potassium (hypokalemia perpetuates alkalosis by increasing renal H+ secretion). Stop offending diuretic if applicable. This is the most common type of metabolic alkalosis in the ED.',
+        body: "Urine chloride <20 mmol/L supports chloride depletion, often from vomiting/NG losses, remote diuretic effect or post-hypercapnia. Interpret with volume status and kidney function before fluid administration. [4][26]\n\n[Compare causes](#/info/ab-differential).",
+        recommendation: "For volume-contracted patients, replace chloride and volume as appropriate and correct potassium deficits. Review ongoing losses and diuretics. Patients with congestion need an individualized fluid plan.",
         confidence: 'recommended',
-        citation: [4],
+        citation: [4, 26],
     },
     {
         id: 'ab-met-alk-resist',
         type: 'result',
         module: 4,
-        title: 'Chloride-Resistant Metabolic Alkalosis',
-        body: 'Urine Cl > 20 mEq/L. Volume repletion with saline will NOT correct this alkalosis.\n\nSee [Differential Diagnosis](#/info/ab-differential) for common causes (hyperaldosteronism, Cushing, Bartter/Gitelman, severe hypokalemia).',
-        recommendation: 'Treat the underlying cause. Aggressive potassium repletion. Consider acetazolamide 250-500 mg IV to promote bicarbonate excretion. Spironolactone for hyperaldosteronism. For refractory cases: dilute HCl infusion (0.1N) via central line — specialist guidance required.',
+        title: "Urine Chloride ≥20: Determine the Cause",
+        body: "Urine chloride ≥20 mmol/L can occur with active diuretics despite volume depletion, mineralocorticoid excess, or renal salt-wasting. Assess blood pressure, volume status and potassium; review medication timing and repeat urine testing when needed. Exactly 20 is a borderline result, not a stand-alone diagnosis.\n\n[Compare causes](#/info/ab-differential) • [Potassium assessment](#/tree/potassium). [4][26]",
+        recommendation: "Treat the identified cause and correct potassium/chloride deficits with renal-function and volume monitoring. Avoid automatic saline or acetazolamide solely from urine chloride. Persistent or severe unexplained alkalosis warrants specialist review.",
         confidence: 'recommended',
-        citation: [4],
+        citation: [4, 26],
     },
     {
         id: 'ab-normal-ph',
         type: 'result',
         module: 4,
         title: 'Normal pH — Possible Mixed Disorder',
-        body: '**A normal pH does NOT exclude acid-base disturbance.**\n\nOpposing processes can cancel each other:\n• AG acidosis + metabolic alkalosis → near-normal pH\n• Respiratory acidosis + metabolic alkalosis → near-normal pH\n• Chronic compensated respiratory acidosis\n\n**Always check:**\n• Anion gap (even with normal pH — elevated AG reveals hidden acidosis)\n• Base excess (abnormal BE with normal pH = compensated or mixed)\n• Lactate (elevated lactate with normal pH = ominous, suggests compensatory reserve is being consumed)\n\nIf AG is elevated → proceed to [Delta Gap analysis](#/node/ab-delta).',
+        body: '**A normal pH does NOT exclude acid-base disturbance.**\n\nOpposing processes can cancel each other:\n• AG acidosis + metabolic alkalosis → near-normal pH\n• Respiratory acidosis + metabolic alkalosis → near-normal pH\n• Chronic compensated respiratory acidosis\n\n**Always check:**\n• Anion gap (even with normal pH — elevated AG reveals hidden acidosis)\n• Base excess (abnormal BE with normal pH = compensated or mixed)\n• Lactate (elevated lactate with normal pH = ominous, suggests compensatory reserve is being consumed)\n\nIf AG is elevated → proceed to [Delta Gap analysis](#/node/ab-etiology).\n\n**Elevated gap despite normal pH:** [Find the acid source](#/node/ab-etiology) before concluding compensation. Mixed ketoacidosis and vomiting can conceal acidemia.',
         recommendation: 'Calculate the AG and assess base excess. An elevated AG with normal pH is a classic mixed disturbance (e.g., DKA + vomiting). Do not be falsely reassured by a normal pH — the underlying processes may be severe.',
         confidence: 'recommended',
         citation: [4, 7, 9],
@@ -494,7 +592,7 @@ export const ACID_BASE_NODES = [
         type: 'info',
         module: 5,
         title: 'Elevated SIG — Unmeasured Anions',
-        body: '**SIG > 2** indicates unmeasured anions contributing to acidosis.\n\n**Causes:**\n• **Uremia** (phosphate, sulfate, hippurate)\n• **Diabetic ketoacidosis** (BHB can be subtracted directly from SIG to quantify the ketone contribution)\n• **Alcoholic ketoacidosis** (starvation + depleted glycogen + hormonal cascade → ketogenesis)\n• **Toxic alcohols:** methanol, ethylene glycol, propylene glycol → check osmolar gap\n• **Salicylates**\n• **D-lactic acidosis** (short gut / blind loop — normal L-lactate assay)\n\nIf the source of the elevated SIG is unclear → **check osmolar gap.**',
+        body: '**SIG > 2** indicates unmeasured anions contributing to acidosis.\n\n**Causes:**\n• **Uremia** (phosphate, sulfate, hippurate)\n• **Diabetic ketoacidosis** (BHB can be subtracted directly from SIG to quantify the ketone contribution)\n• **Alcoholic ketoacidosis** (starvation + depleted glycogen + hormonal cascade → ketogenesis)\n• **Toxic alcohols:** methanol, ethylene glycol, propylene glycol → check osmolar gap\n• **Salicylates**\n• **D-lactic acidosis** (short gut / blind loop — normal L-lactate assay)\n\n[Find the acid source](#/node/ab-etiology) and [compare causes](#/info/ab-differential). Check measured osmolality and specific toxin levels when exposure is plausible; a normal osmolal gap does not exclude poisoning.',
         calculatorLinks: [{ id: 'osmolar-gap', label: 'Osmolar Gap Calculator' }],
         citation: [7, 10, 11, 16],
         next: 'ab-stew-osm',
@@ -506,11 +604,11 @@ export const ACID_BASE_NODES = [
         type: 'result',
         module: 5,
         title: 'Osmolar Gap Assessment',
-        body: '**Osmolar Gap = Measured Osm − Calculated Osm**\n\nCalculated Osm = 2×Na + Glucose/18 + BUN/2.8 + EtOH/3.7\n\n(Include EtOH term only if ethanol level is available — unmeasured ethanol falsely elevates the gap.)\n\n**Interpretation:**\n• **Gap ≤ 10:** Normal. Unmeasured anions are endogenous (uremia, ketoacids).\n• **Gap 10-50:** Elevated. Consider methanol, ethylene glycol, propylene glycol (lorazepam/diazepam/phenytoin infusions), isopropanol, mannitol, lithium.\n• **Gap > 50:** Almost certainly toxic alcohol ingestion.',
-        recommendation: 'For suspected toxic alcohol: [Fomepizole](#/drug/fomepizole/toxic alcohol) 15 mg/kg IV loading dose. Consult toxicology and nephrology. Dialysis indicated for methanol/ethylene glycol with end-organ damage, severe acidosis, or renal failure.',
+        body: "**Osmolal gap = measured osmolality − calculated osmolality.** Use a simultaneous sample and include measured ethanol in the calculation.\n\n**An elevated gap is a clue, not a diagnosis.** Ethanol, toxic alcohols and other osmoles can elevate it. **A normal gap does not exclude methanol or ethylene glycol poisoning**, especially after metabolism to acidic products. Early poisoning can also precede a high anion gap. [21][25]\n\nInterpret exposure history, symptoms, blood gas, kidney function and specific levels together. Isopropanol typically causes ketosis without gap acidosis.\n\n[Toxic alcohol assessment and treatment](#/tree/toxic-alcohols) • [Find another acid source](#/node/ab-etiology)",
+        recommendation: "When toxic alcohol poisoning is suspected, seek urgent toxicology/nephrology guidance and follow the linked treatment pathway. Do not await a send-out level when clinical findings warrant treatment.",
         confidence: 'recommended',
         calculatorLinks: [{ id: 'osmolar-gap', label: 'Osmolar Gap Calculator' }],
-        citation: [7],
+        citation: [21, 25],
     },
     // =====================================================================
     // MODULE 6: TREATMENT & DISPOSITION
@@ -539,10 +637,10 @@ export const ACID_BASE_NODES = [
             { id: 'anion-gap', label: 'Anion Gap' },
             { id: 'winters-formula', label: "Winter's Formula" },
         ],
-        body: '**ICU Admission:** [18]\n• pH ≤ 7.25 (in-hospital mortality up to 25%)\n• Lactate > 4 mmol/L with hemodynamic instability or failure to clear with fluids\n• Toxic alcohol ingestion\n• Refractory acidosis requiring continuous bicarbonate infusion\n• Altered mental status, need for advanced ventilatory support, hemodynamic instability\n\n**Floor Admission:**\n• Correctable cause identified, responding to treatment\n• DKA or AKA on insulin/dextrose protocol\n• Needs ongoing monitoring (serial labs, ABGs)\n• Chronic process with acute exacerbation\n\n**Discharge Considerations:**\n• Chronic compensated disorder at baseline\n• Resolved transient cause (e.g., mild AKA responsive to fluids/dextrose/thiamine within 3-4 hours)\n• Reliable follow-up, appropriate health literacy\n• Mild DKA with appropriate outpatient resources (per recent ADA guidelines) [1]',
-        recommendation: 'Emergency clinicians should have a low threshold for hospitalization in patients with acid-base disturbances associated with severe respiratory disease, ketoacidosis, sepsis, poisonings, or any acute condition not likely reversible within 3-4 hours of ED management.',
+        body: "**Resuscitation / ICU or monitored admission:** shock, altered mental status, respiratory failure, severe or worsening acidemia, dangerous potassium disturbance, suspected significant poisoning, or need for intensive insulin/electrolyte monitoring or dialysis. Base location of care on severity and monitoring requirements, not pH alone. [20][21]\n\n**DKA:** mild uncomplicated DKA may be treated in an ED observation or regular nursing unit with an established protocol and close monitoring. This is not discharge with ongoing DKA. Follow the [DKA pathway](#/tree/dka) and confirm resolution and a safe diabetes plan before discharge. [20]\n\n**AKA / starvation:** carbohydrate and volume/electrolyte replacement, with thiamine when indicated. Admit if persistent acidosis, poor oral intake, electrolyte abnormalities, withdrawal risk, comorbidity or diagnostic uncertainty. Routine insulin is not treatment for uncomplicated AKA. [22]\n\n**Discharge only after:** the acute cause has been treated or a stable chronic explanation established, symptoms and relevant labs have improved appropriately, oral intake is adequate, dangerous alternatives have been excluded, and follow-up/return precautions are arranged. Do not use a fixed number of ED hours as a discharge rule.",
+        recommendation: "Choose disposition by cause, clinical trajectory, electrolyte stability and monitoring needs. Do not discharge unresolved DKA or unexplained severe acidosis using a fixed observation time.",
         confidence: 'recommended',
-        citation: [1, 5, 18],
+        citation: [20, 21, 22],
     },
     {
         id: 'ab-stew-sig-neg',
@@ -573,11 +671,11 @@ export const ACID_BASE_MODULE_LABELS = [
 // -------------------------------------------------------------------
 export const ACID_BASE_CRITICAL_ACTIONS = [
     { text: 'Stepwise approach: pH → PCO2 compensation → Anion gap → Delta-delta → Osmolar gap', nodeId: 'ab-trad-ph' },
-    { text: 'Anion gap = Na - (Cl + HCO3), normal 8-12. Elevated AG >12 = MUDPILES mnemonic', nodeId: 'ab-met-acid' },
+    { text: 'Elevated anion gap: measure lactate and blood beta-hydroxybutyrate, assess kidney function and targeted toxin exposure; mixed causes are common', nodeId: 'ab-hagma' },
     { text: 'Delta-delta ratio = ΔAG / ΔHCO3. Ratio <1 = non-AG acidosis, 1-2 = pure AG acidosis, >2 = concurrent metabolic alkalosis', nodeId: 'ab-delta' },
     { text: 'Winter formula for respiratory compensation: Expected PCO2 = 1.5(HCO3) + 8 ± 2', nodeId: 'ab-winters' },
-    { text: 'Osmolar gap >10 suggests toxic alcohol (methanol, ethylene glycol, isopropanol)', nodeId: 'ab-stew-osm' },
-    { text: 'Urine anion gap for non-AG metabolic acidosis: UAG = (Na + K) - Cl. Positive = RTA, Negative = GI losses', nodeId: 'ab-nagma' },
+    { text: 'A normal osmolal gap does not exclude toxic alcohol poisoning; interpret timing, exposure and specific levels', nodeId: 'ab-stew-osm' },
+    { text: 'Urine anion gap can support renal versus GI acid loss but does not diagnose RTA alone; ketonuria and low sodium delivery confound it', nodeId: 'ab-nagma' },
     { text: 'Stewart approach: SID, A- tot (weak acids), PCO2. SID <35 = acidosis, >38 = alkalosis', nodeId: 'ab-stew-assess' },
     { text: 'Treat underlying cause, NOT the pH (bicarbonate indicated if pH ≤7.20 + AKI per BICAR-ICU; in DKA consider only if pH <7.0 per 2024 ADA/EASD)', nodeId: 'ab-treatment' },
     { text: 'VBG sufficient for most ED acid-base assessment (pH 0.04 lower than ABG)', nodeId: 'ab-start' },
@@ -606,4 +704,10 @@ export const ACID_BASE_CITATIONS = [
     { num: 18, text: 'Ai-Ping C, Lee KH, Lim TK. In-hospital and 5-year mortality of patients treated in the ICU for acute exacerbation of COPD. Chest. 2005;128(2):518-524.' },
     { num: 19, text: 'Jaber S, Cinotti R, Futier E, et al. Sodium bicarbonate for severe metabolic acidemia and acute kidney injury (BICARICU-2): a randomized clinical trial. JAMA. 2025;334(22). No day-90 mortality difference (62.1% vs 61.7%); reduced renal replacement therapy (35% vs 50%).' },
     { num: 20, text: 'Umpierrez GE, Davis GM, ElSayed NA, et al. Hyperglycemic Crises in Adults With Diabetes: A Consensus Report (ADA/EASD/JBDS/AACE/DTS). Diabetes Care. 2024;47(8):1257-1275. Routine bicarbonate administration is not recommended; bicarbonate should be considered if the acidosis is severe (i.e., pH <7.0). Supersedes the 2009 pH <6.9 threshold.' },
+    { num: 21, text: "Jung B et al. Diagnosis and management of metabolic acidosis: guidelines from a French expert panel. Ann Intensive Care. 2019;9:92. https://doi.org/10.1186/s13613-019-0563-2" },
+    { num: 22, text: "McGuire LC, Cruickshank AM, Munro PT. Alcoholic ketoacidosis. Emerg Med J. 2006;23:417-420. https://doi.org/10.1136/emj.2004.017590" },
+    { num: 23, text: "Berend K. Review of the Diagnostic Evaluation of Normal Anion Gap Metabolic Acidosis. Kidney Dis. 2017;3:149-159. https://pmc.ncbi.nlm.nih.gov/articles/PMC5757610/" },
+    { num: 24, text: "Kraut JA, Madias NE. Lactic acidosis. N Engl J Med. 2014;371:2309-2319. https://doi.org/10.1056/NEJMra1309483" },
+    { num: 25, text: "Kraut JA, Kurtz I. Toxic alcohol ingestions: clinical features, diagnosis, and management. Clin J Am Soc Nephrol. 2008;3:208-225. https://doi.org/10.2215/CJN.03220807" },
+    { num: 26, text: 'Do C et al. Metabolic Alkalosis Pathogenesis, Diagnosis, and Treatment: Core Curriculum 2022. Am J Kidney Dis. https://pmc.ncbi.nlm.nih.gov/articles/PMC10947768/' },
 ];
