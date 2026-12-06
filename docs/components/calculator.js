@@ -30,6 +30,7 @@ import { INH_PYRIDOXINE_CALCULATOR } from '../data/inh-pyridoxine.js';
 import { mountTbsa, mountFluids, burnSession } from './burn-tools/tools.js';
 import { renderDescription, markFormulaResult } from './formula-fraction.js';
 import { markResultSheet } from './result-sheet.js';
+import { markRangeBar } from './result-range-bar.js';
 import { router } from '../services/router.js';
 import { getFreshPatientContext, getContextFieldTime, setPatientContext, clearPatientContext, formatEnteredTime } from '../services/patient-context.js';
 import { trackCalcOpen, trackCalcSubmit } from '../services/kittmd-analytics.js';
@@ -46403,6 +46404,7 @@ function updateScore(calc, values, display) {
         descEl.addEventListener('click', (event) => handleInlineLinkClick(event));
         display.appendChild(descEl);
         markFormulaResult(display, result.value);
+        markRangeBar(display, calc.id);
         // Feature 5: Copy Results Button (formula-based)
         addCopyButton(display, calc.title, result.label, result.description);
         return;
