@@ -21,6 +21,7 @@ import { RIBSCORE_CALCULATOR } from './ribscore.js';
 import { RANSON_CALCULATOR } from './ranson.js';
 import { AGE_ADJUSTED_DDIMER_CALCULATOR } from './age-adjusted-ddimer.js';
 import { NM_INTUBATION_CALCULATOR } from './nm-intubation.js';
+import { VACCINE_CALCULATOR } from './vaccine-ui.js';
 import { PRIMARY_CARE_SCREENING_CALCULATOR } from './primary-care-screening-ui.js';
 import { INH_PYRIDOXINE_CALCULATOR } from '../data/inh-pyridoxine.js';
 // MedKitt — Clinical Calculator Component
@@ -45453,6 +45454,7 @@ const CALCULATORS = {
     // Eating Disorders
     'marsipan-risk': MARSIPAN_RISK_CALCULATOR,
     'bmi-severity': BMI_SEVERITY_CALCULATOR,
+    'vaccine': VACCINE_CALCULATOR,
     'primary-care-screening': PRIMARY_CARE_SCREENING_CALCULATOR,
     'refeeding-risk': REFEEDING_RISK_CALCULATOR,
     // Urinary Sphincter

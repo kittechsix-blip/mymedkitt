@@ -147,7 +147,7 @@ interface State {
 const state: State = { age: '', sex: null, preg: null, tobacco: 'never', flags: new Set(), filter: 'all', done: new Map() };
 
 const TIER_LABEL: Record<PcsTier, string> = { do: 'Recommended', discuss: 'Discuss', avoid: 'Do not screen', unknown: 'Evidence unclear' };
-const WHERE_LABEL = { today: 'Can start today', refer: 'Needs referral', either: 'Today or clinic' } as const;
+const WHERE_LABEL = { today: 'Consider in ED', refer: 'Outpatient follow-up', either: 'ED if appropriate' } as const;
 
 function ensureStyle(): void {
   if (document.getElementById('pcs-css')) return;
@@ -313,7 +313,7 @@ export function mountPcs(container: HTMLElement): void {
     out.textContent = '';
     const p = patientFrom();
     if (!p) {
-      out.appendChild(el('div', 'pcs-empty', 'Enter age and sex to see what this patient is due for.'));
+      out.appendChild(el('div', 'pcs-empty', 'Enter age and sex to review possible prevention gaps. This is not an ED order set.'));
       return;
     }
     const result = screenPatient(p);
@@ -369,7 +369,7 @@ export function mountPcs(container: HTMLElement): void {
     };
     stat('do', todo.filter(r => r.tier === 'do').length, 'Recommended, to do');
     stat('discuss', todo.filter(r => r.tier === 'discuss').length, 'To discuss');
-    stat('discuss', todo.filter(startable).length, 'Can start today');
+    stat('discuss', todo.filter(startable).length, 'Consider in ED');
     out.appendChild(sum);
     out.appendChild(el('div', 'pcs-hint', 'Tick the box when an item is done today or the patient reports it was done. Ticks are cleared when you leave this screen.'));
 
@@ -398,7 +398,7 @@ export function mountPcs(container: HTMLElement): void {
 
     section('pcs-sec-todo', 'Still to do', left);
     const filters = el('div', 'pcs-filters');
-    const fdefs: { v: Filter; label: string }[] = [{ v: 'all', label: 'Everything due' }, { v: 'today', label: 'Can start today' }, { v: 'refer', label: 'Needs referral' }];
+    const fdefs: { v: Filter; label: string }[] = [{ v: 'all', label: 'Review eligibility' }, { v: 'today', label: 'Consider in ED' }, { v: 'refer', label: 'Needs referral' }];
     for (const f of fdefs) {
       const b = el('button', 'pcs-filter', f.label);
       b.type = 'button';
@@ -530,9 +530,9 @@ export function mountPcs(container: HTMLElement): void {
 
 export const PRIMARY_CARE_SCREENING_CALCULATOR: CalculatorDefinition = {
   id: 'primary-care-screening',
-  title: 'Primary Care Screening',
-  subtitle: 'Age, sex and conditions in. Vaccines, cancer screening, labs and counseling due come out.',
-  description: 'For the adult in front of you who has no regular care. Enter age, sex and the conditions that change the answer. Each item shows what to do, why it applies to this patient, the guideline behind it, and whether it can start today or needs a referral. The tool cannot see what has already been done: confirm history before ordering.',
+  title: 'Adult Prevention Handoff',
+  subtitle: 'Prioritize prevention after the acute problem is addressed.',
+  description: 'Adult-only prevention eligibility for discharge planning. Select actions appropriate to the encounter, verify prior care, obtain agreement and assign result follow-up. Do not order a routine wellness panel or delay acute care. Use Vaccine for the complete lifespan immunization review.',
   fields: [], results: [],
   thresholdNote: PCS_FOOTER,
   citations: PCS_CITATIONS,

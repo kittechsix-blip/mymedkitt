@@ -130,6 +130,9 @@ export const TOOLBAR_CONFIGS: Record<string, ToolbarItem[]> = {
     { id: 'escalate', label: 'Escalate', icon: '☎️', action: 'overlay', target: 'keratitis-escalate' },
   ],
   'primary-care-screening': [
+    { id: 'pcs-vaccine', label: 'Vaccine', icon: '💉', action: 'calculator', target: 'vaccine', pinned: true },
+    { id: 'pcs-exposure', label: 'Exposure', icon: '🩹', action: 'jump', target: 'pcs-urgent' },
+    { id: 'pcs-handoff', label: 'Handoff', icon: '📋', action: 'jump', target: 'pcs-refer' },
     { id: 'pcs-calc', label: 'Screening', icon: '🧮', action: 'calculator', target: 'primary-care-screening', pinned: true },
     { id: 'pcs-today', label: 'Today', icon: '💉', action: 'jump', target: 'pcs-today', pinned: true },
     { id: 'pcs-conflicts', label: 'Conflicts', icon: '⚖️', action: 'jump', target: 'pcs-conflicts' },

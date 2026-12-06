@@ -70,8 +70,8 @@ test('intake sheet frames, intro placement, count strip, where pills, folded car
   assert.equal(first.firstLab, 'Age and sex');
   assert.ok(first.clear, 'Clear all stays outside the frames');
   assert.ok(first.introAfterPanel, 'intro sits directly after the panel');
-  assert.match(first.introText, /^For the adult in front of you who has no regular care\./);
-  assert.match(first.introText, /confirm history before ordering\.$/);
+  assert.match(first.introText, /^Adult-only prevention eligibility for discharge planning\./);
+  assert.match(first.introText, /Use Vaccine for the complete lifespan immunization review\.$/);
   assert.equal(first.introCount, 1);
   assert.equal(first.lab, 'none');
   assert.ok(first.scroll[0] <= first.scroll[1], 'horizontal scroll');
@@ -111,7 +111,7 @@ test('intake sheet frames, intro placement, count strip, where pills, folded car
 
   const pills = await page.evaluate(() => [...document.querySelectorAll('.pcs-card .pcs-pill.pcs-where')].map((p) => ({ t: p.textContent, c: [...p.classList].filter((c) => /^pcs-where-/.test(c)) })));
   assert.ok(pills.length > 0, 'where pills present');
-  const MAP = { 'Can start today': 'pcs-where-today', 'Today or clinic': 'pcs-where-either', 'Needs referral': 'pcs-where-refer' };
+  const MAP = { 'Consider in ED': 'pcs-where-today', 'ED if appropriate': 'pcs-where-either', 'Outpatient follow-up': 'pcs-where-refer' };
   for (const p of pills) assert.deepEqual(p.c, [MAP[p.t]], JSON.stringify(p));
 
   const more = await page.evaluate(() => {

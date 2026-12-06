@@ -139,6 +139,7 @@ export const PCS_SOURCES = {
     'ada-care': { cite: 'American Diabetes Association Professional Practice Committee. Standards of Care in Diabetes 2026, sections 6 (glycemic goals), 10 (cardiovascular disease), 11 (chronic kidney disease) and 12 (retinopathy, neuropathy, foot care). Diabetes Care. 2026;49(Suppl 1).', url: 'https://diabetesjournals.org/care/issue/49/Supplement_1' },
     'acc-lipid': { cite: '2026 ACC/AHA Guideline on the Management of Dyslipidemia. J Am Coll Cardiol. 2026. doi:10.1016/j.jacc.2025.11.016', url: 'https://doi.org/10.1016/j.jacc.2025.11.016' },
     'kdigo-ckd': { cite: 'KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease. Kidney Int. 2024;105(4S).', url: 'https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf' },
+    'cdc-covid': { cite: 'CDC. 2026–2027 COVID-19 Vaccination Guidance. September 23, 2026.', url: 'https://www.cdc.gov/covid/hcp/vaccine-considerations/routine-guidance.html' },
     'cdc-vax': { cite: 'CDC. Adult Immunization Schedule by Age and Notes, United States, 2025 (July 2, 2025 version, amended April 27, 2026; the schedule in force under the March 16, 2026 court order).', url: CDC_NOTES },
     'aafp-vax': { cite: 'American Academy of Family Physicians. Adults 19 and older immunization schedules. 2026.', url: 'https://www.aafp.org/clinical-insights/immunizations-and-vaccines/immunizations-schedules-resources/adult-immunization-schedules' },
     'acog-vax': { cite: 'American College of Obstetricians and Gynecologists. Maternal Immunization Schedule. 2026.', url: 'https://www.acog.org/clinical/resources/maternal-immunization-schedule/' },
@@ -178,7 +179,7 @@ export function screenPatient(p) {
     const ageWhy = (lo, hi) => `${female ? 'Woman' : 'Man'} aged ${age}; the recommendation covers ${hi === undefined ? `${lo} and older` : `${lo} to ${hi}`}.`;
     // ───────────────────────── Vaccines (CDC adult schedule, age 19+) ─────────────────────────
     if (age === 18) {
-        add({ id: 'vax-18', group: 'vaccines', tier: 'unknown', title: 'Vaccines at age 18', action: `Age 18 follows the child and adolescent schedule, which this tool does not cover.${pregnant ? ' In pregnancy at any age: Tdap at 27 to 36 weeks, inactivated flu vaccine, and RSV vaccine at 32 to 36 weeks in season; no MMR or varicella until after delivery.' : ''}`, why: 'The adult schedule starts at 19.', strength: 'CDC schedule', where: 'either', src: ['cdc-vax'] });
+        add({ id: 'vax-18', group: 'vaccines', tier: 'unknown', title: 'Vaccines at age 18', action: `Age 18 follows the child and adolescent schedule, use the Vaccine tool for all-age recommendations, including current adult COVID guidance from age 18.${pregnant ? ' In pregnancy at any age: Tdap at 27 to 36 weeks, inactivated flu vaccine, and RSV vaccine at 32 to 36 weeks in season; no MMR or varicella until after delivery.' : ''}`, why: 'The adult schedule starts at 19.', strength: 'CDC schedule', where: 'either', src: ['cdc-vax'] });
     }
     else {
         const live = pregnant || weakImmune;
@@ -188,20 +189,9 @@ export function screenPatient(p) {
                     : `One dose every year, any vaccine appropriate for age and health status.${weakImmune || has('hiv') ? ' Not the nasal live vaccine.' : ''}`,
             why: WHY_ALL,
             other: age >= 65 ? 'AAFP 2026 lists the same three options and adds an mRNA flu vaccine as preferred.' : undefined });
-        if (pregnant) {
-            add({ id: 'vax-covid', group: 'vaccines', tier: 'discuss', title: 'COVID-19 vaccine in pregnancy', where: 'either', src: ['cdc-vax', 'aafp-vax', 'acog-vax'], strength: 'Sources differ',
-                action: 'The CDC schedule in force gives no pregnancy recommendation: its routine line reads "age 19 to 64 years (not pregnant)". ACOG and AAFP recommend vaccination in pregnancy. Decide with the patient.',
-                why: 'Pregnant.',
-                other: 'ACOG 2026 lists COVID-19 vaccine among vaccines given in every pregnancy, at any gestational age. AAFP 2026 recommends it during pregnancy, in any trimester.' });
-        }
-        else {
-            add({ id: 'vax-covid', group: 'vaccines', tier: 'do', title: 'COVID-19 vaccine', where: 'either', src: ['cdc-vax', 'aafp-vax'], strength: 'CDC schedule',
-                action: weakImmune ? 'Routine vaccination. With moderate or severe immunocompromise, a multi-dose series applies and further doses are a shared decision, at least 2 months apart.'
-                    : age >= 65 ? 'Routine vaccination. At 65 and older the schedule lists a second dose about 6 months after the first.'
-                        : 'Routine vaccination with the current vaccine.',
-                why: weakImmune ? 'Immunocompromised.' : WHY_ALL,
-                other: 'The CDC notes still carry 2024 to 2025 product wording. AAFP 2026: an updated dose each respiratory season for all adults.' });
-        }
+        add({ id: 'vax-covid', group: 'vaccines', tier: 'do', title: pregnant ? 'COVID-19 vaccine in pregnancy' : 'COVID-19 vaccine', where: 'either', src: ['cdc-covid'], strength: 'CDC current seasonal guidance',
+            action: 'Current CDC guidance recommends 2026–2027 vaccination for adults, including pregnancy. Select the product, dose count and interval using the current CDC table and documented vaccination history; immune status can change the schedule. Check product-specific contraindications and off-label annotations before administration.',
+            why: pregnant ? 'Pregnant adult.' : WHY_ALL });
         add({ id: 'vax-tdap', group: 'vaccines', tier: 'do', title: pregnant ? 'Tdap in this pregnancy' : 'Tetanus booster (Td or Tdap)', where: 'either', src: ['cdc-vax'], strength: 'CDC schedule',
             action: pregnant ? 'One dose of Tdap in every pregnancy, preferably early in gestational weeks 27 to 36.'
                 : 'Td or Tdap every 10 years. If the patient has never had Tdap as an adolescent or adult, give one dose of Tdap now.',
@@ -253,7 +243,7 @@ export function screenPatient(p) {
             }
             else if (age <= 26) {
                 add({ id: 'vax-hpv', group: 'vaccines', tier: 'do', title: 'HPV vaccine', where: 'either', src: ['cdc-vax'], strength: 'CDC schedule',
-                    action: weakImmune || has('hiv') ? 'Complete a 3-dose series (0, 1 to 2, and 6 months).' : 'Complete the series if not done: 3 doses (0, 1 to 2, and 6 months) when started at 15 or older; 2 doses count as complete if the first was given at 9 to 14.',
+                    action: weakImmune || has('hiv') ? 'Complete a 3-dose series (0, 1 to 2, and 6 months).' : 'Complete the series if not done: 3 doses (0, 1 to 2, and 6 months) when started at 15 or older; 2 doses count as complete if the first was given at 9 to 14 and doses were at least 5 months apart. If less than 5 months apart, another dose is required.',
                     why: `Aged ${age}; catch-up vaccination runs through age 26.` });
             }
             else {
@@ -304,7 +294,7 @@ export function screenPatient(p) {
             }
         }
         // Pregnant women are excluded from the born-before-1980 rule: the stop card shows at any age.
-        if (!bornBefore(1980) || pregnant) {
+        if (!bornBefore(1980) || pregnant || weakImmune || has('hiv')) {
             if (live) {
                 add({ id: 'vax-var', group: 'vaccines', tier: 'avoid', title: 'Varicella vaccine: do not give now', where: 'either', src: ['cdc-vax'], strength: 'CDC schedule',
                     action: pregnant ? 'Varicella vaccine is contraindicated in pregnancy. Vaccinate after pregnancy if there is no evidence of immunity.' : 'Varicella vaccine is contraindicated with severe immunocompromise.',
@@ -312,9 +302,9 @@ export function screenPatient(p) {
             }
             else {
                 add({ id: 'vax-var', group: 'vaccines', tier: has('hiv') ? 'discuss' : 'do', title: 'Varicella (chickenpox) vaccine', where: 'either', src: ['cdc-vax'], strength: 'CDC schedule',
-                    action: has('hiv') ? `If no evidence of immunity, may be considered when CD4 is at least 15% and at least 200 cells/mm3: 2 doses 3 months apart. Contraindicated below that.${notPregCheck}`
+                    action: has('hiv') ? `Do not presume immunity from birth year in HIV. Verify documented vaccination, laboratory or clinician-verified disease evidence. If nonimmune, vaccination may be considered when CD4 is at least 15% and at least 200 cells/mm3: 2 doses 3 months apart. Contraindicated below that.${notPregCheck}`
                         : `If no evidence of immunity (2 documented doses, a clinician diagnosis of chickenpox or shingles, or lab evidence): 2 doses 4 to 8 weeks apart.${notPregCheck}`,
-                    why: 'Born in 1980 or later; US birth before 1980 counts as immunity.' });
+                    why: has('hiv') ? 'US birth before 1980 does not establish immunity in HIV.' : 'Assess evidence of immunity; birth-year exceptions apply to pregnancy, immunocompromise and healthcare personnel.' });
             }
         }
         else if (!live) {

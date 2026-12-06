@@ -198,15 +198,15 @@ test('live vaccines are never "recommended" in pregnancy or immunocompromise', (
   assert.match(get(run(30, 'male', { flags: ['hiv'] }), 'vax-mmr').action, /CD4/);
 });
 
-test('pregnancy: Tdap 27-36 weeks, RSV 32-36 weeks, COVID shown as a source conflict, core labs', () => {
+test('pregnancy: Tdap 27-36 weeks, RSV 32-36 weeks, current COVID guidance, core labs', () => {
   const recs = run(28, 'female', { preg: 'pregnant' });
   assert.match(get(recs, 'vax-tdap').action, /weeks 27 to 36/);
   assert.match(get(recs, 'vax-rsv-preg').action, /32 weeks 0 days to 36 weeks 6 days/);
   assert.match(get(recs, 'vax-rsv-preg').other, /March 1/);
   const covid = get(recs, 'vax-covid');
-  assert.equal(covid.tier, 'discuss');
-  assert.equal(covid.strength, 'Sources differ');
-  for (const k of ['cdc-vax', 'aafp-vax', 'acog-vax']) assert.ok(covid.src.includes(k));
+  assert.equal(covid.tier, 'do');
+  assert.ok(covid.src.includes('cdc-covid'));
+  assert.match(covid.action, /including pregnancy/);
   for (const id of ['hiv', 'hcv', 'hbv', 'syphilis', 'pg-rh', 'pg-urine', 'pg-gdm', 'pg-asa', 'depression', 'ipv', 'bp', 'cervical']) assert.ok(get(recs, id), id);
   assert.equal(get(run(28, 'female', { preg: 'pregnant', flags: ['diabetes'] }), 'pg-gdm'), undefined, 'known diabetes is not screened for gestational diabetes');
   assert.match(get(recs, 'pg-gdm').action, /24 weeks/);
@@ -438,7 +438,7 @@ test('third-review fixes: tamoxifen caveat, scope note does not defer monitoring
   assert.match(get(run(80, 'male', { flags: ['fhCrcYoung'] }), 'crc-fh').action, /consider stopping at 75/);
   assert.match(get(run(18, 'female', { preg: 'pregnant' }), 'vax-18').action, /Tdap at 27 to 36 weeks/);
   assert.match(get(run(60, 'male', { flags: ['diabetes'] }), 'vax-rsv').action, /end-organ damage/);
-  assert.match(get(run(70, 'male', { flags: ['immunocomp'] }), 'vax-covid').action, /multi-dose series/);
+  assert.match(get(run(70, 'male', { flags: ['immunocomp'] }), 'vax-covid').action, /immune status can change the schedule/);
 });
 
 test('defaultPreg is a display default only', () => {
@@ -450,13 +450,13 @@ test('consult nodes: links resolve, citations declared, calculator linked from t
   const ids = new Set(PRIMARY_CARE_SCREENING_NODES.map(n => n.id));
   const nums = new Set(PRIMARY_CARE_SCREENING_CITATIONS.map(c => c.num));
   assert.equal(PRIMARY_CARE_SCREENING_NODES[0].id, 'pcs-start');
-  assert.equal(PRIMARY_CARE_SCREENING_NODES[0].calculatorLinks[0].id, 'primary-care-screening');
+  assert.equal(PRIMARY_CARE_SCREENING_NODES[0].calculatorLinks[0].id, 'vaccine');
   for (const n of PRIMARY_CARE_SCREENING_NODES) {
     if (n.next) assert.ok(ids.has(n.next), `${n.id}.next`);
     for (const o of n.options ?? []) assert.ok(ids.has(o.next), `${n.id} option ${o.label}`);
     for (const c of n.citation ?? []) assert.ok(nums.has(c), `${n.id} cites [${c}]`);
     for (const m of n.body.matchAll(/\[(\d+(?:,\s*\d+)*)\]/g)) for (const c of m[1].split(',')) assert.ok(nums.has(Number(c)), `${n.id} body cites [${c}]`);
-    if (n.id !== 'pcs-start') assert.equal(n.next, 'pcs-start', `${n.id} must lead back`);
+    assert.ok(n.next || n.options?.length, `${n.id} must offer a next step`);
   }
   for (const a of PRIMARY_CARE_SCREENING_CRITICAL_ACTIONS) assert.ok(ids.has(a.nodeId));
   const cited = new Set(PRIMARY_CARE_SCREENING_NODES.flatMap(n => n.citation ?? []));
@@ -480,4 +480,10 @@ test('summaryText with done items: done items leave the to-do lists and appear u
   for (const r of tasks.slice(2)) assert.ok(todoPart.includes(`• ${r.title}:`), `${r.id} still listed`);
   assert.equal(summaryText(p, recs), summaryText(p, recs, undefined, {}), 'no done items: output unchanged');
   assert.ok(!summaryText(p, recs).includes('STILL TO DO'));
+});
+
+ test('vaccine interval and immunity safeguards', () => {
+  assert.match(get(run(24, 'male'), 'vax-hpv').action, /at least 5 months apart/);
+  assert.match(get(run(60, 'male', { flags: ['hiv'] }), 'vax-var').action, /Do not presume immunity from birth year/);
+  assert.equal(tier(run(60, 'male', { flags: ['immunocomp'] }), 'vax-var'), 'avoid');
 });
