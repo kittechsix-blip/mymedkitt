@@ -711,7 +711,7 @@ export const CHF_EXACERBATION_CRITICAL_ACTIONS = [
 
 export const CHF_EXACERBATION_CITATIONS: Citation[] = [
   { num: 1, text: 'Weingart S. EMCrit IBCC: Sympathetic Crashing Acute Pulmonary Edema (SCAPE). emcrit.org/ibcc/scape. Accessed 2024.' },
-  { num: 2, text: 'Hollander JE, et al. EB Medicine: Acute Decompensated Heart Failure in the Emergency Department. 2023.' },
+  { num: 2, text: 'Fisher ES, Burns B. Acute Decompensated Heart Failure: New Strategies for Improving Outcomes. Emerg Med Pract. 2017 May. https://www.ebmedicine.net/topics/cardiovascular/decompensated-heart-failure' },
   { num: 3, text: 'Weingart S. EMCrit Podcast #1: SCAPE. emcrit.org/emcrit/scape. Original SCAPE protocol.' },
   { num: 4, text: 'Felker GM, et al. DOSE Trial: Diuretic Optimization Strategies Evaluation in ADHF. N Engl J Med. 2011;364:797-805.' },
   { num: 5, text: 'Heidenreich PA, et al. 2022 AHA/ACC/HFSA Guideline for Management of Heart Failure. J Am Coll Cardiol. 2022;79(17):e263-e421.' },
