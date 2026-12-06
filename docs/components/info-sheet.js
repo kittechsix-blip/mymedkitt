@@ -48,7 +48,8 @@ export function markRouteStations(sections) {
     for (const section of sections) {
         const title = section.querySelector(':scope > .info-page-section-heading');
         const m = /^(\d{1,2})\s*[.·)]\s+/.exec(title?.textContent?.trim() ?? '');
-        const n = m ? Number(m[1]) : 0;
+        // a section holding a framed table sits on the mat, not on the rail: it ends the run
+        const n = m && !section.querySelector('.info-page-comparison-wrap') ? Number(m[1]) : 0;
         if (n !== run.length + 1)
             finish();
         if (n === run.length + 1)

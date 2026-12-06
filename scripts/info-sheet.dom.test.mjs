@@ -243,3 +243,30 @@ test('route map: numbered Steps sections become stations; text unchanged; other 
   assert.deepEqual(other.errs, []);
   await other.ctx.close();
 });
+
+test('markRouteStations: only a 1, 2, 3... run; restarts, gaps, unheaded and table sections end a run; idempotent', async () => {
+  const ctx = await browser.newContext({ serviceWorkers: 'block' });
+  const page = await ctx.newPage();
+  await page.goto(base + 'app.html');
+  const r = await page.evaluate(async () => {
+    const { markRouteStations } = await import('/components/info-sheet.js');
+    const make = (spec) => spec.map((t) => {
+      const s = document.createElement('div'); s.className = 'info-page-section';
+      if (t !== null) { const h = document.createElement('h2'); h.className = 'info-page-section-heading'; h.textContent = t.replace('+table', ''); s.appendChild(h); }
+      if (t && t.endsWith('+table')) { const w = document.createElement('div'); w.className = 'info-page-comparison-wrap'; s.appendChild(w); }
+      return s;
+    });
+    const tag = (secs) => secs.map((s) => (s.classList.contains('info-route-station') ? (s.classList.contains('info-route-station--first') ? 'F' : s.classList.contains('info-route-station--last') ? 'L' : 'S') : '-')).join('');
+    const a = make(['Intro', '01 · A', '02 · B', '03 · C', 'Notes', '1. X', '2) Y']);
+    const ra = markRouteStations(a); const ta = tag(a); markRouteStations(a); const ta2 = tag(a);
+    const b = make(['01 · A', '03 · C']); const rb = markRouteStations(b);
+    const c = make(['01 · A', null, '02 · B']); const rc = markRouteStations(c);
+    const d = make(['01 · A', '02 · B+table', '03 · C']); const rd = markRouteStations(d);
+    const e = make(['01 · A', '01 · A2', '02 · B']); const re = markRouteStations(e); const te = tag(e);
+    return { ra, ta, ta2, rb, rc, rd, re, te };
+  });
+  assert.equal(r.ra, true); assert.equal(r.ta, '-FSL-FL'); assert.equal(r.ta2, r.ta);
+  assert.equal(r.rb, false); assert.equal(r.rc, false); assert.equal(r.rd, false);
+  assert.equal(r.re, true); assert.equal(r.te, '-FL');
+  await ctx.close();
+});
