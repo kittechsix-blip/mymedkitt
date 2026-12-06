@@ -9,7 +9,7 @@ export const POTASSIUM_CRITICAL_ACTIONS = [
     { text: 'Isotonic bicarbonate (3 amp in 1L D5W) AS resuscitative fluid if bicarb <22', nodeId: 'k-hyper-bicarb' },
     { text: 'Diuretic + replace losses with LR - simple, scalable, effective kaliuresis', nodeId: 'k-hyper-step3' },
     { text: 'K+ <2.5 or life-threatening: KCl 5-10 mEq over 15-30 min with cardiac monitoring', nodeId: 'k-hypo-severe' },
-    { text: 'Always check and correct magnesium - 50% of hypoK have concurrent hypoMg', nodeId: 'k-hypo-severe' },
+    { text: 'Always check and correct magnesium - up to 50% of hypoK have concurrent hypoMg', nodeId: 'k-hypo-severe' },
     { text: 'HypoPP: oral KCl 1 mEq/kg (transcellular shift, NOT true depletion - avoid aggressive IV)', nodeId: 'k-hypopp-acute' },
     { text: 'AVOID normal saline in hyperkalemia (worsens K+ via chloride-bicarb exchange)', nodeId: 'k-hyper-step2' },
 ];
@@ -44,7 +44,7 @@ export const POTASSIUM_NODES = [
         type: 'info',
         module: 1,
         title: 'Pseudohyperkalemia & Lab Verification',
-        body: '**Rule out pseudohyperkalemia before treating:**\n\n\u2022 In vitro hemolysis (most common artifact) \u2014 repeat lab\n\u2022 Severe polycythemia (platelets >1M or WBC >50K) \u2014 use heparinized tube or POC\n\u2022 Prolonged tourniquet application or fist clenching\n\u2022 Delayed sample processing\n\n**Point-of-care testing** is generally accurate but cannot detect hemolysis.\n\nIf lab reports severe hyperkalemia but ECG is normal \u2192 consider pseudohyperkalemia and repeat the lab.',
+        body: '**Rule out pseudohyperkalemia before treating:**\n\n\u2022 In vitro hemolysis (most common artifact) \u2014 repeat lab\n\u2022 Severe thrombocytosis (platelets >1M) or leukocytosis (WBC >50K) \u2014 use heparinized tube or POC\n\u2022 Prolonged tourniquet application or fist clenching\n\u2022 Delayed sample processing\n\n**Point-of-care testing** is generally accurate but cannot detect hemolysis.\n\nIf lab reports severe hyperkalemia but ECG is normal \u2192 consider pseudohyperkalemia and repeat the lab.',
         citation: [1, 7],
         next: 'k-start',
         summary: 'Rule out hemolysis, polycythemia, prolonged tourniquet — POC testing if severe polycythemia',
