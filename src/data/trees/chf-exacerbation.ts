@@ -1,6 +1,6 @@
 // MedKitt — CHF Exacerbation (Acute Decompensated Heart Failure)
 // Sources: EMCRIT SCAPE, EB Medicine, UpToDate, ACC/AHA Guidelines
-// 6 modules: Initial Assessment → SCAPE Protocol → Diuretic Strategy → Vasodilator/Inotrope → Renal Dysfunction → Disposition
+// 6 modules: Initial Assessment → SCAPE Protocol → Diuretic Strategy → Cardiogenic Shock → Renal Assessment → Disposition
 // ~35 nodes total
 
 import type { DecisionNode } from '../../models/types.js';
