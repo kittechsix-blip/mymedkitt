@@ -251,7 +251,7 @@ export const CRITICAL_CARE_DRIPS_NODES: DecisionNode[] = [
     type: 'info',
     module: 4,
     title: 'Eclampsia/Preeclampsia',
-    body: '**TARGET: SBP <160, DBP <110**\n(Less aggressive than other HTN emergencies)\n\n**First-Line: Labetalol**\n- 20 mg IV bolus\n- Then 20-80 mg q10min (max 300 mg cumulative)\n- OR infusion 1-2 mg/min\n- Safe in pregnancy\n\n**Alternative: Hydralazine**\n- 5-10 mg IV q20-30min\n- Onset 10-20 min (less predictable)\n- Max 300 mg/24h\n- Traditional choice but slower onset\n\n**Second-Line: Nifedipine (oral)**\n- 10-20 mg PO q20-30min\n- Immediate-release formulation\n- Can use if IV access difficult\n\n**AVOID in Pregnancy:**\n- ACE inhibitors, ARBs (fetal toxicity)\n- Nitroprusside (cyanide crosses placenta)\n\n**Don\'t forget:** Magnesium sulfate for seizure prophylaxis',
+    body: '**TARGET: SBP <160, DBP <110**\n(Less aggressive than other HTN emergencies)\n\n**First-Line: Labetalol**\n- 20 mg IV bolus\n- Then 20-80 mg q10min (max 300 mg cumulative)\n- OR infusion 1-2 mg/min\n- Safe in pregnancy\n\n**Alternative: Hydralazine**\n- 5-10 mg IV q20-30min\n- Onset 10-20 min (less predictable)\n- Max cumulative 20 mg IV; if BP still severe, switch to labetalol or nifedipine\n- Traditional choice but slower onset\n\n**Second-Line: Nifedipine (oral)**\n- 10-20 mg PO q20-30min\n- Immediate-release formulation\n- Can use if IV access difficult\n\n**AVOID in Pregnancy:**\n- ACE inhibitors, ARBs (fetal toxicity)\n- Nitroprusside (cyanide crosses placenta)\n\n**Don\'t forget:** Magnesium sulfate for seizure prophylaxis',
     citation: [6, 7],
     options: [
       { label: 'Labetalol Details', next: 'ccd-labetalol' },
