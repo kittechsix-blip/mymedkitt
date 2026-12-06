@@ -12,6 +12,7 @@ import { getAllCategories } from '../services/category-service.js';
 import { router } from '../services/router.js';
 import { isSharedMode } from '../services/shared-mode.js';
 import { createIcon } from './tool-icons.js';
+import { drawListRoute } from './list-route.js';
 import { FLAGS } from '../data/feature-flags.js';
 import type { DecisionTreeMeta } from '../models/types.js';
 
@@ -101,6 +102,7 @@ export function renderHubsHome(container: HTMLElement): void {
       const cardSub = document.createElement('div');
       cardSub.className = 'hub-card__sub';
       cardSub.textContent = tree.subtitle;
+      drawListRoute(cardSub);
       card.appendChild(cardSub);
 
       const cardCount = document.createElement('div');

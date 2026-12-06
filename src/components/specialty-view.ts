@@ -4,6 +4,7 @@
 import { getAllCategories } from '../services/category-service.js';
 import { isSharedMode, getSharedTreeIds } from '../services/shared-mode.js';
 import { create3DButton, createPlateIcon } from './button-3d.js';
+import { drawListRoute } from './list-route.js';
 import { router } from '../services/router.js';
 
 const PINNED_TREE_ORDER: Record<string, string[]> = {
@@ -141,6 +142,8 @@ export function renderSpecialtyView(container: HTMLElement, categoryId: string):
         router.navigate(`/tree/${tree.id}`);
       },
     });
+    const desc = btn.querySelector<HTMLElement>('.decision-card__option-desc');
+    if (desc) drawListRoute(desc);
     btn.style.textAlign = 'left';
     btn.style.flexDirection = 'column';
     btn.style.alignItems = 'flex-start';

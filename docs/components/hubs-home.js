@@ -11,6 +11,7 @@ import { getAllCategories } from '../services/category-service.js';
 import { router } from '../services/router.js';
 import { isSharedMode } from '../services/shared-mode.js';
 import { createIcon } from './tool-icons.js';
+import { drawListRoute } from './list-route.js';
 import { FLAGS } from '../data/feature-flags.js';
 function listVisibleHubs() {
     const seen = new Set();
@@ -86,6 +87,7 @@ export function renderHubsHome(container) {
             const cardSub = document.createElement('div');
             cardSub.className = 'hub-card__sub';
             cardSub.textContent = tree.subtitle;
+            drawListRoute(cardSub);
             card.appendChild(cardSub);
             const cardCount = document.createElement('div');
             cardCount.className = 'hub-card__count';
