@@ -206,7 +206,7 @@ export const PREGNANCY_TRAUMA_NODES: DecisionNode[] = [
         route: 'IV',
         frequency: 'Per protocol',
         duration: 'Until hemostasis',
-        notes: 'Activate early. Do not delay for laparotomy.',
+        notes: 'Activate early. Do not delay laparotomy to wait for products.',
       },
       monitoring: 'Immediate laparotomy. OB + trauma surgery. Prepare for hysterectomy.',
     },
