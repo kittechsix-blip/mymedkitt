@@ -126,3 +126,33 @@ test('sweep: every RAPID card and drug tile keeps its words, no overflow at 390,
   console.log('k03 sweep:', JSON.stringify(c)); console.log(fired.join('\n'));
   assert.ok(c.tiles > 20 && c.steps >= 3, JSON.stringify(c));
 });
+
+test('fixtures: typesetter declines or leaves doubtful paragraphs untouched, and draws the clean ones', async () => {
+  const { ctx, page, errs } = await open('#/');
+  const r = await page.evaluate(async () => {
+    const { typesetRapidRegimen } = await import('./components/rapid-dose-steps.js');
+    const build = (html) => { const p = document.createElement('p'); p.className = 'rapid-regimen'; p.innerHTML = html; document.body.appendChild(p); return p; };
+    const run = (html) => {
+      const p = build(html); const nodes = [...p.childNodes]; const inner = p.innerHTML; const text = p.textContent;
+      const res = typesetRapidRegimen(p);
+      return { res, sameNodes: nodes.length === p.childNodes.length && nodes.every((n, i) => n === p.childNodes[i]), sameHtml: p.innerHTML === inner, sameText: p.textContent === text,
+        steps: [...p.querySelectorAll('.k03-step')].map((x) => x.textContent.trim()) };
+    };
+    return {
+      a: run('Give <strong>4 g</strong> IV over 15 min, then 2 g/hr infusion for 24 hours.'),
+      b: run('Give 4 g IV over 15 minutes<span class="rapid-num">, then</span> 2 g/hr infusion for 24 hours.'),
+      c: run('Loading: 4 g IV. Maintenance: 2 g/hr. Bolus optional.'),
+      d: run('150 mg IV over 10 min. Then 1 mg/min × 6h, then 0.5 mg/min × 18h (max 2.2 g/24h).'),
+      e: run('Give <span class="rapid-num">4 g</span> IV over 15 minutes, then <span class="rapid-num">2 g/hr</span> infusion for 24 hours.'),
+    };
+  });
+  for (const k of ['a', 'b', 'c']) {
+    assert.ok(['declined', 'none'].includes(r[k].res), k + ' ' + r[k].res);
+    assert.ok(r[k].sameNodes && r[k].sameHtml, k + ' nodes/html changed');
+  }
+  assert.equal(r.b.res, 'declined'); assert.equal(r.c.res, 'none');
+  assert.equal(r.d.res, 'steps'); assert.equal(r.d.steps.length, 2); assert.ok(r.d.sameText);
+  assert.equal(r.d.steps[1], 'Then 1 mg/min × 6h, then 0.5 mg/min × 18h (max 2.2 g/24h).');
+  assert.equal(r.e.res, 'steps'); assert.ok(r.e.sameText);
+  assert.deepEqual(errs, []); await ctx.close();
+});

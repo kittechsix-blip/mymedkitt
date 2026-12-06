@@ -8727,6 +8727,7 @@ body.rapid-open { overflow: hidden; }
 .k03-steps { display: block; counter-reset: k03; margin: 4px 0 2px; position: relative; }
 .k03-step { display: block; position: relative; counter-increment: k03; margin: 0; padding: 6px 0 10px 44px; }
 .k03-step::before {
+  content: counter(k03);
   content: counter(k03) / ""; position: absolute; left: 0; top: 6px; width: 32px; height: 32px; box-sizing: border-box;
   display: flex; align-items: center; justify-content: center; border-radius: 50%;
   font: 600 18px/1 var(--rapid-display); color: var(--rapid-umber);
