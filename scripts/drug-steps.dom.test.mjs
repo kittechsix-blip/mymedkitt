@@ -61,7 +61,7 @@ const sweep = (page) => page.evaluate(() => {
     const w = document.querySelector('.drug-window');
     out.push({
       id: d.id,
-      regs: [...w.querySelectorAll('.info-page-drug-regimen')].map((f) => ({ t: f.textContent, b: f.querySelectorAll('button').length, k: f.dataset.k01 || '', j: f.dataset.j05 || '', steps: f.querySelectorAll('.k01-step').length, tbl: f.querySelectorAll('.k01-tbl').length })),
+      regs: [...w.querySelectorAll('.info-page-drug-regimen')].map((f) => ({ t: f.textContent, b: f.querySelectorAll('button').length, k: f.dataset.k01 || '', j: f.dataset.j05 || '', steps: f.querySelectorAll('.k01-step').length, st: [...f.querySelectorAll('.k01-step')].map((x) => x.textContent), tbl: f.querySelectorAll('.k01-tbl').length })),
       cardBtn: w.querySelectorAll('.info-page-drug-card button').length,
       text: w.textContent,
     });
@@ -88,7 +88,8 @@ test('sweep: every dose card keeps its text and keys exactly; nothing LOST', asy
       if (r.t !== o.regs[j].t) diff.push(d.id + ' regimen ' + j + ' text');
       if (r.b !== o.regs[j].b) diff.push(d.id + ' regimen ' + j + ' keys');
       if (o.regs[j].k) diff.push(d.id + ' baseline already marked');
-      if (r.k === 'fired') { c.fired++; c.steps += r.steps; c.tables += r.tbl; if (r.steps < 2 && r.tbl !== 1) diff.push(d.id + ' fired with no structure'); }
+      if (r.k === 'fired') { c.fired++; c.steps += r.steps; c.tables += r.tbl; if (r.steps < 2 && r.tbl !== 1) diff.push(d.id + ' fired with no structure');
+        r.st.forEach((x) => { if (/^\s*(?:then\s+)?(?:max(?:imum)?|target)\b/i.test(x) || /\b(?:options?|alternativ\w*|optional)\b|\sOR\s/i.test(x)) diff.push(d.id + ' step reads as a ceiling or an alternative: ' + x.slice(0, 40)); }); }
       else if (r.k === 'declined') c.declined++; else if (r.k === 'skip') c.skip++; else if (r.k === 'LOST') c.lost++; else c.other++;
     });
   });

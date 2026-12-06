@@ -11,6 +11,7 @@ const FIRST = new RegExp(`^(?:[${KEY}\\d]|(?:Load(?:ing)?(?: dose)?|Initial(?: d
 const LATER = /^(?:Infusion|Maintenance|Usual(?: maintenance)?|Titrate(?: by| up| to)?|Double|Then|Continuous infusion|Day \d+|Week \d+)\b/i;
 const LATER_LABELLED = /^(?:Load(?:ing)?(?: dose)?|Initial(?: dose| bolus| rate)?|Bolus|Start(?:ing)?(?: dose)?)\b/i;
 const CAP = /^(?:Then\s+)?(?:Max(?:imum)?|Label maximum|Target)\b/i; // a ceiling or goal after the steps, not a step itself
+const OPTIONAL = /\boptional\b/i; // a card that calls a step optional must not number it as a required step
 const DOUBT = /\b(options?|alternativ\w*|either|protocol|versus|vs\.?)\b|\sOR\s/i;
 const ABBR = /(?:\bvs|\be\.g|\bi\.e|\bapprox|\betc|\bno|\bFig)$/i;
 const MAXSTEPS = 7;
@@ -121,6 +122,8 @@ function pieces(S, s) {
     return out;
 }
 function planSteps(S) {
+    if (OPTIONAL.test(S))
+        return null;
     const list = sentences(S);
     const steps = [];
     let used = 0; // index of the first sentence not in the run
@@ -218,6 +221,12 @@ function planTable(S) {
     }
     return null;
 }
+/** A table's typed bars and dashes: kept in the DOM for the text proof, not read aloud. */
+const barHid = (atoms, a, b) => {
+    const s = hid(atoms, a, b);
+    s.setAttribute('aria-hidden', 'true');
+    return s;
+};
 function drawTable(field, atoms, S, t) {
     const tbl = document.createElement('div');
     tbl.className = 'k01-tbl';
@@ -229,7 +238,7 @@ function drawTable(field, atoms, S, t) {
         row.setAttribute('role', k === 1 ? 'presentation' : 'row');
         const text = r.ln;
         if (k === 1) {
-            row.appendChild(hid(atoms, r.at, r.at + text.length + 1));
+            row.appendChild(barHid(atoms, r.at, r.at + text.length + 1));
             tbl.appendChild(row);
             return;
         }
@@ -248,7 +257,7 @@ function drawTable(field, atoms, S, t) {
         seg.push({ cell: [pos, text.length] });
         for (const s of seg) {
             if (s.bar) {
-                row.appendChild(hid(atoms, r.at + s.bar[0], r.at + s.bar[1]));
+                row.appendChild(barHid(atoms, r.at + s.bar[0], r.at + s.bar[1]));
                 continue;
             }
             const cell = s.cell;
@@ -261,7 +270,7 @@ function drawTable(field, atoms, S, t) {
             row.appendChild(c);
         }
         if (k < t.run.length - 1)
-            row.appendChild(hid(atoms, r.at + text.length, r.at + text.length + 1)); // the line break between rows; none after the last
+            row.appendChild(barHid(atoms, r.at + text.length, r.at + text.length + 1)); // the line break between rows; none after the last
         tbl.appendChild(row);
     });
     const prose = (x, y) => {
@@ -305,6 +314,7 @@ function apply(field) {
     const { atoms, S } = r;
     const before = field.textContent;
     const keys = field.querySelectorAll('button').length;
+    const orig = Array.from(field.childNodes);
     const t = planTable(S);
     if (t && !atoms.some((a) => a.node))
         drawTable(field, atoms, S, t);
@@ -317,8 +327,11 @@ function apply(field) {
         drawSteps(field, atoms, S, steps);
     }
     field.dataset.k01 = field.textContent === before && field.querySelectorAll('button').length === keys ? 'fired' : 'LOST';
-    if (field.dataset.k01 === 'LOST')
-        console.warn('k01: text changed, stand down');
+    if (field.dataset.k01 === 'LOST') { // put the card back exactly as the app drew it (keys move back with it)
+        field.replaceChildren(...orig);
+        field.classList.remove('k01-field');
+        console.warn('k01: text changed, stood down');
+    }
 }
 /** Draw every dose card (.info-page-drug-regimen) in the drug window as numbered steps where its text is a sequence. */
 export function drawDoseSteps(overlay) {
