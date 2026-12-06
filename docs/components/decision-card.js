@@ -404,7 +404,24 @@ function renderActiveResult(card, node, opts) {
         title.textContent = node.title;
         card.appendChild(title);
     }
-    renderSafetyBanner(card, node);
+    const banner = renderSafetyBanner(card, node);
+    // Recommendation: the verdict first, right under the title (or joined to the safety bar)
+    if (node.recommendation) {
+        const rec = document.createElement('div');
+        rec.className = 'result-recommendation';
+        rec.dataset.recPos = banner ? 'bar' : 'lead';
+        if (banner)
+            banner.classList.add('safety-banner--joined');
+        const recLabel = document.createElement('span');
+        recLabel.className = 'result-recommendation__label';
+        recLabel.textContent = 'Recommendation';
+        rec.appendChild(recLabel);
+        renderBodyText(rec, node.recommendation, { noDoseCalc: isDoseCalcOptedOut(node.id) });
+        typesetBlock(rec);
+        if ((rec.textContent || '').length > 420)
+            rec.dataset.recLong = '';
+        card.appendChild(rec);
+    }
     renderNodeImages(card, node);
     if (node.body) {
         const body = document.createElement('div');
@@ -413,18 +430,6 @@ function renderActiveResult(card, node, opts) {
         markResultBody(body);
         card.appendChild(body);
         typesetBlock(body); // after append: it reads .decision-card--result from the card
-    }
-    // Recommendation
-    if (node.recommendation) {
-        const rec = document.createElement('div');
-        rec.className = 'result-recommendation';
-        const recLabel = document.createElement('span');
-        recLabel.className = 'result-recommendation__label';
-        recLabel.textContent = 'Recommendation';
-        rec.appendChild(recLabel);
-        renderBodyText(rec, node.recommendation, { noDoseCalc: isDoseCalcOptedOut(node.id) });
-        typesetBlock(rec);
-        card.appendChild(rec);
     }
     // Treatment
     if (node.treatment) {
@@ -494,7 +499,7 @@ function markResultBody(body) {
 /** Need-to-Know: Safety banner — always visible above accordion */
 function renderSafetyBanner(container, node) {
     if (!node.safetyLevel)
-        return;
+        return null;
     const banner = document.createElement('div');
     banner.className = 'safety-banner';
     if (node.safetyLevel === 'critical') {
@@ -506,6 +511,7 @@ function renderSafetyBanner(container, node) {
         banner.innerHTML = '<span class="safety-banner__icon">\u26A0\uFE0F</span> <span class="safety-banner__text">Safety Consideration</span>';
     }
     container.appendChild(banner);
+    return banner;
 }
 /** Need-to-Know: Render body with summary + accordion, or plain body if no summary */
 function renderBodyWithAccordion(container, node) {
