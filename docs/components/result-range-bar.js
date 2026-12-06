@@ -57,10 +57,12 @@ export function markRangeBar(display, calcId) {
         if (RANGE_P.test(t) || VALUE_P.test(t))
             p.classList.add('calc-range-src');
     }
+    const slot = span('calc-range-bar__slot', '');
+    slot.append(span('calc-range-bar__pin', `${r.v} ${r.unit}`));
     const bar = document.createElement('div');
     bar.className = 'calc-range-bar';
     bar.dataset.zone = r.zone;
     bar.setAttribute('aria-hidden', 'true');
-    bar.append(span('calc-range-bar__pin', `${r.v} ${r.unit}`), zone('below', 'below'), zone('within', `${r.lo}–${r.hi} ${r.unit}`), zone('above', 'above'));
+    bar.append(slot, zone('below', 'below'), zone('within', `${r.lo}–${r.hi} ${r.unit}`), zone('above', 'above'));
     risk.before(bar);
 }

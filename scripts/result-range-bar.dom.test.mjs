@@ -122,3 +122,43 @@ test('readRange: reads, and declines on mismatch / ambiguity / inversion', () =>
   assert.equal(readRange(['Expected range: 22–26 mEq/L']).reason, 'no-value');
   assert.equal(readRange(['Enter bicarbonate.']).ok, false);
 });
+
+// Decimal values in the side zones: the pin must keep its whole text inside the bar.
+for (const [w, hco3, zone] of [[390, 30.25, 'above'], [390, 18.5, 'below'], [320, 30.25, 'above'], [320, 18.5, 'below']]) {
+  test(`comp-rule-1 HCO3 ${hco3} at ${w}px: pin unclipped in ${zone} zone`, async () => {
+    const { ctx, page, errs } = await open('comp-rule-1', w);
+    await fill(page, [40, hco3]); // pCO2 40 -> expected 24, range 22-26
+    const r = await page.evaluate(() => {
+      const bar = document.querySelector('.calc-range-bar'); const pin = bar.querySelector('.calc-range-bar__pin');
+      const pb = pin.getBoundingClientRect(), bb = bar.getBoundingClientRect();
+      return { zone: bar.dataset.zone, pin: pin.textContent, sw: pin.scrollWidth, cw: pin.clientWidth, inside: pb.left >= bb.left - 0.5 && pb.right <= bb.right + 0.5,
+        over: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        arrowOnLine: (() => { const z = bar.querySelector('.calc-range-bar__zone--' + bar.dataset.zone).getBoundingClientRect(); return z.width > 0; })() };
+    });
+    assert.equal(r.zone, zone); assert.equal(r.pin, `${hco3} mEq/L`);
+    assert.ok(r.sw <= r.cw, `pin text clipped ${r.sw} > ${r.cw}`);
+    assert.ok(r.inside, 'pin inside the bar');
+    assert.ok(r.over <= 0, 'overflow ' + r.over);
+    assert.deepEqual(errs, []);
+    await ctx.close();
+  });
+}
+
+test('value equal to the top of the range is within, and the app agrees', async () => {
+  const { ctx, page } = await open('comp-rule-1');
+  await fill(page, [40, 26]);
+  assert.equal((await barOf(page)).zone, 'within');
+  assert.match(await page.locator('.calculator-result-label').first().textContent(), /Appropriate/i);
+  await ctx.close();
+});
+
+test('comp-rule-6 capped: HCO3 50, pCO2 58 is above 53-57, capped note still visible', async () => {
+  const { ctx, page } = await open('comp-rule-6');
+  await fill(page, [50, 58]);
+  const b = await barOf(page);
+  assert.equal(b.zone, 'above'); assert.equal(b.within, '53–57 mmHg'); assert.equal(b.pin, '58 mmHg');
+  const note = page.locator('.calculator-result-risk', { hasText: 'capped at physiological max' });
+  assert.equal(await note.count(), 1);
+  assert.ok(await note.first().isVisible());
+  await ctx.close();
+});

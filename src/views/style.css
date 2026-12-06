@@ -9492,16 +9492,17 @@ body:has(.drug-plate) .app-header { display: none; }
 }
 .calc-range-bar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr); grid-column: 1 / -1; margin: 16px 0 2px; }
 .calc-range-bar > span { display: block; min-width: 0; box-sizing: border-box; }
+.calc-range-bar > .calc-range-bar__slot { grid-row: 1; display: flex; min-width: 0; overflow: visible; justify-content: flex-start; justify-content: safe center; margin-bottom: 8px; }
 .calc-range-bar__pin {
-  grid-row: 1; justify-self: center; position: relative; margin-bottom: 8px; max-width: 100%;
+  flex: none; position: relative;
   padding: 5px 10px 4px; border-radius: 4px; background: var(--color-umber, #8A3324); color: #FFFFFF;
   font: 600 15px/1.2 'IBM Plex Mono', var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; letter-spacing: -.01em;
   box-shadow: 0 1px 0 #5E2217, 0 3px 6px -2px rgba(36, 16, 4, .45);
 }
-.calc-range-bar__pin::after { content: ""; position: absolute; left: 50%; bottom: -6px; margin-left: -6px; border: 6px solid transparent; border-bottom: 0; border-top-color: var(--color-umber, #8A3324); }
-.calc-range-bar[data-zone="below"] .calc-range-bar__pin { grid-column: 1; }
-.calc-range-bar[data-zone="within"] .calc-range-bar__pin { grid-column: 2; }
-.calc-range-bar[data-zone="above"] .calc-range-bar__pin { grid-column: 3; }
+.calc-range-bar[data-zone="below"] .calc-range-bar__slot { grid-column: 1; }
+.calc-range-bar[data-zone="within"] .calc-range-bar__slot { grid-column: 2; }
+.calc-range-bar[data-zone="above"] .calc-range-bar__slot { grid-column: 3; direction: rtl; justify-content: safe center; }
+.calc-range-bar[data-zone="above"] .calc-range-bar__pin { direction: ltr; unicode-bidi: isolate; }
 .calc-range-bar > .calc-range-bar__zone {
   grid-row: 2; position: relative; display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 4px;
   border: 1px solid #D5BFA5; border-left-width: 0; background: #FFFFFF; color: #5E6A74;
@@ -9515,6 +9516,9 @@ body:has(.drug-plate) .app-header { display: none; }
   content: ""; position: absolute; top: -1px; bottom: -1px; left: 50%; width: 3px; margin-left: -1.5px; background: var(--color-umber, #8A3324);
 }
 .calc-range-bar[data-zone="below"] .calc-range-bar__zone--below, .calc-range-bar[data-zone="above"] .calc-range-bar__zone--above { color: #141414; font-weight: 600; }
+.calc-range-bar[data-zone="below"] .calc-range-bar__zone--below::after, .calc-range-bar[data-zone="within"] .calc-range-bar__zone--within::after, .calc-range-bar[data-zone="above"] .calc-range-bar__zone--above::after {
+  content: ""; position: absolute; left: 50%; top: -7px; margin-left: -6px; border: 6px solid transparent; border-bottom: 0; border-top-color: var(--color-umber, #8A3324);
+}
 .calc-range-bar > .calc-range-bar__zone > .calc-range-bar__label { position: relative; z-index: 1; }
 .calc-range-bar[data-zone="below"] .calc-range-bar__zone--below > .calc-range-bar__label, .calc-range-bar[data-zone="above"] .calc-range-bar__zone--above > .calc-range-bar__label { background: #FFFFFF; padding: 2px 5px; border-radius: 3px; }
 .calc-range-bar[data-zone="within"] .calc-range-bar__zone--within > .calc-range-bar__label { background: #E7D6C4; padding: 2px 5px; border-radius: 3px; }
