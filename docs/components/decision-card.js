@@ -7,6 +7,7 @@ import { markChapters } from './detail-chapters.js';
 import { typesetBlock, typesetInline } from './card-typeset.js';
 import { drawCutScales } from './cut-scale.js';
 import { drawArrowChains } from './arrow-chains.js';
+import { drawThenStages } from './then-stages.js';
 import { isDoseCalcOptedOut } from '../data/dose-calc-optout.js';
 import { renderInlineCitations } from './reference-table.js';
 import { create3DButton } from './button-3d.js';
@@ -54,6 +55,11 @@ export function createDecisionCard(node, opts) {
     // Arrow chains drawn as a sequence (j03): after the scales; same rule, never allowed to break a card.
     try {
         drawArrowChains(card);
+    }
+    catch { /* leave the card as built */ }
+    // Staged courses drawn as stage blocks (k02): after the chains; same rule, never allowed to break a card.
+    try {
+        drawThenStages(card);
     }
     catch { /* leave the card as built */ }
     return card;

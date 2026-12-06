@@ -77,6 +77,7 @@ const CORE_ASSETS = [
   './components/ards-pbw-tidal-volume.js',
   './components/ards-pf-berlin.js',
   './components/arrow-chains.js',
+  './components/then-stages.js',
   './components/burn-tools/fluids-engine.js',
   './components/burn-tools/tbsa-engine.js',
   './components/burn-tools/tbsa-paths.js',
