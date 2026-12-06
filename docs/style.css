@@ -3895,6 +3895,42 @@ body.critical-actions-open {
 }
 .info-sheet .info-page-text { margin-bottom: 4px; }
 
+/* Reference pages typeset (see components/info-typeset.ts): sub-heads, drawn emphasis, term lists. Scoped to .info-sheet. */
+
+/* ---- sub-heads: one level below the section heads (serif, umber, a short tan rule at the left) ---- */
+.info-sheet h3.info-sheet-sub {
+  margin: 16px 0 6px; padding: 1px 0 1px 11px; border-left: 3px solid #C9AE92;
+  font-family: var(--font-serif); font-weight: 600; font-size: 18px; line-height: 24px; letter-spacing: -0.002em;
+  color: var(--color-primary); text-wrap: balance;
+}
+.info-sheet h3.info-sheet-sub strong { font-weight: inherit; }
+.info-sheet .info-page-section-heading + h3.info-sheet-sub { margin-top: 2px; }
+.info-sheet h3.info-sheet-sub .cite-link { font-family: var(--font-sans); }
+
+/* ---- emphasis drawn: keep the reading weight the sheet already uses for bold ---- */
+.info-sheet p.info-page-text em { font-style: italic; }
+
+/* ---- term lists: the term in its own column, the text hanging beside it ---- */
+.info-sheet .info-sheet-terms {
+  display: grid; grid-template-columns: fit-content(44%) minmax(0, 1fr); column-gap: 14px;
+  margin: 6px 0 10px; border-top: 1px solid var(--card-edge);
+}
+.info-sheet .info-page-section-heading + .info-sheet-terms { border-top: 0; margin-top: 0; }
+.info-sheet .info-sheet-terms > p.info-sheet-row {
+  grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: baseline;
+  margin: 0; padding: 6px 0 6px; border-bottom: 1px solid var(--card-edge);
+}
+.info-sheet .info-sheet-terms > p.info-sheet-row > .info-sheet-mk { display: none; }
+.info-sheet .info-sheet-term { font-family: var(--font-sans); font-weight: 600; font-size: 15px; line-height: 22px; color: var(--color-primary-dark); overflow-wrap: break-word; }
+.info-sheet .info-sheet-term strong { font-weight: 600; }
+.info-sheet .info-sheet-def { min-width: 0; }
+.info-sheet .info-sheet-dash { font-size: 0; line-height: 0; }
+/* long terms: on a phone the term sits on its own line above the text */
+@media (max-width: 520px) {
+  .info-sheet .info-sheet-terms--stack { grid-template-columns: minmax(0, 1fr); }
+  .info-sheet .info-sheet-terms--stack > p.info-sheet-row { grid-template-columns: minmax(0, 1fr); row-gap: 0; padding: 5px 0 6px; }
+}
+
 /* Steps route map: numbered sections become stations on a continuous umber rail (see markRouteStations) */
 .info-sheet .info-route { --rt: #D9BFA8; }
 .info-sheet .info-route > .info-sheet-toc { margin-bottom: 8px; }

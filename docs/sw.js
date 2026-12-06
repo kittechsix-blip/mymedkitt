@@ -108,6 +108,7 @@ const CORE_ASSETS = [
   './components/indication-keys.js',
   './components/info-page.js',
   './components/info-sheet.js',
+  './components/info-typeset.js',
   './components/infographic-brand.js',
   './components/io-anatomy.js',
   './components/kawasaki-calculators.js',

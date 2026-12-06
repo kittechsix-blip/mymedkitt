@@ -5,6 +5,7 @@ import { getInfoPage } from '../services/info-service.js';
 import { showDrugModal } from './drug-store.js';
 import { wrapNumericRuns } from './comparison-numbers.js';
 import { drawPipeTables } from './pipe-tables.js';
+import { typesetInfoSheet } from './info-typeset.js';
 import { buildSheetStrip, markRouteStations, dressTrickCard, markListLine } from './info-sheet.js';
 // -------------------------------------------------------------------
 // Body Text with Clickable Footnotes
@@ -557,6 +558,8 @@ export function showInfoModal(pageId, anchorId) {
         if (markRouteStations(all))
             body.classList.add('info-route');
     }
+    // Reference sheet typeset: raw ** * _ become bold/italic, bold-only lines sub-heads, key-led runs term lists (text never changed)
+    typesetInfoSheet(body);
     // Citations
     const citSection = document.createElement('details');
     citSection.className = 'info-page-citations';
