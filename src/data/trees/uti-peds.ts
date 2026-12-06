@@ -9,7 +9,7 @@ import type { Citation } from './neurosyphilis.js';
 export const UTI_PEDS_CRITICAL_ACTIONS = [
   { text: 'Catheter or SPA specimen required for culture - bag specimens NOT acceptable for culture', nodeId: 'uti-ua-cath' },
   { text: 'Neonatal UTI (<48 wks PMA, >7 days old, no bacteremia/meningitis): cefazolin 50 mg/kg/day IV divided q8h, then cephalexin PO once sensitivities are back; 7 days (10 days if complicated)', nodeId: 'uti-neo-abx' },
-  { text: 'Febrile infant 2-24 months: ceftriaxone 50 mg/kg IM/IV empiric (covers E. coli, GBS)', nodeId: 'uti-ed-abx' },
+  { text: 'Febrile infant 2-24 months, well-appearing and tolerating PO: cephalexin 50 mg/kg/day PO divided TID-QID first line (max 1 g/dose); single-dose ceftriaxone 75 mg/kg IV/IM (max 2 g) before discharge only if <6 months, not tolerating PO, or compliance concern', nodeId: 'uti-ed-abx' },
   { text: 'VCUG only needed after first febrile UTI if renal ultrasound shows abnormalities', nodeId: 'uti-rbus-result' },
   { text: 'Uncircumcised males: screen ALL febrile males for UTI', nodeId: 'uti-infant-screen' },
   { text: 'Do NOT repeat urine culture for test of cure unless Candida or ESBL organism', nodeId: 'uti-neo-dx' },
