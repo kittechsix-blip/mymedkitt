@@ -330,7 +330,7 @@ export const WIDE_COMPLEX_TACHYCARDIA_NODES: DecisionNode[] = [
     title: 'Diagnostic Algorithm',
     body: 'Which algorithm would you like to apply?\n\n**Note:** Algorithms help differentiate VT vs SVT but have imperfect accuracy. When in doubt, treat as VT.',
     options: [
-      { label: 'Brugada Algorithm', description: '4-step precordial analysis (98.7% sens, 96.5% spec)', next: 'wct-brugada' },
+      { label: 'Brugada Algorithm', description: '4-step precordial analysis (98.7% sens, 96.5% spec in the original 1991 cohort; independent validation ~89% sens, ~59% spec, so an \'SVT\' result does not exclude VT)', next: 'wct-brugada' },
       { label: 'Vereckei aVR Algorithm', description: '4-step single lead aVR (faster, simpler)', next: 'wct-vereckei' },
       { label: 'Skip — treat as VT', description: 'Proceed directly to VT treatment', next: 'wct-vt-morphology' },
     ],
