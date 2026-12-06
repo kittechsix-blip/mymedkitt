@@ -568,7 +568,7 @@ export const HYPOTENSION_WORKUP_CRITICAL_ACTIONS = [
   { text: 'Each hour at MAP <65 increases mortality by ~5%', nodeId: 'hypotension-start' },
   { text: 'RUSH exam in 2-5 minutes: Heart, IVC, FAST, Aorta, Pneumothorax', nodeId: 'hypotension-pocus' },
   { text: 'Sepsis Hour-1 bundle: lactate, cultures, antibiotics, 30 mL/kg crystalloid, vasopressors', nodeId: 'shock-septic' },
-  { text: 'Norepinephrine is first-line for ALL shock types — can start peripherally', nodeId: 'hypotension-vasopressors' },
+  { text: 'Norepinephrine is the first-line vasopressor for septic and most undifferentiated shock (can start peripherally). Exceptions: anaphylaxis = IM epinephrine first; hemorrhagic = blood products and source control', nodeId: 'hypotension-vasopressors' },
   { text: 'PLR with >10-15% VTI increase predicts fluid responsiveness (sens 89%, spec 91%)', nodeId: 'hypotension-fluid-responsiveness' },
   { text: 'Suspected tension PTX: finger thoracostomy, 4th/5th ICS mid-axillary line, by trained clinician; needle fallback if delayed', nodeId: 'shock-tension-ptx' },
   { text: 'Adrenal crisis: hydrocortisone 100 mg IV if refractory shock + steroid history', nodeId: 'shock-adrenal' },
