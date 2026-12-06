@@ -13,7 +13,7 @@ export const POTASSIUM_CRITICAL_ACTIONS = [
   { text: 'Isotonic bicarbonate (3 amp in 1L D5W) AS resuscitative fluid if bicarb <22', nodeId: 'k-hyper-bicarb' },
   { text: 'Diuretic + replace losses with LR - simple, scalable, effective kaliuresis', nodeId: 'k-hyper-step3' },
   { text: 'K+ <2.5 or life-threatening: KCl 5-10 mEq over 15-30 min with cardiac monitoring', nodeId: 'k-hypo-severe' },
-  { text: 'Always check and correct magnesium - 50% of hypoK have concurrent hypoMg', nodeId: 'k-hypo-severe' },
+  { text: 'Always check and correct magnesium - up to 50% of hypoK have concurrent hypoMg', nodeId: 'k-hypo-severe' },
   { text: 'HypoPP: oral KCl 1 mEq/kg (transcellular shift, NOT true depletion - avoid aggressive IV)', nodeId: 'k-hypopp-acute' },
   { text: 'AVOID normal saline in hyperkalemia (worsens K+ via chloride-bicarb exchange)', nodeId: 'k-hyper-step2' },
 ];
