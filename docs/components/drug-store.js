@@ -7,6 +7,7 @@ import { getAllDrugs, getDrug } from '../services/drug-service.js';
 import { router } from '../services/router.js';
 import { buildShelfSummary } from './reference-table.js';
 import { createIcon } from './tool-icons.js';
+import { typesetDrugWindow } from './drug-typeset.js';
 import { PEDI_ZONES, findZoneByLength, estimateWeightFromAge } from './pedi-resus-engine.js';
 import { addToDosingList, isDoseInList } from '../services/dosing-list.js';
 import { matchIndicationKeys, wideFlags } from './indication-keys.js';
@@ -408,6 +409,7 @@ export function showDrugModal(drugId, indicationHint) {
     }
     panel.appendChild(body);
     overlayEl.appendChild(panel);
+    typesetDrugWindow(overlayEl, { hasDrug: (id) => !!getDrug(id), openDrug: (id, hint) => { showDrugModal(id, hint); } });
     document.body.appendChild(overlayEl);
     // Auto-scroll to matching indication if hint provided
     if (indicationHint) {

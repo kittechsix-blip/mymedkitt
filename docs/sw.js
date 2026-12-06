@@ -86,6 +86,7 @@ const CORE_ASSETS = [
   './components/calculator.js',
   './components/card-nav.js',
   './components/card-typeset.js',
+  './components/drug-typeset.js',
   './components/comparison-numbers.js',
   './components/consult-flow.js',
   './components/contextual-toolbar.js',

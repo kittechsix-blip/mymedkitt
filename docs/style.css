@@ -10033,6 +10033,65 @@ del[data-ts-kind="strike"] { text-decoration: line-through; text-decoration-thic
     inset 0 4px 12px -4px rgba(36,16,4,.3), 0 12px 26px -12px rgba(36,16,4,.55), 0 2px 5px rgba(36,16,4,.16);
 }
 .decision-card__options { margin-top: 18px; }
+/* j05: drug-window dose cards typeset (routes, ages and bands as a dose table; bold, links and bullets drawn) */
+.drug-window .j05-field > *,
+.drug-window .j05-body > * { white-space: normal; }
+.drug-window .j05-field { white-space: normal; }
+.drug-window .j05-ln, .drug-window .j05-li { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.drug-window .j05-gap { margin-top: 10px; }
+.drug-window .j05-ln + .j05-ln:not(.j05-gap) { margin-top: 2px; }
+.drug-window .info-page-drug-regimen .j05-ln strong { font-weight: 700; }
+.drug-window .j05-sub { color: var(--k-umber, #8A3324); font-weight: 700; margin-top: 12px; }
+.drug-window .j05-sub strong { font-weight: 700; }
+.drug-window .j05-li { position: relative; padding-left: 22px; margin-top: 6px; }
+.drug-window .j05-li.j05-gap { margin-top: 10px; }
+.drug-window .j05-mk, .drug-window .j05-hid { font-size: 0; line-height: 0; color: transparent; }
+.drug-window .j05-mk {
+  position: absolute; left: 4px; top: .5em; width: 7px; height: 7px; overflow: hidden; border-radius: 2px;
+  background: linear-gradient(to bottom, #9C4430, var(--k-umber, #8A3324) 60%, #722A1C); box-shadow: 0 1px 1px rgba(36,16,4,.3);
+}
+.drug-window p.info-page-text .j05-li .j05-mk { top: 7px; }
+.drug-window .drug-section-danger .j05-mk { background: linear-gradient(to bottom, #D23B3B, #B22222 60%, #861616); }
+.drug-window .drug-section-warning .j05-mk { background: linear-gradient(to bottom, #F2A33A, #E67E00 60%, #B86200); }
+.drug-window .info-page-drug-regimen .j05-li { margin-top: 8px; }
+.drug-window .info-page-drug-regimen .j05-li .j05-mk { top: 11px; }
+.drug-window .j05-link { position: relative; color: var(--k-umber, #8A3324); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.drug-window .j05-link::after { content: ""; position: absolute; inset: -12px -4px; }
+.drug-window .j05-dose {
+  display: grid; grid-template-columns: fit-content(36%) minmax(0, 1fr);
+  margin: 4px 0 6px; background: #FFFFFF; border: 1px solid #D9BFA8; border-radius: 4px; overflow: hidden;
+  box-shadow: 0 1px 0 rgba(255,255,255,.8), 0 1px 2px rgba(36,16,4,.12);
+  white-space: normal;
+}
+.drug-window .j05-dose + .j05-ln { margin-top: 14px; }
+.drug-window .j05-ln + .j05-dose { margin-top: 8px; }
+.drug-window .j05-row { display: contents; }
+.drug-window .j05-lbl {
+  display: flex; align-items: center; box-sizing: border-box; min-height: 46px; padding: 8px 12px;
+  background: #F8F0E4; border-right: 1px solid #E7D6C4; border-bottom: 1px solid #E7D6C4;
+  font: 700 16px/1.25 var(--font-sans); letter-spacing: 0; color: #141414; overflow-wrap: break-word; hyphens: auto;
+}
+.drug-window .j05-lbl strong { font-weight: 700; }
+.drug-window .j05-lbl.j05-mono { font-family: 'IBM Plex Mono', var(--font-mono); font-size: 15px; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.drug-window .j05-row:nth-child(even) > .j05-lbl { background: #F3E8D9; }
+.drug-window .j05-val {
+  display: block; box-sizing: border-box; min-width: 0; padding: 9px 12px; background: #FFFFFF; border-bottom: 1px solid #F0E4D5;
+  font: 500 17px/24px var(--font-sans); letter-spacing: 0; color: var(--color-text-primary, #141414); overflow-wrap: anywhere;
+}
+.drug-window .j05-span {
+  grid-column: 1 / -1; box-sizing: border-box; padding: 8px 12px; background: #FCF8F2; border-bottom: 1px solid #F0E4D5;
+  font: 500 15.5px/22px var(--font-sans); color: #39434B; overflow-wrap: anywhere;
+}
+.drug-window .j05-row:last-child > * { border-bottom: 0; }
+.drug-window p.info-page-text .j05-dose { margin: 6px 0; }
+.drug-window p.info-page-text .j05-val { font-size: 15px; line-height: 21px; }
+.drug-window p.info-page-text .j05-lbl { font-size: 14px; min-height: 40px; }
+.drug-window p.info-page-text .j05-lbl.j05-mono { font-size: 13.5px; }
+.drug-window .j05-val .dose-calc-link, .drug-window .j05-span .dose-calc-link { font-size: inherit; }
+@media (max-width: 330px) {
+  .drug-window .j05-dose { grid-template-columns: minmax(0, 1fr); }
+  .drug-window .j05-lbl { border-right: 0; min-height: 0; padding-bottom: 4px; }
+}
 /* References: a raised key that opens a milled shelf of numbered entries. Umber = where you are (the lit entry), never green. */
 /* ---- closed: a raised paper key, same 44px height as today's plain row ---- */
 .reference-citations-inline { margin: 18px 0 8px; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; }
