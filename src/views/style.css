@@ -10092,6 +10092,36 @@ del[data-ts-kind="strike"] { text-decoration: line-through; text-decoration-thic
   .drug-window .j05-dose { grid-template-columns: minmax(0, 1fr); }
   .drug-window .j05-lbl { border-right: 0; min-height: 0; padding-bottom: 4px; }
 }
+/* k01: dose steps. A numbered rail in the app's umber: ring numerals joined by a line, text beside it. Flat, not chips. */
+.drug-window .info-page-drug-regimen.k01-field { white-space: normal; }
+.drug-window .k01-hid { font-size: 0; line-height: 0; color: transparent; white-space: normal; }
+.drug-window .k01-steps { counter-reset: k01; margin: 0; padding: 0; }
+.drug-window .k01-step { counter-increment: k01; position: relative; padding: 0 0 14px 44px; min-height: 29px; white-space: normal; }
+.drug-window .k01-step:last-child { padding-bottom: 10px; }
+.drug-window .k01-step::before {
+  content: counter(k01); position: absolute; left: 0; top: 0; width: 30px; height: 30px; box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center; border-radius: 50%;
+  border: 2px solid var(--k-umber, #8A3324); background: #FFFFFF; color: var(--k-umber, #8A3324);
+  font: 700 15px/1 'IBM Plex Mono', var(--font-mono, monospace); letter-spacing: 0;
+}
+.drug-window .k01-step:not(:last-child)::after {
+  content: ""; position: absolute; left: 14px; top: 32px; bottom: 2px; width: 2px; border-radius: 1px; background: #D9BFA8;
+}
+.drug-window .k01-step:first-child::before { background: var(--k-umber, #8A3324); color: #FFFFFF; } /* where the dosing starts */
+.drug-window .k01-body strong { font-weight: 700; }
+.drug-window .k01-body { overflow-wrap: anywhere; }
+.drug-window .k01-tail { margin: 2px -14px 0; padding: 10px 14px 8px; border-top: 1px solid #E7D6C4; background: #FCF8F2; font-size: 16px; line-height: 23px; font-weight: 500; color: #39434B; white-space: pre-line; overflow-wrap: anywhere; }
+.drug-window .k01-field .dose-calc-link { font-size: 18px; }
+
+/* pipe table drawn as a table */
+.drug-window .k01-prose { white-space: pre-line; }
+.drug-window .k01-tbl { margin: 6px 0 10px; border: 1px solid #D9BFA8; border-radius: 4px; overflow: hidden; background: #FFFFFF; white-space: normal; }
+.drug-window .k01-trow { display: flex; }
+.drug-window .k01-tsep { display: block; height: 0; overflow: hidden; }
+.drug-window .k01-cell { flex: 1 1 0; padding: 9px 12px; border-bottom: 1px solid #F0E4D5; font: 500 18px/24px 'IBM Plex Mono', var(--font-mono, monospace); font-variant-numeric: tabular-nums; min-width: 0; overflow-wrap: anywhere; }
+.drug-window .k01-cell + .k01-cell { border-left: 1px solid #E7D6C4; }
+.drug-window .k01-thead .k01-cell { background: #F3E8D9; font: 700 15px/20px var(--font-sans); color: #141414; border-bottom: 1px solid #D9BFA8; }
+.drug-window .k01-trow:last-child .k01-cell { border-bottom: 0; }
 /* References: a raised key that opens a milled shelf of numbered entries. Umber = where you are (the lit entry), never green. */
 /* ---- closed: a raised paper key, same 44px height as today's plain row ---- */
 .reference-citations-inline { margin: 18px 0 8px; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; }

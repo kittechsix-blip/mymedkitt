@@ -95,6 +95,7 @@ const CORE_ASSETS = [
   './components/decision-card.js',
   './components/detail-chapters.js',
   './components/dose-match.js',
+  './components/drug-steps.js',
   './components/drug-store.js',
   './components/drug-typeset.js',
   './components/frostbite-calculators.js',
