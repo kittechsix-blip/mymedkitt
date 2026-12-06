@@ -3895,6 +3895,40 @@ body.critical-actions-open {
 }
 .info-sheet .info-page-text { margin-bottom: 4px; }
 
+/* Steps route map: numbered sections become stations on a continuous umber rail (see markRouteStations) */
+.info-sheet .info-route { --rt: #D9BFA8; }
+.info-sheet .info-route > .info-sheet-toc { margin-bottom: 8px; }
+.info-sheet .info-page-section.info-route-station {
+  position: relative; background: none; border: 0; box-shadow: none; border-radius: 0;
+  margin: 0; padding: 0 0 10px 29px;
+}
+.info-sheet .info-route-station::before {
+  content: ""; position: absolute; left: 9px; top: 0; bottom: 0; width: 3px; background: var(--rt);
+}
+.info-sheet .info-route-station--first::before { top: 20px; border-radius: 2px 2px 0 0; }
+.info-sheet .info-route-station--last { padding-bottom: 6px; }
+.info-sheet .info-route-station--last::before { bottom: 12px; }
+.info-sheet .info-route-station--last::after {
+  content: ""; position: absolute; left: 5px; bottom: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--rt);
+}
+.info-sheet .info-route-station > .info-page-section-heading {
+  position: relative; margin: 0 0 2px; padding: 4px 12px; min-height: 36px; box-sizing: border-box;
+  border: 1px solid #5E2216; border-radius: 6px; border-bottom: 1px solid #5E2216;
+  background: linear-gradient(to bottom, var(--plate-hi) 0%, var(--plate-mid) 55%, #722A1C 100%);
+  box-shadow: inset 0 1px 0 rgba(255,233,210,.4), inset 0 -1px 0 rgba(30,8,3,.45), 0 5px 12px -8px rgba(36,16,4,.55), 0 1px 3px rgba(36,16,4,.2);
+  color: #FFFFFF; font: 400 19px/1.2 var(--font-serif); letter-spacing: -.005em; text-shadow: 0 1px 1px rgba(30,8,3,.35);
+  text-wrap: balance; display: flex; align-items: center;
+}
+.info-sheet .info-route-station > .info-page-section-heading::before {
+  content: ""; position: absolute; left: -28px; top: 50%; width: 20px; height: 20px; margin-top: -10px; border-radius: 50%; box-sizing: border-box; z-index: 1;
+  border: 1px solid #5E2216; background: linear-gradient(to bottom, var(--color-primary-light) 0%, var(--color-umber) 55%, #722A1C 100%);
+  box-shadow: 0 0 0 3px rgba(138,51,36,.22), 0 0 0 4px #FBF5EC, inset 0 1px 0 rgba(255,233,210,.4);
+}
+.info-sheet .info-route-station > .info-page-section-heading::after {
+  content: ""; position: absolute; left: -9px; top: 50%; width: 10px; height: 3px; margin-top: -1px; background: var(--color-umber);
+}
+.info-sheet .info-route-station > .info-page-text { margin: 3px 0; }
+
 /* a section that holds a framed table plate goes straight onto the mat (no plate in a sheet) */
 .info-sheet .info-page-section:has(.info-page-comparison-wrap) {
   background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; margin-bottom: 18px;

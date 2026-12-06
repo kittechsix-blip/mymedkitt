@@ -6,7 +6,7 @@ import { getInfoPage } from '../services/info-service.js';
 import { showDrugModal } from './drug-store.js';
 import { wrapNumericRuns } from './comparison-numbers.js';
 import { drawPipeTables } from './pipe-tables.js';
-import { buildSheetStrip, dressTrickCard, markListLine } from './info-sheet.js';
+import { buildSheetStrip, markRouteStations, dressTrickCard, markListLine } from './info-sheet.js';
 import type { InfoComparisonTable, InfoPage, InfoPageImage, Pictograph } from '../data/info-pages.js';
 
 // -------------------------------------------------------------------
@@ -606,6 +606,12 @@ export function showInfoModal(pageId: string, anchorId?: string): boolean {
     );
     const strip = buildSheetStrip(headed, header);
     if (strip) body.insertBefore(strip, body.firstChild);
+  }
+
+  // Steps pages: a 1, 2, 3... numbered run of sections is drawn as a route map (classes only)
+  if (page.id.endsWith('-steps')) {
+    const all = Array.from(body.children).filter((el): el is HTMLElement => el.classList.contains('info-page-section'));
+    if (markRouteStations(all)) body.classList.add('info-route');
   }
 
   // Citations

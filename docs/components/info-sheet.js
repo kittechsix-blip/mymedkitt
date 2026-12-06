@@ -29,6 +29,34 @@ export function markListLine(p) {
     p.insertBefore(span, text);
     p.classList.add('info-sheet-li');
 }
+/**
+ * Route map: marks a run of sections whose headings are numbered 1, 2, 3... as stations.
+ * Adds classes only (info-route-station, --first, --last); text is never touched. Idempotent.
+ */
+export function markRouteStations(sections) {
+    let run = [];
+    let marked = false;
+    const finish = () => {
+        if (run.length > 1) {
+            run.forEach((s) => s.classList.add('info-route-station'));
+            run[0].classList.add('info-route-station--first');
+            run[run.length - 1].classList.add('info-route-station--last');
+            marked = true;
+        }
+        run = [];
+    };
+    for (const section of sections) {
+        const title = section.querySelector(':scope > .info-page-section-heading');
+        const m = /^(\d{1,2})\s*[.·)]\s+/.exec(title?.textContent?.trim() ?? '');
+        const n = m ? Number(m[1]) : 0;
+        if (n !== run.length + 1)
+            finish();
+        if (n === run.length + 1)
+            run.push(section);
+    }
+    finish();
+    return marked;
+}
 /** "On this page" chip strip; null when fewer than 3 headed sections. */
 export function buildSheetStrip(sections, header) {
     if (sections.length < 3)

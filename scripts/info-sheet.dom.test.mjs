@@ -214,3 +214,32 @@ test('workshop cards only on Tricks of the Trade sheets; "Do NOT use if:" gets i
   assert.deepEqual(tk.errs, []);
   await tk.ctx.close();
 });
+
+test('route map: numbered Steps sections become stations; text unchanged; other pages untouched', async () => {
+  const { page, ctx, errs } = await open('#/info/renal-colic-steps');
+  const r = await page.evaluate(() => {
+    const st = [...document.querySelectorAll('.info-sheet .info-route-station')];
+    const h = st.map((s) => s.querySelector(':scope > .info-page-section-heading'));
+    const cs = getComputedStyle(h[0]);
+    return {
+      n: st.length, first: document.querySelectorAll('.info-sheet .info-route-station--first').length,
+      last: document.querySelectorAll('.info-sheet .info-route-station--last').length,
+      heads: h.map((x) => x.textContent.trim()), route: document.querySelector('.info-modal-body').classList.contains('info-route'),
+      bg: cs.backgroundImage, color: cs.color,
+      sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
+    };
+  });
+  assert.ok(r.n >= 2, JSON.stringify(r));
+  assert.equal(r.first, 1); assert.equal(r.last, 1);
+  r.heads.forEach((t, i) => { assert.match(t, /^\d{2} · /); assert.equal(Number(t.slice(0, 2)), i + 1); });
+  assert.ok(r.route);
+  assert.ok(r.bg.includes('linear-gradient'), r.bg);
+  assert.equal(r.color, 'rgb(255, 255, 255)');
+  assert.ok(r.sw <= r.cw, 'no horizontal scroll');
+  assert.deepEqual(errs, []);
+  await ctx.close();
+  const other = await open('#/info/sedation-options-use-cases');
+  assert.equal(await other.page.locator('.info-route-station').count(), 0);
+  assert.deepEqual(other.errs, []);
+  await other.ctx.close();
+});
