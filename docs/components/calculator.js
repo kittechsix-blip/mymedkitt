@@ -28,6 +28,7 @@ import { INH_PYRIDOXINE_CALCULATOR } from '../data/inh-pyridoxine.js';
 // Standalone calculators for scoring systems (PESI, sPESI, etc.)
 // Renders interactive forms with real-time score computation.
 import { mountTbsa, mountFluids, burnSession } from './burn-tools/tools.js';
+import { renderDescription, markFormulaResult } from './formula-fraction.js';
 import { router } from '../services/router.js';
 import { getFreshPatientContext, getContextFieldTime, setPatientContext, clearPatientContext, formatEnteredTime } from '../services/patient-context.js';
 import { trackCalcOpen, trackCalcSubmit } from '../services/kittmd-analytics.js';
@@ -45963,7 +45964,7 @@ export function renderCalculator(container, calculatorId) {
     // Description
     const desc = document.createElement('p');
     desc.className = 'calculator-description';
-    desc.textContent = calc.description;
+    renderDescription(desc, calc.id, calc.description);
     container.appendChild(desc);
     if (calc.explainer) {
         const explain = document.createElement('p');
@@ -46399,6 +46400,7 @@ function updateScore(calc, values, display) {
         renderBodyText(descEl, result.description);
         descEl.addEventListener('click', (event) => handleInlineLinkClick(event));
         display.appendChild(descEl);
+        markFormulaResult(display, result.value);
         // Feature 5: Copy Results Button (formula-based)
         addCopyButton(display, calc.title, result.label, result.description);
         return;

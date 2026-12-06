@@ -9565,6 +9565,34 @@ body:has(.drug-plate) .app-header { display: none; }
 }
 .main-content:has(> .calculator-header--plate) > .calculator-explainer { padding: 0 4px 10px; }
 
+/* Formula as a formula: the reference line of MAP / Shock Index / ABI drawn as a stacked fraction (components/formula-fraction.ts).
+   The slash stays in the DOM, visually hidden, so copied and spoken text is unchanged. */
+.calc-equation {
+  display: flex; align-items: center; gap: .5em; width: fit-content; max-width: 100%;
+  box-sizing: border-box; margin: .35em 0; padding: .4em .75em;
+  border-inline-start: 3px solid var(--mb-edge, #805137); background: #fbf5ec;
+  color: #35271f; font: 600 clamp(16px,4.7vw,21px)/1.25 var(--font-serif);
+}
+.calc-fraction { display: inline-grid; min-width: 0; text-align: center; font-variant-numeric: tabular-nums; }
+.calc-fraction__top { border-bottom: 1.5px solid currentColor; padding: 0 .25em .12em; }
+.calc-fraction__bottom { padding: .12em .25em 0; }
+.calc-fraction__slash { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+.main-content .calculator-result-risk p.calc-worked-line { font: 600 15px/1.4 var(--font-mono); font-variant-numeric: tabular-nums; }
+/* Keep the first field in view when the reference fraction needs an extra line. */
+.main-content.calculator-container--obsidian .calculator-score-display.calculator-score-display--waiting {
+  --pad: 12px; margin-block: 4px 9px; padding-bottom: 8px;
+}
+.main-content.calculator-container--obsidian .calculator-score-display--waiting .calculator-score-number {
+  font-size: 21px; padding-block: 5px 0;
+}
+.main-content.calculator-container--obsidian .calculator-score-display--waiting .calculator-result-label {
+  padding-block: 0 4px; font-size: 16px;
+}
+.main-content.calculator-container--obsidian .calculator-score-display--waiting .calculator-result-risk {
+  margin-top: 4px; line-height: 1.25;
+}
+.main-content.calculator-container--obsidian .calculator-score-display--waiting .calculator-copy-btn { margin-top: 5px; }
+
 /* the readout lines up with the plate and the frame */
 .main-content.calculator-container--obsidian:has(> .calculator-header--plate) .calculator-score-display { margin-left: 0; margin-right: 0; }
 

@@ -98,6 +98,7 @@ const CORE_ASSETS = [
   './components/drug-steps.js',
   './components/drug-store.js',
   './components/drug-typeset.js',
+  './components/formula-fraction.js',
   './components/frostbite-calculators.js',
   './components/hearing-fork.js',
   './components/hemolytic-anemia-calculators.js',
