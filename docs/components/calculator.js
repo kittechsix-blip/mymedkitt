@@ -29,6 +29,7 @@ import { INH_PYRIDOXINE_CALCULATOR } from '../data/inh-pyridoxine.js';
 // Renders interactive forms with real-time score computation.
 import { mountTbsa, mountFluids, burnSession } from './burn-tools/tools.js';
 import { renderDescription, markFormulaResult } from './formula-fraction.js';
+import { markResultSheet } from './result-sheet.js';
 import { router } from '../services/router.js';
 import { getFreshPatientContext, getContextFieldTime, setPatientContext, clearPatientContext, formatEnteredTime } from '../services/patient-context.js';
 import { trackCalcOpen, trackCalcSubmit } from '../services/kittmd-analytics.js';
@@ -46398,6 +46399,7 @@ function updateScore(calc, values, display) {
         const descEl = document.createElement('div');
         descEl.className = 'calculator-result-risk';
         renderBodyText(descEl, result.description);
+        markResultSheet(descEl, calc.fields);
         descEl.addEventListener('click', (event) => handleInlineLinkClick(event));
         display.appendChild(descEl);
         markFormulaResult(display, result.value);
