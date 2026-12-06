@@ -10,6 +10,7 @@ import { numberSpans } from '../services/rapid-verify.js';
 import { getDrug } from '../services/drug-service.js';
 import type { TreeConfig } from '../services/tree-service.js';
 import { calcDose, fmtNum } from './drug-store.js';
+import { typesetRapidRegimen } from './rapid-dose-steps.js';
 import { renderInlineCitations } from './reference-table.js';
 import { claimOverlayEntry } from '../services/consult-history.js';
 import { openCriticalActionsModal } from './critical-actions.js';
@@ -528,6 +529,7 @@ function buildDrug(s: CardState, tile: RapidDrugTile, exp: HTMLElement): void {
       if (para.trim() === '') continue;
       const p = el('p', 'rapid-regimen');
       renderRich(p, para.trim());
+      typesetRapidRegimen(p);
       exp.appendChild(p);
     }
   }
