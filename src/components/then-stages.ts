@@ -8,14 +8,21 @@
 // Call drawThenStages(card) once the card is fully built (after drawArrowChains). Idempotent.
 
 type Range = [number, number];
-interface Sep { a: number; b: number; ta: number; tb: number }
-export interface Run { pieces: Range[]; seps: Sep[]; dur: (Range | null)[] }
+interface Sep { a: number; b: number; ta: number; tb: number; arrow?: boolean }
+export interface Run { pieces: Range[]; seps: Sep[]; dur: (Range | null)[]; bad?: string; leadRule?: boolean }
 export interface StageAnalysis { runs: Run[]; declined: string[]; clauses: number }
 export interface StageStats { fired: number; declined: number; error: number; runs: number }
 
 export const MAX_PIECE = 64;
 const SENT = '\u0001'; // stands for an atom that ends a clause (br, block element, anything holding its own joint)
-const QTY = /\d+(?:\.\d+)?(?:\s?[-–]\s?\d+(?:\.\d+)?)?\s?(?:mg|mcg|µg|ug|g|gm|units?|U|IU|mL|ml|L|mEq|mmol|mOsm|J|%|mmHg|ng|kg|cc|puffs?|tabs?|mins?|minutes?|h|hr|hrs|hours?|d|days?|wks?|weeks?|months?)\b|\bq\s?\d|\b(?:hourly|daily|nightly|BID|TID|QID|qd|qhs|qAM|once|twice)\b|[x×]\s?\d/i;
+const QTY = /\d+(?:\.\d+)?(?:\s?[-–]\s?\d+(?:\.\d+)?)?\s?(?:mg|mcg|µg|ug|g|gm|units?|U|IU|mL|ml|L|mEq|mmol|mOsm|J|%|mmHg|ng|kg|cc|puffs?|tabs?|mins?|minutes?|h|hr|hrs|hours?|d|days?|wks?|weeks?|months?)\b|\b(?:hourly|daily|nightly|BID|TID|QID|qd|qhs|qAM|once|twice)\b|[x×]\s?\d/i;
+const QTY_Q = /\bq\s?\d/; // interval: lowercase q only (Q2/Q6 are scale labels)
+const hasQty = (t: string): boolean => QTY.test(t) || QTY_Q.test(t);
+// a dose, rate or interval (a bare duration or a bare weight does not count)
+const DOSEQ = /\d+(?:\.\d+)?(?:\s?[-–]\s?\d+(?:\.\d+)?)?\s?(?:mg|mcg|µg|ug|g|gm|units?|U|IU|mL|ml|L|mEq|mmol|mOsm|J|%|mmHg|ng|cc|puffs?|tabs?)\b|\b(?:hourly|daily|nightly|BID|TID|QID|qd|qhs|qAM|once|twice)\b|\/\s?(?:h|hr|min|d|day|dose)\b/i;
+const CONC = /\d+(?:\.\d+)?(?:\s?[-–]\s?\d+(?:\.\d+)?)?\s?(?:[µμu]g|ng|mg|mEq|mmol|mOsm|g|U|units?)\s?\/\s?(?:mL|L|dL)\b/gi; // a level, not a dose
+const BARE_KG = /\d+(?:\.\d+)?\s?kg\b(?!\s*\/)/gi;
+const TIMING = /\bq\s?\d|[x×]\s?\d|\b\d+(?:\.\d+)?(?:\s?[-–]\s?\d+)?\s?(?:mins?|minutes?|h|hr|hrs|hours?|d|days?|wks?|weeks?|months?)\b|\b(?:hourly|daily|nightly|weekly|BID|TID|QID|once|twice)\b/i;
 const DUR = /\s+(?:[x×]\s?\d+(?:\s?[-–]\s?\d+)?\s?(?:min|minutes?|h|hr|hrs|hours?|d|days?|wks?|weeks?|doses?)|for\s+\d+(?:\s?[-–]\s?\d+)?\s?(?:min|minutes?|h|hr|hrs|hours?|d|days?|wks?|weeks?)|over\s+\d+(?:\s?[-–]\s?\d+)?\s?(?:min|minutes?|h|hr|hrs|hours?))$/i;
 const SEP_SRC = /(?:,\s*)?(?:\band\s+)?\b(then|followed by)\b,?\s*|\s*(→|->)\s*/gi;
 const TERM = /,\s+(?:or|OR|and)\s+|,\s+|\s\(/g;           // where a stage ends (last piece) / a new run may begin
@@ -46,7 +53,11 @@ export function analyzeStages(S: string): StageAnalysis {
   const declined: string[] = [];
   let clauses = 0;
   const ranges: Range[] = [];
+  const dashPre = new Map<number, string>(); // clause start -> the text before a spaced dash that began it
+  let pe = -1, ps = 0;
   for (const [cs, ce] of clausesOf(S)) {
+    if (pe >= 0 && /^\s[—–]\s$/.test(S.slice(pe, cs))) dashPre.set(cs, S.slice(ps, pe));
+    pe = ce; ps = cs;
     ranges.push([cs, ce]);
     // a staged course inside one pair of brackets "(4-6 g load, then 1-2 g/h)" is its own range; its depth restarts at 0
     let d = 0, st = -1;
@@ -61,6 +72,7 @@ export function analyzeStages(S: string): StageAnalysis {
     if (!/\bthen\b|followed by|→|->/i.test(C)) continue;
     if ((C.match(/→|->/g) || []).length >= 2) continue; // j03's
     clauses++;
+    const dp = dashPre.get(cs);
     const depthAt: number[] = [];
     let depth = 0;
     for (let i = 0; i < C.length; i++) { depthAt[i] = depth; const c = C[i]; if ('([{'.includes(c)) depth++; else if (')]}'.includes(c)) depth = Math.max(0, depth - 1); }
@@ -72,7 +84,7 @@ export function analyzeStages(S: string): StageAnalysis {
       const ti = m.index + m[0].toLowerCase().indexOf(tok.toLowerCase());
       if (depthAt[m.index] !== 0 || depthAt[ti] !== 0) continue;
       if (!C.slice(0, m.index).trim()) continue;
-      seps.push({ a: cs + m.index, b: cs + m.index + m[0].length, ta: cs + ti, tb: cs + ti + tok.length });
+      seps.push({ a: cs + m.index, b: cs + m.index + m[0].length, ta: cs + ti, tb: cs + ti + tok.length, arrow: !!m[2] });
     }
     if (!seps.length) { if (!ranges.some(([a, b]) => a > cs && b < ce)) declined.push('joint-in-brackets'); continue; }
     const pieces: Range[] = [];
@@ -95,17 +107,39 @@ export function analyzeStages(S: string): StageAnalysis {
       cur = null;
       if (r.pieces.length < 2) { declined.push('single'); return; }
       if (r.pieces.some(([a, b]) => b - a > MAX_PIECE || b <= a)) { declined.push('long'); return; }
-      if (!r.pieces.every(([a, b]) => QTY.test(S.slice(a, b)))) { declined.push('no-quantity'); return; }
+      if (r.bad) { declined.push(r.bad); return; }
+      if (r.pieces.some(([a, b]) => /\.\s/.test(S.slice(a, b)))) { declined.push('sentence'); return; }
+      if (!r.pieces.every(([a, b]) => hasQty(S.slice(a, b)))) { declined.push('no-quantity'); return; }
+      if (r.seps.some((sp) => sp.arrow)) {
+        // an arrow is also a mapping / rule / condition ("if X -> do Y"): only a plain staged dose draws
+        const tx = r.pieces.map(([a, b]) => S.slice(a, b));
+        if (r.leadRule) { declined.push('arrow-rule'); return; }
+        if (tx.slice(1).some((t) => /^(?:titrate|target|becomes?|goal|aim)\b/i.test(t))) { declined.push('arrow-rule'); return; }
+        if (tx.some((t) => /^(?:If|When|Example|e\.g\.)\b/i.test(t) || /[><≥≤=]/.test(t))) { declined.push('arrow-rule'); return; }
+        if (!hasQty(tx[0].replace(BARE_KG, ' '))) { declined.push('arrow-weight'); return; }
+        if (!tx.slice(1).every((t) => { const u = t.replace(CONC, ' '); return DOSEQ.test(u) || QTY_Q.test(u); })) { declined.push('arrow-no-dose'); return; }
+      }
       r.seps = r.seps.map((sp, i) => ({ ...sp, a: r.pieces[i][1], b: r.pieces[i + 1][0] }));
-      r.dur = r.pieces.map(([a, b]) => { const mm = DUR.exec(S.slice(a, b)); return mm && mm.index > 0 ? ([a + mm.index, b] as Range) : null; });
+      r.dur = r.pieces.map(([a, b]) => { const pt = S.slice(a, b); if (/\s(?:or|OR)\s/.test(pt)) return null; const mm = DUR.exec(pt); return mm && mm.index > 0 ? ([a + mm.index, b] as Range) : null; });
       runs.push(r);
     };
+    let leadQty = !!dp && hasQty(dp), leadRule = false;
     const startPiece = (a: number, b: number, atFresh: boolean): Range => {
       let [x, y] = trim(S, a, b);
       const bu = atFresh ? BULLET.exec(S.slice(x, y)) : null;
       if (bu) x = trim(S, x + bu[0].length, y)[0];
       const ts = termsIn(LEAD, x, y);
-      if (ts.length) x = trim(S, ts[ts.length - 1][1], y)[0];
+      leadQty = atFresh && !!dp && hasQty(dp);
+      leadRule = false;
+      if (ts.length) {
+        // "A, B, then C" must not draw as "B then C": a stage cut off into the lead text means the line stays as written
+        const pre = S.slice(x, ts[ts.length - 1][0]);
+        if (hasQty(pre)) leadQty = true;
+        // "A, 2h after X, then C": a stage list cut at a comma is not one pair
+        if (/[,;]\s+$/.test(S.slice(ts[ts.length - 1][0], ts[ts.length - 1][1])) && /^\d/.test(S.slice(ts[ts.length - 1][1], y))) leadQty = true;
+        if (/^(?:If|When|Example|e\.g\.)\b/i.test(pre.trim()) || /[><≥≤=]/.test(pre)) leadRule = true;
+        x = trim(S, ts[ts.length - 1][1], y)[0];
+      }
       return [x, y];
     };
     for (let k = 0; k < pieces.length; k++) {
@@ -113,7 +147,7 @@ export function analyzeStages(S: string): StageAnalysis {
       if (!cur) {
         const p = startPiece(a, b, k === 0);
         if (p[1] <= p[0]) continue;
-        cur = { pieces: [p], seps: [], dur: [] };
+        cur = { pieces: [p], seps: [], dur: [], bad: leadQty ? 'lead-quantity' : undefined, leadRule };
         continue;
       }
       // continuing a run: this piece holds the end of the run if it carries a terminator
@@ -123,14 +157,23 @@ export function analyzeStages(S: string): StageAnalysis {
       if (t) {
         (cur as Run).pieces.push(trim(S, a, t[0]));
         const orTerm = /^,\s+(?:or|OR|and)\s+$/.test(S.slice(t[0], t[1]));
+        // the last stage was cut short while its timing, or a further stage, carries on after the cut: leave the line as written
+        if (!orTerm) {
+          const tail = S.slice(t[1], ce);
+          if (k < seps.length || /^\d/.test(tail.trim()) || TIMING.test(tail)) (cur as Run).bad = (cur as Run).bad || 'tail';
+        }
         close();
         if (orTerm && k < seps.length) {
           const p = startPiece(t[1], b, false);
-          if (p[1] > p[0]) cur = { pieces: [p], seps: [], dur: [] };
+          if (p[1] > p[0]) cur = { pieces: [p], seps: [], dur: [], bad: leadQty ? 'lead-quantity' : undefined, leadRule };
         }
       } else (cur as Run).pieces.push([a, b]);
     }
     close();
+  }
+  // a block holding two arrow runs is a list of rules, not one course
+  if (runs.filter((r) => r.seps.some((sp) => sp.arrow)).length >= 2) {
+    for (let i = runs.length - 1; i >= 0; i--) if (runs[i].seps.some((sp) => sp.arrow)) { runs.splice(i, 1); declined.push('multi-arrow'); }
   }
   return { runs, declined, clauses };
 }
@@ -207,9 +250,11 @@ function apply(atoms: Atom[], runs: Run[]): boolean {
       const last = el.lastElementChild;
       const want = isTok ? 'k2-join' : 'k2-sr';
       let tgt = last && last.className === want ? (last as HTMLElement) : null;
-      if (!tgt) { tgt = mk(want); if (!isTok) tgt.setAttribute('aria-hidden', 'true'); el.append(tgt); }
+      if (!tgt) { tgt = mk(want); el.append(tgt); }
       tgt.append(q.node);
     }
+    // joiner punctuation is hidden from screen readers; whitespace-only spacers keep the spaces around the joint word
+    wrap.querySelectorAll('.k2-sr').forEach((e) => { if ((e.textContent || '').trim()) e.setAttribute('aria-hidden', 'true'); });
     if ((wrap.textContent || '').length !== hi - lo) return false;
   }
   return true;
@@ -235,6 +280,7 @@ function tidy(block: Element): boolean {
   const lead = kids.slice(0, kids.indexOf(runs[0])).filter((n) => !(n.nodeType === 1 && (n as Element).classList.contains('chap-mk')));
   const leadText = lead.map((n) => n.textContent).join('').replace(/^\s*(?:[•·▪◦*]|[-–—]|\d{1,2}[.)])\s+/, '').trim();
   if (leadText && !/[:,.;—–-]$/.test(leadText)) return false;
+  if ((leadText.match(/\(/g) || []).length > (leadText.match(/\)/g) || []).length) return false;
   for (let i = 0; i + 1 < runs.length; i++) {
     const between: Node[] = [];
     for (let n = runs[i].nextSibling; n && n !== runs[i + 1]; n = n.nextSibling) between.push(n);

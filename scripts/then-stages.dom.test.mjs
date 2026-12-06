@@ -139,3 +139,54 @@ test('pe-outpatient-tx at 390 px: slab and More Details draw, text unchanged, no
   assert.ok(r.n >= 2); assert.ok(r.sw <= r.cw); assert.deepEqual(errs, []);
   await ctx.close();
 });
+
+test('review fixes 1: arrow as mapping / rule / condition / level declines; plain staged arrow still draws', async () => {
+  const { ctx, page } = await open();
+  const a = await page.evaluate(() => {
+    const n = (t) => { const r = window.__analyze(t); return [r.runs.length, r.declined[0] || '']; };
+    return {
+      iff: n('If seizing > 5 min → give 10 mg IM'), eq: n('Rule: 10 mg = 5 mL → 20 mg'), ex: n('• Example: 200 mL/hr NS → becomes 100 mL/hr NS'),
+      weight: n('Weight 70 kg → give 5 mg'), noDose: n('Give 5 mg → recheck in clinic'), level: n('• 10 mg/kg → ~15 μg/mL (low therapeutic)'),
+      two: n('• 10 mg/kg → 5 mg\n'), q: n('C-SSRS Q2 → Q6 now'), ok: n('Prasugrel 60 mg loading → 10 mg daily'),
+    };
+  });
+  for (const k of ['iff', 'eq', 'ex', 'weight', 'noDose', 'level', 'q']) assert.equal(a[k][0], 0, k);
+  assert.equal(a.ok[0], 1);
+  const r = await run(page, ['Salicylate 10 mg → 5 mg', 'Heparin 5 mg → 10 mg']); // two lines, one run each: both draw
+  assert.equal(r.runs.length, 2);
+  const m = await page.evaluate(() => window.__analyze('Heparin 5 mg → 10 mg; Insulin 2 U → 4 U')); // one block, two arrow runs: left alone
+  assert.equal(m.runs.length, 0); assert.equal(m.declined[0], 'multi-arrow');
+  await ctx.close();
+});
+
+test('review fixes 2: "A, B, then C" is not drawn as "B then C"', async () => {
+  const { ctx, page } = await open();
+  const a = await page.evaluate(() => ['PTT at baseline, 2-4h post-idarucizumab, then q12h.', 'Recheck K at baseline, 2h after insulin, then q4h', 'Secukinumab (≥30 kg) — 300 mg SC weekly × 5, then every 4 weeks'].map((t) => window.__analyze(t).runs.length));
+  assert.deepEqual(a, [0, 0, 0]);
+  await ctx.close();
+});
+
+test('review fixes 3: a last stage cut with its timing or a further stage still to come declines', async () => {
+  const { ctx, page } = await open();
+  const a = await page.evaluate(() => ['Give 5 mg x2d then 10 mg x3d (BID) for 4 days', 'Give 5 mg then 10 mg, 3 days', 'Give 5 mg then 10 mg (x3d)'].map((t) => window.__analyze(t).runs.length));
+  assert.deepEqual(a, [0, 0, 0]);
+  const ok = await page.evaluate(() => window.__analyze('Rivaroxaban 15 mg BID x21d then 20 mg daily (with food)').runs.length);
+  assert.equal(ok, 1);
+  await ctx.close();
+});
+
+test('review fixes 4: a sentence break inside a piece declines', async () => {
+  const { ctx, page } = await open();
+  const a = await page.evaluate(() => window.__analyze('NS acceptable. 500-1000 mL bolus, then 250 mL/hr'));
+  assert.equal(a.runs.length, 0); assert.equal(a.declined[0], 'sentence');
+  await ctx.close();
+});
+
+test('review fixes 5/6: no duration tag with a top-level OR; unclosed "(" in the lead declines; whitespace joiners are not aria-hidden', async () => {
+  const { ctx, page } = await open();
+  const r = await run(page, ['Ceftriaxone 1g IV in ED, then FQ PO at home OR cefpodoxime 200 mg BID x 10d', 'Rate (start 5 mg/h then 10 mg/h', 'Apixaban 10 mg x7d then 5 mg']);
+  assert.equal(r.runs.length, 2); assert.deepEqual(r.runs[0].durs, []);
+  const sr = await page.evaluate(() => [...document.querySelectorAll('.k2-sr')].map((e) => [e.textContent, e.getAttribute('aria-hidden')]));
+  for (const [t, h] of sr) assert.equal(h === 'true', t.trim() !== '', JSON.stringify(t));
+  await ctx.close();
+});
