@@ -34,7 +34,7 @@ before(async () => {
 });
 after(async () => { await browser?.close(); server?.close(); });
 
-const NAMES = { amiodarone: 'Amiodarone', epinephrine: 'Epinephrine', 'regular-insulin': 'Regular Insulin (IV)', ketamine: 'Ketamine' };
+const NAMES = { 'pcc-4factor': '4-Factor PCC (Kcentra)', amiodarone: 'Amiodarone', epinephrine: 'Epinephrine', 'regular-insulin': 'Regular Insulin (IV)', ketamine: 'Ketamine' };
 // Open the drug window the way a user does: Pharmacy list, then tap the drug's card.
 async function open(id) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 780 }, serviceWorkers: 'block' });
@@ -106,4 +106,24 @@ test('dose calculator result row and + Add to Doses key', async () => {
   const sw = await noScroll(page); assert.ok(sw[0] <= sw[1], 'horizontal scroll ' + sw.join('/'));
   assert.deepEqual(errs, []);
   await ctx.close();
+});
+
+
+test('single PCC IV key uses the indication-specific cap and declines tiered and range regimens', async () => {
+  const { page, ctx, errs } = await open('pcc-4factor');
+  try {
+    const cards = page.locator('.drug-window .info-page-drug-card');
+    const card = cards.filter({ has: page.locator('.info-page-drug-name', { hasText: 'DOAC reversal' }) });
+    const key = card.getByRole('button', { name: 'Calculate 50 IU/kg dose', exact: true });
+    await key.click();
+    const panel = card.locator('.dose-calc-panel:visible');
+    await panel.locator('.dose-calc-input').first().fill('120');
+    await panel.locator('.dose-calc-go-btn').first().click();
+    assert.match(await panel.locator('.dose-calc-result-value').first().innerText(), /5,?000 IU/);
+    assert.equal(await cards.filter({ hasText: 'institutional weight-based protocol (INR-tiered)' }).locator('.dose-calc-link').count(), 0);
+    assert.equal(await cards.filter({ hasText: 'viscoelastic-guided factor support' }).locator('.dose-calc-link').count(), 0);
+    assert.deepEqual(errs, []);
+  } finally {
+    await ctx.close();
+  }
 });

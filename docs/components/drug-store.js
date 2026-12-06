@@ -249,7 +249,7 @@ export function showDrugModal(drugId, indicationHint) {
             }
             const regimen = document.createElement('div');
             regimen.className = 'info-page-drug-regimen';
-            renderRegimenWithCalcLinks(regimen, dose.regimen, calcPanel);
+            renderRegimenWithCalcLinks(regimen, dose.regimen, calcPanel, dose.weightCalc);
             card.appendChild(regimen);
             if (calcPanel) {
                 card.appendChild(calcPanel);
@@ -438,18 +438,23 @@ export function showDrugModal(drugId, indicationHint) {
 /** Regex matching weight-based dosing patterns like 0.6 mg/kg, 50 mg/kg/day, 1.75 mg/kg/hr, mcg/kg/min */
 const WEIGHT_DOSE_RE = /(\d+\.?\d*(?:\s*-\s*\d+\.?\d*)?)\s*(mg|mcg|units?)\/kg(?:\/(day|hr|min))?/g;
 /** Parse regimen text — weight-based patterns become tappable links that toggle the calc panel */
-function renderRegimenWithCalcLinks(container, text, calcPanel) {
+function renderRegimenWithCalcLinks(container, text, calcPanel, weightCalc) {
     if (!calcPanel) {
         // No calculator — render as plain text
         container.textContent = text;
         return;
     }
     let lastIndex = 0;
-    let match;
-    WEIGHT_DOSE_RE.lastIndex = 0;
-    let hasLinks = false;
-    while ((match = WEIGHT_DOSE_RE.exec(text)) !== null) {
-        hasLinks = true;
+    // Extend only a leading, single IV dose that exactly matches this card's own calculator.
+    // A range, infusion rate, tiered regimen or prose mention cannot select a dose.
+    const leading = /^(\d+(?:\.\d+)?) (IU|mL|g)\/kg(?= IV\b)/.exec(text);
+    const matchedLeading = leading && weightCalc && !Array.isArray(weightCalc) &&
+        !weightCalc.dailyDivided && !weightCalc.localAnestheticPercents &&
+        weightCalc.dosePerKg === Number(leading[1]) && weightCalc.unit === leading[2];
+    const matches = [...text.matchAll(WEIGHT_DOSE_RE)];
+    if (matchedLeading)
+        matches.unshift(leading);
+    for (const match of matches) {
         // Text before the match
         if (match.index > lastIndex) {
             container.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
@@ -474,10 +479,6 @@ function renderRegimenWithCalcLinks(container, text, calcPanel) {
     // Remaining text after last match
     if (lastIndex < text.length) {
         container.appendChild(document.createTextNode(text.slice(lastIndex)));
-    }
-    // Fallback: if no regex matches were found despite having weightCalc, show plain text
-    if (!hasLinks) {
-        container.textContent = text;
     }
 }
 // -------------------------------------------------------------------
