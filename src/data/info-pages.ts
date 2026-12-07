@@ -13548,7 +13548,7 @@ const DKA_SC_INSULIN_GUIDE: InfoPage = {
     },
     {
       heading: 'Monitoring Schedule',
-      body: '• **Glucose:** q1-2h until stable, then q2-4h\n• **K+ check:** Before each insulin dose (hold if ≤3.5 mEq/L)\n• **BMP:** q2-4h (Na, K, Cl, HCO3)\n• **BOHB:** q4h if available\n• **VBG/ABG:** q2-4h to assess pH recovery\n\n**K+ Rules (same as IV protocol):**\n• K+ ≤3.5 → HOLD insulin, replete 20-40 mEq K+ over 1h, recheck; start insulin only once K+ is above 3.5\n• K+ >3.5 to <5.0 → Continue insulin, add K+ to IVF\n• K+ ≥5.0 → Continue insulin, hold K+ repletion',
+      body: '• **Glucose:** q1-2h until stable, then q2-4h\n• **K+ check:** Before each insulin dose (hold if ≤3.5 mEq/L)\n• **BMP:** q2-4h (Na, K, Cl, HCO3)\n• **BOHB:** q4h if available\n• **VBG/ABG:** q2-4h to assess pH recovery\n\n**K+ Rules (same as IV protocol):**\n• K+ ≤3.5 → HOLD insulin, replete KCl IV at 10 mEq/hr (10-20 mEq/hr only via central line with cardiac monitoring), recheck; start insulin only once K+ is above 3.5\n• K+ >3.5 to <5.0 → Continue insulin, add K+ to IVF\n• K+ ≥5.0 → Continue insulin, hold K+ repletion',
     },
     {
       heading: 'When Glucose Reaches 200-250 mg/dL',
