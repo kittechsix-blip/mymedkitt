@@ -833,6 +833,9 @@ function renderConsultSearch(container: HTMLElement): void {
     wrapper.classList.toggle('consult-search--open', searchOpen);
     toggleBtn.setAttribute('aria-pressed', String(searchOpen));
     if (searchOpen) {
+      // The key lives on the sticky plate but the field is in the bar below it: go to the top first so the
+      // field and its first results never open behind the plate (#main-content is the scroll container).
+      document.getElementById('main-content')?.scrollTo({ top: 0 });
       const input = wrapper.querySelector('.consult-search__input') as HTMLInputElement;
       if (input) { input.value = ''; input.focus(); }
       clearResults();

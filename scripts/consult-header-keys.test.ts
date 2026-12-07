@@ -46,8 +46,18 @@ test('search key keeps its label and aria-pressed follows searchOpen at open, cl
 test('CSS: lifted bar hides unless open; Critical keeps its red; keys keep a 44px hit area', () => {
   assert.ok(/\.consult-search--lifted:not\(\.consult-search--open\)\s*\{\s*display:\s*none;/.test(css));
   assert.ok(/\.consult-flow-header > \.critical-actions-btn \{ height: 44px;/.test(css));
-  assert.ok(css.includes('#ff6b6b 0%') || css.includes('#ff6b6b'));
+  const rule = css.match(/\n\.critical-actions-btn \{([^}]*)\}/);
+  assert.ok(rule, 'the .critical-actions-btn rule exists');
+  assert.ok(/linear-gradient\(\s*to bottom,\s*#ff6b6b 0%,\s*#B22222 38%,\s*#B22222 62%,\s*#8B1A1A 100%\s*\)/.test(rule[1]), 'Critical keeps its red ramp inside its own rule');
   assert.ok(/\.consult-search__toggle::after \{[^}]*width: 44px;[^}]*height: 44px;/.test(css));
+});
+
+test('opening search scrolls #main-content to the top before the field takes focus', () => {
+  const click = body.slice(body.indexOf("toggleBtn.addEventListener('click'"));
+  const scroll = click.indexOf("document.getElementById('main-content')?.scrollTo({ top: 0 })");
+  const focus = click.indexOf('input.focus()');
+  assert.ok(scroll > 0 && focus > 0, 'both calls present in the click handler');
+  assert.ok(scroll < focus, 'scroll-to-top comes before focus');
 });
 
 test('CSS: phone grid has a track for Search and Critical, and a six-track fallback with no Critical', () => {

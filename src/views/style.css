@@ -9901,8 +9901,13 @@ body:has(.drug-plate) .app-header { display: none; }
   /* row one: Exit, Start over, Pin, Search ... Home; row two: Critical ... Share; then title, progress, switch */
   .consult-flow-header > .critical-actions-btn { order: 2; }
   .consult-flow-header__share { order: 3; }
-  .consult-flow-header__share + .consult-flow-header__home, .consult-flow-header__home { margin-left: auto; }
+  .consult-flow-header__share + .consult-flow-header__home { margin-left: auto; }
   .consult-flow-header > .consult-flow-header__title, .consult-flow-header > .consult-flow-header__progress, .consult-flow-header > .layout-switch { order: 5; }
+  /* no Critical on the plate: slim Exit / Start over (the 360-600px grid's 12px label) so all six keys share one row */
+  .consult-flow-header:not(:has(> .critical-actions-btn)) > .consult-flow-header__exit,
+  .consult-flow-header:not(:has(> .critical-actions-btn)) > .consult-flow-header__reset { padding: 0 4px; font-size: 12px; gap: 2px; }
+  .consult-flow-header:not(:has(> .critical-actions-btn)) > .consult-flow-header__exit .plate-icon { width: 13px; height: 13px; }
+  .consult-flow-header:not(:has(> .critical-actions-btn)) > .consult-flow-header__reset { white-space: normal; line-height: 1.12; }
 }
 
 /* Phones 360-600px: the seven tools share one row; title beside the Cards/Outline switch; progress strip on row three.

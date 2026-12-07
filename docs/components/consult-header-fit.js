@@ -11,9 +11,12 @@ let queued = false;
 let installed = false;
 function measure() {
     queued = false;
-    const header = document.querySelector('.consult-flow-header:has(> .consult-flow-header__exit)');
-    const title = header?.querySelector(':scope > .consult-flow-header__title');
-    if (!header || !title)
+    // no :has() in script (throws on iOS Safari before 15.4): find the header, then test for its Exit child
+    const header = document.querySelector('.consult-flow-header');
+    if (!header || !header.querySelector(':scope > .consult-flow-header__exit'))
+        return;
+    const title = header.querySelector(':scope > .consult-flow-header__title');
+    if (!title)
         return;
     header.classList.remove(LONG_CLASS);
     const lh = parseFloat(getComputedStyle(title).lineHeight);
