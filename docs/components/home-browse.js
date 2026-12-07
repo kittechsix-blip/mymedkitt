@@ -86,12 +86,10 @@ function writeMode(m) {
 }
 // ---- opening items: the app's own navigation ----
 function openItem(item, hub) {
-    if (!hub) {
-        if (item.entry)
-            sessionStorage.setItem('medkitt-tree-entry', item.entry);
-        // Home is not a specialty: leave no stale source, so Exit goes to the consult's own specialty.
-        sessionStorage.removeItem('medkitt-source-category');
-    }
+    if (!hub && item.entry)
+        sessionStorage.setItem('medkitt-tree-entry', item.entry);
+    // Home is not a specialty: leave no stale source (hubs too), so Exit goes to the right place.
+    sessionStorage.removeItem('medkitt-source-category');
     router.navigate(`/tree/${item.id}`);
 }
 function rowFor(item, hub) {
@@ -166,7 +164,7 @@ function buildRail(sheet, groups, signal) {
     const go = (y) => {
         const r = rail.getBoundingClientRect();
         const kh = keys[0].getBoundingClientRect().height || 17;
-        const i = Math.max(0, Math.min(letters.length - 1, Math.floor((y - r.top - 2) / kh)));
+        const i = Math.max(0, Math.min(letters.length - 1, Math.floor((y - r.top - 2 + rail.scrollTop) / kh)));
         const L = letters[i];
         if (L === last)
             return;
@@ -186,6 +184,8 @@ function buildRail(sheet, groups, signal) {
         requestAnimationFrame(() => sizeRail(sheet));
     };
     rail.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0)
+            return;
         down = true;
         dragging = true;
         try {
@@ -196,6 +196,10 @@ function buildRail(sheet, groups, signal) {
         e.preventDefault();
     }, { signal });
     rail.addEventListener('pointermove', (e) => { if (down) {
+        if (e.buttons === 0) {
+            end();
+            return;
+        }
         go(e.clientY);
         e.preventDefault();
     } }, { signal });

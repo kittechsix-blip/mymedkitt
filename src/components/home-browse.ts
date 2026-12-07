@@ -84,11 +84,9 @@ function writeMode(m: BrowseMode): void {
 // ---- opening items: the app's own navigation ----
 
 function openItem(item: BrowseItem, hub: boolean): void {
-  if (!hub) {
-    if (item.entry) sessionStorage.setItem('medkitt-tree-entry', item.entry);
-    // Home is not a specialty: leave no stale source, so Exit goes to the consult's own specialty.
-    sessionStorage.removeItem('medkitt-source-category');
-  }
+  if (!hub && item.entry) sessionStorage.setItem('medkitt-tree-entry', item.entry);
+  // Home is not a specialty: leave no stale source (hubs too), so Exit goes to the right place.
+  sessionStorage.removeItem('medkitt-source-category');
   router.navigate(`/tree/${item.id}`);
 }
 
@@ -168,7 +166,7 @@ function buildRail(sheet: HTMLElement, groups: Array<{ letter: string; head: HTM
   const go = (y: number) => {
     const r = rail.getBoundingClientRect();
     const kh = keys[0].getBoundingClientRect().height || 17;
-    const i = Math.max(0, Math.min(letters.length - 1, Math.floor((y - r.top - 2) / kh)));
+    const i = Math.max(0, Math.min(letters.length - 1, Math.floor((y - r.top - 2 + rail.scrollTop) / kh)));
     const L = letters[i];
     if (L === last) return;
     last = L;
@@ -187,13 +185,14 @@ function buildRail(sheet: HTMLElement, groups: Array<{ letter: string; head: HTM
     requestAnimationFrame(() => sizeRail(sheet));
   };
   rail.addEventListener('pointerdown', (e: PointerEvent) => {
+    if (e.button !== 0) return;
     down = true;
     dragging = true;
     try { rail.setPointerCapture(e.pointerId); } catch { /* ok */ }
     go(e.clientY);
     e.preventDefault();
   }, { signal });
-  rail.addEventListener('pointermove', (e: PointerEvent) => { if (down) { go(e.clientY); e.preventDefault(); } }, { signal });
+  rail.addEventListener('pointermove', (e: PointerEvent) => { if (down) { if (e.buttons === 0) { end(); return; } go(e.clientY); e.preventDefault(); } }, { signal });
   rail.addEventListener('pointerup', end, { signal });
   rail.addEventListener('pointercancel', end, { signal });
   rail.addEventListener('click', (e: MouseEvent) => { // keyboard activation (detail 0); pointer taps are handled on pointerdown
