@@ -10935,7 +10935,7 @@ body:has(> .contextual-toolbar) footer.legal-footer {
   flex: 1 1 0; min-height: 0 !important; min-width: 0 !important; width: 100%; padding: 0; margin: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; transform: none;
   font: 700 11.5px/1 var(--font-sans); color: var(--color-umber, #8A3324); touch-action: none; -webkit-tap-highlight-color: transparent;
 }
-.home-browse-rail[data-clip] { overflow: clip; justify-content: flex-start; }
+.home-browse-rail[data-clip] { overflow: hidden; overflow: clip; justify-content: flex-start; }
 .home-browse-rail[data-clip] .home-browse-rail__key { flex: 0 0 17px; }
 .home-browse-rail__key--on { background: var(--color-umber, #8A3324); color: #FFFFFF; }
 .home-browse-bubble {
