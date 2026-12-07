@@ -9933,27 +9933,29 @@ body:has(.drug-plate) .app-header { display: none; }
   .consult-flow-header:has(> .consult-flow-header__exit) > .critical-actions-btn { width: 72px; }
 }
 
-/* Phones 360-600px: the seven tools share one row; title beside the Cards/Outline switch; progress strip on row three.
-   Scoped to the full consult header (has Exit); onc-drug-consult keeps the flex header. A title that would need more
-   than ~3 lines beside the switch gets .consult-flow-header--long-title (consult-header-fit.ts) and the switch drops under it. */
+/* Phones 360-600px: the seven tools share one row; the title gets its own full-width row (Playfair Display); under it one quiet
+   line, counts left and the compact Cards/Outline switch right; the section rail on row four.
+   Scoped to the full consult header (has Exit); onc-drug-consult keeps the flex header. */
 @media (min-width: 360px) and (max-width: 600px) {
   .consult-flow-header:has(> .consult-flow-header__exit) {
     display: grid;
     grid-template-columns: repeat(4, minmax(44px, 1fr)) minmax(66px, 1.5fr) repeat(2, minmax(44px, 1fr));
     grid-template-areas:
       "exit reset pin search critical share home"
-      "title title title title switch switch switch"
+      "title title title title title title title"
+      "facts facts facts facts switch switch switch"
       "progress progress progress progress progress progress progress";
     gap: 5px 3px;
     padding: 10px 6px 8px;
     align-items: center;
   }
   /* no Critical on this consult: six tools share the row, no hole */
-  .consult-flow-header:has(> .consult-flow-header__exit):not(:has(> .critical-actions-btn)) {
+  H:not(:has(> .critical-actions-btn)) {
     grid-template-columns: repeat(6, minmax(44px, 1fr));
     grid-template-areas:
       "exit reset pin search share home"
-      "title title title switch switch switch"
+      "title title title title title title"
+      "facts facts facts switch switch switch"
       "progress progress progress progress progress progress";
   }
   .consult-flow-header:has(> .consult-flow-header__exit) > .consult-flow-header__exit { grid-area: exit; }
@@ -9963,27 +9965,39 @@ body:has(.drug-plate) .app-header { display: none; }
   .consult-flow-header:has(> .consult-flow-header__exit) > .critical-actions-btn { grid-area: critical; }
   .consult-flow-header:has(> .consult-flow-header__exit) > .consult-flow-header__share { grid-area: share; }
   .consult-flow-header:has(> .consult-flow-header__exit) > .consult-flow-header__home { grid-area: home; }
+  /* title: the full width of the plate, Playfair Display, cream on umber */
   .consult-flow-header:has(> .consult-flow-header__exit) > .consult-flow-header__title {
-    grid-area: title; min-width: 0; margin: 0; padding: 0 4px;
-    font-size: 23px; line-height: 1.15; overflow-wrap: anywhere;
+    grid-area: title; min-width: 0; margin: 0 0 -5px; padding: 0 5px;
+    font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: 26px; line-height: 1.1;
+    letter-spacing: -0.005em; color: var(--plate-cream, #FFE9D2);
+    text-wrap: balance; overflow-wrap: break-word; hyphens: manual;
   }
+  /* facts: counts only, from the app's own data */
+  .consult-flow-header:has(> .consult-flow-header__exit) > .consult-flow-header__facts {
+    grid-area: facts; display: flex; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; min-width: 0; padding: 0 5px;
+    color: rgba(255, 233, 210, .86); font: 400 12.5px/1.2 var(--font-sans);
+  }
+  .consult-flow-header__facts-n { font: 500 13px/1 'IBM Plex Mono', var(--font-mono); font-variant-numeric: tabular-nums; color: var(--plate-cream, #FFE9D2); }
   .consult-flow-header:has(> .consult-flow-header__exit) > .consult-flow-header__progress { grid-area: progress; min-width: 0; }
-  .consult-flow-header:has(> .consult-flow-header__exit) > .layout-switch { grid-area: switch; width: 100%; margin: 0; padding: 2px; }
-  .consult-flow-header:has(> .consult-flow-header__exit) .layout-switch__key { flex: 1; min-width: 44px; min-height: 44px; padding: 0 4px; }
-  .consult-flow-header:has(> .consult-flow-header__exit).consult-flow-header--long-title {
-    grid-template-areas:
-      "exit reset pin search critical share home"
-      "title title title title title title title"
-      "switch switch switch switch switch switch switch"
-      "progress progress progress progress progress progress progress";
+  /* Layout switch, compact: 30px trough, keys keep a real 44px tall hit area (negative margin gives the height back) */
+  .consult-flow-header:has(> .consult-flow-header__exit) > .layout-switch {
+    grid-area: switch; justify-self: end; width: auto; margin: 0; padding: 0 1px; gap: 0; height: 30px; box-sizing: border-box;
+    border-radius: 8px; align-items: center;
   }
-  .consult-flow-header:has(> .consult-flow-header__exit).consult-flow-header--long-title:not(:has(> .critical-actions-btn)) {
-    grid-template-areas:
-      "exit reset pin search share home"
-      "title title title title title title"
-      "switch switch switch switch switch switch"
-      "progress progress progress progress progress progress";
+  .consult-flow-header:has(> .consult-flow-header__exit) .layout-switch__key {
+    position: relative; z-index: 0; isolation: isolate; flex: 0 0 auto; min-width: 64px; height: 44px; min-height: 44px; margin: -7px 0; padding: 0 8px;
+    background: none; box-shadow: none; font: 600 13px/1 var(--font-sans); color: var(--plate-cream, #FFE9D2);
   }
+  .consult-flow-header:has(> .consult-flow-header__exit) .layout-switch__key::before {
+    content: ""; position: absolute; inset: 9px 1px; border-radius: 6px; z-index: -1;
+  }
+  .consult-flow-header:has(> .consult-flow-header__exit) .layout-switch__key--on { color: #8A3324; background: none; box-shadow: none; }
+  .consult-flow-header:has(> .consult-flow-header__exit) .layout-switch__key--on::before {
+    background: linear-gradient(#FFFFFF, #F6EDE4);
+    box-shadow: inset 0 1px 0 #FFFFFF, 0 1px 0 rgba(30,8,3,.3), 0 2px 4px -2px rgba(30,8,3,.55);
+  }
+  .consult-flow-header:has(> .consult-flow-header__exit) .layout-switch__key:not(.layout-switch__key--on):active { background: none; }
+  .consult-flow-header:has(> .consult-flow-header__exit) .layout-switch__key:not(.layout-switch__key--on):active::before { background: rgba(255,233,210,.16); }
 }
 
 /* ---------- card navigation: Back / Next row above the active card ---------- */
@@ -10021,6 +10035,8 @@ body:has(.drug-plate) .app-header { display: none; }
   font-family: var(--font-serif); font-weight: 400; font-size: 26px; line-height: 1.12; letter-spacing: -0.005em;
   overflow-wrap: anywhere;
 }
+/* counts line: shown only in the phone block below */
+.consult-flow-header__facts { display: none; }
 /* the step in words, under the title */
 .consult-flow-header__progress {
   flex: 0 0 100%; margin: 0; padding: 0 4px; background: none; border-radius: 0; text-align: left;

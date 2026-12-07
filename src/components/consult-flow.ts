@@ -44,6 +44,7 @@ import {
   OVERLAY_SELECTOR,
 } from '../services/consult-history.js';
 import { scheduleConsultHeaderFit } from './consult-header-fit.js';
+import { getToolbarConfig } from '../data/toolbar-configs.js';
 import { buildCardNav, showCardNavHint, attachCardSwipe } from './card-nav.js';
 import type { CardNavHandlers } from './card-nav.js';
 import { cardKeyAction } from '../services/swipe-gesture.js';
@@ -1217,6 +1218,22 @@ function renderFlowHeader(container: HTMLElement, categoryId: string): void {
     if (progress.textContent === `Section ${currentModule} of ${totalModules}`) renderSectionRail(progress, controller);
   }
 
+  // Facts line (phones): counts of what this consult holds, from its own rail and toolbar config
+  const facts = document.createElement('div');
+  facts.className = 'consult-flow-header__facts';
+  const addFact = (n: number, noun: string): void => {
+    if (n <= 0) return;
+    const item = document.createElement('span');
+    const num = document.createElement('span');
+    num.className = 'consult-flow-header__facts-n';
+    num.textContent = String(n);
+    item.append(num, document.createTextNode(`\u00a0${noun}${n === 1 ? '' : 's'}`));
+    if (facts.childNodes.length) facts.append(' '); // spoken as "5 sections 12 tools"; flex collapses the space
+    facts.appendChild(item);
+  };
+  addFact(progress.querySelectorAll('.section-rail__seg').length, 'section');
+  addFact(currentTreeId ? getToolbarConfig(currentTreeId).tools.length : 0, 'tool');
+
   // Share button
   const shareBtn = document.createElement('button');
   shareBtn.className = 'consult-flow-header__share';
@@ -1265,6 +1282,7 @@ function renderFlowHeader(container: HTMLElement, categoryId: string): void {
   header.appendChild(shareBtn);
   header.appendChild(homeBtn);
   header.appendChild(title);
+  if (facts.childNodes.length) header.appendChild(facts);
   header.appendChild(progress);
   // Row 4: Layout switch (Cards | Outline)
   renderLayoutSwitch(header, {
