@@ -24,6 +24,7 @@ import { getMostUsed } from '../services/consult-usage.js';
 import { listOpen, closeSlot, isStale, formatAge, colourName, colourHex, OPEN_FROM_HOME_KEY, OPEN_CAP_MESSAGE_KEY, OPEN_CAP_MESSAGE, STALE_MS, } from '../services/open-consults.js';
 import { getRecent, recordRecent, saveRecent, clearRecent, routeFor as recentRoute, entryKey } from '../services/recent-answers.js';
 import { nodeBelongsToTree } from '../services/node-resolver.js';
+import { mountHomeBrowse } from './home-browse.js';
 /** Tool categories route to special pages instead of category view */
 const TOOL_ROUTES = {
     'pharmacy': { route: '/drugs', getCount: () => getAllDrugs().length, unit: 'drug' },
@@ -1048,6 +1049,9 @@ export function renderDashboard(container) {
     index.style.setProperty('--index-rows', String(Math.ceil(categories.length / 2)));
     categoriesSection.appendChild(index);
     dashboard.appendChild(categoriesSection);
+    // Specialty / Complaint / A to Z switch above the sheet (never in shared mode, where Home stays exactly as it is)
+    if (!sharedMode)
+        mountHomeBrowse(dashboard, categoriesSection, id => !!TOOL_ROUTES[id]);
     // ---- Unlock All (shared mode only) ----
     if (sharedMode) {
         const unlockBtn = document.createElement('button');

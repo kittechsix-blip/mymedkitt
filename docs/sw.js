@@ -103,6 +103,7 @@ const CORE_ASSETS = [
   './components/frostbite-calculators.js',
   './components/hearing-fork.js',
   './components/hemolytic-anemia-calculators.js',
+  './components/home-browse.js',
   './components/htne-bp-target.js',
   './components/hubs-home.js',
   './components/hyperglycemia-calculators.js',

@@ -31,6 +31,7 @@ import type { OpenConsult } from '../services/open-consults.js';
 import { getRecent, recordRecent, saveRecent, clearRecent, routeFor as recentRoute, entryKey } from '../services/recent-answers.js';
 import type { RecentAnswer } from '../services/recent-answers.js';
 import { nodeBelongsToTree } from '../services/node-resolver.js';
+import { mountHomeBrowse } from './home-browse.js';
 
 /** Tool categories route to special pages instead of category view */
 const TOOL_ROUTES: Record<string, { route: string; getCount: () => number; unit: string }> = {
@@ -1075,6 +1076,8 @@ export function renderDashboard(container: HTMLElement): void {
   index.style.setProperty('--index-rows', String(Math.ceil(categories.length / 2)));
   categoriesSection.appendChild(index);
   dashboard.appendChild(categoriesSection);
+  // Specialty / Complaint / A to Z switch above the sheet (never in shared mode, where Home stays exactly as it is)
+  if (!sharedMode) mountHomeBrowse(dashboard, categoriesSection, id => !!TOOL_ROUTES[id]);
 
   // ---- Unlock All (shared mode only) ----
   if (sharedMode) {

@@ -10876,6 +10876,73 @@ body:has(> .contextual-toolbar) footer.legal-footer {
   .dashboard-categories .dashboard-categories__index > .category-card-v2, .dashboard-categories .dashboard-categories__front > button { transition: none; }
 }
 
+/* Home "Three ways in": a Specialty / Complaint / A to Z switch above the specialty sheet (reuses .layout-switch).
+   Specialty is today's sheet, untouched. Complaint and A to Z keep only the Hubs + Tricks row of that sheet (Tricks stays one tap
+   from Home) and put one paper sheet in one milled frame right after it: ruled rows of 48px or more; A to Z adds Playfair letter
+   heads and a sticky letter rail (tap or drag). No animation anywhere. */
+.dashboard > .home-browse-switch {
+  flex: none; margin: 4px 0 11px; padding: 3px;
+  background: linear-gradient(var(--plate-mid, #8A3324), var(--plate-lo, #6E271A));
+  box-shadow: inset 0 2px 4px rgba(30,8,3,.55), 0 1px 0 rgba(255,255,255,.7);
+}
+.dashboard[data-browse="complaint"] > .dashboard-categories > .dashboard-categories__head,
+.dashboard[data-browse="complaint"] > .dashboard-categories > .dashboard-categories__index,
+.dashboard[data-browse="az"] > .dashboard-categories > .dashboard-categories__head,
+.dashboard[data-browse="az"] > .dashboard-categories > .dashboard-categories__index { display: none; }
+.dashboard[data-browse="complaint"] > .dashboard-categories > .dashboard-categories__front,
+.dashboard[data-browse="az"] > .dashboard-categories > .dashboard-categories__front { padding: 7px 12px; }
+@media (max-width: 389px) {
+  .dashboard[data-browse="complaint"] > .dashboard-categories > .dashboard-categories__front,
+  .dashboard[data-browse="az"] > .dashboard-categories > .dashboard-categories__front { padding: 7px; }
+}
+
+.home-browse-sheet {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr); background: #FFFFFF; border-radius: 4px;
+  border-style: solid; border-width: 5px; border-color: var(--mb-top) var(--mb-right) var(--mb-bottom) var(--mb-left);
+  box-shadow: 0 0 0 1px var(--mb-edge), inset 0 0 0 1px rgba(255,226,198,.6), 0 10px 20px -10px rgba(36,16,4,.55), 0 2px 5px rgba(36,16,4,.16);
+  margin-bottom: 14px;
+}
+.home-browse-sheet[data-kind="az"] { grid-template-columns: minmax(0, 1fr) 28px; }
+.home-browse-body { min-width: 0; }
+.home-browse-row {
+  display: flex; align-items: center; width: 100%; min-height: 48px; margin: 0; padding: 10px 12px; border: 0; border-bottom: 1px solid var(--card-edge, #E7D6C4);
+  border-radius: 0; background: #FFFFFF; color: #141414; text-align: left; cursor: pointer;
+  font: 500 15.5px/1.25 var(--font-sans); letter-spacing: 0; overflow-wrap: break-word; -webkit-tap-highlight-color: transparent;
+  box-shadow: none; transform: none; transition: none;
+}
+/* the global button touch floor (button:not(...) { min-height: 44px }) outranks a bare class: restate 48px here */
+.dashboard .home-browse-body > button.home-browse-row { min-height: 48px; }
+.home-browse-row:active { background: #F3EBE2; transform: none; box-shadow: none; }
+.home-browse-row:focus-visible { outline: 3px solid var(--color-umber, #8A3324); outline-offset: -3px; }
+.home-browse-body > .home-browse-row:last-child { border-bottom: 0; }
+.home-browse-head {
+  margin: 0; padding: 4px 12px 2px; min-height: 44px; display: flex; align-items: center;
+  background: #F8F0E4; border-bottom: 1px solid var(--card-edge, #E7D6C4);
+  font: 700 28px/1 'Playfair Display', Georgia, serif; letter-spacing: 0; color: var(--color-umber, #8A3324);
+}
+.home-browse-row + .home-browse-head { border-top: 1px solid var(--card-edge, #E7D6C4); }
+
+/* letter rail: sticky inside the sheet, the whole 28px column is one drag target */
+.home-browse-rail {
+  position: sticky; top: 8px; align-self: start; height: var(--home-browse-rail-h, 520px); z-index: 2;
+  display: flex; flex-direction: column; justify-content: space-between; padding: 2px 0;
+  background: #FBF5EC; border-left: 1px solid var(--card-edge, #E7D6C4);
+  touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.home-browse-rail__key {
+  flex: 1 1 0; min-height: 0 !important; min-width: 0 !important; width: 100%; padding: 0; margin: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; transform: none;
+  font: 700 11.5px/1 var(--font-sans); color: var(--color-umber, #8A3324); touch-action: none; -webkit-tap-highlight-color: transparent;
+}
+.home-browse-rail[data-clip] { overflow: hidden; justify-content: flex-start; }
+.home-browse-rail[data-clip] .home-browse-rail__key { flex: 0 0 17px; }
+.home-browse-rail__key--on { background: var(--color-umber, #8A3324); color: #FFFFFF; }
+.home-browse-bubble {
+  position: absolute; right: 38px; width: 56px; height: 56px; display: grid; place-items: center; pointer-events: none;
+  background: #FFFFFF; border-radius: 6px; box-shadow: 0 0 0 1px var(--mb-edge), 0 6px 14px -4px rgba(36,16,4,.55);
+  font: 700 34px/1 'Playfair Display', Georgia, serif; color: var(--color-umber, #8A3324);
+}
+.home-browse-bubble[hidden] { display: none; }
+
 .dashboard-key-icon {
   flex: none; width: 26px; height: 26px; border-radius: 5px; display: grid; place-items: center; color: #FFFFFF;
   background: linear-gradient(to bottom, var(--plate-hi), var(--plate-lo));
