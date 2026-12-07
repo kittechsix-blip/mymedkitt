@@ -1562,9 +1562,7 @@ body::before {
   z-index: 50;
 }
 
-.consult-flow-header__back,
-.consult-flow-header__reset,
-.consult-flow-header__pin {
+.consult-flow-header__back {
   width: 36px;
   height: 36px;
   display: flex;
@@ -1629,8 +1627,6 @@ body::before {
    transparent ::after overlay extends the hit area beyond the visible icon. */
 .consult-flow-header__back,
 .consult-flow-header__exit,
-.consult-flow-header__reset,
-.consult-flow-header__pin,
 .consult-flow-header__share,
 .consult-flow-header__home {
   position: relative;
@@ -1638,8 +1634,6 @@ body::before {
 
 .consult-flow-header__back::after,
 .consult-flow-header__exit::after,
-.consult-flow-header__reset::after,
-.consult-flow-header__pin::after,
 .consult-flow-header__share::after,
 .consult-flow-header__home::after {
   content: "";
@@ -9832,7 +9826,7 @@ body:has(.drug-plate) .app-header { display: none; }
   color: #FFFFFF; text-shadow: none;
 }
 .consult-flow-header { gap: 8px; padding: 10px 12px 12px; }
-.consult-flow-header__back, .consult-flow-header__exit, .consult-flow-header__reset, .consult-flow-header__pin,
+.consult-flow-header__back, .consult-flow-header__exit,
 .consult-flow-header__share, .consult-flow-header__home,
 .specialty-view__back, .specialty-view__home {
   width: 44px; height: 44px; border-radius: 8px; flex-shrink: 0;
@@ -9840,7 +9834,7 @@ body:has(.drug-plate) .app-header { display: none; }
   box-shadow: inset 0 1px 0 rgba(255,233,210,.35), inset 0 -1px 0 rgba(30,8,3,.5), 0 1px 2px rgba(30,8,3,.3);
   color: #FFFFFF; transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
 }
-.consult-flow-header__back:active, .consult-flow-header__exit:active, .consult-flow-header__reset:active, .consult-flow-header__pin:active,
+.consult-flow-header__back:active, .consult-flow-header__exit:active,
 .consult-flow-header__share:active, .consult-flow-header__home:active,
 .specialty-view__back:active, .specialty-view__home:active {
   transform: translateY(1px) scale(.96); box-shadow: inset 0 1px 3px rgba(30,8,3,.5);
@@ -9854,16 +9848,6 @@ body:has(.drug-plate) .app-header { display: none; }
 
 /* ---------- consult plate: Search and Critical live on the plate (RSI e05), seven tools on one row on phones (RSI k07) ---------- */
 /* The search key is the app's own button, re-parented into the header (consult-flow.ts renderConsultSearch). */
-.consult-flow-header > .consult-search__toggle {
-  position: relative; flex-shrink: 0; width: 40px; height: 40px; border: 0; padding: 0; border-radius: 8px; cursor: pointer;
-  display: flex; align-items: center; justify-content: center;
-  background: rgba(255,233,210,.14); color: #FFFFFF;
-  box-shadow: inset 0 1px 0 rgba(255,233,210,.35), inset 0 -1px 0 rgba(30,8,3,.5), 0 1px 2px rgba(30,8,3,.3);
-  transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
-  -webkit-tap-highlight-color: transparent;
-}
-.consult-flow-header > .consult-search__toggle .plate-icon { width: 20px; height: 20px; }
-.consult-flow-header > .consult-search__toggle:active { transform: translateY(1px) scale(.96); box-shadow: inset 0 1px 3px rgba(30,8,3,.5); }
 /* Critical on the plate: same red (never retinted), centred between the key groups; Share and Home follow it.
    Its size and look are the tool-key rules below. */
 .consult-flow-header > .critical-actions-btn { margin: 0 auto; }
