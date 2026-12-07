@@ -815,7 +815,7 @@ function renderConsultSearch(container) {
     toggleBtn.type = 'button';
     toggleBtn.className = 'consult-search__toggle';
     toggleBtn.setAttribute('aria-pressed', String(searchOpen));
-    toggleBtn.appendChild(createIcon('search', 'plate-icon'));
+    toggleBtn.append(createIcon('search', 'plate-icon'), keyLabel('Search'));
     toggleBtn.setAttribute('aria-label', 'Search this consult');
     toggleBtn.addEventListener('click', () => {
         searchOpen = !searchOpen;
@@ -900,6 +900,8 @@ function renderConsultSearch(container) {
                 });
             },
         });
+        // Drawn warning triangle in place of the glyph (onc-drug-consult keeps its own)
+        criticalBtn.querySelector('.critical-actions-btn__icon')?.replaceChildren(createPlateIcon('warning'));
     }
     // The search key and Critical sit on the header plate, before the share key. No header or share key: keep the old bar.
     const header = container.querySelector('.consult-flow-header');
@@ -1064,6 +1066,14 @@ function renderResults(matches, resultsEl, container) {
         resultsEl.appendChild(more);
     }
 }
+/** Short visible name under a header key's icon. The button's aria-label stays its accessible name. */
+function keyLabel(text) {
+    const label = document.createElement('span');
+    label.className = 'consult-flow-header__key-label';
+    label.setAttribute('aria-hidden', 'true');
+    label.textContent = text;
+    return label;
+}
 /** Render specialty-colored header bar */
 function renderFlowHeader(container, categoryId) {
     const header = document.createElement('div');
@@ -1100,7 +1110,7 @@ function renderFlowHeader(container, categoryId) {
     const resetBtn = document.createElement('button');
     resetBtn.type = 'button';
     resetBtn.className = 'consult-flow-header__reset';
-    resetBtn.textContent = 'Start over';
+    resetBtn.append(createPlateIcon('reset'), keyLabel('Start over'));
     resetBtn.setAttribute('aria-label', 'Start over from the first card');
     resetBtn.disabled = !controller || (controller.getCardStack().length === 0 && controller.getCurrentNode()?.id === currentEntryNodeId);
     resetBtn.addEventListener('click', () => {
@@ -1128,10 +1138,13 @@ function renderFlowHeader(container, categoryId) {
     starPath.setAttribute('d', 'M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.7 1-5.9L3.5 9.7l5.9-.8L12 3.5z');
     star.appendChild(starPath);
     pinBtn.appendChild(star);
+    const pinLabel = keyLabel('Pin');
+    pinBtn.appendChild(pinLabel);
     const paintPin = () => {
         const on = isPinned(pinTreeId);
         pinBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
         pinBtn.setAttribute('aria-label', on ? 'Unpin consult' : 'Pin consult');
+        pinLabel.textContent = on ? 'Unpin' : 'Pin';
     };
     paintPin();
     pinBtn.addEventListener('click', () => {
@@ -1190,7 +1203,7 @@ function renderFlowHeader(container, categoryId) {
     // Share button
     const shareBtn = document.createElement('button');
     shareBtn.className = 'consult-flow-header__share';
-    shareBtn.appendChild(createPlateIcon('share'));
+    shareBtn.append(createPlateIcon('share'), keyLabel('Share'));
     shareBtn.setAttribute('aria-label', 'Share consult link');
     shareBtn.addEventListener('click', () => {
         const treeId = currentTreeId ?? '';
@@ -1208,15 +1221,20 @@ function renderFlowHeader(container, categoryId) {
         }
         else {
             navigator.clipboard.writeText(url).then(() => {
-                shareBtn.textContent = '\u2713';
-                setTimeout(() => { shareBtn.replaceChildren(createPlateIcon('share')); }, 1500);
+                const shareIcon = shareBtn.querySelector('svg');
+                const tick = document.createElement('span');
+                tick.className = 'plate-icon consult-flow-header__tick';
+                tick.setAttribute('aria-hidden', 'true');
+                tick.textContent = '\u2713';
+                shareIcon?.replaceWith(tick);
+                setTimeout(() => { tick.replaceWith(createPlateIcon('share')); }, 1500);
             }).catch(() => { });
         }
     });
     // Home button
     const homeBtn = document.createElement('button');
     homeBtn.className = 'consult-flow-header__home';
-    homeBtn.appendChild(createPlateIcon('home'));
+    homeBtn.append(createPlateIcon('home'), keyLabel('Home'));
     homeBtn.setAttribute('aria-label', 'Home');
     homeBtn.addEventListener('click', () => {
         removeContextualToolbar();

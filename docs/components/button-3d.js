@@ -26,13 +26,14 @@ export function getSpecialtyGradient(specialtyId) {
         return 'linear-gradient(to bottom, #6a6a6a 0%, #4a4a4a 40%, #3a3a3a 60%, #2a2a2a 100%)';
     return buildSpecialtyGradient(entry.card);
 }
-/** Line icons for the plate buttons (brand: no emoji icons). Stroke styling lives in CSS (.plate-icon). */
 const PLATE_ICON_PATHS = {
     share: [
         'M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.7 1.7',
         'M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.7-1.7',
     ],
     home: ['M3 11.5 12 4l9 7.5', 'M5.5 10v10h13V10', 'M10 20v-6h4v6'],
+    reset: ['M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5'],
+    warning: ['M12 4.2L2.8 19.8h18.4L12 4.2zM12 10v4.4M12 17v.1'],
 };
 export function createPlateIcon(kind) {
     const ns = 'http://www.w3.org/2000/svg';
