@@ -15405,7 +15405,12 @@ const MEASLES_VITAMIN_A_CALCULATOR = {
     subtitle: 'WHO Recommended Doses',
     description: 'Weight-based vitamin A dosing for measles. Reduces mortality and complication rates.',
     fields: [
-        { name: 'age', label: 'Age category', type: 'select', points: 0 },
+        { name: 'age', label: 'Age category', type: 'select', points: 0, selectOptions: [
+                { label: 'Select age', points: 0 },
+                { label: '<6 months', points: 1 },
+                { label: '6-11 months', points: 2 },
+                { label: '≥12 months', points: 3 },
+            ] },
     ],
     results: [],
     thresholdNote: 'Give 2 doses: one on day 1, one on day 2. Give to ALL children with severe measles.',
@@ -15413,11 +15418,26 @@ const MEASLES_VITAMIN_A_CALCULATOR = {
         'WHO. Vitamin A supplementation in measles. 2017.',
         'Huiming Y, et al. Vitamin A for treating measles in children. Cochrane Database Syst Rev. 2005.',
     ],
-    computeResult: () => {
+    computeResult: (values) => {
+        const age = values['age'] || 0;
+        const doses = {
+            1: ['50,000 IU', '<6 months'],
+            2: ['100,000 IU', '6-11 months'],
+            3: ['200,000 IU', '≥12 months'],
+        };
+        if (!doses[age]) {
+            return {
+                value: 'See Doses',
+                label: 'Vitamin A by Age',
+                description: 'VITAMIN A DOSING (oral, 2 doses - Day 1 and Day 2):\n\n• <6 months: 50,000 IU (2 doses)\n• 6-11 months: 100,000 IU (2 doses)\n• ≥12 months: 200,000 IU (2 doses)\n\nREDUCES:\n• Mortality by 50-80%\n• Pneumonia severity\n• Diarrheal complications\n• Corneal ulceration\n\nGive to ALL children with measles, especially severe cases, immunocompromised, or malnourished.',
+                colorVar: '--color-primary',
+            };
+        }
+        const [dose, band] = doses[age];
         return {
-            value: 'See Doses',
-            label: 'Vitamin A by Age',
-            description: 'VITAMIN A DOSING (oral, 2 doses - Day 1 and Day 2):\n\n• <6 months: 50,000 IU (2 doses)\n• 6-11 months: 100,000 IU (2 doses)\n• ≥12 months: 200,000 IU (2 doses)\n\nREDUCES:\n• Mortality by 50-80%\n• Pneumonia severity\n• Diarrheal complications\n• Corneal ulceration\n\nGive to ALL children with measles, especially severe cases, immunocompromised, or malnourished.',
+            value: dose,
+            label: `Vitamin A PO, ${band}`,
+            description: `**DOSE:** ${dose} by mouth once daily for 2 days (Day 1 and Day 2).\n\n**FULL TABLE:**\n• <6 months: 50,000 IU (2 doses)\n• 6-11 months: 100,000 IU (2 doses)\n• ≥12 months: 200,000 IU (2 doses)\n\n**REDUCES:** mortality by 50-80%, pneumonia severity, diarrheal complications, corneal ulceration.\n\nGive to ALL children with measles, especially severe cases, immunocompromised, or malnourished.`,
             colorVar: '--color-primary',
         };
     },
@@ -46337,6 +46357,10 @@ function scaleModelOf(calc) {
 export function scoreScaleModel(calculatorId) {
     const calc = CALCULATORS[calculatorId];
     return calc ? scaleModelOf(calc) : null;
+}
+/** Test hook: the registry definition for a calculator id. */
+export function calculatorDefinition(calculatorId) {
+    return CALCULATORS[calculatorId];
 }
 /** Test hook: registry keys that draw the scale. */
 export function scoreScaleIds() {
