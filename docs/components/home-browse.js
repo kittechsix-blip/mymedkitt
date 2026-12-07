@@ -306,7 +306,8 @@ export function mountHomeBrowse(dashboard, categoriesSection, isToolCategory) {
         const s = scrollerOf(old);
         const top = scrollTopOf(s);
         const act = document.activeElement;
-        const focus = act && old.contains(act) ? act.dataset.key ?? null : null;
+        // a row keeps its data-key; a rail letter keeps its data-letter (prefixed so the two never collide)
+        const focus = act && old.contains(act) ? (act.dataset.key ?? (act.dataset.letter ? `rail:${act.dataset.letter}` : null)) : null;
         let first = null;
         let off = 0;
         for (const r of old.querySelectorAll('.home-browse-row')) {
@@ -322,7 +323,11 @@ export function mountHomeBrowse(dashboard, categoriesSection, isToolCategory) {
     function restoreAnchor(a, now) {
         const rows = [...now.querySelectorAll('.home-browse-row')];
         const byKey = (k) => (k === null ? undefined : rows.find(r => r.dataset.key === k));
-        byKey(a.focus)?.focus({ preventScroll: true });
+        if (a.focus?.startsWith('rail:')) {
+            [...now.querySelectorAll('.home-browse-rail__key')].find(k => `rail:${k.dataset.letter}` === a.focus)?.focus({ preventScroll: true });
+        }
+        else
+            byKey(a.focus)?.focus({ preventScroll: true });
         const f = byKey(a.first);
         if (f)
             a.s.scrollTop += f.getBoundingClientRect().top - scrollTopOf(a.s) - a.off;
@@ -343,8 +348,10 @@ export function mountHomeBrowse(dashboard, categoriesSection, isToolCategory) {
             }
         }
         const anchor = keepPlace && sheet && next && sheet !== next && sheet.isConnected ? takeAnchor(sheet) : null;
-        if (sheet && sheet !== next)
+        if (sheet && sheet !== next) {
             sheet.remove();
+            dragging = false;
+        } // a removed rail never gets its pointerup
         sheet = next;
         if (!next)
             sig = '';

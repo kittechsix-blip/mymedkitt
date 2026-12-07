@@ -296,7 +296,8 @@ export function mountHomeBrowse(dashboard: HTMLElement, categoriesSection: HTMLE
     const s = scrollerOf(old);
     const top = scrollTopOf(s);
     const act = document.activeElement as HTMLElement | null;
-    const focus = act && old.contains(act) ? act.dataset.key ?? null : null;
+    // a row keeps its data-key; a rail letter keeps its data-letter (prefixed so the two never collide)
+    const focus = act && old.contains(act) ? (act.dataset.key ?? (act.dataset.letter ? `rail:${act.dataset.letter}` : null)) : null;
     let first: string | null = null;
     let off = 0;
     for (const r of old.querySelectorAll<HTMLElement>('.home-browse-row')) {
@@ -308,7 +309,9 @@ export function mountHomeBrowse(dashboard: HTMLElement, categoriesSection: HTMLE
   function restoreAnchor(a: { focus: string | null; first: string | null; off: number; s: HTMLElement }, now: HTMLElement): void {
     const rows = [...now.querySelectorAll<HTMLElement>('.home-browse-row')];
     const byKey = (k: string | null) => (k === null ? undefined : rows.find(r => r.dataset.key === k));
-    byKey(a.focus)?.focus({ preventScroll: true });
+    if (a.focus?.startsWith('rail:')) {
+      [...now.querySelectorAll<HTMLElement>('.home-browse-rail__key')].find(k => `rail:${k.dataset.letter}` === a.focus)?.focus({ preventScroll: true });
+    } else byKey(a.focus)?.focus({ preventScroll: true });
     const f = byKey(a.first);
     if (f) a.s.scrollTop += f.getBoundingClientRect().top - scrollTopOf(a.s) - a.off;
   }
@@ -325,7 +328,7 @@ export function mountHomeBrowse(dashboard: HTMLElement, categoriesSection: HTMLE
       }
     }
     const anchor = keepPlace && sheet && next && sheet !== next && sheet.isConnected ? takeAnchor(sheet) : null;
-    if (sheet && sheet !== next) sheet.remove();
+    if (sheet && sheet !== next) { sheet.remove(); dragging = false; } // a removed rail never gets its pointerup
     sheet = next;
     if (!next) sig = '';
     dashboard.dataset.browse = next ? mode : 'specialty';
