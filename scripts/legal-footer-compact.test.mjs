@@ -108,3 +108,27 @@ test('legal footer: compact on Home, above the rail on a consult, rail height pu
   assert.deepEqual(errors, []);
   await ctx.close();
 });
+
+for (const [w, minHit] of [[320, 44], [390, 44], [1280, 0]]) {
+  test(`Home at ${w}: no vertical scroll, link boxes inside the footer${minHit ? ', hit boxes >= 44px' : ''}`, async () => {
+    const { ctx, page, errors } = await open();
+    await page.setViewportSize({ width: w, height: 780 });
+    await page.evaluate(() => { location.hash = '#/'; });
+    await page.waitForTimeout(500);
+    const m = await page.evaluate(() => {
+      const f = document.querySelector('footer.legal-footer').getBoundingClientRect();
+      return {
+        sh: document.documentElement.scrollHeight, ih: innerHeight,
+        links: Array.from(document.querySelectorAll('footer.legal-footer a')).map(a => { const r = a.getBoundingClientRect(); return { h: r.height, inside: r.top >= f.top - 0.01 && r.bottom <= f.bottom + 0.01 }; }),
+      };
+    });
+    assert.ok(m.sh <= m.ih, `scrollHeight ${m.sh} <= innerHeight ${m.ih}`);
+    assert.equal(m.links.length, 2);
+    for (const l of m.links) {
+      assert.ok(l.inside, 'link box lies within the footer');
+      if (minHit) assert.ok(l.h >= minHit - 0.01, `link hit box ${l.h} >= ${minHit}`);
+    }
+    assert.deepEqual(errors, []);
+    await ctx.close();
+  });
+}

@@ -10651,7 +10651,10 @@ footer.legal-footer {
 footer.legal-footer p { display: inline; margin: 0; padding: 0; }
 footer.legal-footer a {
   white-space: nowrap;
-  padding: 16px 6px; margin: 0 -6px; /* 44px+ hit area; inline padding does not move the lines */
+}
+/* Phone widths: the links sit on the 3rd line, so the 44px hit area grows mostly upward and stays inside the footer. */
+@media (max-width: 480px) {
+  footer.legal-footer a { padding: 26px 6px 5px; margin: 0 -6px; }
 }
 body:has(> .contextual-toolbar) footer.legal-footer {
   padding-bottom: calc(var(--rail-h, 71px) + 8px);

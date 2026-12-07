@@ -135,8 +135,6 @@ export function renderContextualToolbar(
   // publish the rail height so the legal footer can sit fully above it
   const publishRailH = () => document.documentElement.style.setProperty('--rail-h', Math.round(toolbar.getBoundingClientRect().height) + 'px');
   publishRailH();
-  railObserver?.disconnect();
-  railObserver = null;
   if (typeof ResizeObserver !== 'undefined') { railObserver = new ResizeObserver(publishRailH); railObserver.observe(toolbar); }
   syncToolPageKey();
 }
