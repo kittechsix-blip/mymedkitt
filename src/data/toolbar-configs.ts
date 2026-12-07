@@ -67,6 +67,7 @@ export const TOOLBAR_OVERFLOW: ReadonlySet<string> = new Set<string>([
   'sedation-options',
   'dystonic-reaction',
   'lithium-toxicity',
+  'valproate-toxicity',
   'teg',
   'hyperemesis',
   'pprom',
@@ -1469,6 +1470,15 @@ export const TOOLBAR_CONFIGS: Record<string, ToolbarItem[]> = {
     { id: 'ccb-calcium', label: 'Calcium', icon: '💊', action: 'calculator', target: 'ccb-calcium' },
     { id: 'ccb-pressors', label: 'Pressors', icon: '📈', action: 'calculator', target: 'ccb-pressors' },
     { id: 'ccb-intralipid', label: 'Intralipid', icon: '🧴', action: 'calculator', target: 'ccb-intralipid' },
+  ],
+  'valproate-toxicity': [
+    { id: 'vpa-carnitine', label: 'L-Carnitine', icon: '💊', action: 'calculator', target: 'vpa-l-carnitine', pinned: true },
+    { id: 'vpa-extrip', label: 'EXTRIP', icon: '🩸', action: 'calculator', target: 'vpa-extrip', pinned: true },
+    { id: 'vpa-ammonia', label: 'Ammonia', icon: '🧪', action: 'jump', target: 'vpa-vhe', pinned: true },
+    { id: 'vpa-workup', label: 'Workup', icon: '📋', action: 'overlay', target: 'vpa-workup-tool', pinned: true },
+    { id: 'vpa-pitfalls', label: 'Pitfalls', icon: '⚠️', action: 'overlay', target: 'vpa-pitfalls' },
+    { id: 'vpa-decon', label: 'Decon', icon: '🧼', action: 'jump', target: 'vpa-decon' },
+    { id: 'vpa-dispo', label: 'Dispo', icon: '🏥', action: 'jump', target: 'vpa-disposition' },
   ],
   'isoniazid-toxicity': [
     { id: 'inh-seizures', label: 'Seizures', icon: '⚡', action: 'overlay', target: 'inh-seizures', pinned: true },

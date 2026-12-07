@@ -1024,6 +1024,10 @@ async function loadHardcodedFallback(treeId) {
             const m = await import('../data/trees/ccb-od.js');
             return { nodes: m.CCB_OD_NODES, entryNodeId: 'ccb-start', categoryId: 'toxicology', moduleLabels: m.CCB_OD_MODULE_LABELS, citations: m.CCB_OD_CITATIONS, criticalActions: m.CCB_OD_CRITICAL_ACTIONS };
         },
+        'valproate-toxicity': async () => {
+            const m = await import('../data/trees/valproate-toxicity.js');
+            return { nodes: m.VALPROATE_TOXICITY_NODES, entryNodeId: 'vpa-start', categoryId: 'toxicology', moduleLabels: m.VALPROATE_TOXICITY_MODULE_LABELS, citations: m.VALPROATE_TOXICITY_CITATIONS, criticalActions: m.VALPROATE_TOXICITY_CRITICAL_ACTIONS };
+        },
         'isoniazid-toxicity': async () => {
             const m = await import('../data/trees/isoniazid-toxicity.js');
             return { nodes: m.ISONIAZID_TOXICITY_NODES, entryNodeId: 'inh-start', categoryId: 'toxicology', moduleLabels: m.ISONIAZID_TOXICITY_MODULE_LABELS, citations: m.ISONIAZID_TOXICITY_CITATIONS, criticalActions: m.ISONIAZID_TOXICITY_CRITICAL_ACTIONS };

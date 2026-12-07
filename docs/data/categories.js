@@ -4070,6 +4070,15 @@ export const DEFAULT_CATEGORIES = [
                 entryNodeId: 'lith-start',
             },
             {
+                id: 'valproate-toxicity',
+                title: 'Valproate (Depakote) Toxicity',
+                subtitle: 'Recognition → Ammonia/Levels → Decontamination → L-Carnitine → EXTRIP Dialysis → Disposition',
+                categoryId: 'toxicology',
+                version: '1.0',
+                nodeCount: 19,
+                entryNodeId: 'vpa-start',
+            },
+            {
                 id: 'caustic-ingestion',
                 title: 'Caustic Ingestion',
                 subtitle: 'Assessment → Airway → Workup → Zargar Grading → Treatment → Disposition',

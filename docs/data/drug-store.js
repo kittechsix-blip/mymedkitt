@@ -9471,6 +9471,7 @@ const VALPROATE = {
     cautions: [
         'Thrombocytopenia — check platelets before and after administration',
         'Hyperammonemia — check ammonia if altered mental status persists after seizure cessation',
+        'Overdose or toxicity: see the [Valproate Toxicity consult](#/tree/valproate-toxicity)',
         'Hepatotoxicity — greatest risk in children <2 years on polytherapy',
         'Coagulopathy — may impair coagulation',
         'Teratogenic — avoid in women of childbearing age when possible',
