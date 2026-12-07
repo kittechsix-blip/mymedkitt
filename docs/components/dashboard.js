@@ -17,7 +17,7 @@ import { showDrugModal } from './drug-store.js';
 import { sinkTrack } from '../services/kittmd-analytics.js';
 import { rankBucket, resultBucket } from '../services/telemetry.js';
 import { getPins } from '../services/pins.js';
-import { buildShelves, parseRecents } from '../services/home-shelves.js';
+import { buildShelves, parseRecents, consultKeys, CONSULT_KEYS_SHOWN } from '../services/home-shelves.js';
 import { createRapidSearchKey } from './rapid-card.js';
 import { getRapidStrip, primeRapid, rapidShown } from '../services/rapid-service.js';
 import { getMostUsed } from '../services/consult-usage.js';
@@ -51,47 +51,63 @@ export function addRecentConsult(id, title, categoryId = 'emergency-medicine') {
         recents.length = MAX_RECENTS;
     localStorage.setItem(RECENTS_KEY, JSON.stringify(recents));
 }
-const SHELF_STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z';
-/** One key on a Home shelf: a real link to the consult, title, specialty / count plate, star when pinned. */
-function buildShelfKey(key) {
-    const a = document.createElement('a');
-    a.className = 'dashboard-shelf__key';
-    a.href = '#/tree/' + encodeURIComponent(key.id);
-    if (key.pinned)
-        a.dataset.pinned = '';
-    a.setAttribute('aria-label', key.title + (key.plate ? ', ' + key.plate : '') + (key.pinned ? ', pinned' : ''));
-    const title = document.createElement('span');
-    title.className = 'dashboard-shelf__title';
-    title.textContent = key.title;
-    const plate = document.createElement('span');
-    plate.className = 'dashboard-shelf__plate' + (key.plate ? '' : ' dashboard-shelf__plate--empty');
-    plate.textContent = key.plate || ' ';
-    a.append(title, plate);
-    if (key.pinned) {
-        const NS = 'http://www.w3.org/2000/svg';
-        const svg = document.createElementNS(NS, 'svg');
-        svg.setAttribute('viewBox', '0 0 24 24');
-        svg.setAttribute('class', 'dashboard-shelf__star');
-        svg.setAttribute('aria-hidden', 'true');
-        const path = document.createElementNS(NS, 'path');
-        path.setAttribute('d', SHELF_STAR);
-        svg.appendChild(path);
-        a.appendChild(svg);
-    }
-    return a;
-}
-function buildShelf(shelf) {
-    const sec = document.createElement('section');
-    sec.className = 'dashboard-shelf';
-    sec.dataset.shelf = shelf.kind;
-    const head = document.createElement('h2');
-    head.className = 'dashboard-shelf__head';
-    head.textContent = shelf.label;
-    const tray = document.createElement('div');
-    tray.className = 'dashboard-shelf__tray';
-    tray.append(...shelf.keys.map(buildShelfKey));
-    sec.append(head, tray);
-    return sec;
+const CONSULT_PIN = 'M9 4h6l-1 5 3 3v1.5h-4.5V20l-1 1-1-1v-6.5H6.5V12l3-3z';
+/** Show-all state for the Home consult keys: memory only, never stored. */
+let consultKeysExpanded = false;
+/** "Your consults": up to six raised paper keys in two columns, pinned first; "Show all N" expands in place. */
+function buildConsultKeys(keys) {
+    const block = document.createElement('section');
+    block.className = 'dashboard-consult-keys';
+    const render = () => {
+        block.textContent = '';
+        const head = document.createElement('div');
+        head.className = 'dashboard-consult-keys__head';
+        const label = document.createElement('h2');
+        label.className = 'dashboard-consult-keys__label';
+        label.textContent = 'Your consults';
+        head.append(label);
+        const grid = document.createElement('div');
+        grid.className = 'dashboard-consult-keys__grid';
+        for (const key of consultKeysExpanded ? keys : keys.slice(0, CONSULT_KEYS_SHOWN)) {
+            const a = document.createElement('a');
+            a.className = 'dashboard-consult-keys__key';
+            a.href = '#/tree/' + encodeURIComponent(key.id);
+            a.setAttribute('aria-label', key.title + (key.pinned ? ', pinned' : ''));
+            const title = document.createElement('span');
+            title.className = 'dashboard-consult-keys__title';
+            title.textContent = key.title;
+            a.append(title);
+            if (key.pinned) {
+                a.dataset.pinned = '';
+                const NS = 'http://www.w3.org/2000/svg';
+                const svg = document.createElementNS(NS, 'svg');
+                svg.setAttribute('viewBox', '0 0 24 24');
+                svg.setAttribute('class', 'dashboard-consult-keys__pin');
+                svg.setAttribute('aria-hidden', 'true');
+                const path = document.createElementNS(NS, 'path');
+                path.setAttribute('d', CONSULT_PIN);
+                svg.append(path);
+                a.append(svg);
+            }
+            grid.append(a);
+        }
+        if (keys.length > CONSULT_KEYS_SHOWN) {
+            const more = document.createElement('button');
+            more.type = 'button';
+            more.className = 'dashboard-consult-keys__more';
+            more.setAttribute('aria-expanded', String(consultKeysExpanded));
+            more.textContent = consultKeysExpanded ? 'Show fewer' : 'Show all ' + keys.length;
+            more.addEventListener('click', () => {
+                consultKeysExpanded = !consultKeysExpanded;
+                render();
+                block.querySelector('.dashboard-consult-keys__more')?.focus();
+            });
+            head.append(more);
+        }
+        block.append(head, grid);
+    };
+    render();
+    return block;
 }
 // ===================================================================
 // Open consults (several kept at once; see services/open-consults.ts)
@@ -925,14 +941,11 @@ export function renderDashboard(container) {
         }
     };
     document.addEventListener('click', dashboardOutsideClick);
-    // ---- Recent / Most used shelves ----
-    const categoryList = getAllCategories();
-    const shelves = buildShelves(getRecents(), getPins(), getMostUsed(), id => categoryList.find(c => c.id === id)?.name ?? '');
-    if (shelves.length > 0) {
-        const wrap = document.createElement('div');
-        wrap.className = 'dashboard-shelves';
-        wrap.append(...shelves.map(buildShelf));
-        dashboard.appendChild(wrap);
+    // ---- Your consults (Recent + Most used / Pinned as one block of keys) ----
+    const shelves = buildShelves(getRecents(), getPins(), getMostUsed());
+    const consultKeyList = consultKeys(shelves);
+    if (consultKeyList.length > 0) {
+        dashboard.appendChild(buildConsultKeys(consultKeyList));
     }
     // ---- Categories ----
     const categoriesSection = document.createElement('div');

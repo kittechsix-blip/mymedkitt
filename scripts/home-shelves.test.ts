@@ -2,15 +2,14 @@
 // Run: node --test scripts/home-shelves.test.ts
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildShelves, parseRecents } from '../docs/services/home-shelves.js';
+import { buildShelves, parseRecents, consultKeys, CONSULT_KEYS_SHOWN } from '../docs/services/home-shelves.js';
 
-const spec = (id: string) => ({ cardio: 'Cardiology', neuro: 'Neurology' } as Record<string, string>)[id] ?? '';
 const rec = (id: string, categoryId = 'cardio') => ({ id, title: id.toUpperCase(), categoryId });
 const used = (id: string, n: number) => ({ id, title: id.toUpperCase(), categoryId: 'neuro', n });
 
 test('garbage or empty storage gives no shelves', () => {
   for (const raw of [null, undefined, 'x', 42, {}, [], [null, 1, { id: 3, title: 'a' }, { id: 'a' }]]) {
-    assert.deepEqual(buildShelves(parseRecents(raw), [], [], spec), []);
+    assert.deepEqual(buildShelves(parseRecents(raw), [], []), []);
   }
 });
 
@@ -22,32 +21,57 @@ test('parseRecents keeps valid entries, newest first, max 6', () => {
 });
 
 test('recents show even if also pinned or most used', () => {
-  const shelves = buildShelves([rec('a'), rec('b')], [{ id: 'a', title: 'A' }], [used('b', 5)], spec);
-  assert.equal(shelves[0].kind, 'recent');
+  const shelves = buildShelves([rec('a'), rec('b')], [{ id: 'a', title: 'A' }], [used('b', 5)]);
   assert.deepEqual(shelves[0].keys.map(k => k.id), ['a', 'b']);
   assert.equal(shelves[0].keys[0].pinned, true);
   assert.equal(shelves[0].keys[1].pinned, false);
 });
 
-test('most used keeps order with opens plates', () => {
-  const [s] = buildShelves([], [], [used('x', 18), used('y', 1)], spec);
-  assert.equal(s.label, 'Most used');
-  assert.deepEqual(s.keys.map(k => [k.id, k.plate]), [['x', '18 opens'], ['y', '1 open']]);
+test('most used keeps rank order', () => {
+  const [s] = buildShelves([], [], [used('x', 18), used('y', 1)]);
+  assert.deepEqual(s.keys.map(k => k.id), ['x', 'y']);
 });
 
-test('pinned-not-ranked are appended starred with empty plate', () => {
-  const [s] = buildShelves([], [{ id: 'x', title: 'X' }, { id: 'p', title: 'P' }], [used('x', 4)], spec);
-  assert.deepEqual(s.keys.map(k => [k.id, k.pinned, k.plate]), [['x', true, '4 opens'], ['p', true, '']]);
+test('pinned-not-ranked are appended pinned', () => {
+  const [s] = buildShelves([], [{ id: 'x', title: 'X' }, { id: 'p', title: 'P' }], [used('x', 4)]);
+  assert.deepEqual(s.keys.map(k => [k.id, k.pinned]), [['x', true], ['p', true]]);
 });
 
-test('no ranked list but pins gives a Pinned shelf', () => {
-  const shelves = buildShelves([], [{ id: 'p', title: 'P' }], [], spec);
+test('pins with no ranked list still give one shelf', () => {
+  const shelves = buildShelves([], [{ id: 'p', title: 'P' }], []);
   assert.equal(shelves.length, 1);
-  assert.equal(shelves[0].label, 'Pinned');
-  assert.equal(shelves[0].kind, 'used');
+  assert.deepEqual(consultKeys(shelves), [{ id: 'p', title: 'P', pinned: true }]);
 });
 
-test('recent plate is the specialty name; unknown gives empty', () => {
-  const [s] = buildShelves([rec('a', 'cardio'), rec('b', 'nope')], [], [], spec);
-  assert.deepEqual(s.keys.map(k => k.plate), ['Cardiology', '']);
+test('consultKeys skips entries with an empty title', () => {
+  const keys = consultKeys(buildShelves([{ id: 'a', title: '' }, rec('b')], [], []));
+  assert.deepEqual(keys.map(k => k.id), ['b']);
+});
+
+test('consultKeys: empty shelves give no keys; shown count is 6', () => {
+  assert.deepEqual(consultKeys([]), []);
+  assert.equal(CONSULT_KEYS_SHOWN, 6);
+});
+
+test('consultKeys: folds duplicates by id (pinned if any copy is) and puts pinned first, stable', () => {
+  const shelves = buildShelves(
+    [rec('a'), rec('b'), rec('c'), rec('d')],
+    [{ id: 'd', title: 'D' }, { id: 'z', title: 'Z' }],
+    [used('b', 9), used('e', 4), used('d', 3)],
+  );
+  const keys = consultKeys(shelves);
+  assert.deepEqual(keys.map(k => k.id), ['d', 'z', 'a', 'b', 'c', 'e']);
+  assert.deepEqual(keys.map(k => k.pinned), [true, true, false, false, false, false]);
+  assert.equal(new Set(keys.map(k => k.id)).size, keys.length);
+  assert.deepEqual(Object.keys(keys[0]).sort(), ['id', 'pinned', 'title']);
+});
+
+test('consultKeys: every title blank or whitespace gives no keys (Home shows no empty block)', () => {
+  const keys = consultKeys(buildShelves([{ id: 'a', title: '' }, { id: 'b', title: '   ' }], [{ id: 'c', title: ' ' }], [{ id: 'd', title: '', categoryId: 'x', n: 2 }]));
+  assert.deepEqual(keys, []);
+});
+
+test('consultKeys: a non-string title (corrupt storage) is skipped, not thrown on', () => {
+  const keys = consultKeys(buildShelves([], [], [{ id: 'a', n: 3 } as any, { id: 'b', title: 42, n: 3 } as any, { id: 'c', title: 'C', n: 3 }]));
+  assert.deepEqual(keys, [{ id: 'c', title: 'C', pinned: false }]);
 });

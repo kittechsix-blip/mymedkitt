@@ -6596,57 +6596,36 @@ body.critical-actions-open {
   .dashboard-open-consults .open-consult-row, .dashboard-open-consults .open-consult-close { transition: none; }
 }
 
-/* Home shelves: Recent and Most used as two milled-umber shelves of raised paper keys. Umber + neutrals only. */
-
-.dashboard-shelves { display: flex; flex-direction: column; gap: 10px; margin: 0 0 12px; }
-
-/* the shelf: a milled frame, a pale head band, a paper tray that scrolls sideways */
-.dashboard-shelf {
-  --b: 4px; overflow: hidden; background: #FBF5EC;
-  border-style: solid; border-width: var(--b); border-color: var(--mb-top) var(--mb-right) var(--mb-bottom) var(--mb-left);
-  border-radius: 4px;
-  box-shadow: 0 0 0 1px var(--mb-edge), inset 0 0 0 1px rgba(255,226,198,.6), 0 8px 14px -9px rgba(36,16,4,.55), 0 2px 4px rgba(36,16,4,.14);
+/* Home: "Your consults", up to six raised paper keys in two columns. Umber + neutrals only. */
+.dashboard-consult-keys { margin: 0 0 14px; }
+.dashboard-consult-keys__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 30px; margin: 0 2px 4px; }
+.dashboard-consult-keys__label { margin: 0; font: 600 15px/1.2 var(--font-sans); letter-spacing: 0; text-transform: none; color: #141414; }
+.dashboard-consult-keys__more {
+  min-height: 44px; margin: -7px -6px -7px 0; padding: 0 8px; background: none; border: 0; cursor: pointer;
+  font: 600 13px/1.2 var(--font-sans); color: var(--color-umber); text-decoration: underline; text-underline-offset: 3px;
+  -webkit-tap-highlight-color: transparent;
 }
-.dashboard-shelf__head {
-  margin: 0; padding: 4px 12px 3px; min-height: 26px; box-sizing: border-box; display: flex; align-items: center;
-  background: #F1E4D3; border-bottom: 1px solid #D5BFA5;
-  font: 600 13px/1.2 var(--font-sans); letter-spacing: 0; text-transform: none; color: #141414;
-}
-.dashboard-shelf__tray {
-  display: flex; gap: 8px; overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;
-  scroll-snap-type: x proximity; scrollbar-width: none; padding: 8px 8px 9px;
-}
-.dashboard-shelf__tray::-webkit-scrollbar { display: none; }
-
-/* the key: raised paper, whole title (two lines), one umber plate underneath */
-.dashboard-shelf__key {
-  position: relative; flex: 0 0 128px; width: 128px; min-width: 0; min-height: 66px; box-sizing: border-box; scroll-snap-align: start;
-  display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 4px;
-  padding: 6px 8px 7px; text-decoration: none; color: #141414; -webkit-tap-highlight-color: transparent;
+.dashboard-consult-keys__more:focus-visible { outline: 3px solid var(--color-umber); outline-offset: 1px; border-radius: 4px; }
+.dashboard-consult-keys__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.dashboard-consult-keys__key {
+  position: relative; display: flex; align-items: center; min-width: 0; min-height: 50px; box-sizing: border-box;
+  padding: 6px 10px; text-decoration: none; color: #141414; -webkit-tap-highlight-color: transparent;
   background: linear-gradient(to bottom, #FFFFFF 0%, #FBF5EC 100%);
-  border: 1px solid #D5BFA5; border-bottom-color: #A98B6D; border-radius: 6px;
+  border: 1px solid #D5BFA5; border-bottom-color: #A98B6D; border-radius: 7px;
   box-shadow: inset 0 1px 0 #FFFFFF, 0 1px 0 rgba(255,255,255,.55), 0 3px 4px -2px rgba(36,16,4,.4);
   transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
+  animation: dashboard-consult-keys-in 220ms var(--ease-out) both;
 }
-.dashboard-shelf__key:active {
+.dashboard-consult-keys__key:active {
   transform: translateY(1px) scale(.985); background: linear-gradient(to bottom, #F3E8DA, #FBF5EC);
   box-shadow: inset 0 2px 4px rgba(36,16,4,.28), 0 1px 1px rgba(36,16,4,.2);
 }
-.dashboard-shelf__key:focus-visible { outline: 3px solid var(--color-umber); outline-offset: 2px; }
-.dashboard-shelf__title {
-  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; max-width: 100%;
-  font: 600 13px/1.2 var(--font-sans); letter-spacing: 0; overflow-wrap: break-word;
-}
-.dashboard-shelf__key[data-pinned] .dashboard-shelf__title { padding-right: 16px; }
-.dashboard-shelf__plate {
-  align-self: flex-start; max-width: 100%; box-sizing: border-box; padding: 2px 7px 3px; border-radius: 3px;
-  background: var(--color-umber); color: #FFFFFF; text-shadow: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  font: 600 11px/1.15 var(--font-sans); letter-spacing: 0; font-variant-numeric: tabular-nums;
-  box-shadow: inset 0 1px 0 rgba(255,226,198,.35), 0 1px 0 rgba(255,255,255,.6);
-}
-.dashboard-shelf__star { position: absolute; top: 6px; right: 6px; width: 14px; height: 14px; fill: var(--color-umber); }
-.dashboard-shelf__plate--empty { visibility: hidden; }
-@media (prefers-reduced-motion: reduce) { .dashboard-shelf__key { transition: none; } }
+.dashboard-consult-keys__key:focus-visible { outline: 3px solid var(--color-umber); outline-offset: 2px; }
+.dashboard-consult-keys__title { font: 600 14px/1.2 var(--font-sans); letter-spacing: 0; overflow-wrap: normal; word-break: normal; hyphens: none; min-width: 0; }
+.dashboard-consult-keys__key[data-pinned] .dashboard-consult-keys__title { padding-right: 16px; }
+.dashboard-consult-keys__pin { position: absolute; top: 5px; right: 5px; width: 15px; height: 15px; fill: var(--color-umber); transform: rotate(35deg); }
+@keyframes dashboard-consult-keys-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .dashboard-consult-keys__key { animation: none; transition: none; } }
 /* Category Cards V2 — Glass Morphism */
 .dashboard-categories {
   display: flex;
