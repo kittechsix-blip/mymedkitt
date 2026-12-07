@@ -7,9 +7,12 @@
 //  - Case route (/tree, /calculator, /info, /reference, open modal) -> show an
 //    "Update ready - Refresh" chip and reload at the next safe moment: the route leaves the
 //    case, or the app comes back after 3+ minutes in the background.
+//  - Fresh launch: a signal within 20 s of page load, before any touch or key, reloads on any
+//    route (an iOS PWA reopens on the last calculator, which would otherwise hold the update forever).
 //  - A suppressed reload always leaves the chip up, so no tab is stranded on old code.
 
 import { showToast } from '../components/toast.js';
+import { shouldReloadOnSignal } from './update-decision.js';
 
 const RELOAD_GUARD_KEY = 'medkitt-update-reload-ts';
 const RELOAD_GUARD_MS = 30_000;
@@ -20,6 +23,10 @@ const OPEN_MODAL = '.modal-overlay, .infographic-overlay, .decision-map-overlay,
 
 let hadController = false;
 let updatePending = false;
+
+/** True once the user has touched or typed since load (fresh-launch window closes). */
+let interacted = false;
+function markInteracted(): void { interacted = true; }
 
 function currentRoute(): string {
   return window.location.hash.slice(1).split('?')[0] || '/';
@@ -91,6 +98,7 @@ function onRuntimeError(message: unknown): void {
 function onUpdateSignal(): void {
   if (updatePending) return; // dedupe: controllerchange + sw-activated both arrive
   updatePending = true;
+  if (shouldReloadOnSignal({ msSinceLoad: performance.now(), interacted, caseContext: isCaseContext() }) && reloadGuarded(false)) return;
   window.addEventListener('hashchange', evaluate);
   document.addEventListener('visibilitychange', onVisibility);
   window.addEventListener('error', (ev) => onRuntimeError(ev.message));
@@ -99,8 +107,26 @@ function onUpdateSignal(): void {
   evaluate();
 }
 
+const RESUME_CHECK_MS = 60_000;
+let lastUpdateCheck = 0;
+
+/** Ask the browser to re-fetch sw.js (at most once a minute) so a resumed iOS PWA finds a new deploy. */
+function checkForUpdate(): void {
+  const now = Date.now();
+  if (now - lastUpdateCheck < RESUME_CHECK_MS) return;
+  lastUpdateCheck = now;
+  navigator.serviceWorker.getRegistration().then((reg) => reg?.update()).catch(() => { /* offline: next resume retries */ });
+}
+
 export function initAppUpdates(): void {
   if (!('serviceWorker' in navigator)) return;
+  for (const ev of ['pointerdown', 'keydown', 'input']) {
+    window.addEventListener(ev, markInteracted, { capture: true, passive: true, once: true });
+  }
+  checkForUpdate();
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') checkForUpdate();
+  });
   hadController = navigator.serviceWorker.controller !== null;
 
   navigator.serviceWorker.addEventListener('controllerchange', () => {

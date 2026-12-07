@@ -7,8 +7,11 @@
 //  - Case route (/tree, /calculator, /info, /reference, open modal) -> show an
 //    "Update ready - Refresh" chip and reload at the next safe moment: the route leaves the
 //    case, or the app comes back after 3+ minutes in the background.
+//  - Fresh launch: a signal within 20 s of page load, before any touch or key, reloads on any
+//    route (an iOS PWA reopens on the last calculator, which would otherwise hold the update forever).
 //  - A suppressed reload always leaves the chip up, so no tab is stranded on old code.
 import { showToast } from '../components/toast.js';
+import { shouldReloadOnSignal } from './update-decision.js';
 const RELOAD_GUARD_KEY = 'medkitt-update-reload-ts';
 const RELOAD_GUARD_MS = 30000;
 /** Routes where the user is working a case. Everything else is safe to reload on. */
@@ -16,6 +19,9 @@ const CASE_ROUTE = /^\/(tree|consult|node|share|calculator|info|reference)(\/|$)
 const OPEN_MODAL = '.modal-overlay, .infographic-overlay, .decision-map-overlay, .asked-sheet-overlay, .toolbar-tools-overlay, .image-lightbox-overlay, [role="dialog"]';
 let hadController = false;
 let updatePending = false;
+/** True once the user has touched or typed since load (fresh-launch window closes). */
+let interacted = false;
+function markInteracted() { interacted = true; }
 function currentRoute() {
     return window.location.hash.slice(1).split('?')[0] || '/';
 }
@@ -88,6 +94,8 @@ function onUpdateSignal() {
     if (updatePending)
         return; // dedupe: controllerchange + sw-activated both arrive
     updatePending = true;
+    if (shouldReloadOnSignal({ msSinceLoad: performance.now(), interacted, caseContext: isCaseContext() }) && reloadGuarded(false))
+        return;
     window.addEventListener('hashchange', evaluate);
     document.addEventListener('visibilitychange', onVisibility);
     window.addEventListener('error', (ev) => onRuntimeError(ev.message));
@@ -98,9 +106,27 @@ function onUpdateSignal() {
     }
     evaluate();
 }
+const RESUME_CHECK_MS = 60000;
+let lastUpdateCheck = 0;
+/** Ask the browser to re-fetch sw.js (at most once a minute) so a resumed iOS PWA finds a new deploy. */
+function checkForUpdate() {
+    const now = Date.now();
+    if (now - lastUpdateCheck < RESUME_CHECK_MS)
+        return;
+    lastUpdateCheck = now;
+    navigator.serviceWorker.getRegistration().then((reg) => reg?.update()).catch(() => { });
+}
 export function initAppUpdates() {
     if (!('serviceWorker' in navigator))
         return;
+    for (const ev of ['pointerdown', 'keydown', 'input']) {
+        window.addEventListener(ev, markInteracted, { capture: true, passive: true, once: true });
+    }
+    checkForUpdate();
+    document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible')
+            checkForUpdate();
+    });
     hadController = navigator.serviceWorker.controller !== null;
     navigator.serviceWorker.addEventListener('controllerchange', () => {
         // First install: the SW claims a page that had no controller. Nothing to update.
