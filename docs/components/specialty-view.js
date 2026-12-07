@@ -5,6 +5,10 @@ import { isSharedMode, getSharedTreeIds } from '../services/shared-mode.js';
 import { create3DButton, createPlateIcon } from './button-3d.js';
 import { drawListRoute } from './list-route.js';
 import { router } from '../services/router.js';
+import { railLetters } from './specialty-rail-letters.js';
+// Aborts the previous render's rail listeners (scroll/resize/input) before a new render.
+let railAbort = null;
+let dragging = false;
 const PINNED_TREE_ORDER = {
     psychiatry: [
         'psych-triage',
@@ -19,6 +23,11 @@ const PINNED_TREE_ORDER = {
 };
 /** Render the specialty view into the given container */
 export function renderSpecialtyView(container, categoryId) {
+    if (railAbort) {
+        railAbort.abort();
+        railAbort = null;
+    }
+    dragging = false;
     container.innerHTML = '';
     // Alias: old 'rheumatology' category merged into 'nephro-rheum-endo' (2026-05-16)
     if (categoryId === 'rheumatology') {
@@ -36,20 +45,35 @@ export function renderSpecialtyView(container, categoryId) {
     const header = document.createElement('div');
     header.className = 'specialty-view__header';
     const backBtn = document.createElement('button');
-    backBtn.className = 'specialty-view__back';
-    backBtn.textContent = '\u2190';
+    backBtn.className = 'specialty-view__back specialty-view__key';
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    const arrow = document.createElementNS(SVG_NS, 'svg');
+    arrow.setAttribute('viewBox', '0 0 24 24');
+    arrow.setAttribute('aria-hidden', 'true');
+    const arrowPath = document.createElementNS(SVG_NS, 'path');
+    arrowPath.setAttribute('d', 'M19 12H5M11 6l-6 6 6 6');
+    arrow.appendChild(arrowPath);
+    const backWord = document.createElement('span');
+    backWord.textContent = 'Back';
+    backBtn.append(arrow, backWord);
     backBtn.setAttribute('aria-label', 'Back to dashboard');
     backBtn.addEventListener('click', () => router.navigate('/'));
     const title = document.createElement('div');
     title.className = 'specialty-view__title';
     title.textContent = category.name;
     const homeBtn = document.createElement('button');
-    homeBtn.className = 'specialty-view__home';
+    homeBtn.className = 'specialty-view__home specialty-view__key';
     homeBtn.appendChild(createPlateIcon('home'));
+    const homeWord = document.createElement('span');
+    homeWord.textContent = 'Home';
+    homeBtn.appendChild(homeWord);
     homeBtn.setAttribute('aria-label', 'Home');
     homeBtn.addEventListener('click', () => router.navigate('/'));
     header.appendChild(backBtn);
     header.appendChild(title);
+    const countEl = document.createElement('div');
+    countEl.className = 'specialty-view__count';
+    header.appendChild(countEl);
     header.appendChild(homeBtn);
     wrapper.appendChild(header);
     // Filter shared mode
@@ -77,7 +101,9 @@ export function renderSpecialtyView(container, categoryId) {
         }
         return a.title.localeCompare(b.title);
     });
+    countEl.textContent = `${sorted.length} consult${sorted.length !== 1 ? 's' : ''}`;
     // Search filter (3+ consults)
+    let searchInputEl = null;
     if (sorted.length >= 3) {
         const searchWrap = document.createElement('div');
         searchWrap.className = 'specialty-view__search';
@@ -102,8 +128,9 @@ export function renderSpecialtyView(container, categoryId) {
                 btn.style.order = matches ? String(i) : '';
             });
         });
+        searchInputEl = searchInput;
         searchWrap.appendChild(searchInput);
-        wrapper.appendChild(searchWrap);
+        header.appendChild(searchWrap);
     }
     // Consult list
     const list = document.createElement('div');
@@ -131,6 +158,163 @@ export function renderSpecialtyView(container, categoryId) {
     }
     wrapper.appendChild(list);
     container.appendChild(wrapper);
+    fitTitle(title);
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => { if (title.isConnected)
+            fitTitle(title); });
+    }
+    const heads = railLetters(sorted.map(t => t.title));
+    if (heads && heads.size > 1) {
+        const rows = Array.from(list.querySelectorAll(':scope > .btn-3d'));
+        buildRail(list, rows, heads, searchInputEl);
+    }
+}
+/** Fit the title on one line: 28px down to 16px, then let it wrap. */
+function fitTitle(title) {
+    title.style.fontSize = '';
+    let px = 28;
+    while (title.scrollWidth > title.clientWidth + 1 && px > 16) {
+        px -= 1;
+        title.style.fontSize = `${px}px`;
+    }
+    if (title.scrollWidth > title.clientWidth + 1) {
+        title.style.whiteSpace = 'normal';
+        title.style.overflowWrap = 'anywhere';
+    }
+}
+function scrollerOf(el) {
+    let s = el.parentElement;
+    while (s && !(s.scrollHeight > s.clientHeight + 2 && /(auto|scroll)/.test(getComputedStyle(s).overflowY)))
+        s = s.parentElement;
+    return s || document.scrollingElement;
+}
+function jump(row) {
+    const s = scrollerOf(row);
+    const base = s === document.scrollingElement ? 0 : s.getBoundingClientRect().top;
+    s.scrollTo({ top: s.scrollTop + row.getBoundingClientRect().top - base - 8, behavior: 'instant' });
+}
+function sizeRail(wrap) {
+    const rail = wrap.firstElementChild;
+    if (!rail)
+        return;
+    const s = scrollerOf(wrap);
+    const sc = s === document.scrollingElement
+        ? { top: 0, bottom: window.innerHeight, height: window.innerHeight }
+        : s.getBoundingClientRect();
+    const top = Math.max(wrap.getBoundingClientRect().top, sc.top + 8);
+    const visible = sc.bottom - top - 8;
+    const n = rail.querySelectorAll('.specialty-rail__key').length;
+    const clip = visible < n * 17;
+    const h = clip ? Math.max(5, Math.floor(visible / 17)) * 17 + 4 : Math.round(Math.min(sc.height - 16, visible));
+    rail.toggleAttribute('data-clip', clip);
+    wrap.style.setProperty('--specialty-rail-h', `${h}px`);
+}
+function buildRail(list, rows, heads, input) {
+    const abort = new AbortController();
+    railAbort = abort;
+    const { signal } = abort;
+    const wrap = document.createElement('div');
+    wrap.className = 'specialty-rail__wrap';
+    const rail = document.createElement('div');
+    rail.className = 'specialty-rail';
+    rail.setAttribute('role', 'group');
+    rail.setAttribute('aria-label', 'Index');
+    const bubble = document.createElement('div');
+    bubble.className = 'specialty-rail__bubble';
+    bubble.hidden = true;
+    bubble.setAttribute('aria-hidden', 'true');
+    const letters = [...heads.keys()];
+    const keys = letters.map(L => {
+        const k = document.createElement('button');
+        k.type = 'button';
+        k.className = 'specialty-rail__key';
+        k.textContent = L;
+        k.dataset.letter = L;
+        k.setAttribute('aria-label', `Jump to ${L}`);
+        return k;
+    });
+    rail.append(...keys);
+    wrap.append(rail, bubble);
+    const rowFor = (L) => rows[heads.get(L)];
+    let last = null;
+    let down = false;
+    const at = (y) => {
+        const r = rail.getBoundingClientRect();
+        const kh = keys[0].getBoundingClientRect().height || 17;
+        const i = Math.max(0, Math.min(letters.length - 1, Math.floor((y - r.top - 2) / kh)));
+        return { L: letters[i], i };
+    };
+    const go = (y) => {
+        const { L, i } = at(y);
+        if (L === last)
+            return;
+        last = L;
+        keys.forEach((k, n) => k.classList.toggle('specialty-rail__key--on', n === i));
+        jump(rowFor(L));
+        bubble.textContent = L;
+        bubble.hidden = false;
+        bubble.style.top = `${Math.max(0, y - wrap.getBoundingClientRect().top - 33)}px`;
+    };
+    const end = () => {
+        down = false;
+        dragging = false;
+        last = null;
+        bubble.hidden = true;
+        keys.forEach(k => k.classList.remove('specialty-rail__key--on'));
+        requestAnimationFrame(() => { if (wrap.isConnected)
+            sizeRail(wrap); });
+    };
+    rail.addEventListener('pointerdown', (e) => {
+        down = true;
+        dragging = true;
+        try {
+            rail.setPointerCapture(e.pointerId);
+        }
+        catch { /* ok */ }
+        go(e.clientY);
+        e.preventDefault();
+    }, { signal });
+    rail.addEventListener('pointermove', (e) => { if (down) {
+        go(e.clientY);
+        e.preventDefault();
+    } }, { signal });
+    rail.addEventListener('pointerup', end, { signal });
+    rail.addEventListener('pointercancel', end, { signal });
+    rail.addEventListener('click', (e) => {
+        const k = e.target.closest?.('.specialty-rail__key');
+        if (k && e.detail === 0)
+            jump(rowFor(k.dataset.letter));
+    }, { signal });
+    list.setAttribute('data-rail', '');
+    list.appendChild(wrap);
+    const s = scrollerOf(wrap);
+    let scrolling = false;
+    const onScroll = () => {
+        if (!wrap.isConnected) {
+            abort.abort();
+            return;
+        }
+        if (scrolling || dragging)
+            return;
+        scrolling = true;
+        requestAnimationFrame(() => { scrolling = false; if (wrap.isConnected)
+            sizeRail(wrap); });
+    };
+    (s === document.scrollingElement ? window : s).addEventListener('scroll', onScroll, { passive: true, signal });
+    window.addEventListener('resize', onScroll, { signal });
+    if (input) {
+        const sync = () => {
+            const on = input.value.trim() === '';
+            wrap.hidden = !on;
+            list.toggleAttribute('data-rail', on);
+            if (on)
+                requestAnimationFrame(() => { if (wrap.isConnected)
+                    sizeRail(wrap); });
+        };
+        input.addEventListener('input', sync, { signal });
+        input.addEventListener('search', sync, { signal });
+    }
+    sizeRail(wrap);
 }
 function renderEmptyState(container) {
     const empty = document.createElement('div');

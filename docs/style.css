@@ -1447,53 +1447,39 @@ body::before {
 }
 
 .specialty-view__header {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto auto auto;
+  column-gap: 10px;
+  row-gap: 0;
   align-items: center;
-  gap: 12px;
-  padding: 12px 12px 16px;
+  padding: 20px 12px 10px;
   color: #FFFFFF;
   text-shadow: 0 1px 2px rgba(0,0,0,0.3);
 }
 
-.specialty-view__back {
-  width: 36px;
-  height: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: none;
-  background: rgba(255,255,255,0.15);
-  border-radius: 50%;
-  cursor: pointer;
-  color: #FFFFFF;
-  font-size: 18px;
-  -webkit-tap-highlight-color: transparent;
-}
+.specialty-view__back { grid-column: 1; }
 
 .specialty-view__title {
-  flex: 1;
-  font-size: 18px;
-  font-weight: 600;
+  grid-column: 2; grid-row: 1; align-self: end; min-width: 0;
+  font: 400 28px/1.1 'Playfair Display', Georgia, serif; letter-spacing: 0;
+  color: var(--plate-cream, #FFE9D2); text-shadow: none;
+  white-space: nowrap; overflow: hidden; text-overflow: clip; padding-bottom: 1px;
 }
 
-.specialty-view__home {
-  width: 36px;
-  height: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: none;
-  background: rgba(255,255,255,0.15);
-  border-radius: 50%;
-  cursor: pointer;
-  color: #FFFFFF;
-  font-size: 16px;
-  -webkit-tap-highlight-color: transparent;
+.specialty-view__count {
+  grid-column: 2; grid-row: 2; align-self: start; padding-top: 2px;
+  font: 500 12.5px/1.2 'IBM Plex Mono', var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: 0;
+  color: rgba(255,233,210,.78);
 }
+
+.specialty-view__home { grid-column: 3; margin: 0; }
 
 .specialty-view__search {
   padding: 16px 16px 4px;
 }
+
+.specialty-view__header > .specialty-view__search { grid-column: 1 / -1; grid-row: 3; padding: 0; margin-top: 10px; }
 
 .specialty-view__search input {
   width: 100%;
@@ -1519,6 +1505,7 @@ body::before {
   flex-direction: column;
   gap: 14px;
 }
+.specialty-view__list[data-rail] { position: relative; padding-right: 38px; }
 .specialty-view__list > .btn-3d { grid-template-columns: 1fr; justify-items: start; }
 .specialty-view__list > .btn-3d .option-label { font: 700 17px/1.25 var(--font-sans); color: #141414; text-align: left; }
 .specialty-view__list > .btn-3d .decision-card__option-desc {
@@ -9827,18 +9814,73 @@ body:has(.drug-plate) .app-header { display: none; }
 }
 .consult-flow-header { gap: 8px; padding: 10px 12px 12px; }
 .consult-flow-header__back, .consult-flow-header__exit,
-.consult-flow-header__share, .consult-flow-header__home,
-.specialty-view__back, .specialty-view__home {
+.consult-flow-header__share, .consult-flow-header__home {
   width: 44px; height: 44px; border-radius: 8px; flex-shrink: 0;
   background: rgba(255,233,210,.14);
   box-shadow: inset 0 1px 0 rgba(255,233,210,.35), inset 0 -1px 0 rgba(30,8,3,.5), 0 1px 2px rgba(30,8,3,.3);
   color: #FFFFFF; transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
 }
 .consult-flow-header__back:active, .consult-flow-header__exit:active,
-.consult-flow-header__share:active, .consult-flow-header__home:active,
-.specialty-view__back:active, .specialty-view__home:active {
+.consult-flow-header__share:active, .consult-flow-header__home:active {
   transform: translateY(1px) scale(.96); box-shadow: inset 0 1px 3px rgba(30,8,3,.5);
 }
+/* specialty page head: Back and Home are raised paper keys with a word under the icon (same key language as the consult tools row) */
+.specialty-view__header .specialty-view__key {
+  grid-row: 1 / span 2; align-self: center;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  height: 48px; width: 56px; min-width: 56px; margin: 0; padding: 4px; box-sizing: border-box; flex: none;
+  border: 1px solid #D5BFA5; border-bottom-color: #A98B6D; border-radius: 6px;
+  background: linear-gradient(to bottom, #FFFFFF 0%, #FBF5EC 100%);
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 1px 0 rgba(255,255,255,.35), 0 3px 4px -2px rgba(36,16,4,.55);
+  color: #39434B; font: 600 10px/1.05 var(--font-sans); letter-spacing: 0; text-transform: none; text-shadow: none; text-align: center;
+  transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
+}
+.specialty-view__header .specialty-view__key:active {
+  transform: translateY(1px) scale(.97); box-shadow: inset 0 1px 3px rgba(36,16,4,.28), 0 1px 1px rgba(36,16,4,.2);
+  background: linear-gradient(to bottom, #F3E8DA, #FBF5EC);
+}
+.specialty-view__key:focus-visible { outline: 3px solid var(--plate-cream, #FFE9D2); outline-offset: 2px; }
+.specialty-view__key svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.specialty-view__key svg * { stroke-width: inherit; }
+.specialty-view__key .plate-icon { width: 20px; height: 20px; }
+.specialty-view__key span { display: block; white-space: normal; max-width: 54px; }
+/* the filter field sits in the plate as a raised paper field (as Home's search field) */
+.specialty-view__header .specialty-view__search input {
+  display: block; min-height: 48px; padding: 10px 14px;
+  box-shadow: inset 0 2px 5px rgba(30,8,3,.28), 0 1px 0 rgba(255,233,210,.35);
+}
+.specialty-view__header .specialty-view__search input:focus {
+  outline: none; box-shadow: inset 0 2px 5px rgba(30,8,3,.28), 0 0 0 3px rgba(255,233,210,.85);
+}
+.specialty-view__search input::placeholder { color: var(--color-text-secondary); }
+.specialty-view__search input::-webkit-search-cancel-button { filter: grayscale(1) brightness(.35); width: 22px; height: 22px; }
+
+/* letter rail (same look and behaviour as the Home A to Z rail); only on 20+ alphabetical consult lists */
+.specialty-rail__wrap { position: absolute; top: 0; bottom: 0; right: 4px; width: 26px; pointer-events: none; z-index: 2; }
+.specialty-rail__wrap[hidden] { display: none; }
+.specialty-rail {
+  pointer-events: auto; position: sticky; top: 8px; height: var(--specialty-rail-h, 440px);
+  display: flex; flex-direction: column; justify-content: space-between; padding: 2px 0;
+  background: #FBF5EC; border: 1px solid var(--card-edge, #E7D6C4); border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(36,16,4,.12);
+  touch-action: none; user-select: none; -webkit-user-select: none;
+}
+/* !important: beats the global button:not(...) 44px touch floor so 26 letters fit */
+.specialty-rail__key {
+  flex: 1 1 0; min-height: 0 !important; min-width: 0 !important; width: 100%; padding: 0; margin: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; transform: none;
+  font: 700 11.5px/1 var(--font-sans); color: var(--color-umber, #8A3324); touch-action: none; -webkit-tap-highlight-color: transparent;
+}
+.specialty-rail[data-clip] { overflow: hidden; justify-content: flex-start; }
+.specialty-rail[data-clip] .specialty-rail__key { flex: 0 0 17px; }
+.specialty-rail__key--on { background: var(--color-umber, #8A3324); color: #FFFFFF; }
+.specialty-rail__key:focus-visible { outline: 2px solid var(--color-umber, #8A3324); outline-offset: -2px; }
+.specialty-rail__bubble {
+  position: absolute; right: 34px; width: 56px; height: 56px; display: grid; place-items: center; pointer-events: none;
+  background: #FFFFFF; border-radius: 6px; box-shadow: 0 0 0 1px var(--mb-edge), 0 6px 14px -4px rgba(36,16,4,.55);
+  font: 700 34px/1 'Playfair Display', Georgia, serif; color: var(--color-umber, #8A3324);
+}
+.specialty-rail__bubble[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .specialty-view__header .specialty-view__key { transition: none; } }
 .consult-flow-header__share, .consult-flow-header__home { margin-left: auto; }
 .consult-flow-header__share + .consult-flow-header__home { margin-left: 0; }
 @media (max-width: 360px) {
@@ -10074,7 +10116,6 @@ body:has(.drug-plate) .app-header { display: none; }
 }
 .section-rail__seg--now .section-rail__n { flex: 0 0 auto; }
 .section-rail__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 600; font-size: 12.5px; }
-.specialty-view__title { font-family: var(--font-serif); font-weight: 400; font-size: 24px; }
 
 /* ---------- Layout switch (Cards | Outline): last row of the consult plate ---------- */
 .layout-switch {
