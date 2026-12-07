@@ -159,7 +159,6 @@ test('A to Z: sorted, de-duplicated, no hidden ids, heads match first letters, r
   assert.ok(r.items.every((i: any) => i.h));
   assert.ok(titles.length >= 300, 'consult count ' + titles.length);
   assert.deepEqual(titles, [...titles].sort((a: string, b: string) => a.localeCompare(b)), 'sorted');
-  assert.equal(new Set(titles).size, titles.length, 'no duplicate titles');
   assert.ok(!titles.includes('Pharmacy') && !titles.includes('Medical Calculators'));
   for (const i of r.items) assert.equal(i.head, i.t.trim().normalize('NFD').charAt(0).toUpperCase().replace(/[^A-Z]/, '#'), i.t);
   for (const h of r.heads) { assert.equal(h[1], '28px'); assert.ok(h[2], 'Playfair'); }
@@ -171,11 +170,13 @@ test('A to Z: sorted, de-duplicated, no hidden ids, heads match first letters, r
   const ids = await page.evaluate(async () => {
     const { getAllCategories } = await import(new URL('./services/category-service.js', location.href).href);
     const { FLAGS } = await import(new URL('./data/feature-flags.js', location.href).href);
-    const seen = new Map<string, string>();
-    for (const c of getAllCategories()) { if (c.id === 'pharmacy' || c.id === 'med-calc') continue; for (const t of c.decisionTrees) if (!seen.has(t.id)) seen.set(t.id, t.title); }
-    return { all: [...seen.entries()].filter(([id]) => !FLAGS.hiddenTreeIds.includes(id) && !(FLAGS.hiddenHubs.includes(id))).map(([, t]) => t), hidden: [...seen.entries()].filter(([id]) => FLAGS.hiddenTreeIds.includes(id)).map(([, t]) => t) };
+    const seen = new Map<string, [string, string]>(); // one entry per distinct (id, title)
+    for (const c of getAllCategories()) { if (c.id === 'pharmacy' || c.id === 'med-calc') continue; for (const t of c.decisionTrees) { const k = t.id + '\u0000' + t.title; if (!seen.has(k)) seen.set(k, [t.id, t.title]); } }
+    const all = [...seen.values()];
+    return { all: all.filter(([id]) => !FLAGS.hiddenTreeIds.includes(id) && !(FLAGS.hiddenHubs.includes(id))).map(([, t]) => t), hidden: all.filter(([id]) => FLAGS.hiddenTreeIds.includes(id)).map(([, t]) => t) };
   });
-  assert.deepEqual([...titles].sort(), [...ids.all].sort());
+  assert.deepEqual([...titles].sort(), [...ids.all].sort(), 'each distinct (id, title) pair appears exactly once');
+  for (const t of ['Synchronized Cardioversion', 'Appendicitis (PAS Pathway)']) assert.equal(titles.filter((x: string) => x === t).length, 1, t);
   for (const t of ids.hidden) assert.ok(!titles.includes(t), 'hidden ' + t);
   assert.deepEqual(errs, []);
   await ctx.close();
@@ -289,6 +290,32 @@ test('shared mode: no switch at all, Home exactly as today', async () => {
     head: !!document.querySelector('.dashboard-categories__head'), index: !!document.querySelector('.dashboard-categories__index'),
   }));
   assert.deepEqual(r, { sw: 0, sheets: 0, browse: null, head: true, index: true });
+  assert.deepEqual(errs, []);
+  await ctx.close();
+});
+
+test('A to Z: the rail comes before the rows in DOM order; a keyboard letter jump moves focus to the first row under that head', async () => {
+  const { page, ctx, errs } = await home({ mode: 'az' });
+  await page.waitForSelector('.home-browse-rail__key');
+  await settle(page);
+  const order = await page.evaluate(() => {
+    const kids = [...document.querySelector('.home-browse-sheet[data-kind="az"]')!.children].map(c => c.className);
+    return [kids.indexOf('home-browse-rail'), kids.indexOf('home-browse-body')];
+  });
+  assert.ok(order[0] === 0 && order[1] > order[0], 'rail first: ' + order);
+  const cols = await page.evaluate(() => {
+    const r = document.querySelector('.home-browse-rail')!.getBoundingClientRect(), b = document.querySelector('.home-browse-body')!.getBoundingClientRect();
+    return r.left >= b.right - 1;
+  });
+  assert.ok(cols, 'rail visually right of the body');
+  await page.locator('.home-browse-rail__key[data-letter="M"]').focus();
+  await page.keyboard.press('Enter');
+  const r = await page.evaluate(() => {
+    const h = [...document.querySelectorAll('.home-browse-head')].find(x => x.textContent === 'M')!;
+    return { top: Math.round(h.getBoundingClientRect().top), same: document.activeElement === h.nextElementSibling, cls: document.activeElement?.className };
+  });
+  assert.ok(Math.abs(r.top) <= 2, 'head at top ' + r.top);
+  assert.ok(r.same, 'focus on first row under M: ' + r.cls);
   assert.deepEqual(errs, []);
   await ctx.close();
 });

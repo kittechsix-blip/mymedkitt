@@ -10904,6 +10904,8 @@ body:has(> .contextual-toolbar) footer.legal-footer {
 }
 .home-browse-sheet[data-kind="az"] { grid-template-columns: minmax(0, 1fr) 28px; }
 .home-browse-body { min-width: 0; }
+.home-browse-sheet[data-kind="az"] > .home-browse-body { grid-column: 1; grid-row: 1; }
+.home-browse-sheet[data-kind="az"] > .home-browse-rail { grid-column: 2; grid-row: 1; }
 .home-browse-row {
   display: flex; align-items: center; width: 100%; min-height: 48px; margin: 0; padding: 10px 12px; border: 0; border-bottom: 1px solid var(--card-edge, #E7D6C4);
   border-radius: 0; background: #FFFFFF; color: #141414; text-align: left; cursor: pointer;

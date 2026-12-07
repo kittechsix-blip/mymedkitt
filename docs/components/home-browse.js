@@ -33,7 +33,7 @@ export function listHubItems(cats) {
     }
     return out.sort((a, b) => a.title.localeCompare(b.title));
 }
-/** Every consult (tool categories skipped), de-duplicated by id, hidden skipped, sorted by title. */
+/** Every consult (tool categories skipped), de-duplicated by id + title (a consult that carries a specialty-specific title gets one row per title), hidden skipped, sorted by title. */
 export function listConsultItems(cats, isTool) {
     const seen = new Set();
     const out = [];
@@ -41,9 +41,10 @@ export function listConsultItems(cats, isTool) {
         if (isTool(cat.id))
             continue;
         for (const t of cat.decisionTrees) {
-            if (seen.has(t.id))
+            const key = `${t.id}\u0000${t.title}`;
+            if (seen.has(key))
                 continue;
-            seen.add(t.id);
+            seen.add(key);
             if (FLAGS.hiddenTreeIds.includes(t.id))
                 continue;
             if (t.type === 'hub' && FLAGS.hiddenHubs.includes(t.id))
@@ -98,6 +99,7 @@ function rowFor(item, hub) {
     b.type = 'button';
     b.className = 'home-browse-row';
     b.textContent = item.title;
+    b.dataset.key = `${item.id}\u0000${item.title}`;
     b.addEventListener('click', () => openItem(item, hub));
     return b;
 }
@@ -156,7 +158,9 @@ function buildRail(sheet, groups, signal) {
         return k;
     });
     rail.append(...keys);
-    sheet.append(rail, bubble); // bubble lives on the sheet so the rail's own clipping never cuts it
+    // The rail comes before the body in DOM / tab order (the grid keeps it in the right column); ~400 rows must not sit between it and the keyboard.
+    sheet.prepend(rail);
+    sheet.append(bubble); // bubble lives on the sheet so the rail's own clipping never cuts it
     let last = null;
     let down = false;
     const go = (y) => {
@@ -199,8 +203,13 @@ function buildRail(sheet, groups, signal) {
     rail.addEventListener('pointercancel', end, { signal });
     rail.addEventListener('click', (e) => {
         const k = e.target.closest?.('.home-browse-rail__key');
-        if (k && e.detail === 0)
-            jumpTo(headOf.get(k.dataset.letter), 0);
+        if (!k || e.detail !== 0)
+            return;
+        const head = headOf.get(k.dataset.letter);
+        jumpTo(head, 0);
+        const first = head.nextElementSibling;
+        if (first && first.tagName === 'BUTTON')
+            first.focus({ preventScroll: true });
     }, { signal });
 }
 // ---- sheets ----
@@ -240,6 +249,7 @@ function buildSheet(kind, items, signal) {
 export function mountHomeBrowse(dashboard, categoriesSection, isToolCategory) {
     if (mountAbort)
         mountAbort.abort();
+    dragging = false; // a removed rail never gets pointerup; do not inherit its drag
     const abort = new AbortController();
     mountAbort = abort;
     const { signal } = abort;
@@ -291,13 +301,39 @@ export function mountHomeBrowse(dashboard, categoriesSection, isToolCategory) {
         (s === document.scrollingElement ? window : s).addEventListener('scroll', onScroll, { passive: true, signal });
         window.addEventListener('resize', onScroll, { signal });
     };
-    function paint() {
+    /** Remember the focused row and the first visible row (and its offset from the scroller top) of the sheet about to be replaced. */
+    function takeAnchor(old) {
+        const s = scrollerOf(old);
+        const top = scrollTopOf(s);
+        const act = document.activeElement;
+        const focus = act && old.contains(act) ? act.dataset.key ?? null : null;
+        let first = null;
+        let off = 0;
+        for (const r of old.querySelectorAll('.home-browse-row')) {
+            const b = r.getBoundingClientRect();
+            if (b.bottom > top) {
+                first = r.dataset.key ?? null;
+                off = b.top - top;
+                break;
+            }
+        }
+        return { focus, first, off, s };
+    }
+    function restoreAnchor(a, now) {
+        const rows = [...now.querySelectorAll('.home-browse-row')];
+        const byKey = (k) => (k === null ? undefined : rows.find(r => r.dataset.key === k));
+        byKey(a.focus)?.focus({ preventScroll: true });
+        const f = byKey(a.first);
+        if (f)
+            a.s.scrollTop += f.getBoundingClientRect().top - scrollTopOf(a.s) - a.off;
+    }
+    function paint(keepPlace = false) {
         let next = null;
         if (mode !== 'specialty') {
             const cats = getAllCategories();
             const items = mode === 'complaint' ? listHubItems(cats) : listConsultItems(cats, isToolCategory);
             if (items.length) {
-                const nextSig = `${mode}:${items.map(i => i.id).join('|')}`;
+                const nextSig = `${mode}:${items.map(i => `${i.id}\u0000${i.title}`).join('|')}`;
                 if (sheet && nextSig === sig)
                     next = sheet; // unchanged registry: keep the node
                 else {
@@ -306,6 +342,7 @@ export function mountHomeBrowse(dashboard, categoriesSection, isToolCategory) {
                 }
             }
         }
+        const anchor = keepPlace && sheet && next && sheet !== next && sheet.isConnected ? takeAnchor(sheet) : null;
         if (sheet && sheet !== next)
             sheet.remove();
         sheet = next;
@@ -314,6 +351,8 @@ export function mountHomeBrowse(dashboard, categoriesSection, isToolCategory) {
         dashboard.dataset.browse = next ? mode : 'specialty';
         if (next && next.parentNode !== dashboard)
             categoriesSection.after(next);
+        if (anchor && next)
+            restoreAnchor(anchor, next);
         const shown = next ? mode : 'specialty';
         keyEls.forEach(b => {
             const on = b.dataset.mode === shown;
@@ -333,8 +372,16 @@ export function mountHomeBrowse(dashboard, categoriesSection, isToolCategory) {
     } });
     // The registry can gain a few consults / the hub `type` just after first paint (background refresh): re-read a few times,
     // swapping the sheet only if the id signature changed.
-    for (const ms of [500, 1500, 4000]) {
-        setTimeout(() => { if (!signal.aborted && dashboard.isConnected && mode !== 'specialty')
-            paint(); }, ms);
-    }
+    // A re-read never swaps the sheet under a finger on the rail: it waits for the drag to end, then runs once.
+    const reread = () => {
+        if (signal.aborted || !dashboard.isConnected || mode === 'specialty')
+            return;
+        if (dragging) {
+            setTimeout(reread, 250);
+            return;
+        }
+        paint(true);
+    };
+    for (const ms of [500, 1500, 4000])
+        setTimeout(reread, ms);
 }

@@ -40,15 +40,16 @@ export function listHubItems(cats: readonly Category[]): BrowseItem[] {
   return out.sort((a, b) => a.title.localeCompare(b.title));
 }
 
-/** Every consult (tool categories skipped), de-duplicated by id, hidden skipped, sorted by title. */
+/** Every consult (tool categories skipped), de-duplicated by id + title (a consult that carries a specialty-specific title gets one row per title), hidden skipped, sorted by title. */
 export function listConsultItems(cats: readonly Category[], isTool: (categoryId: string) => boolean): BrowseItem[] {
   const seen = new Set<string>();
   const out: BrowseItem[] = [];
   for (const cat of cats) {
     if (isTool(cat.id)) continue;
     for (const t of cat.decisionTrees) {
-      if (seen.has(t.id)) continue;
-      seen.add(t.id);
+      const key = `${t.id}\u0000${t.title}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
       if (FLAGS.hiddenTreeIds.includes(t.id)) continue;
       if (t.type === 'hub' && FLAGS.hiddenHubs.includes(t.id)) continue;
       out.push({ id: t.id, title: t.title, entry: t.entryNodeId });
@@ -96,6 +97,7 @@ function rowFor(item: BrowseItem, hub: boolean): HTMLButtonElement {
   b.type = 'button';
   b.className = 'home-browse-row';
   b.textContent = item.title;
+  b.dataset.key = `${item.id}\u0000${item.title}`;
   b.addEventListener('click', () => openItem(item, hub));
   return b;
 }
@@ -157,7 +159,9 @@ function buildRail(sheet: HTMLElement, groups: Array<{ letter: string; head: HTM
     return k;
   });
   rail.append(...keys);
-  sheet.append(rail, bubble); // bubble lives on the sheet so the rail's own clipping never cuts it
+  // The rail comes before the body in DOM / tab order (the grid keeps it in the right column); ~400 rows must not sit between it and the keyboard.
+  sheet.prepend(rail);
+  sheet.append(bubble); // bubble lives on the sheet so the rail's own clipping never cuts it
 
   let last: string | null = null;
   let down = false;
@@ -194,7 +198,11 @@ function buildRail(sheet: HTMLElement, groups: Array<{ letter: string; head: HTM
   rail.addEventListener('pointercancel', end, { signal });
   rail.addEventListener('click', (e: MouseEvent) => { // keyboard activation (detail 0); pointer taps are handled on pointerdown
     const k = (e.target as HTMLElement).closest?.('.home-browse-rail__key') as HTMLElement | null;
-    if (k && e.detail === 0) jumpTo(headOf.get(k.dataset.letter as string) as HTMLElement, 0);
+    if (!k || e.detail !== 0) return;
+    const head = headOf.get(k.dataset.letter as string) as HTMLElement;
+    jumpTo(head, 0);
+    const first = head.nextElementSibling as HTMLElement | null;
+    if (first && first.tagName === 'BUTTON') first.focus({ preventScroll: true });
   }, { signal });
 }
 
@@ -234,6 +242,7 @@ function buildSheet(kind: 'complaint' | 'az', items: BrowseItem[], signal: Abort
  */
 export function mountHomeBrowse(dashboard: HTMLElement, categoriesSection: HTMLElement, isToolCategory: (categoryId: string) => boolean): void {
   if (mountAbort) mountAbort.abort();
+  dragging = false; // a removed rail never gets pointerup; do not inherit its drag
   const abort = new AbortController();
   mountAbort = abort;
   const { signal } = abort;
@@ -282,22 +291,46 @@ export function mountHomeBrowse(dashboard: HTMLElement, categoriesSection: HTMLE
     window.addEventListener('resize', onScroll, { signal });
   };
 
-  function paint(): void {
+  /** Remember the focused row and the first visible row (and its offset from the scroller top) of the sheet about to be replaced. */
+  function takeAnchor(old: HTMLElement): { focus: string | null; first: string | null; off: number; s: HTMLElement } {
+    const s = scrollerOf(old);
+    const top = scrollTopOf(s);
+    const act = document.activeElement as HTMLElement | null;
+    const focus = act && old.contains(act) ? act.dataset.key ?? null : null;
+    let first: string | null = null;
+    let off = 0;
+    for (const r of old.querySelectorAll<HTMLElement>('.home-browse-row')) {
+      const b = r.getBoundingClientRect();
+      if (b.bottom > top) { first = r.dataset.key ?? null; off = b.top - top; break; }
+    }
+    return { focus, first, off, s };
+  }
+  function restoreAnchor(a: { focus: string | null; first: string | null; off: number; s: HTMLElement }, now: HTMLElement): void {
+    const rows = [...now.querySelectorAll<HTMLElement>('.home-browse-row')];
+    const byKey = (k: string | null) => (k === null ? undefined : rows.find(r => r.dataset.key === k));
+    byKey(a.focus)?.focus({ preventScroll: true });
+    const f = byKey(a.first);
+    if (f) a.s.scrollTop += f.getBoundingClientRect().top - scrollTopOf(a.s) - a.off;
+  }
+
+  function paint(keepPlace = false): void {
     let next: HTMLElement | null = null;
     if (mode !== 'specialty') {
       const cats = getAllCategories();
       const items = mode === 'complaint' ? listHubItems(cats) : listConsultItems(cats, isToolCategory);
       if (items.length) {
-        const nextSig = `${mode}:${items.map(i => i.id).join('|')}`;
+        const nextSig = `${mode}:${items.map(i => `${i.id}\u0000${i.title}`).join('|')}`;
         if (sheet && nextSig === sig) next = sheet; // unchanged registry: keep the node
         else { next = buildSheet(mode, items, signal); sig = nextSig; }
       }
     }
+    const anchor = keepPlace && sheet && next && sheet !== next && sheet.isConnected ? takeAnchor(sheet) : null;
     if (sheet && sheet !== next) sheet.remove();
     sheet = next;
     if (!next) sig = '';
     dashboard.dataset.browse = next ? mode : 'specialty';
     if (next && next.parentNode !== dashboard) categoriesSection.after(next);
+    if (anchor && next) restoreAnchor(anchor, next);
     const shown = next ? mode : 'specialty';
     keyEls.forEach(b => {
       const on = b.dataset.mode === shown;
@@ -315,7 +348,11 @@ export function mountHomeBrowse(dashboard: HTMLElement, categoriesSection: HTMLE
   requestAnimationFrame(() => { if (!signal.aborted && sheet) { watchScroll(); sizeRail(sheet); } });
   // The registry can gain a few consults / the hub `type` just after first paint (background refresh): re-read a few times,
   // swapping the sheet only if the id signature changed.
-  for (const ms of [500, 1500, 4000]) {
-    setTimeout(() => { if (!signal.aborted && dashboard.isConnected && mode !== 'specialty') paint(); }, ms);
-  }
+  // A re-read never swaps the sheet under a finger on the rail: it waits for the drag to end, then runs once.
+  const reread = () => {
+    if (signal.aborted || !dashboard.isConnected || mode === 'specialty') return;
+    if (dragging) { setTimeout(reread, 250); return; }
+    paint(true);
+  };
+  for (const ms of [500, 1500, 4000]) setTimeout(reread, ms);
 }
