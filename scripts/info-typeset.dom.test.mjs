@@ -146,3 +146,34 @@ test('synthetic rules', async () => {
   assert.equal(strip(r.after), strip(r.before));
   await ctx.close();
 });
+
+test('del-vs-dementia: comparison section is two columns, stacks at 340, text intact', async () => {
+  const probe = () => {
+    const secs = [...document.querySelectorAll('.info-modal-body .info-page-section')];
+    const cmp = secs.find((s) => s.querySelector('.info-page-section-heading')?.textContent.includes('Comparison'));
+    const lis = cmp ? [...cmp.querySelectorAll(':scope > p.info-sheet-li')] : [];
+    return {
+      found: !!cmp, cls: !!cmp?.classList.contains('info-sheet-cmp'),
+      second: secs[1] ? secs[1].classList.contains('info-sheet-cmp') : null,
+      text: cmp?.textContent ?? '',
+      a: lis[0] ? { t: lis[0].offsetTop, l: lis[0].offsetLeft } : null,
+      b: lis[1] ? { t: lis[1].offsetTop, l: lis[1].offsetLeft } : null,
+      hscroll: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+    };
+  };
+  const wide = await open('del-vs-dementia', 390);
+  const r = await wide.page.evaluate(probe);
+  assert.ok(r.found, 'Comparison section found');
+  assert.ok(r.cls, 'Comparison section has info-sheet-cmp');
+  assert.equal(r.second, false, 'second section is not a comparison');
+  assert.ok(r.text.includes('Delirium: Acute (hours to days)'), 'text intact');
+  assert.equal(r.a.t, r.b.t, 'same row');
+  assert.notEqual(r.a.l, r.b.l, 'different columns');
+  assert.equal(r.hscroll, false, 'no horizontal scroll');
+  assert.deepEqual(wide.errs, []);
+  await wide.ctx.close();
+  const narrow = await open('del-vs-dementia', 340);
+  const n = await narrow.page.evaluate(probe);
+  assert.ok(n.b.t > n.a.t, 'stacked at 340');
+  await narrow.ctx.close();
+});

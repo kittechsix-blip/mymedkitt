@@ -4,7 +4,8 @@
  *     become <strong>/<em> (.info-sheet-e)
  *  2. bold-only lines become sub-headings (h3.info-sheet-sub)
  *  3. runs of 2+ key-led lines become a term list (div.info-sheet-terms)
- * Nodes are moved, never re-created, so citation buttons and links keep their handlers. Only the marker
+ *  4. a section that is a strict repeat of [sub-head, "• A: …", "• B: …"] is classed info-sheet-cmp (two-column comparison)
+ * Nodes are moved (or only classed), never re-created, so citation buttons and links keep their handlers. Only the marker
  * characters are removed; every other character stays in the DOM. When unsure, a line is left exactly as drawn.
  * Runs once per freshly built sheet; hosts are the section / stop-page bodies, tables are skipped.
  */
@@ -245,6 +246,30 @@ function termLists(host: Element): void {
   flush();
 }
 
+/* ---------- 4. comparisons ---------- */
+
+/** the label of a "• Label: text" bullet line, or '' */
+function cmpKey(p: Element | undefined): string {
+  if (!p || !p.matches('p.info-sheet-li')) return '';
+  const m = /^•\s*([^:]{1,28}):\s+\S/u.exec((p.textContent ?? '').trim());
+  return m ? m[1] : '';
+}
+
+/** a section of repeated [sub-head, bullet A, bullet B] groups is classed so CSS draws it two columns wide; nothing moves */
+function comparisons(host: Element): void {
+  const blocks = Array.from(host.children).filter((el) => !el.matches('h2.info-page-section-heading, br'));
+  if (blocks.length < 6 || blocks.length % 3) return;
+  let labels: [string, string] | null = null;
+  for (let i = 0; i < blocks.length; i += 3) {
+    if (!blocks[i].matches('h3.info-sheet-sub')) return;
+    const pair: [string, string] = [cmpKey(blocks[i + 1]), cmpKey(blocks[i + 2])];
+    if (!pair[0] || !pair[1] || pair[0] === pair[1]) return;
+    if (!labels) labels = pair;
+    else if (pair[0] !== labels[0] || pair[1] !== labels[1]) return;
+  }
+  host.classList.add('info-sheet-cmp');
+}
+
 /** Typeset a freshly built info sheet body (the .info-modal-body element). */
 export function typesetInfoSheet(body: HTMLElement): void {
   const hosts = Array.from(body.querySelectorAll('.info-page-section, .info-page-stop-body'));
@@ -254,5 +279,6 @@ export function typesetInfoSheet(body: HTMLElement): void {
     for (const p of ps) emphasise(p);
     for (const p of ps) subhead(p);
     termLists(host);
+    if (host.matches('.info-page-section')) comparisons(host);
   }
 }

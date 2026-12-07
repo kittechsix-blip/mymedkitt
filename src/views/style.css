@@ -3885,6 +3885,15 @@ body.critical-actions-open {
   .info-sheet .info-sheet-terms--stack > p.info-sheet-row { grid-template-columns: minmax(0, 1fr); row-gap: 0; padding: 5px 0 6px; }
 }
 
+/* ---- comparison sections: repeated [sub-head, A, B] groups drawn as a band over two side-by-side columns (classed only, nothing moved) ---- */
+.info-sheet .info-sheet-cmp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; align-items: stretch; }
+.info-sheet .info-sheet-cmp > h2, .info-sheet .info-sheet-cmp > h3 { grid-column: 1 / -1; }
+.info-sheet .info-sheet-cmp > h3.info-sheet-sub { padding: 5px 9px; margin: 6px 0 0; border: 0; border-block: 1px solid var(--card-edge); background: #f1e8dc; color: var(--color-primary-dark); font: 600 16px/1.25 var(--font-serif); }
+.info-sheet .info-sheet-cmp > p.info-sheet-li { display: block; box-sizing: border-box; min-width: 0; margin: 0; padding: 7px 8px; font-size: 15px; line-height: 1.32; overflow-wrap: anywhere; }
+.info-sheet .info-sheet-cmp > p + p { border-inline-start: 1px solid var(--card-edge); }
+.info-sheet .info-sheet-cmp > p > .info-sheet-mk, .info-sheet .info-sheet-cmp > br { display: none; }
+@media (max-width: 345px) { .info-sheet .info-sheet-cmp { display: block; } .info-sheet .info-sheet-cmp > p + p { border-inline-start: 0; } }
+
 /* Steps route map: numbered sections become stations on a continuous umber rail (see markRouteStations) */
 .info-sheet .info-route { --rt: #D9BFA8; }
 .info-sheet .info-route > .info-sheet-toc { margin-bottom: 8px; }
