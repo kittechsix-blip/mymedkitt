@@ -170,9 +170,6 @@ export function renderSpecialtyView(container: HTMLElement, categoryId: string):
     });
     const desc = btn.querySelector<HTMLElement>('.decision-card__option-desc');
     if (desc) drawListRoute(desc);
-    btn.style.textAlign = 'left';
-    btn.style.flexDirection = 'column';
-    btn.style.alignItems = 'flex-start';
     list.appendChild(btn);
   }
 

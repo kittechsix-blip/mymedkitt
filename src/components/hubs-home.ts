@@ -1,8 +1,8 @@
 // myMedKitt — Chief Complaint Hubs home
 //
 // Lists every tree with `type: 'hub'` from the categories registry,
-// rendered as framed paper keys (one umber frame, drawn compass icon; no
-// per-specialty colour — hue carries clinical meaning elsewhere in the app).
+// rendered as separate white paper cards (name + arrow description, umber chevron;
+// no per-specialty colour — hue carries clinical meaning elsewhere in the app).
 //
 // HIDDEN GATE: hubs in `FLAGS.hiddenTreeIds` are filtered out of the list,
 // matching the rest of the app's hidden-gate behavior (PLAN.md R16).
@@ -11,7 +11,6 @@
 import { getAllCategories } from '../services/category-service.js';
 import { router } from '../services/router.js';
 import { isSharedMode } from '../services/shared-mode.js';
-import { createIcon } from './tool-icons.js';
 import { drawListRoute } from './list-route.js';
 import { FLAGS } from '../data/feature-flags.js';
 import type { DecisionTreeMeta } from '../models/types.js';
@@ -64,9 +63,9 @@ export function renderHubsHome(container: HTMLElement): void {
   const subtitle = document.createElement('p');
   subtitle.className = 'hubs-home__subtitle';
   subtitle.textContent = 'Triage by chief complaint: sick check, time-critical exclusions, rescue, imaging, disposition.';
-  header.appendChild(subtitle);
 
   page.appendChild(header);
+  page.appendChild(subtitle);
 
   // ---- Hub grid ----
   const grid = document.createElement('div');
@@ -88,12 +87,6 @@ export function renderHubsHome(container: HTMLElement): void {
       card.type = 'button';
       card.setAttribute('aria-label', `Open ${tree.title}`);
 
-      const keyIcon = document.createElement('span');
-      keyIcon.className = 'key-icon';
-      keyIcon.setAttribute('aria-hidden', 'true');
-      keyIcon.appendChild(createIcon('compass', 'key-icon__svg'));
-      card.appendChild(keyIcon);
-
       const cardTitle = document.createElement('div');
       cardTitle.className = 'hub-card__title';
       cardTitle.textContent = tree.title;
@@ -104,11 +97,6 @@ export function renderHubsHome(container: HTMLElement): void {
       cardSub.textContent = tree.subtitle;
       drawListRoute(cardSub);
       card.appendChild(cardSub);
-
-      const cardCount = document.createElement('div');
-      cardCount.className = 'hub-card__count';
-      cardCount.textContent = `${tree.nodeCount} nodes`;
-      card.appendChild(cardCount);
 
       card.addEventListener('click', () => router.navigate(`/tree/${tree.id}`));
       grid.appendChild(card);
