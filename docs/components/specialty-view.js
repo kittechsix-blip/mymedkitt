@@ -158,20 +158,32 @@ export function renderSpecialtyView(container, categoryId) {
     }
     wrapper.appendChild(list);
     container.appendChild(wrapper);
+    // One controller per render for every window/scroller listener; aborted on the next render or once the view is gone.
+    const abort = new AbortController();
+    railAbort = abort;
     fitTitle(title);
     if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(() => { if (title.isConnected)
             fitTitle(title); });
     }
+    window.addEventListener('resize', () => {
+        if (!title.isConnected) {
+            abort.abort();
+            return;
+        }
+        fitTitle(title);
+    }, { signal: abort.signal });
     const heads = railLetters(sorted.map(t => t.title));
     if (heads && heads.size > 1) {
         const rows = Array.from(list.querySelectorAll(':scope > .btn-3d'));
-        buildRail(list, rows, heads, searchInputEl);
+        buildRail(list, rows, heads, searchInputEl, abort);
     }
 }
 /** Fit the title on one line: 28px down to 16px, then let it wrap. */
 function fitTitle(title) {
     title.style.fontSize = '';
+    title.style.whiteSpace = '';
+    title.style.overflowWrap = '';
     let px = 28;
     while (title.scrollWidth > title.clientWidth + 1 && px > 16) {
         px -= 1;
@@ -209,9 +221,7 @@ function sizeRail(wrap) {
     rail.toggleAttribute('data-clip', clip);
     wrap.style.setProperty('--specialty-rail-h', `${h}px`);
 }
-function buildRail(list, rows, heads, input) {
-    const abort = new AbortController();
-    railAbort = abort;
+function buildRail(list, rows, heads, input, abort) {
     const { signal } = abort;
     const wrap = document.createElement('div');
     wrap.className = 'specialty-rail__wrap';

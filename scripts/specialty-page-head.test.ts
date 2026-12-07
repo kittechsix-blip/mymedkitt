@@ -83,3 +83,13 @@ test('letterOf: accents fold, non-letters become #', () => {
   const m = railLetters(titles);
   assert.ok(m && m.get('#') === 0 && m.get('A') === 1);
 });
+
+test('title fit resets its wrap styles on every pass and re-runs on resize under the render controller', () => {
+  const fit = src.slice(src.indexOf('function fitTitle('), src.indexOf('function scrollerOf('));
+  assert.ok(fit.indexOf("title.style.whiteSpace = ''") > 0 && fit.indexOf("title.style.whiteSpace = ''") < fit.indexOf('while ('));
+  assert.ok(fit.indexOf("title.style.overflowWrap = ''") > 0 && fit.indexOf("title.style.overflowWrap = ''") < fit.indexOf('while ('));
+  const render = src.slice(src.indexOf('export function renderSpecialtyView('), src.indexOf('function fitTitle('));
+  assert.ok(render.includes('railAbort = abort'));
+  assert.ok(/addEventListener\('resize', \(\) => \{\s*if \(!title\.isConnected\) \{ abort\.abort\(\); return; \}\s*fitTitle\(title\);\s*\}, \{ signal: abort\.signal \}\)/.test(render));
+  assert.ok(render.includes('buildRail(list, rows, heads, searchInputEl, abort)'));
+});
