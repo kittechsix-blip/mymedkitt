@@ -10639,6 +10639,24 @@ del[data-ts-kind="strike"] { text-decoration: line-through; text-decoration-thic
 .bottom-tab-bar { background: #FFFFFF; border-top: 1px solid var(--card-edge); box-shadow: 0 -8px 18px -12px rgba(36,16,4,.25); }
 .legal-footer { background: var(--mat); }
 
+/* n10 (RSI batch 13): legal footer keeps every word, set as one running paragraph; on a consult it clears the tool rail
+   (--rail-h is published by contextual-toolbar.ts). */
+footer.legal-footer {
+  padding: 4px 14px calc(5px + env(safe-area-inset-bottom, 0px));
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: pretty;
+  flex: none;
+}
+footer.legal-footer p { display: inline; margin: 0; padding: 0; }
+footer.legal-footer a {
+  white-space: nowrap;
+  padding: 16px 6px; margin: 0 -6px; /* 44px+ hit area; inline padding does not move the lines */
+}
+body:has(> .contextual-toolbar) footer.legal-footer {
+  padding-bottom: calc(var(--rail-h, 71px) + 8px);
+}
+
 /* ---------- Home ---------- */
 /* The logo row and the question row are ONE raised plate: the logo row takes the top of the plate ramp, the search block the bottom. */
 .dashboard-header {

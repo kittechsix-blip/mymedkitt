@@ -14,6 +14,7 @@ import { brandInfographicDoc } from './infographic-brand.js';
 import type { ConsultFlowController } from '../services/consult-flow-controller.js';
 
 let toolbarEl: HTMLElement | null = null;
+let railObserver: ResizeObserver | null = null;
 let decisionMapEl: HTMLElement | null = null;
 let toolsSheetEl: HTMLElement | null = null;
 let infographicEl: HTMLElement | null = null;
@@ -38,6 +39,9 @@ export function hasContextualToolbar(): boolean {
 export function removeContextualToolbar(): void {
   toolbarEl?.remove();
   toolbarEl = null;
+  railObserver?.disconnect();
+  railObserver = null;
+  document.documentElement.style.removeProperty('--rail-h');
   drawerPageKeys = new Set<string>();
   closeDecisionMap();
   closeToolsSheet();
@@ -128,6 +132,12 @@ export function renderContextualToolbar(
 
   document.body.appendChild(toolbar);
   toolbarEl = toolbar;
+  // publish the rail height so the legal footer can sit fully above it
+  const publishRailH = () => document.documentElement.style.setProperty('--rail-h', Math.round(toolbar.getBoundingClientRect().height) + 'px');
+  publishRailH();
+  railObserver?.disconnect();
+  railObserver = null;
+  if (typeof ResizeObserver !== 'undefined') { railObserver = new ResizeObserver(publishRailH); railObserver.observe(toolbar); }
   syncToolPageKey();
 }
 

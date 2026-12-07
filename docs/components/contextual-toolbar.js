@@ -11,6 +11,7 @@ import { createIcon, resolveToolIcon } from './tool-icons.js';
 import { isToolForCard, toolPageKey, currentToolPage } from './rail-active.js';
 import { brandInfographicDoc } from './infographic-brand.js';
 let toolbarEl = null;
+let railObserver = null;
 let decisionMapEl = null;
 let toolsSheetEl = null;
 let infographicEl = null;
@@ -32,6 +33,9 @@ export function hasContextualToolbar() {
 export function removeContextualToolbar() {
     toolbarEl?.remove();
     toolbarEl = null;
+    railObserver?.disconnect();
+    railObserver = null;
+    document.documentElement.style.removeProperty('--rail-h');
     drawerPageKeys = new Set();
     closeDecisionMap();
     closeToolsSheet();
@@ -107,6 +111,15 @@ export function renderContextualToolbar(consultId, controller, _entryNodeId, mod
     toolbar.appendChild(overflowBtn);
     document.body.appendChild(toolbar);
     toolbarEl = toolbar;
+    // publish the rail height so the legal footer can sit fully above it
+    const publishRailH = () => document.documentElement.style.setProperty('--rail-h', Math.round(toolbar.getBoundingClientRect().height) + 'px');
+    publishRailH();
+    railObserver?.disconnect();
+    railObserver = null;
+    if (typeof ResizeObserver !== 'undefined') {
+        railObserver = new ResizeObserver(publishRailH);
+        railObserver.observe(toolbar);
+    }
     syncToolPageKey();
 }
 // -------------------------------------------------------------------
