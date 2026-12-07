@@ -5,15 +5,15 @@ import {
   VPA_L_CARNITINE_CALCULATOR as carnitine, VPA_EXTRIP_CALCULATOR as extrip,
 } from '../src/data/vpa-calculators.ts';
 
-test('carnitine: 70 kg gets 7000 mg load limited to 6 g, 1050 mg q4h', () => {
+test('carnitine: 70 kg gets 6 g load, 1050 mg q4h, 12,300 mg first 24 h', () => {
   assert.deepEqual(dose({ weightKg: 70 }), {
-    loadMg: 6000, loadCapped: true, maintMg: 1050, maintCapped: false, maintDailyMg: 6300,
+    loadMg: 6000, loadCapped: true, maintMg: 1050, firstDayMg: 12300,
     perrottMg: 3000, perrottCapped: true,
   });
 });
-test('carnitine: 40 kg is uncapped (4000 mg load, 600 mg q4h, 2000 mg Perrott)', () => {
+test('carnitine: 40 kg is uncapped (4000 mg load, 600 mg q4h, 7600 first 24 h)', () => {
   assert.deepEqual(dose({ weightKg: 40 }), {
-    loadMg: 4000, loadCapped: false, maintMg: 600, maintCapped: false, maintDailyMg: 3600,
+    loadMg: 4000, loadCapped: false, maintMg: 600, firstDayMg: 7600,
     perrottMg: 2000, perrottCapped: false,
   });
 });
@@ -22,12 +22,13 @@ test('carnitine: 6 g load boundary at 60 kg is not flagged as capped', () => {
   assert.equal(d.loadMg, 6000);
   assert.equal(d.loadCapped, false);
 });
-test('carnitine: 12 g/24 h maintenance cap binds above 133.3 kg (2000 mg per q4h dose)', () => {
-  assert.equal(dose({ weightKg: 133 })!.maintCapped, false);
-  const d = dose({ weightKg: 150 })!;
-  assert.equal(d.maintMg, 2000);
-  assert.equal(d.maintDailyMg, 12000);
-  assert.equal(d.maintCapped, true);
+test('carnitine: maintenance has no per-dose cap (150 kg gives 2250 mg q4h)', () => {
+  assert.equal(dose({ weightKg: 150 })!.maintMg, 2250);
+});
+test('carnitine UI: 12 g flag appears above 12,000 mg first 24 h and not below', () => {
+  assert.match(carnitine.computeResult({ weight: 70 }).description, /ABOVE 12 G\/24 H/);
+  assert.match(carnitine.computeResult({ weight: 70 }).description, /FIRST 24 H TOTAL:\*\* 12,300 mg/);
+  assert.doesNotMatch(carnitine.computeResult({ weight: 40 }).description, /ABOVE 12 G/);
 });
 test('carnitine: invalid weight gives no dose', () => {
   for (const w of [undefined, 0, -5, NaN, Infinity]) assert.equal(dose({ weightKg: w }), null);
@@ -37,7 +38,6 @@ test('carnitine UI text carries load, q4h, cap and the Perrott alternative', () 
   const r = carnitine.computeResult({ weight: 70 });
   assert.equal(r.value, '6,000 mg load');
   assert.match(r.description, /1,050 mg IV every 4 h/);
-  assert.match(r.description, /12,000 mg\/24 h/);
   assert.match(r.description, /PERROTT/);
 });
 
@@ -71,8 +71,19 @@ test('extrip: a level above 1300 is not double-reported as a 900 criterion', () 
 test('extrip UI: verdict strings, modality and stop criteria', () => {
   assert.equal(extrip.computeResult({ unit: 1, level: 1400 }).value, 'ECTR recommended');
   assert.equal(extrip.computeResult({ unit: 2, level: 7000 }).value, 'ECTR suggested');
-  assert.equal(extrip.computeResult({}).value, 'No criterion met');
+  assert.equal(extrip.computeResult({ unit: 1, level: 500 }).value, 'No criterion met');
   const d = extrip.computeResult({ shock: 1 }).description;
   assert.match(d, /intermittent hemodialysis is preferred/);
   assert.match(d, /50 to 100 mg\/L/);
+});
+test('extrip UI: no input gives a neutral state, not a verdict', () => {
+  const r = extrip.computeResult({ unit: 1 });
+  assert.equal(r.value, 'Enter level or findings');
+  assert.doesNotMatch(r.value, /ECTR|No criterion/);
+  assert.equal(extrip.computeResult({ unit: 1, level: 0 }).value, 'Enter level or findings');
+});
+test('extrip UI: echoes the entered level and unit with the converted value', () => {
+  const d = extrip.computeResult({ unit: 2, level: 7000 }).description;
+  assert.match(d, /ENTERED:\*\* 7,000 umol\/L \(= 1,008 mg\/L/);
+  assert.match(extrip.computeResult({ unit: 1, level: 1400 }).description, /ENTERED:\*\* 1,400 mg\/L \(= 9,722 umol\/L/);
 });

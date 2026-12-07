@@ -2,7 +2,7 @@
 // Evidence is limited to the sources in CITATIONS. Abstract-only sources are labeled in their citation text.
 export const VALPROATE_TOXICITY_CRITICAL_ACTIONS = [
     { text: 'Send an ammonia level in every valproate overdose or encephalopathy, even when LFTs and the valproate level are normal', nodeId: 'vpa-workup' },
-    { text: 'Symptomatic hyperammonemia, encephalopathy or hepatotoxicity: L-carnitine 100 mg/kg IV (max 6 g), then 15 mg/kg IV every 4 h', nodeId: 'vpa-carnitine' },
+    { text: 'Symptomatic hyperammonemia, encephalopathy or hepatotoxicity, not being hemodialyzed: L-carnitine 100 mg/kg IV (max 6 g), then 15 mg/kg IV every 4 h', nodeId: 'vpa-carnitine' },
     { text: 'EXTRIP recommends dialysis for level above 1300 mg/L, cerebral edema or shock', nodeId: 'vpa-extrip' },
     { text: 'Levels can peak up to 18 h after overdose: repeat levels every 4 to 6 h in symptomatic patients until falling', nodeId: 'vpa-workup' },
     { text: 'Intubated patients require ICU admission', nodeId: 'vpa-icu' },
@@ -142,9 +142,11 @@ Coma is almost universal above 850 mg/L and can persist after the level normaliz
 
 **L-CARNITINE** is the antidote named in the sources reviewed, but the evidence is case reports with no controlled trials [1][3][5]. LITFL says carnitine is sometimes considered, with no convincing evidence of benefit [2].
 
-**INDICATION:** symptomatic patients with encephalopathy or hepatotoxicity and hyperammonemia [7]; decreased level of consciousness after overdose [5]; hyperammonemia or hepatotoxicity [6].`,
+**INDICATION:** symptomatic patients (encephalopathy or hepatotoxicity) not being hemodialyzed, with hyperammonemia [7]. When hemodialysis is indicated, the role of L-carnitine is less pertinent [7].
+
+Also: decreased level of consciousness after overdose [5]; hyperammonemia or hepatotoxicity [6].`,
         options: [
-            { label: 'Indication present', description: 'Encephalopathy, decreased consciousness, raised ammonia or hepatotoxicity', next: 'vpa-carnitine', urgency: 'critical' },
+            { label: 'Indication present', description: 'Not being hemodialyzed: encephalopathy, decreased consciousness, raised ammonia or hepatotoxicity', next: 'vpa-carnitine', urgency: 'critical' },
             { label: 'Ammonia normal and awake', description: 'Repeat ammonia if mental status changes', next: 'vpa-support' },
         ],
         citation: [1, 2, 3, 5, 6, 7, 8, 10, 11],
@@ -228,7 +230,7 @@ Weight-based doses: [L-Carnitine calculator](#/calculator/vpa-l-carnitine).`,
 - Acute hyperammonemia
 - pH 7.10 or lower
 
-Valproate dialyzes well in overdose because protein binding saturates [2][8]. Thresholds are from the published abstract; the full text was not reviewed. [EXTRIP calculator](#/calculator/vpa-extrip)`,
+Valproate is moderately dialyzable [4]; protein binding saturates above 120 mg/L [2]. Thresholds are from the published abstract; the full text was not reviewed. [EXTRIP calculator](#/calculator/vpa-extrip)`,
         options: [
             { label: 'Recommended criterion present', description: 'Level over 1300 mg/L, cerebral edema or shock', next: 'vpa-hd-recommended', urgency: 'critical' },
             { label: 'Only a suggested criterion', description: 'Level over 900 mg/L, ventilated coma, hyperammonemia or pH 7.10 or lower', next: 'vpa-hd-suggested', urgency: 'urgent' },
@@ -278,7 +280,7 @@ Valproate dialyzes well in overdose because protein binding saturates [2][8]. Th
 - LITFL (Australian criteria): over 1 g/kg ingested with level over 1000 mg/L; any ingestion with level over 1500 mg/L; severe toxicity with instability or lactic acidosis [2]
 - Quebec: consider hemodialysis at 6250 umol/L or higher [7]
 
-**CARNITINE:** L-carnitine is dialysable [7]. The sources reviewed set no standard dose adjustment for dialysis; ask pharmacy.`,
+**CARNITINE:** L-carnitine is dialysable [7]. No data suggest the L-carnitine dose should be modified for short-term use [7].`,
         citation: [2, 4, 7],
         next: 'vpa-disposition',
         summary: 'Intermittent hemodialysis preferred; stop at clinical improvement or level 50 to 100 mg/L.',

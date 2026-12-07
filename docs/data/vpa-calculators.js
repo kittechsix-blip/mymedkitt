@@ -17,16 +17,14 @@ export function calculateVpaCarnitine(input) {
     const k = VPA_CARNITINE;
     const w = input.weightKg;
     const load = k.loadMgPerKg * w;
-    const maintRaw = k.maintMgPerKg * w;
-    const maintCap = k.dailyCapMg / k.maintDosesPer24h;
-    const maint = Math.min(maintRaw, maintCap);
+    const maint = k.maintMgPerKg * w;
+    const loadMg = Math.min(load, k.loadMaxMg);
     const perrott = k.perrottMgPerKg * w;
     return {
-        loadMg: Math.min(load, k.loadMaxMg),
+        loadMg,
         loadCapped: load > k.loadMaxMg,
         maintMg: maint,
-        maintCapped: maintRaw > maintCap,
-        maintDailyMg: maint * k.maintDosesPer24h,
+        firstDayMg: loadMg + maint * k.maintDosesPer24h,
         perrottMg: Math.min(perrott, k.perrottMaxMg),
         perrottCapped: perrott > k.perrottMaxMg,
     };
@@ -84,8 +82,9 @@ export const VPA_L_CARNITINE_CALCULATOR = {
             label: 'L-carnitine IV loading dose',
             colorVar: '--color-danger',
             description: `**LOAD:** ${fmt(dose.loadMg)} mg IV over 30 to 60 min (100 mg/kg, maximum 6 g)${dose.loadCapped ? '. Limited by the 6 g maximum.' : '.'}`
-                + `\n\n**MAINTENANCE:** ${fmt(dose.maintMg)} mg IV every 4 h (15 mg/kg)${dose.maintCapped ? '. Limited so that 6 doses do not exceed 12 g/24 h (Quebec maximum).' : '.'}`
-                + `\n\n**24 H MAINTENANCE TOTAL:** ${fmt(dose.maintDailyMg)} mg across 6 doses, against a 12,000 mg/24 h maximum. The Quebec monograph does not say whether the load counts toward that maximum.`
+                + `\n\n**MAINTENANCE:** ${fmt(dose.maintMg)} mg IV every 4 h (15 mg/kg).`
+                + `\n\n**FIRST 24 H TOTAL:** ${fmt(dose.firstDayMg)} mg (load + six q4h doses). The Quebec monograph does not say whether the load counts toward its 12,000 mg/24 h maximum.`
+                + (dose.firstDayMg > VPA_CARNITINE.dailyCapMg ? '\n\n**ABOVE 12 G/24 H:** exceeds the Quebec monograph 24 h maximum; confirm the regimen with toxicology or the poison center (1-800-222-1222).' : '')
                 + `\n\n**ALTERNATIVE (PERROTT 2010, ABSTRACT ONLY):** 100 mg/kg once, then ${fmt(dose.perrottMg)} mg IV every 8 h (50 mg/kg, maximum 3 g per dose)${dose.perrottCapped ? '. Limited by the 3 g maximum.' : '.'}`
                 + '\n\n**STOP WHEN:** ammonia is normal or falling and the patient is clinically improving; confirm with the poison center. L-carnitine is dialysable (Quebec).',
         };
@@ -113,28 +112,37 @@ export const VPA_EXTRIP_CALCULATOR = {
         'Ghannoum M, Laliberte M, Nolin TD, et al. Extracorporeal treatment for valproic acid poisoning: systematic review and recommendations from the EXTRIP workgroup. Clin Toxicol (Phila). 2015;53(5):454-465. PMID 25950372 (abstract only).',
     ],
     computeResult(values) {
+        const unit = values.unit === 2 ? 'umol/L' : 'mg/L';
         const r = screenVpaExtrip({
             level: values.level,
-            unit: values.unit === 2 ? 'umol/L' : 'mg/L',
+            unit,
             cerebralEdema: values.cerebralEdema > 0,
             shock: values.shock > 0,
             ventilatedComa: values.ventilatedComa > 0,
             hyperammonemia: values.hyperammonemia > 0,
             phLow: values.phLow > 0,
         });
+        const anyInput = positiveFinite(values.level) || [values.cerebralEdema, values.shock, values.ventilatedComa, values.hyperammonemia, values.phLow].some((v) => v > 0);
+        if (!anyInput) {
+            return { value: 'Enter level or findings', label: 'EXTRIP', colorVar: '--color-warning',
+                description: '**NO INPUT YET**\n\nEnter the highest valproate level or turn on a clinical finding. No verdict is given until something is entered.' };
+        }
+        const entered = positiveFinite(values.level)
+            ? `**ENTERED:** ${fmt(values.level)} ${unit} (= ${fmt(Math.round(values.level * (unit === 'mg/L' ? 6250 / 900 : 900 / 6250)))} ${unit === 'mg/L' ? 'umol/L' : 'mg/L'}, approximate, using EXTRIP's 900 mg/L = 6250 umol/L pairing)\n\n`
+            : '';
         const list = (items) => items.map((i) => `- ${i}`).join('\n');
         const how = '\n\n**MODALITY:** intermittent hemodialysis is preferred (1D). If it is not available, intermittent hemoperfusion (1D) or CRRT (2D) is acceptable.'
             + '\n\n**STOP WHEN:** clinical improvement is apparent (1D) or the VPA level is 50 to 100 mg/L (350 to 700 umol/L) (2D).';
         if (r.verdict === 'recommended') {
             return { value: 'ECTR recommended', label: 'EXTRIP 1D', colorVar: '--color-danger',
-                description: `**RECOMMENDED CRITERIA MET (1D):**\n${list(r.recommended)}`
+                description: `${entered}**RECOMMENDED CRITERIA MET (1D):**\n${list(r.recommended)}`
                     + (r.suggested.length ? `\n\n**ALSO MET (SUGGESTED, 2D):**\n${list(r.suggested)}` : '') + how };
         }
         if (r.verdict === 'suggested') {
             return { value: 'ECTR suggested', label: 'EXTRIP 2D', colorVar: '--color-warning',
-                description: `**SUGGESTED CRITERIA MET (2D):**\n${list(r.suggested)}` + how };
+                description: `${entered}**SUGGESTED CRITERIA MET (2D):**\n${list(r.suggested)}` + how };
         }
         return { value: 'No criterion met', label: 'EXTRIP', colorVar: '--color-success',
-            description: '**NO EXTRIP CRITERION MET** with the inputs given.\n\nRepeat the screen with serial levels (peaks can be delayed up to 18 h) and as the clinical picture changes. Discuss with the poison center: 1-800-222-1222.' };
+            description: entered + '**NO EXTRIP CRITERION MET** with the inputs given.\n\nRepeat the screen with serial levels (peaks can be delayed up to 18 h) and as the clinical picture changes. Discuss with the poison center: 1-800-222-1222.' };
     },
 };

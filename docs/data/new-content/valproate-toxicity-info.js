@@ -20,7 +20,7 @@ export const VALPROATE_INFO_PAGES = [
         sections: [
             { heading: '1 · Stabilize', body: 'Airway, breathing and circulation. Check glucose. Send ECG, acetaminophen level, valproate level and **ammonia**. Call the poison center: **1-800-222-1222**. [2]' },
             { heading: '2 · Ammonia', body: 'Send it in every overdose or encephalopathy, even with normal LFTs and level. Open [Workup](#/node/vpa-workup). [1][8][10]' },
-            { heading: '3 · L-carnitine', body: 'For encephalopathy, decreased consciousness, raised ammonia or hepatotoxicity: **100 mg/kg IV (max 6 g), then 15 mg/kg IV every 4 h**. Open [L-carnitine](#/node/vpa-carnitine). [3][7]' },
+            { heading: '3 · L-carnitine', body: 'For symptomatic patients not being hemodialyzed (encephalopathy, decreased consciousness, raised ammonia or hepatotoxicity): **100 mg/kg IV (max 6 g), then 15 mg/kg IV every 4 h**. Open [L-carnitine](#/node/vpa-carnitine). [3][7]' },
             { heading: '4 · Dialysis', body: 'Recommended for level over **1300 mg/L**, cerebral edema or shock. Suggested for level over 900 mg/L, ventilated coma, hyperammonemia or pH 7.10 or lower. Open [EXTRIP](#/node/vpa-extrip). [4]' },
             { heading: '5 · Disposition', body: 'Under 200 mg/kg and well: observe 8 h. Intubated: ICU. Open [Disposition](#/node/vpa-disposition). [2]' },
         ],
