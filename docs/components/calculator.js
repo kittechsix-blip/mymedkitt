@@ -15405,7 +15405,7 @@ const MEASLES_VITAMIN_A_CALCULATOR = {
     subtitle: 'WHO Recommended Doses',
     description: 'Weight-based vitamin A dosing for measles. Reduces mortality and complication rates.',
     fields: [
-        { name: 'age', label: 'Age category', type: 'select', points: 0, selectOptions: [
+        { name: 'age', label: 'Age category', type: 'select', points: 0, hideOptionPoints: true, selectOptions: [
                 { label: 'Select age', points: 0 },
                 { label: '<6 months', points: 1 },
                 { label: '6-11 months', points: 2 },
