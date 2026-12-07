@@ -128,6 +128,23 @@ test('layout: two columns flowing down, rows at least 44px, no sideways scroll',
   await ctx.close();
 });
 
+test('no overprint: every name\'s text ends before its count and inside its own row (320, 360, 390)', async () => {
+  const { page, ctx } = await home(false);
+  for (const w of [320, 360, 390]) {
+    await page.setViewportSize({ width: w, height: 780 });
+    const bad = await page.evaluate(() => [...document.querySelectorAll('.dashboard-categories__index .category-card-v2')].flatMap(c => {
+      const name = c.querySelector('.category-card-v2__name')!;
+      const rg = document.createRange(); rg.selectNodeContents(name);
+      const right = Math.max(...[...rg.getClientRects()].map(r => r.right));
+      const countLeft = c.querySelector('.category-card-v2__count')!.getBoundingClientRect().left;
+      const rowRight = c.getBoundingClientRect().right;
+      return right <= countLeft + 0.01 && right <= rowRight + 0.01 ? [] : [`${name.textContent} text ${right.toFixed(1)} count ${countLeft.toFixed(1)} row ${rowRight.toFixed(1)}`];
+    }));
+    assert.deepEqual(bad, [], 'overprint at ' + w);
+  }
+  await ctx.close();
+});
+
 test('shared mode: no Hubs or Tricks, so no front row; the index is still there', async () => {
   const { page, ctx, errs } = await home(true);
   const r = await page.evaluate(() => ({

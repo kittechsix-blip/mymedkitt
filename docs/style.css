@@ -10741,18 +10741,16 @@ del[data-ts-kind="strike"] { text-decoration: line-through; text-decoration-thic
 .dashboard-categories .dashboard-categories__front .dashboard-hubs-card__title, .dashboard-categories .dashboard-categories__front .dashboard-tricks-card__title {
   flex: 1 1 0; min-width: 0; font: 500 14.5px/1.1 var(--font-serif); color: #141414; text-wrap: wrap;
 }
-.dashboard-categories .dashboard-categories__front > button::before { content: none; }
 .dashboard-categories .dashboard-categories__front > button:active { transform: translateY(2px); background: linear-gradient(to bottom, #F3E8DA, #FBF5EC); box-shadow: inset 0 2px 4px rgba(36,16,4,.25), 0 0 0 #C9AE92; }
 .dashboard-categories .dashboard-categories__index > .category-card-v2:active { background: #F3EBE2; transform: none; }
 .dashboard-categories .dashboard-categories__front > button:focus-visible { outline: 3px solid var(--color-umber); outline-offset: -3px; }
 
 .dashboard-categories .dashboard-categories__index > .category-card-v2 {
-  break-inside: avoid; display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 8px;
+  display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 8px;
   width: 100%; min-height: 44px; margin: 0; padding: 5px 2px; box-sizing: border-box; min-width: 0;
   border: 0; border-bottom: 1px solid #E7D6C4; border-radius: 0; background: transparent; box-shadow: none;
   text-align: left; overflow: visible; transition: background-color 120ms var(--ease-out);
 }
-.dashboard-categories .dashboard-categories__index > .category-card-v2:last-child:nth-child(odd) { grid-column: auto; }
 .dashboard-categories .dashboard-categories__index > .category-card-v2:focus-visible { outline: 3px solid var(--color-umber); outline-offset: -3px; }
 .dashboard-categories .category-card-v2__content { display: contents; }
 .dashboard-categories .category-card-v2__name {
@@ -10767,9 +10765,19 @@ del[data-ts-kind="strike"] { text-decoration: line-through; text-decoration-thic
 .dashboard-categories .dashboard-categories__word {
   position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
 }
+/* Narrow phones: 390px and wider keep the layout above. Below that, tighten the horizontal spacing first, then step the name size down. */
+@media (max-width: 389px) {
+  .dashboard-categories .dashboard-categories__index { column-gap: 10px; padding: 0 7px 2px; }
+  .dashboard-categories .dashboard-categories__head { margin: 0 7px; }
+  .dashboard-categories .dashboard-categories__front { column-gap: 10px; padding: 5px 7px 6px; }
+  .dashboard-categories .dashboard-categories__index > .category-card-v2 { gap: 4px; padding: 5px 0; }
+}
+@media (max-width: 374px) {
+  .dashboard-categories .category-card-v2__name { font-size: 15px; }
+}
 @media (max-width: 349px) {
-  .dashboard-categories .category-card-v2__name { font-size: 16px; }
-  .dashboard-categories .dashboard-categories__index { column-gap: 15px; }
+  .dashboard-categories .category-card-v2__name { font-size: 14px; }
+  .dashboard-categories .dashboard-categories__index { column-gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .dashboard-categories .dashboard-categories__index > .category-card-v2, .dashboard-categories .dashboard-categories__front > button { transition: none; }
