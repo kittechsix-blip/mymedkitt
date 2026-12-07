@@ -59,10 +59,10 @@ export const POTASSIUM_INFUSION_NODES: DecisionNode[] = [
     type: 'info',
     module: 2,
     title: 'DKA / HHS Potassium Rules',
-    body: 'Potassium determines whether insulin can safely start.\n\nDKA/HHS rules:\n- K <3.3 mEq/L: hold insulin; give [Potassium chloride IV](#/drug/potassium-chloride-iv/DKA severe hypokalemia) 10 mEq/hr until K >=3.3 (10-20 mEq/hr only with central access + continuous cardiac monitoring)\n- K 3.3-5.2 mEq/L: give 20-30 mEq potassium per LITRE of IV fluid while insulin runs — a concentration in the bag, not an hourly rate\n- K >5.2 mEq/L: do not give potassium initially; recheck q2h and start replacement when K falls into range\n\nUse a mix of potassium chloride, [potassium phosphate](#/drug/potassium-phosphate/DKA phosphate repletion), and [potassium acetate](#/drug/potassium-acetate/DKA) when phosphate deficit or hyperchloremia is relevant per protocol. Potassium phosphate delivers 1.47 mEq potassium per mmol of phosphorus — count it in the hourly potassium total.',
-    citation: [4, 5],
+    body: 'Potassium determines whether insulin can safely start.\n\nDKA/HHS rules [6]:\n- K ≤3.5 mEq/L: HOLD insulin. Replace potassium first ([Potassium chloride IV](#/drug/potassium-chloride-iv/DKA severe hypokalemia) 10 mEq/hr) and start insulin only once K is above 3.5 (recheck before starting). 10-20 mEq/hr only with central access + continuous cardiac monitoring\n- K >3.5 to <5.0 mEq/L: give 20-30 mEq potassium per LITRE of IV fluid while insulin runs — a concentration in the bag, not an hourly rate\n- K ≥5.0 mEq/L: hold potassium; recheck q2h and start replacement when K falls below 5.0\n\nUse a mix of potassium chloride, [potassium phosphate](#/drug/potassium-phosphate/DKA phosphate repletion), and [potassium acetate](#/drug/potassium-acetate/DKA) when phosphate deficit or hyperchloremia is relevant per protocol. Potassium phosphate delivers 1.47 mEq potassium per mmol of phosphorus — count it in the hourly potassium total.',
+    citation: [4, 5, 6],
     next: 'kclinf-monitor',
-    summary: 'In DKA/HHS, hold insulin when K <3.3 and replace before insulin.',
+    summary: 'DKA/HHS: K ≤3.5 = HOLD insulin. Replace potassium first; start insulin only once K is above 3.5.',
     safetyLevel: 'critical',
   },
   {
@@ -153,13 +153,14 @@ export const POTASSIUM_INFUSION_CITATIONS: Citation[] = [
   { num: 3, text: 'DailyMed. Potassium Chloride Injection prescribing information. Accessed 2026.' },
   { num: 4, text: 'Kitabchi AE, et al. Hyperglycemic Crises in Adult Patients With Diabetes. Diabetes Care. 2009;32(7):1335-1343.' },
   { num: 5, text: 'EMCrit/IBCC. Diabetic Ketoacidosis and Hypokalemia management chapters. Accessed 2026.' },
+  { num: 6, text: 'Umpierrez GE, Davis GM, ElSayed NA, et al. Hyperglycemic Crises in Adults With Diabetes: A Consensus Report. Diabetes Care. 2024;47(8):1257-1275. doi:10.2337/dci24-0032' },
 ];
 
 export const POTASSIUM_INFUSION_CRITICAL_ACTIONS = [
   { text: 'Never give IV potassium push.', nodeId: 'kclinf-stop' },
   { text: 'Confirm renal function/urine output and current K before routine infusion.', nodeId: 'kclinf-contra' },
   { text: 'Use pump and line tracing for every infusion.', nodeId: 'kclinf-access' },
-  { text: 'Hold insulin in DKA/HHS when K <3.3 mEq/L.', nodeId: 'kclinf-dka' },
+  { text: 'In DKA/HHS, HOLD insulin when K ≤3.5 mEq/L; start insulin only once K is above 3.5.', nodeId: 'kclinf-dka' },
   { text: 'Correct magnesium when low or hypokalemia is refractory.', nodeId: 'kclinf-mag' },
 ];
 

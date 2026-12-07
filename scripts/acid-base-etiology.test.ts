@@ -21,7 +21,7 @@ test('high gap routes through causes before mixed-disorder calculations',()=>{
 test('euglycemic DKA with weak urine ketones retains evaluation and potassium safeguards',()=>{
  const body=node('ab-cause-ketones').body;
  assert.match(body,/≥200.*known diabetes/);assert.match(body,/≥3\.0/);assert.match(body,/<7\.3/);assert.match(body,/<18/);
- assert.match(body,/near-normal glucose does not exclude DKA/);assert.match(body,/<3\.5.*>3\.5/);
+ assert.match(body,/near-normal glucose does not exclude DKA/);assert.match(body,/≤3\.5.*above 3\.5 mmol\/L/);
  assert.match(ketones,/not beta-hydroxybutyrate/);assert.match(ketones,/Do not use urine ketones to determine DKA resolution/);
 });
 test('alcohol history cannot force AKA or reflex insulin',()=>{

@@ -94,7 +94,7 @@ export const STOP_PAGES_04: Record<string, InfoPage> = {
     sections: [
       {
         heading: '🛑 Do NOT start insulin before repleting potassium',
-        body: 'Insulin drives potassium intracellularly. If serum K+ is <3.5 mEq/L, starting insulin can precipitate life-threatening hypokalemia and arrhythmias. Replace potassium first and recheck before starting insulin. [See potassium check node](#/node/dka-potassium-check).',
+        body: 'Insulin drives potassium intracellularly. If serum K+ is ≤3.5 mEq/L, starting insulin can precipitate life-threatening hypokalemia and arrhythmias. Replace potassium first and recheck before starting insulin. [See potassium check node](#/node/dka-potassium-check).',
       },
       {
         heading: '🛑 Do NOT drop glucose below 200–250 mg/dL without adding dextrose',

@@ -42,7 +42,7 @@ export const HYPERGLYCEMIA_ED_NODES: DecisionNode[] = [
   {
     id: 'hg-crisis', type: 'question', module: 1,
     title: 'Possible DKA, HHS or insulin deficiency',
-    body: '[Diagnostic criteria and labs](#/info/hg-labs). Check ketones and acidosis even with a near-normal glucose, especially on an [SGLT2 inhibitor](#/info/hg-x-sglt2). Get IV access, monitor, check volume and electrolytes, treat the trigger. Use a monitored crisis pathway, not oral outpatient therapy.\n\n[DKA/HHS consult](#/tree/dka). Mixed pictures happen: treat as a crisis.',
+    body: '[Diagnostic criteria and labs](#/info/hg-labs). Check ketones and acidosis even with a near-normal glucose, especially on an [SGLT2 inhibitor](#/info/hg-x-sglt2). Get IV access, monitor, check volume and electrolytes, treat the trigger. **Potassium gates insulin:** if K is 3.5 mEq/L or lower, HOLD insulin, replace potassium first and start insulin only once K is above 3.5 (recheck before starting). [2] Use a monitored crisis pathway, not oral outpatient therapy.\n\n[DKA/HHS consult](#/tree/dka). Mixed pictures happen: treat as a crisis.',
     citation: [2],
     options: [
       { label: 'Crisis confirmed, cannot exclude, or unstable', next: 'hg-admit', urgency: 'critical' },

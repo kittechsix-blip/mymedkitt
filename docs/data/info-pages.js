@@ -5651,7 +5651,7 @@ const AB_LACTATE_KETONES = {
         },
         {
             "heading": "Treatment differs: avoid reflex insulin for every ketone result",
-            "body": "**DKA:** use the [DKA protocol](#/tree/dka). Check potassium before insulin; if K <3.5 mmol/L, replace potassium and delay insulin until K is >3.5 mmol/L. [1]\n\n**Uncomplicated AKA:** carbohydrate/dextrose-containing fluids, volume replacement and thiamine when indicated; monitor and replace potassium, magnesium and phosphate. Give thiamine before or with carbohydrate when feasible, but do not delay urgent glucose for hypoglycemia. Insulin is generally unnecessary unless concurrent DKA or another indication exists and can cause hypoglycemia. [3]\n\n**Starvation:** carbohydrate and nutrition with electrolyte monitoring; assess refeeding risk in prolonged malnutrition. [Eating disorders / refeeding guidance](#/tree/eating-disorders)."
+            "body": "**DKA:** use the [DKA protocol](#/tree/dka). Check potassium before insulin; if K ≤3.5 mmol/L, HOLD insulin, replace potassium first and start insulin only once K is above 3.5 mmol/L. [1]\n\n**Uncomplicated AKA:** carbohydrate/dextrose-containing fluids, volume replacement and thiamine when indicated; monitor and replace potassium, magnesium and phosphate. Give thiamine before or with carbohydrate when feasible, but do not delay urgent glucose for hypoglycemia. Insulin is generally unnecessary unless concurrent DKA or another indication exists and can cause hypoglycemia. [3]\n\n**Starvation:** carbohydrate and nutrition with electrolyte monitoring; assess refeeding risk in prolonged malnutrition. [Eating disorders / refeeding guidance](#/tree/eating-disorders)."
         },
         {
             "heading": "Follow response, not the urine strip",
@@ -12948,7 +12948,7 @@ const DKA_SC_INSULIN_GUIDE = {
         },
         {
             heading: 'Monitoring Schedule',
-            body: '• **Glucose:** q1-2h until stable, then q2-4h\n• **K+ check:** Before each insulin dose (hold if <3.5 mEq/L)\n• **BMP:** q2-4h (Na, K, Cl, HCO3)\n• **BOHB:** q4h if available\n• **VBG/ABG:** q2-4h to assess pH recovery\n\n**K+ Rules (same as IV protocol):**\n• K+ <3.5 → Hold insulin, replete 20-40 mEq K+ over 1h, recheck\n• K+ >3.5 to <5.0 → Continue insulin, add K+ to IVF\n• K+ >5.3 → Continue insulin, hold K+ repletion',
+            body: '• **Glucose:** q1-2h until stable, then q2-4h\n• **K+ check:** Before each insulin dose (hold if ≤3.5 mEq/L)\n• **BMP:** q2-4h (Na, K, Cl, HCO3)\n• **BOHB:** q4h if available\n• **VBG/ABG:** q2-4h to assess pH recovery\n\n**K+ Rules (same as IV protocol):**\n• K+ ≤3.5 → HOLD insulin, replete 20-40 mEq K+ over 1h, recheck; start insulin only once K+ is above 3.5\n• K+ >3.5 to <5.0 → Continue insulin, add K+ to IVF\n• K+ ≥5.0 → Continue insulin, hold K+ repletion',
         },
         {
             heading: 'When Glucose Reaches 200-250 mg/dL',
@@ -12956,7 +12956,7 @@ const DKA_SC_INSULIN_GUIDE = {
         },
         {
             heading: 'Escalation to IV Insulin',
-            body: '**Convert to IV insulin if:**\n• Glucose not improving after 2-3 SC doses\n• Clinical deterioration (worsening mental status, hemodynamic instability)\n• Persistent acidosis despite SC insulin\n• K+ <3.5 mEq/L requiring aggressive repletion\n• Patient unable to tolerate PO fluids\n• Provider discretion\n\n**Transition:** Start [Regular insulin](#/drug/regular-insulin/DKA) IV drip at 0.1 U/kg/hr. No bolus needed when transitioning from SC.',
+            body: '**Convert to IV insulin if:**\n• Glucose not improving after 2-3 SC doses\n• Clinical deterioration (worsening mental status, hemodynamic instability)\n• Persistent acidosis despite SC insulin\n• K+ ≤3.5 mEq/L requiring aggressive repletion\n• Patient unable to tolerate PO fluids\n• Provider discretion\n\n**Transition:** Start [Regular insulin](#/drug/regular-insulin/DKA) IV drip at 0.1 U/kg/hr. No bolus needed when transitioning from SC.',
         },
         {
             heading: 'Transition to Maintenance Therapy',
@@ -20263,11 +20263,12 @@ const KCLINF_DKA_TOOL = {
     sections: [
         {
             heading: 'DKA/HHS',
-            body: '- K <3.5 mEq/L: hold insulin; give K 10 mEq/hr until K >3.5 (10-20 mEq/hr only via central line with cardiac monitoring)\n- K >3.5 to <5.0: add 20-30 mEq K per LITRE of IV fluid while insulin runs (concentration, not rate)\n- K >5.2: hold K initially; recheck q2h and start when K falls\n- Consider chloride/phosphate/acetate mix based on phosphate and acid-base status',
+            body: '- K ≤3.5 mEq/L: HOLD insulin; give K 10 mEq/hr and start insulin only once K is above 3.5 (10-20 mEq/hr only via central line with cardiac monitoring) [2]\n- K >3.5 to <5.0: give 20-30 mEq K per LITRE of IV fluid while insulin runs (concentration, not rate) [2]\n- K ≥5.0: hold potassium; recheck q2h and start replacement when K falls below 5.0 [2]\n- Consider chloride/phosphate/acetate mix based on phosphate and acid-base status',
         },
     ],
     citations: [
         { num: 1, text: 'Kitabchi AE, et al. Hyperglycemic Crises in Adult Patients With Diabetes. Diabetes Care. 2009;32(7):1335-1343.' },
+        { num: 2, text: 'Umpierrez GE, Davis GM, ElSayed NA, et al. Hyperglycemic Crises in Adults With Diabetes: A Consensus Report. Diabetes Care. 2024;47(8):1257-1275. doi:10.2337/dci24-0032' },
     ],
 };
 const KCLINF_STOP_TOOL = {
@@ -20277,7 +20278,7 @@ const KCLINF_STOP_TOOL = {
     sections: [
         {
             heading: 'Hard stops',
-            body: '- No pump\n- No line tracing\n- IV push order\n- Rate/concentration cannot be verified\n- Hyperkalemia or anuria without specialist plan\n- Insulin in DKA/HHS when K <3.5 before replacement is running',
+            body: '- No pump\n- No line tracing\n- IV push order\n- Rate/concentration cannot be verified\n- Hyperkalemia or anuria without specialist plan\n- Insulin in DKA/HHS when K ≤3.5 before replacement is running',
         },
     ],
     citations: [
@@ -28673,7 +28674,7 @@ const BEHAVIOR_CHANGE_HUB_STOP_PAGE = {
     id: "behavior-change-hub-stop",
     title: "Acute Behavior Change — Do NOT",
     subtitle: "Critical pitfalls to avoid",
-    citations: [],
+    citations: [{ num: 1, text: "Umpierrez GE, Davis GM, ElSayed NA, et al. Hyperglycemic Crises in Adults With Diabetes: A Consensus Report. Diabetes Care. 2024;47(8):1257-1275. doi:10.2337/dci24-0032" }],
     sections: [
         {
             heading: "🛑 Do NOT anchor on \"psych\" before a glucose and a focal exam",
@@ -28697,7 +28698,7 @@ const BEHAVIOR_CHANGE_HUB_STOP_PAGE = {
         },
         {
             heading: "🛑 Do NOT start insulin before replacing potassium in DKA",
-            body: "Insulin drives potassium intracellularly and can trigger **fatal hypokalemia** — do NOT start the insulin infusion if K+ is <3.3 mEq/L until it is replaced. Resuscitate with fluids first, then insulin with careful potassium repletion. [DKA sequence](#/node/beh-dka-verdict).",
+            body: "Insulin drives potassium intracellularly and can trigger **fatal hypokalemia** — do NOT start the insulin infusion if K+ is ≤3.5 mEq/L: replace potassium first and start insulin only once K+ is above 3.5 mEq/L [1]. Resuscitate with fluids first, then insulin with careful potassium repletion. [DKA sequence](#/node/beh-dka-verdict).",
         },
         {
             heading: "🛑 Do NOT delay steroids for confirmatory testing in adrenal crisis",

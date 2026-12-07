@@ -278,9 +278,9 @@ export const BEHAVIOR_CHANGE_HUB_NODES: DecisionNode[] = [
     type: 'result',
     module: 2,
     title: 'DKA / HHS — Fluids, Insulin, Potassium',
-    body: 'Open [DKA](#/tree/dka) for the full pathway.\n\n**Next steps:**\n- **IV fluid resuscitation** first (isotonic), then **insulin infusion**, with careful **potassium repletion** (do NOT start insulin if K⁺ <3.5 mmol/L; replace potassium first and start insulin once K⁺ is >3.5).\n- **Find the precipitant** (infection, missed insulin, MI, new-onset diabetes).\n- Monitor glucose, electrolytes, and the anion gap; watch for cerebral edema in children.\n- Behavior change/AMS in DKA/HHS resolves with correction of the metabolic derangement.',
-    recommendation: 'Fluids → insulin infusion → potassium repletion (hold insulin if K<3.3); treat the precipitant; monitor gap/electrolytes.',
-    citation: [6],
+    body: 'Open [DKA](#/tree/dka) for the full pathway.\n\n**Next steps:**\n- **IV fluid resuscitation** first (isotonic), then **insulin infusion**, with careful **potassium repletion** (K⁺ ≤3.5 mmol/L: HOLD insulin. Replace potassium first and start insulin only once K⁺ is above 3.5, recheck before starting).\n- **Find the precipitant** (infection, missed insulin, MI, new-onset diabetes).\n- Monitor glucose, electrolytes, and the anion gap; watch for cerebral edema in children.\n- Behavior change/AMS in DKA/HHS resolves with correction of the metabolic derangement.',
+    recommendation: 'Fluids → insulin infusion → potassium repletion (HOLD insulin if K ≤3.5; start it only once K is above 3.5); treat the precipitant; monitor gap/electrolytes.',
+    citation: [6, 8],
     safetyLevel: 'warning',
     confidence: 'recommended',
   },
@@ -492,6 +492,7 @@ export const BEHAVIOR_CHANGE_HUB_CITATIONS: Citation[] = [
   { num: 5, text: 'Boyer EW, Shannon M. The Serotonin Syndrome. N Engl J Med. 2005;352(11):1112-1120; Berman BD. Neuroleptic Malignant Syndrome. Neurohospitalist. 2011;1(1):41-47; The ASAM Clinical Practice Guideline on Alcohol Withdrawal Management. J Addict Med. 2020;14(3S Suppl 1):1-72. doi:10.1097/ADM.0000000000000668. https://pubmed.ncbi.nlm.nih.gov/32511109/' },
   { num: 6, text: 'Ross DS, et al. ATA Guidelines for Hyperthyroidism/Thyroid Storm. Thyroid. 2016; Bornstein SR, et al. Diagnosis and Treatment of Primary Adrenal Insufficiency: Endocrine Society Guideline. J Clin Endocrinol Metab. 2016; ADA Standards (DKA/HHS).' },
   { num: 7, text: 'Evans L, et al. Surviving Sepsis Campaign 2021. Crit Care Med. 2021;49(11):e1063-e1143; Inouye SK, et al. Delirium in elderly people. Lancet. 2014;383(9920):911-922.' },
+  { num: 8, text: 'Umpierrez GE, Davis GM, ElSayed NA, et al. Hyperglycemic Crises in Adults With Diabetes: A Consensus Report. Diabetes Care. 2024;47(8):1257-1275. doi:10.2337/dci24-0032' },
 ];
 
 export const BEHAVIOR_CHANGE_HUB_NODE_COUNT = BEHAVIOR_CHANGE_HUB_NODES.length;
