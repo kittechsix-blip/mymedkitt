@@ -16,7 +16,6 @@ import { chooserKey, findTie, openChooser, warmTie, type ChooserState, type TieC
 import { getConsultTitle } from './consult-flow.js';
 import { OVERLAY_SELECTOR } from '../services/consult-history.js';
 import { showDrugModal } from './drug-store.js';
-import { showShareModal } from './share-modal.js';
 import { sinkTrack } from '../services/kittmd-analytics.js';
 import { rankBucket, resultBucket } from '../services/telemetry.js';
 import { getPins } from '../services/pins.js';
@@ -1088,90 +1087,6 @@ export function renderDashboard(container: HTMLElement): void {
     });
     dashboard.appendChild(unlockBtn);
   }
-
-  // ---- Share & Install card ----
-  const shareCard = document.createElement('button');
-  shareCard.className = 'dashboard-share-card';
-  shareCard.type = 'button';
-  shareCard.setAttribute('aria-label', 'Share myMedKitt — show QR code to install on another device');
-
-  const shareIcon = document.createElement('div');
-  shareIcon.className = 'dashboard-share-card__icon';
-  shareIcon.innerHTML = `
-    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <rect x="3" y="3" width="7" height="7" rx="1"/>
-      <rect x="14" y="3" width="7" height="7" rx="1"/>
-      <rect x="3" y="14" width="7" height="7" rx="1"/>
-      <path d="M14 14h3v3h-3zM18 18h3M14 21h3M21 14v3M21 21h0"/>
-    </svg>
-  `;
-  shareCard.appendChild(shareIcon);
-
-  const shareBody = document.createElement('div');
-  shareBody.className = 'dashboard-share-card__body';
-
-  const shareTitle = document.createElement('div');
-  shareTitle.className = 'dashboard-share-card__title';
-  shareTitle.textContent = 'Share & Install';
-  shareBody.appendChild(shareTitle);
-
-  const shareSub = document.createElement('div');
-  shareSub.className = 'dashboard-share-card__sub';
-  shareSub.textContent = 'Show the QR code so anyone can scan to install myMedKitt on their phone.';
-  shareBody.appendChild(shareSub);
-
-  shareCard.appendChild(shareBody);
-
-  const shareArrow = document.createElement('div');
-  shareArrow.className = 'dashboard-share-card__arrow';
-  shareArrow.textContent = '→';
-  shareArrow.setAttribute('aria-hidden', 'true');
-  shareCard.appendChild(shareArrow);
-
-  shareCard.addEventListener('click', () => showShareModal());
-  dashboard.appendChild(shareCard);
-
-  // ---- Get the Claude Skill card (WingMan coordinator — links to skill.html) ----
-  const skillCard = document.createElement('button');
-  skillCard.className = 'dashboard-share-card';
-  skillCard.type = 'button';
-  skillCard.setAttribute('aria-label', 'Get the myMedKitt Claude skill — for licensed clinicians');
-
-  const skillIcon = document.createElement('div');
-  skillIcon.className = 'dashboard-share-card__icon';
-  skillIcon.innerHTML = `
-    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4z"/>
-      <path d="M18 14l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>
-    </svg>
-  `;
-  skillCard.appendChild(skillIcon);
-
-  const skillBody = document.createElement('div');
-  skillBody.className = 'dashboard-share-card__body';
-
-  const skillTitle = document.createElement('div');
-  skillTitle.className = 'dashboard-share-card__title';
-  skillTitle.textContent = 'Get the Claude Skill';
-  skillBody.appendChild(skillTitle);
-
-  const skillSub = document.createElement('div');
-  skillSub.className = 'dashboard-share-card__sub';
-  skillSub.textContent = "Bring myMedKitt's consult reasoning into Claude. For licensed clinicians.";
-  skillBody.appendChild(skillSub);
-
-  skillCard.appendChild(skillBody);
-
-  const skillArrow = document.createElement('div');
-  skillArrow.className = 'dashboard-share-card__arrow';
-  skillArrow.textContent = '→';
-  skillArrow.setAttribute('aria-hidden', 'true');
-  skillCard.appendChild(skillArrow);
-
-  skillCard.addEventListener('click', () => {
-    window.location.href = 'skill.html';
-  });
-  dashboard.appendChild(skillCard);
 
   // ---- Disclaimer ----
   const disclaimer = document.createElement('p');

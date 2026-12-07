@@ -59,7 +59,7 @@ test('rail listeners go through one AbortController signal, and the previous one
 test('CSS: no prototype selectors, shared 44px consult-header rule no longer lists the specialty keys', () => {
   assert.ok(!css.includes('[data-rsi-n07]'));
   assert.ok(!css.includes('rsi-n07'));
-  const i = css.indexOf('.consult-flow-header__share, .consult-flow-header__home {\n  width: 44px');
+  const i = css.indexOf('.consult-flow-header__exit,\n.consult-flow-header__home {\n  width: 44px');
   assert.ok(i > 0);
   assert.ok(!css.slice(i - 200, i + 300).includes('.specialty-view__back'));
   assert.ok(css.includes('.specialty-view__list[data-rail]'));

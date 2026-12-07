@@ -906,13 +906,13 @@ function renderConsultSearch(container) {
         // Drawn warning triangle in place of the glyph (onc-drug-consult keeps its own)
         criticalBtn.querySelector('.critical-actions-btn__icon')?.replaceChildren(createPlateIcon('warning'));
     }
-    // The search key and Critical sit on the header plate, before the share key. No header or share key: keep the old bar.
+    // The search key and Critical sit on the header plate, before the home key. No header or home key: keep the old bar.
     const header = container.querySelector('.consult-flow-header');
-    const share = header?.querySelector(':scope > .consult-flow-header__share') ?? null;
-    if (header && share) {
-        header.insertBefore(toggleBtn, share);
+    const home = header?.querySelector(':scope > .consult-flow-header__home') ?? null;
+    if (header && home) {
+        header.insertBefore(toggleBtn, home);
         if (criticalBtn)
-            header.insertBefore(criticalBtn, share);
+            header.insertBefore(criticalBtn, home);
         // The bar under the plate only shows while the field is open, or while a RAPID key still lives in it.
         if (!rapidKey)
             wrapper.classList.add('consult-search--lifted');
@@ -1220,37 +1220,6 @@ function renderFlowHeader(container, categoryId) {
     };
     addFact(progress.querySelectorAll('.section-rail__seg').length, 'section');
     addFact(currentTreeId ? getToolbarConfig(currentTreeId).tools.length : 0, 'tool');
-    // Share button
-    const shareBtn = document.createElement('button');
-    shareBtn.className = 'consult-flow-header__share';
-    shareBtn.append(createPlateIcon('share'), keyLabel('Share'));
-    shareBtn.setAttribute('aria-label', 'Share consult link');
-    shareBtn.addEventListener('click', () => {
-        const treeId = currentTreeId ?? '';
-        if (!treeId)
-            return;
-        const url = `${window.location.origin}${window.location.pathname}#/share/${treeId}`;
-        const consultTitle = getConsultTitle(treeId);
-        const categories = getAllCategories();
-        const cat = categories.find(c => c.decisionTrees.some(t => t.id === treeId));
-        const catName = cat ? cat.name : '';
-        const shareTitle = `myMedKitt: ${consultTitle}`;
-        const shareText = catName ? `${catName} — ${consultTitle}` : consultTitle;
-        if (navigator.share) {
-            navigator.share({ title: shareTitle, text: shareText, url }).catch(() => { });
-        }
-        else {
-            navigator.clipboard.writeText(url).then(() => {
-                const shareIcon = shareBtn.querySelector('svg');
-                const tick = document.createElement('span');
-                tick.className = 'plate-icon consult-flow-header__tick';
-                tick.setAttribute('aria-hidden', 'true');
-                tick.textContent = '\u2713';
-                shareIcon?.replaceWith(tick);
-                setTimeout(() => { tick.replaceWith(createPlateIcon('share')); }, 1500);
-            }).catch(() => { });
-        }
-    });
     // Home button
     const homeBtn = document.createElement('button');
     homeBtn.className = 'consult-flow-header__home';
@@ -1260,11 +1229,10 @@ function renderFlowHeader(container, categoryId) {
         removeContextualToolbar();
         router.navigate('/');
     });
-    // Row 1: exit, start over, pin ... share, home. Row 2: full title. Row 3: "Section N of M".
+    // Row 1: exit, start over, pin ... home. Row 2: full title. Row 3: "Section N of M".
     header.appendChild(exitBtn);
     header.appendChild(resetBtn);
     header.appendChild(pinBtn);
-    header.appendChild(shareBtn);
     header.appendChild(homeBtn);
     header.appendChild(title);
     if (facts.childNodes.length)

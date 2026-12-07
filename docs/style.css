@@ -1559,21 +1559,6 @@ body::before {
   display: none;
 }
 
-.consult-flow-header__share {
-  width: 36px;
-  height: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: none;
-  background: rgba(255,255,255,0.15);
-  border-radius: 50%;
-  cursor: pointer;
-  color: #FFFFFF;
-  font-size: 16px;
-  -webkit-tap-highlight-color: transparent;
-}
-
 .consult-flow-header__home {
   width: 36px;
   height: 36px;
@@ -1594,14 +1579,12 @@ body::before {
    transparent ::after overlay extends the hit area beyond the visible icon. */
 .consult-flow-header__back,
 .consult-flow-header__exit,
-.consult-flow-header__share,
 .consult-flow-header__home {
   position: relative;
 }
 
 .consult-flow-header__back::after,
 .consult-flow-header__exit::after,
-.consult-flow-header__share::after,
 .consult-flow-header__home::after {
   content: "";
   position: absolute;
@@ -7458,63 +7441,8 @@ body:has(.hubs-home) .app-header, body:has(.tricks-home) .app-header { display: 
 
 
 /* ============================================================
-   Share & Install Card (dashboard) + Modal
+   Share modal
    ============================================================ */
-.dashboard-share-card {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  width: calc(100% - 32px);
-  margin: 8px 16px 16px;
-  padding: 14px 56px 14px 16px;
-  background: linear-gradient(135deg, #FFFFFF 0%, #EEF4FF 100%);
-  border: 2px solid #4a90d9;
-  border-radius: 16px;
-  text-align: left;
-  cursor: pointer;
-  box-shadow: 0 4px 12px rgba(74, 144, 217, 0.18);
-  -webkit-tap-highlight-color: transparent;
-  transition: transform 0.1s ease, box-shadow 0.1s ease;
-}
-.dashboard-share-card:active {
-  transform: translateY(1px);
-  box-shadow: 0 2px 6px rgba(74, 144, 217, 0.18);
-}
-.dashboard-share-card__icon {
-  flex: 0 0 auto;
-  width: 44px;
-  height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 12px;
-  background: #4a90d9;
-  color: #FFFFFF;
-}
-.dashboard-share-card__body { flex: 1 1 auto; min-width: 0; }
-.dashboard-share-card__title {
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--color-text-primary);
-  margin-bottom: 2px;
-}
-.dashboard-share-card__sub {
-  font-size: 12px;
-  color: var(--color-text-primary);
-  opacity: 0.75;
-  line-height: 1.4;
-}
-.dashboard-share-card__arrow {
-  position: absolute;
-  top: 50%;
-  right: 18px;
-  transform: translateY(-50%);
-  font-size: 22px;
-  color: #4a90d9;
-  font-weight: 700;
-}
-
 /* ---- Modal ---- */
 .share-modal-overlay {
   position: fixed;
@@ -9858,14 +9786,14 @@ body:has(.drug-plate) .app-header { display: none; }
 }
 .consult-flow-header { gap: 8px; padding: 10px 12px 12px; }
 .consult-flow-header__back, .consult-flow-header__exit,
-.consult-flow-header__share, .consult-flow-header__home {
+.consult-flow-header__home {
   width: 44px; height: 44px; border-radius: 8px; flex-shrink: 0;
   background: rgba(255,233,210,.14);
   box-shadow: inset 0 1px 0 rgba(255,233,210,.35), inset 0 -1px 0 rgba(30,8,3,.5), 0 1px 2px rgba(30,8,3,.3);
   color: #FFFFFF; transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
 }
 .consult-flow-header__back:active, .consult-flow-header__exit:active,
-.consult-flow-header__share:active, .consult-flow-header__home:active {
+.consult-flow-header__home:active {
   transform: translateY(1px) scale(.96); box-shadow: inset 0 1px 3px rgba(30,8,3,.5);
 }
 /* specialty page head: Back and Home are raised paper keys with a word under the icon (same key language as the consult tools row) */
@@ -9925,8 +9853,7 @@ body:has(.drug-plate) .app-header { display: none; }
 }
 .specialty-rail__bubble[hidden] { display: none; }
 @media (prefers-reduced-motion: reduce) { .specialty-view__header .specialty-view__key { transition: none; } }
-.consult-flow-header__share, .consult-flow-header__home { margin-left: auto; }
-.consult-flow-header__share + .consult-flow-header__home { margin-left: 0; }
+.consult-flow-header__home { margin-left: auto; }
 @media (max-width: 360px) {
   .consult-flow-header { gap: 4px; padding: 10px 8px 12px; }
   .consult-flow-header__home { width: 40px; }
@@ -9934,13 +9861,12 @@ body:has(.drug-plate) .app-header { display: none; }
 
 /* ---------- consult plate: Search and Critical live on the plate (RSI e05), seven tools on one row on phones (RSI k07) ---------- */
 /* The search key is the app's own button, re-parented into the header (consult-flow.ts renderConsultSearch). */
-/* Critical on the plate: same red (never retinted), centred between the key groups; Share and Home follow it.
+/* Critical on the plate: same red (never retinted), centred between the key groups; Home follows it.
    Its size and look are the tool-key rules below. */
 .consult-flow-header > .critical-actions-btn { margin: 0 auto; }
-.consult-flow-header > .critical-actions-btn ~ .consult-flow-header__share { margin-left: 0; }
 /* ---------- consult plate tool keys: seven equal raised paper keys, line icon over a short label (like the bottom tool rail) ----------
    Scoped to the full consult header (has Exit); onc-drug-consult's header keeps its own look. */
-.consult-flow-header:has(> .consult-flow-header__exit) > :is(.consult-flow-header__exit, .consult-flow-header__reset, .consult-flow-header__pin, .consult-search__toggle, .critical-actions-btn, .consult-flow-header__share, .consult-flow-header__home) {
+.consult-flow-header:has(> .consult-flow-header__exit) > :is(.consult-flow-header__exit, .consult-flow-header__reset, .consult-flow-header__pin, .consult-search__toggle, .critical-actions-btn, .consult-flow-header__home) {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
   width: 100%; min-width: 44px; height: 52px; padding: 4px 1px; box-sizing: border-box;
   border: 1px solid #D5BFA5; border-bottom-color: #A98B6D; border-radius: 6px;
@@ -9951,8 +9877,8 @@ body:has(.drug-plate) .app-header { display: none; }
   -webkit-tap-highlight-color: transparent;
   transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
 }
-.consult-flow-header:has(> .consult-flow-header__exit) > :is(.consult-flow-header__exit, .consult-flow-header__reset, .consult-flow-header__pin, .consult-search__toggle, .consult-flow-header__share, .consult-flow-header__home)::after { display: none; }
-.consult-flow-header:has(> .consult-flow-header__exit) > :is(.consult-flow-header__exit, .consult-flow-header__reset, .consult-flow-header__pin, .consult-search__toggle, .critical-actions-btn, .consult-flow-header__share, .consult-flow-header__home):active {
+.consult-flow-header:has(> .consult-flow-header__exit) > :is(.consult-flow-header__exit, .consult-flow-header__reset, .consult-flow-header__pin, .consult-search__toggle, .consult-flow-header__home)::after { display: none; }
+.consult-flow-header:has(> .consult-flow-header__exit) > :is(.consult-flow-header__exit, .consult-flow-header__reset, .consult-flow-header__pin, .consult-search__toggle, .critical-actions-btn, .consult-flow-header__home):active {
   transform: translateY(1px) scale(.97);
   box-shadow: inset 0 1px 3px rgba(36,16,4,.28), 0 1px 1px rgba(36,16,4,.2);
   background: linear-gradient(to bottom, #F3E8DA, #FBF5EC);
@@ -9994,7 +9920,7 @@ body:has(.drug-plate) .app-header { display: none; }
 .consult-flow-header:has(> .consult-flow-header__exit) > .critical-actions-btn .critical-actions-btn__icon { display: flex; line-height: 1; }
 .consult-flow-header:has(> .consult-flow-header__exit) > .critical-actions-btn .critical-actions-btn__label { font-size: 13px; font-weight: 700; }
 @media (min-width: 601px) {
-  .consult-flow-header:has(> .consult-flow-header__exit) > :is(.consult-flow-header__exit, .consult-flow-header__reset, .consult-flow-header__pin, .consult-search__toggle, .critical-actions-btn, .consult-flow-header__share, .consult-flow-header__home) { width: 68px; }
+  .consult-flow-header:has(> .consult-flow-header__exit) > :is(.consult-flow-header__exit, .consult-flow-header__reset, .consult-flow-header__pin, .consult-search__toggle, .critical-actions-btn, .consult-flow-header__home) { width: 68px; }
   .consult-flow-header:has(> .consult-flow-header__exit) > .critical-actions-btn { width: 84px; }
 }
 @media (prefers-reduced-motion: reduce) { .consult-flow-header:has(> .consult-flow-header__exit) > button { transition: none; } }
@@ -10008,48 +9934,44 @@ body:has(.drug-plate) .app-header { display: none; }
 @media (max-width: 359px) {
   .consult-flow-header { gap: 4px; padding: 10px 8px 10px; }
   .consult-flow-header > .critical-actions-btn { margin: 0; }
-  .consult-flow-header > .critical-actions-btn ~ .consult-flow-header__share { margin-left: auto; }
-  /* row one: Exit, Start over, Pin, Search ... Home; row two: Critical ... Share; then title, progress, switch */
+  /* row one: Exit, Start over, Pin, Search ... Home; row two: Critical; then title, progress, switch */
   .consult-flow-header > .critical-actions-btn { order: 2; }
-  .consult-flow-header__share { order: 3; }
-  .consult-flow-header__share + .consult-flow-header__home { margin-left: auto; }
   .consult-flow-header > .consult-flow-header__title, .consult-flow-header > .consult-flow-header__progress, .consult-flow-header > .layout-switch { order: 5; }
   /* fixed key widths (6 or 7 keys wrap as before; Critical is wider) */
-  .consult-flow-header:has(> .consult-flow-header__exit) > :is(.consult-flow-header__exit, .consult-flow-header__reset, .consult-flow-header__pin, .consult-search__toggle, .critical-actions-btn, .consult-flow-header__share, .consult-flow-header__home) { width: 52px; }
+  .consult-flow-header:has(> .consult-flow-header__exit) > :is(.consult-flow-header__exit, .consult-flow-header__reset, .consult-flow-header__pin, .consult-search__toggle, .critical-actions-btn, .consult-flow-header__home) { width: 52px; }
   .consult-flow-header:has(> .consult-flow-header__exit) > .critical-actions-btn { width: 72px; }
 }
 
-/* Phones 360-600px: the seven tools share one row; the title gets its own full-width row (Playfair Display); under it one quiet
+/* Phones 360-600px: the six tools share one row; the title gets its own full-width row (Playfair Display); under it one quiet
    line, counts left and the compact Cards/Outline switch right; the section rail on row four.
    Scoped to the full consult header (has Exit); onc-drug-consult keeps the flex header. */
 @media (min-width: 360px) and (max-width: 600px) {
   .consult-flow-header:has(> .consult-flow-header__exit) {
     display: grid;
-    grid-template-columns: repeat(4, minmax(44px, 1fr)) minmax(66px, 1.5fr) repeat(2, minmax(44px, 1fr));
+    grid-template-columns: repeat(4, minmax(44px, 1fr)) minmax(66px, 1.5fr) minmax(44px, 1fr);
     grid-template-areas:
-      "exit reset pin search critical share home"
-      "title title title title title title title"
-      "facts facts facts facts switch switch switch"
-      "progress progress progress progress progress progress progress";
+      "exit reset pin search critical home"
+      "title title title title title title"
+      "facts facts facts facts switch switch"
+      "progress progress progress progress progress progress";
     gap: 5px 3px;
     padding: 10px 6px 8px;
     align-items: center;
   }
-  /* no Critical on this consult: six tools share the row, no hole */
+  /* no Critical on this consult: five tools share the row, no hole */
   .consult-flow-header:has(> .consult-flow-header__exit):not(:has(> .critical-actions-btn)) {
-    grid-template-columns: repeat(6, minmax(44px, 1fr));
+    grid-template-columns: repeat(5, minmax(44px, 1fr));
     grid-template-areas:
-      "exit reset pin search share home"
-      "title title title title title title"
-      "facts facts facts switch switch switch"
-      "progress progress progress progress progress progress";
+      "exit reset pin search home"
+      "title title title title title"
+      "facts facts facts switch switch"
+      "progress progress progress progress progress";
   }
   .consult-flow-header:has(> .consult-flow-header__exit) > .consult-flow-header__exit { grid-area: exit; }
   .consult-flow-header:has(> .consult-flow-header__exit) > .consult-flow-header__reset { grid-area: reset; }
   .consult-flow-header:has(> .consult-flow-header__exit) > .consult-flow-header__pin { grid-area: pin; }
   .consult-flow-header:has(> .consult-flow-header__exit) > .consult-search__toggle { grid-area: search; }
   .consult-flow-header:has(> .consult-flow-header__exit) > .critical-actions-btn { grid-area: critical; }
-  .consult-flow-header:has(> .consult-flow-header__exit) > .consult-flow-header__share { grid-area: share; }
   .consult-flow-header:has(> .consult-flow-header__exit) > .consult-flow-header__home { grid-area: home; }
   /* title: the full width of the plate, Playfair Display, cream on umber */
   .consult-flow-header:has(> .consult-flow-header__exit) > .consult-flow-header__title {
@@ -10847,7 +10769,7 @@ body:has(> .contextual-toolbar) footer.legal-footer {
 .category-card-v2::before, .category-card-v2::after { display: none; }
 /* Every Home card stands alone in its own milled-umber frame (Andy, 2026-12-03): the frame, not the paper,
    separates one card from the next. Light from above: pale top edge, dark bottom edge, a lift underneath. */
-.category-card-v2, .dashboard-share-card {
+.category-card-v2 {
   background: #FFFFFF;
   border-style: solid; border-width: 5px;
   border-color: var(--mb-top) var(--mb-right) var(--mb-bottom) var(--mb-left);
@@ -10855,7 +10777,7 @@ body:has(> .contextual-toolbar) footer.legal-footer {
   box-shadow: 0 0 0 1px var(--mb-edge), inset 0 0 0 1px rgba(255,226,198,.6),
     inset 0 3px 8px -3px rgba(36,16,4,.3), 0 10px 20px -10px rgba(36,16,4,.55), 0 2px 5px rgba(36,16,4,.16);
 }
-.category-card-v2:active, .dashboard-share-card:active {
+.category-card-v2:active {
   transform: translateY(1px) scale(.985); background: #F3EBE2;
   box-shadow: 0 0 0 1px var(--mb-edge), inset 0 0 0 1px rgba(255,226,198,.6),
     inset 0 3px 8px -3px rgba(36,16,4,.3), 0 3px 6px -3px rgba(36,16,4,.5);

@@ -1,5 +1,5 @@
 /**
- * Consult header: Search and Critical sit on the header plate (before Share), the bar under the plate hides when
+ * Consult header: Search and Critical sit on the header plate (before Home), the bar under the plate hides when
  * lifted, and the phone grid gives every tool its own track. Source-contract test, same style as consult-search-plates.test.ts.
  * Run: node --test scripts/consult-header-keys.test.ts
  */
@@ -14,14 +14,14 @@ const body = flow.slice(start, flow.indexOf('function rapidOpts(', start));
 
 test('renderConsultSearch found', () => assert.ok(start > 0 && body.length > 500));
 
-test('Search and Critical are inserted into the header before the share key, Search first', () => {
+test('Search and Critical are inserted into the header before the home key, Search first', () => {
   assert.ok(body.includes("container.querySelector('.consult-flow-header')"));
-  assert.ok(body.includes('header.insertBefore(toggleBtn, share)'));
-  assert.ok(body.includes('header.insertBefore(criticalBtn, share)'));
-  assert.ok(body.indexOf('header.insertBefore(toggleBtn, share)') < body.indexOf('header.insertBefore(criticalBtn, share)'));
+  assert.ok(body.includes('header.insertBefore(toggleBtn, home)'));
+  assert.ok(body.includes('header.insertBefore(criticalBtn, home)'));
+  assert.ok(body.indexOf('header.insertBefore(toggleBtn, home)') < body.indexOf('header.insertBefore(criticalBtn, home)'));
 });
 
-test('without a header or share key the old bar keeps both keys (Critical never dropped)', () => {
+test('without a header or home key the old bar keeps both keys (Critical never dropped)', () => {
   assert.ok(body.includes('wrapper.appendChild(toggleBtn)'));
   assert.ok(body.includes('wrapper.appendChild(criticalBtn)'));
 });
@@ -62,8 +62,8 @@ test('opening search scrolls #main-content to the top before the field takes foc
 });
 
 test('CSS: phone grid has a track for Search and Critical, and a six-track fallback with no Critical', () => {
-  assert.ok(css.includes('"exit reset pin search critical share home"'));
-  assert.ok(css.includes('"exit reset pin search share home"'));
+  assert.ok(css.includes('"exit reset pin search critical home"'));
+  assert.ok(css.includes('"exit reset pin search home"'));
   assert.ok(css.includes(':not(:has(> .critical-actions-btn))'));
 });
 
@@ -77,9 +77,9 @@ const header = flow.slice(flow.indexOf('function renderFlowHeader('), flow.index
 test('every tool key carries a visible aria-hidden label and keeps its aria-label', () => {
   const helper = flow.slice(flow.indexOf('function keyLabel('), flow.indexOf('function renderFlowHeader('));
   assert.ok(helper.includes("'consult-flow-header__key-label'") && helper.includes("setAttribute('aria-hidden', 'true')"));
-  for (const word of ['Pin', 'Share', 'Home', 'Start over']) assert.ok(header.includes(`keyLabel('${word}')`), word);
+  for (const word of ['Pin', 'Home', 'Start over']) assert.ok(header.includes(`keyLabel('${word}')`), word);
   assert.ok(body.includes("keyLabel('Search')"));
-  for (const aria of ["'Start over from the first card'", "'Share consult link'", "'Home'"]) assert.ok(header.includes(aria), aria);
+  for (const aria of ["'Start over from the first card'", "'Home'"]) assert.ok(header.includes(aria), aria);
   assert.ok(header.includes("'Unpin consult' : 'Pin consult'"));
   assert.ok(body.includes("'Search this consult'"));
   assert.ok(header.includes("exitLabel.className = 'consult-flow-header__btn-label'"));
@@ -99,11 +99,10 @@ test('paintPin sets the Pin / Unpin label with the aria state', () => {
   assert.ok(header.includes("const pinLabel = keyLabel('Pin')"));
 });
 
-test('the share copy-fallback flash swaps only the icon, the label stays', () => {
-  const flash = header.slice(header.indexOf('navigator.clipboard.writeText'), header.indexOf('// Home button'));
-  assert.ok(flash.includes("shareBtn.querySelector('svg')") && flash.includes('shareIcon?.replaceWith(tick)'));
-  assert.ok(flash.includes("tick.replaceWith(createPlateIcon('share'))"));
-  assert.ok(!flash.includes('shareBtn.textContent') && !flash.includes('shareBtn.replaceChildren'));
+test('the consult header has no Share key, handler or styling', () => {
+  assert.ok(!/share/i.test(header.replace(/shared/gi, '')), 'no share code left in renderFlowHeader');
+  assert.ok(!flow.includes('consult-flow-header__share'));
+  assert.ok(!css.includes('consult-flow-header__share'));
 });
 
 test('Critical in the consult header gets the drawn warning triangle; critical-actions.ts is unchanged for other callers', () => {
