@@ -232,3 +232,28 @@ test('a critical safety card is not passed by swipe or Next; its own Continue ad
   assert.notEqual(await nodeId(page), 'aacg-treatment-start', 'the card\'s own Continue advances');
   await ctx.close();
 });
+
+test('pager: the place between the keys matches the header, keys are >= 44px, the off key explains itself and hides the place', async () => {
+  const { ctx, page, errs } = await open(390, 780, 'pe-treatment');
+  await page.locator(OPTS).first().click(); await settle(page);
+  const header = await page.evaluate(() => {
+    const p = document.querySelector('.consult-flow-header__progress');
+    const t = (p?.querySelector('.section-rail__sr') ?? p)?.textContent ?? '';
+    return t.replace(/\s+/g, ' ').trim();
+  });
+  assert.match(header, /Section \d+ of \d+/);
+  const place = page.locator('.card-nav__place');
+  assert.equal((await place.textContent()).trim(), header);
+  assert.equal(await place.getAttribute('role'), null);
+  for (const sel of ['.card-nav__btn--prev', '.card-nav__btn--next']) {
+    const b = await box(page, sel);
+    assert.ok(b.height >= 44 && b.width >= 44, `${sel} ${b.width}x${b.height}`);
+  }
+  assert.equal(await page.locator('.card-nav__btn--next').getAttribute('aria-disabled'), 'true');
+  assert.equal(await place.evaluate((e) => getComputedStyle(e).visibility), 'visible');
+  await page.locator('.card-nav__btn--next').click({ force: true });
+  assert.match(await page.locator('.card-nav__hint').textContent(), /\S/);
+  assert.equal(await place.evaluate((e) => getComputedStyle(e).visibility), 'hidden');
+  assert.deepEqual(errs, []);
+  await ctx.close();
+});

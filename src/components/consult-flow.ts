@@ -653,7 +653,9 @@ function renderFlow(container: HTMLElement): void {
     const handlers = navHandlers(container);
     const wrap = document.createElement('div');
     wrap.className = 'active-card-wrap';
-    wrap.append(buildCardNav(handlers), activeCard);
+    const prog = container.querySelector('.consult-flow-header__progress');
+    const place = ((prog?.querySelector('.section-rail__sr') ?? prog)?.textContent ?? '').replace(/\s+/g, ' ').trim();
+    wrap.append(buildCardNav(handlers, place), activeCard);
     attachCardSwipe(wrap, activeCard, handlers);
     stackContainer.appendChild(wrap);
   } else {

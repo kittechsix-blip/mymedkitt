@@ -25,8 +25,8 @@ function canForward(h: CardNavHandlers): boolean {
   return h.forward().kind !== 'blocked';
 }
 
-/** `nav.card-nav`: Back arrow, a status hint, Next arrow. Unavailable arrows stay tappable and explain themselves. */
-export function buildCardNav(h: CardNavHandlers): HTMLElement {
+/** `nav.card-nav`: Back arrow, the place in the consult (plain text), a status hint, Next arrow. Unavailable arrows stay tappable and explain themselves. */
+export function buildCardNav(h: CardNavHandlers, place?: string): HTMLElement {
   const nav = document.createElement('nav');
   nav.className = 'card-nav';
   nav.setAttribute('aria-label', 'Card navigation');
@@ -62,7 +62,14 @@ export function buildCardNav(h: CardNavHandlers): HTMLElement {
   hint.setAttribute('role', 'status');
   hint.setAttribute('aria-live', 'polite');
 
-  nav.append(prev, hint, next);
+  nav.append(prev);
+  if (place) {
+    const where = document.createElement('span');
+    where.className = 'card-nav__place';
+    where.textContent = place;
+    nav.append(where);
+  }
+  nav.append(hint, next);
   return nav;
 }
 
