@@ -9950,7 +9950,7 @@ body:has(.drug-plate) .app-header { display: none; }
     align-items: center;
   }
   /* no Critical on this consult: six tools share the row, no hole */
-  H:not(:has(> .critical-actions-btn)) {
+  .consult-flow-header:has(> .consult-flow-header__exit):not(:has(> .critical-actions-btn)) {
     grid-template-columns: repeat(6, minmax(44px, 1fr));
     grid-template-areas:
       "exit reset pin search share home"

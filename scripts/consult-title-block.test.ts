@@ -42,6 +42,11 @@ test('phone grid: title full width, then facts and switch row (with and without 
   assert.ok(phone.includes('"facts facts facts facts switch switch switch"'));
   assert.ok(phone.includes('"facts facts facts switch switch switch"'));
   assert.ok(!phone.includes('long-title'));
+  assert.ok(phone.includes('.consult-flow-header:has(> .consult-flow-header__exit):not(:has(> .critical-actions-btn)) {'));
+  // every selector in the phone block is a real consult-header selector (no mangled rules)
+  for (const sel of phone.replace(/\/\*[\s\S]*?\*\//g, '').match(/^\s*[^\s{}@][^{}]*\{/gm) ?? []) {
+    assert.ok(/^\s*\.consult-flow-header/.test(sel), `unexpected selector in phone block: ${sel.trim()}`);
+  }
 });
 
 test('phone title is Playfair 26px; layout-switch keys keep a 44px hit area', () => {
