@@ -7,11 +7,11 @@
 //  - Case route (/tree, /calculator, /info, /reference, open modal) -> show an
 //    "Update ready - Refresh" chip and reload at the next safe moment: the route leaves the
 //    case, or the app comes back after 3+ minutes in the background.
-//  - Fresh launch: a signal within 20 s of page load, before any touch or key, reloads on any
+//  - Fresh launch: a signal within 20 s of page load (or of a resume after 30 s+ hidden), before any touch or key, reloads on any
 //    route (an iOS PWA reopens on the last calculator, which would otherwise hold the update forever).
 //  - A suppressed reload always leaves the chip up, so no tab is stranded on old code.
 import { showToast } from '../components/toast.js';
-import { shouldReloadOnSignal } from './update-decision.js';
+import { shouldReloadOnSignal, isResume } from './update-decision.js';
 const RELOAD_GUARD_KEY = 'medkitt-update-reload-ts';
 const RELOAD_GUARD_MS = 30000;
 /** Routes where the user is working a case. Everything else is safe to reload on. */
@@ -19,9 +19,24 @@ const CASE_ROUTE = /^\/(tree|consult|node|share|calculator|info|reference)(\/|$)
 const OPEN_MODAL = '.modal-overlay, .infographic-overlay, .decision-map-overlay, .asked-sheet-overlay, .toolbar-tools-overlay, .image-lightbox-overlay, [role="dialog"]';
 let hadController = false;
 let updatePending = false;
-/** True once the user has touched or typed since load (fresh-launch window closes). */
+/** True once the user has touched or typed since the fresh window began (load, or a resume
+ *  after 30 s+ hidden). performance.now() at load is 0-based, so freshStart = 0 means "load". */
 let interacted = false;
+let freshStart = 0;
+let hiddenSince = 0;
 function markInteracted() { interacted = true; }
+/** Track hide/show: a resume after 30 s+ hidden opens a new fresh window with interacted reset. */
+function trackResume() {
+    if (document.visibilityState === 'hidden') {
+        hiddenSince = hiddenSince || Date.now();
+        return;
+    }
+    if (hiddenSince && isResume(Date.now() - hiddenSince)) {
+        freshStart = performance.now();
+        interacted = false;
+    }
+    hiddenSince = 0;
+}
 function currentRoute() {
     return window.location.hash.slice(1).split('?')[0] || '/';
 }
@@ -94,7 +109,7 @@ function onUpdateSignal() {
     if (updatePending)
         return; // dedupe: controllerchange + sw-activated both arrive
     updatePending = true;
-    if (shouldReloadOnSignal({ msSinceLoad: performance.now(), interacted, caseContext: isCaseContext() }) && reloadGuarded(false))
+    if (shouldReloadOnSignal({ msSinceFreshStart: performance.now() - freshStart, interacted, caseContext: isCaseContext() }) && reloadGuarded(false))
         return;
     window.addEventListener('hashchange', evaluate);
     document.addEventListener('visibilitychange', onVisibility);
@@ -120,10 +135,11 @@ export function initAppUpdates() {
     if (!('serviceWorker' in navigator))
         return;
     for (const ev of ['pointerdown', 'keydown', 'input']) {
-        window.addEventListener(ev, markInteracted, { capture: true, passive: true, once: true });
+        window.addEventListener(ev, markInteracted, { capture: true, passive: true });
     }
     checkForUpdate();
     document.addEventListener('visibilitychange', () => {
+        trackResume();
         if (document.visibilityState === 'visible')
             checkForUpdate();
     });
