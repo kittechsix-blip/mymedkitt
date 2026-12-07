@@ -257,3 +257,14 @@ test('pager: the place between the keys matches the header, keys are >= 44px, th
   assert.deepEqual(errs, []);
   await ctx.close();
 });
+
+test('320px phone: the pager row stays one key tall while the longest hint shows (no mid-word wrap)', async () => {
+  const { ctx, page } = await open(320, 780, 'anaphylaxis');
+  const before = (await box(page, '.card-nav')).height;
+  await page.locator('.card-nav__btn--next').click({ force: true });
+  assert.match(await page.locator('.card-nav__hint').textContent(), /Tap Continue to acknowledge/);
+  const after = (await box(page, '.card-nav')).height;
+  assert.equal(before, 48);
+  assert.equal(after, before, `pager row grew to ${after}px while the hint showed`);
+  await ctx.close();
+});
