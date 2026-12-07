@@ -26,6 +26,7 @@ import { buildSectionRail } from '../services/section-rail.js';
 import { LANDING_GAP_PX, LANDING_OPEN_SELECTOR, landingScrollTop } from '../services/search-landing.js';
 import { getSlot, createSlot, closeSlot, releaseSlot, findOtherFor, findLegacy, clearLegacy, listOpen, isEmptySlot, isClosed, rebaseStart, colourName, colourHex, slotInk, formatAge, positionSig, OPEN_FROM_HOME_KEY, OPEN_CAP_MESSAGE_KEY, } from '../services/open-consults.js';
 import { beginConsultHistory, historySlotId, setConsultSlot, syncConsultHistory, canStepBackViaHistory, stepBackViaHistory, leaveConsultHistory, OVERLAY_SELECTOR, } from '../services/consult-history.js';
+import { scheduleConsultHeaderFit } from './consult-header-fit.js';
 import { buildCardNav, showCardNavHint, attachCardSwipe } from './card-nav.js';
 import { cardKeyAction } from '../services/swipe-gesture.js';
 let controller = null;
@@ -811,12 +812,15 @@ function renderConsultSearch(container) {
         wrapper.classList.add('consult-search--open');
     // Toggle button (magnifying glass)
     const toggleBtn = document.createElement('button');
+    toggleBtn.type = 'button';
     toggleBtn.className = 'consult-search__toggle';
+    toggleBtn.setAttribute('aria-pressed', String(searchOpen));
     toggleBtn.appendChild(createIcon('search', 'plate-icon'));
     toggleBtn.setAttribute('aria-label', 'Search this consult');
     toggleBtn.addEventListener('click', () => {
         searchOpen = !searchOpen;
         wrapper.classList.toggle('consult-search--open', searchOpen);
+        toggleBtn.setAttribute('aria-pressed', String(searchOpen));
         if (searchOpen) {
             const input = wrapper.querySelector('.consult-search__input');
             if (input) {
@@ -864,18 +868,20 @@ function renderConsultSearch(container) {
         if (e.key === 'Escape') {
             searchOpen = false;
             wrapper.classList.remove('consult-search--open');
+            toggleBtn.setAttribute('aria-pressed', 'false');
             clearResults();
             input.blur();
         }
     });
-    wrapper.appendChild(toggleBtn);
+    let rapidKey = null;
+    let criticalBtn = null;
     // RAPID key takes the Critical button's slot for approved strips; every other consult keeps Critical.
     if (currentTreeId && currentConfig && controller && rapidLive(currentTreeId, currentConfig)) {
-        wrapper.appendChild(createRapidKey(rapidOpts(container)));
+        rapidKey = createRapidKey(rapidOpts(container));
     }
     else if (currentConfig?.criticalActions && currentConfig.criticalActions.length > 0 && controller) {
         const consultTitle = getConsultTitle(currentTreeId ?? '') ?? '';
-        const criticalBtn = createCriticalActionsButton({
+        criticalBtn = createCriticalActionsButton({
             actions: currentConfig.criticalActions,
             consultTitle,
             onJumpToNode: (nodeId) => {
@@ -891,8 +897,25 @@ function renderConsultSearch(container) {
                 });
             },
         });
-        wrapper.appendChild(criticalBtn);
     }
+    // The search key and Critical sit on the header plate, before the share key. No header or share key: keep the old bar.
+    const header = container.querySelector('.consult-flow-header');
+    const share = header?.querySelector(':scope > .consult-flow-header__share') ?? null;
+    if (header && share) {
+        header.insertBefore(toggleBtn, share);
+        if (criticalBtn)
+            header.insertBefore(criticalBtn, share);
+        // The bar under the plate only shows while the field is open, or while a RAPID key still lives in it.
+        if (!rapidKey)
+            wrapper.classList.add('consult-search--lifted');
+    }
+    else {
+        wrapper.appendChild(toggleBtn);
+        if (criticalBtn)
+            wrapper.appendChild(criticalBtn);
+    }
+    if (rapidKey)
+        wrapper.appendChild(rapidKey);
     wrapper.appendChild(input);
     wrapper.appendChild(results);
     container.appendChild(wrapper);
@@ -1215,6 +1238,7 @@ function renderFlowHeader(container, categoryId) {
         },
     });
     container.appendChild(header);
+    scheduleConsultHeaderFit();
 }
 /** Toast with Undo after Reset. Undo only applies while the stack is still empty. */
 function offerResetUndo(container, treeId, snapshot) {

@@ -3343,14 +3343,15 @@ body.critical-actions-open {
    =================================================================== */
 
 .wizard-disclaimer {
-  background: rgba(178, 34, 34, 0.08);
-  border: 1px solid rgba(178, 34, 34, 0.2);
-  border-radius: var(--radius-sm);
-  padding: 10px 14px;
+  background: none;
+  border: 0;
+  border-left: 3px solid rgba(138, 51, 36, 0.28);
+  border-radius: 0;
+  padding: 2px 0 2px 10px;
   font-size: 12px;
   color: #39434B;
-  line-height: 1.5;
-  margin-bottom: 12px;
+  line-height: 1.4;
+  margin: 0 2px 10px;
 }
 
 .home-disclaimer {
@@ -9870,6 +9871,103 @@ body:has(.drug-plate) .app-header { display: none; }
   .consult-flow-header__exit, .consult-flow-header__reset { padding: 0 8px; }
 }
 
+/* ---------- consult plate: Search and Critical live on the plate (RSI e05), seven tools on one row on phones (RSI k07) ---------- */
+/* The search key is the app's own button, re-parented into the header (consult-flow.ts renderConsultSearch). */
+.consult-flow-header > .consult-search__toggle {
+  position: relative; flex-shrink: 0; width: 40px; height: 40px; border: 0; padding: 0; border-radius: 8px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255,233,210,.14); color: #FFFFFF;
+  box-shadow: inset 0 1px 0 rgba(255,233,210,.35), inset 0 -1px 0 rgba(30,8,3,.5), 0 1px 2px rgba(30,8,3,.3);
+  transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+.consult-flow-header > .consult-search__toggle .plate-icon { width: 20px; height: 20px; }
+.consult-flow-header > .consult-search__toggle:active { transform: translateY(1px) scale(.96); box-shadow: inset 0 1px 3px rgba(30,8,3,.5); }
+.consult-flow-header > .consult-search__toggle[aria-pressed="true"] { background: linear-gradient(#FFFFFF, #F6EDE4); color: var(--color-primary); }
+/* Critical on the plate: same red (never retinted), 44px tall, centred between the key groups; Share and Home follow it */
+.consult-flow-header > .critical-actions-btn { height: 44px; padding: 0 12px; margin: 0 auto; flex-shrink: 1; min-width: 0; }
+.consult-flow-header > .critical-actions-btn ~ .consult-flow-header__share { margin-left: 0; }
+/* the bar under the plate only shows while the field is open (or while a RAPID key still lives in it) */
+.consult-search--lifted:not(.consult-search--open) { display: none; }
+.consult-search--open { padding: 8px 12px; }
+.consult-search--open .consult-search__input { height: 44px; }
+.consult-flow-header + .card-stack-container, .consult-search + .card-stack-container { padding-top: 12px; }
+
+/* Below 360px: keys wrap onto a second row, nothing clipped */
+@media (max-width: 359px) {
+  .consult-flow-header { gap: 4px; padding: 10px 8px 10px; }
+  .consult-flow-header > .critical-actions-btn { margin: 0; padding: 0 10px; }
+  .consult-flow-header > .critical-actions-btn ~ .consult-flow-header__share { margin-left: auto; }
+  /* row one: Exit, Start over, Pin, Search ... Home; row two: Critical ... Share; then title, progress, switch */
+  .consult-flow-header > .critical-actions-btn { order: 2; }
+  .consult-flow-header__share { order: 3; }
+  .consult-flow-header__share + .consult-flow-header__home, .consult-flow-header__home { margin-left: auto; }
+  .consult-flow-header > .consult-flow-header__title, .consult-flow-header > .consult-flow-header__progress, .consult-flow-header > .layout-switch { order: 5; }
+}
+
+/* Phones 360-600px: the seven tools share one row; title beside the Cards/Outline switch; progress strip on row three.
+   Scoped to the full consult header (has Exit); onc-drug-consult keeps the flex header. A title that would need more
+   than ~3 lines beside the switch gets .consult-flow-header--long-title (consult-header-fit.ts) and the switch drops under it. */
+@media (min-width: 360px) and (max-width: 600px) {
+  .consult-flow-header:has(> .consult-flow-header__exit) {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(44px, 1fr)) minmax(66px, 1.5fr) repeat(2, minmax(44px, 1fr));
+    grid-template-areas:
+      "exit reset pin search critical share home"
+      "title title title title switch switch switch"
+      "progress progress progress progress progress progress progress";
+    gap: 5px 2px;
+    padding: 12px 6px 8px;
+    align-items: center;
+  }
+  /* no Critical on this consult: six tools share the row, no hole */
+  .consult-flow-header:has(> .consult-flow-header__exit):not(:has(> .critical-actions-btn)) {
+    grid-template-columns: repeat(6, minmax(44px, 1fr));
+    grid-template-areas:
+      "exit reset pin search share home"
+      "title title title switch switch switch"
+      "progress progress progress progress progress progress";
+  }
+  .consult-flow-header:has(> .consult-flow-header__exit) > .consult-flow-header__exit { grid-area: exit; }
+  .consult-flow-header:has(> .consult-flow-header__exit) > .consult-flow-header__reset { grid-area: reset; }
+  .consult-flow-header:has(> .consult-flow-header__exit) > .consult-flow-header__pin { grid-area: pin; }
+  .consult-flow-header:has(> .consult-flow-header__exit) > .consult-search__toggle { grid-area: search; }
+  .consult-flow-header:has(> .consult-flow-header__exit) > .critical-actions-btn { grid-area: critical; }
+  .consult-flow-header:has(> .consult-flow-header__exit) > .consult-flow-header__share { grid-area: share; }
+  .consult-flow-header:has(> .consult-flow-header__exit) > .consult-flow-header__home { grid-area: home; }
+  .consult-flow-header:has(> .consult-flow-header__exit) > .consult-flow-header__title {
+    grid-area: title; min-width: 0; margin: 0; padding: 0 4px;
+    font-size: 23px; line-height: 1.15; overflow-wrap: anywhere;
+  }
+  .consult-flow-header:has(> .consult-flow-header__exit) > .consult-flow-header__progress { grid-area: progress; min-width: 0; }
+  .consult-flow-header:has(> .consult-flow-header__exit) > .layout-switch { grid-area: switch; width: 100%; margin: 0; padding: 2px; }
+  .consult-flow-header:has(> .consult-flow-header__exit) .layout-switch__key { flex: 1; min-width: 44px; min-height: 44px; padding: 0 4px; }
+  .consult-flow-header:has(> .consult-flow-header__exit) > button {
+    width: 100%; min-width: 44px; height: 44px; margin: 0; padding: 0 2px;
+    justify-content: center; gap: 2px;
+  }
+  .consult-flow-header:has(> .consult-flow-header__exit) > .critical-actions-btn,
+  .consult-flow-header:has(> .consult-flow-header__exit) > .consult-search__toggle { width: 100%; padding: 0 2px; margin: 0; }
+  .consult-flow-header:has(> .consult-flow-header__exit) > .critical-actions-btn { gap: 3px; }
+  .consult-flow-header:has(> .consult-flow-header__exit) > .consult-flow-header__exit { font-size: 12px; }
+  .consult-flow-header:has(> .consult-flow-header__exit) .consult-flow-header__exit .plate-icon { width: 13px; height: 13px; }
+  .consult-flow-header:has(> .consult-flow-header__exit) > .consult-flow-header__reset { white-space: normal; font-size: 12px; line-height: 1.12; }
+  .consult-flow-header:has(> .consult-flow-header__exit).consult-flow-header--long-title {
+    grid-template-areas:
+      "exit reset pin search critical share home"
+      "title title title title title title title"
+      "switch switch switch switch switch switch switch"
+      "progress progress progress progress progress progress progress";
+  }
+  .consult-flow-header:has(> .consult-flow-header__exit).consult-flow-header--long-title:not(:has(> .critical-actions-btn)) {
+    grid-template-areas:
+      "exit reset pin search share home"
+      "title title title title title title"
+      "switch switch switch switch switch switch"
+      "progress progress progress progress progress progress";
+  }
+}
+
 /* ---------- card navigation: Back / Next row above the active card ---------- */
 .active-card-wrap { touch-action: pan-y pinch-zoom; }
 .active-card-wrap .pipe-table__scroll, .active-card-wrap .info-page-comparison-wrap,
@@ -10043,7 +10141,7 @@ body:has(.drug-plate) .app-header { display: none; }
 .decision-card--active { box-shadow: var(--card-lift); }
 .decision-card--answered { box-shadow: none; }
 .decision-card__title { font-size: 30px; line-height: 34px; letter-spacing: -0.01em; text-wrap: balance; }
-.wizard-disclaimer, .safety-banner { border-radius: 4px; }
+.safety-banner { border-radius: 4px; }
 .card-accordion { border-radius: 4px; }
 .card-accordion__trigger { min-height: 44px; display: flex; align-items: center; font-family: var(--font-sans); font-weight: 600; font-size: 15px; }
 
