@@ -10668,7 +10668,6 @@ del[data-ts-kind="strike"] { text-decoration: line-through; text-decoration-thic
   flex: 1 1 0; min-width: 0; margin: 0; font-family: var(--font-serif); font-weight: 400;
   font-size: 14.5px; line-height: 17px; letter-spacing: 0; color: #141414; text-wrap: balance; overflow-wrap: normal; hyphens: none;
 }
-.dashboard-categories { margin: 0; gap: 14px; }
 .category-card-v2 {
   color: #141414; -webkit-backdrop-filter: none; backdrop-filter: none;
   padding: 12px 16px; min-height: 60px;
@@ -10677,7 +10676,7 @@ del[data-ts-kind="strike"] { text-decoration: line-through; text-decoration-thic
 .category-card-v2::before, .category-card-v2::after { display: none; }
 /* Every Home card stands alone in its own milled-umber frame (Andy, 2026-12-03): the frame, not the paper,
    separates one card from the next. Light from above: pale top edge, dark bottom edge, a lift underneath. */
-.category-card-v2, .dashboard-hubs-card, .dashboard-tricks-card, .dashboard-share-card {
+.category-card-v2, .dashboard-share-card {
   background: #FFFFFF;
   border-style: solid; border-width: 5px;
   border-color: var(--mb-top) var(--mb-right) var(--mb-bottom) var(--mb-left);
@@ -10685,7 +10684,7 @@ del[data-ts-kind="strike"] { text-decoration: line-through; text-decoration-thic
   box-shadow: 0 0 0 1px var(--mb-edge), inset 0 0 0 1px rgba(255,226,198,.6),
     inset 0 3px 8px -3px rgba(36,16,4,.3), 0 10px 20px -10px rgba(36,16,4,.55), 0 2px 5px rgba(36,16,4,.16);
 }
-.category-card-v2:active, .dashboard-hubs-card:active, .dashboard-tricks-card:active, .dashboard-share-card:active {
+.category-card-v2:active, .dashboard-share-card:active {
   transform: translateY(1px) scale(.985); background: #F3EBE2;
   box-shadow: 0 0 0 1px var(--mb-edge), inset 0 0 0 1px rgba(255,226,198,.6),
     inset 0 3px 8px -3px rgba(36,16,4,.3), 0 3px 6px -3px rgba(36,16,4,.5);
@@ -10693,65 +10692,89 @@ del[data-ts-kind="strike"] { text-decoration: line-through; text-decoration-thic
 .category-card-v2__name { color: #141414; text-shadow: none; letter-spacing: 0; font-size: 17px; }
 .category-card-v2__count { color: #5E6A74; text-shadow: none; }
 
-/* Specialties as a keypad (Andy, 2026-12-04): a two-column grid of raised paper keys, each in a slim milled frame,
-   name in full and the consult count on a small umber plate; six or more specialties show under the search plate at 390 wide.
-   A lone last key of an odd count spans both columns so the grid ends square. */
-.dashboard-categories {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; align-items: stretch;
+/* Specialties as an index page (Andy, 2026-12-07): the 23 specialty buttons sit in one milled frame holding one paper sheet:
+   a head row ("Specialties" / "Consults in each"), the Hubs and Tricks keys under it, then a two-column index that flows down
+   the columns (row count from --index-rows, set in dashboard.ts), hairline gutter and rules, rows of 44px or more, name in the
+   reading serif and the count as a plain umber figure (its word is visually hidden, still in the text and the aria-label).
+   Replaces the keypad of 2026-12-04 and the slim hero keys: both live inside the sheet now. */
+.dashboard > .dashboard-categories {
+  display: block; margin: 0 0 14px; padding: 0; box-sizing: border-box; overflow: hidden;
+  background: #FFFEFB;
+  border-style: solid; border-width: 5px; border-radius: 4px;
+  border-color: var(--mb-top, #C98B57) var(--mb-right, #6A3618) var(--mb-bottom, #43210D) var(--mb-left, #9A5A2E);
+  box-shadow: 0 0 0 1px var(--mb-edge, #1E0D04), inset 0 0 0 1px rgba(255,226,198,.6),
+    inset 0 3px 8px -3px rgba(36,16,4,.3), 0 10px 20px -10px rgba(36,16,4,.55), 0 2px 5px rgba(36,16,4,.16);
 }
-.dashboard-categories > .category-card-v2 {
-  min-height: 72px; min-width: 0; padding: 7px 9px 8px; gap: 5px;
-  justify-content: space-between; align-items: flex-start; text-align: left; overflow: visible;
-  border-width: 4px; border-radius: 5px;
-  background: linear-gradient(to bottom, #FFFFFF 0%, #FBF5EC 100%);
-  box-shadow: 0 0 0 1px var(--mb-edge), inset 0 0 0 1px rgba(255,226,198,.55),
-    inset 0 -3px 0 -1px rgba(169,139,109,.45), 0 6px 10px -6px rgba(36,16,4,.55), 0 2px 3px rgba(36,16,4,.16);
+.dashboard-categories .dashboard-categories__index {
+  position: relative; display: grid; grid-auto-flow: column; grid-template-rows: repeat(var(--index-rows, 12), auto);
+  grid-template-columns: 1fr 1fr; column-gap: 17px; padding: 0 12px 2px;
 }
-.dashboard-categories > .category-card-v2:active {
-  transform: translateY(2px) scale(.985); background: linear-gradient(to bottom, #F3E8DA, #FBF5EC);
-  box-shadow: 0 0 0 1px var(--mb-edge), inset 0 0 0 1px rgba(255,226,198,.55),
-    inset 0 2px 5px rgba(36,16,4,.3), 0 1px 2px rgba(36,16,4,.3);
+.dashboard-categories .dashboard-categories__index::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: #E7D6C4; transform: translateX(-.5px);
 }
-.dashboard-categories > .category-card-v2:focus-visible { outline: 3px solid var(--color-umber); outline-offset: 2px; }
-.dashboard-categories > .category-card-v2:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.dashboard-categories .dashboard-categories__head {
+  display: flex; align-items: baseline; margin: 0 12px; justify-content: space-between; gap: 10px;
+  padding: 7px 0 4px; border-bottom: 3px double #D9C3AA;
+}
+.dashboard-categories .dashboard-categories__title {
+  margin: 0; font: 700 21px/1.1 'Playfair Display', Georgia, serif; color: var(--color-umber); letter-spacing: 0;
+}
+.dashboard-categories .dashboard-categories__note { font: italic 400 15px/1.2 var(--font-serif); color: #5E6A74; text-align: right; }
+.dashboard-categories .dashboard-categories__front {
+  display: grid; grid-template-columns: 1fr 1fr; column-gap: 17px; padding: 5px 12px 6px; background: transparent;
+}
+.dashboard-categories .dashboard-categories__front > button {
+  all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 5px; min-height: 44px; min-width: 0;
+  padding: 3px 5px 3px 7px; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  background: linear-gradient(to bottom, #FFFFFF 0%, #FBF5EC 100%); border: 1px solid #D9C3AA; border-radius: 6px;
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 2px 0 #C9AE92, 0 3px 5px -2px rgba(36,16,4,.4);
+  font: 500 14.5px/1.1 var(--font-serif); color: #141414; transition: transform 100ms var(--ease-out), box-shadow 100ms var(--ease-out);
+}
+.dashboard-categories .dashboard-categories__front > button::after {
+  content: ""; flex: none; width: 7px; height: 7px; margin: 0 2px 0 auto;
+  border-right: 2px solid var(--color-umber); border-top: 2px solid var(--color-umber); transform: rotate(45deg);
+}
+.dashboard-categories .dashboard-categories__front .dashboard-key-icon {
+  flex: none; width: 16px; height: 16px; border-radius: 0; background: none; box-shadow: none; color: var(--color-umber);
+}
+.dashboard-categories .dashboard-categories__front .dashboard-key-icon__svg { width: 16px; height: 16px; stroke-width: 1.6; }
+.dashboard-categories .dashboard-categories__front .dashboard-hubs-card__title, .dashboard-categories .dashboard-categories__front .dashboard-tricks-card__title {
+  flex: 1 1 0; min-width: 0; font: 500 14.5px/1.1 var(--font-serif); color: #141414; text-wrap: wrap;
+}
+.dashboard-categories .dashboard-categories__front > button::before { content: none; }
+.dashboard-categories .dashboard-categories__front > button:active { transform: translateY(2px); background: linear-gradient(to bottom, #F3E8DA, #FBF5EC); box-shadow: inset 0 2px 4px rgba(36,16,4,.25), 0 0 0 #C9AE92; }
+.dashboard-categories .dashboard-categories__index > .category-card-v2:active { background: #F3EBE2; transform: none; }
+.dashboard-categories .dashboard-categories__front > button:focus-visible { outline: 3px solid var(--color-umber); outline-offset: -3px; }
+
+.dashboard-categories .dashboard-categories__index > .category-card-v2 {
+  break-inside: avoid; display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 8px;
+  width: 100%; min-height: 44px; margin: 0; padding: 5px 2px; box-sizing: border-box; min-width: 0;
+  border: 0; border-bottom: 1px solid #E7D6C4; border-radius: 0; background: transparent; box-shadow: none;
+  text-align: left; overflow: visible; transition: background-color 120ms var(--ease-out);
+}
+.dashboard-categories .dashboard-categories__index > .category-card-v2:last-child:nth-child(odd) { grid-column: auto; }
+.dashboard-categories .dashboard-categories__index > .category-card-v2:focus-visible { outline: 3px solid var(--color-umber); outline-offset: -3px; }
 .dashboard-categories .category-card-v2__content { display: contents; }
 .dashboard-categories .category-card-v2__name {
-  font: 600 15px/1.2 var(--font-sans); color: #141414; letter-spacing: 0;
-  overflow-wrap: break-word; hyphens: none; max-width: 100%;
+  flex: 1 1 0; min-width: 0; font: 500 16px/1.14 var(--font-serif); color: #141414; letter-spacing: 0;
+  overflow-wrap: normal; hyphens: none; max-width: none;
 }
 .dashboard-categories .category-card-v2__count {
-  align-self: flex-start; padding: 2px 7px 3px; border-radius: 3px;
-  background: var(--color-umber); color: #FFFFFF; text-shadow: none;
-  font: 600 11px/1.15 var(--font-sans); letter-spacing: 0; font-variant-numeric: tabular-nums;
-  box-shadow: inset 0 1px 0 rgba(255,226,198,.35), 0 1px 0 rgba(255,255,255,.6);
+  flex: none; align-self: center; padding: 0; background: none; box-shadow: none; border-radius: 0;
+  font: 500 14px/1 'IBM Plex Mono', var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: 0;
+  color: var(--color-umber); text-align: right; min-width: 2ch;
 }
-/* narrow phones: step the name down so the longest unbroken word, "(Gastroenterology)", never splits mid-word */
-@media (max-width: 374px) {
-  .dashboard-categories > .category-card-v2 { padding-left: 7px; padding-right: 7px; }
-  .dashboard-categories .category-card-v2__name { font-size: 14px; }
+.dashboard-categories .dashboard-categories__word {
+  position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
 }
 @media (max-width: 349px) {
-  .dashboard-categories > .category-card-v2 { padding-left: 6px; padding-right: 6px; }
-  .dashboard-categories .category-card-v2__name { font-size: 12.5px; }
+  .dashboard-categories .category-card-v2__name { font-size: 16px; }
+  .dashboard-categories .dashboard-categories__index { column-gap: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-categories .dashboard-categories__index > .category-card-v2, .dashboard-categories .dashboard-categories__front > button { transition: none; }
 }
 
-/* the two hero cards are slim raised keys: drawn icon plate, name, chevron, side by side */
-.dashboard > .dashboard-hubs-card, .dashboard > .dashboard-tricks-card {
-  --kb: 4px;
-  grid-column: auto; width: auto;
-  display: flex; align-items: center; justify-content: flex-start; gap: 6px;
-  min-height: 56px; height: 56px; margin: 0 0 9px; padding: 0 5px 0 6px; box-sizing: border-box; min-width: 0;
-  border-width: var(--kb); border-radius: 5px; text-align: left; overflow: hidden;
-  background: linear-gradient(to bottom, #FFFFFF 0%, #FBF5EC 100%);
-  box-shadow: 0 0 0 1px var(--mb-edge), inset 0 0 0 1px rgba(255,226,198,.55),
-    inset 0 -3px 0 -1px rgba(169,139,109,.45), 0 6px 10px -6px rgba(36,16,4,.55), 0 2px 3px rgba(36,16,4,.16);
-}
-.dashboard > .dashboard-hubs-card:active, .dashboard > .dashboard-tricks-card:active {
-  transform: translateY(2px) scale(.985); background: linear-gradient(to bottom, #F3E8DA, #FBF5EC);
-  box-shadow: 0 0 0 1px var(--mb-edge), inset 0 0 0 1px rgba(255,226,198,.55),
-    inset 0 2px 5px rgba(36,16,4,.3), 0 1px 2px rgba(36,16,4,.3);
-}
-.dashboard > .dashboard-hubs-card:focus-visible, .dashboard > .dashboard-tricks-card:focus-visible { outline: 3px solid var(--color-umber); outline-offset: 2px; }
 .dashboard-key-icon {
   flex: none; width: 26px; height: 26px; border-radius: 5px; display: grid; place-items: center; color: #FFFFFF;
   background: linear-gradient(to bottom, var(--plate-hi), var(--plate-lo));
@@ -10759,16 +10782,6 @@ del[data-ts-kind="strike"] { text-decoration: line-through; text-decoration-thic
 }
 .dashboard-key-icon__svg {
   width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
-}
-.dashboard-hubs-card::after, .dashboard-tricks-card::after {
-  content: ""; flex: none; width: 8px; height: 8px; margin: 0;
-  border-right: 2.5px solid var(--color-umber); border-top: 2.5px solid var(--color-umber); transform: rotate(45deg);
-}
-@media (max-width: 380px) {
-  .dashboard > .dashboard-hubs-card, .dashboard > .dashboard-tricks-card { gap: 5px; padding: 0 5px 0 5px; }
-  .dashboard-key-icon { width: 24px; height: 24px; }
-  .dashboard-hubs-card__title, .dashboard-tricks-card__title { font-size: 14px; line-height: 16px; }
-  .dashboard-hubs-card::after, .dashboard-tricks-card::after { margin-right: 2px; width: 7px; height: 7px; }
 }
 
 

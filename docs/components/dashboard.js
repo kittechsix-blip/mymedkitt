@@ -934,48 +934,21 @@ export function renderDashboard(container) {
         wrap.append(...shelves.map(buildShelf));
         dashboard.appendChild(wrap);
     }
-    // ---- Chief Complaint Hubs hero card ----
-    // Hub list filtering happens inside renderHubsHome — we always show the tile
-    // so future hubs auto-appear without a dashboard change. In shared mode the
-    // tile still opens, and the hubs-home empty state handles the no-hubs case.
-    if (!isSharedMode()) {
-        const hubsCard = document.createElement('button');
-        hubsCard.className = 'dashboard-hubs-card';
-        hubsCard.type = 'button';
-        hubsCard.setAttribute('aria-label', 'Open Chief Complaint Hubs — triage by chief complaint: sick check, exclusions, rescue, imaging, disposition');
-        const hubsIcon = document.createElement('span');
-        hubsIcon.className = 'dashboard-key-icon';
-        hubsIcon.setAttribute('aria-hidden', 'true');
-        hubsIcon.appendChild(createIcon('compass', 'dashboard-key-icon__svg'));
-        hubsCard.appendChild(hubsIcon);
-        const hubsTitle = document.createElement('div');
-        hubsTitle.className = 'dashboard-hubs-card__title';
-        hubsTitle.textContent = 'Chief Complaint Hubs';
-        hubsCard.appendChild(hubsTitle);
-        hubsCard.addEventListener('click', () => router.navigate('/hubs'));
-        dashboard.appendChild(hubsCard);
-    }
-    // ---- Tricks of the Trade hero card (sits next to Chief Complaint Hubs) ----
-    if (!isSharedMode()) {
-        const tricksCard = document.createElement('button');
-        tricksCard.className = 'dashboard-tricks-card';
-        tricksCard.type = 'button';
-        tricksCard.setAttribute('aria-label', 'Open Tricks of the Trade — clever bedside techniques by specialty: what it does, how to do it, what you need');
-        const tricksIcon = document.createElement('span');
-        tricksIcon.className = 'dashboard-key-icon';
-        tricksIcon.setAttribute('aria-hidden', 'true');
-        tricksIcon.appendChild(createIcon('toolbox', 'dashboard-key-icon__svg'));
-        tricksCard.appendChild(tricksIcon);
-        const tricksTitle = document.createElement('div');
-        tricksTitle.className = 'dashboard-tricks-card__title';
-        tricksTitle.textContent = 'Tricks of the Trade';
-        tricksCard.appendChild(tricksTitle);
-        tricksCard.addEventListener('click', () => router.navigate('/tricks'));
-        dashboard.appendChild(tricksCard);
-    }
     // ---- Categories ----
     const categoriesSection = document.createElement('div');
     categoriesSection.className = 'dashboard-categories';
+    // Specialties as an index page (Andy, 2026-12-07): one sheet with a head row, the Hubs and Tricks keys, then the
+    // two-column index. Each entry keeps its tap target, order and accessible name; only the layout changed.
+    const head = document.createElement('div');
+    head.className = 'dashboard-categories__head';
+    const headTitle = document.createElement('h2');
+    headTitle.className = 'dashboard-categories__title';
+    headTitle.textContent = 'Specialties';
+    const headNote = document.createElement('span');
+    headNote.className = 'dashboard-categories__note';
+    headNote.textContent = 'Consults in each';
+    head.append(headTitle, headNote);
+    categoriesSection.appendChild(head);
     const allCategories = getAllCategories();
     const sharedMode = isSharedMode();
     const sharedIds = sharedMode ? new Set(getSharedTreeIds()) : null;
@@ -998,6 +971,46 @@ export function renderDashboard(container) {
     }
     // Sort alphabetically
     categories.sort((a, b) => a.name.localeCompare(b.name));
+    // ---- Chief Complaint Hubs + Tricks of the Trade: two slim keys in the head of the sheet ----
+    // Hub list filtering happens inside renderHubsHome — we always show the key so future hubs auto-appear
+    // without a dashboard change. In shared mode neither key is created, so there is no front row.
+    if (!sharedMode) {
+        const front = document.createElement('div');
+        front.className = 'dashboard-categories__front';
+        const hubsCard = document.createElement('button');
+        hubsCard.className = 'dashboard-hubs-card';
+        hubsCard.type = 'button';
+        hubsCard.setAttribute('aria-label', 'Open Chief Complaint Hubs — triage by chief complaint: sick check, exclusions, rescue, imaging, disposition');
+        const hubsIcon = document.createElement('span');
+        hubsIcon.className = 'dashboard-key-icon';
+        hubsIcon.setAttribute('aria-hidden', 'true');
+        hubsIcon.appendChild(createIcon('compass', 'dashboard-key-icon__svg'));
+        hubsCard.appendChild(hubsIcon);
+        const hubsTitle = document.createElement('div');
+        hubsTitle.className = 'dashboard-hubs-card__title';
+        hubsTitle.textContent = 'Chief Complaint Hubs';
+        hubsCard.appendChild(hubsTitle);
+        hubsCard.addEventListener('click', () => router.navigate('/hubs'));
+        front.appendChild(hubsCard);
+        const tricksCard = document.createElement('button');
+        tricksCard.className = 'dashboard-tricks-card';
+        tricksCard.type = 'button';
+        tricksCard.setAttribute('aria-label', 'Open Tricks of the Trade — clever bedside techniques by specialty: what it does, how to do it, what you need');
+        const tricksIcon = document.createElement('span');
+        tricksIcon.className = 'dashboard-key-icon';
+        tricksIcon.setAttribute('aria-hidden', 'true');
+        tricksIcon.appendChild(createIcon('toolbox', 'dashboard-key-icon__svg'));
+        tricksCard.appendChild(tricksIcon);
+        const tricksTitle = document.createElement('div');
+        tricksTitle.className = 'dashboard-tricks-card__title';
+        tricksTitle.textContent = 'Tricks of the Trade';
+        tricksCard.appendChild(tricksTitle);
+        tricksCard.addEventListener('click', () => router.navigate('/tricks'));
+        front.appendChild(tricksCard);
+        categoriesSection.appendChild(front);
+    }
+    const index = document.createElement('div');
+    index.className = 'dashboard-categories__index';
     for (const cat of categories) {
         const card = document.createElement('button');
         card.className = 'category-card-v2';
@@ -1018,15 +1031,23 @@ export function renderDashboard(container) {
         const count = document.createElement('div');
         count.className = 'category-card-v2__count';
         const n = cat.decisionTrees.length;
-        count.textContent = `${n} consult${n !== 1 ? 's' : ''}`;
+        // the figure is shown, the word is visually hidden: textContent still reads "26 consults"
+        const figure = document.createElement('span');
+        figure.textContent = String(n);
+        const word = document.createElement('span');
+        word.className = 'dashboard-categories__word';
+        word.textContent = ` consult${n !== 1 ? 's' : ''}`;
+        count.append(figure, word);
         content.appendChild(name);
         content.appendChild(count);
         card.appendChild(content);
         card.addEventListener('click', () => {
             router.navigate(`/category/${cat.id}`);
         });
-        categoriesSection.appendChild(card);
+        index.appendChild(card);
     }
+    index.style.setProperty('--index-rows', String(Math.ceil(categories.length / 2)));
+    categoriesSection.appendChild(index);
     dashboard.appendChild(categoriesSection);
     // ---- Unlock All (shared mode only) ----
     if (sharedMode) {
