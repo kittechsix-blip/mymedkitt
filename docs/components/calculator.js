@@ -35,7 +35,7 @@ import { markRangeBar } from './result-range-bar.js';
 import { router } from '../services/router.js';
 import { getFreshPatientContext, getContextFieldTime, setPatientContext, clearPatientContext, formatEnteredTime } from '../services/patient-context.js';
 import { trackCalcOpen, trackCalcSubmit } from '../services/kittmd-analytics.js';
-import { renderBodyText, handleInlineLinkClick } from './text-renderer.js';
+import { renderBodyText, handleInlineLinkClick, showImageLightbox } from './text-renderer.js';
 import { groupForDrawer, drawerCountText } from './calc-drawer.js';
 // -------------------------------------------------------------------
 // PESI Calculator Definition
@@ -2259,6 +2259,7 @@ const SGARBOSSA_CALCULATOR = {
     title: 'Sgarbossa Criteria',
     subtitle: 'STEMI Diagnosis in LBBB / Paced Rhythm',
     description: 'The Sgarbossa criteria identify STEMI in the presence of LBBB or ventricular paced rhythm, where standard STEMI criteria cannot be applied. A score \u22653 has 98% specificity for STEMI. The modified Sgarbossa (Smith) rule replaces the 3rd criterion with an ST/S ratio for improved accuracy.',
+    image: { src: 'images/stemi/sgarbossa-criteria-diagram.svg', alt: 'Three idealized LBBB beats on an ECG grid. Concordant ST elevation of 1 mm or more scores 5 points. Concordant ST depression of 1 mm or more in V1 to V3 scores 3 points. Excessively discordant ST elevation of 5 mm or more scores 2 points. A score of 3 or more is highly specific for acute MI in LBBB.', caption: 'Sgarbossa criteria in LBBB (original diagram)' },
     fields: [
         {
             name: 'concordant-ste',
@@ -45991,6 +45992,40 @@ export function renderCalculator(container, calculatorId) {
     desc.className = 'calculator-description';
     renderDescription(desc, calc.id, calc.description);
     container.appendChild(desc);
+    if (calc.image) {
+        const figure = document.createElement('figure');
+        figure.className = 'wizard-image-figure calculator-figure';
+        const imgEl = document.createElement('img');
+        imgEl.src = calc.image.src;
+        imgEl.alt = calc.image.alt;
+        imgEl.className = 'wizard-image';
+        imgEl.loading = 'lazy';
+        const captionText = calc.image.caption || calc.image.alt;
+        imgEl.setAttribute('role', 'button');
+        imgEl.setAttribute('tabindex', '0');
+        imgEl.setAttribute('aria-label', 'Open full size image: ' + calc.image.alt);
+        const openImage = () => {
+            if (document.querySelector('.image-lightbox-overlay'))
+                return;
+            showImageLightbox(imgEl.src, captionText);
+        };
+        imgEl.addEventListener('click', openImage);
+        imgEl.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                if (!e.repeat)
+                    openImage();
+            }
+        });
+        figure.appendChild(imgEl);
+        if (calc.image.caption) {
+            const cap = document.createElement('figcaption');
+            cap.className = 'wizard-image-caption';
+            cap.textContent = calc.image.caption;
+            figure.appendChild(cap);
+        }
+        container.appendChild(figure);
+    }
     if (calc.explainer) {
         const explain = document.createElement('p');
         explain.className = 'calculator-explainer';

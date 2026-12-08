@@ -11858,3 +11858,8 @@ body:has(> .contextual-toolbar) footer.legal-footer {
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
 }
 @media (prefers-reduced-motion: reduce) { .asked-sheet, .asked-sheet-overlay { animation: none; } }
+
+/* calculator figure: full width in the calculator column, clear of the description and the fields */
+.calculator-figure { margin: 4px 0 16px; cursor: zoom-in; }
+.calculator-figure > .wizard-image { cursor: zoom-in; }
+.calculator-figure > .wizard-image:focus-visible { outline: 3px solid var(--color-primary, #8A3324); outline-offset: -3px; }
