@@ -114,9 +114,10 @@ export const FIRST_TRIMESTER_NODES: DecisionNode[] = [
     citation: [1, 5, 6],
     images: [
       {
-        src: 'images/first-trimester/ectopic-sites.png',
-        alt: 'Sites of ectopic pregnancy implantation with frequency data',
-        caption: 'Ectopic pregnancy implantation sites — 97.72% tubal (Breen, 1970)',
+        src: 'images/first-trimester/ectopic-sites.svg',
+        alt: 'Schematic of the uterus, cervix, both fallopian tubes and an ovary with implantation sites labeled: interstitial (cornual), isthmic, ampullary and fimbrial tube segments, ovarian, cervical and abdominal. Tubal implantation is 97.72 percent of ectopic pregnancies.',
+        caption: 'Ectopic pregnancy implantation sites — 97.72% tubal (Breen, 1970) (original diagram).',
+        uncapped: true,
       },
     ],
     options: [

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 700" width="400" height="700" font-family="Helvetica, Arial, sans-serif"><rect width="400" height="700" fill="#fff"/>
+<text x="200" y="28" text-anchor="middle" font-size="19" font-weight="700" fill="#2b1d14">Extensor tendon zones</text>
+<text x="200" y="48" text-anchor="middle" font-size="12" fill="#6b5a4e">Dorsal view, right hand. Schematic, not to scale.</text>
+<rect x="135" y="590" width="150" height="70" rx="0" fill="#8cbfd9" stroke="#4a3526" stroke-width="1.5"/>
+<text x="210.0" y="630.76" text-anchor="middle" font-size="16" font-weight="700" fill="#2b1d14">VIII</text>
+<rect x="125" y="540" width="170" height="50" rx="0" fill="#f0b24a" stroke="#4a3526" stroke-width="1.5"/>
+<text x="210.0" y="570.76" text-anchor="middle" font-size="16" font-weight="700" fill="#2b1d14">VII</text>
+<rect x="110" y="330" width="200" height="210" rx="0" fill="#8cbfd9" stroke="#4a3526" stroke-width="1.5"/>
+<text x="210.0" y="440.76" text-anchor="middle" font-size="16" font-weight="700" fill="#2b1d14">VI</text>
+<g transform="translate(134 505) rotate(-28)">
+<rect x="-22.0" y="-26" width="44" height="26" fill="#f0b24a" stroke="#4a3526" stroke-width="1.5"/>
+<text x="0" y="-8.5" text-anchor="middle" font-size="12" font-weight="700" fill="#2b1d14">TV</text>
+<rect x="-22.0" y="-106" width="44" height="80" fill="#8cbfd9" stroke="#4a3526" stroke-width="1.5"/>
+<text x="0" y="-61.5" text-anchor="middle" font-size="12" font-weight="700" fill="#2b1d14">TIV</text>
+<rect x="-22.0" y="-130" width="44" height="24" fill="#f0b24a" stroke="#4a3526" stroke-width="1.5"/>
+<text x="0" y="-113.5" text-anchor="middle" font-size="12" font-weight="700" fill="#2b1d14">TIII</text>
+<rect x="-22.0" y="-180" width="44" height="50" fill="#8cbfd9" stroke="#4a3526" stroke-width="1.5"/>
+<text x="0" y="-150.5" text-anchor="middle" font-size="12" font-weight="700" fill="#2b1d14">TII</text>
+<rect x="-22.0" y="-202" width="44" height="22" fill="#f0b24a" stroke="#4a3526" stroke-width="1.5"/>
+<text x="0" y="-186.5" text-anchor="middle" font-size="12" font-weight="700" fill="#2b1d14">TI</text>
+<path d="M-22.0 -202 A22.0 22.0 0 0 1 22.0 -202 L22.0 -202 L-22.0 -202 Z" fill="#f2e6d8" stroke="#4a3526" stroke-width="1.5"/>
+<path d="M-22.0 -202 A22.0 22.0 0 0 1 22.0 -202 Z" fill="#f2e6d8" stroke="#4a3526" stroke-width="1.5"/>
+</g>
+<path d="M127.0 172 L127.0 159.0 A21.0 21.0 0 0 1 169.0 159.0 L169.0 172 Z" fill="#f2e6d8" stroke="#4a3526" stroke-width="1.5"/>
+<rect x="127.0" y="172" width="42" height="22" rx="0" fill="#f0b24a" stroke="#4a3526" stroke-width="1.5"/>
+<text x="148.0" y="187.68" text-anchor="middle" font-size="13" font-weight="700" fill="#2b1d14">I</text>
+<rect x="127.0" y="194" width="42" height="40" rx="0" fill="#8cbfd9" stroke="#4a3526" stroke-width="1.5"/>
+<text x="148.0" y="218.68" text-anchor="middle" font-size="13" font-weight="700" fill="#2b1d14">II</text>
+<rect x="127.0" y="234" width="42" height="22" rx="0" fill="#f0b24a" stroke="#4a3526" stroke-width="1.5"/>
+<text x="148.0" y="249.68" text-anchor="middle" font-size="13" font-weight="700" fill="#2b1d14">III</text>
+<rect x="127.0" y="256" width="42" height="50" rx="0" fill="#8cbfd9" stroke="#4a3526" stroke-width="1.5"/>
+<text x="148.0" y="285.68" text-anchor="middle" font-size="13" font-weight="700" fill="#2b1d14">IV</text>
+<rect x="127.0" y="306" width="42" height="24" rx="0" fill="#f0b24a" stroke="#4a3526" stroke-width="1.5"/>
+<text x="148.0" y="322.68" text-anchor="middle" font-size="13" font-weight="700" fill="#2b1d14">V</text>
+<path d="M175.0 160 L175.0 147.0 A22.0 22.0 0 0 1 219.0 147.0 L219.0 160 Z" fill="#f2e6d8" stroke="#4a3526" stroke-width="1.5"/>
+<rect x="175.0" y="160" width="44" height="22" rx="0" fill="#f0b24a" stroke="#4a3526" stroke-width="1.5"/>
+<text x="197.0" y="175.68" text-anchor="middle" font-size="13" font-weight="700" fill="#2b1d14">I</text>
+<rect x="175.0" y="182" width="44" height="46" rx="0" fill="#8cbfd9" stroke="#4a3526" stroke-width="1.5"/>
+<text x="197.0" y="209.68" text-anchor="middle" font-size="13" font-weight="700" fill="#2b1d14">II</text>
+<rect x="175.0" y="228" width="44" height="22" rx="0" fill="#f0b24a" stroke="#4a3526" stroke-width="1.5"/>
+<text x="197.0" y="243.68" text-anchor="middle" font-size="13" font-weight="700" fill="#2b1d14">III</text>
+<rect x="175.0" y="250" width="44" height="56" rx="0" fill="#8cbfd9" stroke="#4a3526" stroke-width="1.5"/>
+<text x="197.0" y="282.68" text-anchor="middle" font-size="13" font-weight="700" fill="#2b1d14">IV</text>
+<rect x="175.0" y="306" width="44" height="24" rx="0" fill="#f0b24a" stroke="#4a3526" stroke-width="1.5"/>
+<text x="197.0" y="322.68" text-anchor="middle" font-size="13" font-weight="700" fill="#2b1d14">V</text>
+<path d="M225.0 168 L225.0 155.0 A21.0 21.0 0 0 1 267.0 155.0 L267.0 168 Z" fill="#f2e6d8" stroke="#4a3526" stroke-width="1.5"/>
+<rect x="225.0" y="168" width="42" height="22" rx="0" fill="#f0b24a" stroke="#4a3526" stroke-width="1.5"/>
+<text x="246.0" y="183.68" text-anchor="middle" font-size="13" font-weight="700" fill="#2b1d14">I</text>
+<rect x="225.0" y="190" width="42" height="42" rx="0" fill="#8cbfd9" stroke="#4a3526" stroke-width="1.5"/>
+<text x="246.0" y="215.68" text-anchor="middle" font-size="13" font-weight="700" fill="#2b1d14">II</text>
+<rect x="225.0" y="232" width="42" height="22" rx="0" fill="#f0b24a" stroke="#4a3526" stroke-width="1.5"/>
+<text x="246.0" y="247.68" text-anchor="middle" font-size="13" font-weight="700" fill="#2b1d14">III</text>
+<rect x="225.0" y="254" width="42" height="52" rx="0" fill="#8cbfd9" stroke="#4a3526" stroke-width="1.5"/>
+<text x="246.0" y="284.68" text-anchor="middle" font-size="13" font-weight="700" fill="#2b1d14">IV</text>
+<rect x="225.0" y="306" width="42" height="24" rx="0" fill="#f0b24a" stroke="#4a3526" stroke-width="1.5"/>
+<text x="246.0" y="322.68" text-anchor="middle" font-size="13" font-weight="700" fill="#2b1d14">V</text>
+<path d="M274.0 194 L274.0 182.0 A18.0 18.0 0 0 1 310.0 182.0 L310.0 194 Z" fill="#f2e6d8" stroke="#4a3526" stroke-width="1.5"/>
+<rect x="274.0" y="194" width="36" height="20" rx="0" fill="#f0b24a" stroke="#4a3526" stroke-width="1.5"/>
+<text x="292.0" y="207.96" text-anchor="middle" font-size="11" font-weight="700" fill="#2b1d14">I</text>
+<rect x="274.0" y="214" width="36" height="32" rx="0" fill="#8cbfd9" stroke="#4a3526" stroke-width="1.5"/>
+<text x="292.0" y="234.68" text-anchor="middle" font-size="13" font-weight="700" fill="#2b1d14">II</text>
+<rect x="274.0" y="246" width="36" height="20" rx="0" fill="#f0b24a" stroke="#4a3526" stroke-width="1.5"/>
+<text x="292.0" y="259.96" text-anchor="middle" font-size="11" font-weight="700" fill="#2b1d14">III</text>
+<rect x="274.0" y="266" width="36" height="40" rx="0" fill="#8cbfd9" stroke="#4a3526" stroke-width="1.5"/>
+<text x="292.0" y="290.68" text-anchor="middle" font-size="13" font-weight="700" fill="#2b1d14">IV</text>
+<rect x="274.0" y="306" width="36" height="24" rx="0" fill="#f0b24a" stroke="#4a3526" stroke-width="1.5"/>
+<text x="292.0" y="322.68" text-anchor="middle" font-size="13" font-weight="700" fill="#2b1d14">V</text>
+<text x="200" y="680" text-anchor="middle" font-size="11" fill="#6b5a4e">Amber: over a joint (odd zones; I = DIP, III = PIP, V = MCP)</text>
+<text x="200" y="696" text-anchor="middle" font-size="11" fill="#6b5a4e">Blue: between joints (even). Thumb: TI = IP, TIII = MCP. Original diagram.</text></svg>

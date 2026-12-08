@@ -56,13 +56,6 @@ export const ECHO_EPSS_NODES = [
         title: 'Activate M-Mode Through the Mitral Valve',
         body: 'CURSOR PLACEMENT\nWith a good PLAX view on screen, activate M-mode and position the cursor:\n\n• Place the M-mode cursor **perpendicular to the interventricular septum**\n• The cursor should pass through the **tips of the mitral valve leaflets** at the level where they open in early diastole\n• Ensure both the **septum and anterior mitral leaflet** are clearly visible on the M-mode tracing [3]\n\nOPTIMIZING THE TRACING\n• Adjust sweep speed so you can see 3–4 cardiac cycles\n• The septum should appear as a continuous bright line at the top of the M-mode display\n• The mitral valve should show its characteristic M-shaped motion pattern below the septum\n• If the tracing is unclear, return to 2D mode and readjust the cursor position',
         citation: [3],
-        images: [
-            {
-                src: 'images/echo-epss/mmode-cursor.png',
-                alt: 'Parasternal long-axis view with M-mode cursor line (dashed white line) positioned through the mitral valve leaflets, with cyan indicator dot at the top',
-                caption: 'M-mode cursor positioned through the tips of the mitral valve leaflets in PLAX view.',
-            },
-        ],
         next: 'epss-measure',
         summary: 'Place M-mode cursor through mitral valve leaflet tips perpendicular to septum',
         skippable: true,
@@ -100,13 +93,6 @@ export const ECHO_EPSS_NODES = [
         title: 'Interpret EPSS Results',
         body: 'What is the measured EPSS value?\n\nTHRESHOLDS\n• **< 7 mm** → Normal systolic function likely\n• **7–10 mm** → Grey zone — assess for signs of fluid overload\n• **> 10 mm** → Reduced systolic function (heart failure likely)',
         citation: [2, 4],
-        images: [
-            {
-                src: 'images/echo-epss/epss-thresholds.png',
-                alt: 'EPSS threshold reference: EPSS greater than 10 mm indicates heart failure, EPSS less than 7 mm indicates not heart failure',
-                caption: 'EPSS thresholds: >10 mm = heart failure, <7 mm = normal function. 7–10 mm is the grey zone.',
-            },
-        ],
         options: [
             {
                 label: 'EPSS < 7 mm',
@@ -166,11 +152,6 @@ export const ECHO_EPSS_NODES = [
                 src: 'images/echo-epss/blines-comparison.png',
                 alt: 'Side-by-side lung ultrasound comparison: normal dry lung (left) versus lung with B-lines indicating pulmonary edema (right)',
                 caption: 'Lung ultrasound: Normal/dry lung (left) vs B-lines indicating pulmonary edema (right). Credit: CoreUltrasound.com.',
-            },
-            {
-                src: 'images/echo-epss/ivc-assessment.png',
-                alt: 'Subcostal ultrasound views showing IVC assessment for volume status with two comparison images',
-                caption: 'IVC assessment: Evaluate diameter and respiratory collapse. Plethoric IVC (>2.1 cm, <50% collapse) suggests elevated RA pressure. Credit: CoreUltrasound.com.',
             },
         ],
         options: [

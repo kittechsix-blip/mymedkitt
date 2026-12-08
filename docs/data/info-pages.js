@@ -537,6 +537,10 @@ const EPSS_MEASUREMENT_PAGE = {
             heading: 'Full Consult',
             body: 'For a complete step-by-step guide with images, see the [Echo-EPSS Consult](#/tree/echo-epss).',
         },
+        {
+            heading: 'Image Credits',
+            body: '\u2022 **PLAX plane drawing:** Patrick J. Lynch, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Heart_lpla_echocardiography_diagram.jpg). [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/). Unmodified (resized).\n\u2022 **Subcostal plane drawing:** Patrick J. Lynch, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Heart_subcostal_echocardiography_view.jpg). [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/). Unmodified (resized).\n\u2022 **Apical four-chamber view:** Patrick J. Lynch and C. Carl Jaffe, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Apical_4_chamber_view.png). [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/). Unmodified.\n\u2022 **PLAX M-mode echocardiogram:** Kjetil Lenes, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:PLAX_Mmode.jpg). Public domain.\n\u2022 **FoCUS probe positions diagram:** original myMedKitt work (Kittech Six).',
+        },
     ],
     citations: [
         { num: 1, text: 'McKaigney CJ, et al. E-Point Septal Separation: A Bedside Tool for Emergency Physician Assessment of LVEF. Am J Emerg Med. 2014;32(6):493-7.' },
@@ -2036,6 +2040,10 @@ const PTX_SUMMARY = {
             heading: 'Step 4: M-Mode',
             body: '• [Barcode/stratosphere sign → highly suggestive (no lung movement)](#/node/ptx-mmode)\n• [Seashore sign → normal lung movement, reassess findings](#/node/ptx-reassess)',
         },
+        {
+            heading: 'Image Credits',
+            body: '\u2022 **Lung ultrasound anatomy and M-mode seashore/barcode diagrams:** original myMedKitt work (Kittech Six).',
+        },
     ],
     citations: [
         { num: 1, text: 'Lichtenstein DA, et al. Ultrasound Diagnosis of Occult Pneumothorax. Crit Care Med. 2005.' },
@@ -3313,6 +3321,10 @@ const AUB_SURGICAL = {
             heading: 'Hysterectomy',
             body: '**Definitive treatment** for controlling heavy bleeding. Reserved for:\n\u2022 Failure of all medical and less-invasive surgical options\n\u2022 Completed childbearing\n\u2022 Known malignancy\n\u2022 Patient preference after counseling\n\nMay be performed vaginally, laparoscopically, or via laparotomy depending on clinical context.',
         },
+        {
+            heading: 'Image Credits',
+            body: '\u2022 **Intrauterine balloon tamponade diagram:** original myMedKitt work (Kittech Six).',
+        },
     ],
     citations: [
         { num: 1, text: 'ACOG Committee Opinion No. 557. Management of Acute AUB. Obstet Gynecol. 2013;121(4):891-896.' },
@@ -3973,6 +3985,10 @@ const FT_SUMMARY = {
             heading: 'Disposition',
             body: '• [PUL → discharge with 48h beta-hCG recheck](#/node/ft-dispo-pul)\n• [Miscarriage → discharge with management plan + grief resources](#/node/ft-dispo-miscarriage)\n• [NVP → discharge with prescriptions if tolerating PO](#/node/ft-dispo-nvp)\n• [Admit: ruptured ectopic, pyelonephritis, appendicitis, hyperemesis, septic abortion](#/node/ft-dispo-general)',
         },
+        {
+            heading: 'Image Credits',
+            body: '\u2022 **Ectopic pregnancy implantation sites:** original myMedKitt work (Kittech Six). Tubal figure (97.72%) from Breen, 1970.',
+        },
     ],
     citations: [
         { num: 1, text: 'Pedigo R. First Trimester Pregnancy Emergencies: Recognition and Management. Emergency Medicine Practice. 2019;21(1):1-28.' },
@@ -4287,6 +4303,10 @@ const HIV_STEPS_SUMMARY = {
         {
             heading: 'Prevention',
             body: '• [PEP: post-exposure prophylaxis within 72 hours of exposure](#/tree/pep)\n• [PrEP: refer high-risk patients for pre-exposure prophylaxis](#/node/hiv-prep-referral)\n• Document exposure time, source HIV status, and risk level',
+        },
+        {
+            heading: 'Image Credits',
+            body: '\u2022 **PJP chest radiograph:** Allen CM, Al-Jahdali HH, Irion KL, Al Ghanem S, Gouda A, Khan AN. Imaging lung manifestations of HIV/AIDS. Ann Thorac Med 2010;5:201, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:X-ray_of_ground_glass_opacities_of_pneumocystis_pneumonia.jpg). [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) (per the license statement in the article). Unmodified.',
         },
     ],
     citations: [
@@ -5082,6 +5102,10 @@ const SYNCOPE_SUMMARY = {
         {
             heading: 'Step 6: Risk Stratify & Dispose',
             body: '• [Apply CSRS or SFSR for unexplained syncope](#/node/sync-risk-stratify)\n• [High risk → admit to monitored bed](#/node/sync-disposition-high)\n• [Intermediate → observation vs. outpatient with close follow-up](#/node/sync-disposition-intermediate)\n• [Low risk → discharge with reassurance](#/node/sync-disposition-low)',
+        },
+        {
+            heading: 'Image Credits',
+            body: '\u2022 **Brugada ECG patterns, Types 1 to 3 (leads V1 to V3):** Napolitano C, Priori SG. Brugada syndrome. Orphanet J Rare Dis 2006;1:35, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Brugada.jpg). [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Unmodified.',
         },
     ],
     citations: [
@@ -9950,6 +9974,10 @@ const EPISTAXIS_SUMMARY = {
             heading: '7. Disposition',
             body: '• [No pack: discharge with prevention instructions](#/node/epi-discharge-no-pack)\n• [Anterior pack: ENT follow-up 24-48h, prophylactic antibiotics](#/node/epi-discharge-with-pack)\n• [Posterior pack: admit to monitored bed](#/node/epi-posterior-disposition)',
         },
+        {
+            heading: 'Image Credits',
+            body: '\u2022 **Nose-pinch and Kiesselbach plexus diagrams:** original myMedKitt work (Kittech Six).',
+        },
     ],
     citations: [
         { num: 1, text: 'Tunkel DE, et al. Clinical Practice Guideline: Nosebleed (Epistaxis). Otolaryngol Head Neck Surg. 2020;162(1_suppl):S1-S38.' },
@@ -9987,6 +10015,10 @@ const DENTAL_TRAUMA_STEPS = {
         {
             heading: '6. Antibiotics & Follow-up',
             body: '• [Doxycycline or Penicillin V for avulsion/open fractures](#/node/dental-disposition)\n• Tetanus prophylaxis if needed\n• Dental follow-up: 24-48h for severe, 1 week for mild\n• Long-term: Root resorption monitoring',
+        },
+        {
+            heading: 'Image Credits',
+            body: '\u2022 **Tooth layers and Ellis fracture depth diagram:** original myMedKitt work (Kittech Six).',
         },
     ],
     citations: [
@@ -10883,6 +10915,10 @@ const DAB_SUMMARY = {
         {
             heading: 'Module 6: Surgical Airway',
             body: '• [CICO — emergency cricothyrotomy](#/node/dab-cric-go)\n• [CTM identification and landmarks](#/node/dab-cric-landmarks)\n• [Scalpel-finger-bougie technique](#/node/dab-cric-technique)\n• [Post-cricothyrotomy management](#/node/dab-cric-post)',
+        },
+        {
+            heading: 'Image Credits',
+            body: '\u2022 **Mallampati classes, 3-3-2 rule, laryngeal handshake and vertical incision diagrams:** original myMedKitt work (Kittech Six).',
         },
     ],
     citations: [
@@ -30522,7 +30558,7 @@ export const INFO_PAGES = {
     'block-visual-supraorbital': { id: 'block-visual-supraorbital', title: 'Supraorbital + supratrochlear visual guide', subtitle: 'Coverage and landmarks', sections: [{ heading: 'Expected coverage', image: { src: 'images/dental-nerve-blocks/exec-1df82e36-7522-4267-8536-8d748f44a258.jpg', alt: 'Supraorbital + supratrochlear expected sensory coverage', caption: 'Approximate distribution after a successful block; anatomy and response vary. Test before proceeding.' }, body: 'See the procedure for complete technique and safety checks.' }, { heading: 'Landmark orientation', image: { src: 'images/dental-nerve-blocks/exec-529d15ea-6242-4591-9463-8b40671ab176.jpg', alt: 'Supraorbital + supratrochlear landmark orientation', caption: 'Landmark orientation; use the written procedure for detailed technique.' }, body: 'Look straight ahead. Palpate the superior orbital rim for the supraorbital notch, usually near the pupil line; the supratrochlear nerve lies medial. Deposit superficial to the rim adjacent to the notch and extend medially. Keep the needle away from the globe. Aspirate.' }], citations: [{ num: 1, text: 'MSD Manual Professional Edition: regional anesthesia procedure guides; see consult references.' }] },
     'block-visual-infraorbital': { id: 'block-visual-infraorbital', title: 'Infraorbital visual guide', subtitle: 'Coverage and landmarks', sections: [{ heading: 'Expected coverage', image: { src: 'images/dental-nerve-blocks/exec-ccb36f07-179f-4e82-9460-bd0893177e85.jpg', alt: 'Infraorbital expected sensory coverage', caption: 'Approximate distribution after a successful block; anatomy and response vary. Test before proceeding.' }, body: 'See the procedure for complete technique and safety checks.' }, { heading: 'Landmark orientation', image: { src: 'images/dental-nerve-blocks/exec-ebbf1a7e-cf53-45f1-b2c5-492468d2ae96.jpg', alt: 'Infraorbital landmark orientation', caption: 'Landmark orientation; use the written procedure for detailed technique.' }, body: 'Look straight ahead. The foramen is approximately 1 cm below the infraorbital rim near the pupil line. Intraorally identify the mucobuccal fold above the first premolar and keep a finger over the foramen. Aspirate and deposit adjacent to, never into, the foramen.' }], citations: [{ num: 1, text: 'MSD Manual Professional Edition: regional anesthesia procedure guides; see consult references.' }] },
     'block-visual-mental': { id: 'block-visual-mental', title: 'Mental visual guide', subtitle: 'Coverage and landmarks', sections: [{ heading: 'Expected coverage', image: { src: 'images/dental-nerve-blocks/exec-5093735c-348d-42ad-97a7-9b0235258d36.jpg', alt: 'Mental expected sensory coverage', caption: 'Approximate distribution after a successful block; anatomy and response vary. Test before proceeding.' }, body: 'See the procedure for complete technique and safety checks.' }, { heading: 'Landmark orientation', image: { src: 'images/dental-nerve-blocks/exec-25baa7e9-8e41-4480-9c1b-985cd0b59b3e.jpg', alt: 'Mental landmark orientation', caption: 'Landmark orientation; use the written procedure for detailed technique.' }, body: 'The mental foramen is usually below or between the roots of the mandibular first and second premolars. Retract the lower lip and identify the mucobuccal fold near those teeth; palpate externally. Aspirate and deposit adjacent to, never into, the foramen. Mental block alone does not reliably numb teeth.' }], citations: [{ num: 1, text: 'MSD Manual Professional Edition: regional anesthesia procedure guides; see consult references.' }] },
-    'block-visual-ianb': { id: 'block-visual-ianb', title: 'Inferior alveolar visual guide', subtitle: 'Coverage and landmarks', sections: [{ heading: 'Expected coverage', image: { src: 'images/dental-nerve-blocks/exec-5ba4528c-58a1-4a51-a59d-dcaf930c7847.jpg', alt: 'Inferior alveolar expected sensory coverage', caption: 'Approximate distribution after a successful block; anatomy and response vary. Test before proceeding.' }, body: 'See the procedure for complete technique and safety checks.' }, { heading: 'Landmarks and deposition', image: { src: 'images/dental-nerve-blocks/ianb-landmarks-composite.jpg', alt: 'Intraoral photo of an inferior alveolar nerve block with the coronoid notch, pterygomandibular raphe and mandibular foramen labelled, above a mandibular nerve diagram showing the same landmarks', caption: 'Photo and labels: Kittech. Mandibular nerve plate: Netter (© Elsevier). Verify anatomy and follow the written technique.' }, body: 'Mouth open wide: identify the coronoid notch and pterygomandibular raphe. Orient the syringe over the opposite premolars; enter lateral to the raphe approximately 1 cm above the mandibular occlusal plane. Gently contact bone, withdraw slightly and aspirate. If bone is not contacted, reassess rather than inject.' }], citations: [{ num: 1, text: 'MSD Manual Professional Edition: regional anesthesia procedure guides; see consult references.' }] },
+    'block-visual-ianb': { id: 'block-visual-ianb', title: 'Inferior alveolar visual guide', subtitle: 'Coverage and landmarks', sections: [{ heading: 'Expected coverage', image: { src: 'images/dental-nerve-blocks/exec-5ba4528c-58a1-4a51-a59d-dcaf930c7847.jpg', alt: 'Inferior alveolar expected sensory coverage', caption: 'Approximate distribution after a successful block; anatomy and response vary. Test before proceeding.' }, body: 'See the procedure for complete technique and safety checks.' }, { heading: 'Landmarks and deposition', body: 'Mouth open wide: identify the coronoid notch and pterygomandibular raphe. Orient the syringe over the opposite premolars; enter lateral to the raphe approximately 1 cm above the mandibular occlusal plane. Gently contact bone, withdraw slightly and aspirate. If bone is not contacted, reassess rather than inject.' }], citations: [{ num: 1, text: 'MSD Manual Professional Edition: regional anesthesia procedure guides; see consult references.' }] },
     'block-visual-asa': { id: 'block-visual-asa', title: 'Anterior superior alveolar visual guide', subtitle: 'Coverage and landmarks', sections: [{ heading: 'Expected coverage', image: { src: 'images/dental-nerve-blocks/exec-1b637c03-e8d7-483d-b126-d9a0268c4578.jpg', alt: 'Anterior superior alveolar expected sensory coverage', caption: 'Approximate distribution after a successful block; anatomy and response vary. Test before proceeding.' }, body: 'See the procedure for complete technique and safety checks.' }, { heading: 'Landmark orientation', image: { src: 'images/dental-nerve-blocks/exec-ebbf1a7e-cf53-45f1-b2c5-492468d2ae96.jpg', alt: 'Anterior superior alveolar landmark orientation', caption: 'Landmark orientation; use the written procedure for detailed technique.' }, body: 'For the intraoral infraorbital approach, identify the mucobuccal fold above the upper first premolar and keep a finger over the infraorbital foramen. Aspirate and deposit adjacent to the foramen. Pulpal coverage may be incomplete.' }], citations: [{ num: 1, text: 'MSD Manual Professional Edition: regional anesthesia procedure guides; see consult references.' }] },
     'block-visual-msa': { id: 'block-visual-msa', title: 'Middle superior alveolar visual guide', subtitle: 'Coverage and landmarks', sections: [{ heading: 'Expected coverage', image: { src: 'images/dental-nerve-blocks/exec-83de3dbb-d221-4f07-a8a5-d6dd7bc3c351.jpg', alt: 'Middle superior alveolar expected sensory coverage', caption: 'Approximate distribution after a successful block; anatomy and response vary. Test before proceeding.' }, body: 'See the procedure for complete technique and safety checks.' }, { heading: 'Landmarks and deposition', image: { src: 'images/dental-nerve-blocks/exec-2db3d60f-8b96-4ed9-af4f-30e2a391e1a2.jpg', alt: 'Stepwise landmark illustration for MSA block', caption: 'Landmark illustration; verify anatomy and follow the written technique.' }, body: 'Identify the mucobuccal fold above the upper second premolar. The consult describes deposition near its root apex after aspiration. Anatomy varies and the MSA nerve may be absent; verify pulpal anesthesia.' }], citations: [{ num: 1, text: 'MSD Manual Professional Edition: regional anesthesia procedure guides; see consult references.' }] },
     'block-visual-psa': { id: 'block-visual-psa', title: 'Posterior superior alveolar visual guide', subtitle: 'Coverage and landmarks', sections: [{ heading: 'Expected coverage', image: { src: 'images/dental-nerve-blocks/exec-d6b76739-6c01-41d4-a0c8-445df8df2dea.jpg', alt: 'Posterior superior alveolar expected sensory coverage', caption: 'Approximate distribution after a successful block; anatomy and response vary. Test before proceeding.' }, body: 'See the procedure for complete technique and safety checks.' }, { heading: 'Landmarks and deposition', image: { src: 'images/dental-nerve-blocks/exec-5390cebe-2437-46fe-9665-b8b4038c2e18.jpg', alt: 'Stepwise landmark illustration for PSA block', caption: 'Landmark illustration; verify anatomy and follow the written technique.' }, body: 'Identify the mucobuccal fold above the upper second molar and the maxillary tuberosity. The consult describes an upward, inward and posterior approach. Aspirate carefully because of nearby vessels and hematoma risk. The first molar mesiobuccal root may need supplemental anesthesia.' }], citations: [{ num: 1, text: 'MSD Manual Professional Edition: regional anesthesia procedure guides; see consult references.' }] },

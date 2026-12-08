@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" role="img" aria-labelledby="t d">
+<title id="t">Sites of ectopic pregnancy implantation</title>
+<desc id="d">Schematic of the uterus, cervix, both fallopian tubes and an ovary. Labeled sites: interstitial (cornual), isthmic, ampullary and fimbrial portions of the tube, ovarian, cervical, and abdominal. Tubal implantation accounts for about 97.72 percent of ectopic pregnancies (Breen, 1970).</desc>
+<rect width="760" height="470" rx="18" fill="#f6f1e9"/>
+<text x="24" y="36" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#3a2a1c">Ectopic pregnancy: implantation sites</text>
+<g font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#3a2a1c">
+<g id="tube-left" transform="translate(600,0) scale(-1,1)" fill="none" stroke-linecap="round">
+<path d="M322 142L350 134" stroke="#b5655a" stroke-width="9"/>
+<path d="M350 134C385 122 420 116 455 120" stroke="#d98a7d" stroke-width="8"/>
+<path d="M455 120C505 124 545 150 548 200" stroke="#e6a99d" stroke-width="18"/>
+<g stroke="#d98a7d" stroke-width="3"><path d="M548 208L564 222"/><path d="M546 212L556 232"/><path d="M542 214L544 236"/></g>
+<ellipse cx="515" cy="258" rx="36" ry="26" fill="#e9d9a8" stroke="#a89258" stroke-width="3"/>
+</g>
+<path d="M262 135Q300 100 338 135L352 245Q356 282 322 296H278Q244 282 248 245Z" fill="#f0c9bf" stroke="#9a5a4e" stroke-width="3" transform="translate(0,0)"/>
+<rect x="282" y="294" width="36" height="58" rx="10" fill="#e3b0a4" stroke="#9a5a4e" stroke-width="3"/>
+<g id="tube-right" transform="translate(-0,0)" fill="none" stroke-linecap="round">
+<path d="M345 142L378 132" stroke="#b5655a" stroke-width="9"/>
+<path d="M378 132C410 122 440 116 470 120" stroke="#d98a7d" stroke-width="8"/>
+<path d="M470 120C515 124 548 150 551 200" stroke="#e6a99d" stroke-width="18"/>
+<g stroke="#d98a7d" stroke-width="3"><path d="M551 208L567 222"/><path d="M549 212L559 232"/><path d="M545 214L547 236"/></g>
+<ellipse cx="520" cy="258" rx="36" ry="26" fill="#e9d9a8" stroke="#a89258" stroke-width="3"/>
+</g>
+<g stroke="#3a2a1c" stroke-width="1.5" fill="none">
+<path d="M365 134L338 88"/><path d="M424 122L424 82"/><path d="M505 132L505 82"/>
+<path d="M569 214L612 214"/><path d="M548 270L596 300"/><path d="M322 340L392 372"/>
+</g>
+<text x="338" y="76" text-anchor="middle">Interstitial (cornual)</text>
+<text x="424" y="56" text-anchor="middle">Isthmic</text>
+<text x="522" y="76" text-anchor="middle">Ampullary</text>
+<text x="618" y="220">Fimbrial</text>
+<text x="602" y="306">Ovarian</text>
+<text x="398" y="378">Cervical</text>
+<text x="30" y="330">Abdominal (peritoneal)</text>
+<text x="30" y="352">implantation also occurs</text>
+<text x="30" y="374">(rare)</text>
+<text x="38" y="440" font-weight="bold" font-size="18">Tubal: 97.72% of ectopic pregnancies (Breen, 1970)</text>
+</g>
+</svg>

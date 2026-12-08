@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" width="600" height="720" font-family="Helvetica, Arial, sans-serif">
+  <title>FoCUS probe positions and indicator directions</title>
+  <desc>Front view of a torso with the five focused cardiac ultrasound windows and the direction the probe indicator points for each.</desc>
+  <rect width="600" height="720" fill="#ffffff"/>
+  <text x="300" y="32" text-anchor="middle" font-size="22" font-weight="700" fill="#222">Probe positions and indicator direction</text>
+  <text x="300" y="56" text-anchor="middle" font-size="15" fill="#555">Patient supine, viewed from the front</text>
+  <!-- torso -->
+  <path d="M170 90 C210 78 250 76 300 78 C350 76 390 78 430 90 C455 98 470 120 468 150 L458 330 C456 345 450 355 440 360 L160 360 C150 355 144 345 142 330 L132 150 C130 120 145 98 170 90 Z" fill="#f3e6d8" stroke="#8a6f55" stroke-width="2"/>
+  <!-- sternum + xiphoid -->
+  <line x1="300" y1="100" x2="300" y2="262" stroke="#b9a58f" stroke-width="7" stroke-linecap="round"/>
+  <path d="M300 262 L293 284 L307 284 Z" fill="#b9a58f"/>
+  <!-- costal margin -->
+  <path d="M294 276 C250 290 205 305 175 345" fill="none" stroke="#c9b8a4" stroke-width="3"/>
+  <path d="M306 276 C350 290 395 305 425 345" fill="none" stroke="#c9b8a4" stroke-width="3"/>
+  <!-- heart -->
+  <path d="M292 150 C270 150 262 185 275 215 C290 245 330 262 372 252 C400 240 404 195 380 170 C360 150 330 140 292 150 Z" fill="#f2b8b0" stroke="#b5504a" stroke-width="2" opacity="0.8"/>
+  <!-- liver -->
+  <path d="M175 290 C200 270 260 272 300 282 L300 330 C250 345 205 345 180 335 Z" fill="#c98a6a" opacity="0.45"/>
+  <text x="228" y="318" text-anchor="middle" font-size="13" fill="#6b3f2a">liver</text>
+  <text x="205" y="130" text-anchor="middle" font-size="13" fill="#777">patient's right</text>
+  <text x="395" y="130" text-anchor="middle" font-size="13" fill="#777">patient's left</text>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1c6ea4"/></marker></defs>
+  <!-- 1 PLAX: arrow toward right shoulder (up-left) -->
+  <line x1="318" y1="186" x2="262" y2="130" stroke="#1c6ea4" stroke-width="4" marker-end="url(#ah)"/>
+  <circle cx="318" cy="186" r="13" fill="#1c6ea4"/><text x="318" y="191" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">1</text>
+  <!-- 2 PSAX: arrow toward left shoulder (up-right) -->
+  <line x1="334" y1="200" x2="392" y2="146" stroke="#1c6ea4" stroke-width="4" marker-end="url(#ah)"/>
+  <circle cx="334" cy="200" r="13" fill="#1c6ea4"/><text x="334" y="205" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">2</text>
+  <!-- 3 A4C: apex, arrow toward patient's left -->
+  <line x1="372" y1="262" x2="430" y2="262" stroke="#1c6ea4" stroke-width="4" marker-end="url(#ah)"/>
+  <circle cx="372" cy="262" r="13" fill="#1c6ea4"/><text x="372" y="267" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">3</text>
+  <!-- 4 subcostal: below xiphoid, arrow toward patient's left -->
+  <line x1="316" y1="312" x2="376" y2="312" stroke="#1c6ea4" stroke-width="4" marker-end="url(#ah)"/>
+  <circle cx="316" cy="312" r="13" fill="#1c6ea4"/><text x="316" y="317" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">4</text>
+  <!-- 5 IVC: subcostal, arrow toward head -->
+  <line x1="276" y1="318" x2="276" y2="262" stroke="#1c6ea4" stroke-width="4" marker-end="url(#ah)"/>
+  <circle cx="276" cy="318" r="13" fill="#1c6ea4"/><text x="276" y="323" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">5</text>
+  <!-- legend -->
+  <g font-size="17" fill="#222">
+    <text x="40" y="412" font-weight="700">Blue arrow = direction the probe indicator points</text>
+    <g font-size="16">
+      <circle cx="52" cy="448" r="11" fill="#1c6ea4"/><text x="52" y="453" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">1</text>
+      <text x="74" y="453"><tspan font-weight="700">PLAX:</tspan> left sternal border, 3rd-4th ICS; toward right shoulder</text>
+      <circle cx="52" cy="486" r="11" fill="#1c6ea4"/><text x="52" y="491" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">2</text>
+      <text x="74" y="491"><tspan font-weight="700">PSAX:</tspan> same window, rotated 90 deg clockwise; toward left shoulder</text>
+      <circle cx="52" cy="524" r="11" fill="#1c6ea4"/><text x="52" y="529" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">3</text>
+      <text x="74" y="529"><tspan font-weight="700">A4C:</tspan> cardiac apex, 5th-6th ICS; toward patient's left</text>
+      <circle cx="52" cy="562" r="11" fill="#1c6ea4"/><text x="52" y="567" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">4</text>
+      <text x="74" y="567"><tspan font-weight="700">Subcostal 4-chamber:</tspan> below xiphoid; toward patient's left</text>
+      <circle cx="52" cy="600" r="11" fill="#1c6ea4"/><text x="52" y="605" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">5</text>
+      <text x="74" y="605"><tspan font-weight="700">IVC:</tspan> subcostal, probe rotated; toward patient's head</text>
+    </g>
+    <text x="40" y="660" font-size="13" fill="#777">Schematic, not to scale. Probe indicator = marker/notch on the transducer.</text>
+    <text x="40" y="682" font-size="13" fill="#777">Original diagram, Kittech Six.</text>
+  </g>
+</svg>

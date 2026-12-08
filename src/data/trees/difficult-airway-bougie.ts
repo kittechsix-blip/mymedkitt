@@ -45,8 +45,8 @@ export const DIFFICULT_AIRWAY_BOUGIE_NODES: DecisionNode[] = [
     body: '[LEMON/MOANS/RODS/SHORT Quick Reference](#/info/dab-lemon-card)\n\n**L — Look Externally:** Facial trauma, short neck, small mouth, prominent teeth, large tongue, beard, obesity, blood/secretions\n\n**E — Evaluate 3-3-2 Rule:**\n• **3** fingers between incisors (mouth opening ≥4.5 cm)\n• **3** fingers from mentum to hyoid (mandibular length)\n• **2** fingers from hyoid to thyroid notch (larynx position)\n\n**M — Mallampati Score:**\n• I: full soft palate + uvula + pillars\n• II: soft palate + uvula\n• III: soft palate + base of uvula only\n• IV: hard palate only\n\n**O — Obstruction:** Tumor, abscess, angioedema, epiglottitis, Ludwig angina. Signs: stridor, muffled voice, dysphagia\n\n**N — Neck Mobility:** C-spine injury, ankylosing spondylitis, prior radiation, arthritis. **Single strongest predictor** of difficult intubation.\n\n**LEMON score ≥4** predicts difficult intubation.',
     citation: [14, 9],
     images: [
-      { src: './images/difficult-airway/mallampati.png', alt: 'Mallampati Classification — Classes I through IV showing progressive obscuring of oropharyngeal structures' },
-      { src: './images/difficult-airway/332-rule.png', alt: '3-3-2 Rule — Finger measurement technique for mouth opening, mandibular length, and larynx position' },
+      { src: './images/difficult-airway/mallampati.png', alt: 'Mallampati Classification — Classes I through IV showing progressive obscuring of oropharyngeal structures', caption: 'Mallampati classes I to IV (original illustration).' },
+      { src: './images/difficult-airway/332-rule.svg', alt: '3-3-2 Rule — Finger measurement technique for mouth opening, mandibular length, and larynx position', caption: '3-3-2 rule (original diagram).', uncapped: true },
     ],
     calculatorLinks: [{ id: 'lemon-score', label: 'LEMON Score Calculator' }],
     next: 'dab-backup',
@@ -447,7 +447,7 @@ export const DIFFICULT_AIRWAY_BOUGIE_NODES: DecisionNode[] = [
     body: '**Cricothyroid Membrane (CTM):**\n• Located between thyroid cartilage (superior) and cricoid cartilage (inferior)\n• Dimensions: **9-19 mm horizontal × 9-20 mm vertical** in adults\n\n**Laryngeal Handshake (palpation technique):**\n1. Non-dominant hand stabilizes larynx\n2. Thumb and 3rd finger grasp lateral thyroid cartilage\n3. Index finger palpates downward to find CTM depression\n4. Brace wrist against sternum for stability\n\n**Obese patients:**\n• CTM may be difficult to palpate — use ultrasound if immediately available\n• Vertical skin incision (8-10 cm, caudad to cephalad) with blunt finger dissection to expose landmarks before cutting CTM\n• Full head extension (unless c-spine precaution) improves palpation\n\n**Key landmark:** The CTM is the soft depression below the thyroid cartilage prominence (Adam\'s apple) and above the cricoid ring.',
     citation: [6, 7],
     images: [
-      { src: './images/difficult-airway/laryngeal-handshake.png', alt: 'Laryngeal handshake technique — non-dominant hand stabilizes larynx with thumb and third finger grasping thyroid cartilage, index finger palpating CTM', caption: 'Laryngeal Handshake' },
+      { src: './images/difficult-airway/laryngeal-handshake.svg', alt: 'Anterior neck schematic of the laryngeal handshake: thumb and third finger stabilize the thyroid cartilage, index finger palpates the cricothyroid membrane', caption: 'Laryngeal handshake (original diagram).', uncapped: true },
     ],
     next: 'dab-cric-technique',
   
@@ -462,7 +462,7 @@ export const DIFFICULT_AIRWAY_BOUGIE_NODES: DecisionNode[] = [
     body: '**Step 1:** **Stabilize larynx** with non-dominant hand (laryngeal handshake)\n\n**Step 2:** **CTM palpable:** go straight to Step 4. **CTM impalpable or not assessed:** **8-10 cm midline vertical skin incision**, caudad to cephalad\n\n**Step 3:** **Blunt dissection** with the fingers of both hands to separate tissue; identify and stabilize the larynx\n\n**Step 4:** **Transverse stab incision** through the CTM (through skin and CTM together if palpable), cutting edge toward you\n\n**Step 5:** **Turn the blade 90°** so the sharp edge points caudally (toward the feet); keep the blade in and pull it gently toward you to open the passage\n\n**Step 6:** **Bougie insertion:** slide the lubricated coude tip down the side of the blade into the trachea\n\n**Step 7:** **Advance the bougie gently 10-15 cm**, then remove the scalpel\n\n**Step 8:** **Railroad ETT** (6.0 mm cuffed) over bougie — advance until cuff disappears into airway\n\n**Step 9:** **Inflate cuff**, remove bougie\n\n**Step 10:** **Confirm** with waveform capnography',
     citation: [6, 7, 19],
     images: [
-      { src: './images/difficult-airway/vertical-incision.png', alt: 'Vertical skin incision over cricothyroid membrane with scalpel and bougie placement — simulation model demonstrating landmark identification and incision technique', caption: 'Vertical Incision' },
+      { src: './images/difficult-airway/vertical-incision.svg', alt: 'Anterior neck schematic showing an 8 to 10 cm midline vertical skin incision over the thyroid cartilage, cricothyroid membrane and trachea, and a transverse stab through the membrane', caption: 'Vertical incision (original diagram).', uncapped: true },
     ],
     next: 'dab-cric-confirm',
   

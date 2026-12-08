@@ -1,0 +1,12 @@
+{
+  "brugada-types-orphanet.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Brugada.jpg",
+    "license_tag": "CC-BY-2.0",
+    "license_evidence_url": "https://creativecommons.org/licenses/by/2.0/",
+    "author": "Napolitano C, Priori SG (Orphanet Journal of Rare Diseases 2006;1:35, doi:10.1186/1750-1172-1-35)",
+    "retrieval_timestamp": "2026-12-08T15:30:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 1, 2026-12-08",
+    "notes": "Open-access (BMC) figure uploaded to Commons under CC BY 2.0; unmodified, 568x620. Shows Type 1 (coved), 2 and 3 in V1-V3.",
+    "sha256": "465fe0557dfc50e91c58293132283db46690b6e7757f43564591d08841e6278d"
+  }
+}

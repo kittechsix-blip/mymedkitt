@@ -1,0 +1,50 @@
+{
+  "plax-lynch.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Heart_lpla_echocardiography_diagram.jpg",
+    "license_tag": "CC-BY-2.5",
+    "author": "Patrick J. Lynch, medical illustrator",
+    "license_evidence_url": "https://creativecommons.org/licenses/by/2.5/",
+    "retrieval_timestamp": "2026-12-08T17:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 1, 2026-12-08",
+    "notes": "Resized to 1200 px wide, JPEG q80, otherwise unmodified. Verified via Commons API 2026-12-08.",
+    "sha256": "4912c16532dafccf502cc6411b6a48c595ddb7e5b806121016fae4df418f6199"
+  },
+  "subcostal-lynch.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Heart_subcostal_echocardiography_view.jpg",
+    "license_tag": "CC-BY-2.5",
+    "author": "Patrick J. Lynch, medical illustrator",
+    "license_evidence_url": "https://creativecommons.org/licenses/by/2.5/",
+    "retrieval_timestamp": "2026-12-08T17:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 1, 2026-12-08",
+    "notes": "Resized to 1100 px wide, JPEG q80, otherwise unmodified. Verified via Commons API 2026-12-08.",
+    "sha256": "016ac60771f1a22e75438a84e6fd382f31ecba1054b3be50368ed2ae6252bc18"
+  },
+  "a4c-lynch.png": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Apical_4_chamber_view.png",
+    "license_tag": "CC-BY-2.5",
+    "author": "Patrick J. Lynch and C. Carl Jaffe",
+    "license_evidence_url": "https://creativecommons.org/licenses/by/2.5/",
+    "retrieval_timestamp": "2026-12-08T17:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 1, 2026-12-08",
+    "notes": "Unmodified, 400x347 source (low resolution; echo labels RV/LV read as RY/LY at small size). Verified via Commons API 2026-12-08.",
+    "sha256": "871263c5b9728b25c397f95b01737e289e043c1779ab1ef95555f580a83e18d6"
+  },
+  "plax-mmode.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:PLAX_Mmode.jpg",
+    "license_tag": "PD-self",
+    "author": "Kjetil Lenes (User:Ekko)",
+    "retrieval_timestamp": "2026-12-08T17:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 1, 2026-12-08",
+    "notes": "Commons PD-user-w: released into the public domain by the author. Byte-identical to Commons file (sha1 match to download 2026-12-08).",
+    "sha256": "cac2c9f075f4777031030be1ea4506f65400d8c3f30941e85af3d1fe0992a99c"
+  },
+  "probe-positions.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-08T17:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 1, 2026-12-08",
+    "notes": "Original SVG probe-position and indicator-direction schematic.",
+    "sha256": "0a2ee5515be57c05ffde2b63eeacbdf01e4c048d4415d59aea37665ccb1cd3b6"
+  }
+}

@@ -68,11 +68,7 @@ export const AUB_NODES: DecisionNode[] = [
     body: '**Immediate resuscitation:**\n• 2 large-bore IVs, IV crystalloid bolus\n• **Type & crossmatch** — prepare for PRBC transfusion\n• Activate MTP if massive hemorrhage\n• **hCG stat** — must rule out pregnancy\n\n**Acute hemostatic therapy:**\n• [Tranexamic Acid](#/drug/tranexamic-acid/aub) 1 g IV over 10 min\n• [Conjugated Estrogen (Premarin)](#/drug/conjugated-estrogen/unstable aub) 25 mg IV q4-6h\n• **Emergent GYN consult**\n\n**If GYN unavailable — intrauterine tamponade:**\n• 26F Foley catheter — inflate balloon with **30 mL saline** in uterine cavity\n• Bakri balloon (up to 300 mL) if available or uterus enlarged\n• Alternative: gauze packing impregnated with **5000 units thrombin** in 5 mL sterile saline\n• Stabilize cervix with tenaculum or ring forceps before insertion\n• Thread balloon/gauze through cervical os into uterus',
     citation: [1, 3, 6, 7],
     images: [
-      {
-        src: 'images/aub/aub-tamponade.jpg',
-        alt: 'Intrauterine balloon tamponade on pelvic model',
-        caption: 'Intrauterine balloon tamponade — Foley catheter inserted through cervical os and inflated in uterine cavity',
-      },
+      { src: 'images/aub/aub-tamponade.svg', alt: 'Schematic of the uterus with an inflated intrauterine balloon filling the cavity above the internal os; the catheter passes through the cervix and vagina to a saline syringe', caption: 'Intrauterine balloon tamponade: the inflated balloon fills the uterine cavity and compresses the bleeding endometrium; the catheter exits through the cervix (original diagram).', uncapped: true },
     ],
     treatment: {
       firstLine: {

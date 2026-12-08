@@ -1,0 +1,11 @@
+{
+  "aub-tamponade.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-08T17:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 1, 2026-12-08",
+    "notes": "Original SVG schematic; replaces an AI-generated photo-style image with dubious anatomy.",
+    "sha256": "d23fd5c0969121f9e13c58627884ead18cb436965a13844da15598d3ef863f7b"
+  }
+}

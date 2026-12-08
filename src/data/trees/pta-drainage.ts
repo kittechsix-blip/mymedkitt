@@ -82,7 +82,7 @@ export const PTA_DRAINAGE_NODES: DecisionNode[] = [
     type: 'info',
     module: 2,
     title: 'Intraoral Ultrasound for PTA',
-    body: '**Intraoral POCUS is gold standard for ED diagnosis:** [3][4]\n\n**Test characteristics:**\n• Sensitivity: 91%\n• Specificity: 75%\n• Eliminates need for CT in most cases\n\n**Advantages:**\n• Confirms abscess vs cellulitis\n• Measures abscess size and depth\n• Identifies carotid artery location\n• Guides needle aspiration in real-time\n\n**Indications for CT instead:**\n• Deep space infection concern (parapharyngeal, retropharyngeal)\n• Airway compromise\n• Failed ultrasound visualization\n• Atypical presentation\n\n[IMAGE: PTA Ultrasound Appearance](#/image/pta-drainage/pta-ultrasound.gif)',
+    body: '**Intraoral POCUS is gold standard for ED diagnosis:** [3][4]\n\n**Test characteristics:**\n• Sensitivity: 91%\n• Specificity: 75%\n• Eliminates need for CT in most cases\n\n**Advantages:**\n• Confirms abscess vs cellulitis\n• Measures abscess size and depth\n• Identifies carotid artery location\n• Guides needle aspiration in real-time\n\n**Indications for CT instead:**\n• Deep space infection concern (parapharyngeal, retropharyngeal)\n• Airway compromise\n• Failed ultrasound visualization\n• Atypical presentation',
     citation: [3, 4],
     next: 'pta-pocus-technique',
     summary: 'Intraoral US sensitivity 91% — confirms abscess vs cellulitis, identifies carotid, guides aspiration',
@@ -108,13 +108,6 @@ export const PTA_DRAINAGE_NODES: DecisionNode[] = [
     body: '**Interpret the ultrasound:** [3][4]\n\n**Abscess (drainable):**\n• Hypoechoic or anechoic fluid collection\n• Well-defined borders\n• May have debris/loculations\n\n**Cellulitis (no drainage):**\n• Diffuse edema, no discrete collection\n• Hyperechoic "dirty" appearance\n• No anechoic pocket\n\n**What did ultrasound show?**',
     citation: [3, 4],
     summary: 'Hypoechoic collection with defined borders = abscess (drain); diffuse edema without pocket = cellulitis',
-    images: [
-      {
-        src: 'images/pta-drainage/pta-ultrasound.gif',
-        alt: 'Endocavitary probe ultrasound showing hypoechoic circumscribed area consistent with peritonsillar abscess',
-        caption: 'PTA on intraoral US: hypoechoic collection with defined borders = drainable abscess. Source: WikEM (CC).',
-      },
-    ],
     options: [
       {
         label: 'Abscess Confirmed',

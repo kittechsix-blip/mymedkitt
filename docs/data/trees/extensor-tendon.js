@@ -95,11 +95,7 @@ export const EXTENSOR_TENDON_NODES = [
             { id: 'extensor-zone-guide', label: 'Zone Quick Reference' },
         ],
         images: [
-            {
-                src: 'images/extensor-tendon/zone-classification.png',
-                alt: 'Diagram showing zones I through VIII on dorsum of hand and forearm',
-                caption: 'Zone classification: Odd zones over joints, even zones between joints',
-            },
+            { src: 'images/extensor-tendon/zone-classification.svg', alt: 'Dorsal view of a right hand with extensor zones: odd zones I, III, V and VII lie over the DIP, PIP, MCP and wrist, even zones II, IV, VI and VIII lie between joints; thumb zones TI to TV', caption: 'Extensor zones: odd zones lie over joints (I DIP, III PIP, V MCP, VII wrist), even zones between joints (original diagram).', uncapped: true },
         ],
         options: [
             {
@@ -143,11 +139,7 @@ export const EXTENSOR_TENDON_NODES = [
         body: '**Anatomy:** DIP joint to fingertip. Terminal extensor tendon inserts on distal phalanx.\n\n**Mechanism:**\n- Closed: Forced flexion of extended DIP (ball striking fingertip)\n- Open: Laceration over dorsal DIP\n\n**Presentation:**\n- Flexion deformity at DIP (cannot actively extend)\n- "Dropped" fingertip\n\n**Classification:**\n- Type I: Closed, no fracture (most common)\n- Type II: Open laceration\n- Type III: Open with skin loss\n- Type IV: Fracture (A: pediatric, B: <50% articular, C: >50% articular)\n\n**ED Management:**\n\n**Closed (Type I):**\n- Stack splint (aluminum) x 8 weeks continuous, then 2 weeks night splinting [8]\n- DIP in slight hyperextension (0-10 degrees)\n- PIP FREE - prevents stiffness\n- Must maintain extension 100% of the time - any flexion restarts the clock\n- Even delayed splinting (weeks) can be effective\n\n**Open (Type II-III):**\n- Dermatotenodesis technique or figure-of-8 suture\n- Stack splint post-repair\n\n**With Fracture (Type IV):**\n- <50% articular, no subluxation: Splint\n- >50% articular or volar subluxation: Hand surgery referral',
         citation: [1, 3, 8],
         images: [
-            {
-                src: 'images/extensor-tendon/mallet-finger.png',
-                alt: 'Mallet finger with DIP flexion deformity and stack splint application',
-                caption: 'Mallet finger: Continuous DIP extension splinting x 8+ weeks',
-            },
+            { src: 'images/extensor-tendon/mallet-finger.svg', alt: 'Lateral schematic of a finger with the DIP joint drooping in flexion and the terminal extensor tendon torn at the DIP', caption: 'Mallet finger: terminal tendon disrupted at the DIP, so the fingertip rests flexed; treatment is continuous DIP extension splinting x 8+ weeks (original diagram).' },
         ],
         next: 'ext-zones',
         summary: 'Mallet finger: stack splint DIP in hyperextension x 8 weeks continuous — PIP must be free',
@@ -172,11 +164,7 @@ export const EXTENSOR_TENDON_NODES = [
         body: '**Anatomy:** Central slip inserts at base of middle phalanx. Lateral bands pass on either side.\n\n**REFER TO HAND SURGERY** - Complex anatomy beyond ED scope [4][5]\n\n**Why Zone III is Complex:**\n- Intricate interaction of central slip, lateral bands, and lumbrical insertion\n- Missed injuries lead to boutonniere deformity\n- Repair requires precise reconstruction to prevent deformity\n\n**Boutonniere Deformity (if missed/undertreated):**\n- PIP flexion + DIP hyperextension\n- Lateral bands migrate volar to PIP axis\n- Develops over days-weeks after injury\n\n**Closed Injuries:**\n- Splint PIP in full extension x 6 weeks\n- Leave DIP free (active flexion exercises prevent lateral band adhesion)\n- Prolonged night splinting x 6 more weeks\n\n**Open Injuries:**\n- Irrigate, debride, loosely close skin\n- Splint in extension\n- Hand surgery follow-up within 3-5 days for operative repair\n\n**Elson Test Reminder:**\n- Flex PIP 90 degrees over table edge\n- Positive: DIP rigid during attempted PIP extension',
         citation: [3, 4, 5, 10],
         images: [
-            {
-                src: 'images/extensor-tendon/boutonniere.png',
-                alt: 'Boutonniere deformity with PIP flexion and DIP hyperextension',
-                caption: 'Boutonniere deformity: Result of untreated central slip injury at Zone III',
-            },
+            { src: 'images/extensor-tendon/boutonniere.svg', alt: 'Lateral schematic of a finger with PIP flexion, DIP hyperextension and a torn central slip', caption: 'Boutonniere deformity: PIP flexion with DIP hyperextension after an untreated central slip injury at Zone III (original diagram).' },
         ],
         next: 'ext-zones',
         summary: 'Zone III (boutonniere): REFER to hand surgery — missed injuries cause PIP flexion + DIP hyperextension',
@@ -284,13 +272,6 @@ export const EXTENSOR_TENDON_NODES = [
         title: 'Modified Bunnell Stitch',
         body: '**Indications:** Zones V, VI - alternative core suture technique [2][9]\n\n**Technique:**\n\n1. Single suture enters tendon 1/3 diameter deep\n2. Pass diagonally, exiting ulnar side\n3. Wrap around tendon\n4. Re-enter dorsally, pull through to exit radial side\n5. Diagonally cross initial stitch to exit ulnar side (creates X pattern)\n6. Repeat mirror image on opposite tendon end\n7. Tie ends together\n\n**Key Points:**\n- Creates crisscrossing pattern within tendon\n- Good purchase in flat tendons\n- Slightly more tendon trauma than Kessler\n- Provides strong repair\n\n**Zone VI Specific:**\n- Preferred technique for dorsal hand injuries\n- 4-0 suture adequate for larger tendons at this level\n\n**Post-Repair:**\n- Splint: Wrist 30 degrees extension, MCP neutral',
         citation: [2, 9],
-        images: [
-            {
-                src: 'images/extensor-tendon/bunnell-stitch.png',
-                alt: 'Modified Bunnell stitch showing crisscross pattern',
-                caption: 'Modified Bunnell: Crisscross core suture with good tendon purchase',
-            },
-        ],
         next: 'ext-repair-overview',
         summary: 'Modified Bunnell: crisscross pattern, good purchase in flat tendons — zones V-VI',
         skippable: true,
@@ -302,13 +283,6 @@ export const EXTENSOR_TENDON_NODES = [
         title: 'Figure-of-8 Suture',
         body: '**Indications:** All zones, especially thin distal tendons (I, II, III) [2][5][9]\n\n**Technique:**\n\n1. Insert needle through one tendon end, approximately 3-4 mm from cut edge\n2. Pass across to opposite tendon end\n3. Insert through opposite tendon, same distance from edge\n4. Cross back to first side, creating figure-of-8 pattern\n5. Tie knot on dorsal surface or buried\n6. May use 2-3 figure-of-8 sutures for broader tendons\n\n**Advantages:**\n- Simple technique familiar to ED physicians\n- Works well for flat, thin tendons\n- Less tendon trauma than core sutures\n- Acceptable strength for zones where tendons are thin\n\n**Zone I-II Application:**\n- 5-0 suture\n- 2 buried figure-of-8 sutures often sufficient\n\n**Zone VIII (Muscle Belly):**\n- Multiple figure-of-8 sutures required\n- Mattress configuration through muscle\n\n**Post-Repair:**\n- Extension splint appropriate to zone',
         citation: [2, 5, 9],
-        images: [
-            {
-                src: 'images/extensor-tendon/figure-8-suture.png',
-                alt: 'Figure-of-8 suture technique for extensor tendon',
-                caption: 'Figure-of-8: Simple, versatile technique for thin tendons',
-            },
-        ],
         next: 'ext-repair-overview',
         summary: 'Figure-of-8: simplest technique, works for all zones especially thin distal tendons',
         skippable: true,
@@ -320,13 +294,6 @@ export const EXTENSOR_TENDON_NODES = [
         title: 'Dermatotenodesis',
         body: '**Indications:** Zone I (DIP) open mallet injuries [2]\n\n**Concept:** Incorporates skin closure with tendon repair - single suture anchors skin edges while passing through dorsal tendon.\n\n**Technique:**\n\n1. Place 4-0 or 5-0 non-absorbable suture\n2. Enter skin edge approximately 3 mm from wound\n3. Pass through dorsal aspect of tendon stump\n4. Continue through opposite tendon stump\n5. Exit through opposite skin edge\n6. Tie suture - approximates skin AND tendon\n\n**Advantages:**\n- Single suture repairs tendon and closes wound\n- Useful when tendon is too thin for traditional repair\n- Effective for terminal tendon at DIP level\n\n**Post-Procedure:**\n- Stack splint x 8 weeks (same as closed mallet)\n- DIP in slight hyperextension\n- Leave PIP free\n\n**Alternative:** Standard figure-of-8 tendon repair + separate skin closure',
         citation: [2],
-        images: [
-            {
-                src: 'images/extensor-tendon/dermatotenodesis.png',
-                alt: 'Dermatotenodesis technique showing skin and tendon incorporation',
-                caption: 'Dermatotenodesis: Combined skin/tendon repair for distal injuries',
-            },
-        ],
         next: 'ext-repair-overview',
         summary: 'Dermatotenodesis: combined skin + tendon repair for Zone I open mallet injuries',
         skippable: true,

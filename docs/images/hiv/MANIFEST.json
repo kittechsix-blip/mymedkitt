@@ -1,0 +1,12 @@
+{
+  "pjp-cxr.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:X-ray_of_ground_glass_opacities_of_pneumocystis_pneumonia.jpg",
+    "license_tag": "CC-BY-2.0",
+    "author": "Carolyn M. Allen, Hamdan H. AL-Jahdali, Klaus L. Irion, Sarah Al Ghanem, Alaa Gouda, Ali Nawaz Khan (Ann Thorac Med 2010;5:201, doi:10.4103/1817-1737.69106)",
+    "license_evidence_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2954374/",
+    "retrieval_timestamp": "2026-12-08T17:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 1, 2026-12-08",
+    "notes": "Figure 5 of the article (two patients, subtle left / gross right ground-glass). Article license statement on PMC (Europe PMC XML): Creative Commons Attribution License, creativecommons.org/licenses/by/2.0 (open access, not NC). Commons labels the file CC BY 4.0. Checked 2026-12-08. Unmodified, 1013x444.",
+    "sha256": "86b4a02c5db6bfdd80a2bd06f5cfb4693158379e6e3407ee4210fb60f14a8e20"
+  }
+}

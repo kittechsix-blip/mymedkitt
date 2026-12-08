@@ -1,0 +1,29 @@
+{
+  "zone-classification.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-08T17:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 1, 2026-12-08",
+    "notes": "Original SVG: Extensor zone map. Replaces an AI-generated/unsuitable image.",
+    "sha256": "044bf936271711109fe939fb99c653eadf3e44da760bfb0c0590c9fb84e5a4e5"
+  },
+  "mallet-finger.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-08T17:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 1, 2026-12-08",
+    "notes": "Original SVG: Mallet finger schematic. Replaces an AI-generated/unsuitable image.",
+    "sha256": "090fa7346c3fd0643d0707370d85302d78a2f893f909a84e1d3da16735cba035"
+  },
+  "boutonniere.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-08T17:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 1, 2026-12-08",
+    "notes": "Original SVG: Boutonniere schematic. Replaces an AI-generated/unsuitable image.",
+    "sha256": "42cf88ee369fdff6678e13365f4e7e450724ce4cf9de4c3f144cad57b585f535"
+  }
+}

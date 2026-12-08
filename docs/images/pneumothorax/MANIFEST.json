@@ -1,0 +1,20 @@
+{
+  "us-anatomy.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-08T17:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 1, 2026-12-08",
+    "notes": "Original SVG lung ultrasound anatomy schematic; replaces a garbled AI image.",
+    "sha256": "27108b63f4ff521b696384bdc3ce4f2af8b505fd419feac27cad30440adf56cc"
+  },
+  "m-mode-barcode.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-08T17:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 1, 2026-12-08",
+    "notes": "Original SVG seashore vs barcode schematic; replaces an AI collage.",
+    "sha256": "57144538e32ca12a438c8b589b9be943737c5ad33ee1ece3a49302ed999ba89b"
+  }
+}

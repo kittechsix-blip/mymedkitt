@@ -1,0 +1,38 @@
+{
+  "mallampati.png": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-08T17:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 1, 2026-12-08",
+    "notes": "AI-generated illustration (Gemini) made for myMedKitt; classes I to IV progression accurate, reviewed by builder 2026-12-08. AI watermark patched out and labels changed from \"Class 1-4\" to \"Class I-IV\" on 2026-12-08 (our own edit).",
+    "sha256": "d6e714c2cdc2c0639f06ecc8bdcd8e13ae0a7ec5b220efa16cb35323b4b11b76"
+  },
+  "332-rule.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-08T17:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 1, 2026-12-08",
+    "notes": "Original SVG 3-3-2 rule schematic.",
+    "sha256": "68731139c1fc1cc3d9eedeb21c81aa169b330771db048f73f2c2150c56ed1ff5"
+  },
+  "laryngeal-handshake.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-08T17:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 1, 2026-12-08",
+    "notes": "Original SVG laryngeal handshake schematic; replaces an unrelated AI image.",
+    "sha256": "b0c22aa92c571c96ac6921818b144a6162736db5fcad23c9d39a1c4ed0697dae"
+  },
+  "vertical-incision.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-08T17:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 1, 2026-12-08",
+    "notes": "Original SVG vertical incision / CTM stab schematic.",
+    "sha256": "3c7e05e2e9103fc0385ffa23bdc2ad4d47832cc644e9fd1c4e7f721822291e72"
+  }
+}

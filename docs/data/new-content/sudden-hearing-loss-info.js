@@ -23,6 +23,10 @@ export const HEARING_LOSS_INFO_PAGES = {
             {
                 "heading": "5. Complete the plan",
                 "body": "Arrange [retrocochlear evaluation](#/info/hearing-loss-workup), [recovery testing and salvage](#/info/hearing-loss-timeline), and rehabilitation if needed. [1]"
+            },
+            {
+                "heading": "Image Credits",
+                "body": "\u2022 **Weber and Rinne tuning-fork technique illustrations:** original myMedKitt work (Kittech Six). AI-generated for myMedKitt."
             }
         ],
         "citations": [

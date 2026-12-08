@@ -370,11 +370,7 @@ export const HIV_NODES: DecisionNode[] = [
       monitoring: 'Daily respiratory status, oxygen requirements. CBC, BMP, LFTs. Monitor for TMP-SMX adverse effects (rash, cytopenias, hyperkalemia). ID consultation for all suspected PJP.',
     },
     images: [
-      {
-        src: 'images/hiv/pjp-cxr.png',
-        alt: 'Chest X-ray showing bilateral perihilar "batwing" infiltrates characteristic of Pneumocystis jirovecii pneumonia (PJP)',
-        caption: 'PJP: Bilateral perihilar "batwing" infiltrates in an immunocompromised HIV patient',
-      },
+      { src: 'images/hiv/pjp-cxr.jpg', alt: 'Two chest radiographs from two patients with Pneumocystis pneumonia: subtle (left) and gross (right) bilateral diffuse ground-glass opacities', caption: 'Bilateral diffuse ground-glass opacities in PJP; the classic perihilar \'batwing\' pattern is not shown here. Image: Allen CM et al., Ann Thorac Med 2010;5:201 (via Wikimedia Commons), CC BY.' },
     ],
     next: 'hiv-immunocompromised-disposition',
     summary: 'PJP: bilateral ground-glass opacities, LDH elevated, hypoxia with exertion — TMP-SMX + steroids if PaO2 <70',

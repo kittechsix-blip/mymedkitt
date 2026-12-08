@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" width="400" height="560" font-family="Helvetica, Arial, sans-serif">
+  <defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#b3261e"/></marker></defs>
+  <rect width="400" height="560" fill="#ffffff"/>
+
+<text x="200" y="22" text-anchor="middle" font-size="18" font-weight="700" fill="#2b2118">Vertical skin incision (anterior view)</text>
+<g transform="translate(0,20)">
+<path d="M118 40 C112 150 116 270 108 360 L40 420 L40 470 L360 470 L360 420 L292 360 C284 270 288 150 282 40" fill="#f3e9da" stroke="#2b2118" stroke-width="2"/>
+  <path d="M118 40 Q200 70 282 40" fill="none" stroke="#8a7a68" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="200" y="30" text-anchor="middle" font-size="11" fill="#6b5d4f">chin / mandible</text>
+  <rect x="160" y="68" width="80" height="14" rx="7" fill="#fff" stroke="#2b2118" stroke-width="2"/>
+  <path d="M200 112 L172 104 Q150 106 152 138 L168 178 L200 170 L232 178 L248 138 Q250 106 228 104 Z" fill="#fff" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+  <line x1="200" y1="112" x2="200" y2="170" stroke="#2b2118" stroke-width="1.5"/>
+  <rect x="176" y="172" width="48" height="20" fill="#cfe3f7" stroke="#1f5fa8" stroke-width="2"/>
+  <rect x="168" y="192" width="64" height="26" rx="8" fill="#fff" stroke="#2b2118" stroke-width="2"/>
+  <rect x="174" y="224" width="52" height="15" rx="7" fill="#fff" stroke="#2b2118" stroke-width="1.5"/>
+  <rect x="174" y="246" width="52" height="15" rx="7" fill="#fff" stroke="#2b2118" stroke-width="1.5"/>
+  <rect x="174" y="268" width="52" height="15" rx="7" fill="#fff" stroke="#2b2118" stroke-width="1.5"/>
+  <rect x="174" y="290" width="52" height="15" rx="7" fill="#fff" stroke="#2b2118" stroke-width="1.5"/>
+  <rect x="174" y="312" width="52" height="15" rx="7" fill="#fff" stroke="#2b2118" stroke-width="1.5"/>
+  <path d="M60 400 Q130 372 176 380 Q200 396 224 380 Q270 372 340 400" fill="none" stroke="#2b2118" stroke-width="2"/>
+  <text x="200" y="418" text-anchor="middle" font-size="11" fill="#6b5d4f">sternal notch</text>
+<line x1="200" y1="345" x2="200" y2="108" stroke="#b3261e" stroke-width="4" stroke-linecap="round"/><polygon points="190,112 210,112 200,90" fill="#b3261e"/>
+<line x1="178" y1="182" x2="222" y2="182" stroke="#b3261e" stroke-width="2.5" stroke-dasharray="4 3"/>
+<text x="12" y="150" text-anchor="start" font-size="12" fill="#b3261e" font-weight="700">8-10 cm midline</text>
+<text x="12" y="166" text-anchor="start" font-size="11" fill="#b3261e">vertical incision,</text>
+<text x="12" y="182" text-anchor="start" font-size="11" fill="#b3261e">caudad to cephalad</text>
+<text x="262" y="188" text-anchor="start" font-size="12" fill="#1f5fa8" font-weight="700">CTM: transverse</text>
+<text x="262" y="202" text-anchor="start" font-size="11" fill="#1f5fa8">stab through the</text>
+<text x="262" y="216" text-anchor="start" font-size="11" fill="#1f5fa8">membrane (after</text>
+<text x="262" y="230" text-anchor="start" font-size="11" fill="#1f5fa8">blunt dissection)</text>
+<text x="20" y="62" text-anchor="start" font-size="12" fill="#2b2118">Hyoid</text>
+<line x1="52" y1="58" x2="160" y2="74" stroke="#2b2118"/>
+<text x="300" y="70" text-anchor="start" font-size="12" fill="#2b2118">Thyroid cartilage</text>
+<line x1="300" y1="74" x2="245" y2="110" stroke="#2b2118"/>
+</g>
+<text x="200" y="500" text-anchor="middle" font-size="11" fill="#6b5d4f">Schematic, not to scale (original diagram).</text>
+<text x="200" y="516" text-anchor="middle" font-size="11" fill="#6b5d4f">Used when the CTM is impalpable or not assessed.</text>
+</svg>

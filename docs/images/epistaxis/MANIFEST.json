@@ -1,0 +1,20 @@
+{
+  "kiesselbach-plexus.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-08T18:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 1, 2026-12-08",
+    "notes": "Original SVG, English-labelled Kiesselbach plexus diagram; replaces an NC/ND WikEM image (a Commons CC BY-SA file was tried and dropped for clipped Latin labels).",
+    "sha256": "03493faf54fec1daedb0cbb55d9f7a77fae5740d87f328eb83f6c79cfd1a4f04"
+  },
+  "pressure-technique.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-08T18:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 1, 2026-12-08",
+    "notes": "Original SVG nose-pinch illustration; replaces an NC/ND WikEM sketch.",
+    "sha256": "23775f7f123891a663d8f354a806a91bc516e8d9c21c7970736e5bff5912fb7b"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "ectopic-sites.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-08T16:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 1, 2026-12-08",
+    "notes": "Original SVG schematic of uterus, tubes, ovary, cervix with labeled implantation sites; only figure shown is 97.72% tubal (Breen, 1970) as in the prior caption. Replaces an AI-generated PNG.",
+    "sha256": "b42e8828bfcac47b7f539ff8bc51738377d7c6c9979782f03a4fd2c33ef289f9"
+  }
+}

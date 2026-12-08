@@ -33,6 +33,7 @@
 // Usage:
 //   node scripts/validate-image-manifests.mjs            # all tree image dirs
 //   node scripts/validate-image-manifests.mjs <tree-id>  # one tree
+//   node scripts/validate-image-manifests.mjs --changed  # only git-changed image files
 //
 // Exit 0 on clean; 1 on any missing/orphan/hash-mismatch.
 // =====================================================================
@@ -41,6 +42,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'fs';
 import { resolve, dirname, basename } from 'path';
 import { fileURLToPath } from 'url';
 import { createHash } from 'crypto';
+import { execSync } from 'child_process';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const projectRoot = resolve(__dirname, '..');
@@ -59,14 +61,32 @@ const ACCEPTABLE_LICENSES = new Set([
   'PD-NL-PD',
 ]);
 
-const ATTRIBUTION_LICENSE_RE = /^(CC-BY(-SA)?-\d\.\d|Author-permission)$/;
+// Tags may be hyphenated ("CC-BY-SA-4.0") or spaced ("CC BY-SA 4.0"); an optional
+// jurisdiction suffix ("CC BY-SA 3.0 de") is accepted. NC and ND never match.
+const ATTRIBUTION_LICENSE_RE = /^(CC-BY(-SA)?-\d\.\d(-[a-z]{2,3})?|Author-permission)$/;
+const normTag = tag => String(tag ?? '').trim().replace(/\s+/g, '-');
 const nonEmpty = v => typeof v === 'string' && v.trim() !== '';
-const isAttributionLicense = entry => ATTRIBUTION_LICENSE_RE.test(entry.license_tag);
+const isAttributionLicense = entry => ATTRIBUTION_LICENSE_RE.test(normTag(entry.license_tag));
+// Our own illustrations (code-drawn SVG or AI-made for the app), Andy 2026-12-08.
+// Needs no outside credit; entry still needs source_url, retrieval_timestamp, approval, sha256.
+const ORIGINAL_WORK_TAG = 'Original work, Kittech Six';
 const attributionGaps = entry =>
   ['author', 'source_url', 'license_evidence_url'].filter(k => !nonEmpty(entry[k]));
 
 const IMAGE_EXT_RE = /\.(png|jpe?g|svg|webp|gif)$/i;
 const argTreeId = process.argv.slice(2).find(a => !a.startsWith('--'));
+// --changed: only check image files that are added/modified/untracked in git (legacy
+// images without manifests are skipped), so a batch can prove its own entries.
+const CHANGED_ONLY = process.argv.includes('--changed');
+const changedFiles = new Set();
+if (CHANGED_ONLY) {
+  const out = execSync('git status --porcelain --untracked-files=all -- docs/images', { cwd: projectRoot, encoding: 'utf8' });
+  for (const line of out.split('\n')) {
+    if (!line.trim() || /^\s*D|^D/.test(line)) continue;
+    const p = line.slice(3).replace(/^"|"$/g, '');
+    changedFiles.add(resolve(projectRoot, p));
+  }
+}
 
 const findings = [];
 const errFor = (path, msg) => findings.push({ severity: 'error', path, msg });
@@ -87,6 +107,8 @@ function validateTreeDir(treeDir) {
     errFor(treeDir, `Could not read directory: ${err.message}`);
     return;
   }
+  const allFiles = files;
+  if (CHANGED_ONLY) files = files.filter(f => changedFiles.has(resolve(treeDir, f)));
   if (files.length === 0) return; // no images, nothing to validate
 
   // Manifest must exist
@@ -115,12 +137,14 @@ function validateTreeDir(treeDir) {
     }
     if (!entry.license_tag) {
       errFor(`${treeId}/${f}`, 'Manifest entry missing `license_tag`');
+    } else if (entry.license_tag === ORIGINAL_WORK_TAG) {
+      // allowed: our own work
     } else if (isAttributionLicense(entry)) {
       const gaps = attributionGaps(entry);
       if (gaps.length) {
         errFor(`${treeId}/${f}`, `License "${entry.license_tag}" requires credit; manifest entry missing: ${gaps.join(', ')}`);
       }
-    } else if (!ACCEPTABLE_LICENSES.has(entry.license_tag)) {
+    } else if (!ACCEPTABLE_LICENSES.has(normTag(entry.license_tag))) {
       errFor(`${treeId}/${f}`, `License "${entry.license_tag}" is not allowed (NC/ND and unknown licenses never pass). Allowed: ${[...ACCEPTABLE_LICENSES].join(', ')}, CC-BY-<v>, CC-BY-SA-<v>, Author-permission (each with author + source_url + license_evidence_url)`);
     }
     if (!entry.retrieval_timestamp) {
@@ -141,7 +165,7 @@ function validateTreeDir(treeDir) {
 
   // Orphan entries (manifest mentions a file that no longer exists)
   for (const key of Object.keys(manifest)) {
-    if (!files.includes(key)) {
+    if (!allFiles.includes(key)) {
       errFor(`${treeId}/${key}`, 'Manifest entry references file not on disk (orphan)');
     }
   }

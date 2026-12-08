@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 620" width="640" height="620" font-family="Helvetica, Arial, sans-serif">
+  <title>Tooth cross-section with Ellis fracture classes</title>
+  <desc>Longitudinal section of an incisor showing enamel, dentin and pulp, with Ellis I, II and III fracture lines.</desc>
+  <rect width="640" height="620" fill="#ffffff"/>
+  <defs>
+    <clipPath id="tooth"><path id="outline" d="M200 90 L400 90 C406 150 396 230 376 300 C372 400 340 500 300 560 C260 500 228 400 224 300 C204 230 194 150 200 90 Z"/></clipPath>
+  </defs>
+  <text x="320" y="36" text-anchor="middle" font-size="22" font-weight="700" fill="#222">Ellis classes: how deep the fracture goes</text>
+  <!-- dentin base -->
+  <path d="M200 90 L400 90 C406 150 396 230 376 300 C372 400 340 500 300 560 C260 500 228 400 224 300 C204 230 194 150 200 90 Z" fill="#e8c98f" stroke="#7a5a25" stroke-width="3"/>
+  <!-- enamel cap -->
+  <g clip-path="url(#tooth)">
+    <path d="M200 90 L400 90 C406 150 396 230 376 300 M200 90 C194 150 204 230 224 300" fill="none" stroke="#f4f4f4" stroke-width="44"/>
+    <path d="M200 90 L400 90 C406 150 396 230 376 300 M200 90 C194 150 204 230 224 300" fill="none" stroke="#9aa3ab" stroke-width="1.5" transform="translate(0,0)"/>
+  </g>
+  <path d="M200 90 L400 90 C406 150 396 230 376 300 C372 400 340 500 300 560 C260 500 228 400 224 300 C204 230 194 150 200 90 Z" fill="none" stroke="#7a5a25" stroke-width="3"/>
+  <!-- enamel/dentin boundary (inner edge of the enamel cap) -->
+  <path d="M222 112 L378 112 C382 160 374 228 362 296 M222 112 C218 160 228 228 238 296" fill="none" stroke="#9a8a6a" stroke-width="1.5"/>
+  <!-- pulp -->
+  <path d="M268 165 C285 150 315 150 332 165 C338 225 322 295 310 360 L304 538 L296 538 L290 360 C278 295 262 225 268 165 Z" fill="#d9534f" stroke="#8b1d1a" stroke-width="2"/>
+  <!-- gingival line -->
+  <path d="M170 300 L430 300" stroke="#c97b7b" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="446" y="306" font-size="14" fill="#a05555">gumline</text>
+
+  <!-- Ellis fracture depth (arrows from the outer surface inward) -->
+  <g stroke-width="6" stroke-linecap="round" fill="none">
+    <path d="M404 130 L392 130" stroke="#d4a017"/>
+    <path d="M404 190 L346 190" stroke="#e8741a"/>
+    <path d="M396 250 L310 250" stroke="#c0161b"/>
+  </g>
+  <g>
+    <circle cx="392" cy="130" r="6" fill="#d4a017" stroke="#fff" stroke-width="2"/>
+    <circle cx="346" cy="190" r="6" fill="#e8741a" stroke="#fff" stroke-width="2"/>
+    <circle cx="310" cy="250" r="6" fill="#c0161b" stroke="#fff" stroke-width="2"/>
+  </g>
+  <!-- Ellis labels (right) -->
+  <g font-size="19" fill="#222">
+    <circle cx="470" cy="130" r="15" fill="#d4a017"/><text x="470" y="137" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">I</text>
+    <text x="494" y="126" font-weight="700">Ellis I</text><text x="494" y="148">enamel only</text>
+    <path d="M455 130 L410 130" stroke="#d4a017" stroke-width="2"/>
+    <circle cx="470" cy="190" r="15" fill="#e8741a"/><text x="470" y="197" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">II</text>
+    <text x="494" y="186" font-weight="700">Ellis II</text><text x="494" y="208">enamel + dentin</text>
+    <path d="M455 190 L410 190" stroke="#e8741a" stroke-width="2"/>
+    <circle cx="470" cy="250" r="15" fill="#c0161b"/><text x="470" y="257" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">III</text>
+    <text x="494" y="246" font-weight="700">Ellis III</text><text x="494" y="268">pulp exposed</text>
+    <path d="M455 250 L402 250" stroke="#c0161b" stroke-width="2"/>
+  </g>
+  <!-- layer labels (left) -->
+  <g font-size="20" fill="#222" font-weight="700">
+    <text x="30" y="124">Enamel</text><path d="M110 118 L206 118" stroke="#555" stroke-width="2"/>
+    <text x="30" y="240">Dentin</text><path d="M104 234 L236 234" stroke="#555" stroke-width="2"/>
+    <text x="30" y="400">Pulp</text><path d="M84 394 L292 394" stroke="#555" stroke-width="2"/>
+  </g>
+  <g font-size="15" fill="#444">
+    <text x="30" y="144" font-weight="400">hardest, outer</text>
+    <text x="30" y="260" font-weight="400">yellow, sensitive</text>
+    <text x="30" y="420" font-weight="400">nerve and vessels</text>
+  </g>
+  <text x="320" y="605" text-anchor="middle" font-size="13" fill="#666">Arrows: how deep the fracture reaches. Single-rooted tooth, longitudinal section. Not to scale.</text>
+</svg>

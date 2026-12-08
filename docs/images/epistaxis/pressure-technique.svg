@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 430" width="420" height="430" font-family="Helvetica, Arial, sans-serif">
+<rect width="420" height="430" fill="#fff"/>
+<text x="210" y="28" text-anchor="middle" font-size="19" font-weight="700" fill="#2b1d14">Epistaxis: pinch the soft nose</text>
+<text x="210" y="47" text-anchor="middle" font-size="12" fill="#6b5a4e">Front view, head tilted slightly forward. Schematic.</text>
+<g transform="rotate(-4 210 210)">
+<!-- hair -->
+<path d="M122 175 C118 80 168 52 210 52 C252 52 302 80 298 175 C290 120 255 98 210 98 C165 98 130 120 122 175 Z" fill="#5a4332" stroke="#3b2a20" stroke-width="2"/>
+<!-- ears -->
+<ellipse cx="124" cy="190" rx="13" ry="25" fill="#efd7c2" stroke="#7a5a3a" stroke-width="2.5"/>
+<ellipse cx="296" cy="190" rx="13" ry="25" fill="#efd7c2" stroke="#7a5a3a" stroke-width="2.5"/>
+<path d="M124 178 Q120 190 126 202 M296 178 Q300 190 294 202" fill="none" stroke="#b69577" stroke-width="2"/>
+<!-- face -->
+<path d="M128 150 Q128 100 210 98 Q292 100 292 150 L290 205 Q284 285 210 312 Q136 285 130 205 Z" fill="#f2dcc8" stroke="#7a5a3a" stroke-width="3"/>
+<!-- brows, eyes -->
+<path d="M152 144 Q172 134 192 142 M228 142 Q248 134 268 144" fill="none" stroke="#4a3526" stroke-width="4" stroke-linecap="round"/>
+<path d="M156 162 Q172 152 188 162 Q172 170 156 162 Z M232 162 Q248 152 264 162 Q248 170 232 162 Z" fill="#fff" stroke="#4a3526" stroke-width="2"/>
+<circle cx="172" cy="161" r="5" fill="#4a3526"/><circle cx="248" cy="161" r="5" fill="#4a3526"/>
+<!-- nasal bones -->
+<path d="M200 150 L220 150 L224 205 L196 205 Z" fill="#e0d4c2" stroke="#9a8466" stroke-width="2"/>
+<text x="210" y="182" text-anchor="middle" font-size="9" fill="#6b5a4e">bone</text>
+<!-- soft nose / alae -->
+<path d="M196 205 L224 205 Q240 222 236 238 Q222 248 210 244 Q198 248 184 238 Q180 222 196 205 Z" fill="#f0a89a" stroke="#a84b3b" stroke-width="2.5"/>
+<ellipse cx="199" cy="240" rx="4.5" ry="3" fill="#a84b3b"/><ellipse cx="221" cy="240" rx="4.5" ry="3" fill="#a84b3b"/>
+<!-- mouth (behind hand) -->
+<path d="M186 278 Q210 290 234 278" fill="none" stroke="#a84b3b" stroke-width="3" stroke-linecap="round"/>
+<!-- hand: palm and curled fingers -->
+<path d="M150 330 Q140 285 175 272 Q210 262 245 272 Q280 285 270 330 Q262 352 210 356 Q158 352 150 330 Z" fill="#efd7c2" stroke="#7a5a3a" stroke-width="2.8"/>
+<path d="M170 300 Q210 312 250 300 M168 318 Q210 330 252 318" fill="none" stroke="#b69577" stroke-width="2"/>
+<!-- index and thumb pinching alae -->
+<g fill="#efd7c2" stroke="#7a5a3a" stroke-width="2.8" stroke-linejoin="round">
+<path d="M172 280 L178 244 Q180 232 190 232 Q198 234 196 246 L192 282 Z"/>
+<path d="M248 280 L242 244 Q240 232 230 232 Q222 234 224 246 L228 282 Z"/>
+</g>
+<path d="M183 238 Q187 233 192 238 M237 238 Q233 233 228 238" fill="none" stroke="#b69577" stroke-width="1.5"/>
+</g>
+<!-- labels -->
+<g font-size="13" fill="#2b1d14">
+<line x1="82" y1="150" x2="198" y2="178" stroke="#2b1d14"/>
+<text x="20" y="144" font-weight="700">Nasal bones</text><text x="20" y="160" font-size="11.5" fill="#6b5a4e">not here</text>
+<line x1="322" y1="262" x2="238" y2="232" stroke="#a84b3b"/>
+<text x="404" y="282" text-anchor="end" font-weight="700" fill="#a84b3b">Soft alae: pinch here</text>
+<text x="404" y="298" text-anchor="end" font-size="11.5" fill="#6b5a4e">thumb and index finger,</text>
+<text x="404" y="312" text-anchor="end" font-size="11.5" fill="#6b5a4e">both nostrils closed</text>
+</g>
+<g font-size="12.5" fill="#2b1d14" font-weight="700" text-anchor="middle">
+<text x="210" y="384">Sit upright and lean forward; spit out blood.</text>
+<text x="210" y="403">Firm, continuous pressure for 15 to 20 minutes.</text>
+<text x="210" y="422">Do not release to check.</text>
+</g>
+</svg>

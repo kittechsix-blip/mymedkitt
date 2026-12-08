@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 545" width="400" height="545" font-family="Helvetica, Arial, sans-serif">
+  <rect width="400" height="545" fill="#ffffff"/>
+  <text x="200" y="28" text-anchor="middle" font-size="20" font-weight="700" fill="#2b2118">3-3-2 rule (finger breadths)</text>
+  <text x="200" y="48" text-anchor="middle" font-size="12" fill="#6b5d4f">Schematic, not to scale. Use the patient's own fingers.</text>
+
+  <!-- Panel A: mouth opening -->
+  <text x="20" y="84" font-size="15" font-weight="700" fill="#2b2118">A. Mouth opening: 3 fingers</text>
+  <path d="M60 110 H250 Q262 110 262 122 V132 H60 Z" fill="#e8dccb" stroke="#2b2118" stroke-width="2"/>
+  <path d="M120 132 V152 H160 V132 Z" fill="#fff" stroke="#2b2118" stroke-width="2"/>
+  <path d="M60 232 H250 Q262 232 262 220 V210 H60 Z" fill="#e8dccb" stroke="#2b2118" stroke-width="2"/>
+  <path d="M120 210 V190 H160 V210 Z" fill="#fff" stroke="#2b2118" stroke-width="2"/>
+  <text x="60" y="103" font-size="12" fill="#6b5d4f">upper incisors</text>
+  <text x="60" y="250" font-size="12" fill="#6b5d4f">lower incisors</text>
+  <g stroke="#b3261e" stroke-width="2" fill="none">
+    <line x1="215" y1="152" x2="215" y2="190"/>
+    <line x1="207" y1="152" x2="223" y2="152"/>
+    <line x1="207" y1="164.7" x2="223" y2="164.7"/>
+    <line x1="207" y1="177.3" x2="223" y2="177.3"/>
+    <line x1="207" y1="190" x2="223" y2="190"/>
+  </g>
+  <text x="236" y="176" font-size="14" font-weight="700" fill="#b3261e">1 2 3</text>
+  <text x="20" y="276" font-size="12" fill="#2b2118">Three finger breadths between upper and lower incisors</text>
+
+  <line x1="20" y1="294" x2="380" y2="294" stroke="#d9cdbb"/>
+
+  <text x="20" y="322" font-size="15" font-weight="700" fill="#2b2118">B. Mentum to hyoid: 3 fingers</text>
+  <text x="20" y="342" font-size="15" font-weight="700" fill="#2b2118">C. Hyoid to thyroid notch: 2 fingers</text>
+
+  <defs><clipPath id="c"><rect x="14" y="170" width="372" height="162" rx="8"/></clipPath></defs>
+  <g transform="translate(0,182)">
+  <g clip-path="url(#c)">
+    <path d="M230 20 C160 20 138 60 134 98 L112 134 L130 144 L130 166 L134 186 L128 206 L138 226 L160 238 Q172 250 172 268 Q180 272 176 284 L190 340 L215 380 L330 380 L305 235 C320 200 330 150 322 100 C314 40 270 20 230 20 Z"
+          fill="#f3e9da" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+    <!-- mandible lower border -->
+    <path d="M138 226 Q200 236 262 200" fill="none" stroke="#8a7a68" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="268" y="190" font-size="11" fill="#6b5d4f">mandible</text>
+    <!-- B segment: mentum to hyoid -->
+    <line x1="138" y1="226" x2="186" y2="246" stroke="#b3261e" stroke-width="3"/>
+    <line x1="152" y1="237.5" x2="156" y2="228.2" stroke="#b3261e" stroke-width="2"/>
+    <line x1="168" y1="243.9" x2="172" y2="234.6" stroke="#b3261e" stroke-width="2"/>
+    <!-- C segment: hyoid to thyroid notch -->
+    <line x1="186" y1="246" x2="177" y2="284" stroke="#1f5fa8" stroke-width="3"/>
+    <line x1="182" y1="259" x2="190" y2="261" stroke="#1f5fa8" stroke-width="2"/>
+    <line x1="179" y1="271.5" x2="187" y2="273.5" stroke="#1f5fa8" stroke-width="2"/>
+    <circle cx="138" cy="226" r="5" fill="#b3261e"/>
+    <circle cx="186" cy="246" r="5" fill="#1f5fa8"/>
+    <circle cx="177" cy="284" r="5" fill="#1f5fa8"/>
+    <!-- labels -->
+    <text x="20" y="262" font-size="13" font-weight="700" fill="#b3261e">B: 3</text>
+    <line x1="52" y1="258" x2="146" y2="240" stroke="#b3261e" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="20" y="190" font-size="13" fill="#2b2118">Mentum</text>
+    <line x1="68" y1="192" x2="134" y2="224" stroke="#2b2118" stroke-width="1"/>
+    <text x="210" y="252" font-size="13" fill="#2b2118">Hyoid</text>
+    <line x1="208" y1="248" x2="192" y2="247" stroke="#2b2118" stroke-width="1"/>
+    <text x="210" y="298" font-size="13" fill="#2b2118">Thyroid notch</text>
+    <line x1="208" y1="294" x2="183" y2="286" stroke="#2b2118" stroke-width="1"/>
+    <text x="100" y="310" font-size="13" font-weight="700" fill="#1f5fa8">C: 2</text>
+    <line x1="128" y1="305" x2="172" y2="276" stroke="#1f5fa8" stroke-width="1" stroke-dasharray="3 3"/>
+  </g>
+  <rect x="14" y="170" width="372" height="162" rx="8" fill="none" stroke="#d9cdbb" stroke-width="1.5"/>
+  </g>
+  <text x="200" y="538" text-anchor="middle" font-size="11" fill="#6b5d4f">Detail of the chin, hyoid and thyroid notch (profile view).</text>
+</svg>
