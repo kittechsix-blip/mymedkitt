@@ -440,7 +440,7 @@ export const COAG_CASCADE_CITATIONS: Citation[] = [
   { num: 7, text: 'Linkins LA, Dans AL, Moores LK, et al. Treatment and prevention of heparin-induced thrombocytopenia: ACCP CHEST guideline. Chest. 2018;154(4):800-816. (ASH 2024 update on HIT included.)' },
   { num: 8, text: 'Tripodi A, Mannucci PM. The coagulopathy of chronic liver disease. N Engl J Med. 2011;365(2):147-156.' },
   { num: 9, text: 'Frith D, Goslings JC, Gaarder C, et al. Definition and drivers of acute traumatic coagulopathy: clinical and experimental investigations. J Thromb Haemost. 2010;8(9):1919-1925.' },
-  { num: 10, text: 'Spahn DR, Bouillon B, Cerny V, et al. The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition. Crit Care. 2023;27(1):80.' },
+  { num: 10, text: 'Rossaint R, Afshari A, Bouillon B, et al. The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition. Crit Care. 2023;27(1):80. https://doi.org/10.1186/s13054-023-04327-7' },
   { num: 11, text: 'James PD, Connell NT, Ameer B, et al. ASH ISTH NHF WFH 2021 guidelines on the diagnosis of von Willebrand disease. Blood Adv. 2021;5(1):280-300.' },
   { num: 12, text: 'Tomaselli GF, Mahaffey KW, Cuker A, et al. 2020 ACC Expert Consensus Decision Pathway on Management of Bleeding in Patients on Oral Anticoagulants. J Am Coll Cardiol. 2020;76(5):594-622. https://pubmed.ncbi.nlm.nih.gov/32660906/' },
   { num: 13, text: 'Connors JM. Thrombophilia testing and venous thrombosis. Blood. 2017;130(15):1696-1706. (Aligns with current ISTH guidance.)' },
