@@ -11799,10 +11799,42 @@ body:has(> .contextual-toolbar) footer.legal-footer {
 .drug-window .info-page-section:not(:has(.info-page-drug-card)):not(:has(.drug-section-danger)):not(:has(.drug-section-warning)):not(.drug-route-badge + .info-page-section) .info-page-text { font-size: 16px; line-height: 24px; }
 .drug-window .info-page-section-heading + .info-page-text { margin-top: 0; }
 /* Monitoring and Clinical Notes: a paper plate under their chapter head */
-.drug-window .info-page-section:not(:has(.info-page-drug-card)):not(:has(.drug-section-danger)):not(:has(.drug-section-warning)):not(.drug-route-badge + .info-page-section) > p.info-page-text {
+.drug-window .info-page-section:not(:has(.info-page-drug-card)):not(:has(.drug-section-danger)):not(:has(.drug-section-warning)):not(.drug-route-badge + .info-page-section) > p.info-page-text:not(.mon-sheet) {
   margin: 0; padding: 12px 14px; background: #FFFFFF; border: 1px solid var(--card-edge, #E7D6C4); border-left: 4px solid #D9BFA8; border-radius: 0 4px 4px 0;
   box-shadow: 0 1px 2px rgba(36,16,4,.08), 0 8px 18px -14px rgba(36,16,4,.4);
 }
+
+/* Monitoring sheet (r07): a framed, ruled what / when table, sibling of the dose table (same frame, cream head plate, rules). Words are real markup. */
+.drug-window p.info-page-text.mon-sheet {
+  display: grid; grid-template-columns: minmax(0, 1fr); margin: 4px 0 6px; padding: 0; overflow: hidden;
+  background: #FFFFFF; border: 1px solid #D9BFA8; border-radius: 4px;
+  box-shadow: 0 1px 0 rgba(255,255,255,.8), 0 1px 2px rgba(36,16,4,.12);
+  font-family: var(--font-sans); white-space: normal;
+}
+.drug-window p.info-page-text.mon-sheet--two { grid-template-columns: minmax(0, 1fr) fit-content(48%); }
+.drug-window .mon-head, .drug-window .mon-row { display: contents; }
+.drug-window .mon-hc {
+  grid-column: 1 / -1; box-sizing: border-box; min-height: 40px; display: flex; align-items: center;
+  padding: 6px 12px; background: #F3E8D9; border-bottom: 1px solid #D9BFA8;
+  font: 700 15px/20px var(--font-sans); color: var(--k-umber, #8A3324);
+}
+.drug-window .mon-sheet--two .mon-hc:first-child { grid-column: 1; border-right: 1px solid #D9BFA8; }
+.drug-window .mon-sheet--two .mon-hc:last-child { grid-column: 2; }
+.drug-window .mon-what, .drug-window .mon-when { box-sizing: border-box; min-width: 0; border-bottom: 1px solid #EBDDCB; overflow-wrap: anywhere; }
+.drug-window .mon-what { padding: 11px 12px; min-height: 48px; display: block; font: 500 16px/22px var(--font-sans); color: var(--color-text-primary, #141414); }
+.drug-window .mon-what--wide { grid-column: 1 / -1; }
+.drug-window .mon-when {
+  display: block; padding: 11px 12px; background: #F8F0E4; border-left: 1px solid #E0CDB8; overflow-wrap: break-word;
+  font: 500 16px/22px var(--font-sans); color: #39434B;
+}
+.drug-window .mon-when .mon-n, .drug-window .mon-lead--solo { font-size: 16px; padding: 0; background: none; }
+.drug-window .mon-lead { display: block; }
+.drug-window .mon-lead--solo { font-family: 'IBM Plex Mono', var(--font-mono); font-weight: 600; letter-spacing: -.02em; color: var(--k-umber, #8A3324); font-variant-numeric: tabular-nums; }
+.drug-window .mon-row:last-child > * { border-bottom: 0; }
+.drug-window .mon-x { font-size: 0; line-height: 0; color: transparent; }
+/* intervals that stay inside their sentence */
+.drug-window .mon-n { font-family: 'IBM Plex Mono', var(--font-mono); font-weight: 600; font-size: 16px; letter-spacing: -.02em; color: var(--k-umber, #8A3324); background: #F8F0E4; padding: 0 3px; border-radius: 3px; }
+@media (max-width: 330px) { .drug-window p.info-page-text.mon-sheet--two { grid-template-columns: minmax(0, 1fr); } .drug-window .mon-sheet--two .mon-hc:last-child { display: none; } .drug-window .mon-sheet--two .mon-hc:first-child { grid-column: 1 / -1; border-right: 0; } }
 
 
 /* References: the shelf key (shared with the consult shelf above) and its numbered entries */
