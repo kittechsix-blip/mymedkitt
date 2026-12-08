@@ -15467,11 +15467,285 @@ const NAME_TO_ID = [
     [/amlodipine|norvasc/i, 'amlodipine'],
     [/isosorbide.?mononitrate|\bISMN\b|imdur|monoket/i, 'isosorbide-mononitrate'],
 ];
-/** Try to find a drug store ID from a drug name string. Returns undefined if no match. */
-export function findDrugIdByName(name) {
-    for (const [pattern, id] of NAME_TO_ID) {
-        if (pattern.test(name))
-            return id;
+// -------------------------------------------------------------------
+// findDrugIdByName: a row on a consult's order sheet -> a Pharmacy drug, or nothing.
+// A wrong link (a clinician taps a row and gets another drug's doses, or the same drug in another form)
+// is far worse than no link, so a row resolves only when it certainly means one Pharmacy entry:
+//   - A row that says hold / avoid / stop / not-X never links to the negated drug.
+//   - A combination row (+ , / or and with then ->) links only when its FIRST-named agent is itself a
+//     Pharmacy drug by rules 1-2; "X with Y" where Y is also a Pharmacy drug is a different preparation: no link.
+//   1. the whole text equals a drug name / generic name / listed alias;
+//   2. the same after dropping a leading route word, a trailing "(...)", a "- high dose" note, a dose,
+//      or a route word, one step at a time;
+//   3. (single-agent rows only) the longest drug name/alias in the row as a whole word. Never inside a
+//      longer word, never glued to a word by "/" or a hyphen; an alias of 3 letters or fewer never counts here.
+//   Then the entry must fit the row's form: a % strength, route, release form or salt the row names must
+//   be carried by the entry (name, generic, route; a % may also be in its own regimens), and an entry whose
+//   name is restricted to an indication "(hypertension)", "(ED bridge)", "(Asthma)", "(prokinetic)" is
+//   never reached from an order row that does not say so. Candidates that cannot be separated: no link.
+// -------------------------------------------------------------------
+const NOT_IN_WORD = '(?<![a-z0-9/])(?<!\\s[-–—]\\s)(?<!(?:[a-km-z0-9]|[a-z0-9]{2,})[-–—])'; // "L-epinephrine" is fine, "pre-aspirin" and "X/Y" are not
+const NOT_BEFORE_WORD = '(?![a-z0-9/]|[-–—][a-z0-9]|\\s[-–—]\\s)';
+let TERMS;
+let FULL;
+let WORD;
+function escapeRe(t) {
+    return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+');
+}
+// A second entry the same words can mean; it only wins when the first is ruled out by form ("Regular insulin SC").
+const SECONDARY_ALIASES = [
+    [/regular\s*insulin|insulin\s*regular/i, 'insulin-regular'],
+];
+function nameTerms() {
+    if (TERMS)
+        return TERMS;
+    const curatedIds = new Set(NAME_TO_ID.map(([, id]) => id));
+    const out = NAME_TO_ID.map(([re, id]) => ({ id, src: re.source, curated: true }));
+    for (const [re, id] of SECONDARY_ALIASES)
+        out.push({ id, src: re.source, curated: false });
+    for (const d of ALL_DRUGS) {
+        const seen = new Set();
+        for (const t of [d.name, d.genericName]) {
+            const plain = t.replace(/\s*\([^)]*\)/g, '').trim(); // "Aspirin (ASA)" -> "Aspirin"
+            for (const x of [t.trim(), plain]) {
+                const k = x.toLowerCase();
+                if (x.length > 3 && !seen.has(k)) {
+                    seen.add(k);
+                    out.push({ id: d.id, src: escapeRe(x), curated: curatedIds.has(d.id) });
+                }
+            }
+        }
     }
-    return undefined;
+    return (TERMS = out);
+}
+function fullMatchers() {
+    return FULL ?? (FULL = nameTerms().map((t) => ({ re: new RegExp(`^(?:${t.src})$`, 'i'), id: t.id, curated: t.curated })));
+}
+function wordMatchers() {
+    return WORD ?? (WORD = nameTerms().map((t) => ({ re: new RegExp(`${NOT_IN_WORD}(?:${t.src})s?${NOT_BEFORE_WORD}`, 'gi'), id: t.id, curated: t.curated })));
+}
+/** One id from candidates that fit equally: all the same drug, or exactly one curated drug; else none. */
+function pickOne(c) {
+    const ids = [...new Set(c.map((x) => x.id))];
+    if (ids.length === 1)
+        return ids[0];
+    const cur = [...new Set(c.filter((x) => x.curated).map((x) => x.id))];
+    return cur.length === 1 && cur.length < ids.length ? cur[0] : undefined;
+}
+// ---- row text helpers ----
+const LEADING_NEGATION = /^\s*(?:hold|avoid|stop|discontinue|withhold|do not|don't|never|not|no|non|instead of|rather than)\b/i;
+const NEGATED_CLAUSE = /\b(?:hold|avoid|stop|discontinue|withhold|do not|don't|never|not|no|without|except|instead of|rather than)\b[^,;+()]*/gi;
+const SEPARATOR = /\s*\+\s*|\s*,(?!\d)\s*|\s*;\s*|\s*(?:->|→|⇒)\s*|\s+\/\s+|\s*&\s*|\s+(?:or|and|with|then|plus|vs\.?|versus)\s+/gi;
+/** Split a row into its agents at top-level separators; each part keeps its own "(...)". */
+function splitCombination(row) {
+    let masked = '', depth = 0;
+    for (const ch of row) {
+        if (ch === '(') {
+            depth++;
+            masked += ch;
+        }
+        else if (ch === ')') {
+            depth = Math.max(0, depth - 1);
+            masked += ch;
+        }
+        else
+            masked += depth > 0 ? '_' : ch;
+    }
+    const parts = [];
+    let last = 0, firstSeparator = '';
+    for (const m of masked.matchAll(SEPARATOR)) {
+        if (!parts.length)
+            firstSeparator = m[0].trim().toLowerCase();
+        parts.push(row.slice(last, m.index));
+        last = m.index + m[0].length;
+    }
+    parts.push(row.slice(last));
+    return { parts: parts.map((x) => x.trim()).filter(Boolean), firstSeparator };
+}
+const ROUTE = 'iv|po|im|sc|sq|io|in|neb|nebulized|infusion|drip|bolus|push|oral|topical|ointment|cream|gel|ophthalmic|mdi|er|xr|ir|ds|es';
+const STRIPS = [
+    /^(?:iv|po|im|sc|sq|io|oral|topical)\s+/i,
+    /\s*\([^()]*\)\s*$/,
+    /\s+[-–—]\s+(?=(?:high|low|reduced|standard|extended|loading|maintenance|dose|dosing|pediatric|adult|\d)).*$/i,
+    /\s+[\d.,]+\s*(?:%|mg|mcg|g|units?|ml|meq)\b.*$/i,
+    new RegExp(`\\s+(?:${ROUTE})$`, 'i'),
+];
+/** The text, then the text with one qualifier removed at a time (each step is tried as a whole name). */
+function normalizedVariants(name) {
+    const out = [];
+    let cur = name.replace(/\s+/g, ' ').trim();
+    if (cur)
+        out.push(cur);
+    for (let i = 0; i < 10; i++) {
+        const rule = STRIPS.find((r) => r.test(cur) && cur.replace(r, '').trim() !== '');
+        if (!rule)
+            break;
+        cur = cur.replace(rule, '').trim();
+        if (!out.includes(cur))
+            out.push(cur);
+    }
+    return out;
+}
+// ---- form / route / salt / strength ----
+const ROUTE_WORDS = [
+    ['iv', /\b(?:iv|intravenous?)\b/i], ['im', /\b(?:im|intramuscular)\b/i], ['sc', /\b(?:sc|sq|subq|subcut\w*)\b/i],
+    ['po', /\b(?:po|oral(?:ly)?)\b/i], ['neb', /\bneb(?:uli[sz]ed|s)?\b/i], ['mdi', /\b(?:mdi|inhalers?|metered)\b/i], ['inhaled', /\binhal(?:ed|ation)\b/i],
+    ['ophthalmic', /\b(?:ophthalmic|ocular|eye\s*drops?)\b/i], ['otic', /\b(?:otic|ear\s*drops?)\b/i],
+    ['topical', /\b(?:topical|ointment|cream|gel|lotion|patch)\b/i], ['viscous', /\b(?:viscous|jelly)\b/i], ['intranasal', /\b(?:intranasal|nasal)\b/i],
+    ['intralesional', /\bintralesional\b/i], ['intra-articular', /\bintra-?articular\b/i], ['sublingual', /\b(?:sl|sublingual)\b/i],
+    ['rectal', /\b(?:pr|rectal|suppository)\b/i], ['intrathecal', /\bintrathecal\b/i], ['epidural', /\bepidural\b/i],
+    ['io', /\b(?:io|intraosseous)\b/i],
+];
+const SALT_WORDS = [
+    ['er', /\b(?:er|xl|sr|xr|cr|extended[- ]release)\b/i], ['ir', /\bimmediate[- ]release\b|\bir\b/i],
+    ['succinate', /\bsuccinate\b/i], ['tartrate', /\btartrate\b/i], ['base', /\bbase\b/i], ['acetate', /\bacetate\b/i],
+    ['acetonide', /\bacetonide\b/i], ['benzathine', /\bbenzathine\b/i], ['procaine', /\bprocaine\b/i],
+    ['deoxycholate', /\bdeoxycholate\b/i], ['liposomal', /\bliposom\w*\b/i], ['lipid complex', /\blipid complex\b/i],
+];
+const QUALIFIER_ONLY = new RegExp(`^(?:\\s|[/,.%0-9-]|\\b(?:${ROUTE}|continuous|plain|and|or)\\b)*$`, 'i');
+function tagsOf(text, vocab) {
+    const t = new Set();
+    for (const [tag, re] of vocab)
+        if (re.test(text))
+            t.add(tag);
+    return t;
+}
+function strengthsOf(text) {
+    return [...text.matchAll(/(?<![\d.])(\d+(?:\.\d+)?)\s*%/g)].map((m) => m[1]);
+}
+/** The row's own qualifier text: its words, plus a "(...)" only when that holds nothing but qualifiers. */
+function qualifierText(row) {
+    return row.replace(/\(([^()]*)\)/g, (_m, inner) => (QUALIFIER_ONLY.test(inner) ? ` ${inner} ` : ' '));
+}
+const ENTRY_FACTS = new Map();
+function entryFacts(d) {
+    let f = ENTRY_FACTS.get(d.id);
+    if (f)
+        return f;
+    const own = `${d.name} ${d.genericName} ${d.route}`;
+    const routes = tagsOf(own, ROUTE_WORDS);
+    if (/\bIN\b/.test(own))
+        routes.add('intranasal');
+    const carried = `${own} ${d.dosing.map((x) => `${x.indication} ${x.regimen}`).join(' ')}`;
+    const ind = [...d.name.matchAll(/\(([^)]*)\)/g)].map((m) => m[1])
+        .filter((x) => /\b(?:hypertension|ed bridge|asthma|bronchodilation|prokinetic)\b/i.test(x))
+        .flatMap((x) => x.toLowerCase().match(/hypertension|ed bridge|asthma|bronchodilation|prokinetic/g) ?? []);
+    f = { routes, salts: tagsOf(own, SALT_WORDS), named: strengthsOf(`${d.name} ${d.genericName}`), carried, indicationWords: ind };
+    ENTRY_FACTS.set(d.id, f);
+    return f;
+}
+// Routes that change what a dose means; a row whose route field says one of these needs an entry that carries it.
+const SPECIAL_ROUTES = new Set(['ophthalmic', 'otic', 'topical', 'viscous', 'intranasal', 'intra-articular', 'intralesional', 'inhaled', 'mdi', 'neb', 'intrathecal', 'epidural', 'sublingual', 'rectal']);
+/** Route tags of an order row's route field ("IV push", "infusion" mean IV). Empty = missing or not understood. */
+function routeFieldTags(route) {
+    if (typeof route !== 'string' || !route.trim())
+        return new Set();
+    const t = tagsOf(route, ROUTE_WORDS);
+    if (/\bIN\b/.test(route))
+        t.add('intranasal');
+    if (!t.size && /\b(?:infusion|drip|bolus|push|continuous)\b/i.test(route))
+        t.add('iv');
+    return t;
+}
+function entryHasRoute(routes, tag) {
+    return routes.has(tag) || (tag === 'io' && routes.has('iv')) || (tag === 'iv' && routes.has('io'));
+}
+/** Does this entry fit what the row says about route, form, salt, strength and indication? */
+function entryFitsRow(id, rowText, routeField) {
+    const d = DRUG_MAP[id];
+    if (!d)
+        return false;
+    const f = entryFacts(d);
+    const lower = rowText.toLowerCase();
+    if (f.indicationWords.length && !f.indicationWords.some((w) => lower.includes(w)))
+        return false;
+    const q = qualifierText(rowText);
+    const fieldRoutes = routeFieldTags(routeField);
+    // the row's route field only ever removes a link here: a special route the entry does not carry
+    for (const r of fieldRoutes)
+        if (SPECIAL_ROUTES.has(r) && !entryHasRoute(f.routes, r))
+            return false;
+    const rowRoutes = tagsOf(q, ROUTE_WORDS);
+    if (rowRoutes.size && ![...rowRoutes].some((r) => f.routes.has(r)))
+        return false;
+    for (const s of tagsOf(q, SALT_WORDS))
+        if (!f.salts.has(s))
+            return false;
+    for (const s of strengthsOf(q)) {
+        if (f.named.length && !f.named.includes(s))
+            return false; // the entry is a different strength
+        const here = new RegExp(`(?<![\\d.])${s.replace('.', '\\.')}\\s*%`);
+        if (here.test(f.carried))
+            continue;
+        // the entry never states this strength: only a stated route that the entry carries (and no other) makes it the same product
+        if (!fieldRoutes.size || ![...fieldRoutes].every((r) => entryHasRoute(f.routes, r)))
+            return false;
+    }
+    return true;
+}
+/** Candidates from rules 1-2 on one piece of text. */
+function exactCandidates(text) {
+    for (const v of normalizedVariants(text)) {
+        const hits = fullMatchers().filter((m) => m.re.test(v));
+        if (hits.length)
+            return hits;
+    }
+    return [];
+}
+/** Candidates from rule 3: the longest whole-word match, so a longer name wins over the shorter one inside it. */
+function wordCandidates(row) {
+    const found = [];
+    for (const m of wordMatchers()) {
+        for (const x of row.matchAll(m.re)) {
+            const text = x[0];
+            if (text.replace(/[^a-z0-9]/gi, '').length <= 3)
+                continue; // short alias: only as the entire name (rules 1-2)
+            found.push({ id: m.id, curated: m.curated, start: x.index, end: x.index + text.length });
+        }
+    }
+    const alive = found.filter((a) => !found.some((b) => b.id !== a.id && (b.curated || !a.curated) && b.start <= a.start && b.end >= a.end && (b.end - b.start > a.end - a.start)));
+    if (!alive.length)
+        return [];
+    const first = Math.min(...alive.map((a) => a.start));
+    const atFirst = alive.filter((a) => a.start === first);
+    const longest = Math.max(...atFirst.map((a) => a.end - a.start));
+    return atFirst.filter((a) => a.end - a.start === longest);
+}
+/** Try to find a drug store ID from an order-sheet drug name (and its route field, when the caller has it). Returns undefined unless it is certain. */
+export function findDrugIdByName(name, route) {
+    if (typeof name !== 'string' || !name.trim())
+        return undefined;
+    const raw = name.replace(/\s+/g, ' ').trim();
+    if (LEADING_NEGATION.test(raw))
+        return undefined;
+    const row = raw.replace(NEGATED_CLAUSE, ' ').replace(/\(\s*\)/g, '').replace(/\s+/g, ' ').trim();
+    if (!row)
+        return undefined;
+    const { parts, firstSeparator } = splitCombination(row);
+    if (!parts.length)
+        return undefined;
+    let head = parts[0];
+    let cands;
+    const whole = exactCandidates(row); // an entry that is itself a combination ("Procaine penicillin G + Probenecid")
+    if (whole.length) {
+        cands = whole;
+        head = row;
+    }
+    else if (parts.length > 1) {
+        // a combination: only the first-named agent, and only when it is a Pharmacy drug by rules 1-2
+        if (firstSeparator === 'with' && exactCandidates(parts[1]).length)
+            return undefined; // "Lidocaine with Epinephrine"
+        cands = exactCandidates(head);
+    }
+    else {
+        cands = exactCandidates(head);
+        if (!cands.length)
+            cands = wordCandidates(head);
+    }
+    cands = cands.filter((c) => entryFitsRow(c.id, head, route));
+    // a row that says "(asthma)" means the entry restricted to asthma over the general one
+    const said = cands.filter((c) => entryFacts(DRUG_MAP[c.id]).indicationWords.length > 0);
+    if (said.length)
+        cands = said;
+    return cands.length ? pickOne(cands) : undefined;
 }

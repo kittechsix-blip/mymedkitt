@@ -12072,6 +12072,40 @@ body:has(> .contextual-toolbar) footer.legal-footer {
 .drug-window .info-page-drug-regimen .mix-conc { flex: 0 0 auto; background: #FCF8F2; }
 
 
+/* r08 kinetics strip: a flat plate (neutrals + umber), read-only. Raised = pressable in this app, so nothing here is raised. */
+.drug-window .r08-hid { position: absolute; width: 0; height: 0; overflow: hidden; font-size: 0; line-height: 0; color: transparent; white-space: normal; } /* separators stay in the DOM, out of the layout */
+.drug-window .r08-strip {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); box-sizing: border-box;
+  grid-template-rows: auto 1fr; margin: 8px 0 12px; background: #FFFFFF; border: 1px solid #D9BFA8; border-top: 3px solid var(--color-primary, #8A3324);
+  border-radius: 4px; overflow: hidden; white-space: normal; letter-spacing: 0; text-align: left;
+  box-shadow: 0 1px 0 rgba(255,255,255,.8), 0 1px 2px rgba(36,16,4,.12);
+  -webkit-user-select: text; user-select: text; cursor: default;
+}
+.drug-window .r08-strip[data-n="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.drug-window .r08-cell { display: grid; grid-template-rows: subgrid; grid-row: span 2; min-width: 0; }
+.drug-window .r08-cell + .r08-cell { border-left: 1px solid #E7D6C4; }
+.drug-window .r08-lbl {
+  display: block; box-sizing: border-box; padding: 6px 10px 5px; background: #F8F0E4; border-bottom: 1px solid #E7D6C4;
+  font: 700 16px/20px var(--font-sans); color: #6E271A; text-transform: lowercase;
+}
+.drug-window .r08-lbl::first-letter { text-transform: uppercase; }
+.drug-window .r08-val { display: block; box-sizing: border-box; padding: 7px 10px 9px; min-width: 0; overflow-wrap: anywhere; }
+.drug-window .r08-n {
+  display: inline; font: 700 24px/30px 'IBM Plex Mono', var(--font-mono); font-variant-numeric: tabular-nums;
+  letter-spacing: -.02em; color: #141414; white-space: nowrap;
+}
+.drug-window .r08-q { display: block; font: 500 16px/20px var(--font-sans); color: #39434B; }
+.drug-window .r08-q.r08-qs { display: inline; font: 700 24px/30px 'IBM Plex Mono', var(--font-mono); color: #141414; }
+.drug-window .r08-u { display: block; font: 500 20px/24px var(--font-sans); color: #39434B; }
+.drug-window .r08-lbl, .drug-window .r08-u { overflow-wrap: normal; word-break: normal; } /* a label may wrap at a space, never inside a word */
+@media (max-width: 340px) { .drug-window .r08-n, .drug-window .r08-q.r08-qs { font-size: 21px; } }
+@media (max-width: 379px) { /* three cells share the width: tighter side padding and smaller numbers so no number crosses a divider */
+  .drug-window .r08-strip[data-n="3"] .r08-lbl, .drug-window .r08-strip[data-n="3"] .r08-val { padding-left: 5px; padding-right: 5px; }
+  .drug-window .r08-strip[data-n="3"] .r08-n, .drug-window .r08-strip[data-n="3"] .r08-q.r08-qs { font-size: 20px; line-height: 26px; }
+}
+@media (max-width: 340px) { .drug-window .r08-strip[data-n="3"] .r08-n, .drug-window .r08-strip[data-n="3"] .r08-q.r08-qs { font-size: 18px; line-height: 24px; } }
+
+
 /* References: the shelf key (shared with the consult shelf above) and its numbered entries */
 .drug-window details.info-page-citations { margin: 22px 0 8px; }
 .drug-window details.info-page-citations > summary:focus-visible { outline: 3px solid var(--k-umber); outline-offset: 2px; }
