@@ -142,6 +142,7 @@ const CORE_ASSETS = [
   './components/result-sheet.js',
   './components/ribscore.js',
   './components/score-dock.js',
+  './components/next-step-keys.js',
   './components/score-scale.js',
   './components/search-kind.js',
   './components/search-landing-ui.js',
