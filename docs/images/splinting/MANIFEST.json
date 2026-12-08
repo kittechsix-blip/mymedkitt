@@ -1,0 +1,20 @@
+{
+  "sugar-tong.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-08T19:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 2, 2026-12-08",
+    "notes": "Original SVG sugar-tong splint schematic; replaces sugar-tong.png (untraceable).",
+    "sha256": "a1d01a13f4af46b3f7eb6d03fde06e74a99b579f3c775440d08117713e8de4e3"
+  },
+  "ulnar-gutter.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-08T19:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 2, 2026-12-08",
+    "notes": "Original SVG ulnar gutter splint schematic (MCP 70-90 degrees); replaces ulnar-gutter.png (untraceable).",
+    "sha256": "e97790002f6b2bbc5aa0f2fbd559079d7bbc327a795d5b8b519e3e45848a3734"
+  }
+}

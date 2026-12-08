@@ -361,9 +361,9 @@ export const PRIAPISM_NODES: DecisionNode[] = [
     safetyLevel: 'critical',
     images: [
       {
-        src: 'images/priapism/penile-block.png',
-        alt: 'Dorsal penile nerve block injection sites and cross-sectional anatomy showing dorsal nerves, arteries, and corpora',
-        caption: 'Fig 1a: Injection sites at penile base. Fig 1b: Cross-section showing dorsal nerves. (Courtesy: Frank M. Corl, MS, Johns Hopkins Medical Institutions)',
+        src: 'images/priapism/penile-block.svg',
+        alt: 'Dorsal penile nerve block: dorsal view with injection sites at the base at about 10 and 2 o\'clock, and a base cross-section with needles under Buck fascia avoiding the dorsal midline',
+        caption: 'Dorsal penile nerve block: injection sites at the base at about 10 and 2 o\'clock (A) and a section at the base showing the needles under Buck fascia, lateral to the dorsal midline (B). Original illustration (Kittech Six).',
       },
     ],
     next: 'priapism-penile-block-technique',
@@ -379,9 +379,9 @@ export const PRIAPISM_NODES: DecisionNode[] = [
     summary: 'Inject at 10 and 2 o\'clock positions under Buck\'s fascia — avoid 12 o\'clock (dorsal vein) and 6 o\'clock (urethra)',
     images: [
       {
-        src: 'images/priapism/do-not-inject.jpg',
-        alt: 'Clock-face diagram showing safe injection zones — do not inject near the 6 o\'clock (ventral) or 12 o\'clock (dorsal midline) positions',
-        caption: 'Safe injection zones: avoid 12 o\'clock (dorsal neurovascular bundle) and 6 o\'clock (ventral urethra).',
+        src: 'images/priapism/priapism-clock.svg',
+        alt: 'Cross-section of the penile shaft with clock positions: inject laterally at 2 or 10 o\'clock; avoid 12 o\'clock (dorsal neurovascular bundle) and 6 o\'clock (urethra)',
+        caption: 'Safe injection zones, cross-section viewed from the base: enter laterally at 2 or 10 o\'clock; avoid 12 o\'clock (dorsal neurovascular bundle) and 6 o\'clock (ventral urethra). Original illustration (Kittech Six).',
       },
     ],
     next: 'priapism-penile-block-complete',
@@ -413,14 +413,9 @@ export const PRIAPISM_NODES: DecisionNode[] = [
     summary: '18-21g butterfly at 2 or 10 o\'clock — avoid 12 (dorsal NV bundle) and 6 (urethra), single side sufficient',
     images: [
       {
-        src: 'images/priapism/cross-section.png',
-        alt: 'Cross-sectional anatomy of the penis showing corpora cavernosa, corpus spongiosum, urethra, tunica albuginea, and neurovascular structures',
-        caption: 'Penile cross-section: Corpora cavernosa (paired), corpus spongiosum (ventral), urethra, and dorsal neurovascular bundle. (Courtesy: Frank M. Corl, MS, Johns Hopkins Medical Institutions)',
-      },
-      {
-        src: 'images/priapism/aspiration-setup.jpg',
-        alt: 'Three-way stopcock connected to butterfly needle and syringes for priapism aspiration setup',
-        caption: 'Aspiration setup: Three-way stopcock, butterfly needle, aspiration syringe, and saline irrigation syringe. (Source: EmDocs.net)',
+        src: 'images/priapism/priapism-clock.svg',
+        alt: 'Cross-section of the penile shaft showing the corpora cavernosa, corpus spongiosum with urethra, dorsal neurovascular bundle and the 2 and 10 o\'clock entry points',
+        caption: 'Penile cross-section: paired corpora cavernosa, corpus spongiosum with urethra (ventral), and the dorsal neurovascular bundle. Enter laterally at 2 or 10 o\'clock. Original illustration (Kittech Six).',
       },
     ],
     next: 'priapism-aspiration-technique',
@@ -434,13 +429,6 @@ export const PRIAPISM_NODES: DecisionNode[] = [
     body: 'PROCEDURE\n\n1. Insert needle at 2 or 10 o\'clock into corpus cavernosum\n2. Aspirate dark, deoxygenated blood\n3. Continue aspirating until blood turns bright red\n   (bright red = fresh arterial inflow restored)\n4. Typically 20\u201330 mL per aspiration cycle\n\nTIP: Can send initial aspirate for blood gas if type not yet confirmed.\n\nIRRIGATION\n5. After aspiration, irrigate with 20\u201330 mL normal saline\n6. Re-aspirate\n7. Repeat aspiration\u2013irrigation cycles until aspirate is bright red\n\nIrrigation clears clotted blood and metabolic waste, improving resolution rates.',
     citation: [1, 2, 3, 9],
     summary: 'Aspirate until blood turns bright red, irrigate with NS 20-30 mL, repeat cycles to clear stagnant blood',
-    images: [
-      {
-        src: 'images/priapism/aspiration-procedure.png',
-        alt: 'Corporal aspiration procedure showing needle inserted into corpus cavernosum with three-way stopcock and syringe connected',
-        caption: 'Aspiration in progress: Needle in corpus cavernosum, stopcock connected, syringe aspirating blood. (Source: Mieczkowski JM et al., 2021)',
-      },
-    ],
     next: 'priapism-aspiration-response',
   },
 

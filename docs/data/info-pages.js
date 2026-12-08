@@ -93,6 +93,10 @@ const PRIAPISM_RETURN_PRECAUTIONS = {
             heading: 'Questions?',
             body: 'If you have concerns about your recovery or symptoms that are not emergencies, contact your primary care doctor or the urology clinic during business hours.',
         },
+        {
+            heading: 'Image Credits',
+            body: '\u2022 **Penile cross-section with clock positions and dorsal penile nerve block diagram:** original myMedKitt work (Kittech Six).',
+        },
     ],
     citations: [
         { num: 1, text: 'Bivalacqua TJ, Allen BK, Brock G, et al. Acute Ischemic Priapism: An AUA/SMSNA Guideline. J Urol. 2021;206(5):1114-1121.' },
@@ -1715,6 +1719,10 @@ const SD_SUMMARY = {
             heading: 'Post-Delivery',
             body: '• [Neonatal assessment — Apgar, check for brachial plexus palsy and fractures](#/node/sd-resolved)\n• [Maternal assessment — lacerations, hemorrhage](#/node/sd-resolved)\n• [Document all maneuvers, timing, and personnel](#/node/sd-resolved)',
         },
+        {
+            heading: 'Image Credits',
+            body: '\u2022 **McRoberts maneuver diagram:** original myMedKitt work (Kittech Six).\n\u2022 **Rotational maneuvers (Rubin, Woods screw) diagram:** original myMedKitt work (Kittech Six).',
+        },
     ],
     citations: [
         { num: 1, text: 'ACOG Practice Bulletin No. 40: Shoulder Dystocia. 2002 (Reaffirmed 2015).' },
@@ -2257,6 +2265,10 @@ const SPLINT_SUMMARY = {
         {
             heading: 'Key Positions',
             body: '• **Wrist:** 15–20° extension\n• **MCP (gutter splints):** 70–90° flexion\n• **Elbow:** 90° flexion\n• **Ankle:** 90° dorsiflexion (neutral)\n• **Thumb:** abducted, slightly opposed',
+        },
+        {
+            heading: 'Image Credits',
+            body: '\u2022 **Sugar-tong splint diagram:** original myMedKitt work (Kittech Six).\n\u2022 **Ulnar gutter splint diagram:** original myMedKitt work (Kittech Six).',
         },
     ],
     citations: [
@@ -4963,6 +4975,10 @@ const CHEST_TUBE_DISCHARGE = {
         {
             heading: 'Important Reminders',
             body: '\u2022 A collapsed lung can happen again \u2014 about 30% chance within the first year\n\u2022 Seek immediate care if you develop sudden chest pain or shortness of breath in the future\n\u2022 Tall, thin individuals and smokers are at higher risk for recurrence',
+        },
+        {
+            heading: 'Image Credits',
+            body: '\u2022 **Triangle of safety, over-the-rib diagram and three-bottle drainage system:** original myMedKitt work (Kittech Six).',
         },
     ],
     citations: [
@@ -14056,6 +14072,10 @@ const VERTIGO_SUMMARY = {
             heading: '7. Disposition & Management',
             body: '• [VN admission criteria](#/node/vert-vn-disposition) → [admit](#/node/vert-vn-admit) or [discharge](#/node/vert-vn-discharge)\n• [Vestibular medication principles](#/node/vert-med-principles) — suppressants max 72h\n• [Vestibular rehabilitation](#/node/vert-rehab-referral) — most effective intervention',
         },
+        {
+            heading: 'Image Credits',
+            body: '\u2022 **Ear anatomy and semicircular canals:** Lars Chittka and Axel Brockmann, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Anatomy_of_the_Human_Ear.svg). [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/).\n\u2022 **Vestibular apparatus (canalolithiasis):** BruceBlaus, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vertigo.png). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).\n\u2022 **Epley maneuver steps:** Ruhrgur, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Epley_maneuver.jpg). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).\n\u2022 **Semont maneuver:** Hariadhi, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Semont_maneuver_hariadhi.svg). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).\n\u2022 **Lempert (barbecue roll) maneuver:** Hariadhi, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lampert_Maneuver_hariadhi.svg). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).\n\u2022 **Cupula of the ampulla:** Thomas Haslwanter, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ampulla_of_SemicircularCanal.svg). [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).\n\u2022 **Central vs peripheral nystagmus patterns:** original myMedKitt work (Kittech Six).',
+        },
     ],
     citations: [],
 };
@@ -16692,6 +16712,10 @@ const BREECH_DELIVERY_SUMMARY = {
         {
             heading: '7. Postpartum',
             body: '• [Neonate: APGAR, brachial plexus exam, limb palpation, hip assessment](#/node/breech-complete)\n• [Oxytocin 20u in 1L NS at 250 mL/hr after placenta delivers](#/node/breech-maternal-postpartum)\n• [Inspect cervix carefully (higher laceration rate in breech)](#/node/breech-maternal-postpartum)\n• [Admit mom to OB ×24h min, neonate to nursery/NICU](#/node/breech-final)',
+        },
+        {
+            heading: 'Image Credits',
+            body: '\u2022 **Historical figures 136, 228, 234, 235, 237, 238, 241, 541, 557:** Barton Cooke Hirst, A Text-Book of Obstetrics (1898), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Hirst-1898-Obstetrics-fig136-Breech-presentation-head.jpg). Public domain.\n\u2022 **Breech presentation engraving:** William Smellie, A Set of Anatomical Tables, with Explanations (Edinburgh, about 1792 edition), Plate 14, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Breechpre.jpg). Public domain. Resized.',
         },
     ],
     citations: [
@@ -19495,6 +19519,10 @@ const BRADYCARDIC_ARREST_SUMMARY = {
             heading: '5. Transvenous Pacing, ROSC, or TOR',
             body: '• [Transvenous pacing if TCP failing, prolonged need, or unable to tolerate](#/node/brady-tvp)\n• [Post-capture management — confirm pulse with capture, target HR 70-80](#/node/brady-post-capture)\n• [Patient status: ROSC, persistent arrest, or rearrest?](#/node/brady-rosc-check)\n• [ROSC achieved — post-arrest care pathway](#/node/brady-rosc)\n• [Re-arrest — re-enter pacing/medication algorithm](#/node/brady-rearrest)\n• [Termination of resuscitation — no ROSC despite pacing + meds + cause-directed therapy](#/node/brady-tor)',
         },
+        {
+            heading: 'Image Credits',
+            body: '\u2022 **Asystole and complete heart block rhythm strips:** simulated strips, original myMedKitt work (Kittech Six).',
+        },
     ],
     citations: [
         { num: 1, text: 'Kusumoto FM, et al. 2018 ACC/AHA/HRS Guideline on the Evaluation and Management of Patients With Bradycardia and Cardiac Conduction Delay. Circulation. 2019.' },
@@ -19647,6 +19675,10 @@ const VT_SUMMARY = {
         {
             heading: '5. Post-Conversion & Disposition',
             body: '• [Post-conversion checklist — 12-lead, electrolytes, troponin, echo, structural workup](#/node/vt-converted)\n• [Recurrent VT management — antiarrhythmic infusion, EP consult, ICD eval](#/node/vt-recurrent)\n• [Disposition — ICU vs CCU, EP consult for ablation/ICD](#/node/vt-disposition)',
+        },
+        {
+            heading: 'Image Credits',
+            body: '\u2022 **Monomorphic VT rhythm strip:** simulated strip, original myMedKitt work (Kittech Six).',
         },
     ],
     citations: [

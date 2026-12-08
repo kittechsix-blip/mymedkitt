@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 430" role="img" aria-label="Three-bottle chest drainage system: collection bottle, water seal 2 cm, suction control 20 cm, to wall suction">
+<title>Three-bottle chest drainage system</title>
+<desc>The chest tube from the patient enters the collection bottle. A tube from the collection bottle goes to the water seal bottle, whose tube sits 2 cm under water. A tube from the water seal bottle goes to the suction control bottle, where an open atmospheric tube is submerged 20 cm; the last tube goes to wall suction.</desc>
+<g font-family="Helvetica,Arial,sans-serif" font-size="14" fill="#222">
+<rect width="640" height="430" fill="#fff"/>
+<!-- bottles -->
+<g stroke="#444" stroke-width="3" fill="#fff">
+<rect x="60" y="200" width="120" height="170" rx="14"/><rect x="250" y="200" width="120" height="170" rx="14"/><rect x="440" y="200" width="120" height="170" rx="14"/></g>
+<!-- liquids -->
+<rect x="62" y="318" width="116" height="50" rx="12" fill="#b8352b"/>
+<rect x="252" y="300" width="116" height="68" rx="12" fill="#bcd6ee"/>
+<rect x="442" y="230" width="116" height="138" rx="12" fill="#bcd6ee"/>
+<!-- stoppers -->
+<g fill="#222"><rect x="52" y="190" width="136" height="14" rx="3"/><rect x="242" y="190" width="136" height="14" rx="3"/><rect x="432" y="190" width="136" height="14" rx="3"/></g>
+<!-- tubes -->
+<g stroke="#333" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 120 H100 V280"/>
+<path d="M150 198 V120 Q150 80 190 80 Q230 80 230 120"/>
+<path d="M230 120 H290 V314"/>
+<path d="M340 198 V120 Q340 80 380 80 Q420 80 420 120"/>
+<path d="M420 120 H470 V198"/>
+<path d="M510 110 V362"/>
+<path d="M545 198 V70 Q545 45 570 45 H625"/>
+</g>
+<!-- bubbles -->
+<g fill="#fff" stroke="#8aa9c8"><circle cx="520" cy="330" r="4"/><circle cx="535" cy="300" r="3"/><circle cx="525" cy="270" r="4"/></g>
+<!-- air in at vent -->
+<path d="M505 100 L510 112 L515 100" fill="#333"/>
+<text x="510" y="94" text-anchor="middle" font-size="12" fill="#444">room air in</text>
+<!-- drops -->
+<g fill="#b8352b"><circle cx="100" cy="292" r="3.5"/><circle cx="100" cy="303" r="3.5"/></g>
+<!-- dimensions -->
+<g stroke="#222" stroke-width="1.5" fill="none"><path d="M262 300 H300 M262 314 H300"/><path d="M250 300 V314"/><path d="M452 230 H500 M452 362 H500"/><path d="M455 230 V362"/></g>
+<text x="244" y="312" text-anchor="end" font-weight="700">2 cm</text>
+<text x="446" y="300" text-anchor="end" font-weight="700">20 cm</text>
+<!-- labels -->
+<g font-weight="700"><text x="120" y="395" text-anchor="middle">1. Collection</text><text x="310" y="395" text-anchor="middle">2. Water seal</text><text x="500" y="395" text-anchor="middle">3. Suction control</text></g>
+<text x="20" y="108" font-weight="700">From patient</text>
+<text x="625" y="35" text-anchor="end" font-weight="700">To wall suction</text>
+<text x="20" y="418" font-size="10.5" fill="#666">Schematic. Gentle bubbling in chamber 3 is expected on suction. Not to scale.</text>
+</g></svg>

@@ -65,8 +65,9 @@ export const SHOULDER_DYSTOCIA_NODES = [
         citation: [5, 6, 7, 8],
         images: [
             {
-                src: 'images/shoulder-dystocia/mcroberts-maneuver.jpg',
-                alt: 'Illustration showing McRoberts maneuver with maternal legs sharply flexed onto abdomen while an assistant applies suprapubic pressure to the fetal anterior shoulder, with inset diagram showing pelvic rotation and opening of the birth canal',
+                src: 'images/shoulder-dystocia/mcroberts-maneuver.svg',
+                alt: 'Side view of McRoberts maneuver: assistants hyperflex both hips onto the abdomen, the symphysis rotates toward the head and the sacrum straightens, while a fist just above the pubic bone applies suprapubic pressure angled to one side',
+                caption: 'McRoberts maneuver with suprapubic pressure: hyperflexed hips rotate the symphysis cephalad and straighten the sacrum (the angle changes, not the pelvic dimensions); a fist just above the pubic bone presses angled to one side. Original illustration (Kittech Six).',
             },
         ],
         next: 'sd-first-check',
@@ -108,8 +109,9 @@ export const SHOULDER_DYSTOCIA_NODES = [
         summary: 'Corkscrew rotate posterior shoulder 180° (Wood) or flex shoulders across chest (Rubin) — try both directions',
         images: [
             {
-                src: 'images/shoulder-dystocia/rotational-maneuver.jpg',
-                alt: 'Two-panel illustration showing Wood\'s screw maneuver with progressive rotation of the posterior shoulder in corkscrew fashion to release the impacted anterior shoulder',
+                src: 'images/shoulder-dystocia/rotational-maneuver.svg',
+                alt: 'Three axial views of the pelvic inlet: shoulders impacted in the AP diameter, Rubin pressure on the back of the posterior shoulder, and Woods screw pressure on the front of the posterior shoulder',
+                caption: 'Axial view from above, anterior at top. (1) Shoulders impacted in the AP diameter. (2) Rubin: pressure on the back of the posterior shoulder narrows the shoulders. (3) Wood\'s screw: pressure on the front of the posterior shoulder rotates them. Original illustration (Kittech Six).',
             },
         ],
         next: 'sd-posterior-arm',
@@ -123,12 +125,6 @@ export const SHOULDER_DYSTOCIA_NODES = [
         citation: [2, 9, 10, 11, 13, 18, 19, 20, 21],
         summary: 'MOST RELIABLE maneuver — 84% single-maneuver success (Hoffman 2011 NICHD). Flex elbow via antecubital pressure, grasp forearm/wrist only, sweep across fetal chest. Menticoglou axillary traction if arm cannot be reached.',
         safetyLevel: 'critical',
-        images: [
-            {
-                src: 'images/shoulder-dystocia/posterior-arm-delivery.jpg',
-                alt: 'Two-panel illustration showing delivery of the posterior arm: clinician\'s hand reaches along the sacral hollow, applies pressure to the antecubital fossa to flex the elbow, then grasps the forearm and sweeps the arm across the fetal chest to deliver it first, reducing the bisacromial diameter and releasing the impacted anterior shoulder',
-            },
-        ],
         next: 'sd-second-check',
     },
     {

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 320" role="img" aria-label="Cross-section of the chest wall through two ribs: vein, artery and nerve lie under the inner inferior edge of the upper rib; the needle enters from the skin just over the top of the lower rib">
+<title>Intercostal neurovascular bundle and the over-the-rib rule (cross-section)</title>
+<desc>Cross-section through the chest wall with skin on the left and pleura on the right. Two rib ovals are stacked, with the intercostal space between them. The intercostal vein, artery and nerve are stacked under the inner inferior edge of the upper rib in the costal groove. A needle enters from the skin and passes just over the top of the lower rib, away from the bundle.</desc>
+<defs><marker id="nt" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12Z" fill="#1f8a3a"/></marker></defs>
+<g font-family="Helvetica,Arial,sans-serif" font-size="13" fill="#222"><rect width="440" height="320" fill="#fff"/>
+<text x="12" y="22" font-weight="700" font-size="15">Chest wall cross-section: go OVER the rib</text>
+<rect x="14" y="36" width="52" height="244" fill="#f1d3bd" stroke="#b98a6b" stroke-width="2"/>
+<rect x="66" y="36" width="224" height="244" fill="#e9b4aa" fill-opacity="0.55"/>
+<rect x="290" y="36" width="6" height="244" fill="#cfd8e3"/>
+<rect x="296" y="36" width="130" height="244" fill="#eef3f8"/>
+<ellipse cx="170" cy="82" rx="74" ry="34" fill="#f0e2c8" stroke="#8c7a55" stroke-width="3"/>
+<ellipse cx="170" cy="234" rx="74" ry="34" fill="#f0e2c8" stroke="#8c7a55" stroke-width="3"/>
+<circle cx="200" cy="124" r="7.5" fill="#4a6fd0" stroke="#1d3a8a" stroke-width="2"/>
+<circle cx="200" cy="141" r="6" fill="#d23838" stroke="#7a1010" stroke-width="2"/>
+<circle cx="200" cy="156" r="4.5" fill="#f0c000" stroke="#8a6d00" stroke-width="2"/>
+<text x="214" y="128" font-size="12" font-weight="700" fill="#1d3a8a">Vein</text>
+<text x="214" y="145" font-size="12" font-weight="700" fill="#7a1010">Artery</text>
+<text x="214" y="160" font-size="12" font-weight="700" fill="#8a6d00">Nerve</text>
+<text x="170" y="86" text-anchor="middle" font-weight="700" fill="#5a4a2a">Upper rib</text>
+<text x="170" y="238" text-anchor="middle" font-weight="700" fill="#5a4a2a">Lower rib</text>
+<text x="40" y="26" text-anchor="middle" font-size="11" fill="#7a4d3f"></text>
+<text x="40" y="160" text-anchor="middle" font-weight="700" fill="#7a4d3f" transform="rotate(-90 40 160)">SKIN</text>
+<text x="361" y="160" text-anchor="middle" font-weight="700" fill="#35506e">Pleural space</text>
+<text x="293" y="298" text-anchor="middle" font-size="11" fill="#35506e">pleura</text>
+<line x1="293" y1="285" x2="293" y2="280" stroke="#35506e"/>
+<text x="72" y="134" font-size="11.5" fill="#7a1010">Bundle under the</text><text x="72" y="148" font-size="11.5" fill="#7a1010">inferior edge of</text><text x="72" y="162" font-size="11.5" fill="#7a1010">the rib above</text>
+<line x1="20" y1="184" x2="286" y2="194" stroke="#1f8a3a" stroke-width="4.5" stroke-linecap="round" marker-end="url(#nt)"/>
+<text x="316" y="190" font-size="12.5" font-weight="700" fill="#1f8a3a">Needle: skim the</text><text x="316" y="206" font-size="12.5" font-weight="700" fill="#1f8a3a">TOP of the lower rib</text>
+<text x="12" y="312" font-size="10.5" fill="#666">Schematic cross-section through the chest wall, skin on the left. Not to scale.</text>
+</g></svg>

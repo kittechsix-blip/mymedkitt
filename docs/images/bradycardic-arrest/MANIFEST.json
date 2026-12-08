@@ -1,0 +1,20 @@
+{
+  "asystole-strip.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-08T19:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 2, 2026-12-08",
+    "notes": "Original SVG simulated lead II strip, flat baseline; replaces an uncredited ECG image.",
+    "sha256": "c62f6a1dd5193585616622ba6eead859f6b5fded3e7098e76b4547ec5cffed2a"
+  },
+  "complete-heart-block-strip.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-08T19:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 2, 2026-12-08",
+    "notes": "Original SVG simulated strip: P waves about 80/min independent of a wide escape about 36/min; replaces an uncredited ECG image.",
+    "sha256": "24f6fc78c8623710af6c0e58c0735d940e3aede82f59477b56b6c53a5b8655e3"
+  }
+}

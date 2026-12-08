@@ -1,0 +1,29 @@
+{
+  "triangle-of-safety.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-08T19:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 2, 2026-12-08",
+    "notes": "Original SVG; replaces an uncredited image.",
+    "sha256": "c99e9f6322221e905dcb2eb43ada874e956e35ac8c38e7fa872920b629308c79"
+  },
+  "rib-neurovascular-bundle.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-08T19:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 2, 2026-12-08",
+    "notes": "Original SVG; replaces needle-over-rib.png (uncredited).",
+    "sha256": "d034efaf5057d625063bf98dd0f5823db0dc19832b5a60cc322ecfebe823e368"
+  },
+  "three-bottle-system.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-08T19:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 2, 2026-12-08",
+    "notes": "Original SVG; replaces an uncredited image.",
+    "sha256": "80079e3774a945a6d0b32d61e3c29dd1fb2ff2cd9466fe904f9df4ce1bbe0f28"
+  }
+}

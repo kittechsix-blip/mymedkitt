@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 380" role="img" aria-label="Triangle of safety on the lateral chest wall for chest tube insertion">
+<title>Triangle of safety for chest tube insertion</title>
+<desc>Lateral view of the right chest with the arm raised. The shaded triangle is bordered anteriorly by the lateral edge of pectoralis major, posteriorly by the lateral edge of latissimus dorsi, inferiorly by a horizontal line at the level of the 5th intercostal space (nipple level), and superiorly by the base of the axilla.</desc>
+<g font-family="Helvetica,Arial,sans-serif" font-size="13" fill="#222">
+<rect width="420" height="380" fill="#fff"/>
+<path d="M70 120 C70 100 100 92 140 92 L215 100 L300 100 C330 104 345 130 345 170 L345 330 L70 330 Z" fill="#f3d9c7" stroke="#b98a6b" stroke-width="3"/>
+<path d="M205 100 C200 70 215 30 235 8 L275 8 C275 40 268 70 262 100 Z" fill="#f3d9c7" stroke="#b98a6b" stroke-width="3"/>
+<g stroke="#d3b49d" stroke-width="2" fill="none"><path d="M85 178 C170 174 260 156 335 152"/><path d="M85 208 C170 204 260 188 335 184"/><path d="M85 238 C170 234 260 220 335 216"/><path d="M85 268 C170 264 260 252 335 248"/><path d="M85 298 C170 294 260 284 335 280"/></g>
+<polygon points="226,112 120,219 266,203" fill="#6fb36f" fill-opacity="0.55"/>
+<path d="M226 112 C190 140 150 180 112 221" fill="none" stroke="#d11f1f" stroke-width="4"/>
+<path d="M226 112 C250 150 268 190 292 300" fill="none" stroke="#e0a800" stroke-width="4"/>
+<path d="M95 223 C150 219 230 211 300 200" fill="none" stroke="#2457c5" stroke-width="4"/>
+<path d="M205 104 C215 108 240 108 262 104" fill="none" stroke="#111" stroke-width="3.5"/>
+<circle cx="100" cy="214" r="5" fill="#8a5a44"/>
+<text x="100" y="200" text-anchor="middle" font-size="11" fill="#6b4a3a">nipple</text>
+<g stroke="#555" stroke-width="1" fill="none"><line x1="140" y1="150" x2="40" y2="52"/><line x1="300" y1="100" x2="318" y2="56"/><line x1="287" y1="262" x2="330" y2="262"/><line x1="200" y1="214" x2="150" y2="330"/></g>
+<g font-weight="700"><text x="8" y="40" fill="#d11f1f">Lateral edge of</text><text x="8" y="56" fill="#d11f1f">pectoralis major</text>
+<text x="322" y="40" fill="#222">Base of axilla</text>
+<text x="412" y="282" fill="#b38600" text-anchor="end">Lateral edge of</text><text x="412" y="298" fill="#b38600" text-anchor="end">latissimus dorsi</text>
+<text x="150" y="348" fill="#2457c5" text-anchor="middle">Line of 5th intercostal space</text>
+<text x="195" y="182" fill="#1c5a1c" text-anchor="middle" transform="rotate(-6 195 182)">Safe</text><text x="198" y="198" fill="#1c5a1c" text-anchor="middle" transform="rotate(-6 198 198)">triangle</text></g>
+<text x="12" y="372" font-size="10.5" fill="#666">Schematic, lateral chest, arm raised. Anterior at left. Not to scale.</text>
+</g></svg>

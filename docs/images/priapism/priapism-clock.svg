@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 430" role="img" aria-label="Penile shaft cross-section with clock positions: inject at 2 or 10 o'clock, avoid 12 o'clock neurovascular bundle and 6 o'clock urethra">
+<title>Penile shaft cross-section with clock positions</title>
+<desc>Cross-section of the penile shaft viewed from the base. Corpora cavernosa lie side by side dorsally, the corpus spongiosum with urethra lies ventrally at 6 o'clock, the dorsal neurovascular bundle lies at 12 o'clock. Safe lateral injection sites are at 2 and 10 o'clock.</desc>
+<g font-family="Helvetica,Arial,sans-serif" font-size="13" fill="#222">
+<rect width="400" height="430" fill="#fff"/>
+<ellipse cx="200" cy="200" rx="165" ry="150" fill="#f3d9c7" stroke="#b98a6b" stroke-width="3"/>
+<ellipse cx="200" cy="200" rx="148" ry="133" fill="none" stroke="#c9a98f" stroke-width="2" stroke-dasharray="1 0"/>
+<path d="M200 70 C130 70 70 120 70 195 C70 245 110 275 165 275 L235 275 C290 275 330 245 330 195 C330 120 270 70 200 70Z" fill="#f7efe8" stroke="#8c6b57" stroke-width="3"/>
+<text x="200" y="58" text-anchor="middle" font-size="11" fill="#6b5446">Buck fascia (deep fascia)</text>
+<circle cx="150" cy="185" r="62" fill="#e9b8a8" stroke="#7a4d3f" stroke-width="2.5"/>
+<circle cx="250" cy="185" r="62" fill="#e9b8a8" stroke="#7a4d3f" stroke-width="2.5"/>
+<g fill="#b52a2a"><circle cx="150" cy="188" r="7"/><circle cx="250" cy="188" r="7"/></g>
+<ellipse cx="200" cy="268" rx="40" ry="32" fill="#dca79a" stroke="#7a4d3f" stroke-width="2.5"/>
+<ellipse cx="200" cy="268" rx="12" ry="5" fill="#fff" stroke="#7a4d3f" stroke-width="2"/>
+<g><circle cx="200" cy="88" r="9" fill="#5b7fd1" stroke="#243b7a" stroke-width="1.5"/>
+<circle cx="177" cy="98" r="4.5" fill="#c23030"/><circle cx="223" cy="98" r="4.5" fill="#c23030"/>
+<circle cx="163" cy="105" r="4" fill="#e6b800" stroke="#8a6d00"/><circle cx="237" cy="105" r="4" fill="#e6b800" stroke="#8a6d00"/></g>
+<circle cx="200" cy="100" r="30" fill="none" stroke="#d11f1f" stroke-width="3.5" stroke-dasharray="7 5"/>
+<circle cx="200" cy="268" r="42" fill="none" stroke="#d11f1f" stroke-width="3.5" stroke-dasharray="7 5"/>
+<g stroke="#1f8a3a" stroke-width="4" fill="#1f8a3a" stroke-linecap="round">
+<line x1="377" y1="106" x2="343" y2="125"/><polygon points="341,126 355,113 360,128" stroke-width="1"/>
+<line x1="23" y1="106" x2="57" y2="125"/><polygon points="59,126 45,113 40,128" stroke-width="1"/></g>
+<g font-weight="700" font-size="15" text-anchor="middle">
+<text x="200" y="20" fill="#d11f1f">12</text><text x="200" y="352" fill="#d11f1f">6</text>
+<text x="394" y="96" fill="#1f8a3a" font-size="13" text-anchor="end">2 o'clock</text><text x="6" y="96" fill="#1f8a3a" font-size="13" text-anchor="start">10 o'clock</text>
+<text x="392" y="210" fill="#555" font-weight="400" text-anchor="end">3</text><text x="8" y="210" fill="#555" font-weight="400" text-anchor="start">9</text></g>
+<g font-size="11.5" fill="#222">
+<text x="118" y="224" text-anchor="middle">Corpus</text><text x="118" y="238" text-anchor="middle">cavernosum</text>
+<text x="282" y="224" text-anchor="middle">Corpus</text><text x="282" y="238" text-anchor="middle">cavernosum</text>
+<text x="200" y="316" text-anchor="middle">Corpus spongiosum + urethra</text>
+<text x="260" y="82" text-anchor="start" fill="#243b7a">Dorsal vein</text>
+<text x="260" y="97" text-anchor="start" fill="#7a1a1a">Dorsal arteries</text>
+<text x="260" y="112" text-anchor="start" fill="#8a6d00">Dorsal nerves</text>
+</g>
+<g font-size="13"><rect x="14" y="370" width="14" height="14" fill="#fff" stroke="#d11f1f" stroke-width="3" stroke-dasharray="3 2"/>
+<text x="36" y="382" fill="#d11f1f" font-weight="700">AVOID 12 (neurovascular bundle) and 6 (urethra)</text>
+<rect x="14" y="394" width="14" height="14" fill="#1f8a3a"/>
+<text x="36" y="406" fill="#1f8a3a" font-weight="700">Enter laterally at 2 or 10 o'clock</text>
+<text x="14" y="424" font-size="10.5" fill="#666">Schematic, cross-section viewed from the base. Not to scale.</text></g>
+</g></svg>

@@ -1,0 +1,20 @@
+{
+  "rotational-maneuver.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-08T19:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 2, 2026-12-08",
+    "notes": "Original SVG axial schematic of Rubin and Woods screw maneuvers; replaces rotational-maneuver.jpg (uncredited).",
+    "sha256": "1298319b0a512eab924704976ac7530d9de4bd704ee4182284b68d8b59031cf5"
+  },
+  "mcroberts-maneuver.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-08T19:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 2, 2026-12-08",
+    "notes": "Original SVG side view of McRoberts with suprapubic pressure; replaces an AI image whose embedded text said the maneuver opens the birth canal, contradicting the node.",
+    "sha256": "cb9165db265ce67b1088c27a9d8031a18ee753e1bd453803277836f3ff7e3517"
+  }
+}

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 330" role="img" aria-label="Ulnar gutter splint seen from the ulnar side: slab along the ulnar forearm and hand, wrist slightly extended, MCP joints flexed 70 to 90 degrees, extending to the tips of the ring and small fingers">
+<title>Ulnar gutter splint</title>
+<desc>Side view from the ulnar side. The slab starts at mid forearm, runs along the ulnar border of the forearm and hand, then bends at the metacarpophalangeal joints, which are flexed about 70 to 90 degrees, and continues along the 4th and 5th fingers to the fingertips. The wrist is slightly extended and the interphalangeal joints are kept nearly straight.</desc>
+<g font-family="Helvetica,Arial,sans-serif" font-size="12.5" fill="#222"><rect width="440" height="330" fill="#fff"/>
+<text x="12" y="22" font-weight="700" font-size="15">Ulnar gutter splint (ulnar-side view)</text>
+<path d="M20 120 H215 V160 H20Z" fill="#f1d3bd" stroke="#b98a6b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M215 120 L322 80 L340 112 L322 130 L215 160Z" fill="#f1d3bd" stroke="#b98a6b" stroke-width="2.5" stroke-linejoin="round"/>
+<g stroke-linecap="round"><line x1="326" y1="104" x2="388" y2="212" stroke="#b98a6b" stroke-width="26"/><line x1="326" y1="104" x2="388" y2="212" stroke="#f1d3bd" stroke-width="21"/>
+<line x1="314" y1="116" x2="376" y2="224" stroke="#b98a6b" stroke-width="26"/><line x1="314" y1="116" x2="376" y2="224" stroke="#f1d3bd" stroke-width="21"/></g>
+<path d="M120 168 H210 L296 140 L304 128 L362 234" fill="none" stroke="#3b82c4" stroke-opacity="0.75" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="326" y1="104" x2="395" y2="80" stroke="#555" stroke-dasharray="4 3"/>
+<path d="M383 84 A60 60 0 0 1 356 156" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<text x="436" y="162" text-anchor="end" font-size="11.5" fill="#c0392b" font-weight="700">MCP flexed</text><text x="436" y="176" text-anchor="end" font-size="11.5" fill="#c0392b" font-weight="700">80°</text>
+<text x="30" y="204" font-weight="700" fill="#1d4f86">Slab starts at mid forearm,</text>
+<text x="30" y="219" font-size="11" fill="#1d4f86">along the ulnar border</text>
+<text x="110" y="144" text-anchor="middle" font-size="11" fill="#7a4d3f">Forearm</text>
+<text x="262" y="122" text-anchor="middle" font-size="11" fill="#7a4d3f">Hand</text>
+<text x="215" y="82" text-anchor="middle" font-size="11" fill="#555">wrist extended 20°</text>
+<text x="410" y="262" text-anchor="end" font-weight="700" fill="#1d4f86">Slab ends at the tips</text><text x="410" y="277" text-anchor="end" font-weight="700" fill="#1d4f86">of the 4th and 5th digits</text>
+<text x="410" y="292" text-anchor="end" font-size="11" fill="#555">finger joints (IP) nearly straight</text>
+<text x="12" y="322" font-size="10.5" fill="#666">Schematic, ulnar side view; MCP target range 70-90°. Blue = padded slab. Not to scale.</text>
+</g></svg>

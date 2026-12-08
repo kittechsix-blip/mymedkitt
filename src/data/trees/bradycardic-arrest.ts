@@ -28,8 +28,8 @@ export const BRADYCARDIC_ARREST_NODES: DecisionNode[] = [
     title: 'Bradycardic Arrest: Recognition',
     body: '[Bradycardic Arrest Steps Summary](#/info/brady-steps-summary)\n\nBradycardic arrest: extreme bradycardia (<20 bpm) or asystole causing pulselessness.\n\n**Key steps:**\n• Confirm rhythm in **2 leads** — avoid misdiagnosing lead disconnect artifact as asystole\n• Check gain settings — low gain can mimic flat line\n• True asystole: no electrical activity in any lead\n• Extreme bradycardia: wide QRS escape rhythm, usually <20 bpm',
     images: [
-      { src: 'images/cardiac-arrest/asystole-ecg.png', alt: 'Asystole ECG strip', caption: 'Asystole — confirm in 2 leads' },
-      { src: 'images/cardiac-arrest/chb-ecg.png', alt: 'Complete heart block ECG', caption: 'Complete heart block with ventricular escape' },
+      { src: 'images/bradycardic-arrest/asystole-strip.svg', alt: 'Asystole rhythm strip: flat baseline with no P waves and no QRS complexes', caption: 'Asystole — confirm in 2 leads. Simulated strip. Original illustration (Kittech Six).' },
+      { src: 'images/bradycardic-arrest/complete-heart-block-strip.svg', alt: 'Complete heart block rhythm strip: regular P waves marching independently of a slow wide-complex ventricular escape rhythm', caption: 'Complete heart block with ventricular escape: P waves march through, unrelated to the slow wide QRS. Simulated strip. Original illustration (Kittech Six).' },
     ],
     citation: [1, 2, 3, 4],
     next: 'brady-confirm',

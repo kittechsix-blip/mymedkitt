@@ -1,0 +1,11 @@
+{
+  "vt-monomorphic-strip.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-08T19:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 2, 2026-12-08",
+    "notes": "Original SVG simulated strip of monomorphic VT (about 170/min); replaces an image that was an RBBB flowchart, not a VT strip.",
+    "sha256": "dc55169f097bb7edd168faf689a5223fba0ecbe47ff931e7d05568408ef41ab3"
+  }
+}

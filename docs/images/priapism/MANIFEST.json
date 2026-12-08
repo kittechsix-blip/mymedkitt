@@ -1,0 +1,20 @@
+{
+  "priapism-clock.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-08T19:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 2, 2026-12-08",
+    "notes": "Original SVG penile cross-section with clock positions; replaces cross-section.png and do-not-inject.jpg (uncredited, copyright unknown).",
+    "sha256": "9c71034f9b3277acdb8513b99195b600ca090aa935bcb20a62818c83cc3f6cdb"
+  },
+  "penile-block.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-08T19:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 2, 2026-12-08",
+    "notes": "Original SVG dorsal penile nerve block (sites at about 10 and 2 o'clock); replaces a low-resolution AI image with an unverified Corl / Johns Hopkins credit.",
+    "sha256": "68703b3486a4b4283b29637eb71d02143ab6ca5898668e84469f8a246b437320"
+  }
+}

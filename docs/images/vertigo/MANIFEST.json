@@ -1,0 +1,66 @@
+{
+  "nystagmus-patterns.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-08T19:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 2, 2026-12-08",
+    "notes": "Original SVG peripheral vs central nystagmus; replaces a CC0-credited PNG that did not match the caption.",
+    "sha256": "4ed703c2865ef8705607b8c2d2d51c0074bdd0729b6fe480810409e314974fb7"
+  },
+  "ampulla-cupula.svg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Ampulla_of_SemicircularCanal.svg",
+    "license_tag": "CC BY-SA 3.0",
+    "author": "Thomas Haslwanter",
+    "license_evidence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "retrieval_timestamp": "2026-12-08T19:00:00Z",
+    "andy_approval_commit": "Credit verified in image audit batch 2, 2026-12-08",
+    "sha256": "ff6743c93c0832f98ce73216f36f5ae670ca12712d13d2101ecb7b129e379e3b"
+  },
+  "canalolithiasis-english.png": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Vertigo.png",
+    "license_tag": "CC BY-SA 4.0",
+    "author": "BruceBlaus",
+    "license_evidence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "retrieval_timestamp": "2026-12-08T19:00:00Z",
+    "andy_approval_commit": "Credit verified in image audit batch 2, 2026-12-08",
+    "sha256": "d86e536b63c4e03a2c1d936f22b3dcdd8389b8bc8cd1fedd550e303bfe30a5cc"
+  },
+  "epley-maneuver-steps.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Epley_maneuver.jpg",
+    "license_tag": "CC BY-SA 4.0",
+    "author": "Ruhrgur",
+    "license_evidence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "retrieval_timestamp": "2026-12-08T19:00:00Z",
+    "andy_approval_commit": "Credit verified in image audit batch 2, 2026-12-08",
+    "sha256": "51d8fd24f1e214b3b7ef4a91ff67f97cc9bdc432ce49142cedfdfa98e812c09f"
+  },
+  "lampert-maneuver.svg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Lampert_Maneuver_hariadhi.svg",
+    "license_tag": "CC BY-SA 4.0",
+    "author": "Hariadhi",
+    "license_evidence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "retrieval_timestamp": "2026-12-08T19:00:00Z",
+    "andy_approval_commit": "Credit verified in image audit batch 2, 2026-12-08",
+    "sha256": "b4a27f00c8911a0dbb5c832da49985349b9566463068d28c7fe5428f15f5737b"
+  },
+  "semont-maneuver.svg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Semont_maneuver_hariadhi.svg",
+    "license_tag": "CC BY-SA 4.0",
+    "author": "Hariadhi",
+    "license_evidence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "retrieval_timestamp": "2026-12-08T19:00:00Z",
+    "andy_approval_commit": "Credit verified in image audit batch 2, 2026-12-08",
+    "sha256": "be6e4bb849af67becbde62eea8939aab69ac62e55a2d0ff801b24e2287737f6c"
+  },
+  "semicircular-canals.svg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Anatomy_of_the_Human_Ear.svg",
+    "license_tag": "CC BY 2.5",
+    "author": "Lars Chittka; Axel Brockmann",
+    "license_evidence_url": "https://creativecommons.org/licenses/by/2.5/",
+    "retrieval_timestamp": "2026-12-08T19:00:00Z",
+    "andy_approval_commit": "Credit verified in image audit batch 2, 2026-12-08",
+    "sha256": "316e4ead62d6566f68bc727f83508bd18ec21d4f0584c09d0e83e4e6df8bf03c",
+    "notes": "Local file differs in bytes from the Commons original (no hash match); credit and license verified against the Commons file page."
+  }
+}

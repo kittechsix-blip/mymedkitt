@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 400" role="img" aria-label="Sugar-tong forearm splint, lateral view with the elbow at 90 degrees: a thin dorsal band along the top of the forearm, a U-turn around the olecranon, and a thin volar band along the bottom of the forearm ending at the palmar crease">
+<title>Sugar-tong forearm splint (lateral view)</title>
+<desc>Lateral view of the forearm with the elbow flexed 90 degrees. One slab starts on the dorsal side at the dashed MCP (knuckle) line, runs as a thin band along the top (dorsal) edge of the forearm, makes a U-turn around the olecranon at the elbow, and returns as a thin band along the bottom (volar) edge, ending at the distal palmar crease so the palm stays free. An end-on inset shows the slab covering the dorsal and volar sides of the forearm.</desc>
+<g font-family="Helvetica,Arial,sans-serif" font-size="13" fill="#222"><rect width="440" height="400" fill="#fff"/>
+<text x="12" y="24" font-weight="700" font-size="16">Sugar-tong splint (lateral view, elbow 90°)</text>
+<path d="M105 112 H300 V160 H105 A24 24 0 0 1 105 112Z" fill="#f1d3bd" stroke="#b98a6b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M300 116 H392 Q406 116 406 130 V142 Q406 156 392 156 H300Z" fill="#f1d3bd" stroke="#b98a6b" stroke-width="2.5"/>
+<line x1="362" y1="104" x2="362" y2="166" stroke="#8a5a3c" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="336" y1="156" x2="336" y2="168" stroke="#8a5a3c" stroke-width="1.5" stroke-dasharray="4 3"/>
+<path d="M362 107 H105 A31 31 0 0 0 105 165 H336" fill="none" stroke="#3b82c4" stroke-opacity="0.85" stroke-width="8" stroke-linecap="butt"/>
+<text x="230" y="92" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4f86">Dorsal band (top edge)</text>
+<text x="190" y="190" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4f86">Volar band (bottom edge)</text>
+<text x="362" y="84" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4f86">Knuckles (MCP):</text><text x="362" y="97" text-anchor="middle" font-size="11" fill="#1d4f86">dorsal band ends</text>
+<text x="436" y="196" text-anchor="end" font-size="11.5" font-weight="700" fill="#1d4f86">Distal palmar crease:</text><text x="436" y="209" text-anchor="end" font-size="11" fill="#1d4f86">volar band ends</text>
+<text x="12" y="222" font-size="11.5" font-weight="700" fill="#1d4f86">U-turn around the olecranon</text>
+<line x1="40" y1="210" x2="74" y2="150" stroke="#1d4f86" stroke-width="1.5"/>
+<g transform="translate(14,254)"><text x="0" y="14" font-weight="700">Forearm, end-on view</text>
+<ellipse cx="110" cy="66" rx="42" ry="28" fill="#f1d3bd" stroke="#b98a6b" stroke-width="2.5"/>
+<path d="M68 52 Q110 26 152 52" fill="none" stroke="#3b82c4" stroke-opacity="0.8" stroke-width="10"/>
+<path d="M68 80 Q110 106 152 80" fill="none" stroke="#3b82c4" stroke-opacity="0.8" stroke-width="10"/>
+<text x="110" y="28" text-anchor="middle" font-size="11" fill="#1d4f86">dorsal slab</text>
+<text x="110" y="116" text-anchor="middle" font-size="11" fill="#1d4f86">volar slab</text>
+<text x="110" y="70" text-anchor="middle" font-size="11" fill="#7a4d3f">radius, ulna</text></g>
+<text x="230" y="294" font-size="12">One continuous slab: dorsal hand</text><text x="230" y="310" font-size="12">(knuckles), around the elbow, then</text><text x="230" y="326" font-size="12">volar to the palmar crease.</text>
+<text x="12" y="392" font-size="10.5" fill="#666">Schematic lateral view, elbow flexed 90°. Not to scale.</text>
+</g></svg>

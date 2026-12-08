@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" role="img" aria-label="McRoberts maneuver with suprapubic pressure, side view: assistants hyperflex both hips, the symphysis rotates toward the head and the sacrum straightens, and a fist just above the pubic bone presses angled to one side">
+<title>McRoberts maneuver and suprapubic pressure (side view)</title>
+<desc>Side view of a mother lying on her back, head at the left. Assistants on both sides push the hyperflexed thighs toward the abdomen. This rotates the symphysis pubis toward the head and straightens the sacrum; it does not change pelvic dimensions. A fist just above the pubic bone presses downward, angled to one side, to move the fetal anterior shoulder toward the oblique diameter.</desc>
+<defs><marker id="mb" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" refX="10" refY="6.5" orient="auto"><path d="M0 0 L13 6.5 L0 13Z" fill="#1f5fbf"/></marker><marker id="mr" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" refX="10" refY="6.5" orient="auto"><path d="M0 0 L13 6.5 L0 13Z" fill="#c0392b"/></marker></defs>
+<g font-family="Helvetica,Arial,sans-serif" font-size="13" fill="#222"><rect width="480" height="340" fill="#fff"/>
+<text x="12" y="24" font-weight="700" font-size="16">McRoberts + suprapubic pressure (side view)</text>
+<line x1="10" y1="262" x2="470" y2="262" stroke="#999" stroke-width="3"/>
+<circle cx="46" cy="236" r="22" fill="#f1d3bd" stroke="#b98a6b" stroke-width="2.5"/>
+<path d="M70 226 H270 Q300 226 300 242 V254 H70 Q68 254 68 244Z" fill="#f1d3bd" stroke="#b98a6b" stroke-width="2.5" stroke-linejoin="round"/>
+<ellipse cx="296" cy="222" rx="34" ry="40" fill="#f6e3d5" stroke="#8c6b57" stroke-width="2.5" stroke-dasharray="6 4"/>
+<path d="M262 206 Q268 244 300 256" fill="none" stroke="#8c7a55" stroke-width="7" stroke-linecap="round"/>
+<rect x="318" y="184" width="14" height="22" rx="5" fill="#d9c9a0" stroke="#8c7a55" stroke-width="2"/>
+<path d="M300 210 L238 134" stroke="#b98a6b" stroke-width="22" stroke-linecap="round"/><path d="M300 210 L238 134" stroke="#f1d3bd" stroke-width="17" stroke-linecap="round"/>
+<path d="M238 134 L318 96" stroke="#b98a6b" stroke-width="18" stroke-linecap="round"/><path d="M238 134 L318 96" stroke="#f1d3bd" stroke-width="13" stroke-linecap="round"/>
+<circle cx="238" cy="134" r="12" fill="#f6e3d5" stroke="#b98a6b" stroke-width="2"/>
+<circle cx="232" cy="164" r="11" fill="#e9b8a8" stroke="#7a4d3f" stroke-width="2" opacity="0.6"/><circle cx="222" cy="150" r="11" fill="#e9b8a8" stroke="#7a4d3f" stroke-width="2"/>
+<line x1="180" y1="178" x2="214" y2="154" stroke="#1f5fbf" stroke-width="4.5" stroke-linecap="round" marker-end="url(#mb)"/>
+<text x="20" y="150" font-weight="700" fill="#1f5fbf">Assistants push</text><text x="20" y="166" font-weight="700" fill="#1f5fbf">both thighs onto</text><text x="20" y="182" font-weight="700" fill="#1f5fbf">the abdomen</text>
+<path d="M372 214 Q376 190 342 182" fill="none" stroke="#c0392b" stroke-width="4.5" stroke-linecap="round" marker-end="url(#mr)"/>
+<text x="474" text-anchor="end" y="232" font-size="12" font-weight="700" fill="#c0392b">Symphysis rotates</text><text x="474" text-anchor="end" y="246" font-size="12" font-weight="700" fill="#c0392b">toward the head;</text><text x="474" text-anchor="end" y="260" font-size="12" font-weight="700" fill="#c0392b">sacrum straightens</text>
+<rect x="304" y="134" width="36" height="28" rx="10" fill="#e9b8a8" stroke="#7a4d3f" stroke-width="2.5" transform="rotate(-18 322 148)"/>
+<line x1="326" y1="164" x2="324" y2="181" stroke="#1f5fbf" stroke-width="4.5" stroke-linecap="round" marker-end="url(#mb)"/>
+<line x1="404" y1="92" x2="344" y2="136" stroke="#1f5fbf" stroke-width="1.2"/>
+<text x="470" y="52" text-anchor="end" font-weight="700" fill="#1f5fbf">Fist just above the pubic bone,</text><text x="470" y="68" text-anchor="end" font-weight="700" fill="#1f5fbf">pressing angled to one side</text><text x="470" y="84" text-anchor="end" font-size="11.5" fill="#1f5fbf">(suprapubic pressure)</text>
+<text x="298" y="296" text-anchor="middle" font-size="12" fill="#555">Pelvic dimensions do not change; the angle of the pelvis does.</text>
+<text x="12" y="330" font-size="10.5" fill="#666">Schematic side view, head at left. Not to scale.</text>
+</g></svg>

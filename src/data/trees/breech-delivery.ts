@@ -49,12 +49,12 @@ export const BREECH_DELIVERY_NODES: DecisionNode[] = [
       {
         src: 'images/breech-delivery/hirst-1898-fig136-breech-head.jpg',
         alt: 'Diagram of a breech presentation with the fetal head at the uterine fundus',
-        caption: 'Breech presentation: fetal head lies at the uterine fundus (opposite of cephalic). Hirst Obstetrics, 1898 — Public Domain.',
+        caption: 'Breech presentation: fetal head lies at the uterine fundus (opposite of cephalic). Barton Cooke Hirst, A Text-Book of Obstetrics (1898), Fig. 136, Wikimedia Commons. Public domain.',
       },
       {
         src: 'images/breech-delivery/smellie-1792-breech-presentation.jpg',
-        alt: 'Historical illustration of breech presentation showing fetal buttocks and feet at the cervical os',
-        caption: 'Breech presentation — fetal buttocks and feet at the cervix. Smellie, A Sett of Anatomical Tables, 1792 — Public Domain.',
+        alt: 'Historical engraving of a frank breech presentation: fetal buttocks at the pelvic outlet with hips flexed and legs extended along the trunk',
+        caption: 'Frank breech: buttocks presenting at the pelvic outlet, hips flexed with the legs extended up along the trunk. William Smellie, A Set of Anatomical Tables, with Explanations (Edinburgh, about 1792 edition; first published 1754), Plate 14, Wikimedia Commons. Public domain.',
       },
     ],
   },
@@ -111,7 +111,7 @@ export const BREECH_DELIVERY_NODES: DecisionNode[] = [
       {
         src: 'images/breech-delivery/hirst-1898-fig557-combined-version-by-breech.jpg',
         alt: 'Historical illustration of internal podalic version where the fetus is rotated by pulling on the feet',
-        caption: 'Combined version by the breech (internal podalic version) — historically performed for transverse lie. OUTSIDE modern ED scope; shown for education. Hirst, 1898 — PD.',
+        caption: 'Combined version by the breech (internal podalic version) — historically performed for transverse lie. OUTSIDE modern ED scope; shown for education. Hirst (1898), Fig. 557, Wikimedia Commons. Public domain.',
       },
     ],
   },
@@ -144,17 +144,17 @@ export const BREECH_DELIVERY_NODES: DecisionNode[] = [
       {
         src: 'images/breech-delivery/hirst-1898-fig237-breech-anterior-posterior-positions.jpg',
         alt: 'Classification of breech presentations showing anterior and posterior positions',
-        caption: 'Breech presentation classification — anterior and posterior positions. Hirst Obstetrics, 1898 — Public Domain.',
+        caption: 'Breech presentations on anatomical models: anterior position (left) and posterior position (right). Hirst (1898), Fig. 237, Wikimedia Commons. Public domain.',
       },
       {
         src: 'images/breech-delivery/hirst-1898-fig234-breech-right-sacroposterior.jpg',
         alt: 'Breech presentation in the right sacroposterior position',
-        caption: 'Right sacroposterior breech. Fetal sacrum faces maternal right-posterior — suboptimal; rotate anteriorly before delivery. Hirst, 1898 — PD.',
+        caption: 'Right sacroposterior breech. Fetal sacrum faces maternal right-posterior — suboptimal; rotate anteriorly before delivery. Hirst (1898), Fig. 234, Wikimedia Commons. Public domain.',
       },
       {
         src: 'images/breech-delivery/hirst-1898-fig235-breech-left-sacroanterior.jpg',
         alt: 'Breech presentation in the left sacroanterior position',
-        caption: 'Left sacroanterior breech — favorable orientation (sacrum forward). Hirst Obstetrics, 1898 — Public Domain.',
+        caption: 'Left sacroanterior breech — favorable orientation (sacrum forward). Hirst (1898), Fig. 235, Wikimedia Commons. Public domain.',
       },
     ],
   },
@@ -195,7 +195,7 @@ export const BREECH_DELIVERY_NODES: DecisionNode[] = [
       {
         src: 'images/breech-delivery/hirst-1898-fig228-schatz-cephalic-version.jpg',
         alt: 'Illustration of external cephalic version demonstrating manual rotation of the fetus from breech to cephalic presentation',
-        caption: 'External cephalic version (Schatz method): offered by OB before term at 36–37 weeks. NOT an ED procedure. Hirst, 1898 — PD.',
+        caption: 'External cephalic version (Schatz method): offered by OB before term at 36–37 weeks. NOT an ED procedure. Hirst (1898), Fig. 228, Wikimedia Commons. Public domain.',
       },
     ],
   },
@@ -291,12 +291,12 @@ export const BREECH_DELIVERY_NODES: DecisionNode[] = [
       {
         src: 'images/breech-delivery/hirst-1898-fig238-descent-of-breech.jpg',
         alt: 'Descent of the fetal breech through the maternal pelvic canal',
-        caption: 'Spontaneous descent of the breech through the pelvic canal. Hirst Obstetrics, 1898 — Public Domain.',
+        caption: 'Spontaneous descent of the breech through the pelvic canal (same models as Fig. 237). Hirst (1898), Fig. 238, Wikimedia Commons. Public domain.',
       },
       {
         src: 'images/breech-delivery/hirst-1898-fig241-breech-rotation-of-hips.jpg',
         alt: 'Mechanism of labor showing internal rotation of the fetal hips during breech delivery',
-        caption: 'Internal rotation of the fetal hips during breech descent — the bitrochanteric diameter rotates to the anteroposterior plane. Hirst, 1898 — PD.',
+        caption: 'Rotation of the fetal hips during breech descent. Hirst (1898), Fig. 241, Wikimedia Commons. Public domain.',
       },
     ],
   },
@@ -311,13 +311,6 @@ export const BREECH_DELIVERY_NODES: DecisionNode[] = [
     next: 'breech-extended-legs',
     summary: 'Keep back anterior (sacrum to mom\'s symphysis). Grip fetal iliac crests with thumbs on sacrum — NEVER abdomen.',
     safetyLevel: 'warning',
-    images: [
-      {
-        src: 'images/breech-delivery/hirst-1898-fig565-method-of-seizing-breech.jpg',
-        alt: 'Illustration showing the proper grip of the fetal pelvis with thumbs on the sacrum and fingers around the iliac crests',
-        caption: 'Method of seizing the breech: thumbs on sacrum, fingers wrapping the iliac crests. Never grip the abdomen. Hirst, 1898 — PD.',
-      },
-    ],
   },
 
   {
@@ -402,7 +395,7 @@ export const BREECH_DELIVERY_NODES: DecisionNode[] = [
       {
         src: 'images/breech-delivery/hirst-1898-fig541-manual-extraction-of-breech.jpg',
         alt: 'Illustration of manual extraction of the fetal breech showing operator grip and body rotation',
-        caption: 'Manual extraction of the breech — operator rotates body to deliver each shoulder/arm. Same grip and rotation principle as modern Løvset. Hirst, 1898 — PD.',
+        caption: 'Historical illustration of manual extraction of the breech. Hirst (1898), Fig. 541, Wikimedia Commons. Public domain. Context only; follow the steps in this consult for current technique.',
       },
     ],
   },
@@ -421,13 +414,6 @@ export const BREECH_DELIVERY_NODES: DecisionNode[] = [
     next: 'breech-burns-marshall-option',
     summary: 'MSV: Body straddles arm, middle finger in mouth on MAXILLA (not mandible), other hand on shoulders. Downward traction → elevate.',
     safetyLevel: 'critical',
-    images: [
-      {
-        src: 'images/breech-delivery/hirst-1898-fig542-forceps-on-breech.jpg',
-        alt: 'Illustration of forceps applied to the aftercoming fetal head during breech delivery, similar to Piper forceps technique',
-        caption: 'Forceps on the aftercoming head (Piper-style application) — alternative to MSV when manual head flexion fails. Hirst, 1898 — PD.',
-      },
-    ],
   },
 
   {

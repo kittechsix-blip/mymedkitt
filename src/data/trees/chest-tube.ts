@@ -363,14 +363,14 @@ export const CHEST_TUBE_NODES: DecisionNode[] = [
     citation: [9, 10, 21, 22],
     images: [
       {
-        src: 'images/chest-tube/triangle-of-safety.png',
-        alt: 'Triangle of safety anatomy showing borders: pectoralis major anteriorly, latissimus dorsi posteriorly, 5th intercostal space inferiorly, axilla superiorly',
-        caption: 'Triangle of safety: bordered by pectoralis major, latissimus dorsi, 5th ICS, and axilla.',
+        src: 'images/chest-tube/triangle-of-safety.svg',
+        alt: 'Triangle of safety on the lateral chest wall: lateral edge of pectoralis major anteriorly, lateral edge of latissimus dorsi posteriorly, line of the 5th intercostal space inferiorly, base of the axilla superiorly',
+        caption: 'Triangle of safety (lateral chest, arm raised): pectoralis major anteriorly, latissimus dorsi posteriorly, 5th ICS (nipple level) inferiorly, axilla superiorly. Ribs slope down toward the front. Original illustration (Kittech Six).',
       },
       {
-        src: 'images/chest-tube/needle-over-rib.png',
-        alt: 'Cross-sectional anatomy at the rib showing needle insertion trajectory over superior rib edge with neurovascular bundle at inferior edge',
-        caption: 'Insert over the superior rib edge. Neurovascular bundle runs along the inferior edge.',
+        src: 'images/chest-tube/rib-neurovascular-bundle.svg',
+        alt: 'Cross-section of the chest wall with skin on the left and pleura on the right: vein, artery and nerve under the inferior edge of the upper rib, and a needle entering just over the top of the lower rib',
+        caption: 'Chest wall cross-section: insert over the superior edge of the lower rib. The vein, artery and nerve run in the costal groove under the inferior edge of the rib above. Original illustration (Kittech Six).',
       },
     ],
     next: 'ctube-tube-size',
@@ -544,13 +544,6 @@ export const CHEST_TUBE_NODES: DecisionNode[] = [
     title: 'Confirm Placement & Check for Kinking',
     body: 'CHECK PLEURAL ENTRY\n\u2022 Re-insert finger alongside tube to confirm the tube is in the pleural space\n\nMAC SPIN TEST FOR KINKING\nGrasp the external portion of the tube and rotate clockwise 180\u00b0, then release [19]:\n\u2022 If the tube spins back to its previous position \u2192 the tube is kinked (reposition)\n\u2022 If it stays in the new position \u2192 the tube is NOT kinked (proceed)\n\nINITIAL SIGNS OF FUNCTION\n\u2022 Respiratory swing (tidaling) in the tubing\n\u2022 Fogging of the tube with respiration\n\u2022 Air or fluid drainage',
     citation: [19],
-    images: [
-      {
-        src: 'images/chest-tube/proper-placement-cxr.png',
-        alt: 'Side-by-side chest radiographs showing properly placed chest tube with tube tip, chest drain path, and lung edge annotated',
-        caption: 'Properly placed chest tube: tube tip directed apically, all drainage holes within the pleural space, lung edge visible.',
-      },
-    ],
     next: 'ctube-secure',
   
     summary: 'Confirm Placement & Check for Kinking — review key clinical information before proceeding',
@@ -636,9 +629,9 @@ export const CHEST_TUBE_NODES: DecisionNode[] = [
     citation: [22],
     images: [
       {
-        src: 'images/chest-tube/three-bottle-system.png',
-        alt: 'Three-bottle chest drainage system showing collection bottle, water seal bottle (2 cm depth), and suction regulation bottle (20 cm depth) with directional flow from chest drainage to wall suction',
-        caption: '3-bottle drainage system: collection \u2192 water seal (2 cm) \u2192 suction control (20 cm).',
+        src: 'images/chest-tube/three-bottle-system.svg',
+        alt: 'Three-bottle chest drainage system: collection bottle, water seal bottle (2 cm underwater tube) and suction control bottle (20 cm) with flow from the patient to wall suction',
+        caption: '3-bottle drainage system: collection → water seal (2 cm) → suction control (20 cm). Original illustration (Kittech Six).',
       },
     ],
     next: 'ctube-suction',

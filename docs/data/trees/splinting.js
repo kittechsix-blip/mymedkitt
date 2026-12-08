@@ -23,11 +23,6 @@ export const SPLINTING_NODES = [
         body: '[General Splinting Principles](#/info/splint-principles) — materials, padding, technique, neurovascular checks.\n[Quick Reference Table](#/info/splint-summary) — all fractures → splint types at a glance.\n\n**Select a body region:**',
         images: [
             {
-                src: 'images/splinting/proper-application.png',
-                alt: 'Illustration showing proper splint application technique with plaster dipped in lukewarm water, smoothed in layers, and molded with flat palms to avoid pressure points',
-                caption: 'General splinting technique: Dip plaster in lukewarm water, smooth layers, mold with flat palms (not fingers).',
-            },
-            {
                 src: 'images/splinting/splint-position.png',
                 alt: 'Reference diagram showing joints in position of function for splint immobilization including wrist extension, MCP flexion, and ankle neutral',
                 caption: 'Position of function: Maintain joint positioning unless otherwise specified by fracture type.',
@@ -115,11 +110,6 @@ export const SPLINTING_NODES = [
                 alt: 'Illustration showing coaptation splint applied in U-shape from axilla around the elbow to the deltoid, secured with elastic bandage and arm sling',
                 caption: 'Coaptation splint: U-shape from axilla around elbow to deltoid. Arm in sling at 90°.',
             },
-            {
-                src: 'images/splinting/functional-brace.png',
-                alt: 'Photograph of a humeral functional brace for midshaft fractures, showing the prefabricated clamshell design that allows elbow and shoulder motion',
-                caption: 'Functional brace: Transition at 1–2 weeks. 98% union rate (Sarmiento 2000).',
-            },
         ],
         next: 'splint-humerus',
         summary: 'U-shape from axilla around elbow to deltoid — transition to functional brace at 1-2wk (98% union rate); check radial nerve',
@@ -189,9 +179,9 @@ export const SPLINTING_NODES = [
         citation: [1, 2, 3, 4, 5],
         images: [
             {
-                src: 'images/splinting/sugar-tong.png',
-                alt: 'Illustration showing single sugar tong splint extending from dorsal hand around the flexed elbow to the palmar crease, with elbow at 90 degrees',
-                caption: 'Sugar tong: Dorsal hand → around elbow → palmar crease. A+P alternative: two separate slabs, no elbow wrap.',
+                src: 'images/splinting/sugar-tong.svg',
+                alt: 'Sugar-tong splint, lateral view with the elbow at 90 degrees: one slab from the dorsal knuckles along the dorsal forearm, around the olecranon, and back along the volar forearm to the distal palmar crease',
+                caption: 'Sugar tong (lateral view, elbow 90°): one slab from the dorsal hand (knuckles) along the dorsal forearm, around the olecranon, and back along the volar forearm to the palmar crease. A+P alternative: two separate slabs, no elbow wrap. Original illustration (Kittech Six).',
             },
         ],
         next: 'splint-forearm',
@@ -291,9 +281,9 @@ export const SPLINTING_NODES = [
         citation: [3, 5, 6],
         images: [
             {
-                src: 'images/splinting/ulnar-gutter.png',
-                alt: 'Illustration showing ulnar gutter splint extending from mid-forearm along the ulnar border to the 4th and 5th fingertips with MCP joints flexed at 70 to 90 degrees',
-                caption: 'Ulnar gutter: MCP at 70–90° flexion (critical). Ulnar forearm slab to 4th/5th fingertips.',
+                src: 'images/splinting/ulnar-gutter.svg',
+                alt: 'Ulnar gutter splint, ulnar-side view: slab from mid-forearm along the ulnar border to the tips of the 4th and 5th digits, wrist slightly extended, MCP joints flexed 70 to 90 degrees',
+                caption: 'Ulnar gutter: MCP at 70–90° flexion (critical; drawn at 80°), wrist about 20° extension. Ulnar forearm slab to 4th/5th fingertips. Original illustration (Kittech Six).',
             },
         ],
         next: 'splint-wrist-hand',

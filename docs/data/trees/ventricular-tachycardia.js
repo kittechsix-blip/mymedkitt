@@ -20,7 +20,7 @@ export const VENTRICULAR_TACHYCARDIA_NODES = [
         module: 1,
         title: 'Ventricular Tachycardia',
         body: '[VT Management Steps Summary](#/info/vt-steps-summary)\n\n**VT confirmed:** wide complex tachycardia, rate usually 150–250 bpm.\n\n**Key Features:**\n• QRS duration >120 ms\n• AV dissociation (if present, highly specific for VT)\n• Concordance across precordial leads\n• Fusion/capture beats\n\n**⚠️ Check pulse immediately** — pulseless VT and VT with pulse have fundamentally different management protocols.',
-        images: [{ src: 'images/cardiac-arrest/mvt-ecg.png', alt: 'Monomorphic ventricular tachycardia ECG', caption: 'Monomorphic VT — regular wide complex tachycardia' }],
+        images: [{ src: 'images/ventricular-tachycardia/vt-monomorphic-strip.svg', alt: 'Monomorphic ventricular tachycardia rhythm strip: regular wide-complex tachycardia at about 170 per minute with uniform QRS complexes', caption: 'Monomorphic VT — regular wide complex tachycardia. Simulated strip. Original illustration (Kittech Six).' }],
         citation: [1, 3, 6],
         next: 'vt-pulse',
         summary: 'Wide complex tachycardia >120ms, rate 150-250 bpm — check pulse immediately to determine protocol',
