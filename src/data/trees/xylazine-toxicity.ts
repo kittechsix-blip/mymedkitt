@@ -205,7 +205,7 @@ export const XYLAZINE_TOXICITY_NODES: DecisionNode[] = [
     type: 'info',
     module: 3,
     title: 'Naloxone Administration',
-    body: '**STILL GIVE NALOXONE** — 95% of xylazine ODs involve fentanyl [1][2]\n\n**Naloxone Dosing Reference**\n\n**Critical difference from pure opioid OD:**\n> Titrate to **adequate respiratory rate**, NOT wakefulness\n\n**EMCrit warning [1]:**\n> "Avoid excessive naloxone dosing. High naloxone could provoke opioid withdrawal in a patient who remains sedated by alpha-2 agonists, leading to emesis with aspiration."\n\n**Dosing:**\n| Route | Dose | Repeat |\n|-------|------|--------|\n| IV | 0.4-2 mg | q2-3 min PRN |\n| IM | 0.4-2 mg | q2-3 min PRN |\n| IN | 4 mg (one spray each nostril) | q2-3 min PRN |\n\n**Goal:** RR >12, SpO₂ >92% — NOT full arousal',
+    body: '**STILL GIVE NALOXONE** — 95% of xylazine ODs involve fentanyl [1][2]\n\n**Naloxone Dosing Reference**\n\n**Critical difference from pure opioid OD:**\n> Titrate to **adequate respiratory rate**, NOT wakefulness\n\n**EMCrit warning [1]:**\n> "Avoid excessive naloxone dosing. High naloxone could provoke opioid withdrawal in a patient who remains sedated by alpha-2 agonists, leading to emesis with aspiration."\n\n**Dosing:**\n| Route | Dose | Repeat |\n|-------|------|--------|\n| IV | 0.4-2 mg | q2-3 min PRN |\n| IM | 0.4-2 mg | q2-3 min PRN |\n| IN | 4 mg (one spray in one nostril) | q2-3 min PRN, new device, alternate nostrils |\n\n**Goal:** RR >12, SpO₂ >92% — NOT full arousal',
     citation: [1, 2],
     treatment: {
       firstLine: {
