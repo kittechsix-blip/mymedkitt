@@ -442,7 +442,7 @@ export const COAG_CASCADE_CITATIONS: Citation[] = [
   { num: 9, text: 'Frith D, Goslings JC, Gaarder C, et al. Definition and drivers of acute traumatic coagulopathy: clinical and experimental investigations. J Thromb Haemost. 2010;8(9):1919-1925.' },
   { num: 10, text: 'Spahn DR, Bouillon B, Cerny V, et al. The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition. Crit Care. 2023;27(1):80.' },
   { num: 11, text: 'James PD, Connell NT, Ameer B, et al. ASH ISTH NHF WFH 2021 guidelines on the diagnosis of von Willebrand disease. Blood Adv. 2021;5(1):280-300.' },
-  { num: 12, text: 'Cuker A, Burnett A, Triller D, et al. Anticoagulation Forum / ASH 2018 guidance on management of bleeding in patients on oral anticoagulants. (2024 update incorporating ANNEXA-I and recent reversal data.)' },
+  { num: 12, text: 'Tomaselli GF, Mahaffey KW, Cuker A, et al. 2020 ACC Expert Consensus Decision Pathway on Management of Bleeding in Patients on Oral Anticoagulants. J Am Coll Cardiol. 2020;76(5):594-622. https://pubmed.ncbi.nlm.nih.gov/32660906/' },
   { num: 13, text: 'Connors JM. Thrombophilia testing and venous thrombosis. Blood. 2017;130(15):1696-1706. (Aligns with current ISTH guidance.)' },
   { num: 14, text: 'Connolly SJ, Sharma M, Cohen AT, et al. Andexanet for factor Xa inhibitor-associated acute intracranial hemorrhage (ANNEXA-I). N Engl J Med. 2024;390(19):1745-1755.' },
   { num: 15, text: 'Pollack CV, Reilly PA, van Ryn J, et al. Idarucizumab for dabigatran reversal — final results of RE-VERSE AD. N Engl J Med. 2017;377(5):431-441.' },
