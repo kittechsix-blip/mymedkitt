@@ -344,6 +344,6 @@ export const PEDS_DKA_CITATIONS: Citation[] = [
   { num: 3, text: 'EB Medicine. Pediatric Diabetic Ketoacidosis: Evidence-Based Management in the Emergency Department. Pediatric Emergency Medicine Practice. Current edition. https://www.ebmedicine.net/topics/endocrine/pediatric-dka' },
   { num: 4, text: 'Muir AB, Quisling RG, Yang MC, Rosenbloom AL. Cerebral edema in childhood diabetic ketoacidosis: natural history, radiographic findings, and early identification. Diabetes Care. 2004;27(7):1541-1546. doi:10.2337/diacare.27.7.1541' },
   { num: 5, text: 'Glaser N, Barnett P, McCaslin I, et al. Risk factors for cerebral edema in children with diabetic ketoacidosis. NEJM. 2001;344(4):264-269. doi:10.1056/NEJM200101253440404' },
-  { num: 6, text: 'Rewers A, Kuppermann N, Stoner MJ, et al. Subcutaneous Insulin Protocol for Mild Pediatric DKA in the ED (SQuID II). N Engl J Med Evidence / Pediatrics. 2023 (acknowledged in ISPAD 2022 as emerging pathway).' },
+  { num: 6, text: 'Griffey RT, et al. The SQuID protocol (subcutaneous insulin in diabetic ketoacidosis): Impacts on ED operational metrics. Acad Emerg Med. 2023. (Adult study. No pediatric SQuID trial was found; it does not establish pediatric ED discharge.)' },
   { num: 7, text: 'Wolfsdorf JI, Allgrove J, Craig ME, et al. A position statement of the International Society for Pediatric and Adolescent Diabetes. Pediatr Diabetes 2014;15(Suppl 20):154-179. (Foundational ISPAD framework still cited by 2022 update.)' },
 ];
