@@ -364,7 +364,7 @@ export const XYLAZINE_TOXICITY_NODES: DecisionNode[] = [
     type: 'info',
     module: 5,
     title: 'Xylazine Withdrawal',
-    body: '**Timeline:** Symptoms begin **4-6 hours** after last use (faster than opioid withdrawal)\n\n**Tranq vs Opioid Withdrawal Comparison**\n\n**Xylazine/medetomidine withdrawal symptoms (NOT reversed by opioids):**\n• Anxiety, irritability, restlessness, dysphoria\n• Tachycardia, diaphoresis, hypertension\n• **No GI symptoms** (unlike opioid withdrawal)\n\n**Key difference from opioid withdrawal:**\n• Buprenorphine/methadone do NOT treat xylazine withdrawal\n• Must address BOTH if patient uses tranq dope [1][5]',
+    body: '**Timeline:** Symptoms begin **4-6 hours** after last use (faster than opioid withdrawal)\n\n**Tranq vs Opioid Withdrawal Comparison**\n\n**Xylazine/medetomidine withdrawal symptoms (NOT reversed by opioids):**\n• Anxiety, irritability, restlessness, dysphoria\n• Tachycardia, diaphoresis, hypertension\n• **Medetomidine: vomiting is common and can make oral clonidine unusable.** Severe hypertension (median peak SBP 195 mmHg) and tachycardia (median peak HR 145); 91% needed ICU care and 24% intubation in the Philadelphia series [8]\n\n**Key difference from opioid withdrawal:**\n• Buprenorphine/methadone do NOT treat xylazine withdrawal\n• Must address BOTH if patient uses tranq dope [1][5]',
     citation: [1, 5],
     next: 'xyl-withdrawal-tx',
 
