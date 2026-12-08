@@ -237,6 +237,13 @@ for (const width of [320, 375, 390]) {
     for (const w of [12.7, 14.3, 27.3, 9.99, 35.5]) for (const k of ['az', 'airway', 'rsi', 'seizure', 'arrest', 'shock', 'tubes', 'abx', 'sed', 'resp', 'other']) {
       await goCalc(page, `#/calculator/peds-dose?q=${w}kg&tab=${k}`); await page.waitForSelector(`.pwc__card[data-key="${k}"]`); await page.waitForTimeout(60);
       const heads = await page.$$eval('.pwc__table thead th', (t) => t.map((x) => x.textContent));
+      if (width <= 430 && heads.length) {
+        // stacked: one full-width bar with the typed weight only; the other heads stay in the DOM but are visually hidden
+        const hb = await page.$$eval('.pwc__table thead th', (t) => t.map((x) => { const r = x.getBoundingClientRect(); return { w: r.width, h: r.height, line: parseFloat(getComputedStyle(x).lineHeight) }; }));
+        const bar = await page.$eval('.pwc__table thead', (x) => x.getBoundingClientRect().width);
+        const tbl = await page.$eval('.pwc__table', (x) => x.getBoundingClientRect().width);
+        if (hb.filter((x) => x.w > 2).length !== 1 || hb[1].w < tbl - 1 || bar < tbl - 1 || hb[1].h > hb[1].line * 1.6 + 12) bad.push(`${w} ${k}: stacked head not one bar ${JSON.stringify(hb)}`);
+      }
       if (heads.length) { if (heads[1] !== `At ${w} kg`) bad.push(`${w} ${k}: head ${heads[1]}`); if (heads.length > 2 && heads[2] !== 'Per kg and max') bad.push(`${w} ${k}: head ${heads[2]}`); }
       const r = await page.evaluate(() => {
         const card = document.querySelector('.pwc__card'); const cr = card.getBoundingClientRect(); const out = [];
