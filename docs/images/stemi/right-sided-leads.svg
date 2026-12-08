@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 560" width="420" height="560" role="img" aria-labelledby="t d" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="t">Right-sided lead placement V4R to V6R</title>
+<desc id="d">Cross-section of the chest seen from below at the fifth intercostal space. Patient right is on the viewer left. V4R sits at the right midclavicular line, with V5R at the right anterior axillary line and V6R at the right midaxillary line.</desc>
+<rect width="420" height="560" fill="#fbf8f3"/>
+<text x="210" y="34" text-anchor="middle" font-size="24" font-weight="700" fill="#1d2730">Right-sided leads V4R-V6R</text>
+<text x="210" y="58" text-anchor="middle" font-size="17" fill="#5b6670">Chest seen from below, 5th intercostal space</text>
+<ellipse cx="210" cy="205" rx="150" ry="105" fill="#f3e6d6" stroke="#8a6f55" stroke-width="3"/>
+<ellipse cx="138" cy="205" rx="55" ry="68" fill="#e9f0f5" stroke="#b8c8d4" stroke-width="2"/>
+<ellipse cx="288" cy="211" rx="52" ry="70" fill="#e9f0f5" stroke="#b8c8d4" stroke-width="2"/>
+<path d="M192 150 C240 129 280 165 265 210 C252 247 215 251 188 227 C170 210 172 165 192 150Z" fill="#e9a3a0" stroke="#a8431f" stroke-width="2.5"/>
+<text x="218" y="201" text-anchor="middle" font-size="18" font-weight="700" fill="#7a2a14">Heart</text>
+<rect x="188" y="98" width="44" height="12" rx="5" fill="#d7c4ad" stroke="#8a6f55" stroke-width="2"/>
+<circle cx="210" cy="278" r="18" fill="#d7c4ad" stroke="#8a6f55" stroke-width="2"/><rect x="204" y="292" width="12" height="22" rx="5" fill="#d7c4ad" stroke="#8a6f55" stroke-width="2"/>
+<text x="210" y="283" text-anchor="middle" font-size="13" fill="#5b6670">spine</text>
+<text x="210" y="86" text-anchor="middle" font-size="16" font-weight="700" fill="#5b6670">FRONT</text>
+<text x="210" y="350" text-anchor="middle" font-size="16" font-weight="700" fill="#5b6670">BACK</text>
+<text x="14" y="212" font-size="22" font-weight="700" fill="#5b6670">R</text><text x="406" y="212" text-anchor="end" font-size="22" font-weight="700" fill="#5b6670">L</text>
+<rect x="106.6" y="97.3" width="66" height="30" rx="15" fill="#a8431f" stroke="#fff" stroke-width="2.5"/>
+<text x="139.6" y="119.3" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">V4R</text>
+<rect x="54.1" y="129.8" width="66" height="30" rx="15" fill="#a8431f" stroke="#fff" stroke-width="2.5"/>
+<text x="87.1" y="151.8" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">V5R</text>
+<rect x="28.5" y="175.4" width="66" height="30" rx="15" fill="#a8431f" stroke="#fff" stroke-width="2.5"/>
+<text x="61.5" y="197.4" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">V6R</text>
+<rect x="252.4" y="97.3" width="56" height="30" rx="15" fill="#7d786f" stroke="#fff" stroke-width="2.5"/>
+<text x="280.4" y="119.3" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">V4</text>
+<rect x="301.8" y="126.8" width="56" height="30" rx="15" fill="#7d786f" stroke="#fff" stroke-width="2.5"/>
+<text x="329.8" y="148.8" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">V5</text>
+<rect x="328.7" y="168.2" width="56" height="30" rx="15" fill="#7d786f" stroke="#fff" stroke-width="2.5"/>
+<text x="356.7" y="190.2" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">V6</text>
+<rect x="14" y="374" width="66" height="30" rx="15" fill="#a8431f"/>
+<text x="47.0" y="395" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">V4R</text>
+<text x="92" y="395" font-size="19" fill="#1d2730">5th ICS, right midclavicular line</text>
+<rect x="14" y="412" width="66" height="30" rx="15" fill="#a8431f"/>
+<text x="47.0" y="433" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">V5R</text>
+<text x="92" y="433" font-size="19" fill="#1d2730">right anterior axillary line</text>
+<rect x="14" y="450" width="66" height="30" rx="15" fill="#a8431f"/>
+<text x="47.0" y="471" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">V6R</text>
+<text x="92" y="471" font-size="19" fill="#1d2730">right midaxillary line</text>
+<text x="210" y="522" text-anchor="middle" font-size="18" fill="#5b6670">Mirror of V4-V6 (gray = standard leads)</text>
+</svg>

@@ -18,5 +18,65 @@
     "andy_approval_commit": "Andy requested Sgarbossa image replacement, 2026-12-08",
     "notes": "Own work by Doc James. Unmodified (1413 px wide as downloaded).",
     "sha256": "bc282979f148d90b5b3e18d435add049329daad32201c9b473143b48be623b5b"
+  },
+  "vascular-territories.svg": {
+    "source_url": "original",
+    "license_tag": "PD-self",
+    "license_evidence_url": "https://commons.wikimedia.org/wiki/Template:PD-self",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-08T13:30:00Z",
+    "andy_approval_commit": "Andy requested 'Do all' STEMI image replacement, 2026-12-08",
+    "notes": "Original diagram built as SVG; replaces an uncredited AI-generated image.",
+    "sha256": "7c76777c1f28cbb8663d2a21037f6be4269cbd686d0001924ff81a34c2964b9a"
+  },
+  "posterior-leads.svg": {
+    "source_url": "original",
+    "license_tag": "PD-self",
+    "license_evidence_url": "https://commons.wikimedia.org/wiki/Template:PD-self",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-08T13:30:00Z",
+    "andy_approval_commit": "Andy requested 'Do all' STEMI image replacement, 2026-12-08",
+    "notes": "Original diagram built as SVG; replaces an uncredited AI-generated image.",
+    "sha256": "2ce7eba18cb676eccea73f9b752f4ce9f36d189f97235fc72586c0e75fbcdd0f"
+  },
+  "right-sided-leads.svg": {
+    "source_url": "original",
+    "license_tag": "PD-self",
+    "license_evidence_url": "https://commons.wikimedia.org/wiki/Template:PD-self",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-08T13:30:00Z",
+    "andy_approval_commit": "Andy requested 'Do all' STEMI image replacement, 2026-12-08",
+    "notes": "Original diagram built as SVG; replaces an uncredited AI-generated image.",
+    "sha256": "ed651ef45f1312b00b8ddb9c6f3feaa5a5886c917a899cce3e7bc54cd300f9a6"
+  },
+  "inferior-stemi-commons.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:IandRStemi.JPG",
+    "license_tag": "CC BY-SA 3.0",
+    "license_evidence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "James Heilman, MD",
+    "retrieval_timestamp": "2026-12-08T13:30:00Z",
+    "andy_approval_commit": "Andy requested 'Do all' STEMI image replacement, 2026-12-08",
+    "notes": "Own work. Inferior and right ventricular acute STEMI. Resized from 2706 px to 1600 px wide and recompressed as JPEG; otherwise unmodified.",
+    "sha256": "a43613bc46515437aa2ca5f6d49050a6c3104d05d90ff8463fd632b67fb8e73b"
+  },
+  "anterolateral-stemi-commons.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:AnteriorLateralMI.jpg",
+    "license_tag": "CC BY-SA 3.0",
+    "license_evidence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "James Heilman, MD",
+    "retrieval_timestamp": "2026-12-08T13:30:00Z",
+    "andy_approval_commit": "Andy requested 'Do all' STEMI image replacement, 2026-12-08",
+    "notes": "Own work. Anterior lateral MI. Resized from 4061 px to 1600 px wide and recompressed as JPEG; otherwise unmodified.",
+    "sha256": "7a431c0335e9054c5e0a89c540c41609a4fc231e0e9ab4d5aebc9016b6b7b7f8"
+  },
+  "inferior-rv-stemi-v4r-commons.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:ST_Segment_Elevation_Myocardial_Infarction_Unlabeled.jpg",
+    "license_tag": "CC BY-SA 4.0",
+    "license_evidence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "author": "Andrewmeyerson",
+    "retrieval_timestamp": "2026-12-08T13:30:00Z",
+    "andy_approval_commit": "Andy requested 'Do all' STEMI image replacement, 2026-12-08",
+    "notes": "Own work. Inferior STEMI with V4R, V7, V8 recorded. Resized from 4001 px to 1600 px wide and recompressed as JPEG; otherwise unmodified.",
+    "sha256": "33c0b1a3de63757db8454a22140f6a73d81451560903ce0161b737d83b614320"
   }
 }

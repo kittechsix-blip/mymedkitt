@@ -19,7 +19,7 @@ export const STEMI_NODES: DecisionNode[] = [
     title: 'Suspect STEMI',
     body: '[STEMI Steps Summary](#/info/stemi-summary)\n\n**Obtain 12-lead ECG within 10 minutes of first medical contact.**\n\nClassic presentation: chest pain/pressure \u00B1 radiation to arms, jaw, or back, with diaphoresis, nausea/vomiting, or dyspnea.\n\n**High-risk features:**\n\u2022 Chest pain + diaphoresis = highest likelihood ratio for STEMI [1]\n\u2022 Radiation to both arms \u2014 96% specific (but only 11% sensitive) [2]\n\u2022 8.4% of ACS presents WITHOUT chest pain \u2014 dyspnea, diaphoresis, nausea, syncope most common [3]\n\n**STEMI is an ECG diagnosis.** Do NOT delay for troponin. A negative troponin does NOT rule out STEMI.',
     citation: [1, 2, 3, 4],
-    images: [{ src: 'images/stemi/vascular-territories.png', alt: 'ECG lead vascular territory map', caption: '12-lead ECG territories: leads map to coronary artery distributions' }],
+    images: [{ src: 'images/stemi/vascular-territories.svg', alt: 'The 12 ECG leads in the standard 4 by 3 layout, colored by coronary territory. Anterior V1 to V4: left anterior descending artery. Inferior II, III and aVF: right coronary artery in about 85 percent, otherwise left circumflex. Lateral I, aVL, V5 and V6: left circumflex. aVR has no territory. Posterior infarction shows as ST depression in V1 to V3.', caption: '12-lead ECG territories and the coronary artery usually responsible (original diagram)', uncapped: true }],
     next: 'stemi-ecg-pattern',
 
     summary: '12-lead ECG within 10 min — STEMI is an ECG diagnosis, do NOT wait for troponin; 8.4% ACS without chest pain',
@@ -74,8 +74,8 @@ export const STEMI_NODES: DecisionNode[] = [
     body: '**Immediately activate cardiac catheterization laboratory.**\n\n**Identify territory by STE distribution:**\n\u2022 **Anterior:** V1-V4 \u2014 LAD occlusion\n\u2022 **Inferior:** II, III, aVF \u2014 RCA (85%) or LCx (15%)\n\u2022 **Lateral:** I, aVL, V5, V6 \u2014 LCx occlusion\n\u2022 **Posterior:** V7-V9 STE (\u00B1 V1-V3 ST depression) \u2014 LCx\n\n**If inferior STEMI:** Get right-sided leads to assess for RV involvement (\u2192 avoid nitrates, volume-dependent)\n\nSee [Vascular Territories](#/info/stemi-vascular-territories) | [Pericarditis vs STEMI](#/info/stemi-pericarditis-diff)\n\nStart initial therapies immediately while preparing for reperfusion.',
     citation: [4, 5, 6],
     images: [
-      { src: 'images/stemi/inferior-stemi.png', alt: 'Inferior STEMI ECG', caption: 'Inferior STEMI: ST elevation in II, III, aVF with reciprocal depression in aVL' },
-      { src: 'images/stemi/lateral-mi.png', alt: 'Lateral STEMI ECG', caption: 'Lateral STEMI: ST elevation in I, aVL, V5, V6' },
+      { src: 'images/stemi/inferior-stemi-commons.jpg', alt: 'Twelve-lead ECG with ST elevation in leads II, III and aVF and reciprocal ST depression in I and aVL, consistent with inferior STEMI', caption: 'Inferior STEMI: ST elevation in II, III, aVF with reciprocal ST depression in I and aVL. Image: James Heilman, MD, Wikimedia Commons, CC BY-SA 3.0.' },
+      { src: 'images/stemi/anterolateral-stemi-commons.jpg', alt: 'Twelve-lead ECG with marked ST elevation in leads V2 through V6, consistent with anterolateral STEMI', caption: 'Anterolateral STEMI: ST elevation V2\u2013V6 (V5\u2013V6 are the lateral leads). Image: James Heilman, MD, Wikimedia Commons, CC BY-SA 3.0.' },
     ],
     next: 'stemi-initial-tx',
 
@@ -91,8 +91,7 @@ export const STEMI_NODES: DecisionNode[] = [
     body: 'ST depression in V1-V3 with upright T waves and prominent R wave suggests posterior (inferobasal) STEMI.\n\n**Obtain posterior leads V7, V8, V9:**\n\u2022 V7 \u2014 posterior axillary line at level of V6\n\u2022 V8 \u2014 tip of scapula\n\u2022 V9 \u2014 halfway between V8 and left paraspinal muscles\n\n**Diagnostic criteria:** STE \u22650.5 mm in any posterior lead (\u22651 mm in men <40y has higher specificity)\n\nPosterior STEMI accounts for ~3% of acute MIs and is frequently missed. Per ESC guidelines, manage as STEMI. [7][8]',
     citation: [4, 7, 8],
     images: [
-      { src: 'images/stemi/posterior-leads.png', alt: 'Posterior lead placement V7-V9', caption: 'Posterior lead placement: V7, V8, V9 on left posterior chest' },
-      { src: 'images/stemi/posterior-mi.png', alt: 'Posterior MI ECG pattern', caption: 'Posterior STEMI: ST depression V1-V3 on standard ECG, STE on posterior leads' },
+      { src: 'images/stemi/posterior-leads.svg', alt: 'Cross-section of the chest seen from below at the level of V6. V7 is at the left posterior axillary line, V8 at the tip of the left scapula and V9 near the left paraspinal border, on the same horizontal level as V4 to V6.', caption: 'Posterior lead placement: V7, V8, V9 on the left back at the level of V6 (original diagram)', uncapped: true },
     ],
     options: [
       {
@@ -122,7 +121,6 @@ export const STEMI_NODES: DecisionNode[] = [
     images: [
       { src: 'images/stemi/sgarbossa-criteria-diagram.svg', alt: 'Three idealized LBBB beats on an ECG grid. Concordant ST elevation of 1 mm or more scores 5 points. Concordant ST depression of 1 mm or more in V1 to V3 scores 3 points. Excessively discordant ST elevation of 5 mm or more scores 2 points. A score of 3 or more is highly specific for acute MI in LBBB.', caption: 'Sgarbossa criteria in LBBB (original diagram)', uncapped: true },
       { src: 'images/stemi/lbbb-discordant-ste-commons.jpg', alt: 'Twelve-lead ECG with left bundle branch block and about 8 mm of excessively discordant ST elevation in lead V2', caption: 'Real LBBB ECG: excessively discordant ST elevation in V2 (criterion 3). Image: Doc James, Wikimedia Commons, CC BY-SA 4.0. (ST/S about \u22120.4, Smith-positive)' },
-      { src: 'images/stemi/anterior-stemi.png', alt: 'LBBB ECG pattern', caption: 'LBBB pattern: evaluate each lead for concordance vs expected discordance' },
     ],
     options: [
       {
@@ -153,8 +151,7 @@ export const STEMI_NODES: DecisionNode[] = [
     title: 'aVR Elevation \u2014 Left Main Concern',
     body: 'STE in aVR with \u22651 mm ST depression in multiple leads may suggest:\n\u2022 **Left main coronary artery** stenosis or occlusion\n\u2022 Triple vessel disease\n\u2022 Diffuse subendocardial ischemia\n\n**Important:** Only 10% of patients with this pattern have acute thrombotic coronary occlusion. [11] Clinical context is critical.\n\nAssess hemodynamic status \u2014 instability strongly favors emergent catheterization.',
     citation: [5, 11],
-    images: [{ src: 'images/stemi/avr-elevation.png', alt: 'aVR elevation with diffuse ST depression', caption: 'aVR elevation with widespread ST depression: consider left main or triple vessel disease' }],
-    options: [
+        options: [
       {
         label: 'Hemodynamically unstable',
         description: 'Emergent cath indicated',
@@ -536,7 +533,10 @@ export const STEMI_NODES: DecisionNode[] = [
     title: 'Right Ventricular Involvement',
     body: '33\u201350% of inferior STEMIs involve the right ventricle. [27]\n\n**Diagnosis \u2014 get right-sided leads:**\n\u2022 STE \u22651 mm in V4R is diagnostic\n\u2022 Place V1R-V6R as mirror image of standard precordial leads\n\n**Management \u2014 volume-dependent:**\n\u2022 **AVOID nitrates** (reduce preload \u2192 hemodynamic collapse)\n\u2022 **AVOID diuretics**\n\u2022 Volume resuscitation with NS boluses (250\u2013500 mL, reassess)\n\u2022 If hypotensive despite fluids: dobutamine or milrinone for RV support\n\u2022 Reperfusion via PCI remains the priority',
     citation: [5, 27],
-    images: [{ src: 'images/stemi/right-sided-leads.png', alt: 'Right-sided ECG lead placement', caption: 'Right-sided precordial leads (V1R\u2013V6R): mirror standard placement to right chest' }],
+    images: [
+      { src: 'images/stemi/right-sided-leads.svg', alt: 'Cross-section of the chest seen from below at the fifth intercostal space. V4R is at the right midclavicular line, V5R at the right anterior axillary line and V6R at the right midaxillary line, mirroring V4 to V6 on the left.', caption: 'Right-sided lead placement: V4R (key lead), V5R, V6R mirror V4\u2013V6 on the right chest (original diagram)', uncapped: true },
+      { src: 'images/stemi/inferior-rv-stemi-v4r-commons.jpg', alt: 'Fifteen-lead ECG with ST elevation in II, III and aVF and ST elevation in right-sided lead V4R, consistent with inferior STEMI with right ventricular involvement', caption: 'Inferior STEMI with RV involvement: ST elevation in II, III, aVF and in V4R (top right). Image: Andrewmeyerson, Wikimedia Commons, CC BY-SA 4.0.' },
+    ],
     next: 'stemi-special',
 
     summary: 'RV infarct: STE ≥1 mm V4R — AVOID nitrates/diuretics; volume-dependent, dobutamine if refractory',

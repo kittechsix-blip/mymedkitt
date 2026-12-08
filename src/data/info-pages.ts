@@ -5541,7 +5541,7 @@ const STEMI_SUMMARY: InfoPage = {
     },
     {
       heading: 'Image Credits',
-      body: '\u2022 **LBBB ECG with excessively discordant ST elevation in V2:** Doc James, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sgarbossa2026.jpg). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Unmodified.\n\u2022 **Sgarbossa criteria diagram:** original myMedKitt work.',
+      body: '\u2022 **LBBB ECG with excessively discordant ST elevation in V2:** Doc James, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sgarbossa2026.jpg). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Unmodified.\n\u2022 **Sgarbossa criteria diagram, 12-lead territory map, posterior lead placement, right-sided lead placement:** original myMedKitt work.\n\u2022 **Inferior STEMI ECG:** James Heilman, MD, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:IandRStemi.JPG). [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Resized.\n\u2022 **Anterolateral STEMI ECG:** James Heilman, MD, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:AnteriorLateralMI.jpg). [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Resized.\n\u2022 **Inferior STEMI ECG with V4R:** Andrewmeyerson, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:ST_Segment_Elevation_Myocardial_Infarction_Unlabeled.jpg). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Resized.',
     },
   ],
   citations: [],
