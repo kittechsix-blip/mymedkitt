@@ -11,8 +11,10 @@ const D1 = '(?:NS|D5W|LR|D5NS|normal saline|saline|sterile water)';
 const DIL = `${D1}(?:/${D1})*`;
 const CONC_U = `\\d[\\d.,]*\\s?${UNIT}\\s?/\\s?(?:mL|L)`;
 // 1 amount, 2 volume, 3 diluent (optional, with a trailing "(or LR)" kept in the Bag cell), 4 concentration in brackets, 5 concentration after "="
-const SRC = `(?<![\\w/.,-])(${AMT})(\\s+in\\s+)(${VOL})(?:(\\s+)(${DIL})(\\s+\\(or\\s+${DIL}\\))?(?![\\w/]))?(?:(\\s+\\()(${CONC_U})(\\))|(\\s*=\\s*)(${CONC_U}))?`;
+const SRC = `(?<![\\w/.,\\-–—−<>≤≥~×±])(${AMT})(\\s+in\\s+)(${VOL})(?![\\w/])(?:(\\s+)(${DIL})(\\s+\\(or\\s+${DIL}\\))?(?![\\w/]))?(?:(\\s+\\()(${CONC_U})(?![\\w/])(\\))|(\\s*=\\s*)(${CONC_U})(?![\\w/]))?`;
 const NUM = /^(\d[\d.,]*)\s?(mL|L)$/;
+// an amount that ends a range ("1 to 2 mg", "4 or 8 mg", "1-2 g") is not a recipe
+const RANGE_BEFORE = /\d\s*(?:to|or|-|–)\s*$/;
 const GAP = /^\s+(?:or|OR)\s+$/;
 const mL = (v) => {
     const m = NUM.exec(v);
@@ -28,6 +30,8 @@ export function findRecipes(s) {
     let m;
     while ((m = re.exec(s)) !== null) {
         if (mL(m[3]) < 50)
+            continue;
+        if (RANGE_BEFORE.test(s.slice(0, m.index)))
             continue;
         out.push({
             a: m.index, b: m.index + m[0].length, text: m[0],
@@ -67,7 +71,7 @@ function label(r) {
     const lab = document.createElement('span');
     lab.className = 'mix-lab';
     lab.setAttribute('role', 'group');
-    lab.setAttribute('aria-label', r.text);
+    lab.setAttribute('aria-label', 'Infusion mix');
     const conc = r.brConc || r.eqConc;
     lab.append(cell('amt', 'Drug', [txt(r.amt)]));
     const bag = [hid(r.in1), txt(r.vol)];
@@ -82,7 +86,7 @@ function label(r) {
     lab.dataset.cells = conc ? '3' : '2';
     return lab;
 }
-function dress(node) {
+function dress(node, swaps) {
     const s = node.nodeValue || '';
     const groups = planMix(s);
     if (!groups.length)
@@ -118,6 +122,7 @@ function dress(node) {
     }
     if (at < s.length)
         frag.append(txt(s.slice(at)));
+    swaps.push({ orig: node, inserted: Array.from(frag.childNodes) });
     node.replaceWith(frag);
     return n;
 }
@@ -149,16 +154,19 @@ function handle(field) {
     if (field.dataset.mix)
         return;
     const before = textWithoutCaps(field);
-    const orig = Array.from(field.childNodes).map((c) => c.cloneNode(true));
+    const swaps = [];
     let n = 0;
     for (const t of textNodes(field))
-        n += dress(t);
+        n += dress(t, swaps);
     if (!n) {
         field.dataset.mix = 'none';
         return;
     }
     if (textWithoutCaps(field) !== before) { // never expected: put the card back as it was
-        field.replaceChildren(...orig);
+        for (const { orig, inserted } of swaps) {
+            inserted[0].parentNode?.insertBefore(orig, inserted[0]);
+            inserted.forEach((x) => x.parentNode?.removeChild(x));
+        }
         field.dataset.mix = 'LOST';
         console.warn('mix: text changed, stood down');
         return;

@@ -40,10 +40,26 @@ test('diluent list with slash', () => {
   assert.deepEqual(cells('150 mEq in 1 L D5W/sterile water'), [['150 mEq|1 L D5W/sterile water|']]);
 });
 
-test('not a bag: syringes, per-kg, tiny volumes, comma numbers, preceded by letter or slash', () => {
+test('not a bag: syringes, per-kg, tiny volumes, "IV" between amount and "in", preceded by letter or slash', () => {
   for (const s of ['0.1 mg/kg', '2 g diluted in 10 mL', '500 mg in 5 mL', '50 mg IV in 50 mL', '2,000 mg IV in 100 mL', 'x5 mg in 100 mL', '1 mg/5 mg in 100 mL', 'mg/kg in 250 mL', '1.5 mg in 49 mL NS', 'A1 mg in 250 mL NS']) {
     assert.equal(findRecipes(s).length, 0, s);
   }
+});
+
+test('thousands comma is a bag', () => {
+  const r = findRecipes('10 mg in 1,000 mL NS');
+  assert.equal(r.length, 1); assert.equal(r[0].vol, '1,000 mL');
+});
+
+test('ranges, comparators, partial units are not recipes', () => {
+  for (const s of ['1–2 g in 100 mL NS', '1 to 2 mg in 250 mL NS', '4 or 8 mg in 250 mL', '≥4 mg in 250 mL', '20 units in 1 Liter NS', '5 mg in 250 mL/hr']) {
+    assert.equal(findRecipes(s).length, 0, s);
+  }
+});
+
+test('"= 16 mcg/mL/min" is not a stated strength', () => {
+  const r = findRecipes('4 mg in 250 mL = 16 mcg/mL/min');
+  assert.equal(r.length === 0 || (r[0].brConc ?? r[0].eqConc) === undefined, true);
 });
 
 test('bag rule: 50 mL is a bag', () => {

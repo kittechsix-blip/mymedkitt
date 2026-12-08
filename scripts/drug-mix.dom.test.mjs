@@ -105,7 +105,7 @@ test('every drug window: exactly 6 drugs, 11 labels, expected cells', async () =
   assert.equal(got.reduce((n, d) => n + d.labs.length, 0), 11);
   assert.equal(got.reduce((n, d) => n + d.cards, 0), 34);
   for (const d of got) {
-    const key = Object.keys(EXPECT).find((k) => d.id === k || d.id.startsWith(k));
+    const key = Object.keys(EXPECT).find((k) => d.id === k);
     assert.ok(key, 'unexpected drug ' + d.id);
     console.log(d.id, JSON.stringify(d.labs.map((l) => l.cells)));
     assert.deepEqual(d.labs.map((l) => l.cells), EXPECT[key], d.id);
@@ -175,9 +175,47 @@ test('labels are flat: not buttons, no pointer, caption plates are aria-hidden a
     };
   });
   assert.equal(r.n, 2); assert.equal(r.btn, false); assert.equal(r.pointer, false);
-  assert.deepEqual(r.roles, [['group', '4 mg in 250 mL D5W (16 mcg/mL)'], ['group', '8 mg in 250 mL (32 mcg/mL)']]);
+  assert.deepEqual(r.roles, [['group', 'Infusion mix'], ['group', 'Infusion mix']]);
   assert.deepEqual(r.ors, ['or']);
   assert.equal(r.capHidden, 'true'); assert.equal(r.capSel, 'none'); assert.equal(r.capBg, 'rgb(243, 232, 217)'); assert.ok(r.capH > 0);
   assert.equal(r.overflow, false);
   await ctx.close();
 });
+
+// widths: no label past its regimen field; at 390 and 1280 every label is one row of cells; at 320 no digit run splits across lines
+for (const width of [320, 375, 390, 1280]) {
+  test(`labels fit and numbers stay whole at ${width}px`, async () => {
+    const { page, ctx } = await open({ width });
+    const res = await page.evaluate(async () => {
+      const out = { labs: 0, wide: [], rows: [], split: [] };
+      for (const d of window.__all()) {
+        window.__show(d.id);
+        for (const lab of document.querySelectorAll('.drug-window .mix-lab')) {
+          out.labs++;
+          const field = lab.closest('.info-page-drug-regimen');
+          if (lab.getBoundingClientRect().width > field.getBoundingClientRect().width + 0.5) out.wide.push(d.id);
+          const cs = [...lab.querySelectorAll(':scope > .mix-c')];
+          out.rows.push(new Set(cs.map((c) => Math.round(c.getBoundingClientRect().top))).size);
+          for (const c of cs) {
+            const w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT, { acceptNode: (n) => n.parentElement.closest('.mix-cap, .mix-hid') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+            while (w.nextNode()) {
+              const t = w.currentNode, v = t.nodeValue;
+              for (const m of v.matchAll(/\d[\d.,]*/g)) {
+                const r = document.createRange(); r.setStart(t, m.index); r.setEnd(t, m.index + m[0].length);
+                const tops = new Set([...r.getClientRects()].map((q) => Math.round(q.top)));
+                if (tops.size > 1) out.split.push(d.id + ':' + m[0]);
+              }
+            }
+          }
+        }
+        document.querySelectorAll('.drug-window, .drug-overlay').forEach((o) => (o.closest('.modal-overlay, .drug-overlay') || o).remove());
+      }
+      return out;
+    });
+    assert.equal(res.labs, 11);
+    assert.deepEqual(res.wide, []);
+    assert.deepEqual(res.split, []);
+    if (width >= 390) assert.deepEqual(res.rows.filter((n) => n !== 1), [], 'single row of cells');
+    await ctx.close();
+  });
+}

@@ -11842,12 +11842,12 @@ body:has(> .contextual-toolbar) footer.legal-footer {
 .drug-window .info-page-drug-regimen .mix-set:first-child { margin-top: 4px; }
 .drug-window .info-page-drug-regimen .mix-or { display: block; margin: 5px 0; font: 600 15px/20px var(--font-sans); color: var(--k-umber, #8A3324); letter-spacing: 0; white-space: normal; text-align: left; }
 .drug-window .info-page-drug-regimen .mix-lab {
-  display: flex; align-items: stretch; width: 100%; box-sizing: border-box; margin: 0;
+  display: flex; flex-wrap: wrap; align-items: stretch; width: 100%; box-sizing: border-box; margin: 0;
   background: #FFFFFF; border: 2px solid var(--k-umber, #8A3324); border-radius: 4px; overflow: hidden;
   cursor: default; user-select: text; -webkit-user-select: text;
 }
 .drug-window .info-page-drug-regimen .mix-set > .mix-lab + .mix-lab { margin-top: 0; }
-.drug-window .info-page-drug-regimen .mix-c { display: block; box-sizing: border-box; min-width: 0; padding: 0 7px 7px; overflow-wrap: anywhere; white-space: normal;
+.drug-window .info-page-drug-regimen .mix-c { display: block; box-sizing: border-box; min-width: 0; padding: 0 7px 7px; white-space: normal;
   font: 600 20px/26px 'IBM Plex Mono', var(--font-mono, monospace); font-variant-numeric: tabular-nums; letter-spacing: -.02em; color: #141414; }
 .drug-window .info-page-drug-regimen .mix-cap {
   display: block; margin: 0 -7px 5px; padding: 3px 7px 2px; background: #F3E8D9; border-bottom: 1px solid #D9BFA8;
@@ -11855,7 +11855,7 @@ body:has(> .contextual-toolbar) footer.legal-footer {
 }
 .drug-window .info-page-drug-regimen .mix-c + .mix-c { border-left: 1px solid #D9BFA8; }
 .drug-window .info-page-drug-regimen .mix-amt { flex: 0 0 auto; }
-.drug-window .info-page-drug-regimen .mix-bag { flex: 1 1 auto; }
+.drug-window .info-page-drug-regimen .mix-bag { flex: 1 1 0; min-width: 8ch; }
 .drug-window .info-page-drug-regimen .mix-conc { flex: 0 0 auto; background: #FCF8F2; }
 
 
