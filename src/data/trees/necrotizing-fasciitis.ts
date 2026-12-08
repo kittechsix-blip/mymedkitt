@@ -453,6 +453,6 @@ export const NECROTIZING_FASCIITIS_CITATIONS: Citation[] = [
   },
   {
     num: 13,
-    text: 'Levett D, et al. Systematic review of adjunctive hyperbaric oxygen therapy for necrotising fasciitis. Diving Hyperb Med. 2015;45(3):139-145.',
+    text: 'Levett D, Bennett MH, Millar I. Adjunctive hyperbaric oxygen for necrotizing fasciitis. Cochrane Database Syst Rev. 2015;1:CD007937. PMID 25879088.',
   },
 ];
