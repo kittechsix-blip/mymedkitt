@@ -23,6 +23,23 @@ const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: 
   return e;
 };
 
+/**
+ * Fill `parent` with `text`, wrapping each number-with-unit ("14.3-28.6 mg", "100-200 mL", "20 mg PE/kg") in a no-wrap
+ * span so a range never splits at its hyphen and a unit never wraps away from its number. Display only: the text is unchanged.
+ */
+const TOKEN = /\d+(?:\.\d+)?(?:-\d+(?:\.\d+)?)?(?:\s[A-Za-z]+(?:\/[A-Za-z]+)*(?:\s[A-Z]{1,3}(?:\/[A-Za-z]+)*)?)?/g;
+export function appendTokens(parent: HTMLElement, text: string): void {
+  let last = 0;
+  for (const m of text.matchAll(TOKEN)) {
+    const at = m.index ?? 0;
+    if (at > last) parent.appendChild(document.createTextNode(text.slice(last, at)));
+    parent.appendChild(el('span', 'pwc__tok', m[0]));
+    last = at + m[0].length;
+  }
+  if (last < text.length) parent.appendChild(document.createTextNode(text.slice(last)));
+}
+const tokEl = (cls: string, text: string): HTMLElement => { const e = el('span', cls); appendTokens(e, text); return e; };
+
 /** Condition keys: raised paper keys, the lit one is raised umber (where you are). */
 function keyRow(model: CardModel, sel: CardKey, onPick: (k: CardKey) => void): HTMLElement {
   const row = el('div', 'pwc__keys');
@@ -40,14 +57,15 @@ function keyRow(model: CardModel, sel: CardKey, onPick: (k: CardKey) => void): H
 }
 
 /** Equipment sizes as plates in a 2-column grid. A long value, or an odd last plate, spans the row. */
-function plateGrid(plates: EquipmentPlate[]): HTMLElement {
+export function plateGrid(plates: EquipmentPlate[]): HTMLElement {
   const grid = el('div', 'pwc__plates');
   const normal: HTMLElement[] = [];
   for (const pl of plates) {
     const wide = pl.value.length > 9;
     const p = el('div', 'pwc__plate' + (wide ? ' pwc__plate--wide' : ''));
     p.dataset.id = pl.id;
-    p.append(el('span', 'pwc__pname', pl.name), el('span', 'pwc__pval', pl.value), el('span', 'pwc__pbasis', pl.basis));
+    p.append(el('span', 'pwc__pname', pl.name), tokEl('pwc__pval', pl.value), tokEl('pwc__pbasis', pl.basis));
+    if (pl.note) p.appendChild(el('span', 'pwc__pnote', pl.note));
     grid.appendChild(p);
     if (!wide) normal.push(p);
   }
@@ -65,16 +83,25 @@ function noteCell(r: CardRow): HTMLElement[] {
     else n.textContent = r.note;
     parts.push(n);
   }
+  // the dose calculator's own note for the same item, attributed to it (never silently lost, even where it disagrees)
+  for (const pn of r.peerNotes ?? []) {
+    const n = el('span', 'pwc__noteline pwc__peernote');
+    n.append(el('strong', undefined, pn.from + ':'), document.createTextNode(' ' + pn.text));
+    parts.push(n);
+  }
   return parts;
 }
 
+const hasDrugCols = (rows: CardRow[]): boolean => rows.some((r) => r.kind === 'drug');
 function drugTable(rows: CardRow[], w: number, withCondition: boolean): HTMLElement {
   const t = el('table', 'pwc__table');
   const cg = el('colgroup');
-  for (const c of ['name', 'dose', 'basis']) cg.appendChild(el('col', 'pwc__col-' + c));
+  for (const c of hasDrugCols(rows) ? ['name', 'dose', 'basis'] : ['name', 'dose']) cg.appendChild(el('col', 'pwc__col-' + c));
   t.appendChild(cg);
   const tr = el('tr');
-  for (const h of ['Item', `At ${w} kg`, 'Per kg and max']) { const th = el('th', undefined, h); th.scope = 'col'; tr.appendChild(th); }
+  // the head shows the weight exactly as typed; "Per kg and max" only heads a table that has dose rows (a vitals or size row has no per-kg rule)
+  const hasDrug = rows.some((r) => r.kind === 'drug');
+  for (const h of hasDrug ? ['Item', `At ${w} kg`, 'Per kg and max'] : ['Item', `At ${w} kg`]) { const th = el('th', undefined, h); th.scope = 'col'; tr.appendChild(th); }
   const thead = el('thead');
   thead.appendChild(tr);
   t.appendChild(thead);
@@ -85,28 +112,34 @@ function drugTable(rows: CardRow[], w: number, withCondition: boolean): HTMLElem
     row.dataset.id = r.id;
     const c1 = el('td', 'pwc__name');
     c1.appendChild(el('span', 'pwc__drug', r.name));
-    const sub = (withCondition ? [r.condition, r.indication] : [r.indication]).filter(Boolean).join(' · ');
+    const isDrug = r.kind === 'drug';
+    // a vital or a size has no per-kg rule: its basis sits under the name and its value spans the last two columns
+    const sub = (withCondition ? [r.condition, r.indication, isDrug ? '' : r.rule] : [r.indication, isDrug ? '' : r.rule]).filter(Boolean).join(' \u00B7 ');
     if (sub) c1.appendChild(el('span', 'pwc__sub', sub));
     const c2 = el('td', 'pwc__dosecell');
+    if (!isDrug && hasDrug) c2.colSpan = 2;
     for (const l of r.lines) {
       const ln = el('span', 'pwc__line');
       if (l.label) ln.appendChild(el('span', 'pwc__lab', l.label));
-      ln.appendChild(el('span', 'pwc__dose', l.dose));
-      if (l.ml) ln.appendChild(el('span', 'pwc__ml', l.ml));
+      ln.appendChild(tokEl('pwc__dose', l.dose));
+      if (l.ml) ln.appendChild(tokEl('pwc__ml', l.ml));
       c2.appendChild(ln);
     }
     if (r.route) c2.appendChild(el('span', 'pwc__route', r.route));
-    const c3 = el('td', 'pwc__basis');
-    c3.appendChild(el('span', 'pwc__rule', r.rule));
-    if (r.max) c3.appendChild(el('span', 'pwc__max', 'max ' + r.max));
-    row.append(c1, c2, c3);
+    row.append(c1, c2);
+    if (isDrug) {
+      const c3 = el('td', 'pwc__basis');
+      c3.appendChild(tokEl('pwc__rule', r.rule));
+      if (r.max) c3.appendChild(tokEl('pwc__max', 'max ' + r.max));
+      row.appendChild(c3);
+    }
     tb.appendChild(row);
     const parts = noteCell(r);
     if (parts.length) {
       row.classList.add('pwc__row--hasnote');
       const nr = el('tr', 'pwc__noterow' + alt);
       const nc = el('td');
-      nc.colSpan = 3;
+      nc.colSpan = hasDrug ? 3 : 2;
       nc.append(...parts);
       nr.appendChild(nc);
       tb.appendChild(nr);
@@ -220,8 +253,16 @@ export function mountPedsWeightCard(refs: PedsCardRefs): void {
     frame = requestAnimationFrame(() => draw(focusKey));
   };
 
-  // Key taps never write the hash and never push history. A weight typed (or prefilled) takes the normal input path.
+  // The card follows the box's ACTUAL value on every path that changes it: typing, the carry caption's Clear (which sets
+  // the value without an input event), a carry prefill and any programmatic set. Setting .value is observed on this input.
+  const proto = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+  if (proto?.get && proto.set) {
+    const { get, set } = proto;
+    Object.defineProperty(input, 'value', { configurable: true, get() { return get.call(this); }, set(v: string) { set.call(this, v); schedule(); } });
+  }
   input.addEventListener('input', () => schedule());
+  input.addEventListener('change', () => schedule());
+  // Key taps never write the hash and never push history. A weight in the link takes the normal input path.
   if (arrival.weightKg !== null) {
     input.value = String(arrival.weightKg);
     input.dispatchEvent(new Event('input', { bubbles: true }));

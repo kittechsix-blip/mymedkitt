@@ -12069,6 +12069,9 @@ body:has(> .contextual-toolbar) footer.legal-footer {
 .pwc__plate { display: flex; flex-direction: column; gap: 1px; padding: 5px 12px 6px; background: #FFFFFF; min-width: 0; }
 .pwc__pname { font: 700 14px/1.2 var(--font-sans); color: var(--color-text-secondary); }
 .pwc__pval { font: 600 22px/1.1 'IBM Plex Mono', var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -.03em; color: #141414; overflow-wrap: normal; }
+.pwc__tok { white-space: nowrap; }
+.pwc__pnote { grid-column: 1 / -1; font: 400 16px/1.3 var(--font-serif); color: var(--color-text-secondary); }
+.pwc__peernote strong { font: 600 14px/1 var(--font-sans); }
 .pwc__pbasis { font: 500 13.5px/1.25 var(--font-sans); color: var(--color-text-secondary); }
 .pwc__plate--wide { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: baseline; }
 .pwc__plate--wide .pwc__pname { grid-column: 1; }
@@ -12106,6 +12109,21 @@ body:has(> .contextual-toolbar) footer.legal-footer {
 .pwc__notes p { margin: 0 0 6px; font: 400 18px/24px var(--font-serif); color: #141414; }
 .pwc__left { display: flex; gap: 8px; align-items: flex-start; margin: 0; padding: 8px 12px 10px; font: 600 15px/1.3 var(--font-sans); color: #8B1A1A; background: var(--color-danger-bg); border: 1px solid var(--color-danger); border-width: 1px 0 0; }
 .pwc__left svg { flex: 0 0 auto; width: 18px; height: 18px; margin-top: 1px; }
+@media (max-width: 430px) {
+  /* narrow phones: each row stacks (name, then dose, then rule) so a value never has to share a line with another column */
+  .pwc__table, .pwc__table thead, .pwc__table tbody, .pwc__table tr, .pwc__table td { display: block; width: auto; }
+  .pwc__table colgroup { display: none; }
+  .pwc__table thead tr { display: flex; }
+  .pwc__table thead th { flex: 1 1 0; min-width: 0; }
+  .pwc__table td { border-right: 0; padding: 4px 8px; }
+  .pwc__table tbody tr.pwc__row { border-bottom: 1px solid var(--color-border); }
+  .pwc__table tbody tr.pwc__row td { border-bottom: 0; }
+  .pwc__table tbody tr.pwc__row--hasnote { border-bottom: 0; }
+  .pwc__basis { font-size: 13px; }
+  .pwc__table td.pwc__basis { padding-top: 0; padding-bottom: 6px; }
+  .pwc__table td.pwc__name { padding-top: 6px; padding-bottom: 0; }
+  .pwc__table tbody tr.pwc__noterow td { padding: 0 8px 6px; }
+}
 @media (max-width: 380px) {
   .pwc__key { font-size: 12px; padding: 0 3px; }
   .pwc__basis { font-size: 12.5px; }

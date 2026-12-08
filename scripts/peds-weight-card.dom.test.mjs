@@ -1,5 +1,6 @@
 // Pediatric weight card in a real browser: layout above the bottom bar, keys, deep link, Home pin, nothing stored.
-// Real Chromium against docs/ (run tsc first). Playwright comes from node_modules, or from PLAYWRIGHT_PATH (a dir holding it).
+// Real Chromium against docs/ (run tsc first). Playwright is found exactly as the sibling DOM tests find it: node_modules, then
+// PLAYWRIGHT_PATH, then the package.json of the checkout that has it installed (the third fallback every sibling test hard-codes).
 // Run: node --test scripts/peds-weight-card.dom.test.mjs
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
@@ -13,7 +14,7 @@ const DOCS = fileURLToPath(new URL('../docs/', import.meta.url));
 
 const req = createRequire(import.meta.url);
 let chromium;
-for (const from of [null, process.env.PLAYWRIGHT_PATH]) {
+for (const from of [null, process.env.PLAYWRIGHT_PATH, '/Users/kittechsix/Developer/myMedKitt/package.json']) {
   try { ({ chromium } = from ? createRequire(from.endsWith('.json') ? from : from + '/package.json')('playwright') : req('playwright')); break; } catch { /* next */ }
 }
 assert.ok(chromium, 'playwright not found (install it, or set PLAYWRIGHT_PATH to a directory that has it)');
@@ -204,3 +205,75 @@ for (const width of [390, 375]) {
     assert.deepEqual(errs, []); await ctx.close();
   });
 }
+
+test('Clear on the carry caption, a carry prefill and a programmatic set: the card follows the box\'s real value', async () => {
+  const { page, ctx, errs } = await open(390);
+  await goCalc(page, '#/calculator/peds-dose?q=12kg&tab=rsi'); await page.waitForSelector('.pwc__card'); await settle(page);
+  assert.match(await page.textContent('.pwc__head'), /12 kg · YELLOW/);
+  // reopen: the weight comes back as a carried entry (with the Clear button), and the card is drawn for it
+  await page.evaluate(() => { location.hash = '#/'; });
+  await page.waitForSelector('.dashboard-hero-search__input');
+  await goCalc(page, '#/calculator/peds-dose');
+  await page.waitForSelector('.carry-caption__clear'); await page.waitForSelector('.pwc__card'); await settle(page);
+  assert.equal(await page.inputValue('input.calculator-number-input'), '12');
+  assert.match(await page.textContent('.pwc__head'), /12 kg · YELLOW/, 'carry prefill draws the card');
+  await page.click('.carry-caption__clear'); await settle(page);
+  assert.equal(await page.inputValue('input.calculator-number-input'), '');
+  assert.equal(await page.locator('.pwc').count(), 0, 'no stale card over an empty box');
+  assert.deepEqual(await order(page), CALC_ORDER, 'DOM order is the no-weight order');
+  // a programmatic set follows too, both ways
+  await page.evaluate(() => { document.querySelector('input.calculator-number-input').value = '20'; }); await settle(page);
+  assert.match(await page.textContent('.pwc__head'), /20 kg · BLUE/);
+  await page.evaluate(() => { document.querySelector('input.calculator-number-input').value = ''; }); await settle(page);
+  assert.equal(await page.locator('.pwc').count(), 0);
+  assert.deepEqual(await order(page), CALC_ORDER);
+  assert.deepEqual(errs, []); await ctx.close();
+});
+
+for (const width of [320, 375, 390]) {
+  test(`${width}: no dose range splits at its hyphen, no unit wraps from its number, nothing clipped, no sideways scroll, on every key`, async () => {
+    const { page, ctx, errs } = await open(width);
+    const bad = [];
+    for (const w of [12.7, 14.3, 27.3, 9.99, 35.5]) for (const k of ['az', 'airway', 'rsi', 'seizure', 'arrest', 'shock', 'tubes', 'abx', 'sed', 'resp', 'other']) {
+      await goCalc(page, `#/calculator/peds-dose?q=${w}kg&tab=${k}`); await page.waitForSelector(`.pwc__card[data-key="${k}"]`); await page.waitForTimeout(60);
+      const heads = await page.$$eval('.pwc__table thead th', (t) => t.map((x) => x.textContent));
+      if (heads.length) { if (heads[1] !== `At ${w} kg`) bad.push(`${w} ${k}: head ${heads[1]}`); if (heads.length > 2 && heads[2] !== 'Per kg and max') bad.push(`${w} ${k}: head ${heads[2]}`); }
+      const r = await page.evaluate(() => {
+        const card = document.querySelector('.pwc__card'); const cr = card.getBoundingClientRect(); const out = [];
+        for (const t of card.querySelectorAll('.pwc__tok, .pwc__pval')) {
+          const lines = t.getClientRects().length; const b = t.getBoundingClientRect(); const cell = t.closest('td, .pwc__plate').getBoundingClientRect();
+          const fs = parseFloat(getComputedStyle(t).fontSize);
+          if (lines > 1 || b.right > cell.right + 0.5 || b.right > cr.right + 0.5 || b.left < cr.left - 0.5 || fs < 12) out.push(`${t.textContent} lines=${lines} fs=${fs}`);
+        }
+        return { out, over: document.documentElement.scrollWidth - innerWidth, cardOver: card.scrollWidth - card.clientWidth };
+      });
+      if (r.out.length || r.over > 0 || r.cardOver > 0) bad.push(`${w} ${k}: ${r.out.slice(0, 3).join(' | ')} over=${r.over} cardOver=${r.cardOver}`);
+    }
+    assert.deepEqual(bad, []);
+    assert.deepEqual(errs, []); await ctx.close();
+  });
+}
+
+test('a size plate renders its own note when a row has one (synthetic row)', async () => {
+  const { page, ctx, errs } = await open(375);
+  const out = await page.evaluate(async () => {
+    const m = await import('./components/peds-weight-card.js');
+    const g = m.plateGrid([{ id: 'zt:x', name: 'ETT', value: '4.5 mm', basis: 'age/4 + 4', note: 'Cuffed: use half a size smaller.' }, { id: 'zt:y', name: 'Blade', value: '2', basis: 'Mac' }]);
+    return { notes: [...g.querySelectorAll('.pwc__pnote')].map((n) => n.textContent), plates: g.querySelectorAll('.pwc__plate').length };
+  });
+  assert.deepEqual(out, { notes: ['Cuffed: use half a size smaller.'], plates: 2 });
+  assert.deepEqual(errs, []); await ctx.close();
+});
+
+test('20 kg Seizure: the dose calculator\'s own notes show under the zone tape rows, attributed; Midazolam (IV) is drawn; 60 kg Shock leaves the bolus out', async () => {
+  const { page, ctx, errs } = await open(390);
+  await goCalc(page, '#/calculator/peds-dose?q=20kg&tab=seizure'); await page.waitForSelector('.pwc__card[data-key="seizure"]'); await settle(page);
+  const peers = await page.locator('.pwc__peernote').allTextContents();
+  assert.ok(peers.length >= 3, `peer notes: ${peers.length}`);
+  assert.ok(peers.every((t) => t.startsWith('Pediatric Dose Calculator: ')), peers.join(' | '));
+  assert.equal(await page.locator('.pwc__row[data-id="pd:12"]').count(), 1, 'Midazolam (IV) has no tape counterpart: drawn');
+  await goCalc(page, '#/calculator/peds-dose?q=60kg&tab=az'); await page.waitForSelector('.pwc__card[data-key="az"]');
+  assert.equal(await page.locator('.pwc__row[data-id="zt:bolus"]').count(), 0);
+  assert.match(await page.textContent('.pwc__left'), /^4 drugs left out because the app's two dose sources differ: /);
+  assert.deepEqual(errs, []); await ctx.close();
+});

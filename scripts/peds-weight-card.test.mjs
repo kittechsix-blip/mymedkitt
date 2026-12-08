@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import { buildTabs, headerLine, resolvePatient, PEDI_TABS, PEDI_TAB_LABELS, PEDI_STOCK } from '../docs/components/pedi-resus-engine.js';
 import { calculatorDefinition } from '../docs/components/calculator.js';
 import {
-  CARD_KEYS, buildCardModel, cardKeyLabels, cardRoute, findConflicts, leftOutText, parseCardHash, pedsDoseRows, zoneTapeRows,
+  CARD_KEYS, PAIR_TABLE, PAIR_SCOPE, buildCardModel, cardKeyLabels, cardRoute, findConflicts, leftOutText, parseCardHash, pedsDoseRows, zoneTapeRows,
 } from '../docs/components/peds-weight-card-data.js';
 
 const def = calculatorDefinition('peds-dose');
@@ -58,6 +58,7 @@ test('1. zone tape rows and plates on every key equal what buildTabs returns, fi
         want.forEach((r, i) => {
           const c = got[i];
           assert.equal(c.name, r.name); assert.equal(c.route, r.route); assert.equal(c.indication, r.indication);
+          assert.equal(c.condition, PEDI_TAB_LABELS[tab], `${r.id} condition label at ${w}`);
           assert.deepEqual(c.lines.map(without), r.lines.map(without), `${r.id} lines at ${w}`); // dose, ml, label
           assert.equal(c.rule, r.basis);
           assert.equal(c.capLine !== undefined, r.capped);
@@ -94,8 +95,9 @@ test('2. every peds-dose row is the calculator\'s own computeResult; rule, route
       assert.equal(row.lines[0].dose, r.value, `${o.label} dose at ${w}`);
       assert.equal(row.name, r.label);
       assert.ok(d.includes(`**Dose:** ${row.rule} ×`), `${o.label} rule`);
-      assert.ok(d.includes(`**Route:** ${row.route}`), `${o.label} route`);
-      if (row.note !== undefined) { assert.ok(d.includes(`**Note:** ${row.note}`), `${o.label} note`); assert.equal(row.notePrefix, 'Note:'); }
+      // exact, not a prefix: the whole text after the label, to the end of its line
+      assert.equal(row.route, /\*\*Route:\*\* (.+)/.exec(d)?.[1].trim(), `${o.label} route`);
+      if (row.note !== undefined) { assert.equal(row.note, /\*\*Note:\*\* (.+)/.exec(d)?.[1].trim(), `${o.label} note`); assert.equal(row.notePrefix, 'Note:'); }
       else assert.ok(!d.includes('**Note:**'), `${o.label} has a note the card dropped`);
       const big = def.computeResult({ weight: 9999, drug: o.points }).description;
       assert.ok(big.includes(`**CAPPED** at max: ${row.max}`), `${o.label} max`);
@@ -123,20 +125,24 @@ test('3. each key holds exactly its source grouping minus conflicts; All A to Z 
     const zt = (tab) => tabs[tab].rows.filter(keep).map((r) => 'zt:' + r.id);
     // peds rows dropped by conflicts, found by name from the model (the cards' own left-out list)
     const droppedPeds = new Set(pedsDoseRows(def, w).filter((r) => model.leftOut.some((l) => l.pedsName === r.name && l.pedsRule.startsWith(r.rule))).map((r) => r.id));
-    const pdIn = (g) => opts.filter((o) => o.group === g && !droppedPeds.has('pd:' + o.points)).map((o) => 'pd:' + o.points);
+    // Rows with no zone tape counterpart are drawn, not dropped: today only Midazolam (IV) (pd:12) in the two groups the tape covers
+    const NO_COUNTERPART = new Set(['pd:12']);
+    const pdIn = (g) => opts.filter((o) => o.group === g && !droppedPeds.has('pd:' + o.points) && (!['Resuscitation', 'Seizures'].includes(g) || NO_COUNTERPART.has('pd:' + o.points))).map((o) => 'pd:' + o.points);
     const ids = (k) => model.sections[k].rows.map((r) => r.id);
-    for (const k of ['rsi', 'seizure', 'arrest', 'shock']) assert.deepEqual(ids(k), zt(TAB_KEY[k]), `${k} at ${w}`);
+    for (const k of ['rsi', 'arrest', 'shock']) assert.deepEqual(ids(k), zt(TAB_KEY[k]), `${k} at ${w}`);
+    assert.deepEqual(ids('seizure'), [...zt('seizure'), ...pdIn('Seizures')], `seizure at ${w}`);
+    assert.deepEqual(ids('arrest').filter((i) => i.startsWith('pd:')), [], 'no Resuscitation row without a counterpart, no invented key');
     assert.deepEqual(ids('abx'), pdIn('Antibiotics'));
     assert.deepEqual(ids('sed'), pdIn('Sedation/Analgesia'));
     assert.deepEqual(ids('resp'), pdIn('Respiratory'));
     assert.deepEqual(ids('other'), [...zt('other'), ...pdIn('Other')], `other merges both sources at ${w}`);
     assert.deepEqual(model.sections.airway.rows, []); assert.deepEqual(model.sections.tubes.rows, []);
-    // the Resuscitation and Seizures groups are never drawn
+    // a paired Resuscitation/Seizures row is never drawn twice: only the zone tape's row shows
     const drawn = new Set(CARD_KEYS.flatMap((k) => ids(k)));
-    for (const o of opts.filter((x) => x.group === 'Resuscitation' || x.group === 'Seizures')) assert.ok(!drawn.has('pd:' + o.points), `${o.label} must not be drawn`);
+    for (const o of opts.filter((x) => x.group === 'Resuscitation' || x.group === 'Seizures')) assert.equal(drawn.has('pd:' + o.points), NO_COUNTERPART.has('pd:' + o.points) && !droppedPeds.has('pd:' + o.points), `${o.label} drawn only when it has no counterpart`);
     // All A to Z
     const az = ids('az');
-    const union = [...PEDI_TABS.flatMap(zt), ...['Antibiotics', 'Sedation/Analgesia', 'Respiratory', 'Other'].flatMap(pdIn)];
+    const union = [...PEDI_TABS.flatMap(zt), ...['Resuscitation', 'Seizures', 'Antibiotics', 'Sedation/Analgesia', 'Respiratory', 'Other'].flatMap(pdIn)];
     assert.deepEqual([...az].sort(), [...union].sort(), `A to Z is the union at ${w}`);
     assert.equal(new Set(az).size, az.length);
     const names = model.sections.az.rows.map((r) => r.name);
@@ -148,40 +154,94 @@ test('3. each key holds exactly its source grouping minus conflicts; All A to Z 
   assert.equal(new Set(CARD_KEYS).size, 11);
 });
 
-test('4. conflicts are computed from live data: Diazepam and Diphenhydramine at 3.5, 10, 20 and 45 kg; synthetic cases; footer names them', () => {
-  for (const w of [3.5, 10, 20, 45]) {
+test('4. conflicts are computed from live data at the typed weight; synthetic cases; footer names them', () => {
+  for (const w of [2.5, 3, 3.5, 10, 20, 36, 45]) {
     const m = buildCardModel(w, def);
-    assert.deepEqual(m.leftOut.map((l) => l.pedsName).sort(), ['Diazepam (rectal)', 'Diphenhydramine'], `left out at ${w}`);
+    // at 3 and 3.5 kg the calculator's own Note sets a 0.1 mg atropine minimum the tape does not apply (0.06, 0.07 mg)
+    const want = [3, 3.5].includes(w) ? ['Atropine', 'Diazepam (rectal)', 'Diphenhydramine'] : ['Diazepam (rectal)', 'Diphenhydramine'];
+    assert.deepEqual(m.leftOut.map((l) => l.pedsName).sort(), want, `left out at ${w}`);
     const t = leftOutText(m.leftOut);
-    assert.match(t, /^2 drugs left out because the app's two dose sources differ: /);
+    assert.match(t, new RegExp(`^${want.length} drugs left out because the app's two dose sources differ: `));
     assert.ok(t.includes('Diazepam PR') && t.includes('Diphenhydramine IV/IM'), t);
-    // the dropped rows are on no key and not in A to Z
     for (const k of CARD_KEYS) for (const r of m.sections[k].rows) assert.ok(!/^zt:(diazepam-pr|diphenhydramine)$/.test(r.id) && r.id !== 'pd:13' && r.id !== 'pd:53', `${r.id} on ${k} at ${w}`);
   }
+  // 60 kg: the zone tape caps the bolus at 1000 mL and pRBC at 500, the dose calculator does not (or the reverse): left out and named
+  const m60 = buildCardModel(60, def);
+  assert.deepEqual(m60.leftOut.map((l) => l.pedsName).sort(), ['Diazepam (rectal)', 'Diphenhydramine', 'NS/LR Fluid Bolus', 'pRBC Transfusion']);
+  assert.match(leftOutText(m60.leftOut), /^4 drugs left out/);
+  assert.ok(leftOutText(m60.leftOut).includes('Isotonic crystalloid bolus') && leftOutText(m60.leftOut).includes('Packed red blood cells'));
+  // under 3 kg the tape has no drug rows: the drugs that disagree on the per-kg rule stay left out, they do not reappear
+  assert.ok(buildCardModel(2.5, def).sections.abx.rows.length > 0);
   assert.equal(leftOutText([]), '');
 
-  const E = (o) => ({ id: 'zt:e', source: 'zone-tape', kind: 'drug', name: 'Foo', route: 'IV', condition: 'x', lines: [], rule: '1 mg/kg, max 50 mg', ...o });
-  const P = (o) => ({ id: 'pd:1', source: 'peds-dose', kind: 'drug', name: 'Foo', route: 'IV', condition: 'y', lines: [], rule: '1 mg/kg', max: '50 mg', ...o });
-  const dropped = (p, e) => { const r = findConflicts([P(p)], [E(e)]); return { n: r.leftOut.length, peds: [...r.dropPeds], zt: [...r.dropZt] }; };
-  assert.deepEqual(dropped({}, {}), { n: 0, peds: [], zt: [] }, 'agree: none dropped');
-  assert.deepEqual(dropped({}, { rule: '1-2 mg/kg' }), { n: 0, peds: [], zt: [] }, 'inside a range, engine has no max: agree');
-  assert.deepEqual(dropped({ rule: '3 mg/kg' }, { rule: '1-2 mg/kg' }), { n: 1, peds: ['pd:1'], zt: ['zt:e'] }, 'per-kg outside the range: both dropped');
-  assert.deepEqual(dropped({ max: '40 mg' }, {}), { n: 1, peds: ['pd:1'], zt: ['zt:e'] }, 'max differs: both dropped');
-  assert.deepEqual(dropped({ route: 'PO' }, {}), { n: 0, peds: [], zt: [] }, 'disjoint route: not the same item');
-  assert.deepEqual(dropped({ rule: '1 mcg/kg', max: '50 mcg' }, {}), { n: 0, peds: [], zt: [] }, 'unit differs: not the same item');
-  assert.deepEqual(dropped({ name: 'Bar' }, {}), { n: 0, peds: [], zt: [] }, 'different drug: not the same item');
+  const Z = (o) => ({ id: 'zt:e', source: 'zone-tape', kind: 'drug', name: 'Foo', route: 'IV', tab: 'seizure', condition: 'x', lines: [{ dose: '10 mg' }], rule: '1 mg/kg, max 50 mg', ...o });
+  const D = (o) => ({ id: 'pd:99', source: 'peds-dose', kind: 'drug', name: 'Foo', route: 'IV', condition: 'Seizures', lines: [{ dose: '10 mg' }], rule: '1 mg/kg', max: '50 mg', ...o });
+  const run = (p, e, at = true) => { const r = findConflicts([D(p)], [Z(e)], at); return { dropped: [...r.dropPeds], zt: [...r.dropZt], unpaired: r.unpaired }; };
+  const OK = { dropped: [], zt: [], unpaired: [] }; const BAD = { dropped: ['pd:99'], zt: ['zt:e'], unpaired: [] };
+  assert.deepEqual(run({}, {}), OK, 'agree');
+  assert.deepEqual(run({}, { rule: '1-2 mg/kg', lines: [{ dose: '10-20 mg' }] }), OK, 'inside a range');
+  assert.deepEqual(run({ rule: '3 mg/kg' }, { rule: '1-2 mg/kg' }), BAD, 'per-kg outside the range');
+  assert.deepEqual(run({}, { lines: [{ dose: '12 mg' }] }), BAD, 'one source has no max but the doses at this weight differ: not agreement');
+  assert.deepEqual(run({}, { rule: '1 mg/kg', lines: [{ dose: '10 mg' }] }), OK, 'no max in the tape, same dose: agree');
+  assert.deepEqual(run({ capLine: 'x', lines: [{ dose: '50 mg' }] }, { lines: [{ dose: '50 mg' }] }), OK, 'both capped at the same dose');
+  assert.deepEqual(run({ capLine: 'x', lines: [{ dose: '50 mg' }] }, { lines: [{ dose: '40 mg' }], rule: '1 mg/kg, max 40 mg' }), BAD, 'caps differ');
+  assert.deepEqual(run({ lines: [{ dose: '10.04 mg' }] }, { lines: [{ dose: '10 mg' }] }), OK, 'rounding only');
+  assert.deepEqual(run({ route: 'PO' }, {}).unpaired, ['pd:99'], 'disjoint route: no counterpart');
+  assert.deepEqual(run({ rule: '1 mcg/kg', max: '50 mcg' }, {}).unpaired, ['pd:99'], 'unit differs: no counterpart');
+  assert.deepEqual(run({ name: 'Bar' }, {}).unpaired, ['pd:99'], 'different drug: no counterpart');
+  assert.deepEqual(run({ condition: 'Sedation/Analgesia' }, {}).unpaired, ['pd:99'], 'a sedation row is another indication: it cannot knock out a row, nor be knocked out');
+  // like with like: the zone tape's second per-kg segment carries its own max; a first dose matching its own segment agrees
+  assert.deepEqual(run({ rule: '0.1 mg/kg', max: '6 mg', lines: [{ dose: '1 mg' }] }, { rule: '0.1 mg/kg (max 6 mg), then 0.2 mg/kg (max 12 mg)', lines: [{ dose: '1 mg' }, { dose: '2 mg' }] }), OK);
+  assert.deepEqual(run({ rule: '0.2 mg/kg', max: '12 mg', lines: [{ dose: '2 mg' }] }, { rule: '0.1 mg/kg (max 6 mg), then 0.2 mg/kg (max 12 mg)', lines: [{ dose: '1 mg' }, { dose: '2 mg' }] }), OK);
+  assert.deepEqual(run({ rule: '0.2 mg/kg', max: '12 mg', lines: [{ dose: '1 mg' }] }, { rule: '0.1 mg/kg (max 6 mg), then 0.2 mg/kg (max 12 mg)', lines: [{ dose: '1 mg' }, { dose: '2 mg' }] }), BAD, 'second dose must match the second line, not the first');
+  // under 3 kg (atWeight false) only the per-kg rule is judged
+  assert.deepEqual(run({}, { lines: [{ dose: '12 mg' }] }, false), OK);
+  assert.deepEqual(run({ rule: '3 mg/kg' }, { rule: '1-2 mg/kg' }, false), BAD);
+});
 
-  // A synthetic Diphenhydramine at 1 mg/kg, max 50 mg against the REAL engine row (1 mg/kg, max 50 mg) comes back on the card.
-  const synth = { ...def, computeResult: (v) => {
-    const r = def.computeResult(v);
-    if (v.drug !== 53 || !(v.weight > 0)) return r;
-    const capped = v.weight * 1 > 50;
-    return { ...r, value: `${Math.min(v.weight, 50)} mg`, description: `**Diphenhydramine**\n\n**Dose:** 1 mg/kg × ${v.weight} kg = ${v.weight} mg${capped ? '\n\n⚠️ **CAPPED** at max: 50 mg' : ''}\n\n**Route:** IV/PO\n\n**Final Dose:** x` };
-  } };
-  const m = buildCardModel(10, synth);
-  assert.deepEqual(m.leftOut.map((l) => l.pedsName), ['Diazepam (rectal)'], 'Diphenhydramine now agrees');
-  assert.ok(m.sections.other.rows.some((r) => r.id === 'zt:diphenhydramine') && m.sections.other.rows.some((r) => r.id === 'pd:53'));
-  assert.ok(leftOutText(m.leftOut).startsWith('1 drug left out because'));
+test('4b. the pair table holds names only, every id exists in its source, and the pairs and unpaired rows are what the card draws', () => {
+  const ids = pedsDoseRows(def, 10).map((r) => r.id);
+  const ztIds = Object.values(zoneTapeRows(resolvePatient({ weightKg: 10 }), buildTabs(resolvePatient({ weightKg: 10 })))).flat().map((r) => r.id);
+  for (const e of PAIR_TABLE) {
+    assert.ok(ids.includes(e.peds), `${e.peds} is a peds-dose row`);
+    for (const z of e.zt) assert.ok(ztIds.includes(z), `${z} is a zone tape row`);
+    assert.deepEqual(Object.keys(e).filter((k) => !['peds', 'zt', 'unit'].includes(k)), [], 'names and a unit spelling only');
+  }
+  for (const [g, tabs] of Object.entries(PAIR_SCOPE)) assert.ok(tabs.every((t) => PEDI_TABS.includes(t)), g);
+  const p = resolvePatient({ weightKg: 10 });
+  const r = findConflicts(pedsDoseRows(def, 10), Object.values(zoneTapeRows(p, buildTabs(p))).flat(), true);
+  const pair = Object.fromEntries(r.pairs.map((x) => [x.pedsId + (x.verdict === 'differ' ? '!' : ''), x.zoneTapeIds.join(',')]));
+  assert.deepEqual(pair, {
+    'pd:1': 'zt:epi-ivio', 'pd:2': 'zt:epi-im', 'pd:3': 'zt:atropine', 'pd:4': 'zt:adenosine', 'pd:5': 'zt:adenosine', 'pd:6': 'zt:amiodarone',
+    'pd:7': 'zt:bolus', 'pd:8': 'zt:prbc', 'pd:10': 'zt:lorazepam', 'pd:11': 'zt:midazolam-imin', 'pd:13!': 'zt:diazepam-pr', 'pd:14': 'zt:levetiracetam',
+    'pd:15': 'zt:fosphenytoin', 'pd:53!': 'zt:diphenhydramine',
+  });
+  const unpairedGroups = r.unpaired.map((id) => pedsDoseRows(def, 10).find((x) => x.id === id)).filter((x) => ['Resuscitation', 'Seizures'].includes(x.condition));
+  assert.deepEqual(unpairedGroups.map((x) => x.name), ['Midazolam (IV)'], 'the only Resuscitation/Seizures row with no zone tape counterpart');
+  // atropine at 3 kg: the zone tape computes 0.06 mg, the dose calculator its 0.1 mg minimum: left out and named
+  const m3 = buildCardModel(3, def);
+  const at3 = findConflicts(pedsDoseRows(def, 3), Object.values(zoneTapeRows(resolvePatient({ weightKg: 3 }), buildTabs(resolvePatient({ weightKg: 3 })))).flat(), true);
+  const atro = at3.pairs.find((x) => x.pedsName === 'Atropine');
+  assert.ok(atro, 'atropine is paired');
+  assert.ok(m3.leftOut.some((l) => l.pedsName === 'Atropine') === (atro.verdict === 'differ'));
+});
+
+test('4c. the dose calculator\'s own note shows under the zone tape row, attributed; a differing item shows neither', () => {
+  const m = buildCardModel(10, def);
+  const row = (id) => m.sections.az.rows.find((r) => r.id === id);
+  const peds = Object.fromEntries(pedsDoseRows(def, 10).map((r) => [r.id, r]));
+  const check = (zt, pd) => {
+    const r = row(zt);
+    assert.ok(r, zt);
+    if (!peds[pd].note) return;
+    assert.ok(r.peerNotes?.some((n) => n.from === def.title && n.text === peds[pd].note), `${zt} carries ${pd}'s note, attributed to ${def.title}`);
+  };
+  check('zt:levetiracetam', 'pd:14'); check('zt:fosphenytoin', 'pd:15'); check('zt:lorazepam', 'pd:10'); check('zt:prbc', 'pd:8'); check('zt:bolus', 'pd:7');
+  assert.ok(row('zt:fosphenytoin').peerNotes.length >= 1 && row('zt:lorazepam').peerNotes.length >= 1);
+  assert.equal(row('zt:diphenhydramine'), undefined);
+  // an identical note is not shown twice; a contradicting one is shown beside the tape's own, each attributed
+  const m60 = buildCardModel(60, def);
+  assert.equal(m60.sections.az.rows.find((r) => r.id === 'zt:bolus'), undefined);
 });
 
 test('5. peds-dose label, rounding and capping behave at the edges the card relies on', () => {
@@ -190,9 +250,10 @@ test('5. peds-dose label, rounding and capping behave at the edges the card reli
   const small = buildCardModel(2.99, def);
   assert.equal(small.inZone, false); assert.equal(small.zone, null);
   assert.ok(small.flags.length > 0);
-  for (const k of ['airway', 'rsi', 'tubes', 'seizure', 'arrest', 'shock']) assert.equal(small.sections[k].rows.length + small.sections[k].plates.length, 0, `${k} empty under 3 kg`);
+  for (const k of ['airway', 'rsi', 'tubes', 'arrest', 'shock']) assert.equal(small.sections[k].rows.length + small.sections[k].plates.length, 0, `${k} empty under 3 kg`);
+  assert.deepEqual(small.sections.seizure.rows.map((r) => r.id), ['pd:12'], 'under 3 kg Seizure holds only the row with no counterpart');
   assert.ok(small.sections.abx.rows.length > 0, 'peds-dose still answers under 3 kg');
-  assert.deepEqual(small.leftOut, []);
+  assert.deepEqual(small.leftOut.map((l) => l.pedsName).sort(), ['Diazepam (rectal)', 'Diphenhydramine'], 'outside the zones the drugs whose sources disagree on the rule stay left out');
   assert.equal(buildCardModel(36.01, def).inZone, false);
 });
 

@@ -7,7 +7,7 @@
 // description it returns by a strict parser that fails closed: an option that does not parse THROWS and is never drawn.
 // Where the two sources disagree about the same drug, both rows are left out and the card says which (findConflicts).
 import {
-  PEDI_STOCK, PEDI_TABS, PEDI_TAB_LABELS, buildTabs, headerLine, resolvePatient, zoneFor,
+  PEDI_STOCK, PEDI_TABS, PEDI_TAB_LABELS, PEDI_ZONES, buildTabs, headerLine, resolvePatient, zoneFor,
 } from './pedi-resus-engine.js';
 import type { DoseLine, Patient, PediRow, PediTab } from './pedi-resus-engine.js';
 
@@ -27,6 +27,8 @@ export interface CardRow {
   route?: string;
   /** the source's own grouping label (zone tape tab label, or peds-dose group heading) */
   condition: string;
+  /** zone tape rows: the tab the row came from */
+  tab?: PediTab;
   lines: CardLine[];
   /** zone tape: the basis as the engine returns it. peds-dose: the text before ' ×' in its Dose line */
   rule: string;
@@ -37,9 +39,11 @@ export interface CardRow {
   note?: string;
   /** peds-dose only: the app's own label for its note */
   notePrefix?: 'Note:';
+  /** zone tape rows: the dose calculator's own note for the same item, shown attributed under this row */
+  peerNotes?: { from: string; text: string }[];
 }
 
-export interface EquipmentPlate { id: string; name: string; value: string; basis: string }
+export interface EquipmentPlate { id: string; name: string; value: string; basis: string; note?: string }
 export interface CardSection { plateTitle?: string; plates: EquipmentPlate[]; rowTitle?: string; rows: CardRow[]; notes: string[] }
 export interface LeftOut { pedsName: string; pedsRule: string; zoneTapeNames: string[] }
 export interface CardModel {
@@ -73,8 +77,6 @@ export const ALL_A_TO_Z_LABEL = 'All A to Z';
 const TAB_KEYS: Partial<Record<CardKey, PediTab>> = { airway: 'airway', rsi: 'rsi', seizure: 'seizure', arrest: 'arrest', shock: 'shock', tubes: 'tubes', other: 'other' };
 /** Keys that are peds-dose group headings. 'other' is also the zone tape tab of the same name. */
 const GROUP_HEADINGS: Partial<Record<CardKey, string>> = { abx: 'Antibiotics', sed: 'Sedation/Analgesia', resp: 'Respiratory', other: 'Other' };
-/** The peds-dose groups the zone tape already covers. Never drawn; they still take part in conflict detection. */
-const UNDRAWN_GROUPS = ['Resuscitation', 'Seizures'];
 
 const HEADING = /^--\s*(.+?)\s*--$/;
 /** peds-dose group headings in the order the field lists them. */
@@ -104,7 +106,7 @@ export function cardKeyLabels(def: PedsDoseDef): Record<CardKey, string> {
 
 function zoneTapeRow(r: PediRow): CardRow {
   const row: CardRow = {
-    id: 'zt:' + r.id, source: 'zone-tape', kind: r.kind, name: r.name, condition: PEDI_TAB_LABELS[r.tab],
+    id: 'zt:' + r.id, source: 'zone-tape', kind: r.kind, name: r.name, condition: PEDI_TAB_LABELS[r.tab], tab: r.tab,
     lines: r.lines.map((l) => ({ ...l })), rule: r.basis,
   };
   if (r.indication !== undefined) row.indication = r.indication;
@@ -162,40 +164,125 @@ export function pedsDoseRows(def: PedsDoseDef, w: number): CardRow[] {
   return rows;
 }
 
-// ---------------------------------------------------------------- conflicts (computed every time from the live rows)
+// ---------------------------------------------------------------- pairing and conflicts (computed every time from the live rows)
+
+/**
+ * Which zone tape tabs a peds-dose group may be paired with (names only, no clinical values). A group that is not listed
+ * here is never paired: a Sedation/Analgesia row is a different indication from an RSI row, so it can neither knock out
+ * nor be knocked out by one.
+ */
+export const PAIR_SCOPE: Record<string, PediTab[]> = { Resuscitation: ['arrest', 'shock', 'other'], Seizures: ['seizure'], Other: ['other'] };
+
+/**
+ * Pairs the first-word match cannot find. NAMES (row ids) ONLY: it holds no dose, route, unit rule or note.
+ * 'unit' lists a unit spelling the two sources write differently for the same thing.
+ */
+export const PAIR_TABLE: { peds: string; zt: string[]; unit?: [string, string] }[] = [
+  { peds: 'pd:7', zt: ['zt:bolus'] },
+  { peds: 'pd:8', zt: ['zt:prbc'] },
+  { peds: 'pd:15', zt: ['zt:fosphenytoin'], unit: ['PE', 'mg PE'] },
+];
 
 const ROUTE_TOKENS = ['IV', 'IO', 'IM', 'IN', 'PR', 'PO', 'ETT', 'ODT'];
 const routeSet = (s: string | undefined): Set<string> => new Set(String(s ?? '').toUpperCase().split(/[^A-Z]+/).filter((t) => ROUTE_TOKENS.includes(t)));
 const firstWord = (s: string): string => (s.toLowerCase().match(/[a-z]+/) ?? [''])[0];
-const PER_KG = /(\d+(?:\.\d+)?)(?:-(\d+(?:\.\d+)?))? ([A-Za-z ]+?)\/kg/g;
-const MAX_OF = /max (\d+(?:\.\d+)?) ([A-Za-z ]+?)(?=[,)]|$)/g;
+// a per-kg amount: '10-20 mL/kg', '20 mg PE/kg'. A rate ('/kg/min', '/kg/hr') is not a dose and is never paired.
+const PER_KG = /(\d+(?:\.\d+)?)(?:-(\d+(?:\.\d+)?))? ([A-Za-z]+(?: PE)?)\/kg(?!\/)/g;
+const MAX_OF = /max (\d+(?:\.\d+)?) ([A-Za-z]+(?: PE)?)/;
+
+interface Seg { lo: number; hi: number; unit: string; max?: { v: number; unit: string } }
+/** The zone tape's own rule text, split into per-kg segments, each with its OWN max (the max that follows it). */
+function segments(rule: string): Seg[] {
+  const ms = [...rule.matchAll(PER_KG)];
+  return ms.map((m, i) => {
+    const tail = rule.slice((m.index ?? 0) + m[0].length, i + 1 < ms.length ? ms[i + 1].index : undefined);
+    const mx = MAX_OF.exec(tail);
+    return { lo: parseFloat(m[1]), hi: parseFloat(m[2] ?? m[1]), unit: m[3], ...(mx ? { max: { v: parseFloat(mx[1]), unit: mx[2] } } : {}) };
+  });
+}
+const decimals = (s: string): number => (s.split('.')[1] ?? '').length;
+/** Same number once rounded: within one step of the more coarsely printed of the two (a .5 tie rounds either way) AND within 15%, so 0.06 and 0.1 are never the same dose. */
+const near = (a: string, b: string): boolean => {
+  const d = Math.abs(parseFloat(a) - parseFloat(b));
+  const step = Math.pow(10, -Math.min(decimals(a), decimals(b)));
+  return d <= step + 1e-9 && d <= 0.15 * Math.max(parseFloat(a), parseFloat(b)) + 1e-9;
+};
+const lte = (a: string, b: string): boolean => parseFloat(a) <= parseFloat(b) || near(a, b);
+const unitsMatch = (a: string, b: string, alias?: [string, string]): boolean =>
+  a === b || (!!alias && ((a === alias[0] && b === alias[1]) || (a === alias[1] && b === alias[0])));
+
+/** Which of E's own per-kg segments hold P's per-kg amount (unit-matched)? Independent of weight. */
+function matchSegments(P: CardRow, E: CardRow, alias?: [string, string]): number[] {
+  const pr = /^(\d+(?:\.\d+)?) ([A-Za-z]+(?: PE)?)\/kg/.exec(P.rule);
+  if (!pr) return [];
+  const k = parseFloat(pr[1]);
+  const out: number[] = [];
+  segments(E.rule).forEach((g, i) => { if (unitsMatch(g.unit, pr[2], alias) && k >= g.lo - 1e-9 && k <= g.hi + 1e-9) out.push(i); });
+  return out;
+}
+/** Do the two sources print the same dose at THIS weight (caps and minimums included)? Compared with the line of P's own segment. */
+function doseMatches(P: CardRow, E: CardRow, segIdx: number[], alias?: [string, string]): boolean {
+  const pm = /^(\d+(?:\.\d+)?) (.+)$/.exec(P.lines[0]?.dose ?? '');
+  if (!pm) return false;
+  // a minimum the calculator states in its own Note ("Min dose 0.1 mg") is part of what the clinician reads at this weight
+  const mn = /\bmin(?:imum)?(?: dose)? (\d+(?:\.\d+)?) ([A-Za-z]+)\b/i.exec(P.note ?? '');
+  const minApplies = !!mn && mn[2] === pm[2] && parseFloat(mn[1]) > parseFloat(pm[1]);
+  const pv = minApplies && mn ? [pm[0], mn[1], pm[2]] : pm;
+  const lines = E.lines.length === segments(E.rule).length ? segIdx.map((i) => E.lines[i]) : E.lines;
+  return lines.some((l) => {
+    const m = /^(\d+(?:\.\d+)?)(?:-(\d+(?:\.\d+)?))? (.+)$/.exec(l.dose);
+    if (!m || !unitsMatch(m[3], pv[2], alias)) return false;
+    const lo = m[1]; const hi = m[2] ?? m[1];
+    // a capped dose must be the zone tape's own top end (same cap); an uncapped one must lie inside its range
+    // a stated minimum is an exact figure, not a rounded one: it must equal what the tape prints
+    if (minApplies) return Math.abs(parseFloat(lo) - parseFloat(pv[1])) <= 1e-9 && Math.abs(parseFloat(hi) - parseFloat(pv[1])) <= 1e-9;
+    return P.capLine ? near(hi, pv[1]) : lte(lo, pv[1]) && lte(pv[1], hi);
+  });
+}
+
+export interface PairReport {
+  pedsId: string; pedsName: string; zoneTapeIds: string[]; how: 'table' | 'scope';
+  /** agree: both sources say the same thing here; differ: left out and named */
+  verdict: 'agree' | 'differ'; why?: 'per-kg rule' | 'dose at this weight';
+}
 
 /**
- * A peds-dose row P and a zone tape drug row E are the same item when the first word of the name matches, the routes
- * overlap, and E's rule holds a per-kg amount in P's unit. They AGREE when P's per-kg value lies inside one of E's values
- * or ranges and E has no max, or one of E's maxes equals P's max. Otherwise P and every matching E are dropped.
+ * Pair every peds-dose row with its zone tape counterpart(s) and judge each pair on what the clinician would read:
+ * the per-kg rule (P's amount inside E's own segment) and, when `atWeight` is true, the computed dose at the typed weight.
+ * Pairs that differ are dropped on both sides and named. Rows with no counterpart are `unpaired` (the card draws them).
  */
-export function findConflicts(peds: CardRow[], zt: CardRow[]): { dropPeds: Set<string>; dropZt: Set<string>; leftOut: LeftOut[] } {
+export function findConflicts(peds: CardRow[], zt: CardRow[], atWeight = true): {
+  dropPeds: Set<string>; dropZt: Set<string>; leftOut: LeftOut[]; agreed: { pedsId: string; zoneTapeIds: string[] }[]; unpaired: string[]; pairs: PairReport[];
+} {
   const dropPeds = new Set<string>(); const dropZt = new Set<string>(); const leftOut: LeftOut[] = [];
+  const agreed: { pedsId: string; zoneTapeIds: string[] }[] = []; const unpaired: string[] = []; const pairs: PairReport[] = [];
   for (const P of peds) {
-    const pr = /^(\d+(?:\.\d+)?) ([A-Za-z ]+?)\/kg/.exec(P.rule);
-    if (!pr) continue;
-    const k = parseFloat(pr[1]); const unit = pr[2].trim();
-    const cands = zt.filter((E) => E.kind === 'drug' && firstWord(E.name) === firstWord(P.name)
-      && [...routeSet(P.route)].some((t) => routeSet(E.route).has(t))
-      && [...E.rule.matchAll(PER_KG)].some((m) => m[3].trim() === unit));
-    if (!cands.length) continue;
-    const ok = cands.some((E) => {
-      const hit = [...E.rule.matchAll(PER_KG)].some((m) => m[3].trim() === unit && k >= parseFloat(m[1]) - 1e-9 && k <= parseFloat(m[2] ?? m[1]) + 1e-9);
-      const emax = [...E.rule.matchAll(MAX_OF)].map((m) => m[1] + ' ' + m[2].trim());
-      return hit && (emax.length === 0 || (P.max !== undefined && emax.includes(P.max)));
-    });
-    if (ok) continue;
+    const entry = PAIR_TABLE.find((t) => t.peds === P.id);
+    const pr = /^(\d+(?:\.\d+)?) ([A-Za-z]+(?: PE)?)\/kg/.exec(P.rule);
+    let cands: CardRow[]; let how: 'table' | 'scope';
+    if (entry) { cands = zt.filter((E) => entry.zt.includes(E.id)); how = 'table'; }
+    else {
+      const scope = PAIR_SCOPE[P.condition];
+      how = 'scope';
+      cands = !scope || !pr ? [] : zt.filter((E) => E.kind === 'drug' && E.tab !== undefined && scope.includes(E.tab)
+        && firstWord(E.name) === firstWord(P.name) && [...routeSet(P.route)].some((t) => routeSet(E.route).has(t))
+        && segments(E.rule).some((g) => g.unit === pr[2]));
+    }
+    if (!cands.length) { unpaired.push(P.id); continue; }
+    const alias = entry?.unit;
+    const rule = cands.filter((E) => matchSegments(P, E, alias).length > 0);
+    const good = rule.filter((E) => !atWeight || doseMatches(P, E, matchSegments(P, E, alias), alias));
+    if (good.length) {
+      agreed.push({ pedsId: P.id, zoneTapeIds: good.map((E) => E.id) });
+      pairs.push({ pedsId: P.id, pedsName: P.name, zoneTapeIds: good.map((E) => E.id), how, verdict: 'agree' });
+      continue;
+    }
     dropPeds.add(P.id);
     for (const E of cands) dropZt.add(E.id);
     leftOut.push({ pedsName: P.name, pedsRule: P.rule + (P.max ? ', max ' + P.max : ''), zoneTapeNames: cands.map((E) => `${E.name} ${E.route ?? ''}`.trim()) });
+    pairs.push({ pedsId: P.id, pedsName: P.name, zoneTapeIds: cands.map((E) => E.id), how, verdict: 'differ', why: rule.length ? 'dose at this weight' : 'per-kg rule' });
   }
-  return { dropPeds, dropZt, leftOut };
+  return { dropPeds, dropZt, leftOut, agreed, unpaired, pairs };
 }
 
 /** The footer text for a card: it names the drugs, not only how many. Empty string when nothing was left out. */
@@ -209,7 +296,8 @@ export function leftOutText(leftOut: LeftOut[]): string {
 
 // ---------------------------------------------------------------- the model
 
-const toPlate = (r: CardRow): EquipmentPlate => ({ id: r.id, name: r.name, value: r.lines.map((l) => l.dose).join(' '), basis: r.rule });
+const toPlate = (r: CardRow): EquipmentPlate => ({ id: r.id, name: r.name, value: r.lines.map((l) => l.dose).join(' '), basis: r.rule, ...(r.note ? { note: r.note } : {}) });
+export const plateOf = toPlate;
 const byName = (a: CardRow, b: CardRow): number =>
   a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }) || (a.indication ?? a.condition).localeCompare(b.indication ?? b.condition);
 
@@ -220,21 +308,45 @@ export function buildCardModel(w: number, def: PedsDoseDef): CardModel | null {
   const ztByTab = zoneTapeRows(p, tabs);
   const allZt = PEDI_TABS.flatMap((t) => ztByTab[t]);
   const peds = pedsDoseRows(def, w);
-  const { dropPeds, dropZt, leftOut } = findConflicts(peds, allZt);
-  const zt = (t: PediTab): CardRow[] => ztByTab[t].filter((r) => !dropZt.has(r.id));
-  const drawnPeds = peds.filter((r) => !UNDRAWN_GROUPS.includes(r.condition) && !dropPeds.has(r.id));
-  const pedsIn = (g: string): CardRow[] => drawnPeds.filter((r) => r.condition === g);
+  // Where the zone tape returns no drug rows (under 3 kg) read ITS per-kg rules from the first zone, so a drug whose two
+  // sources disagree on the rule stays left out and named instead of reappearing because one source went silent.
+  const silent = !allZt.some((r) => r.kind === 'drug');
+  const refPatient = silent ? resolvePatient({ weightKg: PEDI_ZONES[0].midpoint }) : null;
+  const refZt = refPatient ? PEDI_TABS.flatMap((t) => zoneTapeRows(refPatient)[t]) : allZt;
+  const { dropPeds, dropZt, leftOut, agreed, unpaired } = findConflicts(peds, refZt, !silent);
+  const unpairedSet = new Set(unpaired);
+
+  // an agreeing pair keeps the zone tape row; the dose calculator's own note is shown under it, attributed (never silently lost)
+  const peerNotes = new Map<string, { from: string; text: string }[]>();
+  for (const a of agreed) {
+    const P = peds.find((r) => r.id === a.pedsId) as CardRow;
+    if (!P.note) continue;
+    for (const id of a.zoneTapeIds) {
+      const list = peerNotes.get(id) ?? [];
+      if (!list.some((n) => n.text === P.note)) list.push({ from: def.title, text: P.note });
+      peerNotes.set(id, list);
+    }
+  }
+  const ztRow = (r: CardRow): CardRow => {
+    const pn = peerNotes.get(r.id)?.filter((n) => n.text !== r.note);
+    return pn && pn.length ? { ...r, peerNotes: pn } : r;
+  };
+  const zt = (t: PediTab): CardRow[] => ztByTab[t].filter((r) => !dropZt.has(r.id)).map(ztRow);
+  // peds-dose rows with no zone tape counterpart are drawn (the Resuscitation/Seizures groups the zone tape covers are not drawn when it answers)
+  const extras = peds.filter((r) => unpairedSet.has(r.id) && !dropPeds.has(r.id));
+  const extrasIn = (g: string): CardRow[] => extras.filter((r) => r.condition === g);
   const note = def.thresholdNote;
   const sec = (s: Partial<CardSection>): CardSection => ({ plates: [], rows: [], notes: [], ...s });
 
   const sections = {} as Record<CardKey, CardSection>;
-  sections.az = sec({ rows: [...PEDI_TABS.flatMap(zt), ...drawnPeds].sort(byName) });
+  sections.az = sec({ rows: [...PEDI_TABS.flatMap(zt), ...extras].sort(byName) });
   sections.airway = sec({ plates: zt('airway').map(toPlate), notes: tabs.airway.notes });
   sections.rsi = sec({ plateTitle: PEDI_TAB_LABELS.airway, plates: zt('airway').map(toPlate), rowTitle: PEDI_TAB_LABELS.rsi, rows: zt('rsi'), notes: [...tabs.rsi.notes, ...tabs.airway.notes] });
   sections.tubes = sec({ plates: zt('tubes').map(toPlate), notes: tabs.tubes.notes });
-  for (const k of ['seizure', 'arrest', 'shock'] as const) sections[k] = sec({ rows: zt(k), notes: tabs[k].notes });
-  for (const k of ['abx', 'sed', 'resp'] as const) sections[k] = sec({ rows: pedsIn(GROUP_HEADINGS[k] as string), notes: [note] });
-  sections.other = sec({ rows: [...zt('other'), ...pedsIn('Other')], notes: [...tabs.other.notes, note] });
+  sections.seizure = sec({ rows: [...zt('seizure'), ...extrasIn('Seizures')], notes: tabs.seizure.notes });
+  for (const k of ['arrest', 'shock'] as const) sections[k] = sec({ rows: zt(k), notes: tabs[k].notes });
+  for (const k of ['abx', 'sed', 'resp'] as const) sections[k] = sec({ rows: extrasIn(GROUP_HEADINGS[k] as string), notes: [note] });
+  sections.other = sec({ rows: [...zt('other'), ...extrasIn('Other')], notes: [...tabs.other.notes, note] });
 
   return {
     weightKg: w, header: headerLine(p),
@@ -276,7 +388,8 @@ const WEIGHT_CONDITION = /^\s*(\d{1,2}(?:\.\d{1,2})?)\s?kg\s+([a-z]+)\s*$/i;
 export function parseWeightConditionQuery(q: string): { weightKg: number; key: CardKey } | null {
   const m = WEIGHT_CONDITION.exec(q);
   if (!m) return null;
-  const key = QUERY_WORDS[m[2].toLowerCase()];
+  const word = m[2].toLowerCase();
+  const key = Object.prototype.hasOwnProperty.call(QUERY_WORDS, word) ? QUERY_WORDS[word] : undefined;
   const weightKg = parseFloat(m[1]);
   if (!key || !(weightKg > 0)) return null;
   const z = zoneFor({ weightKg });

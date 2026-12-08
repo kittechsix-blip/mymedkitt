@@ -41,6 +41,8 @@ test('rejects everything else', () => {
     '10 mg rsi', '10kg', 'rsi', '100kg rsi', '37 kg rsi', '2 kg rsi', '2.99 kg rsi', '36.01 kg rsi', '10 lb rsi', '10kg rsi dose', 'rsi 10kg', '10kgrsi',
     '10 kg ketamine', '3,5 kg shock', '20 kg defib', 'age 2 yo ET tube', '0 kg rsi', '-5 kg rsi', '10kg rsi.', '10 kgs rsi', '10kg 5', '', ' ', 'kg rsi',
     '10kg <b>', '10kg rsi; drop', '1e1 kg rsi',
+    // Object.prototype names are not condition words
+    '10kg constructor', '10kg toString', '10kg __proto__', '10kg hasOwnProperty', '10kg valueOf', '10 kg prototype',
   ]) assert.equal(pin(q), null, JSON.stringify(q));
 });
 
