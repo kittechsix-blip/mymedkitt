@@ -696,7 +696,8 @@ Give antisialagogue NOW, then proceed to topicalization in 10-15 minutes. [3][4]
 **If Apnea/Laryngospasm:**
 - Stop sedation
 - Bag-mask ventilation
-- Small dose succinylcholine 20-50 mg if spasm persists
+- **Succinylcholine:** 0.1-2 mg/kg IV if spasm persists; start low (0.1 mg/kg has broken laryngospasm with spontaneous ventilation preserved) [11]
+- No IV access: succinylcholine IM 4 mg/kg (max 150 mg) [12]
 - Let patient recover before proceeding
 
 **After Tube Placement Confirmed (two-point check: tube seen through the cords or tracheal lumen seen on the scope, PLUS waveform capnography):**
@@ -705,7 +706,7 @@ Give antisialagogue NOW, then proceed to topicalization in 10-15 minutes. [3][4]
 - Then paralytic if desired
 
 **Key Point:** Never induce or paralyze until the tube is confirmed in the trachea. [1][7]`,
-        citation: [1, 7],
+        citation: [1, 7, 11, 12],
         next: 'awake-technique-choice',
         summary: 'Ketamine 20mg IV aliquots q2min to light sedation — NEVER paralyze until you see cords; watch for apnea at high doses',
         safetyLevel: 'warning',
@@ -1119,7 +1120,8 @@ Awake technique preserves spontaneous breathing. If patient becomes apneic or ca
 - Continuous positive pressure may break spasm
 
 **Step 3: If Spasm Persists (>30 sec):**
-- **Succinylcholine 20-50 mg IV** (sub-intubating dose)
+- **Succinylcholine:** 0.1-2 mg/kg IV; start low, 0.1 mg/kg has broken laryngospasm with spontaneous ventilation preserved [11]
+- **No IV access:** succinylcholine IM 4 mg/kg (max 150 mg) [12]
 - This will relax cords
 - Be ready to ventilate and intubate
 
@@ -1133,9 +1135,9 @@ Awake technique preserves spontaneous breathing. If patient becomes apneic or ca
 - Light sedation (not heavy)
 - Have succinylcholine immediately available
 - Experienced operator with gentle technique [1][7]`,
-        citation: [1, 7],
+        citation: [1, 7, 11, 12],
         next: 'awake-success',
-        summary: 'Laryngospasm: remove stimulus → bag-mask → succinylcholine 20-50mg if persists >30s; have sux immediately available',
+        summary: 'Laryngospasm: remove stimulus → bag-mask → succinylcholine 0.1-2 mg/kg IV (IM 4 mg/kg, max 150 mg, if no IV) if persists >30s; have sux immediately available',
         safetyLevel: 'critical',
     },
     {
@@ -1244,4 +1246,6 @@ export const AWAKE_INTUBATION_CITATIONS = [
     { num: 7, text: 'Weingart SD. Ketamine-Based Alternatives to Rapid Sequence Intubation. Emerg Med Clin North Am. 2019;37(3):473-491. PMID: 31262415' },
     { num: 8, text: 'Hu R, et al. Dexmedetomidine versus Other Sedatives for Awake Fiberoptic Intubation: A Meta-Analysis. PLoS One. 2022;17(7):e0271429. PMID: 35862447' },
     { num: 9, text: 'NYSORA. Regional and Topical Anesthesia for Awake Endotracheal Intubation. 2024. https://www.nysora.com/techniques/head-and-neck-blocks/airway/' },
+    { num: 11, text: 'Gavel G, Walker RWM. Laryngospasm in anaesthesia. Contin Educ Anaesth Crit Care Pain. 2014;14(2):47-51. doi:10.1093/bjaceaccp/mkt031' },
+    { num: 12, text: 'Quelicin (succinylcholine chloride) injection, prescribing information, section 2.4 Intramuscular Use. Hospira/Pfizer. DailyMed setid fb08161e-7711-406d-e7b3-ea4515c07983. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fb08161e-7711-406d-e7b3-ea4515c07983' },
 ];
