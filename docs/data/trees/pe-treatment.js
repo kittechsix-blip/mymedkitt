@@ -534,7 +534,7 @@ export const PE_TREATMENT_CRITICAL_ACTIONS = [
     { text: 'Early vasopressors: norepinephrine preferred; push-dose phenylephrine 100-200 mcg for immediate support', nodeId: 'pe-crashing-resus' },
     { text: 'Activate PERT immediately for Category D-E (Class 1 recommendation, 2026 AHA/ACC)', nodeId: 'pe-crashing-resus' },
     { text: 'UFH without bolus if thrombolysis imminent; give alteplase BEFORE heparin to reduce bleeding', nodeId: 'pe-crashing-reperfusion' },
-    { text: 'Thrombolysis: alteplase 100 mg over 2h (standard) or 50 mg bolus (reduced-dose/cardiac arrest)', nodeId: 'pe-crashing-reperfusion' },
+    { text: 'Thrombolysis: alteplase 100 mg over 2h (standard) or 50 mg over 2h (reduced-dose); 50 mg IV bolus only in cardiac arrest', nodeId: 'pe-crashing-reperfusion' },
     { text: 'Mechanical thrombectomy and CDT both reasonable for stable intermediate-risk — guideline does not prefer either (PEERLESS: no mortality/bleeding difference)', nodeId: 'pe-advanced-interventions' },
     { text: 'Bradycardia (HR <40) is most ominous sign — harbinger of brady-asystolic arrest', nodeId: 'pe-crashing' },
 ];
