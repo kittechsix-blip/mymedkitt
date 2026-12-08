@@ -340,7 +340,7 @@ export const CARDIAC_ARREST_NODES: DecisionNode[] = [
     type: 'info',
     module: 6,
     title: 'No Cardiac Activity on POCUS',
-    body: '**No cardiac activity on POCUS after adequate resuscitation = strong futility signal.**\n\nCombined with ETCO2 <10 mmHg after 20 minutes = near-zero survival probability (EMCrit) [1][4][11].\n\n**Before termination, confirm:**\n• Adequate CPR quality maintained (ETCO2 was >20 at some point)\n• All reversible causes considered and treated\n• No hypothermia (warm the patient before declaring death)\n• No toxin ingestion requiring prolonged resuscitation\n• ECPR not available or not indicated\n\nIf all criteria met and team consensus → proceed to termination.',
+    body: '**No cardiac activity on POCUS after adequate resuscitation = strong futility signal.**\n\nIn intubated patients, failure to reach ETCO2 >10 mmHg on waveform capnography after 20 minutes of ALS may be considered as one component of a multimodal decision to stop, never alone (AHA 2025, Class 2b). Do not use an ETCO2 cutoff in nonintubated patients (Class 3: Harm). POCUS for prognostication is not well established (Class 2b); absent cardiac activity is not a stand-alone reason to stop [5].\n\n**Before termination, confirm:**\n• Adequate CPR quality maintained (ETCO2 was >20 at some point)\n• All reversible causes considered and treated\n• No hypothermia (warm the patient before declaring death)\n• No toxin ingestion requiring prolonged resuscitation\n• ECPR not available or not indicated\n\nIf all criteria met and team consensus → proceed to termination.',
     citation: [1, 4, 11],
     next: 'ca-code-called',
     summary: 'Adequate CPR confirmed, causes treated, no hypothermia',
