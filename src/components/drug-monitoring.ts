@@ -77,8 +77,8 @@ export function parseRow(row: string): MonRow {
     // style intervals / targets where they stand, at any depth
     const marks: [number, number][] = [];
     const ri = intervalRe();
-    while ((r = ri.exec(core))) marks.push([r.index, r.index + r[0].length]);
-    const g = /\b(?:target|goal)s?\s+(?:[≥≤<>~]\s?)?\d[\d.,–-]*(?:\s?(?:[A-Za-zµ]+(?:\/[A-Za-zµ]+)+|mmHg|%|bpm|seconds|sec|mg|mcg|mL|units?|mEq|mmol|ng|IU))?/gi;
+    while ((r = ri.exec(core))) { const lead = /\b(?:twice|once|thrice)\s+$/i.exec(core.slice(0, r.index)); marks.push([lead ? lead.index : r.index, r.index + r[0].length]); } // 'twice weekly' is one mark
+    const g = /\b(?:target|goal)s?\s+(?:[≥≤<>~]\s?)?\d[\d.,–-]*(?:\s?(?:[A-Za-zµ]+(?:\/[A-Za-zµ]+)+|mmHg|%|bpm|seconds|sec|mg|mcg|mL|units?|mEq|mmol|ng|IU|s(?![A-Za-z])))?/gi;
     while ((r = g.exec(core))) marks.push([r.index + r[0].search(/\s/) + 1, r.index + r[0].length]);
     marks.sort((a, b) => a[0] - b[0]);
     const clean: [number, number][] = [];
@@ -149,6 +149,7 @@ function draw(p: HTMLElement): void {
       row.append(what, val);
     } else {
       what.classList.add('mon-what--wide');
+      if (nv) what.setAttribute('aria-colspan', '2');
       if (r.endp) what.append(el('span', 'mon-x', r.endp));
       row.append(what);
     }

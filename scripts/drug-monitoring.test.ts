@@ -60,3 +60,10 @@ test('a single sentence with no value stays as it is', () => {
 test('abbreviations and decimals do not split a row', () => {
   assert.equal(splitRows('Check K 4.5 e.g. daily. Next.').length, 2);
 });
+
+test('a seconds unit and a leading multiplier stay with their mark (review minors)', () => {
+  const [a] = planMonitoring('ACT during PCI (target 225-300s)');
+  assert.deepEqual(a.marks.map(([x, y]) => a.what.slice(x, y)), ['225-300s']);
+  const [b] = planMonitoring('CBC twice weekly (myelosuppression)');
+  assert.deepEqual(b.marks.map(([x, y]) => b.what.slice(x, y)), ['twice weekly']);
+});

@@ -115,7 +115,7 @@ test('no horizontal overflow of the sheet at 390 wide, every drug opened', async
   const ids = await page.evaluate(() => window.__all().filter((d) => d.monitoring).map((d) => d.id));
   assert.ok(ids.length > 100);
   const bad = [];
-  for (const id of ids.slice(0, 120)) {
+  for (const id of ids) {
     await show(page, id);
     const s = await sheet(page);
     if (!s) { bad.push(id + ' none'); continue; }

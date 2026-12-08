@@ -11805,7 +11805,7 @@ body:has(> .contextual-toolbar) footer.legal-footer {
 }
 
 /* Monitoring sheet (r07): a framed, ruled what / when table, sibling of the dose table (same frame, cream head plate, rules). Words are real markup. */
-.drug-window p.info-page-text.mon-sheet {
+.drug-window p.info-page-text.mon-sheet { position: relative;
   display: grid; grid-template-columns: minmax(0, 1fr); margin: 4px 0 6px; padding: 0; overflow: hidden;
   background: #FFFFFF; border: 1px solid #D9BFA8; border-radius: 4px;
   box-shadow: 0 1px 0 rgba(255,255,255,.8), 0 1px 2px rgba(36,16,4,.12);
@@ -11834,7 +11834,7 @@ body:has(> .contextual-toolbar) footer.legal-footer {
 .drug-window .mon-x { font-size: 0; line-height: 0; color: transparent; }
 /* intervals that stay inside their sentence */
 .drug-window .mon-n { font-family: 'IBM Plex Mono', var(--font-mono); font-weight: 600; font-size: 16px; letter-spacing: -.02em; color: var(--k-umber, #8A3324); background: #F8F0E4; padding: 0 3px; border-radius: 3px; }
-@media (max-width: 330px) { .drug-window p.info-page-text.mon-sheet--two { grid-template-columns: minmax(0, 1fr); } .drug-window .mon-sheet--two .mon-hc:last-child { display: none; } .drug-window .mon-sheet--two .mon-hc:first-child { grid-column: 1 / -1; border-right: 0; } }
+@media (max-width: 330px) { .drug-window p.info-page-text.mon-sheet--two { grid-template-columns: minmax(0, 1fr); } .drug-window .mon-sheet--two .mon-hc:last-child { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; } .drug-window .mon-sheet--two .mon-hc:first-child { grid-column: 1 / -1; border-right: 0; } }
 
 
 /* References: the shelf key (shared with the consult shelf above) and its numbered entries */
