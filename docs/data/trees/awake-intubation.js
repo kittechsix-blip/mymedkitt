@@ -696,7 +696,7 @@ Give antisialagogue NOW, then proceed to topicalization in 10-15 minutes. [3][4]
 **If Apnea/Laryngospasm:**
 - Stop sedation
 - Bag-mask ventilation
-- **Succinylcholine:** 0.1-2 mg/kg IV if spasm persists; start low (0.1 mg/kg has broken laryngospasm with spontaneous ventilation preserved) [11]
+- If spasm persists: succinylcholine 0.1 mg/kg IV (sub-intubating dose; has broken laryngospasm with spontaneous ventilation preserved), escalate toward 2 mg/kg if no response [11]
 - No IV access: succinylcholine IM 4 mg/kg (max 150 mg) [12]
 - Let patient recover before proceeding
 
@@ -1120,8 +1120,8 @@ Awake technique preserves spontaneous breathing. If patient becomes apneic or ca
 - Continuous positive pressure may break spasm
 
 **Step 3: If Spasm Persists (>30 sec):**
-- **Succinylcholine:** 0.1-2 mg/kg IV; start low, 0.1 mg/kg has broken laryngospasm with spontaneous ventilation preserved [11]
-- **No IV access:** succinylcholine IM 4 mg/kg (max 150 mg) [12]
+- Succinylcholine 0.1 mg/kg IV (sub-intubating dose; has broken laryngospasm with spontaneous ventilation preserved), escalate toward 2 mg/kg if no response [11]
+- No IV access: succinylcholine IM 4 mg/kg (max 150 mg) [12]
 - This will relax cords
 - Be ready to ventilate and intubate
 
@@ -1137,7 +1137,7 @@ Awake technique preserves spontaneous breathing. If patient becomes apneic or ca
 - Experienced operator with gentle technique [1][7]`,
         citation: [1, 7, 11, 12],
         next: 'awake-success',
-        summary: 'Laryngospasm: remove stimulus → bag-mask → succinylcholine 0.1-2 mg/kg IV (IM 4 mg/kg, max 150 mg, if no IV) if persists >30s; have sux immediately available',
+        summary: 'Laryngospasm: remove stimulus → bag-mask → succinylcholine 0.1 mg/kg IV, escalate toward 2 mg/kg (IM 4 mg/kg, max 150 mg, if no IV) if persists >30s; have sux immediately available',
         safetyLevel: 'critical',
     },
     {
