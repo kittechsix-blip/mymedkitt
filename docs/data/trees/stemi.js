@@ -106,7 +106,7 @@ export const STEMI_NODES = [
         calculatorLinks: [{ id: 'sgarbossa', label: 'Sgarbossa Criteria' }],
         images: [
             { src: 'images/stemi/sgarbossa-criteria-diagram.svg', alt: 'Three idealized LBBB beats on an ECG grid. Concordant ST elevation of 1 mm or more scores 5 points. Concordant ST depression of 1 mm or more in V1 to V3 scores 3 points. Excessively discordant ST elevation of 5 mm or more scores 2 points. A score of 3 or more is highly specific for acute MI in LBBB.', caption: 'Sgarbossa criteria in LBBB (original diagram)' },
-            { src: 'images/stemi/lbbb-discordant-ste-commons.jpg', alt: 'Twelve-lead ECG with left bundle branch block and about 8 mm of excessively discordant ST elevation in lead V2', caption: 'Real LBBB ECG: excessively discordant ST elevation in V2 (criterion 3). Image: Doc James, Wikimedia Commons, CC BY-SA 4.0.' },
+            { src: 'images/stemi/lbbb-discordant-ste-commons.jpg', alt: 'Twelve-lead ECG with left bundle branch block and about 8 mm of excessively discordant ST elevation in lead V2', caption: 'Real LBBB ECG: excessively discordant ST elevation in V2 (criterion 3). Image: Doc James, Wikimedia Commons, CC BY-SA 4.0. (ST/S about \u22120.4, Smith-positive)' },
             { src: 'images/stemi/anterior-stemi.png', alt: 'LBBB ECG pattern', caption: 'LBBB pattern: evaluate each lead for concordance vs expected discordance' },
         ],
         options: [

@@ -1,63 +1,64 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 690" width="960" height="690" role="img" aria-labelledby="t d" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 1500" width="420" height="1500" role="img" aria-labelledby="t d" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
 <title id="t">Sgarbossa criteria in LBBB</title>
-<desc id="d">Three idealized LBBB beats on an ECG grid: concordant ST elevation of 1 mm or more (5 points), concordant ST depression of 1 mm or more in V1 to V3 (3 points), and excessively discordant ST elevation of 5 mm or more (2 points).</desc>
+<desc id="d">Three idealized LBBB beats on an ECG grid, stacked top to bottom: concordant ST elevation of 1 mm or more (5 points), concordant ST depression of 1 mm or more in V1 to V3 (3 points), and excessively discordant ST elevation of 5 mm or more (2 points), shown with ST 5 mm and S 10 mm so ST/S is -0.5.</desc>
 <defs><pattern id="sm" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M14 0H0V14" fill="none" stroke="#efe2d3" stroke-width="1"/></pattern>
 <pattern id="lg" width="70" height="70" patternUnits="userSpaceOnUse"><rect width="70" height="70" fill="url(#sm)"/><path d="M70 0H0V70" fill="none" stroke="#dcc5ac" stroke-width="1.6"/></pattern>
-<marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#a8431f"/></marker></defs>
-<rect width="960" height="690" fill="#fbf8f3"/>
-<g transform="translate(20 0)">
-<circle cx="14" cy="30" r="14" fill="#a8431f"/><text x="14" y="37" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">1</text>
-<text x="36" y="37" font-size="19" font-weight="700" fill="#1d2730">Concordant ST elevation</text>
-<text x="0" y="72" font-size="18" fill="#5b6670">Positive QRS, ST up ≥1 mm</text>
-<g transform="translate(0 100)">
-<rect width="280" height="350" fill="url(#lg)" stroke="#dcc5ac" stroke-width="1.6"/>
-<line x1="0" y1="200" x2="280" y2="200" stroke="#5b6670" stroke-width="1.6" stroke-dasharray="7 5"/>
-<path d="M34 30V24H112V30" fill="none" stroke="#5b6670" stroke-width="1.5"/><text x="73" y="16" text-anchor="middle" font-size="15" fill="#5b6670">QRS ≥120 ms</text>
-<path d="M0 200 H34 C48 200 58 130 80 60 C88 48 96 60 100 100 C104 140 108 160 112 172 C130 160 155 150 180 148 C205 146 220 152 240 172 C250 185 256 200 266 200 H280" fill="none" stroke="#1d2730" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="112" cy="172" r="5" fill="#fbf8f3" stroke="#a8431f" stroke-width="2.4"/>
-<line x1="118" y1="172" x2="140" y2="172" stroke="#a8431f" stroke-width="1.5"/>
-<line x1="134" y1="200" x2="134" y2="172" stroke="#a8431f" stroke-width="2.2" marker-start="url(#ah)" marker-end="url(#ah)"/>
-<text x="144" y="192" font-size="19" font-weight="700" fill="#a8431f">2 mm</text>
-<text x="92" y="160" text-anchor="end" font-size="17" font-weight="700" fill="#a8431f">J</text>
-<text x="6" y="222" font-size="14" fill="#5b6670">PR/TP baseline</text>
-</g>
-<rect x="0" y="472" width="280" height="44" rx="10" fill="#a8431f"/><text x="140" y="502" text-anchor="middle" font-size="25" font-weight="700" fill="#fff">5 points</text>
-</g>
-<g transform="translate(340 0)">
-<circle cx="14" cy="30" r="14" fill="#a8431f"/><text x="14" y="37" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">2</text>
-<text x="36" y="37" font-size="19" font-weight="700" fill="#1d2730">Concordant ST depression</text>
-<text x="0" y="72" font-size="18" fill="#5b6670">V1-V3, deep S, ST down ≥1 mm</text>
-<g transform="translate(0 100)">
-<rect width="280" height="350" fill="url(#lg)" stroke="#dcc5ac" stroke-width="1.6"/>
-<line x1="0" y1="200" x2="280" y2="200" stroke="#5b6670" stroke-width="1.6" stroke-dasharray="7 5"/>
-<path d="M34 30V24H112V30" fill="none" stroke="#5b6670" stroke-width="1.5"/><text x="73" y="16" text-anchor="middle" font-size="15" fill="#5b6670">QRS ≥120 ms</text>
-<path d="M0 200 H34 C46 200 54 220 62 260 C70 300 78 330 90 332 C102 334 108 270 112 228 C130 232 155 236 180 236 C205 236 220 232 240 220 C250 212 256 200 266 200 H280" fill="none" stroke="#1d2730" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="112" cy="228" r="5" fill="#fbf8f3" stroke="#a8431f" stroke-width="2.4"/>
-<line x1="118" y1="228" x2="140" y2="228" stroke="#a8431f" stroke-width="1.5"/>
-<line x1="134" y1="200" x2="134" y2="228" stroke="#a8431f" stroke-width="2.2" marker-start="url(#ah)" marker-end="url(#ah)"/>
-<text x="144" y="219" font-size="19" font-weight="700" fill="#a8431f">2 mm</text>
-<text x="92" y="258" text-anchor="end" font-size="17" font-weight="700" fill="#a8431f">J</text>
-</g>
-<rect x="0" y="472" width="280" height="44" rx="10" fill="#a8431f"/><text x="140" y="502" text-anchor="middle" font-size="25" font-weight="700" fill="#fff">3 points</text>
-</g>
-<g transform="translate(660 0)">
-<circle cx="14" cy="30" r="14" fill="#a8431f"/><text x="14" y="37" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">3</text>
-<text x="36" y="37" font-size="19" font-weight="700" fill="#1d2730">Excessively discordant STE</text>
-<text x="0" y="72" font-size="18" fill="#5b6670">Negative QRS, ST up ≥5 mm</text>
-<g transform="translate(0 100)">
-<rect width="280" height="350" fill="url(#lg)" stroke="#dcc5ac" stroke-width="1.6"/>
-<line x1="0" y1="200" x2="280" y2="200" stroke="#5b6670" stroke-width="1.6" stroke-dasharray="7 5"/>
-<path d="M34 30V24H112V30" fill="none" stroke="#5b6670" stroke-width="1.5"/><text x="73" y="16" text-anchor="middle" font-size="15" fill="#5b6670">QRS ≥120 ms</text>
-<path d="M0 200 H34 C46 200 54 225 62 270 C70 315 80 340 92 340 C106 340 108 200 114 130 C132 122 155 112 180 115 C205 118 220 124 240 150 C250 165 256 200 266 200 H280" fill="none" stroke="#1d2730" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="114" cy="130" r="5" fill="#fbf8f3" stroke="#a8431f" stroke-width="2.4"/>
-<line x1="120" y1="130" x2="142" y2="130" stroke="#a8431f" stroke-width="1.5"/>
-<line x1="136" y1="200" x2="136" y2="130" stroke="#a8431f" stroke-width="2.2" marker-start="url(#ah)" marker-end="url(#ah)"/>
-<text x="146" y="170" font-size="19" font-weight="700" fill="#a8431f">5 mm</text>
-<text x="94" y="118" text-anchor="end" font-size="17" font-weight="700" fill="#a8431f">J</text>
-</g>
-<rect x="0" y="472" width="280" height="44" rx="10" fill="#a8431f"/><text x="140" y="502" text-anchor="middle" font-size="25" font-weight="700" fill="#fff">2 points</text>
-<text x="0" y="548" font-size="17" font-weight="700" fill="#1d2730">Smith-modified:</text><text x="0" y="572" font-size="17" fill="#1d2730">ST/S ratio ≤ −0.25</text><text x="0" y="595" font-size="17" fill="#5b6670">(replaces the 5 mm rule)</text>
-</g>
-<line x1="20" y1="624" x2="940" y2="624" stroke="#dcc5ac" stroke-width="1.5"/>
-<text x="480" y="662" text-anchor="middle" font-size="25" font-weight="700" fill="#1d2730">Score ≥3 = high specificity for acute MI in LBBB</text>
+<marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#a8431f"/></marker></defs>
+<rect width="420" height="1500" fill="#fbf8f3"/>
+<circle cx="35" cy="28" r="15" fill="#a8431f"/><text x="35" y="35" text-anchor="middle" font-size="21" font-weight="700" fill="#fff">1</text>
+<text x="58" y="36" font-size="24" font-weight="700" fill="#1d2730">Concordant ST elevation</text>
+<text x="20" y="68" font-size="20" fill="#5b6670">Positive QRS, ST up ≥1 mm</text>
+<g transform="translate(70 84)">
+<rect width="280" height="265" fill="url(#lg)" stroke="#dcc5ac" stroke-width="1.6"/>
+<line x1="0" y1="205" x2="280" y2="205" stroke="#5b6670" stroke-width="1.6" stroke-dasharray="7 5"/>
+<path d="M34 30V24H90V30" fill="none" stroke="#5b6670" stroke-width="1.5" transform="translate(0 0)"/><text x="34" y="18" font-size="20" fill="#5b6670">QRS ≥120 ms</text>
+<g transform="translate(0 205)">
+<path d="M0 0 H34 C42 0 48 -70 58 -140 C62 -150 68 -146 72 -110 C76 -70 84 -40 90 -28 C108 -38 135 -48 160 -50 C185 -52 205 -46 225 -28 C238 -16 246 0 256 0 H280" fill="none" stroke="#1d2730" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="90" cy="-28" r="5" fill="#fbf8f3" stroke="#a8431f" stroke-width="2.4"/>
+<line x1="96" y1="-28" x2="116" y2="-28" stroke="#a8431f" stroke-width="1.5"/>
+<line x1="110" y1="0" x2="110" y2="-28" stroke="#a8431f" stroke-width="2.2" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<text x="120" y="-6" font-size="22" font-weight="700" fill="#a8431f">2 mm</text>
+<text x="80" y="-42" text-anchor="end" font-size="20" font-weight="700" fill="#a8431f">J</text>
+<text x="6" y="28" font-size="20" fill="#5b6670">PR/TP baseline</text>
+</g></g>
+<rect x="70" y="363" width="280" height="48" rx="10" fill="#a8431f"/><text x="210" y="396" text-anchor="middle" font-size="26" font-weight="700" fill="#fff">5 points</text>
+<circle cx="35" cy="468" r="15" fill="#a8431f"/><text x="35" y="475" text-anchor="middle" font-size="21" font-weight="700" fill="#fff">2</text>
+<text x="58" y="476" font-size="24" font-weight="700" fill="#1d2730">Concordant ST depression</text>
+<text x="20" y="508" font-size="20" fill="#5b6670">V1-V3, deep S, ST down ≥1 mm</text>
+<g transform="translate(70 524)">
+<rect width="280" height="230" fill="url(#lg)" stroke="#dcc5ac" stroke-width="1.6"/>
+<line x1="0" y1="60" x2="280" y2="60" stroke="#5b6670" stroke-width="1.6" stroke-dasharray="7 5"/>
+<path d="M34 30V24H90V30" fill="none" stroke="#5b6670" stroke-width="1.5" transform="translate(0 0)"/><text x="34" y="18" font-size="20" fill="#5b6670">QRS ≥120 ms</text>
+<g transform="translate(0 60)">
+<path d="M0 0 H34 C42 0 48 20 54 60 C60 100 66 130 72 132 C82 134 88 70 90 28 C108 32 135 36 160 40 C185 44 205 54 222 52 C240 50 246 20 258 0 H280" fill="none" stroke="#1d2730" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="90" cy="28" r="5" fill="#fbf8f3" stroke="#a8431f" stroke-width="2.4"/>
+<line x1="96" y1="28" x2="116" y2="28" stroke="#a8431f" stroke-width="1.5"/>
+<line x1="110" y1="0" x2="110" y2="28" stroke="#a8431f" stroke-width="2.2" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<text x="120" y="22" font-size="22" font-weight="700" fill="#a8431f">2 mm</text>
+<text x="80" y="54" text-anchor="end" font-size="20" font-weight="700" fill="#a8431f">J</text>
+</g></g>
+<rect x="70" y="768" width="280" height="48" rx="10" fill="#a8431f"/><text x="210" y="801" text-anchor="middle" font-size="26" font-weight="700" fill="#fff">3 points</text>
+<circle cx="35" cy="874" r="15" fill="#a8431f"/><text x="35" y="881" text-anchor="middle" font-size="21" font-weight="700" fill="#fff">3</text>
+<text x="58" y="882" font-size="24" font-weight="700" fill="#1d2730">Excessively discordant STE</text>
+<text x="20" y="914" font-size="20" fill="#5b6670">Negative QRS, ST up ≥5 mm</text>
+<g transform="translate(70 930)">
+<rect width="280" height="300" fill="url(#lg)" stroke="#dcc5ac" stroke-width="1.6"/>
+<line x1="0" y1="130" x2="280" y2="130" stroke="#5b6670" stroke-width="1.6" stroke-dasharray="7 5"/>
+<path d="M34 30V24H90V30" fill="none" stroke="#5b6670" stroke-width="1.5" transform="translate(0 0)"/><text x="34" y="18" font-size="20" fill="#5b6670">QRS ≥120 ms</text>
+<g transform="translate(0 130)">
+<path d="M0 0 H34 C42 0 48 30 54 80 C60 125 64 140 70 140 C80 140 86 20 90 -70 C108 -80 135 -88 160 -88 C185 -90 205 -80 225 -50 C238 -30 246 0 256 0 H280" fill="none" stroke="#1d2730" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="90" cy="-70" r="5" fill="#fbf8f3" stroke="#a8431f" stroke-width="2.4"/>
+<line x1="96" y1="-70" x2="116" y2="-70" stroke="#a8431f" stroke-width="1.5"/>
+<line x1="110" y1="0" x2="110" y2="-70" stroke="#a8431f" stroke-width="2.2" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<text x="120" y="-28" font-size="22" font-weight="700" fill="#a8431f">5 mm</text>
+<text x="80" y="-84" text-anchor="end" font-size="20" font-weight="700" fill="#a8431f">J</text>
+<line x1="76" y1="140" x2="116" y2="140" stroke="#a8431f" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="110" y1="0" x2="110" y2="140" stroke="#a8431f" stroke-width="2.2" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<text x="120" y="118" font-size="22" font-weight="700" fill="#a8431f">S 10 mm</text>
+<text x="120" y="34" font-size="20" font-weight="700" fill="#1d2730">ST/S = 5/−10</text><text x="120" y="58" font-size="20" font-weight="700" fill="#1d2730">= −0.5</text>
+</g></g>
+<rect x="70" y="1244" width="280" height="48" rx="10" fill="#a8431f"/><text x="210" y="1277" text-anchor="middle" font-size="26" font-weight="700" fill="#fff">2 points</text>
+<text x="70" y="1326" font-size="20" font-weight="700" fill="#1d2730">Smith-modified:</text><text x="70" y="1352" font-size="20" fill="#1d2730">ST/S ratio ≤ −0.25</text><text x="70" y="1378" font-size="20" fill="#5b6670">(replaces the 5 mm rule)</text>
+<line x1="20" y1="1414" x2="400" y2="1414" stroke="#dcc5ac" stroke-width="1.5"/>
+<text x="210" y="1452" text-anchor="middle" font-size="22" font-weight="700" fill="#1d2730">Score ≥3 = high specificity</text><text x="210" y="1482" text-anchor="middle" font-size="22" font-weight="700" fill="#1d2730">for acute MI in LBBB</text>
 </svg>
