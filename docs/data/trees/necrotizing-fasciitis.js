@@ -11,7 +11,7 @@ export const NECROTIZING_FASCIITIS_NODES = [
         type: 'question',
         module: 1,
         title: 'Necrotizing Fasciitis — Initial Assessment',
-        body: '[NSTI Steps Summary](#/info/nf-summary)\n\n**Necrotizing Soft Tissue Infection (NSTI)** is a rapidly progressive, life-threatening infection of the fascia and subcutaneous tissue with mortality of **25-35%** even with treatment. [1][2]\n\n**Key Principle:** This is a CLINICAL and SURGICAL diagnosis. Labs and imaging may support suspicion but CANNOT rule out NSTI. When in doubt, get surgery to the bedside. [2][3]\n\n**Hard Signs (high specificity):** [2]\n• Hemorrhagic bullae (~96% specific)\n• Crepitus / gas on imaging\n• Skin necrosis or violaceous discoloration\n• "Dishwater" gray wound drainage\n\n**Soft Signs (variable sensitivity):**\n• Pain out of proportion to exam (~90% sensitive) [2]\n• Rapidly spreading erythema/edema\n• Systemic toxicity with focal pain\n• Edema extending beyond erythema borders\n\n[NSTI Classification](#/info/nf-classification)\n\nAssess hemodynamic status:',
+        body: '[NSTI Steps Summary](#/info/nf-summary)\n\n**Necrotizing Soft Tissue Infection (NSTI)** is a rapidly progressive, life-threatening infection of the fascia and subcutaneous tissue with mortality of **25-35%** even with treatment. [1][2]\n\n**Key Principle:** This is a CLINICAL and SURGICAL diagnosis. Labs and imaging may support suspicion but CANNOT rule out NSTI. When in doubt, get surgery to the bedside. [2][3]\n\n**Hard Signs (high specificity):** [2]\n• Hemorrhagic bullae (~96% specific)\n• Crepitus / gas on imaging\n• Skin necrosis or violaceous discoloration\n• "Dishwater" gray wound drainage\n\n**Soft Signs (variable sensitivity):**\n• Pain out of proportion to exam (~90% sensitive) [2]\n• Rapidly spreading erythema/edema\n• Systemic toxicity with focal pain\n• Edema extending beyond erythema borders\n\n[NSTI Classification](#/info/nf-classification)\n\nSelect the best description:',
         citation: [1, 2, 3],
         options: [
             {
@@ -411,10 +411,10 @@ export const NECROTIZING_FASCIITIS_CITATIONS = [
     },
     {
         num: 12,
-        text: 'Parks T, et al. Systematic review: intravenous immunoglobulin for streptococcal toxic shock syndrome. Clin Infect Dis. 2018;67(9):1434-1436.',
+        text: 'Parks T, et al. Polyspecific Intravenous Immunoglobulin in Clindamycin-treated Patients With Streptococcal Toxic Shock Syndrome: A Systematic Review and Meta-analysis. Clin Infect Dis. 2018;67(9):1434-1436. PMID 29788397.',
     },
     {
         num: 13,
-        text: 'Levett D, et al. Systematic review of adjunctive hyperbaric oxygen therapy for necrotising fasciitis. Diving Hyperb Med. 2015;45(3):139-145.',
+        text: 'Levett D, Bennett MH, Millar I. Adjunctive hyperbaric oxygen for necrotizing fasciitis. Cochrane Database Syst Rev. 2015;1:CD007937. PMID 25879088.',
     },
 ];
