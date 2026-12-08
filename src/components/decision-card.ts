@@ -690,7 +690,7 @@ function renderNodeImages(container: HTMLElement, node: DecisionNode, openable =
 
   for (const img of node.images) {
     const figure = document.createElement('figure');
-    figure.className = 'wizard-image-figure';
+    figure.className = 'wizard-image-figure' + (img.uncapped ? ' wizard-image-figure--uncapped' : '');
 
     const imgEl = document.createElement('img');
     imgEl.src = img.src;

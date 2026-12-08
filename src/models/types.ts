@@ -27,6 +27,8 @@ export interface NodeImage {
   alt: string;
   /** Optional figure caption displayed below image */
   caption?: string;
+  /** Opt out of the 170 px inline height cap on option cards (tall/portrait figures only) */
+  uncapped?: boolean;
 }
 
 // -------------------------------------------------------------------

@@ -3248,6 +3248,8 @@ body.critical-actions-open {
 .decision-card--figure-capped .wizard-image-figure > .wizard-image {
   width: 100%; height: 170px; max-height: 170px; object-fit: contain; padding: 6px; cursor: zoom-in;
 }
+/* opt-out for tall figures (NodeImage.uncapped): full width, natural height, stays in the reading column */
+.decision-card--figure-capped .wizard-image-figure--uncapped > .wizard-image { height: auto; max-height: none; width: 100%; max-width: 100%; }
 .decision-card--figure-capped .wizard-image-figure > .wizard-image-caption { padding: 7px 12px 8px; }
 .decision-card--figure-capped .wizard-image-figure > .wizard-image:focus-visible { outline: 3px solid var(--color-primary, #8A3324); outline-offset: -3px; }
 
