@@ -58,7 +58,7 @@ export function buildUsedIn(drugId: string, onOpen: (treeId: string, nodeId: str
         }
       }
     });
-    list.appendChild(more);
+    sec.appendChild(more);
   }
   return sec;
 }

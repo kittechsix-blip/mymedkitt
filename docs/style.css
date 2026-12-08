@@ -10448,7 +10448,7 @@ del[data-ts-kind="strike"] { text-decoration: line-through; text-decoration-thic
   content: ""; position: absolute; right: 17px; top: 50%; width: 8px; height: 8px; margin-top: -5px; box-sizing: border-box;
   border-right: 2px solid var(--uin-umber); border-top: 2px solid var(--uin-umber); transform: rotate(45deg);
 }
-.drug-window .drug-used-in__more { justify-content: center; padding: 10px 16px; font: 600 15px/1.25 var(--font-sans); color: var(--uin-umber); }
+.drug-window .drug-used-in__more { justify-content: center; width: calc(100% - 6px); margin: 6px 3px 6px; padding: 10px 16px; font: 600 15px/1.25 var(--font-sans); color: var(--uin-umber); }
 .drug-window .drug-used-in__more::after {
   content: ""; width: 7px; height: 7px; margin: -4px 0 0 10px; box-sizing: border-box;
   border-right: 2px solid var(--uin-umber); border-bottom: 2px solid var(--uin-umber); transform: rotate(45deg);

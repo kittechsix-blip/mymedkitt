@@ -1,23 +1,19 @@
 // Builds src/services/drug-usage-index.ts: for each drug, the consults whose cards name it (the "Used in" block).
-// Run after tsc (reads compiled docs/data). `--check` regenerates in memory and fails on drift or any gate failure.
+// Run after tsc (reads compiled docs/data). `--check` (manual) regenerates in memory and fails on full drift or any gate failure.
 import { existsSync, readFileSync, writeFileSync } from 'fs';
-import { resolve, dirname } from 'path';
-import { fileURLToPath, pathToFileURL } from 'url';
-import { TREE_REGISTRY } from './tree-registry.mjs';
+import { resolve } from 'path';
+import { root, norm, baseOf, hasParen, loadDrugs, loadTrees, treatmentDrugs, makeGate } from './drug-usage-gate.mjs';
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const docsDir = resolve(root, 'docs');
 const OUT = resolve(root, 'src/services/drug-usage-index.ts');
 const CHECK = process.argv.includes('--check');
-const TREAT = ['firstLine', 'alternative', 'pcnAllergy', 'otherOption'];
 
-const norm = (s) => s.toLowerCase().replace(/\s+/g, ' ').trim();
-const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-
-const { ALL_DRUGS } = await import(pathToFileURL(resolve(docsDir, 'data/drug-store.js')).href);
+const ALL_DRUGS = await loadDrugs();
 const drugById = new Map(ALL_DRUGS.map((d) => [d.id, d]));
+const trees = await loadTrees();
 
-// Whole-string alias map: name, generic name, and brands in a trailing parenthetical. Never substring.
+// Whole-string alias map (never substring): full name, base name, generic name, brands in a trailing parenthetical.
+// An order-sheet string that hits several drugs is narrowed: exact full-name match, else plain parent drugs (no
+// trailing parenthetical), else all (kcentra / pcc-4factor twins).
 const alias = new Map();
 const addAlias = (str, id) => {
   const k = norm(str);
@@ -26,30 +22,29 @@ const addAlias = (str, id) => {
   if (!a) alias.set(k, (a = new Set()));
   a.add(id);
 };
-const namesOf = (d) => {
-  const out = [];
+for (const d of ALL_DRUGS) {
   for (const f of [d.name, d.genericName]) {
     if (typeof f !== 'string') continue;
-    out.push(f.replace(/\s*\([^)]*\)\s*$/, ''));
+    addAlias(f, d.id);
+    addAlias(baseOf(f), d.id);
     const p = /\(([^)]*)\)\s*$/.exec(f);
-    if (p) for (const br of p[1].split(/[\/,;]/)) out.push(br);
+    if (p) for (const br of p[1].split(/[\/,;]/)) addAlias(br, d.id);
   }
-  return out.map((s) => s.trim()).filter(Boolean);
+}
+const exactIds = (nm) => {
+  const c = [...(alias.get(norm(baseOf(nm))) ?? alias.get(norm(nm)) ?? [])];
+  if (c.length <= 1) return c;
+  const exact = c.filter((id) => norm(drugById.get(id).name ?? '') === norm(nm));
+  if (exact.length) return exact;
+  const plain = c.filter((id) => !hasParen(drugById.get(id).name ?? ''));
+  return plain.length ? plain : c;
 };
-for (const d of ALL_DRUGS) for (const n of namesOf(d)) addAlias(n, d.id);
-const exactIds = (nm) =>
-  alias.get(norm(nm.replace(/\s*\([^)]*\)\s*$/, ''))) ?? alias.get(norm(nm)) ?? new Set();
 
 const drugRe = /#\/drug\/([A-Za-z0-9-]+)/g;
-const map = new Map(); // drugId -> [{treeId,nodeId,count,text}]
-for (const treeId of Object.keys(TREE_REGISTRY).sort()) {
-  const path = resolve(docsDir, 'data', 'trees', `${treeId}.js`);
-  if (!existsSync(path)) continue;
-  const m = await import(pathToFileURL(path).href);
-  const nodes = m[`${TREE_REGISTRY[treeId].prefix}_NODES`];
-  if (!Array.isArray(nodes)) continue;
+const map = new Map(); // drugId -> [{treeId,nodeId,count}]
+for (const [treeId, nodes] of trees) {
   const here = new Map();
-  for (const n of nodes) {
+  for (const n of nodes.values()) {
     const s = JSON.stringify(n);
     const found = new Set();
     if (s.includes('#/drug/')) {
@@ -57,17 +52,12 @@ for (const treeId of Object.keys(TREE_REGISTRY).sort()) {
       let d;
       while ((d = drugRe.exec(s))) found.add(d[1].toLowerCase());
     }
-    if (n.treatment) {
-      for (const k of TREAT) {
-        const nm = n.treatment[k]?.drug;
-        if (typeof nm === 'string') for (const id of exactIds(nm)) found.add(id);
-      }
-    }
+    for (const nm of treatmentDrugs(n)) for (const id of exactIds(nm)) found.add(id);
     for (const id of found) {
       if (!drugById.has(id)) continue;
       const prev = here.get(id);
       if (prev) { prev.count++; continue; }
-      const e = { treeId, nodeId: n.id, count: 1, text: s };
+      const e = { treeId, nodeId: n.id, count: 1 };
       here.set(id, e);
       let a = map.get(id);
       if (!a) map.set(id, (a = []));
@@ -76,15 +66,15 @@ for (const treeId of Object.keys(TREE_REGISTRY).sort()) {
   }
 }
 
-// Gate: the landing node must name the drug (explicit link, or name/generic/brand as a whole word).
+// Gate (independent code, see drug-usage-gate.mjs): explicit link, or the card names the drug AND its order-sheet string resolves to it.
+const gate = makeGate(ALL_DRUGS);
 const failures = [];
 let keys = 0;
 for (const [id, list] of map) {
-  const d = drugById.get(id);
-  const re = new RegExp(`(?<![A-Za-z0-9])(?:${namesOf(d).map(esc).join('|')})(?![A-Za-z0-9])`, 'i');
   for (const e of list) {
     keys++;
-    if (!e.text.toLowerCase().includes(`#/drug/${id}`) && !re.test(e.text)) failures.push(`${id} -> ${e.treeId}/${e.nodeId}`);
+    const why = gate(drugById.get(id), trees.get(e.treeId).get(e.nodeId));
+    if (why) failures.push(`${id} -> ${e.treeId}/${e.nodeId}: ${why}`);
   }
 }
 

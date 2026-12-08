@@ -62,7 +62,7 @@ export function buildUsedIn(drugId, onOpen) {
                 }
             }
         });
-        list.appendChild(more);
+        sec.appendChild(more);
     }
     return sec;
 }
