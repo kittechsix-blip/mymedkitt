@@ -11247,13 +11247,25 @@ body:has(> .contextual-toolbar) footer.legal-footer {
 .r01-row--tail > .r01-words { grid-column: 1 / -1; }
 .r01-sep { font-size: 0; line-height: 0; }   /* the row-end ';' stays in the DOM (textContent unchanged), not drawn */
 
-/* umber slab (main point, no safety banner) and the result recommendation slab: cream label on a darker well, white words */
-.decision-card--answer-first:not(:has(> .safety-banner)) > .card-answer .r01,
-.decision-card--result.decision-card--active > .result-recommendation .r01 {
+/* umber slab (main point, no safety banner; same selector as the slab itself) and the lead result recommendation slab: cream label on a darker well, white words */
+.decision-card--answer-first:not(:has(> .safety-banner)) > .card-summary.card-answer .r01,
+.decision-card--answer-first:not(:has(> .safety-banner)) > .decision-card__body.card-answer:not(.card-answer--long):not(:has(input, table, ol, ul, button.btn-3d, [data-step])) .r01,
+.decision-card--result.decision-card--active > .result-recommendation[data-rec-pos="lead"] .r01 {
   --r01-rule: rgba(255, 233, 210, .34);
   --r01-plate-bg: rgba(30, 8, 3, .34);
   --r01-plate-edge: rgba(255, 233, 210, .55);
   --r01-plate-ink: var(--plate-cream, #FFE9D2);
+}
+/* result recommendation joined to a safety bar (paper wash): the banner's colour, red critical, amber consideration */
+.decision-card--result.decision-card--active > .safety-banner + .result-recommendation[data-rec-pos="bar"] .r01 {
+  --r01-rule: var(--sp-line);
+  --r01-plate-bg: rgba(178, 34, 34, .09);
+  --r01-plate-edge: var(--sp-line);
+  --r01-plate-ink: var(--sp-main);
+}
+.decision-card--result.decision-card--active > .safety-banner--warning + .result-recommendation[data-rec-pos="bar"] .r01 {
+  --r01-plate-bg: rgba(230, 126, 0, .12);
+  --r01-plate-ink: var(--sp-edge);
 }
 /* safety callout: the plate takes the banner's colour (red critical, amber consideration) */
 .decision-card .safety-banner:not(.mse-summary-banner) + .card-answer .r01 {
@@ -11267,6 +11279,8 @@ body:has(> .contextual-toolbar) footer.legal-footer {
   --r01-plate-ink: var(--sp-edge);
 }
 
+/* the result recommendation turns every descendant's colour to inherit; the plate keeps its own ink */
+.decision-card--result.decision-card--active > .result-recommendation .r01 .r01-plate { color: var(--r01-plate-ink); }
 .r01-nb { white-space: nowrap; }
 .r01-id, .r01-q { display: block; }
 .r01-q { font-weight: 600; font-size: 1em; line-height: 1.25; }

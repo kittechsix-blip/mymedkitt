@@ -188,12 +188,8 @@ function fitWhenAttached(el: HTMLElement, tries = 30): void {
   });
 }
 
-function unwrap(el: HTMLElement): void {
-  const root = el.querySelector(':scope > .r01'); if (!root) return;
-  const flat = (n: Node): Node[] => (n.nodeType === 1 && /(^| )r01(-|$| )/.test((n as Element).className) ? [...n.childNodes].flatMap(flat) : [n]);
-  el.replaceChildren(...flat(root));
-  delete el.dataset.r01;
-}
+// Test hook only: lets a test force a failure inside the live draw. Never set in production.
+export const faultInjection: { mode: null | 'throw' | 'mismatch' | 'false' } = { mode: null };
 
 function consider(el: HTMLElement): void {
   if (el.dataset.r01 !== undefined) return;
@@ -202,14 +198,24 @@ function consider(el: HTMLElement): void {
   const T = el.textContent ?? '';
   const res = splitLadder(T);
   if (!res.ok) return;
+  let snapshot: HTMLElement | null = null;
   try {
     const clone = el.cloneNode(true) as HTMLElement; delete clone.dataset.r01;
     if (!draw(clone, res, T) || clone.textContent !== T) return;     // rehearsal
-    const live = [...el.childNodes];
+    snapshot = el.cloneNode(true) as HTMLElement;                    // taken before the live draw: the only thing a failure restores from
     delete el.dataset.r01;
-    if (draw(el, res, T) && el.textContent === T) { fitWhenAttached(el); return; }
-    unwrap(el); el.replaceChildren(...live); el.dataset.r01 = 'no';
-  } catch { try { unwrap(el); } catch { /* leave as built */ } el.dataset.r01 = 'no'; }
+    const f = faultInjection.mode;
+    if (f === 'throw') { el.firstChild?.remove(); throw new Error('fault'); }
+    let ok = draw(el, res, T);
+    if (f === 'false') ok = false;
+    if (f === 'mismatch') { el.append('x'); }
+    if (ok && el.textContent === T) { fitWhenAttached(el); return; }
+    throw new Error('restore');
+  } catch {
+    // Restore from the snapshot, never from the nodes the draw moved or split.
+    try { if (snapshot) { el.replaceChildren(...[...snapshot.childNodes]); } } catch { /* nothing more to try */ }
+    el.dataset.r01 = 'no';
+  }
 }
 
 export function drawClassLadders(card: HTMLElement): void {

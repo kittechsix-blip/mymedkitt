@@ -252,14 +252,8 @@ function fitWhenAttached(el, tries = 30) {
         catch { /* column layout stays */ }
     });
 }
-function unwrap(el) {
-    const root = el.querySelector(':scope > .r01');
-    if (!root)
-        return;
-    const flat = (n) => (n.nodeType === 1 && /(^| )r01(-|$| )/.test(n.className) ? [...n.childNodes].flatMap(flat) : [n]);
-    el.replaceChildren(...flat(root));
-    delete el.dataset.r01;
-}
+// Test hook only: lets a test force a failure inside the live draw. Never set in production.
+export const faultInjection = { mode: null };
 function consider(el) {
     if (el.dataset.r01 !== undefined)
         return;
@@ -270,26 +264,39 @@ function consider(el) {
     const res = splitLadder(T);
     if (!res.ok)
         return;
+    let snapshot = null;
     try {
         const clone = el.cloneNode(true);
         delete clone.dataset.r01;
         if (!draw(clone, res, T) || clone.textContent !== T)
             return; // rehearsal
-        const live = [...el.childNodes];
+        snapshot = el.cloneNode(true); // taken before the live draw: the only thing a failure restores from
         delete el.dataset.r01;
-        if (draw(el, res, T) && el.textContent === T) {
+        const f = faultInjection.mode;
+        if (f === 'throw') {
+            el.firstChild?.remove();
+            throw new Error('fault');
+        }
+        let ok = draw(el, res, T);
+        if (f === 'false')
+            ok = false;
+        if (f === 'mismatch') {
+            el.append('x');
+        }
+        if (ok && el.textContent === T) {
             fitWhenAttached(el);
             return;
         }
-        unwrap(el);
-        el.replaceChildren(...live);
-        el.dataset.r01 = 'no';
+        throw new Error('restore');
     }
     catch {
+        // Restore from the snapshot, never from the nodes the draw moved or split.
         try {
-            unwrap(el);
+            if (snapshot) {
+                el.replaceChildren(...[...snapshot.childNodes]);
+            }
         }
-        catch { /* leave as built */ }
+        catch { /* nothing more to try */ }
         el.dataset.r01 = 'no';
     }
 }

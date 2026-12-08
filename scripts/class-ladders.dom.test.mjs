@@ -71,6 +71,7 @@ async function probe(page, tree, node) {
       plates: root ? [...root.querySelectorAll('.r01-plate')].map((p) => p.textContent) : [],
       plateFs: root ? [...root.querySelectorAll('.r01-plate, .r01-id, .r01-q, .r01-d, .r01-lead')].map(fs) : [],
       wordFs: root ? [...root.querySelectorAll('.r01-words')].map(fs) : [], elFs: fs(el),
+      shipped: !!document.querySelector('.decision-card--active :is(.answer-line, .rsi-scale, .rsi-chain, .k2-run, .r03, .chap-li, .chap-h, ol, ul, table, [data-step])'),
       sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
     };
   }, [tree, node]);
@@ -96,6 +97,7 @@ test('lines another renderer already drew are not drawn here', async () => {
   for (const [tree, node] of DECLINED) {
     const r = await probe(page, tree, node);
     assert.equal(r.fired, false, `${node} must stay with the shipped renderer`);
+    assert.ok(r.shipped, `${node} carries a shipped renderer class`);
   }
   assert.deepEqual(errs, []);
   await ctx.close();
@@ -116,6 +118,53 @@ test('a line with a link cut mid-element declines; a plain line draws once and o
     return { badDrawn: !!bad.querySelector('.r01'), badSame: bad.textContent === badText, goodDrawn: !!good.querySelector('.r01'), goodSame: good.textContent === goodText, idem: good.innerHTML === once, rows: good.querySelectorAll('.r01-row').length, linkKept: !!good.querySelector('.r01-words a') };
   });
   assert.deepEqual(r, { badDrawn: false, badSame: true, goodDrawn: true, goodSame: true, idem: true, rows: 3, linkKept: true });
+  assert.deepEqual(errs, []);
+  await ctx.close();
+});
+
+// a failure inside the live draw restores the original words AND the original element structure (a link, a dose plate)
+test('forced throw / mismatch / false return restore text and structure exactly', async () => {
+  const { ctx, page, errs } = await open(390);
+  await page.goto(base + 'app.html');
+  const r = await page.evaluate(async () => {
+    const m = await import('./components/class-ladders.js');
+    const out = {};
+    for (const mode of ['throw', 'mismatch', 'false']) {
+      const c = document.createElement('div'); c.className = 'decision-card';
+      c.innerHTML = '<p class="card-answer">Type I: see <a href="#/x" class="body-inline-link">the guide</a> now; Type II: <button class="answer-plate answer-plate--calc dose-calc-link">5 mg</button> dose; Type III: other</p>';
+      const before = c.innerHTML, text = c.textContent;
+      m.faultInjection.mode = mode; m.drawClassLadders(c); m.faultInjection.mode = null;
+      out[mode] = { html: c.innerHTML.replace(' data-r01="no"', '') === before, text: c.textContent === text, link: !!c.querySelector('a.body-inline-link'), plate: !!c.querySelector('button.answer-plate'), drawn: !!c.querySelector('.r01') };
+    }
+    return out;
+  });
+  for (const mode of ['throw', 'mismatch', 'false']) assert.deepEqual(r[mode], { html: true, text: true, link: true, plate: true, drawn: false }, mode);
+  assert.deepEqual(errs, []);
+  await ctx.close();
+});
+
+// a result card whose recommendation is joined to a safety bar takes the banner's colours, not the cream slab plate
+test('result recommendation under a safety bar: plate is banner-coloured, not cream', async () => {
+  const { ctx, page, errs } = await open(390);
+  await page.goto(base + 'app.html');
+  const r = await page.evaluate(async () => {
+    const m = await import('./components/class-ladders.js');
+    const out = {};
+    for (const [kind, pos] of [['critical', 'bar'], ['warning', 'bar'], ['critical', 'lead']]) {
+      const c = document.createElement('div'); c.className = 'decision-card decision-card--result decision-card--active';
+      const b = pos === 'bar' ? `<div class="safety-banner safety-banner--${kind} safety-banner--joined">x</div>` : '';
+      c.innerHTML = `${b}<div class="result-recommendation" data-rec-pos="${pos}"><p>Type I: a; Type II: b; Type III: c</p></div>`;
+      document.querySelector('#app, body').append(c);
+      m.drawClassLadders(c);
+      const pl = c.querySelector('.r01-plate');
+      out[kind + '/' + pos] = pl ? getComputedStyle(pl).color : null;
+      c.remove();
+    }
+    return out;
+  });
+  assert.notEqual(r['critical/bar'], 'rgb(255, 233, 210)');
+  assert.notEqual(r['warning/bar'], r['critical/bar']);
+  assert.equal(r['critical/lead'], 'rgb(255, 233, 210)');
   assert.deepEqual(errs, []);
   await ctx.close();
 });
