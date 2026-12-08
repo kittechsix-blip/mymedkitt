@@ -11128,6 +11128,58 @@ body:has(> .contextual-toolbar) footer.legal-footer {
 .decision-card > .card-answer--lines .answer-line:first-child::before { top: calc(2px + .66em - 3px); }
 .decision-card--answer-first:not(:has(> .safety-banner)) > .card-answer--lines .answer-line::before { box-shadow: 0 1px 0 rgba(30, 8, 3, .5); }
 
+/* ---- disposition drawn as two lanes (r03): "Discharge if ...; admit if ..." as a green-edged go-home lane and a red-edged stay lane.
+   Edge colour only, never a fill or a tick. Heads and rows sit at today's main-point size (--r03-fs, set per class below). ---- */
+.decision-card.r03-card > p.card-summary.card-answer.r03-on { display: block; --r03-fs: 22px; }
+.decision-card.r03-card > p.card-summary.card-answer.r03-on.card-answer--long { --r03-fs: 20px; }
+.decision-card.r03-card > p.card-summary.card-answer.r03-on.card-answer--lines { --r03-fs: 20px; }
+.decision-card.r03-card > p.card-summary.card-answer.r03-on.card-answer--lines.card-answer--long { --r03-fs: 19px; }
+
+/* the main point's umber slab gives way to the lanes: the lanes are the card's answer */
+.decision-card.decision-card--answer-first.r03-card > p.card-summary.card-answer.r03-on {
+  max-width: none !important; padding: 0 !important; margin: 6px 0 16px !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important;
+  color: var(--color-text-primary); font-size: var(--r03-fs); line-height: 1.3;
+}
+.decision-card.decision-card--answer-first.r03-card > p.card-summary.card-answer.r03-on * { color: inherit; }
+
+.r03 { --r03-edge: 5px; display: grid; gap: 9px; align-items: stretch; }
+.r03[data-layout="side"] { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+@media (max-width: 359px) { .r03[data-layout="side"] { grid-template-columns: minmax(0, 1fr); } }
+
+.r03-lane {
+  display: flex; flex-direction: column; box-sizing: border-box; min-width: 0;
+  background: #FFFFFF; color: #141414;
+  border: 1px solid var(--color-border, #E7D6C4); border-radius: 6px;
+  box-shadow: var(--shadow-card, 0 2px 8px rgba(0,0,0,.06));
+}
+.r03[data-layout="side"] .r03-lane { border-top: var(--r03-edge) solid var(--r03-c); }
+.r03[data-layout="stack"] .r03-lane { border-left: var(--r03-edge) solid var(--r03-c); }
+.r03-lane--go { --r03-c: var(--color-safe, #228B22); }
+.r03-lane--stay { --r03-c: var(--color-danger, #B22222); }
+
+.r03-head {
+  display: block; padding: 7px 10px 6px;
+  font-family: var(--font-sans); font-weight: 700; font-size: var(--r03-fs, 20px); line-height: 1.2; letter-spacing: 0; color: #141414;
+  background: var(--k-well, #F6EBDD); border-bottom: 1px solid var(--color-border, #E7D6C4);
+}
+.r03-rows { display: block; flex: 1 1 auto; }
+.r03-row {
+  display: block; position: relative; padding: 5px 10px 6px;
+  font-family: var(--font-serif); font-size: var(--r03-fs, 20px); line-height: 1.22; letter-spacing: -.002em; text-wrap: pretty; overflow-wrap: break-word;
+  border-top: 1px solid rgba(231, 214, 196, .7);
+}
+.r03-row:first-child { border-top: 0; }
+.r03-lane--ops .r03-row { display: grid; grid-template-columns: 12px minmax(0, 1fr); column-gap: 5px; }
+.r03-lane--ops .r03-row:first-child > .r03-t { grid-column: 2; }
+.r03-op { font-family: 'IBM Plex Mono', var(--font-mono); font-weight: 500; font-size: 15px; line-height: 1.7; color: var(--color-text-secondary, #5E6A74); text-align: center; }
+.r03-t { min-width: 0; }
+.r03-sep { color: var(--color-text-secondary, #5E6A74); }
+.r03-head::first-letter { text-transform: uppercase; }
+/* lanes are paper: ink on paper (the card-answer rule that turns descendants white must not reach them) */
+.r03 .r03-lane, .r03 .r03-head, .r03 .r03-row, .r03 .r03-t { color: #141414 !important; }
+.r03 .r03-op, .r03 .r03-sep { color: var(--color-text-secondary, #5E6A74) !important; }
+.r03 .r03-sep--gap { font-size: 0 !important; }
+
 /* the data plate: dark ink on cream, also on the umber slab. The weight-dose plate is the dose-calc button (tappable):
    same plate, plus an umber dotted underline and a focus ring. Selectors carry enough weight to beat the slab link rule above. */
 .decision-card > .card-answer .answer-plate {
