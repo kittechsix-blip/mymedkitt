@@ -89,7 +89,7 @@ export const NSTEMI_NODES = [
         type: 'result',
         module: 2,
         title: 'Emergent Catheterization (<2 hours)',
-        body: '**Immediate PCI indicated.**\n\u2022 Activate cath lab\n\u2022 [UFH](#/drug/ufh) preferred anticoagulation (can titrate in cath lab)\n\u2022 If on fondaparinux: supplement with UFH 60 units/kg IV bolus (catheter thrombosis risk)\n\u2022 P2Y12 inhibitor loading: [Ticagrelor](#/drug/ticagrelor) 180 mg OR [Prasugrel](#/drug/prasugrel) 60 mg (if no prior stroke/TIA)\n\u2022 Consider [Metoprolol](#/drug/metoprolol/acs) if HR >100 and no contraindications\n\u2022 Bedside [Echo (POCUS)](#/info/nstemi-pocus) for wall motion, EF, mechanical complications',
+        body: '**Immediate PCI indicated.**\n\u2022 Activate cath lab\n\u2022 [UFH](#/drug/ufh) preferred anticoagulation (can titrate in cath lab)\n\u2022 If on fondaparinux: supplement with UFH 60 units/kg IV bolus (catheter thrombosis risk)\n\u2022 P2Y12 inhibitor loading: [Ticagrelor](#/drug/ticagrelor) 180 mg OR [Prasugrel](#/drug/prasugrel) 60 mg (if no prior stroke/TIA)\n\u2022 Beta-blocker: HOLD if cardiogenic shock, acute heart failure/pulmonary edema, low-output state or risk for cardiogenic shock. Tachycardia here is often compensatory. Reassess after 24 hours and start oral [Metoprolol](#/drug/metoprolol/acs) once the contraindication has resolved\n\u2022 Bedside [Echo (POCUS)](#/info/nstemi-pocus) for wall motion, EF, mechanical complications',
         recommendation: 'Emergent PCI. Activate cath lab immediately. UFH preferred. Load P2Y12 inhibitor.',
         confidence: 'definitive',
         citation: [1, 2],
@@ -422,7 +422,7 @@ export const NSTEMI_NODES = [
                 route: 'PO',
                 frequency: 'Daily (clopidogrel), BID (apixaban)',
                 duration: 'Dual therapy 1-12 months, then OAC alone',
-                notes: 'AUGUSTUS trial preferred regimen. Reduce apixaban to 2.5 mg BID if age ≥80, weight ≤60 kg, or Cr ≥1.5.',
+                notes: 'AUGUSTUS trial preferred regimen. Reduce apixaban to 2.5 mg BID only if at least 2 of: age ≥80, weight ≤60 kg, serum creatinine ≥1.5 mg/dL.',
             },
             alternative: {
                 drug: 'Rivaroxaban + Clopidogrel (dual therapy)',
