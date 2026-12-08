@@ -1,5 +1,5 @@
-// @bedside-search-engine 1.8.0
-// @engine-sha256 3170fa7e1e1cfe6387e5d5f665c6e6dcb4ef0d05c3568e4f2abe02c7532fd0f8
+// @bedside-search-engine 1.8.1
+// @engine-sha256 2d032a0287dae5082aa0a9ec54f6c77bcf6cf3994302fb0f6d26d81edb3ff64f
 // Vendored from ~/.claude/skills/bedside-search/engine. Do not edit here: change the canonical copy, then run bin/sync-engine.mjs.
 /**
  * Question-aware search for the Home screen (pure, deterministic, offline).
@@ -114,6 +114,11 @@ const ALTS = {
     naloxone: ['narcan'], narcan: ['naloxone'], flumazenil: ['romazicon'], dilt: ['diltiazem'], dig: ['digoxin'],
 };
 const TRIGGERS = INTENTS.flatMap((d) => d.triggers.map((t) => ({ seq: stems(t), intent: d.id }))).sort((a, b) => b.seq.length - a.seq.length);
+/** Generic task words that name what is asked ("next step", "approach"), not the condition. Intent words (management, workup, treatment, evaluation) are
+ *  already lifted out of the topic as intents; these are the ones no intent trigger covers. They stay in the question, but at GENERIC_TASK_SCALE of an
+ *  ordinary word's weight, and only when the question also has a content word (alone they are the topic, as before). */
+const GENERIC_TASK = new Set(['next', 'step', 'approach']);
+const GENERIC_TASK_SCALE = 0.25;
 const LONG_QUERY = 2;
 const GENERIC = new Set(['pregnancy', 'pregnant', 'patient', 'patients']);
 const CONTEXT_WORDS = new Set(['in', 'during']);
@@ -219,7 +224,8 @@ export function parseQuestion(raw) {
             if (ws[i] === 'after' && tokens.length > 0)
                 inContext = 'after';
             const subject = !typed.has(ws[i]) ? { subject: true } : {};
-            tokens.push({ word: ws[i], soft: SOFT.has(ws[i]) || (ws[i].length < 2 && !/\d/.test(ws[i])), ...(inContext ? { context: inContext } : {}), ...subject });
+            const generic = !inContext && typed.has(ws[i]) && GENERIC_TASK.has(sts[i]) ? { generic: true } : {};
+            tokens.push({ word: ws[i], soft: SOFT.has(ws[i]) || (ws[i].length < 2 && !/\d/.test(ws[i])), ...(inContext ? { context: inContext } : {}), ...subject, ...generic });
             if (!inContext || inContext === 'on')
                 sequence.push(sts[i]);
         }
@@ -664,6 +670,11 @@ export function createQuestionIndex(docs, opts = {}) {
             const named = [...p.e].some((x) => byLevel[0].has(x) || byLevel[1].has(x) || byLevel[2].has(x)) || p.alts.length > 0 || p.viaAlias.size > 0 || p.viaAcronym.size > 0;
             return named || subject > 1 ? w : Math.min(w, CHATTER_WEIGHT);
         });
+        // A generic task word ("next step", "approach") must not weigh as much as the condition it is asked about. Down-weighted, never dropped,
+        // and only when a content word is also typed: "next step" alone is still searched as a topic.
+        if (toks.some((t) => !t.generic && !t.context))
+            toks.forEach((t, ti) => { if (t.generic)
+                weight[ti] *= GENERIC_TASK_SCALE; });
         // A typed word the app never uses has no weight of its own (the "EVT" case). Its reviewed synonym lends the weight of the pages it
         // is found on, read from the synonym lookup only: the shared postings and every other word's weight stay untouched.
         synArr.forEach((sa, ti) => {

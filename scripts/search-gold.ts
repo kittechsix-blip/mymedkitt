@@ -120,4 +120,8 @@ export const GOLD: GoldQuestion[] = [
   { q: 'dress steroid taper', expect: ['node:dress-syndrome/dress-severe'] },
   { q: 'drug reaction with eosinophilia', expect: ['tree:dress-syndrome', 'node:dress-syndrome/dress-recognize'] },
   { q: 'DRESS syndrome', expect: ['tree:dress-syndrome'] },
+  // generic task words ("next step") name what is asked, not the condition: the condition's own pages must lead
+  { q: 'next step pneumothorax', expect: ['tree:pneumothorax', 'info:ptx-summary'] },
+  { q: 'dka next step in management', expect: ['tree:dka'] },
+  { q: 'workup syncope', expect: ['tree:syncope', 'info:syncope-summary'] },
 ];

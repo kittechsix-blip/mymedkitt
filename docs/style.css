@@ -11347,6 +11347,52 @@ body:has(> .contextual-toolbar) footer.legal-footer {
 .r01--inline > .r01-lead { display: inline; padding: 0; margin-right: 8px; }
 .r01--inline > .r01-lead + .r01-row { display: inline; border-top: 0; padding-top: 0; }
 
+/* ---- order sets drawn as an order list (r02): "Lead-in: order, order, order, order" as a bold sans head line over one flat, sunken tile per order.
+   Recessed means read-only (raised would mean pressable). Tiles use the slab's own text size; the separator text stays in the DOM, visually hidden. ---- */
+.decision-card--answer-first:not(:has(> .safety-banner)) > .card-summary.card-answer.r02-orders {
+  padding: 14px 12px 12px;
+}
+.card-answer.r02-orders .r02-head {
+  display: block;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 1em;
+  line-height: 1.25;
+  letter-spacing: 0;
+  padding: 0 2px 8px;
+  color: var(--plate-cream, #FFE9D2);
+  text-shadow: 0 1px 0 rgba(30, 8, 3, .45);
+}
+.card-answer.r02-orders .r02-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 5px;
+}
+.card-answer.r02-orders .r02-item {
+  display: block; box-sizing: border-box;
+  min-height: 32px;
+  padding: 3px 9px 4px;
+  border-radius: 4px;
+  line-height: 1.18;
+  overflow-wrap: normal;
+  hyphens: manual;
+  background: linear-gradient(to bottom, rgba(30, 8, 3, .34), rgba(30, 8, 3, .2));
+  box-shadow: inset 0 2px 3px rgba(30, 8, 3, .45), inset 0 -1px 0 rgba(255, 233, 210, .22);
+}
+/* last resort when even a full-width tile is narrower than one word (very narrow screens) */
+.card-answer.r02-orders .r02-item.r02-break { overflow-wrap: anywhere; }
+/* the same list inside the red/amber callout of a card with a safety banner (no umber slab there): tiles sunken into the callout's own wash, ink type */
+.card-answer.r02-orders.r02-paper .r02-head { color: inherit; text-shadow: none; font-size: 1em; padding: 0 2px 8px; }
+.card-answer.r02-orders.r02-paper .r02-item {
+  background: linear-gradient(to bottom, rgba(138, 51, 36, .30), rgba(138, 51, 36, .20));
+  box-shadow: inset 0 2px 3px rgba(60, 14, 6, .45), inset 0 -1px 0 rgba(255, 255, 255, .7);
+}
+/* the separator commas: present in the DOM and read by screen readers, not drawn */
+.card-answer.r02-orders .r02-sep {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: pre;
+}
+
+
 /* the data plate: dark ink on cream, also on the umber slab. The weight-dose plate is the dose-calc button (tappable):
    same plate, plus an umber dotted underline and a focus ring. Selectors carry enough weight to beat the slab link rule above. */
 .decision-card > .card-answer .answer-plate {
@@ -12024,6 +12070,40 @@ body:has(> .contextual-toolbar) footer.legal-footer {
 .drug-window .info-page-drug-regimen .mix-amt { flex: 0 0 auto; }
 .drug-window .info-page-drug-regimen .mix-bag { flex: 1 1 0; min-width: 8ch; }
 .drug-window .info-page-drug-regimen .mix-conc { flex: 0 0 auto; background: #FCF8F2; }
+
+
+/* r08 kinetics strip: a flat plate (neutrals + umber), read-only. Raised = pressable in this app, so nothing here is raised. */
+.drug-window .r08-hid { position: absolute; width: 0; height: 0; overflow: hidden; font-size: 0; line-height: 0; color: transparent; white-space: normal; } /* separators stay in the DOM, out of the layout */
+.drug-window .r08-strip {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); box-sizing: border-box;
+  grid-template-rows: auto 1fr; margin: 8px 0 12px; background: #FFFFFF; border: 1px solid #D9BFA8; border-top: 3px solid var(--color-primary, #8A3324);
+  border-radius: 4px; overflow: hidden; white-space: normal; letter-spacing: 0; text-align: left;
+  box-shadow: 0 1px 0 rgba(255,255,255,.8), 0 1px 2px rgba(36,16,4,.12);
+  -webkit-user-select: text; user-select: text; cursor: default;
+}
+.drug-window .r08-strip[data-n="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.drug-window .r08-cell { display: grid; grid-template-rows: subgrid; grid-row: span 2; min-width: 0; }
+.drug-window .r08-cell + .r08-cell { border-left: 1px solid #E7D6C4; }
+.drug-window .r08-lbl {
+  display: block; box-sizing: border-box; padding: 6px 10px 5px; background: #F8F0E4; border-bottom: 1px solid #E7D6C4;
+  font: 700 16px/20px var(--font-sans); color: #6E271A; text-transform: lowercase;
+}
+.drug-window .r08-lbl::first-letter { text-transform: uppercase; }
+.drug-window .r08-val { display: block; box-sizing: border-box; padding: 7px 10px 9px; min-width: 0; overflow-wrap: anywhere; }
+.drug-window .r08-n {
+  display: inline; font: 700 24px/30px 'IBM Plex Mono', var(--font-mono); font-variant-numeric: tabular-nums;
+  letter-spacing: -.02em; color: #141414; white-space: nowrap;
+}
+.drug-window .r08-q { display: block; font: 500 16px/20px var(--font-sans); color: #39434B; }
+.drug-window .r08-q.r08-qs { display: inline; font: 700 24px/30px 'IBM Plex Mono', var(--font-mono); color: #141414; }
+.drug-window .r08-u { display: block; font: 500 20px/24px var(--font-sans); color: #39434B; }
+.drug-window .r08-lbl, .drug-window .r08-u { overflow-wrap: normal; word-break: normal; } /* a label may wrap at a space, never inside a word */
+@media (max-width: 340px) { .drug-window .r08-n, .drug-window .r08-q.r08-qs { font-size: 21px; } }
+@media (max-width: 379px) { /* three cells share the width: tighter side padding and smaller numbers so no number crosses a divider */
+  .drug-window .r08-strip[data-n="3"] .r08-lbl, .drug-window .r08-strip[data-n="3"] .r08-val { padding-left: 5px; padding-right: 5px; }
+  .drug-window .r08-strip[data-n="3"] .r08-n, .drug-window .r08-strip[data-n="3"] .r08-q.r08-qs { font-size: 20px; line-height: 26px; }
+}
+@media (max-width: 340px) { .drug-window .r08-strip[data-n="3"] .r08-n, .drug-window .r08-strip[data-n="3"] .r08-q.r08-qs { font-size: 18px; line-height: 24px; } }
 
 
 /* References: the shelf key (shared with the consult shelf above) and its numbered entries */
