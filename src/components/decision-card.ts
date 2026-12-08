@@ -9,6 +9,8 @@ import { typesetBlock, typesetInline } from './card-typeset.js';
 import { drawCutScales } from './cut-scale.js';
 import { drawArrowChains } from './arrow-chains.js';
 import { drawThenStages } from './then-stages.js';
+import { drawDispositionLanes } from './disposition-lanes.js';
+import { drawClassLadders } from './class-ladders.js';
 import { isDoseCalcOptedOut } from '../data/dose-calc-optout.js';
 import { renderInlineCitations } from './reference-table.js';
 import { create3DButton } from './button-3d.js';
@@ -80,6 +82,10 @@ export function createDecisionCard(node: DecisionNode, opts: CardOptions): HTMLE
   try { drawArrowChains(card); } catch { /* leave the card as built */ }
   // Staged courses drawn as stage blocks (k02): after the chains; same rule, never allowed to break a card.
   try { drawThenStages(card); } catch { /* leave the card as built */ }
+  // Disposition drawn as two lanes (r03): after the stages; same rule, never allowed to break a card.
+  try { drawDispositionLanes(card); } catch { /* leave the card as built */ }
+  // Class ladders as labelled rows (r01): after the lanes; same rule, never allowed to break a card.
+  try { drawClassLadders(card); } catch { /* leave the card as built */ }
 
   return card;
 }

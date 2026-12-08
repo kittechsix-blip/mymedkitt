@@ -18,6 +18,7 @@ export const HG_INFO_PAGES: Record<string, InfoPage> = {
   'hg-steps': page('hg-steps', 'Hyperglycemia: rapid roadmap', [
     { heading: 'The 5 steps', body: '1. [Safety screen](#/tree/hyperglycemia-ed/node/hg-start): crisis or not type 2? Stop here if yes.\n2. [Labs that change the plan](#/info/hg-labs): glucose, bicarb/ketones, eGFR, A1c.\n3. [Who is this patient?](#/tree/hyperglycemia-ed/node/hg-cause): new, ran out, pills not enough, on insulin, or steroid.\n4. [How severe?](#/tree/hyperglycemia-ed/node/hg-sev): A1c under 8.5 = 1 drug, 8.5 to 10 = 2 drugs, over 10 or symptoms = basal insulin plus metformin.\n5. Pick the card (kidney, heart, meals, money), then the [discharge bundle](#/info/hg-discharge).' },
     { heading: 'One-tap tools', body: '[Plan Builder](#/calculator/hg-plan-builder) • [Pills](#/info/hg-meds) • [Insulin](#/info/hg-insulin) • [Terms](#/info/hg-x-terms) • [Meal + Correction](#/calculator/hg-meal-correction) • [Costs](#/info/hg-access) • [Sick day](#/info/hg-sickday).' },
+    { heading: 'Image Credits', body: '• **eGFR ladder, pill picker grid and insulin action curves:** original myMedKitt work (Kittech Six).' },
   ]),
 
   'hg-labs': page('hg-labs', 'Hyperglycemia: labs and crisis criteria', [

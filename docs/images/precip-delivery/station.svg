@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 620" font-family="Helvetica, Arial, sans-serif">
+<rect width="800" height="620" fill="#fff"/>
+<text x="400" y="32" font-size="22" font-weight="700" text-anchor="middle" fill="#1b1b1b">Fetal station</text>
+<text x="400" y="54" font-size="13" text-anchor="middle" fill="#555">Side view of the pelvis. Station is the lowest part of the head measured against the ischial spines. Schematic.</text>
+<!-- pelvis walls -->
+<path d="M250,80 C230,200 240,260 300,330 C340,375 350,430 330,500" fill="none" stroke="#6b5b45" stroke-width="6"/>
+<path d="M470,80 C490,200 480,260 420,330 C380,375 370,430 390,500" fill="none" stroke="#6b5b45" stroke-width="6"/>
+<!-- ischial spines -->
+<path d="M297,322 L330,335 L300,345 Z" fill="#c9b28c" stroke="#6b5b45" stroke-width="2"/>
+<path d="M423,322 L390,335 L420,345 Z" fill="#c9b28c" stroke="#6b5b45" stroke-width="2"/>
+<line x1="165" y1="334" x2="505" y2="334" stroke="#c62828" stroke-width="2.5" stroke-dasharray="8 5"/>
+<!-- fetal head at 0 -->
+<circle cx="360" cy="276" r="58" fill="#f3d9c4" stroke="#8a5a3c" stroke-width="3"/>
+<text x="360" y="282" font-size="14" text-anchor="middle" fill="#6b4a33">Head</text>
+<!-- scale -->
+<g font-size="13" fill="#1b1b1b">
+<line x1="520" y1="134" x2="545" y2="134" stroke="#1b1b1b" stroke-width="2"/><text x="555" y="139">-5</text>
+<line x1="520" y1="174" x2="545" y2="174" stroke="#1b1b1b" stroke-width="2"/><text x="555" y="179">-4</text>
+<line x1="520" y1="214" x2="545" y2="214" stroke="#1b1b1b" stroke-width="2"/><text x="555" y="219">-3</text>
+<line x1="520" y1="254" x2="545" y2="254" stroke="#1b1b1b" stroke-width="2"/><text x="555" y="259">-2</text>
+<line x1="520" y1="294" x2="545" y2="294" stroke="#1b1b1b" stroke-width="2"/><text x="555" y="299">-1</text>
+<line x1="520" y1="334" x2="545" y2="334" stroke="#c62828" stroke-width="3"/><text x="555" y="339" fill="#c62828" font-weight="700">0</text>
+<line x1="520" y1="374" x2="545" y2="374" stroke="#1b1b1b" stroke-width="2"/><text x="555" y="379">+1</text>
+<line x1="520" y1="414" x2="545" y2="414" stroke="#1b1b1b" stroke-width="2"/><text x="555" y="419">+2</text>
+<line x1="520" y1="454" x2="545" y2="454" stroke="#1b1b1b" stroke-width="2"/><text x="555" y="459">+3</text>
+<line x1="520" y1="494" x2="545" y2="494" stroke="#1b1b1b" stroke-width="2"/><text x="555" y="499">+4</text>
+<line x1="520" y1="534" x2="545" y2="534" stroke="#1b1b1b" stroke-width="2"/><text x="555" y="539">+5</text>
+</g>
+<line x1="532" y1="134" x2="532" y2="534" stroke="#1b1b1b" stroke-width="2"/>
+<text x="600" y="132" font-size="14" fill="#1b1b1b">-5 to -1: above the spines</text>
+<text x="600" y="150" font-size="13" fill="#555">(floating, then descending)</text>
+<text x="600" y="326" font-size="14" font-weight="700" fill="#c62828">0: at the ischial spines</text>
+<text x="600" y="344" font-size="13" fill="#c62828">(head engaged)</text>
+<text x="600" y="536" font-size="14" fill="#1b1b1b">+5: head at the perineum</text>
+<text x="600" y="554" font-size="13" fill="#555">(crowning)</text>
+<text x="165" y="326" font-size="14" font-weight="700" fill="#c62828">Ischial spine level</text>
+<text x="400" y="600" font-size="13" text-anchor="middle" fill="#555">Units are centimeters above (-) or below (+) the spine line.</text>
+</svg>

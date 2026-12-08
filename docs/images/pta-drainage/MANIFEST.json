@@ -1,0 +1,22 @@
+{
+  "pta-anatomy-diagram.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-08T19:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 3, 2026-12-08",
+    "notes": "Original SVG; replaces a mislabeled intraoral photo.",
+    "sha256": "1a6171a5a50a2eb7e458b5fd1a48a3bde4bb5af2a9699033d377bba1a4465fe5"
+  },
+  "pta-clinical-appearance.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:PeritonsilarAbsess.jpg",
+    "license_tag": "CC-BY-SA-3.0",
+    "license_evidence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "James Heilman, MD",
+    "description": "A right sided peritonsillar abscess",
+    "notes": "Resized to 1600 px on the long side; Commons sha1 of original matched (c2efc7c6).",
+    "retrieval_timestamp": "2026-12-08T19:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 3, 2026-12-08",
+    "sha256": "971ce03193693bb241acb27e7483fe1252cd01c1e2bbea75c294a24f932a3cff"
+  }
+}

@@ -134,7 +134,7 @@ test('sweep: every drug keeps its source text exactly, nothing lost, no raw mark
         const fl = x.f.dataset.j05 || 'untouched';
         if (fl === 'fired') out.fired++; else if (fl === 'none') out.none++; else if (fl === 'declined') out.declined++;
         if (fl === 'LOST') out.lost.push(d.id + ' ' + x.kind);
-        let got = x.f.textContent;
+        let got = (() => { const c = x.f.cloneNode(true); c.querySelectorAll('.mix-cap').forEach((e) => e.remove()); return c.textContent; })(); // mix labels (r06) add aria-hidden caption plates; they are drawn, not source text
         if (x.mk) got = got.replace(/^\s*•\s*/, '');
         const want = fl === 'declined' ? norm(x.src) : strip(x.src);
         // declined / untouched fields are exactly as the app drew them (app renders info/tree links itself): only compare typeset ones fully

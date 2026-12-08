@@ -3,6 +3,7 @@
 // all answered + current cards simultaneously. TreeEngine is UNCHANGED.
 import { TreeEngine } from './tree-engine.js';
 import { ForwardMemory, forwardStateFor } from './forward-steps.js';
+import { naturalPreviousId, sectionFirstId } from './natural-nav.js';
 export class ConsultFlowController {
     constructor(nodes, consultTitle = '') {
         this.cardStack = [];
@@ -199,6 +200,36 @@ export class ConsultFlowController {
                 this.forward.clear();
         }
         return this.engine.goBack();
+    }
+    /**
+     * Back for a card with no history behind it (landed on from search or a link): the card before it in the consult's
+     * own order (see natural-nav.ts). Null when history can do the step, or when this is the first card.
+     */
+    naturalBackId(entryId, startId) {
+        const cur = this.engine.getCurrentNode();
+        if (!cur || this.engine.canGoBack())
+            return null;
+        return naturalPreviousId(this.engine.getAllNodes(), cur.id, entryId, startId ? [startId] : []);
+    }
+    /** Take that step. The way forward from the earlier card is remembered, so Next returns here. */
+    goBackNatural(entryId, startId) {
+        const prevId = this.naturalBackId(entryId, startId);
+        const cur = this.engine.getCurrentNode();
+        const prev = prevId ? this.engine.getNode(prevId) : null;
+        if (!prevId || !prev || !cur)
+            return null;
+        const optionIndex = prev.options?.findIndex(o => o.next === cur.id) ?? -1;
+        this.forward.clear();
+        if (optionIndex >= 0)
+            this.forward.push({ nodeId: prevId, kind: 'option', optionIndex, label: prev.options[optionIndex].label });
+        else if (prev.type === 'info' && prev.next === cur.id)
+            this.forward.push({ nodeId: prevId, kind: 'continue' });
+        this.cardStack = [];
+        return this.engine.stepToPrevious(prevId);
+    }
+    /** First card of section `mod`, or null when the section has no cards. */
+    sectionFirstId(mod, entryId) {
+        return sectionFirstId(this.engine.getAllNodes(), mod, entryId);
     }
     /** The step that carried the clinician past this card, or null when none is known (an answerless landing card). */
     stepFor(entry) {

@@ -1508,6 +1508,10 @@ const PRECIP_DELIVERY_SUMMARY = {
             heading: 'Stage 3 — Placenta & Postpartum',
             body: '• [Trained clinician: gentle cord traction + upward uterine counter-traction above pubic symphysis — never force](#/node/precip-placenta)\n• [Inspect placenta for completeness — save for pathology](#/node/precip-placenta-exam)\n• [Assess lacerations: repair 1st/2nd degree, defer 3rd/4th to OB](#/node/precip-lacerations)\n• [Monitor mom × 1 hour: uterine tone, bleeding, vitals q15 min](#/node/precip-complete)',
         },
+        {
+            heading: 'Image Credits',
+            body: '\u2022 **Fetal station diagram and cervical effacement and dilation diagram:** original myMedKitt work (Kittech Six).',
+        },
     ],
     citations: [
         { num: 3, text: 'WHO. Consolidated guidelines for postpartum haemorrhage. 2025. https://www.ncbi.nlm.nih.gov/books/NBK619233/' },
@@ -2141,6 +2145,10 @@ const DR_SUMMARY = {
         {
             heading: '8. Post-Reduction',
             body: '• [X-ray: 2nd metacarpal line parallel to radius, cast index <0.80](#/node/dr-post-xray)\n• ["Straight cast = crooked bone" — round cast = inadequate mold](#/node/dr-post-xray)\n• [If inadequate: remove cast, top up analgesia, re-attempt full TRAMP](#/node/dr-re-attempt)\n• [If 2 attempts fail → ortho consult](#/node/dr-re-attempt)',
+        },
+        {
+            heading: 'Image Credits',
+            body: '\u2022 **Reduction steps diagram and hematoma block diagram:** original myMedKitt work (Kittech Six).',
         },
     ],
     citations: [
@@ -10078,6 +10086,10 @@ const PTA_STEPS = {
             heading: '7. Disposition',
             body: '• [Most patients discharged](#/node/pta-disposition)\n• Admit if: Airway concern, severe trismus, dehydration, immunocompromised, I&D failure\n• ENT follow-up in 24-48 hours\n• Tonsillectomy consideration for recurrent PTA',
         },
+        {
+            heading: 'Image Credits',
+            body: '\u2022 **Peritonsillar abscess photograph:** James Heilman, MD, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:PeritonsilarAbsess.jpg). [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Resized.\n\u2022 **Peritonsillar abscess anatomy diagram:** original myMedKitt work (Kittech Six).',
+        },
     ],
     citations: [
         { num: 1, text: 'Roberts and Hedges\' Clinical Procedures in Emergency Medicine. 7th ed. Chapter 65: Incision and Drainage.' },
@@ -12707,7 +12719,7 @@ const LP_MIDLINE_STEPS = {
     id: 'lp-midline-steps',
     title: 'Midline LP — Quick Guide',
     subtitle: 'Step-by-step procedure',
-    image: { src: 'images/lumbar-puncture/lp-midline-anatomy.png', alt: 'Midline LP anatomy showing needle trajectory', caption: 'Midline approach: Needle passes through supraspinous and interspinous ligaments, then ligamentum flavum and dura. (Blausen Medical, CC BY 3.0)' },
+    image: { src: 'images/lumbar-puncture/lp-midline-anatomy.png', alt: 'Midline LP anatomy showing needle trajectory', caption: 'Midline approach: Needle passes through supraspinous and interspinous ligaments, then ligamentum flavum and dura. (BruceBlaus / Blausen Medical, CC BY 3.0, Wikimedia Commons)' },
     sections: [
         {
             heading: '1. Position',
@@ -12740,6 +12752,10 @@ const LP_MIDLINE_STEPS = {
         {
             heading: '8. Close',
             body: '• **Replace stylet** before withdrawing needle\n• Remove needle smoothly\n• Pressure with gauze, small bandage\n• Patient may ambulate',
+        },
+        {
+            heading: 'Image Credits',
+            body: '\u2022 **Lumbar puncture positions and needle inset:** BruceBlaus (Blausen Medical), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Blausen_0617_LumbarPuncture.png). [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).',
         },
     ],
     citations: [
@@ -12789,6 +12805,10 @@ const LP_PARAMEDIAN_STEPS = {
         {
             heading: 'Advantages',
             body: '• **30-40% higher first-attempt success** [1]\n• Avoids ossified supraspinous/interspinous ligaments\n• Larger target window (interlaminar space)\n• Does not require full flexion',
+        },
+        {
+            heading: 'Image Credits',
+            body: '\u2022 **Paramedian landmark, entry point and trajectory illustrations:** original myMedKitt work (Kittech Six), AI-made art with vector labels.',
         },
     ],
     citations: [
@@ -19484,6 +19504,10 @@ const PEA_ARREST_SUMMARY = {
             heading: '6. ROSC or Termination',
             body: '• [Rhythm/pulse check — ROSC achieved?](#/node/pea-rosc-check)\n• [ROSC → post-arrest care pathway](#/node/pea-rosc)\n• [Continue resuscitation if reversible cause still treatable](#/node/pea-continue)\n• [Termination criteria — no ROSC + no reversible cause + asystole/standstill](#/node/pea-tor)\n• [Code called — TOR documentation](#/node/pea-code-called)',
         },
+        {
+            heading: 'Image Credits',
+            body: '\u2022 **PEA rhythm strip (ECG with flat arterial line):** original myMedKitt work (Kittech Six).',
+        },
     ],
     citations: [
         { num: 1, text: 'Littmann L, Bustin DJ, Haley MW. A simplified and structured teaching tool for the evaluation and management of pulseless electrical activity. Med Princ Pract. 2014;23(1):1-6.' },
@@ -22951,9 +22975,9 @@ const THORAC_STEPS_PAGE = {
     title: 'Thoracotomy: 2-Minute Steps',
     subtitle: 'Read immediately before or during setup',
     image: {
-        src: 'images/thoracotomy/anterolateral-thoracotomy-incision.jpg',
+        src: 'images/thoracotomy/anterolateral-thoracotomy-incision.svg',
         alt: 'Left anterolateral thoracotomy incision landmark on the anterior chest',
-        caption: 'Left anterolateral thoracotomy landmark: 4th/5th intercostal space toward the axilla.',
+        caption: 'Left anterolateral thoracotomy landmark: 4th/5th intercostal space toward the posterior axillary line.',
     },
     sections: [
         {
@@ -22963,6 +22987,10 @@ const THORAC_STEPS_PAGE = {
         {
             heading: 'Critical reminders',
             body: '- Large incision saves time\n- Pause ventilation during chest entry, pericardiotomy, heart inspection and hilar control\n- Stay anterior to phrenic nerve\n- Cardiac wound control is temporary\n- Aortic occlusion time must be announced and kept short\n- VF in trauma: control bleeding, occlude aorta, restore volume, massage\n- Thoracotomy is a bridge to OR or a stop decision',
+        },
+        {
+            heading: 'Image Credits',
+            body: '\u2022 **Left anterolateral thoracotomy incision diagram:** original myMedKitt work (Kittech Six).\n\u2022 **Chest and heart cross-section (shown in Traumatic Arrest):** Patrick J. Lynch, medical illustrator, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Chest_and_heart_cross_section.svg). [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/).',
         },
     ],
     citations: [
@@ -23000,9 +23028,9 @@ const THORAC_INCISION_PAGE = {
     title: 'Incision / Entry',
     subtitle: 'Left anterolateral thoracotomy',
     image: {
-        src: 'images/thoracotomy/anterolateral-thoracotomy-incision.jpg',
+        src: 'images/thoracotomy/anterolateral-thoracotomy-incision.svg',
         alt: 'Left anterolateral thoracotomy incision landmark on the anterior chest',
-        caption: 'Large left anterolateral incision along the 4th/5th intercostal space toward the axilla.',
+        caption: 'Large left anterolateral incision along the 4th/5th intercostal space toward the posterior axillary line.',
     },
     sections: [
         {
@@ -23018,11 +23046,6 @@ const THORAC_PERICARDIUM_PAGE = {
     id: 'thorac-pericardium',
     title: 'Pericardium',
     subtitle: 'Avoid phrenic nerve',
-    image: {
-        src: 'images/thoracotomy/pericardium-phrenic-nerve-photo.jpg',
-        alt: 'Pericardium opened parallel to the left phrenic nerve',
-        caption: 'Open the pericardium parallel/anterior to the left phrenic nerve.',
-    },
     sections: [
         {
             body: 'Identify the phrenic nerve on the lateral pericardium. Grasp/tent the pericardium anterior to the nerve, make a small opening, then extend longitudinally from apex toward aortic root. Evacuate clot and relieve tamponade. Avoid phrenic nerve and myocardium.',
@@ -28314,6 +28337,7 @@ const FNB_VISUAL_PAGE = {
         { image: { src: 'images/facial-nerve-block/cutaneous-nerves-of-face.png', alt: 'Cutaneous nerves of the face and their branches', caption: 'Facial cutaneous nerve anatomy. Gray’s Anatomy, public domain.' }, heading: 'Surface anatomy', body: 'This plate shows nerve courses, not needle entry points. Palpate individual landmarks and avoid directing needles toward the globe or into a foramen.' },
         { heading: 'Choose the procedure', body: '[Forehead: supraorbital + supratrochlear](#/node/fnb-supraorbital)\n[Medial canthus: infratrochlear](#/node/fnb-infratrochlear)\n[Midface: infraorbital](#/node/fnb-infraorbital)\n[Nasal tip / ala](#/node/fnb-nasal)\n[Lower lip / chin: mental](#/node/fnb-mental)\n[Lower teeth: inferior alveolar](#/node/fnb-inferior-alveolar)\n[Temple / anterior ear: auriculotemporal](#/node/fnb-auriculotemporal)\n[External ear: ring block](#/node/fnb-ear-ring)' },
         { heading: 'Coverage is not guaranteed', body: 'Mental block covers lower lip and chin; it does not reliably anesthetize teeth. Inferior alveolar block generally covers ipsilateral mandibular teeth; molar buccal gingiva may need a separate long buccal block. Confirm anesthesia at the procedure site.' },
+        { heading: 'Image Credits', body: '\u2022 **Expected-coverage illustration (inferior alveolar block):** original myMedKitt work (Kittech Six), AI-generated illustration, labels included.' },
     ], citations: [{ num: 1, text: 'MSD Manual Professional Edition: illustrated procedural guides for regional anesthesia.' }],
 };
 const DNB_VISUAL_PAGE = {
@@ -28325,6 +28349,7 @@ const DNB_VISUAL_PAGE = {
         { image: { src: 'images/dental-nerve-blocks/mandibular-nerve-branches.png', alt: 'Mandibular nerve and branches', caption: 'Mandibular nerve branches; consult the procedural illustrations for entry and trajectory.' }, heading: 'Mandibular anatomy', body: 'The inferior alveolar nerve supplies mandibular teeth and gives rise to the mental nerve. A mental block alone should not be relied on for pulpal anesthesia.' },
         { heading: 'Choose the procedure', body: '[Single upper tooth: supraperiosteal](#/node/dnb-supraperiosteal)\n[Upper incisors / canine: ASA](#/node/dnb-asa)\n[Upper premolars: MSA](#/node/dnb-msa)\n[Upper molars: PSA](#/node/dnb-psa)\n[Posterior palate: greater palatine](#/node/dnb-greater-palatine)\n[Anterior palate: nasopalatine](#/node/dnb-nasopalatine)\n[Lower teeth: inferior alveolar](#/node/dnb-ianb)\n[Posterior buccal gingiva: long buccal](#/node/dnb-buccal)\n[Lower lip / chin: mental](#/node/dnb-mental)' },
         { heading: 'Important coverage gaps', body: 'Inferior alveolar block does not reliably cover buccal gingiva of the mandibular molars: add a long buccal block when needed. Palatal blocks anesthetize palatal soft tissue, not tooth pulp. Check the tooth and tissues before starting.' },
+        { heading: 'Image Credits', body: '\u2022 **Expected-coverage and landmark illustrations (inferior alveolar, mental, anterior, middle and posterior superior alveolar, infraorbital, supraorbital):** original myMedKitt work (Kittech Six), AI-generated illustration, labels included.\n\u2022 **Trigeminal V2 and V3 distribution:** Gray\'s Anatomy (1918), Plate 778. Public domain.\n\u2022 **Mandibular nerve branches:** Gray\'s Anatomy (1918), Plate 781. Public domain.' },
     ], citations: [{ num: 1, text: 'MSD Manual Professional Edition: illustrated dental anesthesia procedure guides.' }],
 };
 const FNB_STEPS_PAGE = {
@@ -29690,6 +29715,37 @@ const MRI_SUMMARY = {
     citations: [
         { num: 1, text: 'ACR Appropriateness Criteria. American College of Radiology. https://acsearch.acr.org/list' },
     ],
+};
+const DFW_IMAGE_CREDITS = {
+    id: 'dfw-image-credits',
+    title: 'Diabetic Foot Wounds: Image Credits',
+    subtitle: 'Title, author, source and license for every photo',
+    sections: [
+        {
+            body: 'The photographs in this consult come from Wikimedia Commons under Creative Commons licenses (CC BY or CC BY-SA). Each is credited below with its author, source page and license.',
+        },
+        {
+            heading: 'Diabetic Foot Ulcer.jpg',
+            body: '\u2022 **Author:** Mark A. Dreyer, DPM, FACFAS\n\u2022 **Source:** [Wikimedia Commons file page](https://commons.wikimedia.org/wiki/File:Diabetic_Foot_Ulcer.jpg)\n\u2022 **License:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)\n\u2022 **Changes:** None.\n\u2022 **Shown in app as:** dfu-typical.jpg',
+        },
+        {
+            heading: 'Neuropathic heel ulcer diabetic.jpg',
+            body: '\u2022 **Author:** Jonathan Moore\n\u2022 **Source:** [Wikimedia Commons file page](https://commons.wikimedia.org/wiki/File:Neuropathic_heel_ulcer_diabetic.jpg)\n\u2022 **License:** [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)\n\u2022 **Changes:** None.\n\u2022 **Shown in app as:** dfu-neuropathic-heel.jpg',
+        },
+        {
+            heading: 'Wagner Grade 1 diabetic foot ulcer before and after debridement (Dayya 2022).jpg',
+            body: '\u2022 **Author:** Dayya D, O\'Neill OJ, Huedo-Medina TB, Habib N, Moore J, Iyer K\n\u2022 **Source:** [Wikimedia Commons file page](https://commons.wikimedia.org/wiki/File:Wagner_Grade_1_diabetic_foot_ulcer_before_and_after_debridement_(Dayya_2022).jpg)\n\u2022 **License:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)\n\u2022 **Changes:** None.\n\u2022 **Shown in app as:** dfu-wagner1-debridement.jpg',
+        },
+        {
+            heading: 'Necrotizing fasciitis left leg.JPEG',
+            body: '\u2022 **Author:** Piotr Smuszkiewicz, Iwona Trojanowska and Hanna Tomczak\n\u2022 **Source:** [Wikimedia Commons file page](https://commons.wikimedia.org/wiki/File:Necrotizing_fasciitis_left_leg.JPEG)\n\u2022 **License:** [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)\n\u2022 **Changes:** Resized for this app.\n\u2022 **Shown in app as:** dfu-nec-fasc.jpg',
+        },
+        {
+            heading: 'Diabetic Charcot Foot Deformity.jpg',
+            body: '\u2022 **Author:** Medicalpal\n\u2022 **Source:** [Wikimedia Commons file page](https://commons.wikimedia.org/wiki/File:Diabetic_Charcot_Foot_Deformity.jpg)\n\u2022 **License:** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)\n\u2022 **Changes:** Resized for this app.\n\u2022 **Shown in app as:** dfu-charcot.jpg',
+        },
+    ],
+    citations: [],
 };
 const MRI_IMAGE_CREDITS = {
     id: 'mri-image-credits',
@@ -31216,6 +31272,7 @@ export const INFO_PAGES = {
     'mri-pregnancy': MRI_PREGNANCY,
     'mri-for-dummies-stop': MRI_FOR_DUMMIES_STOP,
     'mri-image-credits': MRI_IMAGE_CREDITS,
+    'dfw-image-credits': DFW_IMAGE_CREDITS,
     // Hidradenitis Suppurativa
     'hs-summary': HS_SUMMARY,
     'hs-procedure-guide': HS_PROCEDURE_GUIDE,

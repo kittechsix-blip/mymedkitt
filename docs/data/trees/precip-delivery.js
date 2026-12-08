@@ -49,12 +49,12 @@ export const PRECIP_DELIVERY_NODES = [
         summary: 'Effacement (0-100%), dilation (0-10cm), station (-5 to +5) — station +3-5 with full dilation = imminent',
         images: [
             {
-                src: 'images/precip-delivery/station.png',
+                src: 'images/precip-delivery/station.svg',
                 alt: 'Diagram showing fetal station measurement relative to ischial spines, ranging from -5 (floating) to +5 (crowning)',
                 caption: 'Fetal station: measured relative to the ischial spines. 0 = engaged, +5 = crowning.',
             },
             {
-                src: 'images/precip-delivery/effacement-dilation.png',
+                src: 'images/precip-delivery/effacement-dilation.svg',
                 alt: 'Illustration showing cervical effacement from 0% to 100% and dilation from 0 to 10 cm',
                 caption: 'Cervical effacement (thinning) and dilation (opening). Fully dilated = 10 cm.',
             },
@@ -140,13 +140,6 @@ export const PRECIP_DELIVERY_NODES = [
         citation: [1, 2, 6],
         summary: 'Stage 1 = dilation, Stage 2 = delivery, Stage 3 = placenta — multips progress much faster than expected',
         skippable: true,
-        images: [
-            {
-                src: 'images/precip-delivery/stages-of-labor.png',
-                alt: 'Diagram showing the three stages of labor with cervical dilation, delivery, and placenta phases',
-                caption: 'The three stages of labor: dilation → delivery → placenta.',
-            },
-        ],
         next: 'precip-coaching',
     },
     {
@@ -170,13 +163,6 @@ export const PRECIP_DELIVERY_NODES = [
         body: 'DELIVERING THE HEAD\n\n**Perineal support technique:**\n• Place one hand on the perineum with a towel — apply gentle **upward pressure** on the fetal chin through the perineum\n• Other hand on the fetal occiput — apply gentle **counter-pressure** to control the speed of delivery\n• Goal: **slow, controlled delivery** of the head to minimize perineal tearing\n\n**Key points:**\n• Let the uterus do the work — do NOT pull on the head\n• Between contractions, maintain gentle pressure to prevent rapid expulsion\n• The head will naturally extend as it delivers over the perineum\n\n**Routine suctioning of the nose and mouth is NO LONGER recommended** (NRP 9th edition). Only suction if the airway is visibly obstructed. [5]\n\nOnce the head is delivered, proceed immediately to check for nuchal cord. [1][2]',
         citation: [1, 2, 5],
         summary: 'Perineal support: upward pressure on chin + counter-pressure on occiput for slow controlled delivery',
-        images: [
-            {
-                src: 'images/precip-delivery/perineum-support.png',
-                alt: 'Illustration showing proper hand placement for perineal support during fetal head delivery',
-                caption: 'Perineal support: one hand on perineum (upward pressure on chin), other hand on occiput (counter-pressure for controlled delivery).',
-            },
-        ],
         next: 'precip-nuchal',
     },
     {
@@ -226,13 +212,6 @@ export const PRECIP_DELIVERY_NODES = [
         citation: [1, 2, 3],
         summary: 'Gentle downward traction for anterior shoulder, then upward — turtle sign = shoulder dystocia emergency',
         safetyLevel: 'warning',
-        images: [
-            {
-                src: 'images/precip-delivery/shoulder-delivery.png',
-                alt: 'Illustration showing downward and upward traction technique for delivering anterior and posterior fetal shoulders',
-                caption: 'Shoulder delivery: gentle downward traction for anterior shoulder, then upward traction for posterior shoulder. Always along the long axis of the neck.',
-            },
-        ],
         next: "precip-baby",
     },
     {
@@ -243,13 +222,6 @@ export const PRECIP_DELIVERY_NODES = [
         body: 'CORD CLAMPING AND CUTTING\n\n**DO NOT DROP THE BABY.** The baby is wet and slippery.\n\n1. Place the baby directly on mom\'s abdomen — **skin-to-skin contact**\n2. Dry the baby vigorously with a warm towel\n3. Clamp the cord in **two places**, approximately **3 cm apart**, with the first clamp ~3 cm from the baby\'s abdomen\n4. **Cut between the two clamps** with sterile scissors\n\nDELAYED CORD CLAMPING\nIf the cord was already cut during tight-cord rescue, proceed with neonatal care; there is no delayed-clamping step.\nFor an intact cord: Current NRP 9th edition (October 2025) guidelines recommend deferred cord clamping for **at least 60 seconds** in vigorous term and preterm newborns who do not require immediate resuscitation. If the baby requires resuscitation, clamp and cut immediately. [5]\n\nNON-STERILE ENVIRONMENT\nIf delivery occurred without sterile instruments, clean the cord stump with antiseptic to prevent omphalitis (cord infection). [1][2]',
         citation: [1, 2, 5],
         summary: 'Do NOT drop the baby — skin-to-skin, deferred cord clamping at least 60 sec unless resuscitation needed',
-        images: [
-            {
-                src: 'images/precip-delivery/cord-clamping.png',
-                alt: 'Illustration showing proper umbilical cord clamping technique with two clamps placed 3 cm apart',
-                caption: 'Cord clamping: two clamps ~3 cm apart, cut between them. First clamp ~3 cm from the baby\'s abdomen.',
-            },
-        ],
         next: "precip-oxytocin",
     },
     {

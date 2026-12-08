@@ -6504,6 +6504,46 @@ body.critical-actions-open {
   display: block;
 }
 
+/* Way back to the consult whose link opened this one: a raised paper key above the active card, plus a dismiss key.
+   Umber = wayfinding (where you came from); never a signal colour. */
+.return-chip {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+.return-chip__go,
+.return-chip__close {
+  min-height: 48px;
+  font: inherit;
+  color: var(--color-primary-dark);
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 1px 2px rgba(36,16,4,.12);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.return-chip__go {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  text-align: left;
+}
+.return-chip__arrow { flex: 0 0 auto; font-size: 18px; line-height: 1; }
+.return-chip__text { min-width: 0; display: flex; flex-direction: column; }
+.return-chip__lead { font-size: 14px; font-weight: 700; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.return-chip__sub { font-size: 12px; font-weight: 400; line-height: 1.3; color: var(--color-text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.return-chip__close { flex: 0 0 48px; font-size: 20px; line-height: 1; }
+.return-chip__go:active,
+.return-chip__close:active { transform: translateY(1px); box-shadow: inset 0 1px 2px rgba(36,16,4,.18); }
+@media (prefers-reduced-motion: reduce) {
+  .return-chip__go:active, .return-chip__close:active { transform: none; }
+}
+
 /* Open consults on Home as a bay of tagged slots (RSI batch-07 g01): the milled frame of the Recent / Most used shelves, each consult a raised
    paper key whose left edge is a tall tag in the consult's own colour (set inline by dashboard.ts, never overridden here), and a separate small
    close key with a drawn X (the app's x character is hidden; its aria-label stays). Scoped to .dashboard-open-consults because the Recent
@@ -7838,6 +7878,46 @@ a,
 .calculator-container--obsidian .calculator-score-display--stuck .calculator-mortality,
 .calculator-container--obsidian .calculator-score-display--stuck .calculator-copy-btn { display: none; }
 
+/* ---------- next-step key: a result that names a step the app has gets a raised paper key directly under the result card ----------
+   Same family as the index keys: cream face, 1px paper edge, 3px lower lip (a hard shadow, so pressing never shifts layout), the face drops 2px on press. Result text above is untouched. */
+.calculator-container--obsidian .calculator-score-display:has(+ .calculator-next-steps) { margin-bottom: 12px; }
+.calculator-next-steps {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px;
+  margin: 0 4px 22px; padding: 0 0 3px;
+}
+.calculator-next-key {
+  position: relative; display: flex; flex-direction: column; justify-content: center; gap: 3px;
+  min-height: 64px; box-sizing: border-box; padding: 12px 36px 13px 16px; text-align: left; text-decoration: none; cursor: pointer;
+  color: #141414; text-shadow: none; -webkit-tap-highlight-color: transparent;
+  background: linear-gradient(to bottom, #FFFFFF 0%, #FCF7EF 100%); border: 1px solid #D5BFA5; border-radius: 6px;
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 3px 0 #9E7F60, 0 6px 9px -3px rgba(36,16,4,.5);
+  transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out), background-color 120ms;
+}
+.calculator-next-key:only-of-type, .calculator-next-key:last-of-type:nth-of-type(odd) { grid-column: 1 / -1; }
+.calculator-next-key:active {
+  transform: translateY(2px);
+  background: linear-gradient(to bottom, #F3E8DA, #FBF5EC);
+  box-shadow: inset 0 1px 3px rgba(36,16,4,.22), 0 1px 0 #9E7F60, 0 2px 3px -1px rgba(36,16,4,.4);
+}
+.calculator-next-key:focus-visible { outline: 3px solid var(--color-umber, #8A3324); outline-offset: 3px; }
+.calculator-next-key::after {
+  content: ""; position: absolute; right: 16px; top: 50%; width: 8px; height: 8px; margin-top: -5px;
+  border-right: 2px solid var(--color-umber, #8A3324); border-top: 2px solid var(--color-umber, #8A3324); transform: rotate(45deg);
+}
+.calculator-next-key__label { font: 600 16px/1.25 var(--font-sans); color: #141414; overflow-wrap: anywhere; }
+.calculator-next-key__next { color: #8A3324; font-weight: 700; }
+.calculator-next-key__sub { font: 400 13px/1.35 var(--font-sans); color: #5E6A74; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) { .calculator-next-key { transition: none; } }
+
+/* two or more keys: one compact row, title only (the sentence above holds the context), at most two lines */
+.calculator-next-steps--row .calculator-next-key { min-height: 56px; padding: 8px 28px 9px 14px; }
+.calculator-next-steps--row .calculator-next-key__next, .calculator-next-steps--row .calculator-next-key__sub { display: none; }
+.calculator-next-steps--row .calculator-next-key::after { right: 12px; }
+
+.calculator-next-key__word { white-space: nowrap; }
+.calculator-next-steps__head { grid-column: 1 / -1; display: block; margin: 0 0 -6px 2px; font: 700 15px/20px var(--font-sans); color: #8A3324; }
+.calculator-next-steps--row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
 /* The whole score scale, with the patient's band lit.
    Scope: .calculator-score-display--scale (added by score-scale.ts to sum-scored calculators with 3+ bands). Restyle of the app's own result nodes plus one added .score-scale. */
 
@@ -7927,6 +8007,7 @@ main.main-content.calculator-container--criteria-first:has(> .calculator-score-d
 .calculator-container--criteria-first:has(> .calculator-score-dock) > .calculator-header { order: 0; }
 .calculator-container--criteria-first:has(> .calculator-score-dock) > .calculator-form { order: 1; margin-bottom: 0; }
 .calculator-container--criteria-first:has(> .calculator-score-dock) > .calculator-score-display { order: 2; margin: 14px 0 14px; scroll-margin-top: 8px; }
+.calculator-container--criteria-first:has(> .calculator-score-dock) > .calculator-next-steps { order: 2; }
 .calculator-container--criteria-first:has(> .calculator-score-dock) > .calculator-description { order: 3; }
 .calculator-container--criteria-first:has(> .calculator-score-dock) > .calculator-explainer { order: 4; }
 .calculator-container--criteria-first:has(> .calculator-score-dock) > .calculator-scroll-sentinel { order: 5; }
@@ -10124,9 +10205,18 @@ button.card-nav__btn.card-nav__btn--armed.card-nav__btn--armed { background: var
 .section-rail__seg {
   --w: 26px;
   flex: 0 0 calc(var(--w) - var(--rail-dw, 0px)); min-width: 0; display: flex; align-items: center; justify-content: center; gap: 7px;
-  border-radius: 4px; overflow: hidden; white-space: nowrap;
+  border-radius: 4px; white-space: nowrap; position: relative;
   font: 700 12px/1 var(--font-sans); letter-spacing: 0;
 }
+/* the pill is a key: it opens that section's first card. Transparent, fills the slot; the pseudo-element widens the touch area. */
+.section-rail .section-rail__btn.section-rail__btn { /* three classes: the global 44px button floor (0,2,1) outranks fewer; the ::after below carries the touch area */
+  position: relative; flex: 1 1 auto; min-width: 0; min-height: 0; height: 100%; align-self: stretch; display: flex; align-items: center; justify-content: inherit; gap: 7px;
+  margin: 0; padding: 0; border: 0; border-radius: inherit; background: transparent; color: inherit; font: inherit; letter-spacing: inherit;
+  white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.section-rail__btn::after { content: ''; position: absolute; inset: -10px -1px; }
+.section-rail__btn:focus-visible { outline: 2px solid var(--plate-cream, #FFE9D2); outline-offset: 1px; }
+.section-rail__seg:not(.section-rail__seg--now) .section-rail__btn:active { background: rgba(255,233,210,.25); }
 .section-rail[data-count="7"] .section-rail__seg, .section-rail[data-count="8"] .section-rail__seg, .section-rail[data-count="9"] .section-rail__seg { --w: 22px; }
 .section-rail:is([data-count="10"],[data-count="11"],[data-count="12"],[data-count="13"],[data-count="14"]) .section-rail__seg { --w: 14px; }
 .section-rail:is([data-count="10"],[data-count="11"],[data-count="12"],[data-count="13"],[data-count="14"]) .section-rail__seg:not(.section-rail__seg--now) .section-rail__n { display: none; }
@@ -10142,10 +10232,11 @@ button.card-nav__btn.card-nav__btn--armed.card-nav__btn--armed { background: var
 }
 /* where you are: the raised, lit key; carries the section's own name */
 .section-rail__seg--now {
-  flex: 1 1 0; justify-content: flex-start; padding: 0 9px 0 7px;
+  flex: 1 1 0; justify-content: flex-start; padding: 0;
   background: linear-gradient(#FFFFFF, #F6EDE4); color: var(--color-primary);
   box-shadow: inset 0 -1px 0 rgba(138,51,36,.25), 0 1px 0 rgba(30,8,3,.4), 0 2px 5px -1px rgba(30,8,3,.5);
 }
+.section-rail__seg--now .section-rail__btn { justify-content: flex-start; padding: 0 9px 0 7px; }
 .section-rail__seg--now .section-rail__n { flex: 0 0 auto; }
 .section-rail__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 600; font-size: 12.5px; }
 
@@ -10383,6 +10474,45 @@ del[data-ts-kind="strike"] { text-decoration: line-through; text-decoration-thic
     inset 0 4px 12px -4px rgba(36,16,4,.3), 0 12px 26px -12px rgba(36,16,4,.55), 0 2px 5px rgba(36,16,4,.16);
 }
 .decision-card__options { margin-top: 18px; }
+/* drug-used-in: "Used in" block in the drug window. Raised paper keys, the family of the consult-list keys (cream-to-white face,
+   1px paper edge, 3px darker lower lip; the face drops on press). Colours are the app's umber / ink / paper tokens. */
+.drug-window .drug-used-in {
+  --uin-hi: #FFFFFF; --uin-lo: #FCF7EF; --uin-edge: #D5BFA5; --uin-lip: #9E7F60; --uin-ink: #141414; --uin-umber: var(--k-umber, #8A3324);
+  margin-bottom: 8px;
+}
+.drug-window .drug-used-in__list {
+  display: flex; flex-direction: column; gap: 12px; padding: 4px 3px 6px;
+}
+.drug-window .drug-used-in__key,
+.drug-window .drug-used-in__more {
+  position: relative; display: flex; align-items: center; width: 100%; min-height: 52px; margin: 0; box-sizing: border-box;
+  -webkit-appearance: none; appearance: none; cursor: pointer; text-align: left;
+  color: var(--uin-ink); background: linear-gradient(to bottom, var(--uin-hi) 0%, var(--uin-lo) 100%);
+  border: 1px solid var(--uin-edge); border-radius: 6px;
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 3px 0 var(--uin-lip), 0 6px 9px -3px rgba(36,16,4,.45);
+  transition: transform 120ms var(--ease-out, ease-out), box-shadow 120ms var(--ease-out, ease-out), background-color 120ms;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation; -webkit-user-select: none; user-select: none;
+}
+.drug-window .drug-used-in__key { padding: 10px 40px 10px 16px; font: 700 16.5px/1.25 var(--font-sans); }
+.drug-window .drug-used-in__key[hidden] { display: none; }
+.drug-window .drug-used-in__key::after {
+  content: ""; position: absolute; right: 17px; top: 50%; width: 8px; height: 8px; margin-top: -5px; box-sizing: border-box;
+  border-right: 2px solid var(--uin-umber); border-top: 2px solid var(--uin-umber); transform: rotate(45deg);
+}
+.drug-window .drug-used-in__more { justify-content: center; width: calc(100% - 6px); margin: 6px 3px 6px; padding: 10px 16px; font: 600 15px/1.25 var(--font-sans); color: var(--uin-umber); }
+.drug-window .drug-used-in__more::after {
+  content: ""; width: 7px; height: 7px; margin: -4px 0 0 10px; box-sizing: border-box;
+  border-right: 2px solid var(--uin-umber); border-bottom: 2px solid var(--uin-umber); transform: rotate(45deg);
+}
+.drug-window .drug-used-in__more[aria-expanded="true"]::after { margin-top: 3px; transform: rotate(-135deg); }
+.drug-window .drug-used-in__key:active,
+.drug-window .drug-used-in__more:active {
+  transform: translateY(2px); background: linear-gradient(to bottom, #F3E8DA, #FBF5EC);
+  box-shadow: inset 0 1px 3px rgba(36,16,4,.22), 0 1px 0 var(--uin-lip), 0 2px 3px -1px rgba(36,16,4,.4);
+}
+.drug-window .drug-used-in__key:focus-visible,
+.drug-window .drug-used-in__more:focus-visible { outline: 3px solid var(--uin-umber); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .drug-window .drug-used-in__key, .drug-window .drug-used-in__more { transition: none; } }
 /* j05: drug-window dose cards typeset (routes, ages and bands as a dose table; bold, links and bullets drawn) */
 .drug-window .j05-field > *,
 .drug-window .j05-body > * { white-space: normal; }
@@ -11088,6 +11218,135 @@ body:has(> .contextual-toolbar) footer.legal-footer {
 .decision-card > .card-answer--lines .answer-line:first-child::before { top: calc(2px + .66em - 3px); }
 .decision-card--answer-first:not(:has(> .safety-banner)) > .card-answer--lines .answer-line::before { box-shadow: 0 1px 0 rgba(30, 8, 3, .5); }
 
+/* ---- disposition drawn as two lanes (r03): "Discharge if ...; admit if ..." as a green-edged go-home lane and a red-edged stay lane.
+   Edge colour only, never a fill or a tick. Heads and rows sit at today's main-point size (--r03-fs, set per class below). ---- */
+.decision-card.r03-card > p.card-summary.card-answer.r03-on { display: block; --r03-fs: 22px; }
+.decision-card.r03-card > p.card-summary.card-answer.r03-on.card-answer--long { --r03-fs: 20px; }
+.decision-card.r03-card > p.card-summary.card-answer.r03-on.card-answer--lines { --r03-fs: 20px; }
+.decision-card.r03-card > p.card-summary.card-answer.r03-on.card-answer--lines.card-answer--long { --r03-fs: 19px; }
+
+/* the main point's umber slab gives way to the lanes: the lanes are the card's answer */
+.decision-card.decision-card--answer-first.r03-card > p.card-summary.card-answer.r03-on {
+  max-width: none !important; padding: 0 !important; margin: 6px 0 16px !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important;
+  color: var(--color-text-primary); font-size: var(--r03-fs); line-height: 1.3;
+}
+.decision-card.decision-card--answer-first.r03-card > p.card-summary.card-answer.r03-on * { color: inherit; }
+
+.r03 { --r03-edge: 5px; display: grid; gap: 9px; align-items: stretch; }
+.r03[data-layout="side"] { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+@media (max-width: 359px) { .r03[data-layout="side"] { grid-template-columns: minmax(0, 1fr); } }
+
+.r03-lane {
+  display: flex; flex-direction: column; box-sizing: border-box; min-width: 0;
+  background: #FFFFFF; color: #141414;
+  border: 1px solid var(--color-border, #E7D6C4); border-radius: 6px;
+  box-shadow: var(--shadow-card, 0 2px 8px rgba(0,0,0,.06));
+}
+.r03[data-layout="side"] .r03-lane { border-top: var(--r03-edge) solid var(--r03-c); }
+.r03[data-layout="stack"] .r03-lane { border-left: var(--r03-edge) solid var(--r03-c); }
+.r03-lane--go { --r03-c: var(--color-safe, #228B22); }
+.r03-lane--stay { --r03-c: var(--color-danger, #B22222); }
+
+.r03-head {
+  display: block; padding: 7px 10px 6px;
+  font-family: var(--font-sans); font-weight: 700; font-size: var(--r03-fs, 20px); line-height: 1.2; letter-spacing: 0; color: #141414;
+  background: var(--k-well, #F6EBDD); border-bottom: 1px solid var(--color-border, #E7D6C4);
+}
+.r03-rows { display: block; flex: 1 1 auto; }
+.r03-row {
+  display: block; position: relative; padding: 5px 10px 6px;
+  font-family: var(--font-serif); font-size: var(--r03-fs, 20px); line-height: 1.22; letter-spacing: -.002em; text-wrap: pretty; overflow-wrap: break-word;
+  border-top: 1px solid rgba(231, 214, 196, .7);
+}
+.r03-row:first-child { border-top: 0; }
+.r03-lane--ops .r03-row { display: grid; grid-template-columns: 12px minmax(0, 1fr); column-gap: 5px; }
+.r03-lane--ops .r03-row:first-child > .r03-t { grid-column: 2; }
+.r03-op { font-family: 'IBM Plex Mono', var(--font-mono); font-weight: 500; font-size: 15px; line-height: 1.7; color: var(--color-text-secondary, #5E6A74); text-align: center; }
+.r03-t { min-width: 0; }
+.r03-sep { color: var(--color-text-secondary, #5E6A74); }
+.r03-head::first-letter { text-transform: uppercase; }
+/* lanes are paper: ink on paper (the card-answer rule that turns descendants white must not reach them) */
+.r03 .r03-lane, .r03 .r03-head, .r03 .r03-row, .r03 .r03-t { color: #141414 !important; }
+.r03 .r03-op, .r03 .r03-sep { color: var(--color-text-secondary, #5E6A74) !important; }
+.r03 .r03-sep--gap { font-size: 0 !important; }
+
+/* ---- class ladders as labelled rows (r01): "Type I: ...; Type II: ..." as one row per class, label plate at left, its own words at right.
+   Flat and equal: hairline between rows, no rank colour, nothing raised or pressable. Plate, qualifier, lead and words are all 1em of the surface text. ---- */
+.r01 {
+  --r01-rule: rgba(138, 51, 36, .30);
+  --r01-plate-bg: rgba(138, 51, 36, .09);
+  --r01-plate-edge: rgba(138, 51, 36, .42);
+  --r01-plate-ink: #6E271A;
+  display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 12px; align-items: baseline;
+  margin: 0; text-align: left; font-style: normal;
+}
+.r01-lead { grid-column: 1 / -1; display: block; padding: 0 0 4px; font-weight: 600; }
+.r01-row {
+  grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: baseline;
+  padding: 3px 0; border-top: 1px solid var(--r01-rule);
+}
+.r01 > .r01-row:first-child { border-top: 0; padding-top: 2px; }
+.r01 > .r01-row:last-child { padding-bottom: 2px; }
+.r01-plate {
+  grid-column: 1; align-self: start; box-sizing: border-box; margin-top: 1px; padding: 0 8px;
+  border: 1px solid var(--r01-plate-edge); border-radius: 5px; background: var(--r01-plate-bg);
+  color: var(--r01-plate-ink); -webkit-text-fill-color: var(--r01-plate-ink);
+  font: 700 1em/1.25 var(--font-sans, system-ui, sans-serif); letter-spacing: 0; white-space: nowrap; box-shadow: none;
+}
+.r01-d { font-weight: 600; opacity: .8; }
+.r01-words { grid-column: 2; min-width: 0; }
+.r01-row--tail > .r01-words { grid-column: 1 / -1; }
+.r01-sep { font-size: 0; line-height: 0; }   /* the row-end ';' stays in the DOM (textContent unchanged), not drawn */
+
+/* umber slab (main point, no safety banner; same selector as the slab itself) and the lead result recommendation slab: cream label on a darker well, white words */
+.decision-card--answer-first:not(:has(> .safety-banner)) > .card-summary.card-answer .r01,
+.decision-card--answer-first:not(:has(> .safety-banner)) > .decision-card__body.card-answer:not(.card-answer--long):not(:has(input, table, ol, ul, button.btn-3d, [data-step])) .r01,
+.decision-card--result.decision-card--active > .result-recommendation[data-rec-pos="lead"] .r01 {
+  --r01-rule: rgba(255, 233, 210, .34);
+  --r01-plate-bg: rgba(30, 8, 3, .34);
+  --r01-plate-edge: rgba(255, 233, 210, .55);
+  --r01-plate-ink: var(--plate-cream, #FFE9D2);
+}
+/* result recommendation joined to a safety bar (paper wash): the banner's colour, red critical, amber consideration */
+.decision-card--result.decision-card--active > .safety-banner + .result-recommendation[data-rec-pos="bar"] .r01 {
+  --r01-rule: var(--sp-line);
+  --r01-plate-bg: rgba(178, 34, 34, .09);
+  --r01-plate-edge: var(--sp-line);
+  --r01-plate-ink: var(--sp-main);
+}
+.decision-card--result.decision-card--active > .safety-banner--warning + .result-recommendation[data-rec-pos="bar"] .r01 {
+  --r01-plate-bg: rgba(230, 126, 0, .12);
+  --r01-plate-ink: var(--sp-edge);
+}
+/* safety callout: the plate takes the banner's colour (red critical, amber consideration) */
+.decision-card .safety-banner:not(.mse-summary-banner) + .card-answer .r01 {
+  --r01-rule: var(--sp-line);
+  --r01-plate-bg: rgba(178, 34, 34, .09);
+  --r01-plate-edge: var(--sp-line);
+  --r01-plate-ink: var(--sp-main);
+}
+.decision-card .safety-banner--warning:not(.mse-summary-banner) + .card-answer .r01 {
+  --r01-plate-bg: rgba(230, 126, 0, .12);
+  --r01-plate-ink: var(--sp-edge);
+}
+
+/* the result recommendation turns every descendant's colour to inherit; the plate keeps its own ink */
+.decision-card--result.decision-card--active > .result-recommendation .r01 .r01-plate { color: var(--r01-plate-ink); }
+.r01-nb { white-space: nowrap; }
+.r01-id, .r01-q { display: block; }
+.r01-q { font-weight: 600; font-size: 1em; line-height: 1.25; }
+
+/* inline mode (chosen per card when it is shorter): the plate starts its row and the words run on after it, wrapping under it at full width */
+.r01--inline > .r01-row { display: block; }
+.r01--inline .r01-plate { display: inline-block; margin: 0 8px 0 0; vertical-align: baseline; }
+.r01--inline .r01-words { display: inline; }
+.r01--inline .r01-q { display: inline; margin-left: .3em; }
+.r01--inline .r01-id { display: inline; }
+.r01--inline .r01-row--tail > .r01-words { display: block; }
+
+.r01--inline > .r01-lead { display: inline; padding: 0; margin-right: 8px; }
+.r01--inline > .r01-lead + .r01-row { display: inline; border-top: 0; padding-top: 0; }
+
 /* the data plate: dark ink on cream, also on the umber slab. The weight-dose plate is the dose-calc button (tappable):
    same plate, plus an umber dotted underline and a focus ring. Selectors carry enough weight to beat the slab link rule above. */
 .decision-card > .card-answer .answer-plate {
@@ -11707,10 +11966,64 @@ body:has(> .contextual-toolbar) footer.legal-footer {
 .drug-window .info-page-section:not(:has(.info-page-drug-card)):not(:has(.drug-section-danger)):not(:has(.drug-section-warning)):not(.drug-route-badge + .info-page-section) .info-page-text { font-size: 16px; line-height: 24px; }
 .drug-window .info-page-section-heading + .info-page-text { margin-top: 0; }
 /* Monitoring and Clinical Notes: a paper plate under their chapter head */
-.drug-window .info-page-section:not(:has(.info-page-drug-card)):not(:has(.drug-section-danger)):not(:has(.drug-section-warning)):not(.drug-route-badge + .info-page-section) > p.info-page-text {
+.drug-window .info-page-section:not(:has(.info-page-drug-card)):not(:has(.drug-section-danger)):not(:has(.drug-section-warning)):not(.drug-route-badge + .info-page-section) > p.info-page-text:not(.mon-sheet) {
   margin: 0; padding: 12px 14px; background: #FFFFFF; border: 1px solid var(--card-edge, #E7D6C4); border-left: 4px solid #D9BFA8; border-radius: 0 4px 4px 0;
   box-shadow: 0 1px 2px rgba(36,16,4,.08), 0 8px 18px -14px rgba(36,16,4,.4);
 }
+
+/* Monitoring sheet (r07): a framed, ruled what / when table, sibling of the dose table (same frame, cream head plate, rules). Words are real markup. */
+.drug-window p.info-page-text.mon-sheet { position: relative;
+  display: grid; grid-template-columns: minmax(0, 1fr); margin: 4px 0 6px; padding: 0; overflow: hidden;
+  background: #FFFFFF; border: 1px solid #D9BFA8; border-radius: 4px;
+  box-shadow: 0 1px 0 rgba(255,255,255,.8), 0 1px 2px rgba(36,16,4,.12);
+  font-family: var(--font-sans); white-space: normal;
+}
+.drug-window p.info-page-text.mon-sheet--two { grid-template-columns: minmax(0, 1fr) fit-content(48%); }
+.drug-window .mon-head, .drug-window .mon-row { display: contents; }
+.drug-window .mon-hc {
+  grid-column: 1 / -1; box-sizing: border-box; min-height: 40px; display: flex; align-items: center;
+  padding: 6px 12px; background: #F3E8D9; border-bottom: 1px solid #D9BFA8;
+  font: 700 15px/20px var(--font-sans); color: var(--k-umber, #8A3324);
+}
+.drug-window .mon-sheet--two .mon-hc:first-child { grid-column: 1; border-right: 1px solid #D9BFA8; }
+.drug-window .mon-sheet--two .mon-hc:last-child { grid-column: 2; }
+.drug-window .mon-what, .drug-window .mon-when { box-sizing: border-box; min-width: 0; border-bottom: 1px solid #EBDDCB; overflow-wrap: anywhere; }
+.drug-window .mon-what { padding: 11px 12px; min-height: 48px; display: block; font: 500 16px/22px var(--font-sans); color: var(--color-text-primary, #141414); }
+.drug-window .mon-what--wide { grid-column: 1 / -1; }
+.drug-window .mon-when {
+  display: block; padding: 11px 12px; background: #F8F0E4; border-left: 1px solid #E0CDB8; overflow-wrap: break-word;
+  font: 500 16px/22px var(--font-sans); color: #39434B;
+}
+.drug-window .mon-when .mon-n, .drug-window .mon-lead--solo { font-size: 16px; padding: 0; background: none; }
+.drug-window .mon-lead { display: block; }
+.drug-window .mon-lead--solo { font-family: 'IBM Plex Mono', var(--font-mono); font-weight: 600; letter-spacing: -.02em; color: var(--k-umber, #8A3324); font-variant-numeric: tabular-nums; }
+.drug-window .mon-row:last-child > * { border-bottom: 0; }
+.drug-window .mon-x { font-size: 0; line-height: 0; color: transparent; }
+/* intervals that stay inside their sentence */
+.drug-window .mon-n { font-family: 'IBM Plex Mono', var(--font-mono); font-weight: 600; font-size: 16px; letter-spacing: -.02em; color: var(--k-umber, #8A3324); background: #F8F0E4; padding: 0 3px; border-radius: 3px; }
+@media (max-width: 330px) { .drug-window p.info-page-text.mon-sheet--two { grid-template-columns: minmax(0, 1fr); } .drug-window .mon-sheet--two .mon-hc:last-child { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; } .drug-window .mon-sheet--two .mon-hc:first-child { grid-column: 1 / -1; border-right: 0; } }
+
+/* Infusion mix (r06): a recipe in a dose card drawn as a flat IV bag label; caption plates are real aria-hidden spans. Read-only: no lip, no press. */
+.drug-window .info-page-drug-regimen .mix-hid { font-size: 0; line-height: 0; color: transparent; white-space: normal; }
+.drug-window .info-page-drug-regimen .mix-set { display: block; margin: 8px 0 10px; white-space: normal; }
+.drug-window .info-page-drug-regimen .mix-set:first-child { margin-top: 4px; }
+.drug-window .info-page-drug-regimen .mix-or { display: block; margin: 5px 0; font: 600 15px/20px var(--font-sans); color: var(--k-umber, #8A3324); letter-spacing: 0; white-space: normal; text-align: left; }
+.drug-window .info-page-drug-regimen .mix-lab {
+  display: flex; flex-wrap: wrap; align-items: stretch; width: 100%; box-sizing: border-box; margin: 0;
+  background: #FFFFFF; border: 2px solid var(--k-umber, #8A3324); border-radius: 4px; overflow: hidden;
+  cursor: default; user-select: text; -webkit-user-select: text;
+}
+.drug-window .info-page-drug-regimen .mix-set > .mix-lab + .mix-lab { margin-top: 0; }
+.drug-window .info-page-drug-regimen .mix-c { display: block; box-sizing: border-box; min-width: 0; padding: 0 7px 7px; white-space: normal;
+  font: 600 20px/26px 'IBM Plex Mono', var(--font-mono, monospace); font-variant-numeric: tabular-nums; letter-spacing: -.02em; color: #141414; }
+.drug-window .info-page-drug-regimen .mix-cap {
+  display: block; margin: 0 -7px 5px; padding: 3px 7px 2px; background: #F3E8D9; border-bottom: 1px solid #D9BFA8;
+  font: 600 12.5px/17px var(--font-sans); letter-spacing: 0; color: #6E271A; white-space: nowrap; user-select: none; -webkit-user-select: none;
+}
+.drug-window .info-page-drug-regimen .mix-c + .mix-c { border-left: 1px solid #D9BFA8; }
+.drug-window .info-page-drug-regimen .mix-amt { flex: 0 0 auto; }
+.drug-window .info-page-drug-regimen .mix-bag { flex: 1 1 0; min-width: 8ch; }
+.drug-window .info-page-drug-regimen .mix-conc { flex: 0 0 auto; background: #FCF8F2; }
 
 
 /* References: the shelf key (shared with the consult shelf above) and its numbered entries */

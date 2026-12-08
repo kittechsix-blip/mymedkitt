@@ -1,0 +1,11 @@
+{
+  "pea-ecg.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-08T19:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 3, 2026-12-08",
+    "notes": "Original SVG: organized complexes on ECG, flat arterial line. Replaces a crude traced strip with an unverified public-domain claim.",
+    "sha256": "c6fd2d62567b56272c61273ad5714aa054eb4051886bad893234aa9f9021cf04"
+  }
+}

@@ -42,7 +42,9 @@ import {
   stepBackViaHistory,
   leaveConsultHistory,
   OVERLAY_SELECTOR,
+  historyConsultReturn, setConsultReturn, readConsultReturn,
 } from '../services/consult-history.js';
+import type { ConsultReturn } from '../services/consult-history.js';
 import { scheduleConsultHeaderFit } from './consult-header-fit.js';
 import { getToolbarConfig } from '../data/toolbar-configs.js';
 import { buildCardNav, showCardNavHint, attachCardSwipe } from './card-nav.js';
@@ -73,23 +75,30 @@ function renderSectionRail(progress: HTMLElement, ctl: ConsultFlowController): v
   sr.textContent = orig;
   const ol = document.createElement('ol');
   ol.className = 'section-rail';
-  ol.setAttribute('aria-hidden', 'true');
   ol.dataset.count = String(rail.slots.length);
   let nowLabel: HTMLElement | null = null;
   for (const slot of rail.slots) {
     const li = document.createElement('li');
     li.className = `section-rail__seg section-rail__seg--${slot.state}`;
     li.dataset.mod = String(slot.mod);
+    // Every pill opens its section's first card, before or after the one on screen.
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'section-rail__btn';
+    btn.setAttribute('aria-label', `Go to section ${slot.mod}${slot.label ? `, ${slot.label}` : ''}`);
+    if (slot.state === 'now') btn.setAttribute('aria-current', 'step');
+    btn.addEventListener('click', () => goToSection(slot.mod));
     const num = document.createElement('span');
     num.className = 'section-rail__n';
     num.textContent = String(slot.mod);
-    li.appendChild(num);
+    btn.appendChild(num);
     if (slot.state === 'now' && slot.label) {
       nowLabel = document.createElement('span');
       nowLabel.className = 'section-rail__label';
       nowLabel.textContent = slot.label;
-      li.appendChild(nowLabel);
+      btn.appendChild(nowLabel);
     }
+    li.appendChild(btn);
     ol.appendChild(li);
   }
   progress.replaceChildren(sr, ol);
@@ -99,6 +108,19 @@ function renderSectionRail(progress: HTMLElement, ctl: ConsultFlowController): v
     const label = nowLabel;
     requestAnimationFrame(() => fitSectionRail(ol, label));
   }
+}
+
+/** A section pill: open that section's first card. Answers and history are kept (see TreeEngine.landOnNode), so Back returns here. */
+function goToSection(mod: number): void {
+  if (!controller || !currentConfig || !delegatedContainer) return;
+  const id = controller.sectionFirstId(mod, currentConfig.entryNodeId);
+  if (!id) return;
+  if (id === controller.getCurrentNode()?.id) { // already on it: just bring the card into view
+    const active = delegatedContainer.querySelector('.decision-card--active');
+    if (active) scrollCardBelowHeader(active);
+    return;
+  }
+  advance(delegatedContainer, () => controller!.landOnNode(id));
 }
 
 // Make the section's own name fit whole: shrink the other slots, then the type (never below 11px), then title it.
@@ -146,7 +168,11 @@ function trackedJump(nodeId: string): void {
 /** "You were here" note, shown above the active card until the position changes. */
 let resumeNote: { sig: string; lastQuestion: string | null; lastAnswer: string | null; touchedAt: number } | null = null;
 let closeConfirming = false;
-let leftConsult: { treeId: string; slotId: string } | null = null;
+let leftConsult: { treeId: string; slotId: string; nodeId: string | null; title: string; nodeTitle: string | null; ret: ConsultReturn | null } | null = null;
+/** Set when this consult was opened by a link inside another consult: the chip above the card and Back on the first card both go there. */
+let crossReturn: ConsultReturn | null = null;
+/** One-shot (sessionStorage): the return record being followed, so the consult it lands on resumes its slot and gets its own way back, not a chip pointing at the consult just left. */
+export const RETURN_HOP_KEY = 'medkitt-return-hop';
 
 /** Consult-picking screens (Home, category list, hubs, tricks): a pick there starts a NEW slot, so forget the one just left. */
 export function forgetLeftConsult(): void {
@@ -167,7 +193,11 @@ export function leaveConsultScreen(): void {
   const id = controller?.getEngine().getSlotId();
   // Remembered (this tab, in memory) so a link into the same consult from anywhere but a consult-picking screen
   // resumes this slot even when the navigation lost history.state.
-  leftConsult = id && currentTreeId ? { treeId: currentTreeId, slotId: id } : null;
+  const leftNode = controller?.getCurrentNode() ?? null;
+  leftConsult = id && currentTreeId
+    ? { treeId: currentTreeId, slotId: id, nodeId: leftNode?.id ?? null, title: getConsultTitle(currentTreeId), nodeTitle: leftNode?.title ?? null, ret: crossReturn }
+    : null;
+  crossReturn = null;
   if (id) releaseSlot(id, Date.now());
   controller?.getEngine().bindSlot(null);
   closeConfirming = false;
@@ -281,6 +311,15 @@ async function openConsultFlow(container: HTMLElement, treeId: string, options?:
   // One-shot, consumed before the config await so a failed load cannot leave it behind.
   const fromHomeSlotId = sessionStorage.getItem(OPEN_FROM_HOME_KEY);
   sessionStorage.removeItem(OPEN_FROM_HOME_KEY);
+  // One-shot: the return record being followed here (see returnToOrigin).
+  let hop: ConsultReturn | null = null;
+  try { hop = readConsultReturn(JSON.parse(sessionStorage.getItem(RETURN_HOP_KEY) || 'null')); } catch { hop = null; }
+  sessionStorage.removeItem(RETURN_HOP_KEY);
+  if (hop && hop.treeId !== treeId) hop = null;
+  // A fresh navigation has no history state yet; an entry returned to (reload, browser Back / Forward) names its slot and its way back.
+  const freshEntry = historySlotId() === null;
+  const stampedReturn = historyConsultReturn();
+  const cameFrom = leftConsult && leftConsult.treeId !== treeId ? leftConsult : null;
   flowStage = 'config';
   const config = await getTreeConfig(treeId);
   // A slow reference fetch must not overwrite the procedure screen after Back.
@@ -299,7 +338,7 @@ async function openConsultFlow(container: HTMLElement, treeId: string, options?:
   let slot = null as ReturnType<typeof getSlot>;
   const leftSlot = leftConsult && leftConsult.treeId === treeId ? leftConsult.slotId : null;
   leftConsult = null;
-  for (const named of [fromHomeSlotId, historySlotId(), leftSlot]) {
+  for (const named of [hop?.slotId ?? null, fromHomeSlotId, historySlotId(), leftSlot]) {
     const found = named ? getSlot(named, slotNow) : null;
     if (found && found.session.treeId === treeId) { slot = found; break; }
   }
@@ -399,6 +438,13 @@ async function openConsultFlow(container: HTMLElement, treeId: string, options?:
   const heldId = controller.getEngine().getSlotId() ?? slotId;
   setConsultSlot(heldId); // the id the engine actually holds (a dropped slot was replaced)
 
+  // The way back to the consult whose link opened this one. Home, lists and search never set it (forgetLeftConsult).
+  if (hop) crossReturn = hop.prev;
+  else if (!freshEntry) crossReturn = stampedReturn;
+  else if (cameFrom) crossReturn = readConsultReturn({ treeId: cameFrom.treeId, slotId: cameFrom.slotId, nodeId: cameFrom.nodeId, title: cameFrom.title, nodeTitle: cameFrom.nodeTitle, prev: cameFrom.ret });
+  else crossReturn = null;
+  setConsultReturn(crossReturn);
+
   // Opened from an Open consults row: say where the clinician was, until something changes.
   const opened = getSlot(heldId, Date.now());
   if (fromHomeSlotId && opened && opened.id === fromHomeSlotId && controller.getCardStack().length > 0) {
@@ -476,7 +522,13 @@ function advance(container: HTMLElement, step: () => DecisionNode | null): void 
 
 /** What Back can do right now (the same moves goBackOneCard makes). */
 function canNavBack(): boolean {
-  return !!controller && (controller.canGoBack() || jumpBack.length > 0);
+  return !!controller && (controller.canGoBack() || jumpBack.length > 0 || !!crossReturn || naturalBackId() !== null);
+}
+
+/** The card before this one in the consult's own order, for a card with no history behind it (landed on from search or a link). */
+function naturalBackId(): string | null {
+  if (!controller || !currentConfig) return null;
+  return controller.naturalBackId(currentConfig.entryNodeId, currentEntryNodeId);
 }
 
 /** Step one card back. False when there is nothing to step to (the first card). */
@@ -499,7 +551,70 @@ function goBackOneCard(container: HTMLElement): boolean {
     if (delegatedContainer) renderFlow(delegatedContainer);
     return true;
   }
+  if (controller && crossReturn) {
+    // first card of a consult opened from another consult's link: Back returns to that consult
+    returnToOrigin();
+    return true;
+  }
+  if (controller && currentConfig && naturalBackId() !== null) {
+    // a card landed on from search or a link: no history, so step to the card before it in the consult's own order
+    forgetOutline();
+    controller.goBackNatural(currentConfig.entryNodeId, currentEntryNodeId);
+    renderFlow(container);
+    return true;
+  }
   return false;
+}
+
+/** Go back to the consult (and card) whose link opened this one. Its slot resumes with its answers; a slot that held none was discarded, so the card is reopened by id. */
+function returnToOrigin(): void {
+  const r = crossReturn;
+  if (!r) return;
+  const slot = getSlot(r.slotId, Date.now());
+  const alive = !!slot && slot.session.treeId === r.treeId;
+  try { sessionStorage.setItem(RETURN_HOP_KEY, JSON.stringify(r)); } catch { /* the consult still opens; it only loses its own way back */ }
+  removeContextualToolbar();
+  router.navigate(alive || !r.nodeId ? `/tree/${r.treeId}` : `/tree/${r.treeId}/node/${r.nodeId}`);
+}
+
+/** "Back to <consult>" above the active card, with a dismiss key. */
+function buildReturnChip(container: HTMLElement, r: ConsultReturn): HTMLElement {
+  const el = document.createElement('div');
+  el.className = 'return-chip';
+  const go = document.createElement('button');
+  go.type = 'button';
+  go.className = 'return-chip__go';
+  const arrow = document.createElement('span');
+  arrow.className = 'return-chip__arrow';
+  arrow.setAttribute('aria-hidden', 'true');
+  arrow.textContent = '\u2190';
+  const text = document.createElement('span');
+  text.className = 'return-chip__text';
+  const where = r.title || 'previous consult';
+  const lead = document.createElement('span');
+  lead.className = 'return-chip__lead';
+  lead.textContent = `Back to ${where}`;
+  text.appendChild(lead);
+  if (r.nodeTitle && r.nodeTitle !== r.title) {
+    const sub = document.createElement('span');
+    sub.className = 'return-chip__sub';
+    sub.textContent = r.nodeTitle;
+    text.appendChild(sub);
+  }
+  go.append(arrow, text);
+  go.addEventListener('click', returnToOrigin);
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.className = 'return-chip__close';
+  close.setAttribute('aria-label', `Dismiss the way back to ${where}`);
+  close.textContent = '\u00D7';
+  close.addEventListener('click', () => {
+    crossReturn = null;
+    setConsultReturn(null);
+    renderFlow(container);
+  });
+  el.append(go, close);
+  return el;
 }
 
 function showNavHint(text: string): void {
@@ -623,6 +738,7 @@ function renderFlow(container: HTMLElement): void {
   // Render active card
   const currentNode = controller.getCurrentNode();
 
+  if (crossReturn) stackContainer.appendChild(buildReturnChip(container, crossReturn));
   if (currentNode) {
     if (resumeNote) stackContainer.appendChild(buildResumeNote(resumeNote));
     const sessionAnswers = controller.getEngine().getSession()?.answers;

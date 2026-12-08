@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" font-family="Helvetica, Arial, sans-serif">
+<rect width="800" height="640" fill="#fff"/>
+<text x="400" y="34" font-size="22" font-weight="700" text-anchor="middle" fill="#1b1b1b">Peritonsillar abscess: what you see</text>
+<text x="400" y="58" font-size="14" text-anchor="middle" fill="#555">Open-mouth view, right-sided abscess (patient's right is on the left of the picture)</text>
+<!-- mouth cavity -->
+<ellipse cx="400" cy="320" rx="250" ry="215" fill="#d98b8b" stroke="#8c4a4a" stroke-width="3"/>
+<!-- posterior pharyngeal wall -->
+<ellipse cx="400" cy="300" rx="120" ry="110" fill="#b86a6a"/>
+<!-- soft palate arch -->
+<path d="M175,330 C175,150 625,150 625,330 C625,250 540,185 400,185 C260,185 175,250 175,330 Z" fill="#e8a6a0" stroke="#8c4a4a" stroke-width="2"/>
+<!-- left (patient left) tonsil, normal -->
+<path d="M565,300 C595,310 600,380 575,420 C550,440 530,420 530,380 C530,340 540,305 565,300 Z" fill="#e9b6ae" stroke="#8c4a4a" stroke-width="2"/>
+<!-- right tonsillar abscess bulge, superior pole -->
+<path d="M235,240 C290,210 345,240 340,300 C338,350 300,400 250,410 C215,415 200,370 205,320 C208,285 215,255 235,240 Z" fill="#f2c8a0" stroke="#8c4a4a" stroke-width="3"/>
+<path d="M255,262 C290,248 322,268 320,300 C318,330 295,345 268,338 C245,330 240,280 255,262 Z" fill="#f7e3b5" stroke="#b08a3c" stroke-width="2"/>
+<!-- uvula deviated to patient's left -->
+<path d="M400,190 C440,200 462,250 450,300 C444,330 418,335 410,312 C402,280 395,230 400,190 Z" fill="#e8a6a0" stroke="#8c4a4a" stroke-width="2"/>
+<!-- tongue -->
+<path d="M190,470 C220,385 580,385 610,470 C560,525 240,525 190,470 Z" fill="#cf7777" stroke="#8c4a4a" stroke-width="2"/>
+<!-- labels -->
+<line x1="250" y1="124" x2="262" y2="330" stroke="#1b1b1b" stroke-width="1.5"/>
+<text x="20" y="100" font-size="15" font-weight="700" fill="#1b1b1b">Swollen, bulging tonsil and</text>
+<text x="20" y="118" font-size="15" font-weight="700" fill="#1b1b1b">soft palate (abscess pocket)</text>
+<circle cx="285" cy="276" r="9" fill="none" stroke="#c62828" stroke-width="4"/>
+<line x1="278" y1="272" x2="150" y2="214" stroke="#c62828" stroke-width="1.5"/>
+<text x="20" y="170" font-size="14" font-weight="700" fill="#c62828">Needle or incision site:</text>
+<text x="20" y="188" font-size="14" font-weight="700" fill="#c62828">point of maximal bulge,</text>
+<text x="20" y="206" font-size="14" font-weight="700" fill="#c62828">superior pole</text>
+<line x1="452" y1="262" x2="640" y2="156" stroke="#1b1b1b" stroke-width="1.5"/>
+<text x="560" y="130" font-size="15" font-weight="700" fill="#1b1b1b">Uvula pushed to the</text>
+<text x="560" y="148" font-size="15" font-weight="700" fill="#1b1b1b">opposite side</text>
+<line x1="565" y1="360" x2="690" y2="360" stroke="#1b1b1b" stroke-width="1.5"/>
+<text x="695" y="355" font-size="14" fill="#1b1b1b">Normal</text>
+<text x="695" y="373" font-size="14" fill="#1b1b1b">tonsil</text>
+<text x="400" y="580" font-size="15" text-anchor="middle" fill="#1b1b1b">The carotid lies lateral to the tonsil: keep the needle shallow and aim medially.</text>
+<text x="400" y="610" font-size="13" text-anchor="middle" fill="#555">Schematic. Typical findings: trismus, muffled voice, unilateral swelling.</text>
+</svg>
