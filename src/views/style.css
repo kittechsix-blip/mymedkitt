@@ -7920,6 +7920,55 @@ a,
 /* the compact bar on the desktop sticky state stays as it is: no scale there */
 .calculator-container--obsidian .calculator-score-display--stuck > .score-scale { display: none; }
 
+/* ---------- criteria first, result docked (phone, yes/no or pick-one scores) ----------
+   Scope: .calculator-container--criteria-first:has(> .calculator-score-dock). The container is the shared main element, so the :has() keeps these rules off every other screen. */
+main.main-content.calculator-container--criteria-first:has(> .calculator-score-dock) { display: flex; flex-direction: column; padding-bottom: 0; }
+.calculator-container--criteria-first:has(> .calculator-score-dock) > * { flex: 0 0 auto; }
+.calculator-container--criteria-first:has(> .calculator-score-dock) > .calculator-header { order: 0; }
+.calculator-container--criteria-first:has(> .calculator-score-dock) > .calculator-form { order: 1; margin-bottom: 0; }
+.calculator-container--criteria-first:has(> .calculator-score-dock) > .calculator-score-display { order: 2; margin: 14px 0 14px; scroll-margin-top: 8px; }
+.calculator-container--criteria-first:has(> .calculator-score-dock) > .calculator-description { order: 3; }
+.calculator-container--criteria-first:has(> .calculator-score-dock) > .calculator-explainer { order: 4; }
+.calculator-container--criteria-first:has(> .calculator-score-dock) > .calculator-scroll-sentinel { order: 5; }
+.calculator-container--criteria-first:has(> .calculator-score-dock) > .calculator-threshold { order: 6; }
+.calculator-container--criteria-first:has(> .calculator-score-dock) > .calculator-citations { order: 7; margin-bottom: 20px; }
+.calculator-container--criteria-first:has(> .calculator-score-dock) > .calculator-score-dock { order: 99; }
+
+.calculator-score-dock {
+  --b: #F6EBDD; --ink: #141414; --sub: #39434B; --edge: #D9C3AC;
+  position: sticky; bottom: 0; z-index: 40; box-sizing: border-box; width: calc(100% + 24px); margin: 8px -12px 0; min-height: 56px; padding: 6px 14px 6px 16px;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 12px; text-align: left; cursor: pointer;
+  background: var(--b); color: var(--ink); border: 0; border-top: 2px solid var(--edge); border-radius: 0;
+  box-shadow: 0 -8px 16px -10px rgba(36,16,4,.45); font-family: var(--font-sans); -webkit-tap-highlight-color: transparent;
+  transition: background 140ms var(--ease-out, ease-out);
+}
+.calculator-score-dock[data-touched][data-tone="green"] { --b: #1B6E1B; --ink: #FFFFFF; --sub: #FFFFFF; --edge: #165A16; }
+.calculator-score-dock[data-touched][data-tone="red"] { --b: #B22222; --ink: #FFFFFF; --sub: #FFFFFF; --edge: #8B1A1A; }
+.calculator-score-dock:active { filter: brightness(.94); }
+.calculator-score-dock:focus-visible { outline: 3px solid #8A3324; outline-offset: -5px; }
+.calculator-score-dock > * { grid-row: 1; }
+.calculator-score-dock__num { grid-column: 1; font: 600 34px/1 var(--font-sans); font-variant-numeric: tabular-nums; letter-spacing: -.03em; white-space: nowrap; }
+.calculator-score-dock__num--long { font: 400 18px/1.15 var(--font-serif); letter-spacing: 0; white-space: normal; max-width: 34vw; overflow-wrap: anywhere; }
+.calculator-score-dock__lines { grid-column: 2; display: flex; flex-direction: column; min-width: 0; gap: 1px; }
+.calculator-score-dock__lab { font: 600 16px/1.2 var(--font-sans); overflow-wrap: anywhere; }
+.calculator-score-dock__risk { font: 500 14px/1.25 var(--font-sans); color: var(--sub); overflow-wrap: anywhere; }
+.calculator-score-dock__wait { font: 500 15px/1.25 var(--font-sans); color: #5E6A74; }
+.calculator-score-dock__lab[hidden], .calculator-score-dock__risk[hidden], .calculator-score-dock__wait[hidden] { display: none; }
+/* before anything is answered the band's own words are not shown here (they are all in the full result below); the figure is quiet */
+.calculator-score-dock:not([data-touched]) .calculator-score-dock__num { color: #5E6A74; font-weight: 500; }
+.calculator-score-dock:not([data-touched]) .calculator-score-dock__lab, .calculator-score-dock:not([data-touched]) .calculator-score-dock__risk { display: none; }
+.calculator-score-dock__num[data-word] { display: none; }
+.calculator-score-dock__num[data-word] + .calculator-score-dock__lines { grid-column: 1 / 3; }
+.calculator-score-dock[data-only][data-touched] .calculator-score-dock__num[data-word] { display: block; grid-column: 1 / 3; font: 600 16px/1.25 var(--font-sans); letter-spacing: 0; white-space: normal; overflow-wrap: anywhere; max-width: none; }
+.calculator-score-dock[data-only] .calculator-score-dock__lines { grid-column: 2; }
+/* answered with a band that is neither green nor red: white plate with a 6px edge in the colour the app gave that band, so it never looks like the unanswered cream */
+.calculator-score-dock[data-touched]:not([data-tone="green"]):not([data-tone="red"]) { --b: #FFFFFF; --edge: var(--acc, #8A3324); border-top-width: 6px; }
+.calculator-score-dock__go { grid-column: 3; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font: 600 13.5px/1.2 var(--font-sans); color: var(--ink); }
+.calculator-score-dock__chev { width: 8px; height: 8px; border-right: 2.5px solid currentColor; border-bottom: 2.5px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+.calculator-score-dock[data-dir="up"] .calculator-score-dock__chev { transform: translateY(2px) rotate(-135deg); }
+.calculator-score-dock[data-dir="here"] .calculator-score-dock__chev { opacity: .35; }
+@media (prefers-reduced-motion: reduce) { .calculator-score-dock { transition: none; } }
+
 /* ---------- inputs in Framed ---------- */
 .calculator-container--obsidian .calculator-form { padding: 0 4px; }
 .calculator-container--obsidian .calculator-field { background: #FFFFFF; border: 1px solid #E7D6C4; border-radius: 6px; box-shadow: 0 1px 2px rgba(36,16,4,.06); padding: 14px 16px; }

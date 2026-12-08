@@ -2,6 +2,7 @@ import { FIRST_TRIMESTER_LOSS_ASSESSMENT_CALCULATOR } from '../data/first-trimes
 import { RENAL_COLIC_DISPOSITION_CALCULATOR } from '../data/renal-colic-disposition.js';
 import { BELL_PALSY_PROGNOSIS_CALCULATOR } from '../data/bell-palsy-prognosis.js';
 import { buildScaleModel, appendScoreScale } from './score-scale.js';
+import { criteriaFirstEligible, mountScoreDock } from './score-dock.js';
 import { HEARING_FORK_CALCULATOR } from './hearing-fork.js';
 import { HG_PLAN_BUILDER_CALCULATOR, HG_BASAL_START_CALCULATOR, HG_BASAL_TITRATE_CALCULATOR, HG_MEAL_CORRECTION_CALCULATOR } from './hyperglycemia-calculators.js';
 import { IO_ANATOMY_TOOL } from './io-anatomy.js';
@@ -45798,7 +45799,7 @@ function rankedCalcSearch(calcs, query) {
 /** Render the calculator list view with search */
 export function renderCalculatorList(container) {
     container.innerHTML = '';
-    container.classList.remove('calculator-container--nihss', 'calculator-container--obsidian');
+    container.classList.remove('calculator-container--nihss', 'calculator-container--obsidian', 'calculator-container--criteria-first');
     // Back button
     const backBtn = document.createElement('button');
     backBtn.className = 'btn-text';
@@ -45952,6 +45953,9 @@ export function renderCalculator(container, calculatorId) {
     container.classList.toggle('calculator-container--nihss', isFastStrokeCalculator);
     container.classList.toggle('calculator-container--obsidian', !calc.customRender && !isFastStrokeCalculator);
     container.classList.toggle('calculator-container--scale', scaleModelOf(calc) !== null);
+    const useStickyScoreDisplay = shouldUseStickyScoreDisplay();
+    const criteriaFirst = criteriaFirstEligible(calc, { fastStroke: isFastStrokeCalculator, sticky: useStickyScoreDisplay });
+    container.classList.toggle('calculator-container--criteria-first', criteriaFirst);
     // Add custom scroll indicator for TBSA calculators (iOS hides native scrollbar)
     if (calculatorId.startsWith('tbsa')) {
         addScrollIndicator(container);
@@ -46039,7 +46043,6 @@ export function renderCalculator(container, calculatorId) {
     container.appendChild(sentinel);
     // Score display (will update in real-time) — only if calculator has computeResult
     const scoreDisplay = document.createElement('div');
-    const useStickyScoreDisplay = shouldUseStickyScoreDisplay();
     scoreDisplay.className = useStickyScoreDisplay
         ? 'calculator-score-display calculator-score-display--sticky'
         : 'calculator-score-display';
@@ -46137,9 +46140,11 @@ export function renderCalculator(container, calculatorId) {
         fieldValues[field.name] = 0;
     }
     // Field callbacks only fire on real user input; the first one lifts the result band out of neutral.
+    let dock = null;
     const onFieldChange = () => {
         scoreDisplay.dataset.touched = '1';
         updateScore(calc, fieldValues, scoreDisplay);
+        dock?.sync();
     };
     // Render fields
     for (const field of calc.fields) {
@@ -46179,6 +46184,8 @@ export function renderCalculator(container, calculatorId) {
     container.appendChild(citationSection);
     // Initial score render
     updateScore(calc, fieldValues, scoreDisplay);
+    if (criteriaFirst)
+        dock = mountScoreDock(container, scoreDisplay);
 }
 // -------------------------------------------------------------------
 // Field Renderers
@@ -46396,6 +46403,13 @@ export function scoreScaleModel(calculatorId) {
 /** Test hook: the registry definition for a calculator id. */
 export function calculatorDefinition(calculatorId) {
     return CALCULATORS[calculatorId];
+}
+/** Test hook: registry keys that put their questions first with a docked result (phone layout). */
+export function criteriaFirstIds() {
+    return Object.keys(CALCULATORS).filter((k) => {
+        const fastStroke = k === 'nihss' || k === 'stroke-syndrome-calculator' || k === 'extubation-readiness-checklist';
+        return criteriaFirstEligible(CALCULATORS[k], { fastStroke, sticky: false });
+    });
 }
 /** Test hook: registry keys that draw the scale. */
 export function scoreScaleIds() {
