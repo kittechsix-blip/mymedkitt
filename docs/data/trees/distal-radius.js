@@ -142,8 +142,8 @@ export const DISTAL_RADIUS_NODES = [
         citation: [3, 5, 6, 7, 8],
         images: [
             {
-                src: 'images/distal-radius/hematoma-block.png',
-                alt: 'Illustration showing hematoma block technique with 20-gauge needle inserted at dorsal fracture line, aspirating dark blood to confirm placement in fracture hematoma before injecting lidocaine',
+                src: 'images/distal-radius/hematoma-block.svg',
+                alt: 'Side-view diagram of a hematoma block: needle entering dorsally at the fracture line, aspirating dark blood to confirm the hematoma, then injecting anesthetic',
                 caption: 'Hematoma block: Insert needle at dorsal fracture line, aspirate dark blood to confirm, inject 5–10 mL 1% lidocaine.',
             },
         ],
@@ -230,13 +230,6 @@ export const DISTAL_RADIUS_NODES = [
         title: 'T — Traction',
         body: '**TRACTION — Disimpact the fracture first.** [1]\n\nBefore you can reduce the fracture, you must recreate length by separating the fragments.\n\n**TECHNIQUE:**\n• Patient seated, arm pronated on table\n• Apply **longitudinal traction** — waterski position (lean back, steady pull)\n• Make small circles to free the distal fragment\n• Goal: recreate the length that was lost from impaction\n• Do NOT try to reduce yet — just get the fragments apart\n\n**FINGER TRAPS:** Place traps on the **thumb, index, and middle fingers** (digits 1–3) — this positions the hand in ulnar deviation during traction, which helps maintain radial length. Hang arm with 5–10 lbs of countertraction at the elbow. This frees your hands for reduction and splinting.\n\n**KEY POINT:** If you skip traction, the fragments are locked together and reduction will fail.',
         citation: [1],
-        images: [
-            {
-                src: 'images/distal-radius/finger-trap-traction.png',
-                alt: 'Illustration showing finger trap traction setup with hand suspended from finger traps and countertraction weights at elbow for sustained traction during distal radius fracture reduction',
-                caption: 'Trtext: Finger traps with countertraction for sustained pull. Frees hands for reduction and splinting.',
-            },
-        ],
         next: 'dr-reduce',
         summary: 'T — Traction — review key clinical information before proceeding',
     },
@@ -249,8 +242,8 @@ export const DISTAL_RADIUS_NODES = [
         citation: [1],
         images: [
             {
-                src: 'images/distal-radius/reduction-technique.png',
-                alt: 'Four-step illustration showing distal radius reduction technique: traction to recreate length, exaggeration of deformity to unlock periosteum, palmar push to reduce fragment, and final alignment',
+                src: 'images/distal-radius/reduction-technique.svg',
+                alt: 'Four-panel side-view diagram of distal radius reduction: traction, exaggerate the deformity, push the fragment palmar, fragment reduces',
                 caption: 'Reduction: (1) Traction, (2) Exaggerate deformity, (3) Push palmar + ulnar deviate, (4) Fragment reduces.',
             },
         ],
@@ -264,13 +257,6 @@ export const DISTAL_RADIUS_NODES = [
         title: 'A — Apply Splint Materials',
         body: '**APPLY — Plaster, not fiberglass, when molding matters.** [1]\n\nFiberglass sets too rigid too fast — you cannot mold it to maintain reduction. Save fiberglass for stable fractures that don\'t need molding.\n\n**PLASTER TECHNIQUE:**\n• **10 layers** of plaster (standard thickness for adults)\n• **6-inch width** for distal radius\n• Measure length on the **uninjured side** — wrist to proximal forearm\n• Cut a **thumb hole** before applying\n• **Minimal padding** at the fracture site — padding defeats molding\n  - 2 layers of Webril only\n  - More padding = less effective mold = fracture shifts\n\n**CRITICAL CONCEPT:** The purpose of the splint is to hold the reduction. Excessive padding creates a gap between the splint and skin, allowing the fracture to move inside the splint.',
         citation: [1],
-        images: [
-            {
-                src: 'images/distal-radius/tramp.png',
-                alt: 'TRAMP mnemonic visual summary showing the five steps of distal radius fracture reduction: Traction, Reduction, Apply, Mold, Position with accompanying x-ray images',
-                caption: 'TRAMP mnemonic: Traction → Reduction → Apply → Mold → Position. Plaster over fiberglass when molding matters.',
-            },
-        ],
         next: 'dr-mold',
         summary: 'A — Apply Splint Materials — review key clinical information before proceeding',
     },
@@ -281,13 +267,6 @@ export const DISTAL_RADIUS_NODES = [
         title: 'M — Mold',
         body: '**MOLD — Flat hands, oval shape, don\'t squeeze, don\'t move.** [1][2]\n\nThis is where most reductions are lost. Improper molding lets the fracture shift back.\n\n**TECHNIQUE:**\n• Use **flat hands** (thenar eminences) — never fingertips\n• Create an **oval cross-section**, NOT a circle\n  - "Straight cast → crooked bone, crooked cast → straight bone"\n• Apply **3-point pressure**: dorsal at fracture, volar proximal and distal\n• Hold the mold — **DO NOT move your hands while plaster sets**\n• Wait for the **exothermic reaction** (heat) — plaster is setting\n• Setting time: approximately 3–5 minutes\n\n**3-POINT MOLD PRINCIPLE:**\nThe oval shape and 3-point pressure create a mechanical block that prevents the fracture from re-displacing dorsally. A round cast provides no resistance to displacement.\n\n**DO NOT SQUEEZE** — squeezing creates pressure points → skin breakdown. Mold with broad, flat pressure only.',
         citation: [1, 2],
-        images: [
-            {
-                src: 'images/distal-radius/splint-position.png',
-                alt: 'Illustration showing proper hand positioning for 3-point molding of plaster cast with flat hands creating oval cross-section and pressure points marked at dorsal fracture site, volar proximal, and volar distal',
-                caption: 'Mold: Flat hands, oval cross-section, 3-point pressure. Do NOT squeeze. Do NOT move while setting.',
-            },
-        ],
         next: 'dr-position',
         summary: 'M — Mold — review key clinical information before proceeding',
     },
@@ -298,13 +277,6 @@ export const DISTAL_RADIUS_NODES = [
         title: 'P — Position',
         body: '**POSITION — 10° flexion, ulnar deviation, everything else FREE.** [1]\n\n**WRIST POSITION:**\n• **10° flexion** (slight volar tilt) — counteracts dorsal displacement\n• **Ulnar deviation** — restores radial inclination\n• Hold position with thumb + index finger + middle finger\n\n**WHAT MUST BE FREE:**\n• **Elbow** — cast stops below elbow (short arm)\n• **MCP joints** — cast stops at distal palmar crease\n• **Thumb** — full ROM through thumb hole\n\n**WHY THESE THREE:**\n• Immobilizing the elbow doesn\'t improve stability for distal radius\n• Blocking MCPs → finger stiffness → poor functional outcome\n• Thumb immobilization → unnecessary disability\n\n**SUGAR-TONG SPLINT:** For highly unstable fractures, a sugar-tong (elbow-to-palm with forearm loop) prevents pronation/supination and provides additional stability.',
         citation: [1],
-        images: [
-            {
-                src: 'images/distal-radius/proper-splint.png',
-                alt: 'Photograph showing completed short arm cast with proper oval cross-section, thumb hole, and correct positioning at 10 degrees flexion with ulnar deviation',
-                caption: 'Position: 10° flexion, ulnar deviation. Elbow, MCPs, and thumb remain free.',
-            },
-        ],
         next: 'dr-post-xray',
         summary: 'P — Position — review key clinical information before proceeding',
     },

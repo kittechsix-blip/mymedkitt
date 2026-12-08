@@ -16,7 +16,7 @@ export const TRAUMATIC_ARREST_NODES: DecisionNode[] = [
       {
         src: 'images/thoracotomy/chest-heart-cross-section.svg',
         alt: 'Cross-sectional diagram of the thorax and heart',
-        caption: 'Thoracic anatomy reference for tamponade, lung injury, and thoracotomy planning. Wikimedia Commons.',
+        caption: 'Thoracic anatomy reference for tamponade, lung injury, and thoracotomy planning. (Patrick J. Lynch, CC BY 2.5, Wikimedia Commons)',
       },
     ],
     next: 'ta-recognize',
