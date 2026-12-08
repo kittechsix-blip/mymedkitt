@@ -75,23 +75,30 @@ function renderSectionRail(progress: HTMLElement, ctl: ConsultFlowController): v
   sr.textContent = orig;
   const ol = document.createElement('ol');
   ol.className = 'section-rail';
-  ol.setAttribute('aria-hidden', 'true');
   ol.dataset.count = String(rail.slots.length);
   let nowLabel: HTMLElement | null = null;
   for (const slot of rail.slots) {
     const li = document.createElement('li');
     li.className = `section-rail__seg section-rail__seg--${slot.state}`;
     li.dataset.mod = String(slot.mod);
+    // Every pill opens its section's first card, before or after the one on screen.
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'section-rail__btn';
+    btn.setAttribute('aria-label', `Go to section ${slot.mod}${slot.label ? `, ${slot.label}` : ''}`);
+    if (slot.state === 'now') btn.setAttribute('aria-current', 'step');
+    btn.addEventListener('click', () => goToSection(slot.mod));
     const num = document.createElement('span');
     num.className = 'section-rail__n';
     num.textContent = String(slot.mod);
-    li.appendChild(num);
+    btn.appendChild(num);
     if (slot.state === 'now' && slot.label) {
       nowLabel = document.createElement('span');
       nowLabel.className = 'section-rail__label';
       nowLabel.textContent = slot.label;
-      li.appendChild(nowLabel);
+      btn.appendChild(nowLabel);
     }
+    li.appendChild(btn);
     ol.appendChild(li);
   }
   progress.replaceChildren(sr, ol);
@@ -101,6 +108,19 @@ function renderSectionRail(progress: HTMLElement, ctl: ConsultFlowController): v
     const label = nowLabel;
     requestAnimationFrame(() => fitSectionRail(ol, label));
   }
+}
+
+/** A section pill: open that section's first card. Answers and history are kept (see TreeEngine.landOnNode), so Back returns here. */
+function goToSection(mod: number): void {
+  if (!controller || !currentConfig || !delegatedContainer) return;
+  const id = controller.sectionFirstId(mod, currentConfig.entryNodeId);
+  if (!id) return;
+  if (id === controller.getCurrentNode()?.id) { // already on it: just bring the card into view
+    const active = delegatedContainer.querySelector('.decision-card--active');
+    if (active) scrollCardBelowHeader(active);
+    return;
+  }
+  advance(delegatedContainer, () => controller!.landOnNode(id));
 }
 
 // Make the section's own name fit whole: shrink the other slots, then the type (never below 11px), then title it.
@@ -502,7 +522,13 @@ function advance(container: HTMLElement, step: () => DecisionNode | null): void 
 
 /** What Back can do right now (the same moves goBackOneCard makes). */
 function canNavBack(): boolean {
-  return !!controller && (controller.canGoBack() || jumpBack.length > 0 || !!crossReturn);
+  return !!controller && (controller.canGoBack() || jumpBack.length > 0 || !!crossReturn || naturalBackId() !== null);
+}
+
+/** The card before this one in the consult's own order, for a card with no history behind it (landed on from search or a link). */
+function naturalBackId(): string | null {
+  if (!controller || !currentConfig) return null;
+  return controller.naturalBackId(currentConfig.entryNodeId, currentEntryNodeId);
 }
 
 /** Step one card back. False when there is nothing to step to (the first card). */
@@ -528,6 +554,13 @@ function goBackOneCard(container: HTMLElement): boolean {
   if (controller && crossReturn) {
     // first card of a consult opened from another consult's link: Back returns to that consult
     returnToOrigin();
+    return true;
+  }
+  if (controller && currentConfig && naturalBackId() !== null) {
+    // a card landed on from search or a link: no history, so step to the card before it in the consult's own order
+    forgetOutline();
+    controller.goBackNatural(currentConfig.entryNodeId, currentEntryNodeId);
+    renderFlow(container);
     return true;
   }
   return false;

@@ -10164,9 +10164,18 @@ button.card-nav__btn.card-nav__btn--armed.card-nav__btn--armed { background: var
 .section-rail__seg {
   --w: 26px;
   flex: 0 0 calc(var(--w) - var(--rail-dw, 0px)); min-width: 0; display: flex; align-items: center; justify-content: center; gap: 7px;
-  border-radius: 4px; overflow: hidden; white-space: nowrap;
+  border-radius: 4px; white-space: nowrap; position: relative;
   font: 700 12px/1 var(--font-sans); letter-spacing: 0;
 }
+/* the pill is a key: it opens that section's first card. Transparent, fills the slot; the pseudo-element widens the touch area. */
+.section-rail .section-rail__btn.section-rail__btn { /* three classes: the global 44px button floor (0,2,1) outranks fewer; the ::after below carries the touch area */
+  position: relative; flex: 1 1 auto; min-width: 0; min-height: 0; height: 100%; align-self: stretch; display: flex; align-items: center; justify-content: inherit; gap: 7px;
+  margin: 0; padding: 0; border: 0; border-radius: inherit; background: transparent; color: inherit; font: inherit; letter-spacing: inherit;
+  white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.section-rail__btn::after { content: ''; position: absolute; inset: -10px -1px; }
+.section-rail__btn:focus-visible { outline: 2px solid var(--plate-cream, #FFE9D2); outline-offset: 1px; }
+.section-rail__seg:not(.section-rail__seg--now) .section-rail__btn:active { background: rgba(255,233,210,.25); }
 .section-rail[data-count="7"] .section-rail__seg, .section-rail[data-count="8"] .section-rail__seg, .section-rail[data-count="9"] .section-rail__seg { --w: 22px; }
 .section-rail:is([data-count="10"],[data-count="11"],[data-count="12"],[data-count="13"],[data-count="14"]) .section-rail__seg { --w: 14px; }
 .section-rail:is([data-count="10"],[data-count="11"],[data-count="12"],[data-count="13"],[data-count="14"]) .section-rail__seg:not(.section-rail__seg--now) .section-rail__n { display: none; }
@@ -10182,10 +10191,11 @@ button.card-nav__btn.card-nav__btn--armed.card-nav__btn--armed { background: var
 }
 /* where you are: the raised, lit key; carries the section's own name */
 .section-rail__seg--now {
-  flex: 1 1 0; justify-content: flex-start; padding: 0 9px 0 7px;
+  flex: 1 1 0; justify-content: flex-start; padding: 0;
   background: linear-gradient(#FFFFFF, #F6EDE4); color: var(--color-primary);
   box-shadow: inset 0 -1px 0 rgba(138,51,36,.25), 0 1px 0 rgba(30,8,3,.4), 0 2px 5px -1px rgba(30,8,3,.5);
 }
+.section-rail__seg--now .section-rail__btn { justify-content: flex-start; padding: 0 9px 0 7px; }
 .section-rail__seg--now .section-rail__n { flex: 0 0 auto; }
 .section-rail__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 600; font-size: 12.5px; }
 
