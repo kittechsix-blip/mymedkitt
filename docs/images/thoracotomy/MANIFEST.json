@@ -1,0 +1,22 @@
+{
+  "anterolateral-thoracotomy-incision.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-08T19:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 3, 2026-12-08",
+    "notes": "Original SVG; replaces an untraceable cropped web graphic.",
+    "sha256": "680b2c8785bc3dcc829d25852e31c8913b13fcbd16f515a0da598b4744d61841"
+  },
+  "chest-heart-cross-section.svg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Chest_and_heart_cross_section.svg",
+    "license_tag": "CC-BY-2.5",
+    "license_evidence_url": "https://creativecommons.org/licenses/by/2.5/",
+    "author": "Patrick J. Lynch, medical illustrator",
+    "description": "Chest and heart cross-section",
+    "notes": "Unmodified; Commons sha1 of original matched (28ead955).",
+    "retrieval_timestamp": "2026-12-08T19:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 3, 2026-12-08",
+    "sha256": "bc8fa8e53a1fcf663c19e4c873345c0c0445ba6b6d58e411e9283a4a7037da72"
+  }
+}

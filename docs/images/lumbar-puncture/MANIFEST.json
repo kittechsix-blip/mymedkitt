@@ -58,5 +58,43 @@
     "retrieval_timestamp": "2026-11-15T00:00:00Z",
     "andy_approval_commit": "Andy 2026-11-15: use author-credited (CC BY) images, credit the author",
     "sha256": "2f0be5c1fb12cdf7901387dc7f063eb671e8d3393d9484eccecdc565e951a613"
+  },
+  "lp-midline-anatomy.png": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Blausen_0617_LumbarPuncture.png",
+    "license_tag": "CC-BY-3.0",
+    "license_evidence_url": "https://creativecommons.org/licenses/by/3.0/",
+    "author": "BruceBlaus (Blausen Medical)",
+    "description": "Lumbar puncture, lateral recumbent and sitting positions with needle inset",
+    "notes": "Unmodified; Commons sha1 of original matched (bff0b901).",
+    "retrieval_timestamp": "2026-12-08T19:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 3, 2026-12-08",
+    "sha256": "c5997296ad28cd4dab2a0a20002e8c64f6f5f48b41109b3f938e2610fc756372"
+  },
+  "lp-paramedian-step1-landmarks.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-08T19:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 3, 2026-12-08",
+    "notes": "AI-made illustration with vector labels, made for the app (commit 5db1bad6); reviewed and accurate.",
+    "sha256": "b7c75d0b362ed1ace8452de9e6ce2da38a14896c2e25252f74089019d4ccb696"
+  },
+  "lp-paramedian-step2-entry.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-08T19:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 3, 2026-12-08",
+    "notes": "AI-made illustration with vector labels, made for the app (commit 5db1bad6); reviewed and accurate.",
+    "sha256": "5c1e8146238328d97c1e4c12318db43a29953dc2b0273b101fdc32d892de78d7"
+  },
+  "lp-paramedian-step3-trajectory.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-08T19:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 3, 2026-12-08",
+    "notes": "AI-made illustration with vector labels, made for the app (commit 5db1bad6); reviewed and accurate.",
+    "sha256": "2724cd2f9b81e9bbd5ac00172060327439c4cf8f39bae7dd1d3c2c27dfe74205"
   }
 }

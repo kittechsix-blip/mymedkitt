@@ -1,0 +1,20 @@
+{
+  "station.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-08T19:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 3, 2026-12-08",
+    "notes": "Original SVG; replaces a web screenshot.",
+    "sha256": "28618c153b0135a5b75818501633f208a1a9a1e4c13770fb16d93d5f438798e6"
+  },
+  "effacement-dilation.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-08T19:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 3, 2026-12-08",
+    "notes": "Original SVG; replaces a social-media graphic.",
+    "sha256": "381239948e97a1e92db36634b46c8702694f9563e4e864bc188e4722151332e1"
+  }
+}

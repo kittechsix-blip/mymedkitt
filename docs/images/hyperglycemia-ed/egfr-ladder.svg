@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" role="img" aria-labelledby="t d">
   <title id="t">eGFR ladder for diabetes drugs</title>
   <desc id="d">Six eGFR bands from 60 and above down to under 15 or dialysis, showing for metformin, SGLT2 inhibitors, sitagliptin and glipizide what is allowed.</desc>
   <style>
@@ -8,7 +8,7 @@
     .c{font-size:11px;text-anchor:middle}
     .g{fill:#c8e6c9;stroke:#2e7d32}.y{fill:#fff3c4;stroke:#b28704}.x{fill:#f8c9c9;stroke:#c62828}.n{fill:#e0e0e0;stroke:#555}
   </style>
-  <rect width="720" height="420" fill="#fff"/>
+  <rect width="720" height="440" fill="#fff"/>
   <text x="360" y="22" text-anchor="middle" style="font-size:17px;font-weight:bold">eGFR ladder (mL/min/1.73 m2)</text>
   <g class="h"><text x="215" y="52">Metformin</text><text x="355" y="52">SGLT2 inhibitor</text><text x="495" y="52">Sitagliptin</text><text x="635" y="52">Glipizide</text></g>
   <g class="b">
@@ -42,5 +42,5 @@
 
     <rect class="n" x="150" y="364" width="550" height="50"/><text x="425" y="393">Stop here: call nephrology or endocrine. The Bridge Plan Builder withholds a plan.</text>
   </g>
-  <text x="360" y="416" text-anchor="middle" style="font-size:9px;fill:#666">Original diagram. Sources: ADA Standards of Care 2026 and DailyMed labels (metformin, dapagliflozin, sitagliptin, glipizide).</text>
+  <text x="360" y="433" text-anchor="middle" style="font-size:9px;fill:#666">Original diagram. Sources: ADA Standards of Care 2026 and DailyMed labels (metformin, dapagliflozin, sitagliptin, glipizide).</text>
 </svg>

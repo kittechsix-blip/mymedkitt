@@ -55,6 +55,7 @@ export const CLINICAL_SYNONYMS = {
     'dental-extraction-complications': ['dental extraction', 'tooth extraction', 'post extraction', 'post-extraction', 'post extraction bleeding', 'socket bleeding', 'dry socket', 'alveolar osteitis', 'oral bleeding', 'post extraction infection', 'odontogenic infection', 'gelfoam', 'surgicel', 'tranexamic acid', 'txa', 'tea bag', 'oroantral communication', 'sinus communication', 'dental box', 'extraction complications'],
     'syncope': ['passed out', 'fainted', 'loss of consciousness', 'loc'],
     'meningitis': ['meningeal', 'lumbar puncture', 'lp', 'csf'],
+    'nat-screening': ['sentinel injury', 'sentinel injuries'],
     'syphilis': ['neurosyphilis', 'treponemal', 'rpr', 'vdrl'],
     'status-epilepticus': ['seizure', 'convulsion', 'epilepsy', 'benzodiazepine'],
 };

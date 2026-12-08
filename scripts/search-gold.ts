@@ -88,6 +88,11 @@ export const GOLD: GoldQuestion[] = [
   { q: 'ectopc pregnancy risk factrs', expect: ['sec:ft-ectopic-risk#trick-major-risk-factors'] },
   { q: 'dka fluids', expect: ['tree:dka'] },
   { q: 'pe wells score', expect: ['calc:wells-pe'] },
+  // Potassium before insulin in DKA/HHS (a route tag "(IV)" must not make every IV title a potassium/insulin match)
+  { q: 'potassium insulin', expect: ['node:dka/dka-potassium-check', 'node:potassium-infusion/kclinf-dka', 'node:behavior-change-hub/beh-dka-verdict'] },
+  { q: 'potassium before insulin', expect: ['node:dka/dka-potassium-check', 'node:potassium-infusion/kclinf-dka', 'node:behavior-change-hub/beh-dka-verdict'] },
+  { q: 'hold insulin potassium', expect: ['node:dka/dka-potassium-check', 'node:potassium-infusion/kclinf-dka', 'node:behavior-change-hub/beh-dka-verdict'] },
+  { q: 'insulin potassium hhs', expect: ['node:dka/dka-potassium-check', 'node:potassium-infusion/kclinf-dka', 'node:behavior-change-hub/beh-dka-verdict'] },
   { q: 'hyponatremia correction rate', expect: ['node:sodium/na-hypo-correction-limits', 'tree:sodium', 'tree:hypertonic-saline-protocol', 'calc:corrected-na'] },
   { q: 'acs chest pain risk stratification', expect: ['calc:heart-score', 'tree:nstemi'] },
   { q: 'afib rvr diltiazem dose', expect: ['tree:afib-rvr', 'drug:diltiazem'] },

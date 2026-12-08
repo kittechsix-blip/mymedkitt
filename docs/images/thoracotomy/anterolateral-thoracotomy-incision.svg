@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" font-family="Helvetica, Arial, sans-serif">
+<rect width="800" height="600" fill="#fff"/>
+<text x="400" y="34" font-size="22" font-weight="700" text-anchor="middle" fill="#1b1b1b">Left anterolateral thoracotomy incision</text>
+<text x="400" y="58" font-size="14" text-anchor="middle" fill="#555">Supine patient, seen from the front. Patient's left is on the right of the picture.</text>
+<!-- torso -->
+<path d="M300,100 C300,120 285,130 240,142 C190,155 150,170 128,215 C112,260 110,330 130,420 L150,560 L650,560 L670,420 C690,330 688,260 672,215 C650,170 610,155 560,142 C515,130 500,120 500,100 Z" fill="#f1d3bd" stroke="#8a5a3c" stroke-width="3"/>
+<!-- neck -->
+<rect x="338" y="72" width="124" height="40" fill="#f1d3bd"/><path d="M338,72 L338,112 M462,72 L462,112" stroke="#8a5a3c" stroke-width="3" fill="none"/>
+<!-- clavicles -->
+<path d="M400,150 C360,140 300,138 245,150 M400,150 C440,140 500,138 555,150" fill="none" stroke="#b58a6c" stroke-width="3"/>
+<!-- sternum -->
+<line x1="400" y1="150" x2="400" y2="330" stroke="#b58a6c" stroke-width="3"/>
+<circle cx="400" cy="150" r="4" fill="#8a5a3c"/>
+<!-- ribs hint on patient left -->
+<g fill="none" stroke="#d6b49b" stroke-width="2">
+<path d="M404,232 C480,230 560,212 640,168"/>
+<path d="M404,266 C480,264 560,246 650,202"/>
+<path d="M404,300 C480,298 560,280 650,236"/>
+<path d="M404,334 C480,332 560,314 650,270"/>
+</g>
+<!-- nipples -->
+<circle cx="500" cy="268" r="12" fill="#c98e86" stroke="#8a5a3c" stroke-width="2"/>
+<circle cx="300" cy="268" r="12" fill="#c98e86" stroke="#8a5a3c" stroke-width="2"/>
+<!-- incision -->
+<path d="M412,300 C480,298 560,280 650,236" fill="none" stroke="#c62828" stroke-width="6" stroke-dasharray="14 9" stroke-linecap="round"/>
+<circle cx="412" cy="300" r="6" fill="#c62828"/>
+<circle cx="650" cy="236" r="6" fill="#c62828"/>
+<!-- labels -->
+<line x1="400" y1="150" x2="400" y2="118" stroke="#1b1b1b" stroke-width="1.5"/>
+<text x="400" y="110" font-size="14" text-anchor="middle" fill="#1b1b1b">Sternal notch</text>
+<line x1="412" y1="300" x2="300" y2="445" stroke="#c62828" stroke-width="1.5"/>
+<text x="170" y="466" font-size="15" font-weight="700" fill="#c62828">Start at the sternal edge</text>
+<line x1="650" y1="236" x2="590" y2="448" stroke="#c62828" stroke-width="1.5"/>
+<text x="655" y="466" text-anchor="end" font-size="15" font-weight="700" fill="#c62828">End toward the posterior axillary line</text>
+<text x="400" y="540" font-size="15" text-anchor="middle" fill="#1b1b1b">Along the 4th or 5th intercostal space (about the nipple level in men).</text>
+<text x="400" y="580" font-size="13" text-anchor="middle" fill="#555">Schematic. Count the space from the sternal angle. Landmarks vary with body habitus.</text>
+</svg>

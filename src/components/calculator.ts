@@ -3,6 +3,9 @@ import { RENAL_COLIC_DISPOSITION_CALCULATOR } from '../data/renal-colic-disposit
 import { BELL_PALSY_PROGNOSIS_CALCULATOR } from '../data/bell-palsy-prognosis.js';
 import { buildScaleModel, appendScoreScale } from './score-scale.js';
 import { criteriaFirstEligible, mountScoreDock } from './score-dock.js';
+import { syncNextStepKeys } from './next-step-keys.js';
+import type { NextStepTarget } from './next-step-keys.js';
+import { getAllCategories } from '../services/category-service.js';
 import type { ScaleModel } from './score-scale.js';
 import { HEARING_FORK_CALCULATOR } from './hearing-fork.js';
 import { HG_PLAN_BUILDER_CALCULATOR, HG_BASAL_START_CALCULATOR, HG_BASAL_TITRATE_CALCULATOR, HG_MEAL_CORRECTION_CALCULATOR } from './hyperglycemia-calculators.js';
@@ -47599,6 +47602,16 @@ function shouldUseStickyScoreDisplay(): boolean {
   return window.matchMedia('(min-width: 640px) and (hover: hover) and (pointer: fine)').matches;
 }
 
+/** Where a next-step key may point: a registered calculator, or a consult the category list still shows (hidden consults are already dropped there). */
+function resolveNextStep(kind: 'calculator' | 'tree', id: string): NextStepTarget {
+  if (kind === 'calculator') {
+    const d = CALCULATORS[id];
+    return d && d.title ? { title: d.title, subtitle: d.subtitle || '' } : null;
+  }
+  const t = getAllCategories().flatMap((c) => c.decisionTrees).find((x) => x.id === id);
+  return t && t.title ? { title: t.title, subtitle: t.subtitle || '' } : null;
+}
+
 export function renderCalculator(container: HTMLElement, calculatorId: string): void {
   const calc = CALCULATORS[calculatorId];
   if (!calc) {
@@ -47827,6 +47840,7 @@ export function renderCalculator(container: HTMLElement, calculatorId: string): 
   const onFieldChange = (): void => {
     scoreDisplay.dataset.touched = '1';
     updateScore(calc, fieldValues, scoreDisplay);
+    syncNextStepKeys(scoreDisplay, calculatorId, resolveNextStep);
     dock?.sync();
   };
 

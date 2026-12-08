@@ -94,6 +94,17 @@ export class TreeEngine {
         this.saveSession();
         return this.nodes.get(previousId) ?? null;
     }
+    /** Step to the card before the current one in the consult's own order, for a card that has no history behind it
+     *  (landed on from search or a link). History stays empty: the card left behind is not an answered step. */
+    stepToPrevious(previousId) {
+        const prev = this.nodes.get(previousId);
+        if (!this.session || !prev)
+            return null;
+        delete this.session.answers[this.session.currentNodeId];
+        this.session.currentNodeId = previousId;
+        this.saveSession();
+        return prev;
+    }
     /** Check if we can go back */
     canGoBack() {
         return this.session !== null && this.session.history.length > 0;

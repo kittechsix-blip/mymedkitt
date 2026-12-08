@@ -1,0 +1,20 @@
+{
+  "reduction-technique.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-08T19:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 3, 2026-12-08",
+    "notes": "Original SVG; replaces an untraceable figure.",
+    "sha256": "47d9c3383ba78df90bc9e315cd1b0806a0006298d2672cf653cf2cda3a200a3e"
+  },
+  "hematoma-block.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-08T19:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 3, 2026-12-08",
+    "notes": "Original SVG; replaces an untraceable stock composite.",
+    "sha256": "9a3a38c31421d09e4afff01483c6cab5a6aeb457028632ee43fc6307274d7756"
+  }
+}

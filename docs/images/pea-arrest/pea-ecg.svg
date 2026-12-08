@@ -1,20 +1,115 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!-- Created with Inkscape (http://www.inkscape.org/) -->
-<svg
-   xmlns:svg="http://www.w3.org/2000/svg"
-   xmlns="http://www.w3.org/2000/svg"
-   version="1.0"
-   width="655"
-   height="156.70752"
-   id="svg2">
-  <defs
-     id="defs4" />
-  <g
-     transform="translate(-27.5,-58.326158)"
-     id="layer1">
-    <path
-       d="M 30,142.36218 L 77.142857,142.36218 C 95.615687,103.78248 106.53551,62.202419 119.77247,60.900022 C 131.68407,59.728029 136.84326,71.981803 162.14286,135.21933 C 187.44246,198.45686 195.29081,208.63516 204.93295,212.27891 C 218.53064,217.41746 237.5047,143.12188 247.85714,143.07647 L 410.71429,142.36218 C 436.3139,147.16211 442.74847,60.873532 466.42857,61.647894 C 481.42438,62.138272 492.72701,99.927246 511.42857,141.64789 C 511.42857,141.64789 539.74768,206.18561 552.85714,206.64789 C 579.43157,207.55982 576.78818,144.73026 600.71429,142.36218 C 621.96988,140.25841 680,142.36218 680,142.36218"
-       id="path2455"
-       style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 412" font-family="Helvetica, Arial, sans-serif">
+<rect width="900" height="412" fill="#fff"/>
+<rect x="20" y="70" width="860" height="160" fill="#fff6f6" stroke="#e7b9b9" stroke-width="1.5"/>
+<line x1="20" y1="70" x2="20" y2="230" stroke="#e59a9a" stroke-width="1.2"/>
+<line x1="40" y1="70" x2="40" y2="230" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="60" y1="70" x2="60" y2="230" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="80" y1="70" x2="80" y2="230" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="100" y1="70" x2="100" y2="230" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="120" y1="70" x2="120" y2="230" stroke="#e59a9a" stroke-width="1.2"/>
+<line x1="140" y1="70" x2="140" y2="230" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="160" y1="70" x2="160" y2="230" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="180" y1="70" x2="180" y2="230" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="200" y1="70" x2="200" y2="230" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="220" y1="70" x2="220" y2="230" stroke="#e59a9a" stroke-width="1.2"/>
+<line x1="240" y1="70" x2="240" y2="230" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="260" y1="70" x2="260" y2="230" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="280" y1="70" x2="280" y2="230" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="300" y1="70" x2="300" y2="230" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="320" y1="70" x2="320" y2="230" stroke="#e59a9a" stroke-width="1.2"/>
+<line x1="340" y1="70" x2="340" y2="230" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="360" y1="70" x2="360" y2="230" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="380" y1="70" x2="380" y2="230" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="400" y1="70" x2="400" y2="230" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="420" y1="70" x2="420" y2="230" stroke="#e59a9a" stroke-width="1.2"/>
+<line x1="440" y1="70" x2="440" y2="230" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="460" y1="70" x2="460" y2="230" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="480" y1="70" x2="480" y2="230" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="500" y1="70" x2="500" y2="230" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="520" y1="70" x2="520" y2="230" stroke="#e59a9a" stroke-width="1.2"/>
+<line x1="540" y1="70" x2="540" y2="230" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="560" y1="70" x2="560" y2="230" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="580" y1="70" x2="580" y2="230" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="600" y1="70" x2="600" y2="230" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="620" y1="70" x2="620" y2="230" stroke="#e59a9a" stroke-width="1.2"/>
+<line x1="640" y1="70" x2="640" y2="230" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="660" y1="70" x2="660" y2="230" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="680" y1="70" x2="680" y2="230" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="700" y1="70" x2="700" y2="230" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="720" y1="70" x2="720" y2="230" stroke="#e59a9a" stroke-width="1.2"/>
+<line x1="740" y1="70" x2="740" y2="230" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="760" y1="70" x2="760" y2="230" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="780" y1="70" x2="780" y2="230" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="800" y1="70" x2="800" y2="230" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="820" y1="70" x2="820" y2="230" stroke="#e59a9a" stroke-width="1.2"/>
+<line x1="840" y1="70" x2="840" y2="230" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="860" y1="70" x2="860" y2="230" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="880" y1="70" x2="880" y2="230" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="20" y1="70" x2="880" y2="70" stroke="#e59a9a" stroke-width="1.2"/>
+<line x1="20" y1="90" x2="880" y2="90" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="20" y1="110" x2="880" y2="110" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="20" y1="130" x2="880" y2="130" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="20" y1="150" x2="880" y2="150" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="20" y1="170" x2="880" y2="170" stroke="#e59a9a" stroke-width="1.2"/>
+<line x1="20" y1="190" x2="880" y2="190" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="20" y1="210" x2="880" y2="210" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="20" y1="230" x2="880" y2="230" stroke="#f3cfcf" stroke-width="0.7"/>
+<rect x="20" y="280" width="860" height="100" fill="#fff6f6" stroke="#e7b9b9" stroke-width="1.5"/>
+<line x1="20" y1="280" x2="20" y2="380" stroke="#e59a9a" stroke-width="1.2"/>
+<line x1="40" y1="280" x2="40" y2="380" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="60" y1="280" x2="60" y2="380" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="80" y1="280" x2="80" y2="380" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="100" y1="280" x2="100" y2="380" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="120" y1="280" x2="120" y2="380" stroke="#e59a9a" stroke-width="1.2"/>
+<line x1="140" y1="280" x2="140" y2="380" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="160" y1="280" x2="160" y2="380" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="180" y1="280" x2="180" y2="380" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="200" y1="280" x2="200" y2="380" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="220" y1="280" x2="220" y2="380" stroke="#e59a9a" stroke-width="1.2"/>
+<line x1="240" y1="280" x2="240" y2="380" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="260" y1="280" x2="260" y2="380" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="280" y1="280" x2="280" y2="380" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="300" y1="280" x2="300" y2="380" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="320" y1="280" x2="320" y2="380" stroke="#e59a9a" stroke-width="1.2"/>
+<line x1="340" y1="280" x2="340" y2="380" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="360" y1="280" x2="360" y2="380" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="380" y1="280" x2="380" y2="380" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="400" y1="280" x2="400" y2="380" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="420" y1="280" x2="420" y2="380" stroke="#e59a9a" stroke-width="1.2"/>
+<line x1="440" y1="280" x2="440" y2="380" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="460" y1="280" x2="460" y2="380" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="480" y1="280" x2="480" y2="380" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="500" y1="280" x2="500" y2="380" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="520" y1="280" x2="520" y2="380" stroke="#e59a9a" stroke-width="1.2"/>
+<line x1="540" y1="280" x2="540" y2="380" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="560" y1="280" x2="560" y2="380" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="580" y1="280" x2="580" y2="380" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="600" y1="280" x2="600" y2="380" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="620" y1="280" x2="620" y2="380" stroke="#e59a9a" stroke-width="1.2"/>
+<line x1="640" y1="280" x2="640" y2="380" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="660" y1="280" x2="660" y2="380" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="680" y1="280" x2="680" y2="380" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="700" y1="280" x2="700" y2="380" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="720" y1="280" x2="720" y2="380" stroke="#e59a9a" stroke-width="1.2"/>
+<line x1="740" y1="280" x2="740" y2="380" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="760" y1="280" x2="760" y2="380" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="780" y1="280" x2="780" y2="380" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="800" y1="280" x2="800" y2="380" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="820" y1="280" x2="820" y2="380" stroke="#e59a9a" stroke-width="1.2"/>
+<line x1="840" y1="280" x2="840" y2="380" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="860" y1="280" x2="860" y2="380" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="880" y1="280" x2="880" y2="380" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="20" y1="280" x2="880" y2="280" stroke="#e59a9a" stroke-width="1.2"/>
+<line x1="20" y1="300" x2="880" y2="300" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="20" y1="320" x2="880" y2="320" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="20" y1="340" x2="880" y2="340" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="20" y1="360" x2="880" y2="360" stroke="#f3cfcf" stroke-width="0.7"/>
+<line x1="20" y1="380" x2="880" y2="380" stroke="#e59a9a" stroke-width="1.2"/>
+<text x="20" y="30" font-size="22" font-weight="700" fill="#1b1b1b">Pulseless electrical activity (PEA)</text>
+<text x="880" y="30" font-size="14" text-anchor="end" fill="#555">Schematic, 25 mm/s</text>
+<path d="M 20,170 L 40,170 C 48,170 52,156 65,156 C 78,156 82,170 90,170 L 110,170 L 116,176 L 132,92 L 148,188 L 156,170 L 180,170 C 200,166 210,144 230,144 C 250,144 258,166 275,170 L 420,170 C 428,170 432,156 445,156 C 458,156 462,170 470,170 L 490,170 L 496,176 L 512,92 L 528,188 L 536,170 L 560,170 C 580,166 590,144 610,144 C 630,144 638,166 655,170 L 800,170 L 880,170" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="20" y="58" font-size="15" font-weight="700" fill="#1b1b1b">ECG monitor: organized complexes (not VF/VT, not asystole)</text>
+<line x1="20" y1="350" x2="880" y2="350" stroke="#c62828" stroke-width="3"/>
+<text x="20" y="268" font-size="15" font-weight="700" fill="#c62828">Arterial line / pulse check: no pulsatile output</text>
+<text x="20" y="398" font-size="15" fill="#1b1b1b">Organized electrical activity with no pulse = PEA. Not a shockable rhythm.</text>
 </svg>

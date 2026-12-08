@@ -1,0 +1,57 @@
+{
+  "dfu-charcot.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Diabetic_Charcot_Foot_Deformity.jpg",
+    "license_tag": "CC-BY-SA-4.0",
+    "license_evidence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "author": "Medicalpal",
+    "description": "Chronic Charcot foot deformity with midfoot ulcer",
+    "notes": "Resized to 1600 px wide; Commons sha1 of original matched (9124781e).",
+    "retrieval_timestamp": "2026-12-08T19:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 3, 2026-12-08",
+    "sha256": "4d1bec9809b26a7fb3174bf8273d8dc95f3bc9b48a1c671af5ed6742d6d503c4"
+  },
+  "dfu-nec-fasc.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Necrotizing_fasciitis_left_leg.JPEG",
+    "license_tag": "CC-BY-2.0",
+    "license_evidence_url": "https://creativecommons.org/licenses/by/2.0/",
+    "author": "Piotr Smuszkiewicz, Iwona Trojanowska and Hanna Tomczak",
+    "description": "Necrotizing fasciitis of the left leg, preoperative",
+    "notes": "Resized to 1600 px wide; Commons sha1 of original matched (fa0887d4).",
+    "retrieval_timestamp": "2026-12-08T19:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 3, 2026-12-08",
+    "sha256": "c7203534563e2af378cca2808a455fe05774c455640278ed861a6e39f2081edb"
+  },
+  "dfu-neuropathic-heel.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Neuropathic_heel_ulcer_diabetic.jpg",
+    "license_tag": "CC-BY-3.0",
+    "license_evidence_url": "https://creativecommons.org/licenses/by/3.0/",
+    "author": "Jonathan Moore",
+    "description": "Neuropathic heel ulcer",
+    "notes": "Commons sha1 matched (94c9bea2).",
+    "retrieval_timestamp": "2026-12-08T19:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 3, 2026-12-08",
+    "sha256": "436afc1f3ad6f0dadb45097856c9b4feb158d64ea8d40ee342e74ddf30a9170d"
+  },
+  "dfu-typical.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Diabetic_Foot_Ulcer.jpg",
+    "license_tag": "CC-BY-4.0",
+    "license_evidence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "author": "Mark A. Dreyer, DPM, FACFAS",
+    "description": "Neuropathic plantar diabetic foot ulcer",
+    "notes": "Commons sha1 matched (39b0e8ab).",
+    "retrieval_timestamp": "2026-12-08T19:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 3, 2026-12-08",
+    "sha256": "6578e2d666c18985cd98c4d9b1bfb240e51e1af52b584ab582d38877173dade1"
+  },
+  "dfu-wagner1-debridement.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Wagner_Grade_1_diabetic_foot_ulcer_before_and_after_debridement_(Dayya_2022).jpg",
+    "license_tag": "CC-BY-4.0",
+    "license_evidence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "author": "Dayya D, O'Neill OJ, Huedo-Medina TB, Habib N, Moore J, Iyer K",
+    "description": "Wagner grade 1 ulcer before and after debridement",
+    "notes": "Commons sha1 matched (e361893c).",
+    "retrieval_timestamp": "2026-12-08T19:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 3, 2026-12-08",
+    "sha256": "219a82aae1efa84fc91f5730ee2d75b552fdaec59c198c35cc7d65bc34e70224"
+  }
+}

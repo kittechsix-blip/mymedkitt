@@ -10,9 +10,9 @@ export const THORACOTOMY_PROCEDURE_NODES = [
         citation: [1, 2, 3, 6],
         images: [
             {
-                src: 'images/thoracotomy/anterolateral-thoracotomy-incision.jpg',
+                src: 'images/thoracotomy/anterolateral-thoracotomy-incision.svg',
                 alt: 'Left anterolateral thoracotomy incision landmark on the anterior chest',
-                caption: 'Left anterolateral thoracotomy landmark: 4th/5th intercostal space toward the axilla.',
+                caption: 'Left anterolateral thoracotomy landmark: 4th/5th intercostal space toward the posterior axillary line.',
             },
         ],
         next: 'thorac-indications-check',
@@ -72,9 +72,9 @@ export const THORACOTOMY_PROCEDURE_NODES = [
         citation: [3, 4, 6],
         images: [
             {
-                src: 'images/thoracotomy/anterolateral-thoracotomy-incision.jpg',
+                src: 'images/thoracotomy/anterolateral-thoracotomy-incision.svg',
                 alt: 'Left anterolateral thoracotomy incision landmark on the anterior chest',
-                caption: 'Left anterolateral thoracotomy landmark: 4th/5th intercostal space toward the axilla.',
+                caption: 'Left anterolateral thoracotomy landmark: 4th/5th intercostal space toward the posterior axillary line.',
             },
         ],
         next: 'thorac-incision',
@@ -89,7 +89,7 @@ export const THORACOTOMY_PROCEDURE_NODES = [
         citation: [3, 4],
         images: [
             {
-                src: 'images/thoracotomy/anterolateral-thoracotomy-incision.jpg',
+                src: 'images/thoracotomy/anterolateral-thoracotomy-incision.svg',
                 alt: 'Left anterolateral thoracotomy incision landmark on the anterior chest',
                 caption: 'Make a large left anterolateral incision; extend to clamshell if exposure is inadequate.',
             },
@@ -105,13 +105,6 @@ export const THORACOTOMY_PROCEDURE_NODES = [
         title: 'Open Pericardium',
         body: 'Open the pericardium when tamponade or cardiac injury is possible.\n\nSteps:\n1. Identify phrenic nerve running along the lateral pericardium.\n2. Grasp/tent pericardium anterior to the phrenic nerve.\n3. Make a small opening with scissors or scalpel.\n4. Extend longitudinally from apex toward aortic root, staying anterior to phrenic nerve.\n5. Evacuate clot, deliver the heart and inspect it fully; a small wound can hide significant tamponade.\n\nAvoid injuring the phrenic nerve or myocardium.',
         citation: [3, 4, 6],
-        images: [
-            {
-                src: 'images/thoracotomy/pericardium-phrenic-nerve-photo.jpg',
-                alt: 'Pericardium opened parallel to the left phrenic nerve',
-                caption: 'Open the pericardium parallel/anterior to the left phrenic nerve.',
-            },
-        ],
         next: 'thorac-cardiac-control',
         summary: 'Open pericardium anterior to phrenic nerve; evacuate tamponade and inspect heart.',
         safetyLevel: 'critical',

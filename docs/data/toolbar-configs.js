@@ -2100,6 +2100,7 @@ export const TOOLBAR_CONFIGS = {
         { id: 'nec-fasc', label: 'Nec Fasc', icon: '🚨', action: 'jump', target: 'dfw-nec-fasc' },
         { id: 'charcot', label: 'Charcot', icon: '🦶', action: 'jump', target: 'dfw-charcot-intro' },
         { id: 'abx-summary', label: 'Abx Table', icon: '📋', action: 'jump', target: 'dfw-abx-summary' },
+        { id: 'image-credits', label: 'Image Credits', icon: '©️', action: 'overlay', target: 'dfw-image-credits' },
     ],
     'pediatric-arthritis': [
         { id: 'peds-arth-kocher', label: 'Kocher', icon: '📊', action: 'calculator', target: 'peds-arth-kocher' },
