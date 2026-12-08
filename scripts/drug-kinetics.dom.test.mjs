@@ -151,3 +151,76 @@ for (const width of [320, 390, 1280]) {
     assert.deepEqual(errs, []);
   });
 }
+
+// Per-cell layout and text, on every strip at 320, 360 and 390
+const CELLS = {
+  'albuterol-neb|Hyperkalemia': ['Onset|30|minutes', 'Peak|90-120|minutes', 'Duration|2-4|hours'],
+  'desmopressin|Uremic bleeding / platelet dysfunction': ['Onset|~30-60|min', 'duration|~4-8|hr'],
+  'diphenhydramine|Acute dystonia (antipsychotic-induced)': ['Onset|5-15|min', 'Duration|4-6|hours'],
+  'etomidate|Procedural sedation': ['Onset|15-45|seconds', 'Duration|5-15|minutes'],
+  'etomidate|RSI induction': ['Onset|15-45|seconds', 'Duration|5-15|minutes'],
+  'fentanyl|SCD pain crisis IV': ['Onset|2-3|min', 'Duration|30-60|min'],
+  'ketamine|RSI induction': ['Onset|30-60|seconds', 'Duration|10-20|minutes'],
+  'ketorolac|SCD pain crisis': ['Onset|10-15|min', 'Duration|4-6|hours'],
+  'propofol|RSI induction': ['Onset|15-45|seconds', 'Duration|5-10|minutes'],
+  'rocuronium|RSI — rapid sequence intubation': ['Onset|60-90|seconds', 'Duration|40-60|minutes'],
+  'succinylcholine|RSI — rapid sequence intubation': ['Onset|3·|', 'Duration|3-8|minutes'],
+  'terbutaline|Hyperkalemia': ['Onset|5|minutes', 'Peak effect|30-60|minutes', 'Duration|3-6|hours'],
+  'terbutaline|Tocolysis (Cord Prolapse / Shoulder Dystocia / Zavanelli)': ['Onset|1-5|minutes', 'Duration|15-30|minutes'],
+};
+CELLS['succinylcholine|RSI — rapid sequence intubation'] = ['Onset|30-60|seconds', 'Duration|3-8|minutes'];
+
+async function cellSweep(page) {
+  return page.evaluate(() => {
+    const out = [];
+    const oneLine = (el) => { // every word of the element's own text sits on one line box
+      const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); const bad = [];
+      while (w.nextNode()) { const t = w.currentNode;
+        for (const m of t.nodeValue.matchAll(/\S+/g)) { const r = document.createRange(); r.setStart(t, m.index); r.setEnd(t, m.index + m[0].length);
+          if (new Set([...r.getClientRects()].map((q) => Math.round(q.top))).size > 1) bad.push(m[0]); } }
+      return bad;
+    };
+    for (const d of window.__all()) {
+      window.__show(d.id);
+      for (const c of document.querySelectorAll('.drug-window .info-page-drug-card')) {
+        const st = c.querySelector('.r08-strip'); if (!st) continue;
+        const ind = (c.querySelector('.info-page-drug-name')?.textContent || '').trim().replace(/\s+/g, ' ');
+        const cells = [...st.querySelectorAll('.r08-cell')];
+        const rec = { key: d.id + '|' + ind, cells: [], hid: [], broke: [], cross: [] };
+        cells.forEach((cell, i) => {
+          const vis = (sel) => [...cell.querySelectorAll(sel)].map((e) => e.textContent).join('');
+          const lbl = cell.querySelector('.r08-lbl').textContent, n = cell.querySelector('.r08-n'), u = cell.querySelector('.r08-u');
+          const q = cell.querySelector('.r08-q'); 
+          rec.cells.push([lbl, (q ? q.textContent : '') + n.textContent, u.textContent].join('|'));
+          const val = cell.querySelector('.r08-val'), cs = getComputedStyle(val), cr = cell.getBoundingClientRect(), nr = n.getBoundingClientRect();
+          const maxRight = cr.right - parseFloat(cs.paddingRight);
+          if (nr.right > maxRight + 0.5 || nr.left < cr.left - 0.5) rec.cross.push(lbl + ' ' + n.textContent + ' right ' + nr.right.toFixed(1) + ' > ' + maxRight.toFixed(1));
+          const nx = cells[i + 1]; if (nx && nr.right > nx.getBoundingClientRect().left + 0.5) rec.cross.push(n.textContent + ' overlaps next cell');
+          rec.broke.push(...oneLine(cell.querySelector('.r08-lbl')), ...oneLine(u));
+        });
+        for (const h of st.querySelectorAll('.r08-hid')) { const r = h.getBoundingClientRect(); rec.hid.push([h.textContent, r.width, r.height]); }
+        out.push(rec);
+      }
+      document.querySelectorAll('.drug-window, .drug-overlay').forEach((o) => (o.closest('.modal-overlay, .drug-overlay') || o).remove());
+    }
+    return out;
+  });
+}
+
+for (const width of [320, 360, 390]) {
+  test(`every cell at ${width}px: number inside its cell, no mid-word break, hidden separators empty, visible text as expected`, async () => {
+    const { page, ctx, errs } = await open({ width });
+    const recs = await cellSweep(page);
+    await ctx.close();
+    assert.equal(recs.length, 13);
+    for (const r of recs) {
+      const want = CELLS[r.key.replace(/\s+/g, ' ')];
+      assert.ok(want, 'unexpected strip ' + r.key);
+      assert.deepEqual(r.cells, want, r.key);
+      assert.deepEqual(r.cross, [], r.key);
+      assert.deepEqual(r.broke, [], r.key + ' word broken');
+      for (const [t, w, h] of r.hid) { assert.match(t, /^[\s:.;]*$/, r.key + ' hid text'); assert.equal(w, 0, r.key); assert.equal(h, 0, r.key); }
+    }
+    assert.deepEqual(errs, []);
+  });
+}

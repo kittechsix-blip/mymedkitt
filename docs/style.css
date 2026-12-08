@@ -12097,7 +12097,13 @@ body:has(> .contextual-toolbar) footer.legal-footer {
 .drug-window .r08-q { display: block; font: 500 16px/20px var(--font-sans); color: #39434B; }
 .drug-window .r08-q.r08-qs { display: inline; font: 700 24px/30px 'IBM Plex Mono', var(--font-mono); color: #141414; }
 .drug-window .r08-u { display: block; font: 500 20px/24px var(--font-sans); color: #39434B; }
+.drug-window .r08-lbl, .drug-window .r08-u { overflow-wrap: normal; word-break: normal; } /* a label may wrap at a space, never inside a word */
 @media (max-width: 340px) { .drug-window .r08-n, .drug-window .r08-q.r08-qs { font-size: 21px; } }
+@media (max-width: 379px) { /* three cells share the width: tighter side padding and smaller numbers so no number crosses a divider */
+  .drug-window .r08-strip[data-n="3"] .r08-lbl, .drug-window .r08-strip[data-n="3"] .r08-val { padding-left: 5px; padding-right: 5px; }
+  .drug-window .r08-strip[data-n="3"] .r08-n, .drug-window .r08-strip[data-n="3"] .r08-q.r08-qs { font-size: 20px; line-height: 26px; }
+}
+@media (max-width: 340px) { .drug-window .r08-strip[data-n="3"] .r08-n, .drug-window .r08-strip[data-n="3"] .r08-q.r08-qs { font-size: 18px; line-height: 24px; } }
 
 
 /* References: the shelf key (shared with the consult shelf above) and its numbered entries */
