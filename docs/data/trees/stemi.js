@@ -63,7 +63,7 @@ export const STEMI_NODES = [
         body: '**Immediately activate cardiac catheterization laboratory.**\n\n**Identify territory by STE distribution:**\n\u2022 **Anterior:** V1-V4 \u2014 LAD occlusion\n\u2022 **Inferior:** II, III, aVF \u2014 RCA (85%) or LCx (15%)\n\u2022 **Lateral:** I, aVL, V5, V6 \u2014 LCx occlusion\n\u2022 **Posterior:** V7-V9 STE (\u00B1 V1-V3 ST depression) \u2014 LCx\n\n**If inferior STEMI:** Get right-sided leads to assess for RV involvement (\u2192 avoid nitrates, volume-dependent)\n\nSee [Vascular Territories](#/info/stemi-vascular-territories) | [Pericarditis vs STEMI](#/info/stemi-pericarditis-diff)\n\nStart initial therapies immediately while preparing for reperfusion.',
         citation: [4, 5, 6],
         images: [
-            { src: 'images/stemi/inferior-stemi-commons.jpg', alt: 'Twelve-lead ECG with ST elevation in leads II, III and aVF and reciprocal ST depression in I and aVL, consistent with inferior STEMI', caption: 'Inferior STEMI: ST elevation in II, III, aVF with reciprocal ST depression in I and aVL. Image: James Heilman, MD, Wikimedia Commons, CC BY-SA 3.0.' },
+            { src: 'images/stemi/inferior-stemi-commons.jpg', alt: 'Fifteen-lead ECG with ST elevation in leads II, III and aVF and reciprocal ST depression in aVL (and I), plus right-sided lead V4R and posterior leads V8 and V9 in the right column, consistent with inferior STEMI with right ventricular involvement', caption: 'Inferior STEMI: ST elevation in II, III, aVF with reciprocal ST depression in aVL (and I). Right column shows V4R, V8, V9; V4R is also elevated (RV involvement). Image: James Heilman, MD, Wikimedia Commons, CC BY-SA 3.0.' },
             { src: 'images/stemi/anterolateral-stemi-commons.jpg', alt: 'Twelve-lead ECG with marked ST elevation in leads V2 through V6, consistent with anterolateral STEMI', caption: 'Anterolateral STEMI: ST elevation V2\u2013V6 (V5\u2013V6 are the lateral leads). Image: James Heilman, MD, Wikimedia Commons, CC BY-SA 3.0.' },
         ],
         next: 'stemi-initial-tx',
@@ -79,6 +79,7 @@ export const STEMI_NODES = [
         citation: [4, 7, 8],
         images: [
             { src: 'images/stemi/posterior-leads.svg', alt: 'Cross-section of the chest seen from below at the level of V6. V7 is at the left posterior axillary line, V8 at the tip of the left scapula and V9 near the left paraspinal border, on the same horizontal level as V4 to V6.', caption: 'Posterior lead placement: V7, V8, V9 on the left back at the level of V6 (original diagram)', uncapped: true },
+            { src: 'images/stemi/inferior-rv-stemi-v4r-commons.jpg', alt: 'Fifteen-lead ECG with ST elevation in II, III and aVF, ST depression in V2 and ST elevation in posterior leads V7 and V8, consistent with posterior extension of inferior STEMI', caption: 'Posterior extension of inferior STEMI: ST depression V2 with ST elevation in V7 and V8. Image: Andrewmeyerson, Wikimedia Commons, CC BY-SA 4.0.' },
         ],
         options: [
             {
@@ -490,7 +491,7 @@ export const STEMI_NODES = [
         citation: [5, 27],
         images: [
             { src: 'images/stemi/right-sided-leads.svg', alt: 'Cross-section of the chest seen from below at the fifth intercostal space. V4R is at the right midclavicular line, V5R at the right anterior axillary line and V6R at the right midaxillary line, mirroring V4 to V6 on the left.', caption: 'Right-sided lead placement: V4R (key lead), V5R, V6R mirror V4\u2013V6 on the right chest (original diagram)', uncapped: true },
-            { src: 'images/stemi/inferior-rv-stemi-v4r-commons.jpg', alt: 'Fifteen-lead ECG with ST elevation in II, III and aVF and ST elevation in right-sided lead V4R, consistent with inferior STEMI with right ventricular involvement', caption: 'Inferior STEMI with RV involvement: ST elevation in II, III, aVF and in V4R (top right). Image: Andrewmeyerson, Wikimedia Commons, CC BY-SA 4.0.' },
+            { src: 'images/stemi/inferior-rv-stemi-v4r-commons.jpg', alt: 'Fifteen-lead ECG with ST elevation in II, III and aVF and ST elevation in right-sided lead V4R, consistent with inferior STEMI with right ventricular involvement', caption: 'Inferior STEMI with RV involvement: ST elevation in II, III, aVF and in V4R (top right). V7 and V8 also elevated (posterior extension). Image: Andrewmeyerson, Wikimedia Commons, CC BY-SA 4.0.' },
         ],
         next: 'stemi-special',
         summary: 'RV infarct: STE ≥1 mm V4R — AVOID nitrates/diuretics; volume-dependent, dobutamine if refractory',

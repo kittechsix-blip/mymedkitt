@@ -1,8 +1,7 @@
 {
   "sgarbossa-criteria-diagram.svg": {
     "source_url": "original",
-    "license_tag": "PD-self",
-    "license_evidence_url": "https://commons.wikimedia.org/wiki/Template:PD-self",
+    "license_tag": "Original work, Kittech Six",
     "author": "myMedKitt",
     "retrieval_timestamp": "2026-12-08T13:00:00Z",
     "andy_approval_commit": "Andy requested Sgarbossa image replacement, 2026-12-08",
@@ -21,18 +20,16 @@
   },
   "vascular-territories.svg": {
     "source_url": "original",
-    "license_tag": "PD-self",
-    "license_evidence_url": "https://commons.wikimedia.org/wiki/Template:PD-self",
+    "license_tag": "Original work, Kittech Six",
     "author": "myMedKitt",
     "retrieval_timestamp": "2026-12-08T13:30:00Z",
     "andy_approval_commit": "Andy requested 'Do all' STEMI image replacement, 2026-12-08",
     "notes": "Original diagram built as SVG; replaces an uncredited AI-generated image.",
-    "sha256": "7c76777c1f28cbb8663d2a21037f6be4269cbd686d0001924ff81a34c2964b9a"
+    "sha256": "12dda4e1af769f4fdd7845b3f9b5a3d74286587ea55274f2c6068a09cae7b91d"
   },
   "posterior-leads.svg": {
     "source_url": "original",
-    "license_tag": "PD-self",
-    "license_evidence_url": "https://commons.wikimedia.org/wiki/Template:PD-self",
+    "license_tag": "Original work, Kittech Six",
     "author": "myMedKitt",
     "retrieval_timestamp": "2026-12-08T13:30:00Z",
     "andy_approval_commit": "Andy requested 'Do all' STEMI image replacement, 2026-12-08",
@@ -41,8 +38,7 @@
   },
   "right-sided-leads.svg": {
     "source_url": "original",
-    "license_tag": "PD-self",
-    "license_evidence_url": "https://commons.wikimedia.org/wiki/Template:PD-self",
+    "license_tag": "Original work, Kittech Six",
     "author": "myMedKitt",
     "retrieval_timestamp": "2026-12-08T13:30:00Z",
     "andy_approval_commit": "Andy requested 'Do all' STEMI image replacement, 2026-12-08",

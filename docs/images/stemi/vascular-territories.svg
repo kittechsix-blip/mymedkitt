@@ -52,5 +52,5 @@
 <text x="56" y="592" font-size="21" font-weight="700" fill="#1d2730">aVR: no territory</text>
 <rect x="14" y="616" width="392" height="62" rx="10" fill="#fff" stroke="#a8431f" stroke-width="2"/>
 <text x="28" y="642" font-size="19" font-weight="700" fill="#a8431f">Posterior: ST depression V1-V3</text>
-<text x="28" y="666" font-size="18" fill="#1d2730">mirror image. Check V7-V9 (LCx or RCA).</text>
+<text x="28" y="666" font-size="14" fill="#1d2730">Mirror of posterior STE. Confirm with V7-V9 (LCx or RCA).</text>
 </svg>
