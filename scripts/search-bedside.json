@@ -10,9 +10,98 @@
     "Never tune synonyms or boosts against a question here; fix the general rule that failed, or leave it failing and report it."
   ],
   "questions": [
-    { "q": "what is max dose of lidocaine in doing awake intubation", "expect": ["info:vafei-topicalization-guide", "sec:vafei-topicalization-guide#trick-maximum-lidocaine-dose"], "answer": ["\\d\\s*mg/kg"], "note": "Andy pinned the Airway Topicalization info page. OPEN CONTENT CONFLICT: that page says 7 mg/kg, the nasal/oral topicalization nodes say 9 mg/kg. Needs Andy/Dr. K to pick one before the answer regex is tightened to a number." },
-    { "q": "I have post exposure prophylaxis patient, what is cheapest treatment regimen", "expect": ["node:pep/pep-regimen"], "answer": ["dolutegravir"], "note": "Andy: the 28-Day Regimen node is the answer; the alternative (TDF/FTC + dolutegravir) is the cheaper regimen and the one used at Dell Seton. The app has no cost wording anywhere, so the node alone does not say which is cheaper (content idea for Andy, not a search fix)." },
-    { "q": "K 6.8 with peaked T waves what do I give", "expect": ["node:potassium/k-hyper-step1"], "answer": ["calcium", "insulin"], "note": "Andy: should land on the hyperkalemia treatment node (potassium consult, Step 1: Temporizing Measures)." },
-    { "q": "HINTS exam normal but can't walk", "expect": ["node:vertigo/vert-hints-check"], "note": "Andy: the vertigo consult's HINTS check node. Today an info page (vertigo-hints-guide) ranks above it." }
+    {
+      "q": "what is max dose of lidocaine in doing awake intubation",
+      "expect": [
+        "info:vafei-topicalization-guide",
+        "sec:vafei-topicalization-guide#trick-maximum-lidocaine-dose"
+      ],
+      "answer": [
+        "\\d\\s*mg/kg"
+      ],
+      "note": "Andy pinned the Airway Topicalization info page. OPEN CONTENT CONFLICT: that page says 7 mg/kg, the nasal/oral topicalization nodes say 9 mg/kg. Needs Andy/Dr. K to pick one before the answer regex is tightened to a number."
+    },
+    {
+      "q": "I have post exposure prophylaxis patient, what is cheapest treatment regimen",
+      "expect": [
+        "node:pep/pep-regimen"
+      ],
+      "answer": [
+        "dolutegravir"
+      ],
+      "note": "Andy: the 28-Day Regimen node is the answer; the alternative (TDF/FTC + dolutegravir) is the cheaper regimen and the one used at Dell Seton. The app has no cost wording anywhere, so the node alone does not say which is cheaper (content idea for Andy, not a search fix)."
+    },
+    {
+      "q": "K 6.8 with peaked T waves what do I give",
+      "expect": [
+        "node:potassium/k-hyper-step1"
+      ],
+      "answer": [
+        "calcium",
+        "insulin"
+      ],
+      "note": "Andy: should land on the hyperkalemia treatment node (potassium consult, Step 1: Temporizing Measures)."
+    },
+    {
+      "q": "HINTS exam normal but can't walk",
+      "expect": [
+        "node:vertigo/vert-hints-check"
+      ],
+      "note": "Andy: the vertigo consult's HINTS check node. Today an info page (vertigo-hints-guide) ranks above it."
+    },
+    {
+      "q": "RSV infant sat goal on ward HFNC",
+      "expect": [
+        "info:bronch-admission-criteria"
+      ],
+      "answer": [
+        "90%",
+        "88%"
+      ],
+      "note": "2026-12-08 morning-paper challenge. Page: Hospital Admission Criteria. Vocabulary class (rsv, sat, ward)."
+    },
+    {
+      "q": "heavy drinker daily tylenol liver risk dose",
+      "expect": [
+        "info:apap-chronic-ingestion",
+        "sec:apap-chronic-ingestion#trick-the-alcohol-tylenol-syndrome"
+      ],
+      "answer": [
+        "4 g/day",
+        "CYP2E1"
+      ],
+      "note": "2026-12-08 challenge. Several apap pages are equally on topic; the syndrome page sits at 8."
+    },
+    {
+      "q": "nec fasc lab score what number worries",
+      "expect": [
+        "node:necrotizing-fasciitis/nf-lrinec"
+      ],
+      "answer": [
+        "(>=|≥)\\s*6",
+        "(>=|≥)\\s*8"
+      ],
+      "note": "2026-12-08 challenge. Preview class: a figure ask previews the figures."
+    },
+    {
+      "q": "etoh w/d phenobarb prophylaxis how much",
+      "expect": [
+        "node:alcohol-withdrawal/aw-prophylaxis"
+      ],
+      "answer": [
+        "10-15 mg/kg",
+        "7.5"
+      ],
+      "note": "2026-12-08 challenge. Three phenobarbital cards tie on topic words; the dosing guide and drug card win on the 'how much' title lift. Not a vocabulary miss."
+    },
+    {
+      "q": "K before insulin dka",
+      "expect": [
+        "node:dka/dka-potassium-check",
+        "node:potassium-infusion/kclinf-dka",
+        "node:behavior-change-hub/beh-dka-verdict"
+      ],
+      "note": "2026-12-08 route-tag fix. Still misses (potassium gate at 21 after the fix, was 22): the bare letter K is not read as potassium when no number follows and 'before' is a filler, so the DKA insulin pages win. Left failing on purpose; a general rule for bare K is a separate engine change, not a per-question boost."
+    }
   ]
 }

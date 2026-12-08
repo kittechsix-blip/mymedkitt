@@ -403,3 +403,7 @@ waves = temporizing	missed-word	[bedside] rank >40: "K 6.8 with peaked T waves w
 waves = disorders	missed-word	[bedside] rank >40: "K 6.8 with peaked T waves what do I give" -> Step 1: Temporizing Measures	
 myxedema coma = decompensated hypothyroidism	mined	IBCC Decompensated Hypothyroidism (aka Myxedema Coma), https://emcrit.org/ibcc/myxedema/	y
 red man syndrome = vancomycin infusion reaction	mined	"Vancomycin Infusion Reaction" / "Formerly red man syndrome" (vanc-infusion-reaction page; Alvarez-Arango NEJM 2021 renames red man syndrome as infusion reaction)	y	
+heavy drinker = chronic alcohol	missed-word	[bedside] "heavy drinker daily tylenol liver risk dose" -> Alcohol-Tylenol Syndrome; class: lay word for alcohol use	y	
+rsv = bronchiolitis	missed-word	[bedside] "RSV infant sat goal on ward HFNC" -> Hospital Admission Criteria (bronchiolitis); class: causative-virus name for the syndrome the pages are titled by	y	
+sat = sao2	missed-word	[bedside] "RSV infant sat goal on ward HFNC"; class: bedside shorthand for oxygen saturation, spelled SaO2 in text	y	
+ward = acute care unit	missed-word	[bedside] "RSV infant sat goal on ward HFNC"; class: inpatient ward is the acute care unit	y	

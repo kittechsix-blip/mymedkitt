@@ -1,5 +1,5 @@
-// @bedside-search-engine 1.7.0
-// @engine-sha256 893ed2857d4de59e81377eaf657a7f87586782e8b44c27634f49bb70c585e6cd
+// @bedside-search-engine 1.8.0
+// @engine-sha256 3170fa7e1e1cfe6387e5d5f665c6e6dcb4ef0d05c3568e4f2abe02c7532fd0f8
 // Vendored from ~/.claude/skills/bedside-search/engine. Do not edit here: change the canonical copy, then run bin/sync-engine.mjs.
 /**
  * Question-aware search for the Home screen (pure, deterministic, offline).
@@ -584,7 +584,13 @@ export function createQuestionIndex(docs: readonly QDoc[], opts: { synonyms?: re
       if (t) names.add(t.toLowerCase());
     };
     add(d.title);
-    for (const m of d.title.matchAll(/\(([^)]+)\)/g)) names.add(m[1].toLowerCase());
+    // A route or formulation tag "(IV)" is not a name for the drug: "iv" would make every title with IV a drug match.
+    const ROUTE_TAGS = new Set(['iv', 'im', 'po', 'sc', 'sq', 'subq', 'io', 'oral', 'pr', 'sl', 'in', 'neb', 'inh', 'td', 'top', 'er', 'xr', 'sr', 'dr']);
+    for (const m of d.title.matchAll(/\(([^)]+)\)/g)) {
+      const parts = m[1].toLowerCase().split(/[\s,/;+&]+/).filter(Boolean);
+      if (parts.length && parts.every((p) => ROUTE_TAGS.has(p))) continue;
+      names.add(m[1].toLowerCase());
+    }
     if (d.keywords[0]) add(d.keywords[0]);
     for (const n of [...names]) {
       const first = words(n)[0];
@@ -1052,6 +1058,51 @@ export function createQuestionIndex(docs: readonly QDoc[], opts: { synonyms?: re
 // Answer preview: 1-2 lines of the app's own text
 // ===================================================================
 
+/** Words that ask for a figure: a dose, a goal, a cut-off, "what number", "how much". */
+const QUANTITY_WORDS: ReadonlySet<string> = new Set(['number', 'value', 'level', 'threshold', 'cutoff', 'goal', 'target', 'range', 'limit', 'max', 'maximum', 'minimum', 'much', 'many']);
+/** Distinct figures counted per stretch. Matched topic words decide first; figures break the tie (and decide when no stretch matches a topic word). */
+const NUMBER_CAP = 3;
+
+/** The question asks for a figure (a dose intent, a score intent, or a word like goal / cutoff / how much). */
+function wantsNumber(parsed: ParsedQuestion): boolean {
+  return parsed.intents.includes('dose') || parsed.intents.includes('calc') || parsed.sequence.some((w) => QUANTITY_WORDS.has(w));
+}
+
+/**
+ * For a question that asks for a figure: the stretch of `flat` (up to maxLen, verbatim) that carries the
+ * topic words, then the most distinct figures. Table markup is skipped (a row of cells is not a readable answer).
+ * Returns '' when no stretch has a figure, so the caller keeps its usual preview.
+ */
+function numericPreview(flat: string, want: ReadonlySet<string>, maxLen: number): string {
+  const spans: { s: number; e: number }[] = [];
+  let at = 0;
+  for (const m of flat.matchAll(/(?<=[.!?:;])\s+|\s+[\u2022\u2014]\s+|\s-\s/g)) {
+    if (m.index! > at) spans.push({ s: at, e: m.index! });
+    at = m.index! + m[0].length;
+  }
+  if (at < flat.length) spans.push({ s: at, e: flat.length });
+  let best = '';
+  let bestScore = -1;
+  for (let i = 0; i < spans.length; i++) {
+    let j = i;
+    while (j + 1 < spans.length && spans[j + 1].e - spans[i].s <= maxLen) j++;
+    const win = flat.slice(spans[i].s, spans[j].e);
+    if (win.includes('|')) continue;
+    const figures = new Set(win.replace(/\[\d+(?:\s*[,\u2013-]\s*\d+)*\]/g, ' ').match(/\d+(?:\.\d+)?/g) ?? []);
+    if (!figures.size) continue;
+    const have = new Set(stems(win));
+    let score = Math.min(figures.size, NUMBER_CAP);
+    for (const w of want) if (have.has(w)) score += NUMBER_CAP + 1;
+    if (score > bestScore) {
+      bestScore = score;
+      best = win;
+    }
+  }
+  if (!best) return '';
+  best = best.replace(/^[\s\u2022\u2014-]+/, '');
+  return best.length > maxLen ? best.slice(0, maxLen - 1).replace(/\s+\S*$/, '') + '\u2026' : best;
+}
+
 /**
  * The sentence(s) of `text` that carry the most query words, copied verbatim.
  * Never generated: when nothing matches, the opening of the text is used.
@@ -1076,6 +1127,11 @@ export function previewFor(text: string | undefined, parsed: ParsedQuestion, max
     }
   });
   if (requireMatch && bestScore <= 0) return '';
+  if (wantsNumber(parsed)) {
+    // topic words only: the intent words ("score", "dose", "how much") say what is asked for, not which passage holds it
+    const q = numericPreview(flat, new Set(parsed.tokens.filter((t) => !t.soft).map((t) => stem(t.word))), maxLen);
+    if (q) return q;
+  }
   let out = pieces[best] ?? flat;
   if (out.length < maxLen * 0.6 && pieces[best + 1]) out += ' ' + pieces[best + 1];
   if (out.length > maxLen) out = out.slice(0, maxLen - 1).replace(/\s+\S*$/, '') + '…';
