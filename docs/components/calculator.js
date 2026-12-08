@@ -8,6 +8,7 @@ import { HG_PLAN_BUILDER_CALCULATOR, HG_BASAL_START_CALCULATOR, HG_BASAL_TITRATE
 import { IO_ANATOMY_TOOL } from './io-anatomy.js';
 import { PEDI_ZONE_CALCULATOR, PEDI_WEIGHT_CALCULATOR, PEDI_AIRWAY_CALCULATOR, PEDI_TUBES_CALCULATOR, PEDI_ARREST_CALCULATOR, PEDI_RSI_CALCULATOR, PEDI_SEIZURE_CALCULATOR, PEDI_SHOCK_CALCULATOR, NEO_NUMBERS_CALCULATOR } from './pedi-resus-ui.js';
 import { US_IV_CALCULATOR } from './us-iv.js';
+import { mountPedsWeightCard } from './peds-weight-card.js';
 import { HTNE_BP_TARGET_CALCULATOR } from './htne-bp-target.js';
 import { ARDS_PBW_TIDAL_VOLUME_CALCULATOR } from './ards-pbw-tidal-volume.js';
 import { ARDS_PF_BERLIN_CALCULATOR } from './ards-pf-berlin.js';
@@ -46186,6 +46187,9 @@ export function renderCalculator(container, calculatorId) {
     updateScore(calc, fieldValues, scoreDisplay);
     if (criteriaFirst)
         dock = mountScoreDock(container, scoreDisplay);
+    // Pediatric Dose Calculator: a weight gives the condition keys and the card for that weight (peds-weight-card.ts).
+    if (calc.id === 'peds-dose')
+        mountPedsWeightCard({ container, header, desc, sentinel, scoreDisplay, form, threshold, citations: citationSection, def: calc });
 }
 // -------------------------------------------------------------------
 // Field Renderers

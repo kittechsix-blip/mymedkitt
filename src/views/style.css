@@ -12036,3 +12036,85 @@ body:has(> .contextual-toolbar) footer.legal-footer {
 .calculator-figure { margin: 4px 0 16px; cursor: zoom-in; }
 .calculator-figure > .wizard-image { cursor: zoom-in; }
 .calculator-figure > .wizard-image:focus-visible { outline: 3px solid var(--color-primary, #8A3324); outline-offset: -3px; }
+
+/* peds-weight-card start */
+/* Pediatric Dose Calculator: a weight gives condition keys and the card for that condition, between the weight field and the picker.
+   Doses, mL, sizes and rules in IBM Plex Mono; names and headings in the sans; notes in the serif. Colours are the app's own. */
+/* with a card on screen the weight field gives back some height so the card's first sizes stay above the bottom bar */
+.calculator-form.pwc-on > .calculator-field:first-child { padding-top: 6px; padding-bottom: 8px; }
+.calculator-form.pwc-on .calculator-number-row { margin-top: 4px; }
+.pwc { background: #FBF5EC; border-top: 1px solid var(--color-border); margin: 6px 0 0; padding-bottom: 4px; }
+.pwc__keys { display: flex; flex-wrap: wrap; gap: 8px 6px; padding: 6px 6px 6px; }
+.pwc__key {
+  flex: 1 1 auto; min-height: 44px; padding: 0 4px; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 4px; border: 1px solid #D9C3A8; background: linear-gradient(to bottom, #FFFFFF, #F6EBDD);
+  color: #141414; font: 600 12.5px/1 var(--font-sans); text-align: center; cursor: pointer; margin: 0;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 3px 0 #9E7F60, 0 4px 5px -2px rgba(36,16,4,.3);
+  transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
+}
+.pwc__key:active { transform: translateY(2px); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 1px 0 #9E7F60; }
+.pwc__key:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+.pwc__key--lit {
+  color: #FFFFFF; text-shadow: 0 1px 1px rgba(30,8,3,.35); border-color: #5E2216;
+  background: linear-gradient(to bottom, var(--color-primary-light) 0%, var(--color-primary) 55%, var(--color-primary-dark) 100%);
+  box-shadow: inset 0 1px 0 rgba(255,233,210,.35), 0 3px 0 #4A1C12, 0 4px 5px -2px rgba(36,16,4,.3);
+}
+.pwc__card { margin: 4px 8px 12px; background: #FFFFFF; border: 1px solid var(--color-border); border-radius: 6px; overflow: hidden; box-shadow: 0 1px 2px rgba(36,16,4,.06), 0 12px 32px -18px rgba(36,16,4,.35); }
+.pwc__band { display: flex; align-items: center; gap: 10px; padding: 6px 12px; background: linear-gradient(to bottom, var(--color-primary-light) 0%, var(--color-primary) 55%, var(--color-primary-dark) 100%); color: #FFFFFF; box-shadow: inset 0 1px 0 rgba(255,233,210,.35); }
+.pwc__dot { flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; border: 2px solid #FFFFFF; box-shadow: 0 0 0 1px rgba(30,8,3,.35); }
+.pwc__head { font: 700 19px/1.2 var(--font-sans); text-shadow: 0 1px 1px rgba(30,8,3,.35); }
+.pwc__h { margin: 0; padding: 4px 12px; background: #F3E8D9; color: #141414; font: 700 15px/1.25 var(--font-sans); border-top: 1px solid #D9C3A8; border-bottom: 1px solid var(--color-border); text-transform: none; letter-spacing: 0; }
+.pwc__flag { margin: 0; padding: 10px 12px; font: 400 18px/24px var(--font-serif); color: #141414; }
+.pwc__plates { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--color-border); border-bottom: 1px solid var(--color-border); }
+.pwc__plate { display: flex; flex-direction: column; gap: 1px; padding: 5px 12px 6px; background: #FFFFFF; min-width: 0; }
+.pwc__pname { font: 700 14px/1.2 var(--font-sans); color: var(--color-text-secondary); }
+.pwc__pval { font: 600 22px/1.1 'IBM Plex Mono', var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -.03em; color: #141414; overflow-wrap: normal; }
+.pwc__pbasis { font: 500 13.5px/1.25 var(--font-sans); color: var(--color-text-secondary); }
+.pwc__plate--wide { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: baseline; }
+.pwc__plate--wide .pwc__pname { grid-column: 1; }
+.pwc__plate--wide .pwc__pval { grid-column: 2; text-align: right; }
+.pwc__plate--wide .pwc__pbasis { grid-column: 1 / -1; }
+.pwc__table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; color: #141414; background: #FFFFFF; }
+.pwc__col-name { width: 40%; }
+.pwc__col-dose { width: 31%; }
+.pwc__col-basis { width: 29%; }
+.pwc__table thead th { background: linear-gradient(to bottom, var(--color-primary-light) 0%, var(--color-primary) 55%, var(--color-primary-dark) 100%); color: #FFFFFF; text-shadow: 0 1px 1px rgba(30,8,3,.35); font: 600 13.5px/1.25 var(--font-sans); text-align: left; padding: 5px 6px; border-right: 1px solid rgba(255,233,210,.22); }
+.pwc__table thead th:last-child { border-right: 0; }
+.pwc__table td { padding: 6px; vertical-align: middle; background: #FFFFFF; border-bottom: 1px solid var(--color-border); border-right: 1px solid #F0E4D5; overflow-wrap: normal; }
+.pwc__table td:last-child { border-right: 0; }
+.pwc__table .pwc__alt td { background: #FCF8F2; }
+.pwc__name { font: 700 14.5px/1.25 var(--font-sans); hyphens: none; word-break: keep-all; }
+.pwc__drug, .pwc__sub { display: block; }
+.pwc__sub { margin-top: 2px; font: 500 12.5px/1.25 var(--font-sans); color: var(--color-text-secondary); }
+.pwc__dosecell { font: 600 18px/1.2 'IBM Plex Mono', var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+.pwc__line { display: block; }
+.pwc__line + .pwc__line { margin-top: 3px; }
+.pwc__lab { display: block; font: 500 12.5px/1.2 var(--font-sans); letter-spacing: 0; color: var(--color-text-secondary); }
+.pwc__dose { display: block; }
+.pwc__ml { display: block; font: 500 13.5px/1.25 'IBM Plex Mono', var(--font-mono); letter-spacing: -.04em; color: var(--color-text-secondary); }
+.pwc__route { display: block; margin-top: 2px; font: 500 12.5px/1.2 var(--font-sans); letter-spacing: 0; color: var(--color-text-secondary); }
+.pwc__basis { font: 400 13px/1.3 'IBM Plex Mono', var(--font-mono); letter-spacing: -.05em; }
+.pwc__rule, .pwc__max { display: block; overflow-wrap: break-word; }
+.pwc__max { margin-top: 2px; font-weight: 600; }
+.pwc__row--hasnote td { border-bottom: 0; }
+.pwc__noterow td { padding: 0 8px 6px; font: 400 18px/23px var(--font-serif); color: #141414; border-right: 0; }
+.pwc__noterow strong { font: 600 15px/1 var(--font-sans); }
+.pwc__capline { display: block; font: 700 15px/22px var(--font-sans); color: #8B1A1A; }
+.pwc__conc { display: block; font: 500 14px/20px var(--font-sans); color: var(--color-text-secondary); }
+.pwc__noteline { display: block; }
+.pwc__notes { padding: 8px 12px 6px; border-top: 1px solid var(--color-border); }
+.pwc__notes p { margin: 0 0 6px; font: 400 18px/24px var(--font-serif); color: #141414; }
+.pwc__left { display: flex; gap: 8px; align-items: flex-start; margin: 0; padding: 8px 12px 10px; font: 600 15px/1.3 var(--font-sans); color: #8B1A1A; background: var(--color-danger-bg); border: 1px solid var(--color-danger); border-width: 1px 0 0; }
+.pwc__left svg { flex: 0 0 auto; width: 18px; height: 18px; margin-top: 1px; }
+@media (max-width: 380px) {
+  .pwc__key { font-size: 12px; padding: 0 3px; }
+  .pwc__basis { font-size: 12.5px; }
+  .pwc__col-name { width: 39%; }
+  .pwc__col-basis { width: 30%; }
+  .pwc__pval { font-size: 20px; }
+  .pwc__plate { padding: 5px 10px; }
+  .pwc__pname { font-size: 13.5px; }
+  .pwc__plate--wide { column-gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .pwc__key { transition: none; } }
+/* end */

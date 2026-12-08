@@ -5,9 +5,10 @@
 import { getAllCategories } from './category-service.js';
 import { isTreeHidden } from '../data/feature-flags.js';
 import { getAllDrugs } from './drug-service.js';
-import { getAllCalculators } from '../components/calculator.js';
+import { calculatorDefinition, getAllCalculators } from '../components/calculator.js';
 import { sanitizeSearchInput } from './sanitize.js';
 import { pediSearchAnswer } from '../components/pedi-resus-engine.js';
+import { pedsCardPin } from './peds-card-pin.js';
 import { CLINICAL_SYNONYMS, CONSULT_TITLE_ALIASES, DRUG_SYNONYMS } from './search-synonyms.js';
 import { oncPin, oncPrefix, setOncEntries } from './onc-search-pin.js';
 import { buildQuestionDocs, createQuestionIndex, drugInput, previewFor, routeFor } from './question-search.js';
@@ -338,6 +339,14 @@ export function buildSearchIndex() {
  * prefix match — its synonym "heart attack" was indexed but never queried.
  */
 export function search(query) {
+    const rest = searchUnpinned(query);
+    // '10kg RSI': the pediatric weight card for that weight and condition, pinned first. The existing pediatric-numbers
+    // card (below) stays as the next row. Null for every other query, so their ranking is untouched.
+    const def = calculatorDefinition('peds-dose');
+    const pin = query && def ? pedsCardPin(query, def) : null;
+    return pin ? [pin, ...rest.filter(r => r.route.split('?')[0] !== '/calculator/peds-dose')] : rest;
+}
+function searchUnpinned(query) {
     const core = searchCore(query);
     // Pediatric numbers ("age 2 yo ET tube", "20 kg defib"): a zone-colored answer card pinned first.
     // Pure and synchronous; returns null for every other query, so their ranking is untouched.
