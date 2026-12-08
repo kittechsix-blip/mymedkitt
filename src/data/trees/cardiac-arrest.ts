@@ -290,7 +290,7 @@ export const CARDIAC_ARREST_NODES: DecisionNode[] = [
     type: 'info',
     module: 5,
     title: 'POCUS in Cardiac Arrest',
-    body: '**POCUS during pulse checks ONLY** — do NOT interrupt compressions.\n\n**Timing:** <10 seconds during scheduled pulse/rhythm checks.\n\n**RUSH Exam targets:**\n• **Cardiac activity** — any wall motion? (prognostic)\n• **Tamponade** — pericardial effusion + RV diastolic collapse\n• **RV dilation** — RV:LV >1:1 suggests massive PE\n• **Absent lung sliding** — tension pneumothorax\n• **IVC** — flat/empty suggests hypovolemia\n\n**Prognostic value:**\n• **No cardiac activity** after adequate resuscitation = strong futility signal [4][10][11]\n• Cardiac standstill on initial POCUS: survival <2% in OHCA\n• Organized cardiac activity without pulse: 10-15% survival',
+    body: '**POCUS during pulse checks ONLY** — do NOT interrupt compressions.\n\n**Timing:** <10 seconds during scheduled pulse/rhythm checks.\n\n**RUSH Exam targets:**\n• **Cardiac activity** — any wall motion? (prognostic)\n• **Tamponade** — pericardial effusion + RV diastolic collapse\n• **RV dilation** — RV:LV >1:1 suggests massive PE\n• **Absent lung sliding** — tension pneumothorax\n• **IVC** — flat/empty suggests hypovolemia\n\n**Prognostic value:**\n• **No cardiac activity** after adequate resuscitation = strong futility signal [4][10][11]\n• Cardiac standstill on initial POCUS: survival <2% in OHCA\n• Cardiac activity on POCUS (PEA/asystole): 3.8% survival to discharge, 28.9% to admission (REASON)',
     citation: [4, 10, 11],
     next: 'ca-special-meds',
     summary: 'POCUS checks ONLY <10sec — no activity = futility signal',
