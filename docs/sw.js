@@ -126,6 +126,7 @@ const CORE_ASSETS = [
   './components/nm-intubation.js',
   './components/offline-badge.js',
   './components/onc-drug-consult.js',
+  './components/order-sets.js',
   './components/pathway-outline.js',
   './components/pedi-resus-engine.js',
   './components/pedi-resus-ui.js',

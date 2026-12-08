@@ -11,6 +11,7 @@ import { drawArrowChains } from './arrow-chains.js';
 import { drawThenStages } from './then-stages.js';
 import { drawDispositionLanes } from './disposition-lanes.js';
 import { drawClassLadders } from './class-ladders.js';
+import { drawOrderSets } from './order-sets.js';
 import { isDoseCalcOptedOut } from '../data/dose-calc-optout.js';
 import { renderInlineCitations } from './reference-table.js';
 import { create3DButton } from './button-3d.js';
@@ -86,6 +87,8 @@ export function createDecisionCard(node: DecisionNode, opts: CardOptions): HTMLE
   try { drawDispositionLanes(card); } catch { /* leave the card as built */ }
   // Class ladders as labelled rows (r01): after the lanes; same rule, never allowed to break a card.
   try { drawClassLadders(card); } catch { /* leave the card as built */ }
+  // Order sets as an order list (r02): after the ladders; same rule, never allowed to break a card.
+  try { drawOrderSets(card); } catch { /* leave the card as built */ }
 
   return card;
 }
