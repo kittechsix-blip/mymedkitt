@@ -446,7 +446,7 @@ export const NSTEMI_NODES: DecisionNode[] = [
         route: 'PO',
         frequency: 'Daily (clopidogrel), BID (apixaban)',
         duration: 'Dual therapy 1-12 months, then OAC alone',
-        notes: 'AUGUSTUS trial preferred regimen. Reduce apixaban to 2.5 mg BID if age ≥80, weight ≤60 kg, or Cr ≥1.5.',
+        notes: 'AUGUSTUS trial preferred regimen. Reduce apixaban to 2.5 mg BID only if at least 2 of: age ≥80, weight ≤60 kg, serum creatinine ≥1.5 mg/dL.',
       },
       alternative: {
         drug: 'Rivaroxaban + Clopidogrel (dual therapy)',
