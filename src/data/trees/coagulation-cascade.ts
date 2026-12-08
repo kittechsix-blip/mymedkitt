@@ -46,7 +46,7 @@ export const COAG_CASCADE_NODES: DecisionNode[] = [
       },
       {
         label: 'Mixed — Bleeding + Clotting',
-        description: 'Suspect DIC, HIT, APS, or TTP — jump to dedicated tree',
+        description: 'Suspect DIC, HIT, APS, or TTP — use the DIC/TTP links above, or continue the general workup',
         next: 'coag-five-questions',
         urgency: 'urgent',
       },
