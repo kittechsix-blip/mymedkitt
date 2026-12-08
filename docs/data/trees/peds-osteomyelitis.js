@@ -473,7 +473,7 @@ export const PEDS_OSTEOMYELITIS_MODULE_LABELS = [
 export const PEDS_OSTEOMYELITIS_CRITICAL_ACTIONS = [
     { text: 'MRI gold standard for diagnosis (sensitivity 90-100%), get within 24-48h', nodeId: 'osteo-imaging' },
     { text: 'Blood cultures before antibiotics (positive in 30-60%)', nodeId: 'osteo-workup' },
-    { text: 'Empiric antibiotics: Vancomycin + ceftriaxone (covers MRSA + typical organisms)', nodeId: 'osteo-abx-mrsa' },
+    { text: 'Empiric antibiotics active against S. aureus: cefazolin if low MRSA risk and stable; vancomycin or clindamycin if high MRSA risk or ill-appearing; add cefazolin for Kingella if age <4 years', nodeId: 'osteo-abx-mrsa' },
     { text: 'CRP and ESR for baseline (CRP >2 mg/dL or ESR >20 mm/hr suggestive)', nodeId: 'osteo-workup' },
     { text: 'Orthopedic surgery consult for abscess, septic arthritis, or vertebral osteomyelitis', nodeId: 'osteo-surgical-consult' },
     { text: 'IV to PO transition when afebrile 24-48h, CRP improving, clinically better', nodeId: 'osteo-oral-transition' },

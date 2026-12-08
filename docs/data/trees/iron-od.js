@@ -319,7 +319,7 @@ export const IRON_OD_NODES = [
         body: '**Continue deferoxamine until ALL criteria are met:** [1][2][3]\n\n✅ Patient clinically improved\n✅ Resolution of metabolic acidosis\n✅ Serum iron normalized (<350 mcg/dL)\n✅ Resolution of GI symptoms\n✅ Hemodynamic stability\n\n**Typical duration:** 24-48 hours [2]\n\n**DO NOT use "vin rose" urine color to stop therapy** - it is unreliable. [2]\n\n**Side effects:** [1][2]\n- **Hypotension** - most common, infuse slowly\n- **ARDS** - associated with prolonged infusion (>24 hours)\n- **Yersinia sepsis** - iron is a growth factor for Yersinia; deferoxamine-iron complex provides iron to bacteria [2]\n- Tachycardia\n- Urticaria\n- Visual/auditory disturbances (with chronic use)\n\n**Prolonged deferoxamine (>24 hours):**\n- Increased risk of ARDS\n- Balance ongoing need against this risk\n- Consider if patient not improving despite 24 hours of chelation',
         citation: [1, 2, 3],
         next: 'iron-rescue',
-        summary: 'Stop deferoxamine when urine clears, patient improves, and iron <350 — limit to <24h if possible',
+        summary: 'Stop deferoxamine when patient is clinically improved, acidosis has resolved, and iron <350 mcg/dL; do NOT use urine colour to stop; limit infusion to 24h if possible (ARDS risk beyond 24h)',
         safetyLevel: 'warning',
     },
     // =====================================================================
