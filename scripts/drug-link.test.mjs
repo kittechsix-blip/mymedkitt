@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { findDrugIdByName, getDrug } from '../docs/data/drug-store.js';
 import { readFileSync, writeFileSync } from 'node:fs';
-import { collectOrderRows, rowNamesDrug } from './drug-link-inputs.mjs';
+import { collectOrderRows, rowNamesDrug, pairKey } from './drug-link-inputs.mjs';
 
 const SNAPSHOT = new URL('./drug-link.snapshot.json', import.meta.url);
 
@@ -64,25 +64,27 @@ test('a short alias never matches part of a name, and two equally good drugs giv
 });
 
 test('every order-sheet row in the data: a link is only ever to a drug the row names, as a whole word', async () => {
-  const { rows, nodesWithTreatment } = await collectOrderRows();
+  const { rows, pairs, nodesWithTreatment } = await collectOrderRows();
   assert.ok(rows.size > 600 && nodesWithTreatment > 800, `rows=${rows.size} nodes=${nodesWithTreatment}`);
   const bad = [];
   let linked = 0;
-  for (const [row, where] of rows) {
-    const id = findDrugIdByName(row);
+  for (const { name: row, route, where } of pairs.values()) {
+    const id = findDrugIdByName(row, route);
     if (!id) continue;
     linked++;
     const drug = getDrug(id);
-    if (!drug || !rowNamesDrug(row, drug)) bad.push(`"${row}" -> ${id} (${where[0]})`);
+    if (!drug || !rowNamesDrug(row, drug)) bad.push(`"${row}" [${route}] -> ${id} (${where[0]})`);
+    // the route field may only ever REMOVE a link the name alone gives, except a stated strength made unambiguous by an IV-compatible route
+    if (findDrugIdByName(row) && findDrugIdByName(row) !== id) bad.push(`route moved a link: "${row}" [${route}] ${findDrugIdByName(row)} -> ${id}`);
   }
   assert.ok(linked > 400, `linked=${linked}`);
   assert.deepEqual(bad, [], 'wrong drug link:\n' + bad.join('\n'));
 });
 
-test('snapshot: every order-sheet row resolves exactly as reviewed (a data edit or matcher change that adds or moves a link must update the snapshot on purpose)', async () => {
-  const { rows } = await collectOrderRows();
+test('snapshot: every order-sheet row (name + route field) resolves exactly as reviewed (a data edit or matcher change that adds or moves a link must update the snapshot on purpose)', async () => {
+  const { pairs } = await collectOrderRows();
   const now = {};
-  for (const row of [...rows.keys()].sort()) now[row] = findDrugIdByName(row) ?? null;
+  for (const k of [...pairs.keys()].sort()) { const { name, route } = pairs.get(k); now[pairKey(name, route)] = findDrugIdByName(name, route) ?? null; }
   if (process.env.UPDATE_DRUG_LINK_SNAPSHOT === '1') {
     writeFileSync(SNAPSHOT, JSON.stringify(now, null, 1) + '\n');
     return;
@@ -95,4 +97,23 @@ test('snapshot: every order-sheet row resolves exactly as reviewed (a data edit 
     else if (want[k] !== now[k]) diff.push(`${JSON.stringify(k)}: reviewed ${want[k]}, now ${now[k]}`);
   }
   assert.deepEqual(diff, [], 'link changes need a deliberate snapshot update (UPDATE_DRUG_LINK_SNAPSHOT=1 node --test scripts/drug-link.test.mjs), then review the diff:\n' + diff.join('\n'));
+});
+
+test('the route field never adds a link the name rules reject for form, and removes eye / topical / nasal / inhaled / intra-articular ones', () => {
+  assert.equal(findDrugIdByName('Ascorbic acid 10%', 'Ophthalmic'), undefined);
+  assert.equal(findDrugIdByName('Ascorbic acid 10%'), undefined);
+  assert.equal(findDrugIdByName('Ascorbic acid 10%', 'IV'), 'ascorbic-acid'); // an IV order of the IV/PO entry; the data's row says Ophthalmic
+  assert.equal(findDrugIdByName('Dextrose 10% (D10W)', 'IV infusion'), 'dextrose');
+  assert.equal(findDrugIdByName('Dextrose 10% (D10W)'), undefined);      // no route field: not certain
+  assert.equal(findDrugIdByName('Dextrose 10% (D10W)', 'Ophthalmic'), undefined);
+  assert.equal(findDrugIdByName('Calcium Chloride 10%', 'IV over 10-20 min (central line preferred)'), 'calcium-chloride');
+  assert.equal(findDrugIdByName('Methylene Blue 1%', 'IV'), 'methylene-blue');
+  assert.equal(findDrugIdByName('Methylene Blue 1%', 'Topical'), undefined);
+  assert.equal(findDrugIdByName('Triamcinolone Acetonide', 'Intra-articular'), undefined);
+  assert.equal(findDrugIdByName('Albuterol', 'Nebulized'), 'albuterol-neb');
+  assert.equal(findDrugIdByName('Albuterol', 'Inhaled (MDI with spacer)'), undefined);
+  assert.equal(findDrugIdByName('Dextrose 10% (D10W)', 'SC'), undefined); // SC with an IV-only entry
+  assert.equal(findDrugIdByName('Medroxyprogesterone 1%', 'Ophthalmic'), undefined);
+  assert.equal(findDrugIdByName('Prednisolone acetate 1%', 'Ophthalmic'), undefined);
+  assert.equal(findDrugIdByName('Lidocaine 2% with Epinephrine', 'Local infiltration'), undefined);
 });

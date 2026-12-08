@@ -752,7 +752,7 @@ function renderOrder(tag, drug) {
     head.appendChild(tagEl);
     const drugName = document.createElement('div');
     drugName.className = 'drug-regimen-name';
-    const drugStoreId = findDrugIdByName(drug.drug);
+    const drugStoreId = findDrugIdByName(drug.drug, drug.route);
     if (drugStoreId) {
         const drugLink = document.createElement('button');
         drugLink.className = 'body-inline-link';

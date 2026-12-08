@@ -15634,8 +15634,24 @@ function entryFacts(d) {
     ENTRY_FACTS.set(d.id, f);
     return f;
 }
+// Routes that change what a dose means; a row whose route field says one of these needs an entry that carries it.
+const SPECIAL_ROUTES = new Set(['ophthalmic', 'otic', 'topical', 'viscous', 'intranasal', 'intra-articular', 'intralesional', 'inhaled', 'mdi', 'neb', 'intrathecal', 'epidural', 'sublingual', 'rectal']);
+/** Route tags of an order row's route field ("IV push", "infusion" mean IV). Empty = missing or not understood. */
+function routeFieldTags(route) {
+    if (typeof route !== 'string' || !route.trim())
+        return new Set();
+    const t = tagsOf(route, ROUTE_WORDS);
+    if (/\bIN\b/.test(route))
+        t.add('intranasal');
+    if (!t.size && /\b(?:infusion|drip|bolus|push|continuous)\b/i.test(route))
+        t.add('iv');
+    return t;
+}
+function entryHasRoute(routes, tag) {
+    return routes.has(tag) || (tag === 'io' && routes.has('iv')) || (tag === 'iv' && routes.has('io'));
+}
 /** Does this entry fit what the row says about route, form, salt, strength and indication? */
-function entryFitsRow(id, rowText) {
+function entryFitsRow(id, rowText, routeField) {
     const d = DRUG_MAP[id];
     if (!d)
         return false;
@@ -15644,6 +15660,11 @@ function entryFitsRow(id, rowText) {
     if (f.indicationWords.length && !f.indicationWords.some((w) => lower.includes(w)))
         return false;
     const q = qualifierText(rowText);
+    const fieldRoutes = routeFieldTags(routeField);
+    // the row's route field only ever removes a link here: a special route the entry does not carry
+    for (const r of fieldRoutes)
+        if (SPECIAL_ROUTES.has(r) && !entryHasRoute(f.routes, r))
+            return false;
     const rowRoutes = tagsOf(q, ROUTE_WORDS);
     if (rowRoutes.size && ![...rowRoutes].some((r) => f.routes.has(r)))
         return false;
@@ -15651,10 +15672,13 @@ function entryFitsRow(id, rowText) {
         if (!f.salts.has(s))
             return false;
     for (const s of strengthsOf(q)) {
-        const here = new RegExp(`(?<![\\d.])${s.replace('.', '\\.')}\\s*%`);
-        if (!here.test(f.carried))
-            return false;
         if (f.named.length && !f.named.includes(s))
+            return false; // the entry is a different strength
+        const here = new RegExp(`(?<![\\d.])${s.replace('.', '\\.')}\\s*%`);
+        if (here.test(f.carried))
+            continue;
+        // the entry never states this strength: only a stated route that the entry carries (and no other) makes it the same product
+        if (!fieldRoutes.size || ![...fieldRoutes].every((r) => entryHasRoute(f.routes, r)))
             return false;
     }
     return true;
@@ -15687,8 +15711,8 @@ function wordCandidates(row) {
     const longest = Math.max(...atFirst.map((a) => a.end - a.start));
     return atFirst.filter((a) => a.end - a.start === longest);
 }
-/** Try to find a drug store ID from an order-sheet drug name. Returns undefined unless it is certain. */
-export function findDrugIdByName(name) {
+/** Try to find a drug store ID from an order-sheet drug name (and its route field, when the caller has it). Returns undefined unless it is certain. */
+export function findDrugIdByName(name, route) {
     if (typeof name !== 'string' || !name.trim())
         return undefined;
     const raw = name.replace(/\s+/g, ' ').trim();
@@ -15718,7 +15742,7 @@ export function findDrugIdByName(name) {
         if (!cands.length)
             cands = wordCandidates(head);
     }
-    cands = cands.filter((c) => entryFitsRow(c.id, head));
+    cands = cands.filter((c) => entryFitsRow(c.id, head, route));
     // a row that says "(asthma)" means the entry restricted to asthma over the general one
     const said = cands.filter((c) => entryFacts(DRUG_MAP[c.id]).indicationWords.length > 0);
     if (said.length)

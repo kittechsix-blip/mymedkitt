@@ -5,6 +5,8 @@ import { join } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 
 const DATA = fileURLToPath(new URL('../docs/data/', import.meta.url));
+/** Snapshot / report key for one order row: its name and its route field. */
+export const pairKey = (name, route) => `${name} [route: ${route ?? ''}]`;
 const SLOTS = ['firstLine', 'alternative', 'pcnAllergy', 'otherOption'];
 
 function* files(dir) {
@@ -15,9 +17,10 @@ function* files(dir) {
   }
 }
 
-/** Returns Map<drugRowText, Array<"file:nodeId:slot">>. */
+/** Returns { rows: Map<drugRowText, where[]>, pairs: Map<"name [route: R]", {name, route, where[]}> }. */
 export async function collectOrderRows() {
   const rows = new Map();
+  const pairs = new Map();
   const seen = new WeakSet();
   let nodesWithTreatment = 0;
   const walk = (v, where) => {
@@ -31,7 +34,12 @@ export async function collectOrderRows() {
           hit = true;
           const key = d.drug;
           if (!rows.has(key)) rows.set(key, []);
-          rows.get(key).push(`${where}:${v.id ?? '?'}:${s}`);
+          const w = `${where}:${v.id ?? '?'}:${s}`;
+          rows.get(key).push(w);
+          const route = typeof d.route === 'string' ? d.route : '';
+          const pk = pairKey(key, route);
+          if (!pairs.has(pk)) pairs.set(pk, { name: key, route, where: [] });
+          pairs.get(pk).where.push(w);
         }
       }
       if (hit) nodesWithTreatment++;
@@ -46,7 +54,7 @@ export async function collectOrderRows() {
     const rel = f.slice(DATA.length).replace(/\.js$/, '');
     for (const k of Object.keys(m)) walk(m[k], rel);
   }
-  return { rows, modules, nodesWithTreatment };
+  return { rows, pairs, modules, nodesWithTreatment };
 }
 
 // ---- independent check: does the row itself contain the resolved drug's name, generic or brand as a whole word? ----
