@@ -1,0 +1,22 @@
+{
+  "sgarbossa-criteria-diagram.svg": {
+    "source_url": "original",
+    "license_tag": "PD-self",
+    "license_evidence_url": "https://commons.wikimedia.org/wiki/Template:PD-self",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-08T13:00:00Z",
+    "andy_approval_commit": "Andy requested Sgarbossa image replacement, 2026-12-08",
+    "notes": "Original diagram built as SVG; replaces an uncredited AI-generated chalkboard image.",
+    "sha256": "f54736a3c10f051ffa6e0bdd73f48172011a6a40eefb29756ea566a4713689ee"
+  },
+  "lbbb-discordant-ste-commons.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Sgarbossa2026.jpg",
+    "license_tag": "CC BY-SA 4.0",
+    "license_evidence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "author": "Doc James",
+    "retrieval_timestamp": "2026-12-08T13:00:00Z",
+    "andy_approval_commit": "Andy requested Sgarbossa image replacement, 2026-12-08",
+    "notes": "Own work by Doc James. Unmodified (1413 px wide as downloaded).",
+    "sha256": "bc282979f148d90b5b3e18d435add049329daad32201c9b473143b48be623b5b"
+  }
+}

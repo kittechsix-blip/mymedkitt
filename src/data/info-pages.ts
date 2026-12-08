@@ -5539,6 +5539,10 @@ const STEMI_SUMMARY: InfoPage = {
       heading: 'Disposition',
       body: '• [All STEMI patients admitted ICU/CCU](#/node/stemi-dispo)',
     },
+    {
+      heading: 'Image Credits',
+      body: '\u2022 **LBBB ECG with excessively discordant ST elevation in V2:** Doc James, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sgarbossa2026.jpg). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Unmodified.\n\u2022 **Sgarbossa criteria diagram:** original myMedKitt work.',
+    },
   ],
   citations: [],
 };
