@@ -184,7 +184,7 @@ export const XYLAZINE_TOXICITY_NODES = [
         type: 'info',
         module: 3,
         title: 'Naloxone Administration',
-        body: '**STILL GIVE NALOXONE** — 95% of xylazine ODs involve fentanyl [1][2]\n\n**Naloxone Dosing Reference**\n\n**Critical difference from pure opioid OD:**\n> Titrate to **adequate respiratory rate**, NOT wakefulness\n\n**EMCrit warning [1]:**\n> "Avoid excessive naloxone dosing. High naloxone could provoke opioid withdrawal in a patient who remains sedated by alpha-2 agonists, leading to emesis with aspiration."\n\n**Dosing:**\n| Route | Dose | Repeat |\n|-------|------|--------|\n| IV | 0.4-2 mg | q2-3 min PRN |\n| IM | 0.4-2 mg | q2-3 min PRN |\n| IN | 4 mg (one spray each nostril) | q2-3 min PRN |\n\n**Goal:** RR >12, SpO₂ >92% — NOT full arousal',
+        body: '**STILL GIVE NALOXONE** — 95% of xylazine ODs involve fentanyl [1][2]\n\n**Naloxone Dosing Reference**\n\n**Critical difference from pure opioid OD:**\n> Titrate to **adequate respiratory rate**, NOT wakefulness\n\n**EMCrit warning [1]:**\n> "Avoid excessive naloxone dosing. High naloxone could provoke opioid withdrawal in a patient who remains sedated by alpha-2 agonists, leading to emesis with aspiration."\n\n**Dosing:**\n| Route | Dose | Repeat |\n|-------|------|--------|\n| IV | 0.4-2 mg | q2-3 min PRN |\n| IM | 0.4-2 mg | q2-3 min PRN |\n| IN | 4 mg (one spray in one nostril) | q2-3 min PRN, new device, alternate nostrils |\n\n**Goal:** RR >12, SpO₂ >92% — NOT full arousal',
         citation: [1, 2],
         treatment: {
             firstLine: {
@@ -333,7 +333,7 @@ export const XYLAZINE_TOXICITY_NODES = [
         type: 'info',
         module: 5,
         title: 'Xylazine Withdrawal',
-        body: '**Timeline:** Symptoms begin **4-6 hours** after last use (faster than opioid withdrawal)\n\n**Tranq vs Opioid Withdrawal Comparison**\n\n**Xylazine/medetomidine withdrawal symptoms (NOT reversed by opioids):**\n• Anxiety, irritability, restlessness, dysphoria\n• Tachycardia, diaphoresis, hypertension\n• **No GI symptoms** (unlike opioid withdrawal)\n\n**Key difference from opioid withdrawal:**\n• Buprenorphine/methadone do NOT treat xylazine withdrawal\n• Must address BOTH if patient uses tranq dope [1][5]',
+        body: '**Timeline:** Symptoms begin **4-6 hours** after last use (faster than opioid withdrawal)\n\n**Tranq vs Opioid Withdrawal Comparison**\n\n**Xylazine/medetomidine withdrawal symptoms (NOT reversed by opioids):**\n• Anxiety, irritability, restlessness, dysphoria\n• Tachycardia, diaphoresis, hypertension\n• **Medetomidine: vomiting is common and can make oral clonidine unusable.** Severe hypertension (median peak SBP 195 mmHg) and tachycardia (median peak HR 145); 91% needed ICU care and 24% intubation in the Philadelphia series [8]\n\n**Key difference from opioid withdrawal:**\n• Buprenorphine/methadone do NOT treat xylazine withdrawal\n• Must address BOTH if patient uses tranq dope [1][5]',
         citation: [1, 5],
         next: 'xyl-withdrawal-tx',
         summary: 'Symptoms begin 4-6h after last use (faster than opioids); no GI symptoms; buprenorphine does NOT treat it',
