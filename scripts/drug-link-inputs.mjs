@@ -1,0 +1,91 @@
+// Every drug-row name the app can pass to findDrugIdByName (the Treatment order sheet), read from compiled docs/data.
+// Used by scripts/drug-link.test.mjs and by the before/after evidence script.
+import { readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { pathToFileURL, fileURLToPath } from 'node:url';
+
+const DATA = fileURLToPath(new URL('../docs/data/', import.meta.url));
+const SLOTS = ['firstLine', 'alternative', 'pcnAllergy', 'otherOption'];
+
+function* files(dir) {
+  for (const f of readdirSync(dir)) {
+    const p = join(dir, f);
+    if (statSync(p).isDirectory()) yield* files(p);
+    else if (f.endsWith('.js')) yield p;
+  }
+}
+
+/** Returns Map<drugRowText, Array<"file:nodeId:slot">>. */
+export async function collectOrderRows() {
+  const rows = new Map();
+  const seen = new WeakSet();
+  let nodesWithTreatment = 0;
+  const walk = (v, where) => {
+    if (!v || typeof v !== 'object' || seen.has(v)) return;
+    seen.add(v);
+    if (!Array.isArray(v) && v.treatment && typeof v.treatment === 'object') {
+      let hit = false;
+      for (const s of SLOTS) {
+        const d = v.treatment[s];
+        if (d && typeof d.drug === 'string') {
+          hit = true;
+          const key = d.drug;
+          if (!rows.has(key)) rows.set(key, []);
+          rows.get(key).push(`${where}:${v.id ?? '?'}:${s}`);
+        }
+      }
+      if (hit) nodesWithTreatment++;
+    }
+    for (const k of Object.keys(v)) walk(v[k], where);
+  };
+  let modules = 0;
+  for (const f of files(DATA)) {
+    let m;
+    try { m = await import(pathToFileURL(f).href); } catch { continue; }
+    modules++;
+    const rel = f.slice(DATA.length).replace(/\.js$/, '');
+    for (const k of Object.keys(m)) walk(m[k], rel);
+  }
+  return { rows, modules, nodesWithTreatment };
+}
+
+// ---- independent check: does the row itself contain the resolved drug's name, generic or brand as a whole word? ----
+import { readFileSync } from 'node:fs';
+const SRC = readFileSync(fileURLToPath(new URL('../src/data/drug-store.ts', import.meta.url)), 'utf8');
+const TABLE = [...SRC.matchAll(/^\s*\[\/(.+)\/i, '([a-z0-9-]+)'\],$/gm)].map((m) => ({ src: m[1], id: m[2] }));
+
+function splitTop(src) {
+  const out = []; let depth = 0, cur = '';
+  for (const ch of src) {
+    if (ch === '(') depth++; if (ch === ')') depth--;
+    if (ch === '|' && depth === 0) { out.push(cur); cur = ''; } else cur += ch;
+  }
+  out.push(cur); return out;
+}
+const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+');
+
+/** Terms (regex sources) that name this drug: its name, generic name (with and without "(...)"), and every brand/alias in the table. */
+export function termsFor(drug) {
+  const t = new Set();
+  for (const x of [drug.name, drug.genericName]) {
+    t.add(esc(x.trim())); t.add(esc(x.replace(/\s*\([^)]*\)/g, '').trim()));
+  }
+  for (const e of TABLE) if (e.id === drug.id) for (const part of splitTop(e.src)) t.add(part);
+  return [...t].filter(Boolean);
+}
+
+/** true when `row` contains a term for `drug` as a whole word (an alias of 3 letters or fewer must be the entire name). */
+export function rowNamesDrug(row, drug) {
+  const bare = row.replace(/\s*\([^()]*\)\s*$/, '').replace(/^(?:iv|po|im|sc)\s+/i, '').trim();
+  for (const term of termsFor(drug)) {
+    const src = term.replace(/^\^/, '').replace(/\$$/, ''); // table anchors (^UFH$) are handled by the whole-name rule below
+    let re;
+    try { re = new RegExp(`(?<![a-z0-9])(?:${src})s?(?![a-z0-9]|-[a-z0-9])`, 'gi'); } catch { continue; }
+    for (const m of row.matchAll(re)) {
+      const letters = m[0].replace(/[^a-z0-9]/gi, '').length;
+      if (letters > 3) return true;
+      if (m[0].toLowerCase() === row.trim().toLowerCase() || m[0].toLowerCase() === bare.toLowerCase()) return true;
+    }
+  }
+  return false;
+}

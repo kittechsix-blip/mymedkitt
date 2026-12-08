@@ -15467,11 +15467,111 @@ const NAME_TO_ID = [
     [/amlodipine|norvasc/i, 'amlodipine'],
     [/isosorbide.?mononitrate|\bISMN\b|imdur|monoket/i, 'isosorbide-mononitrate'],
 ];
-/** Try to find a drug store ID from a drug name string. Returns undefined if no match. */
-export function findDrugIdByName(name) {
-    for (const [pattern, id] of NAME_TO_ID) {
-        if (pattern.test(name))
-            return id;
+// -------------------------------------------------------------------
+// findDrugIdByName: a row on a consult's order sheet -> a Pharmacy drug, or nothing.
+// A wrong link (a clinician taps a row and gets another drug's doses) is far worse than no link,
+// so a name resolves only when it is certainly the drug named:
+//   1. the whole row equals a drug name / generic name / listed alias;
+//   2. the same after dropping a leading route word, a trailing "(...)", a trailing dose / route /
+//      "- note" qualifier;
+//   3. else the drug named FIRST in the row, found as a whole word (never inside a longer word,
+//      never glued to a hyphenated word; an alias of 3 letters or fewer never counts here, it must
+//      be the whole name). On a combination row that is the first drug the Pharmacy knows. A longer
+//      match that contains a shorter one wins (amoxicillin-clavulanate
+//      over amoxicillin); two different drugs that match equally well give no link.
+// -------------------------------------------------------------------
+const NOT_IN_WORD = '(?<![a-z0-9])(?<!(?:[a-km-z0-9]|[a-z0-9]{2,})-)'; // "L-epinephrine" is fine, "pre-aspirin" is not
+const NOT_BEFORE_WORD = '(?![a-z0-9]|-[a-z0-9])';
+let TERMS;
+let FULL;
+let WORD;
+function escapeRe(t) {
+    return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+');
+}
+function nameTerms() {
+    if (TERMS)
+        return TERMS;
+    const curatedIds = new Set(NAME_TO_ID.map(([, id]) => id));
+    const out = NAME_TO_ID.map(([re, id]) => ({ id, src: re.source, curated: true }));
+    for (const d of ALL_DRUGS) {
+        const seen = new Set();
+        for (const t of [d.name, d.genericName]) {
+            const plain = t.replace(/\s*\([^)]*\)/g, '').trim(); // "Aspirin (ASA)" -> "Aspirin"
+            for (const x of [t.trim(), plain]) {
+                const k = x.toLowerCase();
+                if (x.length > 3 && !seen.has(k)) {
+                    seen.add(k);
+                    out.push({ id: d.id, src: escapeRe(x), curated: curatedIds.has(d.id) });
+                }
+            }
+        }
     }
-    return undefined;
+    return (TERMS = out);
+}
+function fullMatchers() {
+    return FULL ?? (FULL = nameTerms().map((t) => ({ re: new RegExp(`^(?:${t.src})$`, 'i'), id: t.id, curated: t.curated })));
+}
+function wordMatchers() {
+    return WORD ?? (WORD = nameTerms().map((t) => ({ re: new RegExp(`${NOT_IN_WORD}(?:${t.src})s?${NOT_BEFORE_WORD}`, 'gi'), id: t.id, curated: t.curated })));
+}
+/** One id from a set of equally good candidates: all the same drug, or exactly one curated drug; else none. */
+function pickOne(c) {
+    const ids = [...new Set(c.map((x) => x.id))];
+    if (ids.length === 1)
+        return ids[0];
+    const cur = [...new Set(c.filter((x) => x.curated).map((x) => x.id))];
+    return cur.length === 1 && cur.length < ids.length ? cur[0] : undefined;
+}
+const ROUTE = 'iv|po|im|sc|sq|io|in|neb|nebulized|infusion|drip|bolus|push|oral|topical|ointment|cream|gel|ophthalmic|mdi|er|xr|ir|ds|es';
+const STRIPS = [
+    /^(?:iv|po|im|sc|sq|io|oral|topical)\s+/i,
+    /\s*\([^()]*\)\s*$/,
+    /\s+[-–—]\s+.*$/,
+    /\s+[\d.,]+\s*(?:%|mg|mcg|g|units?|ml|meq)\b.*$/i,
+    new RegExp(`\\s+(?:${ROUTE})$`, 'i'),
+];
+/** The row, then the row with one qualifier removed at a time (each step is tried as a whole name). */
+function normalizedVariants(name) {
+    const out = [];
+    let cur = name.replace(/\s+/g, ' ').trim();
+    if (cur)
+        out.push(cur);
+    for (let i = 0; i < 10; i++) {
+        const rule = STRIPS.find((r) => r.test(cur) && cur.replace(r, '').trim() !== '');
+        if (!rule)
+            break;
+        cur = cur.replace(rule, '').trim();
+        if (!out.includes(cur))
+            out.push(cur);
+    }
+    return out;
+}
+/** Try to find a drug store ID from a drug name string. Returns undefined when it is not certain. */
+export function findDrugIdByName(name) {
+    if (typeof name !== 'string' || !name.trim())
+        return undefined;
+    // 1 + 2: the whole row, then the row with its qualifiers removed
+    for (const v of normalizedVariants(name)) {
+        const hits = fullMatchers().filter((m) => m.re.test(v));
+        if (hits.length)
+            return pickOne(hits); // equal candidates that cannot be separated: no link
+    }
+    // 3: the drug named first, as a whole word
+    const row = name.replace(/\s+/g, ' ').trim();
+    const found = [];
+    for (const m of wordMatchers()) {
+        for (const x of row.matchAll(m.re)) {
+            const text = x[0];
+            if (text.replace(/[^a-z0-9]/gi, '').length <= 3)
+                continue; // short alias: only as the entire name (stages 1-2)
+            found.push({ id: m.id, curated: m.curated, start: x.index, end: x.index + text.length });
+        }
+    }
+    const alive = found.filter((a) => !found.some((b) => b.id !== a.id && (b.curated || !a.curated) && b.start <= a.start && b.end >= a.end && (b.end - b.start > a.end - a.start)));
+    if (!alive.length)
+        return undefined;
+    const first = Math.min(...alive.map((a) => a.start));
+    const atFirst = alive.filter((a) => a.start === first);
+    const longest = Math.max(...atFirst.map((a) => a.end - a.start));
+    return pickOne(atFirst.filter((a) => a.end - a.start === longest));
 }
