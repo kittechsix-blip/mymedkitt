@@ -10,6 +10,7 @@ import { createIcon } from './tool-icons.js';
 import { typesetDrugWindow } from './drug-typeset.js';
 import { drawDoseSteps } from './drug-steps.js';
 import { drawMonitoring } from './drug-monitoring.js';
+import { drawMixLabels } from './drug-mix.js';
 import { PEDI_ZONES, findZoneByLength, estimateWeightFromAge } from './pedi-resus-engine.js';
 import { addToDosingList, isDoseInList } from '../services/dosing-list.js';
 import { matchIndicationKeys, wideFlags } from './indication-keys.js';
@@ -413,6 +414,7 @@ export function showDrugModal(drugId, indicationHint) {
     overlayEl.appendChild(panel);
     typesetDrugWindow(overlayEl, { hasDrug: (id) => !!getDrug(id), openDrug: (id, hint) => { showDrugModal(id, hint); } });
     drawDoseSteps(overlayEl); // after j05 (skips what it drew); the per-kg keys already sit in the regimen text, so they move with their dose
+    drawMixLabels(overlayEl); // infusion mix recipes as IV bag labels; text unchanged
     drawMonitoring(overlayEl); // Monitoring as a what / when sheet; text unchanged
     document.body.appendChild(overlayEl);
     // Auto-scroll to matching indication if hint provided
