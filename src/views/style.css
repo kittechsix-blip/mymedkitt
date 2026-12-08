@@ -11219,6 +11219,69 @@ body:has(> .contextual-toolbar) footer.legal-footer {
 .r03 .r03-op, .r03 .r03-sep { color: var(--color-text-secondary, #5E6A74) !important; }
 .r03 .r03-sep--gap { font-size: 0 !important; }
 
+/* ---- class ladders as labelled rows (r01): "Type I: ...; Type II: ..." as one row per class, label plate at left, its own words at right.
+   Flat and equal: hairline between rows, no rank colour, nothing raised or pressable. Plate, qualifier, lead and words are all 1em of the surface text. ---- */
+.r01 {
+  --r01-rule: rgba(138, 51, 36, .30);
+  --r01-plate-bg: rgba(138, 51, 36, .09);
+  --r01-plate-edge: rgba(138, 51, 36, .42);
+  --r01-plate-ink: #6E271A;
+  display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 12px; align-items: baseline;
+  margin: 0; text-align: left; font-style: normal;
+}
+.r01-lead { grid-column: 1 / -1; display: block; padding: 0 0 4px; font-weight: 600; }
+.r01-row {
+  grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: baseline;
+  padding: 3px 0; border-top: 1px solid var(--r01-rule);
+}
+.r01 > .r01-row:first-child { border-top: 0; padding-top: 2px; }
+.r01 > .r01-row:last-child { padding-bottom: 2px; }
+.r01-plate {
+  grid-column: 1; align-self: start; box-sizing: border-box; margin-top: 1px; padding: 0 8px;
+  border: 1px solid var(--r01-plate-edge); border-radius: 5px; background: var(--r01-plate-bg);
+  color: var(--r01-plate-ink); -webkit-text-fill-color: var(--r01-plate-ink);
+  font: 700 1em/1.25 var(--font-sans, system-ui, sans-serif); letter-spacing: 0; white-space: nowrap; box-shadow: none;
+}
+.r01-d { font-weight: 600; opacity: .8; }
+.r01-words { grid-column: 2; min-width: 0; }
+.r01-row--tail > .r01-words { grid-column: 1 / -1; }
+.r01-sep { font-size: 0; line-height: 0; }   /* the row-end ';' stays in the DOM (textContent unchanged), not drawn */
+
+/* umber slab (main point, no safety banner) and the result recommendation slab: cream label on a darker well, white words */
+.decision-card--answer-first:not(:has(> .safety-banner)) > .card-answer .r01,
+.decision-card--result.decision-card--active > .result-recommendation .r01 {
+  --r01-rule: rgba(255, 233, 210, .34);
+  --r01-plate-bg: rgba(30, 8, 3, .34);
+  --r01-plate-edge: rgba(255, 233, 210, .55);
+  --r01-plate-ink: var(--plate-cream, #FFE9D2);
+}
+/* safety callout: the plate takes the banner's colour (red critical, amber consideration) */
+.decision-card .safety-banner:not(.mse-summary-banner) + .card-answer .r01 {
+  --r01-rule: var(--sp-line);
+  --r01-plate-bg: rgba(178, 34, 34, .09);
+  --r01-plate-edge: var(--sp-line);
+  --r01-plate-ink: var(--sp-main);
+}
+.decision-card .safety-banner--warning:not(.mse-summary-banner) + .card-answer .r01 {
+  --r01-plate-bg: rgba(230, 126, 0, .12);
+  --r01-plate-ink: var(--sp-edge);
+}
+
+.r01-nb { white-space: nowrap; }
+.r01-id, .r01-q { display: block; }
+.r01-q { font-weight: 600; font-size: 1em; line-height: 1.25; }
+
+/* inline mode (chosen per card when it is shorter): the plate starts its row and the words run on after it, wrapping under it at full width */
+.r01--inline > .r01-row { display: block; }
+.r01--inline .r01-plate { display: inline-block; margin: 0 8px 0 0; vertical-align: baseline; }
+.r01--inline .r01-words { display: inline; }
+.r01--inline .r01-q { display: inline; margin-left: .3em; }
+.r01--inline .r01-id { display: inline; }
+.r01--inline .r01-row--tail > .r01-words { display: block; }
+
+.r01--inline > .r01-lead { display: inline; padding: 0; margin-right: 8px; }
+.r01--inline > .r01-lead + .r01-row { display: inline; border-top: 0; padding-top: 0; }
+
 /* the data plate: dark ink on cream, also on the umber slab. The weight-dose plate is the dose-calc button (tappable):
    same plate, plus an umber dotted underline and a focus ring. Selectors carry enough weight to beat the slab link rule above. */
 .decision-card > .card-answer .answer-plate {
