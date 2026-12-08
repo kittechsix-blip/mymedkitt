@@ -449,7 +449,7 @@ export const NECROTIZING_FASCIITIS_CITATIONS: Citation[] = [
   },
   {
     num: 12,
-    text: 'Parks T, et al. Systematic review: intravenous immunoglobulin for streptococcal toxic shock syndrome. Clin Infect Dis. 2018;67(9):1434-1436.',
+    text: 'Parks T, et al. Polyspecific Intravenous Immunoglobulin in Clindamycin-treated Patients With Streptococcal Toxic Shock Syndrome: A Systematic Review and Meta-analysis. Clin Infect Dis. 2018;67(9):1434-1436. PMID 29788397.',
   },
   {
     num: 13,
