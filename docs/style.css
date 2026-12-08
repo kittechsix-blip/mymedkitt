@@ -6504,6 +6504,46 @@ body.critical-actions-open {
   display: block;
 }
 
+/* Way back to the consult whose link opened this one: a raised paper key above the active card, plus a dismiss key.
+   Umber = wayfinding (where you came from); never a signal colour. */
+.return-chip {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+.return-chip__go,
+.return-chip__close {
+  min-height: 48px;
+  font: inherit;
+  color: var(--color-primary-dark);
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 1px 2px rgba(36,16,4,.12);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.return-chip__go {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  text-align: left;
+}
+.return-chip__arrow { flex: 0 0 auto; font-size: 18px; line-height: 1; }
+.return-chip__text { min-width: 0; display: flex; flex-direction: column; }
+.return-chip__lead { font-size: 14px; font-weight: 700; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.return-chip__sub { font-size: 12px; font-weight: 400; line-height: 1.3; color: var(--color-text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.return-chip__close { flex: 0 0 48px; font-size: 20px; line-height: 1; }
+.return-chip__go:active,
+.return-chip__close:active { transform: translateY(1px); box-shadow: inset 0 1px 2px rgba(36,16,4,.18); }
+@media (prefers-reduced-motion: reduce) {
+  .return-chip__go:active, .return-chip__close:active { transform: none; }
+}
+
 /* Open consults on Home as a bay of tagged slots (RSI batch-07 g01): the milled frame of the Recent / Most used shelves, each consult a raised
    paper key whose left edge is a tall tag in the consult's own colour (set inline by dashboard.ts, never overridden here), and a separate small
    close key with a drawn X (the app's x character is hidden; its aria-label stays). Scoped to .dashboard-open-consults because the Recent

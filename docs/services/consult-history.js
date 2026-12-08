@@ -39,6 +39,48 @@ export function setConsultSlot(id) {
         // Browser refused: this entry falls back to a fresh slot when returned to.
     }
 }
+const RETURN_DEPTH = 5;
+function parseReturn(v, depth) {
+    if (!v || typeof v !== 'object' || depth >= RETURN_DEPTH)
+        return null;
+    const r = v;
+    if (typeof r.treeId !== 'string' || !r.treeId || typeof r.slotId !== 'string' || typeof r.title !== 'string')
+        return null;
+    return {
+        treeId: r.treeId,
+        slotId: r.slotId,
+        nodeId: typeof r.nodeId === 'string' ? r.nodeId : null,
+        title: r.title,
+        nodeTitle: typeof r.nodeTitle === 'string' ? r.nodeTitle : null,
+        prev: parseReturn(r.prev, depth + 1),
+    };
+}
+/** A return record read from untrusted storage (history.state, sessionStorage): validated, chain capped. */
+export function readConsultReturn(v) {
+    return parseReturn(v, 0);
+}
+/** The return record of the consult screen now showing. Stamped into every history entry as `mkReturn`. */
+let returnTo = null;
+/** The return record the current history entry names, if any (reload, browser Back / Forward into the consult). */
+export function historyConsultReturn() {
+    const st = window.history.state;
+    return st ? readConsultReturn(st.mkReturn) : null;
+}
+/** Set (or clear) the way back for this consult screen and stamp it into the current entry. */
+export function setConsultReturn(r) {
+    returnTo = r;
+    try {
+        const base = (window.history.state && typeof window.history.state === 'object') ? { ...window.history.state } : {};
+        if (r)
+            base.mkReturn = r;
+        else
+            delete base.mkReturn;
+        window.history.replaceState(base, '');
+    }
+    catch {
+        // Browser refused: the chip still works for this visit, it just does not survive a reload.
+    }
+}
 let consultHash = '';
 let swallow = 0;
 let swallowTimer;
@@ -47,7 +89,11 @@ let listening = false;
 function applyOps(ops) {
     try {
         for (const op of ops) {
-            const state = slotId ? { ...op.state, mkSlot: slotId } : op.state;
+            const state = { ...op.state };
+            if (slotId)
+                state.mkSlot = slotId;
+            if (returnTo)
+                state.mkReturn = returnTo;
             if (op.type === 'replace')
                 window.history.replaceState(state, '');
             else
