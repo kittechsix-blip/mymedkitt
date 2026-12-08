@@ -3,7 +3,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { findDrugIdByName, getDrug } from '../docs/data/drug-store.js';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { collectOrderRows, rowNamesDrug } from './drug-link-inputs.mjs';
+
+const SNAPSHOT = new URL('./drug-link.snapshot.json', import.meta.url);
 
 test('known wrong links are gone: the old matcher found a drug INSIDE a longer word', () => {
   const none = undefined;
@@ -13,29 +16,41 @@ test('known wrong links are gone: the old matcher found a drug INSIDE a longer w
     ['Increase existing basal insulin', none],
     ['Norepinephrine', 'norepinephrine'],                  // was epinephrine
     ['Norepinephrine (push-dose)', 'norepinephrine'],
-    ['Hydrochlorothiazide + Amiloride', 'htn-hctz'],       // was chlorothiazide
+    ['Hydrochlorothiazide + Amiloride', none],           // was chlorothiazide; the HCTZ entry is the hypertension one
     ['Merocel sponge', none],                              // was rocuronium ("roc")
     ['Sumatriptan nasal', 'sumatriptan'],                  // was aspirin ("ASA" in nASAl)
-    ['Glucagon Intranasal (Baqsimi)', 'glucagon'],         // was aspirin
+    ['Glucagon Intranasal (Baqsimi)', none],              // was aspirin; the glucagon entry is IV/IM only
     ['Valacyclovir', 'valacyclovir'],                      // was acyclovir
     ['Ampicillin-sulbactam', none],                        // was ampicillin, a different drug
     ['Rilonacept', none],                                  // was N-acetylcysteine ("NAC")
     ['North American Coral Snake Antivenin (NACSA)', none],
     ['Enoxaparin (pregnancy) or Warfarin (postpartum)', 'enoxaparin'], // was alteplase
+    // combinations: only the first-named agent, and only if it is a Pharmacy drug
+    ['Cyclosporine, IVIG (with steroids)', none], ['Heparin \u2192 Warfarin', none], ['Chloroquine + Primaquine', none],
+    ['NSAIDs OR Colchicine OR Prednisone', none], ['Lidocaine 2% with Epinephrine', none], ['Lidocaine with epinephrine', none],
+    ['Ampicillin/sulbactam', none], ['Amoxicillin - clavulanate', none], ['Aspirin/Clopidogrel', none],
+    // form, route, salt, strength
+    ['Ascorbic acid 10% eye drops', none], ['Erythromycin base', none], ['Triamcinolone Acetonide intra-articular', none],
+    ['Prednisolone acetate 1%', none], ['Albuterol MDI', none], ['Penicillin G benzathine', none], ['Amphotericin B deoxycholate', none],
+    ['Lidocaine 2%', none],
+    // negation
+    ['Hold pyridostigmine', none], ['Avoid succinylcholine', none], ['No aspirin', none], ['Heparin (not enoxaparin)', none], ['Stop warfarin', none],
+    // two entries cannot be told apart by name: no link (the hypertension entry is not reachable from an order row)
+    ['Metoprolol succinate', none],
     ['Idarucizumab (dabigatran)', 'idarucizumab'],         // was dabigatran, the drug it reverses
     ['Vancomycin (C. difficile) or Ganciclovir (CMV colitis)', 'vancomycin'], // was lipid emulsion ("ILE")
   ];
   for (const [row, want] of cases) assert.equal(findDrugIdByName(row), want, row);
 });
 
-test('ten known-good links still resolve', () => {
+test('known-good links still resolve', () => {
   const cases = [
     ['Aspirin', 'aspirin'], ['Epinephrine (push-dose)', 'epinephrine'], ['Racemic Epinephrine', 'racemic-epinephrine'],
     ['Alteplase (tPA)', 'alteplase'], ['IV tPA (if within 4.5h AND no contraindications)', 'alteplase'],
     ['Ceftriaxone + Vancomycin', 'ceftriaxone'], ['Amoxicillin-clavulanate', 'amoxicillin-clavulanate'],
     ['Regular insulin IV drip', 'regular-insulin'], ['UFH (low-dose)', 'ufh'], ['Calcium Gluconate 2.5% Gel', 'calcium-gluconate-gel'],
-    ['Potassium Chloride Oral (immediate-release)', 'potassium-chloride-oral'], ['L-epinephrine nebulized', 'epinephrine'],
-    ['pRBCs', 'packed-rbcs'], ['Lidocaine 2% with Epinephrine', 'lidocaine'],
+    ['Potassium Chloride Oral (immediate-release)', 'potassium-chloride-oral'],
+    ['pRBCs', 'packed-rbcs'], ['Regular insulin SC (if rapid-acting unavailable)', 'insulin-regular'],
   ];
   for (const [row, want] of cases) assert.equal(findDrugIdByName(row), want, row);
 });
@@ -62,4 +77,22 @@ test('every order-sheet row in the data: a link is only ever to a drug the row n
   }
   assert.ok(linked > 400, `linked=${linked}`);
   assert.deepEqual(bad, [], 'wrong drug link:\n' + bad.join('\n'));
+});
+
+test('snapshot: every order-sheet row resolves exactly as reviewed (a data edit or matcher change that adds or moves a link must update the snapshot on purpose)', async () => {
+  const { rows } = await collectOrderRows();
+  const now = {};
+  for (const row of [...rows.keys()].sort()) now[row] = findDrugIdByName(row) ?? null;
+  if (process.env.UPDATE_DRUG_LINK_SNAPSHOT === '1') {
+    writeFileSync(SNAPSHOT, JSON.stringify(now, null, 1) + '\n');
+    return;
+  }
+  const want = JSON.parse(readFileSync(SNAPSHOT, 'utf8'));
+  const diff = [];
+  for (const k of new Set([...Object.keys(want), ...Object.keys(now)])) {
+    if (!(k in want)) diff.push(`NEW ROW ${JSON.stringify(k)} -> ${now[k]}`);
+    else if (!(k in now)) diff.push(`ROW GONE ${JSON.stringify(k)} (was ${want[k]})`);
+    else if (want[k] !== now[k]) diff.push(`${JSON.stringify(k)}: reviewed ${want[k]}, now ${now[k]}`);
+  }
+  assert.deepEqual(diff, [], 'link changes need a deliberate snapshot update (UPDATE_DRUG_LINK_SNAPSHOT=1 node --test scripts/drug-link.test.mjs), then review the diff:\n' + diff.join('\n'));
 });

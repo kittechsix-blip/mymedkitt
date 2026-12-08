@@ -76,7 +76,9 @@ export function termsFor(drug) {
 
 /** true when `row` contains a term for `drug` as a whole word (an alias of 3 letters or fewer must be the entire name). */
 export function rowNamesDrug(row, drug) {
-  const bare = row.replace(/\s*\([^()]*\)\s*$/, '').replace(/^(?:iv|po|im|sc)\s+/i, '').trim();
+  // the first-named agent of a combination row is the "name" a short alias must equal
+  const head = row.replace(/\([^()]*\)/g, '').split(/\s*[+,;]\s*|\s+(?:or|and|with|then)\s+|\s*(?:->|\u2192)\s*/i)[0];
+  const bare = head.replace(/^(?:iv|po|im|sc)\s+/i, '').trim();
   for (const term of termsFor(drug)) {
     const src = term.replace(/^\^/, '').replace(/\$$/, ''); // table anchors (^UFH$) are handled by the whole-name rule below
     let re;
@@ -84,7 +86,7 @@ export function rowNamesDrug(row, drug) {
     for (const m of row.matchAll(re)) {
       const letters = m[0].replace(/[^a-z0-9]/gi, '').length;
       if (letters > 3) return true;
-      if (m[0].toLowerCase() === row.trim().toLowerCase() || m[0].toLowerCase() === bare.toLowerCase()) return true;
+      if (m[0].toLowerCase() === row.trim().toLowerCase() || m[0].toLowerCase() === bare.toLowerCase() || m[0].toLowerCase() === head.trim().toLowerCase()) return true;
     }
   }
   return false;
