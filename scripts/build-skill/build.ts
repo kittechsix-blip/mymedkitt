@@ -410,7 +410,8 @@ function assertContentSafe(): void {
   const patterns: Array<{ re: RegExp; label: string }> = [
     { re: /\b(sk-[A-Za-z0-9]{20,}|xox[baprs]-[A-Za-z0-9-]{10,}|ghp_[A-Za-z0-9]{20,})\b/, label: "API token" },
     { re: /-----BEGIN [A-Z ]*PRIVATE KEY-----/, label: "private key" },
-    { re: /\b(\/Users\/[A-Za-z0-9._-]+|\/home\/[A-Za-z0-9._-]+)\b/, label: "absolute local path" },
+    // Lookbehind skips URL paths (e.g. merckmanuals.com/home/...); a real path starts the token.
+    { re: /(?<![A-Za-z0-9.\-\/])(\/Users\/[A-Za-z0-9._-]+|\/home\/[A-Za-z0-9._-]+)\b/, label: "absolute local path" },
     { re: /\bMRN[:#]?\s*\d{5,}\b/i, label: "MRN-like identifier" },
     { re: /\b\d{3}-\d{2}-\d{4}\b/, label: "SSN-like number" },
   ];

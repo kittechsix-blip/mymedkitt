@@ -28,6 +28,13 @@ export const GOLD: GoldQuestion[] = [
   { q: 'who needs bursectomy', expect: ['tree:bursitis', 'node:bursitis/bur-surgery-q', 'info:bursitis-surgery'] },
   { q: 'bursal fluid wbc septic bursitis', expect: ['calc:bursitis-fluid', 'node:bursitis/bur-fluid', 'tree:bursitis'] },
   { q: 'how to aspirate an olecranon bursa', expect: ['info:bursitis-aspiration', 'node:bursitis/bur-technique', 'tree:bursitis'] },
+  // Trauma/Surg: head trauma
+  { q: 'who needs head ct', expect: ['tree:head-trauma', 'node:head-trauma/ht-ct-q', 'node:head-trauma/ht-cchr'] },
+  { q: 'new orleans criteria', expect: ['calc:ht-new-orleans', 'node:head-trauma/ht-noc', 'tree:head-trauma'] },
+  { q: 'blown pupil head injury', expect: ['tree:head-trauma', 'node:head-trauma/ht-herniation-now', 'node:head-trauma/ht-uncal'] },
+  { q: 'reverse warfarin head bleed', expect: ['tree:head-trauma', 'node:head-trauma/ht-warfarin', 'info:ht-reversal-quickref'] },
+  { q: 'mannitol dose head injury', expect: ['tree:head-trauma', 'node:head-trauma/ht-mannitol', 'node:head-trauma/ht-osmo'] },
+  { q: 'battle sign', expect: ['tree:head-trauma', 'node:head-trauma/ht-basilar', 'info:ht-skull-fracture-signs'] },
   { q: 'beta blocker overdose treatment', expect: ['tree:beta-blocker-od', 'calc:bb-agent-guide'] },
   { q: 'salicylate toxicity alkalinization', expect: ['tree:salicylate', 'calc:sal-tox-guide'] },
   { q: 'naloxone dose', expect: ['drug:naloxone'] },

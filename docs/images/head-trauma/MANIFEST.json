@@ -1,0 +1,57 @@
+{
+  "battle-sign.png": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Battle_sign_hariadhi.svg",
+    "license_tag": "CC-BY-SA-4.0",
+    "license_evidence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "author": "Hariadhi",
+    "description": "Diagram of bruising behind the ear (Battle sign)",
+    "notes": "Commons extmetadata LicenseShortName CC BY-SA 4.0, checked 2026-12-09. SVG rasterized by Commons at 1280 px width (Special:FilePath?width=1280).",
+    "retrieval_timestamp": "2026-12-09T15:00:00Z",
+    "andy_approval_commit": "Andy requested the Head Trauma consult 2026-12-09 and said 'Do it'; image rule 2026-11-15-mymedkitt-image-license-rule",
+    "sha256": "af80097fdf094eb92bf72421e78e2f35430d5ee5ab55e6081f55c366ac810b88"
+  },
+  "raccoon-eyes.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Raccoon-eyes.jpg",
+    "license_tag": "CC0",
+    "license_evidence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Another-anon-artist-234 (Wikimedia Commons user)",
+    "description": "Black and white illustration of a patient with raccoon eyes from a basilar skull fracture",
+    "notes": "Commons extmetadata LicenseShortName CC0, checked 2026-12-09. Line drawing, no identifiable person. Commons 960 px rendition (original 2362x2362).",
+    "retrieval_timestamp": "2026-12-09T15:00:00Z",
+    "andy_approval_commit": "Andy requested the Head Trauma consult 2026-12-09 and said 'Do it'; image rule 2026-11-15-mymedkitt-image-license-rule",
+    "sha256": "18b1ea7042bd596064539eab0fbf53029f3079e5101ad41f1aafc16558236e9a"
+  },
+  "edh-ct.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Epidurale_Blutung_-_CT_-_WT-KF.jpg",
+    "license_tag": "CC-BY-SA-3.0",
+    "license_evidence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "Hellerhoff",
+    "description": "Epidural hemorrhage on CT, brain window (image left, patient right) and bone window showing a vault fracture",
+    "notes": "Commons extmetadata LicenseShortName CC BY-SA 3.0, checked 2026-12-09. Original 1484x823, not resized.",
+    "retrieval_timestamp": "2026-12-09T15:00:00Z",
+    "andy_approval_commit": "Andy requested the Head Trauma consult 2026-12-09 and said 'Do it'; image rule 2026-11-15-mymedkitt-image-license-rule",
+    "sha256": "27a185e50ca27469ebbc4b0a5d186ee53ced58e9e6f42c3277dcbf9695148a44"
+  },
+  "sdh-ct.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Trauma_subdural.jpg",
+    "license_tag": "PD-self",
+    "license_evidence_url": "https://commons.wikimedia.org/wiki/File:Trauma_subdural.jpg",
+    "author": "Glitzy queen00 (English Wikipedia user)",
+    "description": "CT of a traumatic subdural hemorrhage with midline shift",
+    "notes": "Commons extmetadata LicenseShortName 'Public domain', checked 2026-12-09. Original 1159x1415, not resized. Credit shown anyway.",
+    "retrieval_timestamp": "2026-12-09T15:00:00Z",
+    "andy_approval_commit": "Andy requested the Head Trauma consult 2026-12-09 and said 'Do it'; image rule 2026-11-15-mymedkitt-image-license-rule",
+    "sha256": "21f35cd1d78e7cb8740225c87e5b917b2366fdd55d0b30f14f1fdd3b5f39dc79"
+  },
+  "herniation-types.png": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Brain_herniation_types.svg",
+    "license_tag": "CC-BY-SA-3.0",
+    "license_evidence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "User:Delldot (based on a diagram from Smith et al., Textbook of Surgery)",
+    "description": "Six types of brain herniation: 1 uncal, 2 central (transtentorial), 3 cingulate (subfalcine), 4 transcalvarial, 5 upward, 6 tonsillar",
+    "notes": "Commons extmetadata LicenseShortName CC BY-SA 3.0, checked 2026-12-09; legend numbers from the Commons description. SVG rasterized by Commons at 1280 px width; background is transparent.",
+    "retrieval_timestamp": "2026-12-09T15:00:00Z",
+    "andy_approval_commit": "Andy requested the Head Trauma consult 2026-12-09 and said 'Do it'; image rule 2026-11-15-mymedkitt-image-license-rule",
+    "sha256": "2cfdf857abea4f90dd2e435914ee54d75c2aa49af15f1b81bddb574a067fd6ec"
+  }
+}

@@ -50,7 +50,7 @@ const norm = (s) => (s || '').replace(/\s+/g, ' ').trim();
 
 test('eligible set size', async () => {
   const { criteriaFirstIds } = await import('../docs/components/calculator.js');
-  assert.equal(criteriaFirstIds().length, 346); // brief said 340; every one of the 346 was checked in Chromium to get a dock under the prototype's own DOM rule
+  assert.equal(criteriaFirstIds().length, 348); // brief said 340; every one of the 346 was checked in Chromium to get a dock under the prototype's own DOM rule; +2 for ht-new-orleans and ht-gcs (head-trauma, 2026-12-09)
 });
 
 test('curb-65 on a phone: questions first, dock waits, taps drive it, click scrolls to the result', async () => {

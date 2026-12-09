@@ -252,6 +252,7 @@ export const TREE_REGISTRY = {
   'shoulder-dislocation': { prefix: 'SHOULDER_DISLOCATION', entryNodeId: 'shoulder-start',     categoryId: 'orthopedics' },
   'wrist-injuries':   { prefix: 'WRIST_INJURIES',      entryNodeId: 'wrist-start',           categoryId: 'orthopedics' },
   'bursitis': { prefix: 'BURSITIS', entryNodeId: 'bur-start', categoryId: 'orthopedics' },
+  'head-trauma': { prefix: 'HEAD_TRAUMA', entryNodeId: 'ht-start', categoryId: 'trauma-surg' },
   'fingertip-infections': { prefix: 'FTI',              entryNodeId: 'fti-start',          categoryId: 'orthopedics' },
   'peds-submersion':  { prefix: 'PEDS_SUBMERSION',     entryNodeId: 'submersion-start',           categoryId: 'pediatrics' },
   'brugada-syndrome': { prefix: 'BRUGADA_SYNDROME',    entryNodeId: 'brugada-start',      categoryId: 'cardiology' },

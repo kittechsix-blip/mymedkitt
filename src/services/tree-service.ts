@@ -1103,6 +1103,10 @@ async function loadHardcodedFallback(treeId: string): Promise<TreeConfig | null>
       const m = await import('../data/trees/bursitis.js');
       return { nodes: m.BURSITIS_NODES, entryNodeId: 'bur-start', categoryId: 'orthopedics', moduleLabels: m.BURSITIS_MODULE_LABELS, citations: m.BURSITIS_CITATIONS, criticalActions: m.BURSITIS_CRITICAL_ACTIONS };
     },
+    'head-trauma': async () => {
+      const m = await import('../data/trees/head-trauma.js');
+      return { nodes: m.HEAD_TRAUMA_NODES, entryNodeId: 'ht-start', categoryId: 'trauma-surg', moduleLabels: m.HEAD_TRAUMA_MODULE_LABELS, citations: m.HEAD_TRAUMA_CITATIONS, criticalActions: m.HEAD_TRAUMA_CRITICAL_ACTIONS };
+    },
     'isoniazid-toxicity': async () => {
       const m = await import('../data/trees/isoniazid-toxicity.js');
       return { nodes: m.ISONIAZID_TOXICITY_NODES, entryNodeId: 'inh-start', categoryId: 'toxicology', moduleLabels: m.ISONIAZID_TOXICITY_MODULE_LABELS, citations: m.ISONIAZID_TOXICITY_CITATIONS, criticalActions: m.ISONIAZID_TOXICITY_CRITICAL_ACTIONS };

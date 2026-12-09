@@ -13,6 +13,7 @@ import { IO_SITES, IO_SAFETY, IO_CONFIRM, IO_SOURCES } from './io-anatomy.js';
 import { INH_INFO_PAGES } from './inh-info-pages.js';
 import { VALPROATE_INFO_PAGES } from './new-content/valproate-toxicity-info.js';
 import { BURSITIS_INFO_PAGES } from './new-content/bursitis-info.js';
+import { HEAD_TRAUMA_INFO_PAGES } from './new-content/head-trauma-info.js';
 import { INFO_PAGES_HTNE } from './new-content/hypertensive-emergency-adult-info.js';
 import { INFO_PAGES_ARDS } from './new-content/ards-info.js';
 import { INFO_PAGES_BCT } from './new-content/blunt-chest-trauma-info.js';
@@ -31969,6 +31970,7 @@ export const INFO_PAGES: Record<string, InfoPage> = {
   ...Object.fromEntries(INH_INFO_PAGES.map(page => [page.id, page])),
   ...Object.fromEntries(VALPROATE_INFO_PAGES.map(page => [page.id, page])),
   ...Object.fromEntries(BURSITIS_INFO_PAGES.map(page => [page.id, page])),
+  ...Object.fromEntries(HEAD_TRAUMA_INFO_PAGES.map(page => [page.id, page])),
   ...INFO_PAGES_HTNE,
   ...INFO_PAGES_ARDS,
   ...INFO_PAGES_BCT,

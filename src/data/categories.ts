@@ -4308,6 +4308,15 @@ export const DEFAULT_CATEGORIES: Category[] = [
         entryNodeId: 'mtp-start',
       },
       {
+        id: 'head-trauma',
+        title: 'Head Trauma',
+        subtitle: 'Who needs CT, herniation, reversal, osmotherapy',
+        categoryId: 'trauma-surg',
+        version: '1.0',
+        nodeCount: 36,
+        entryNodeId: 'ht-start',
+      },
+      {
         id: 'peds-trauma',
         title: 'Pediatric Trauma',
         subtitle: 'Initial Assessment → Hemorrhage → Head Trauma → Thoracoabdominal → Orthopedic → Disposition',

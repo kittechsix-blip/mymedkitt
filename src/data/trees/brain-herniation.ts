@@ -31,7 +31,7 @@ export const BRAIN_HERNIATION_NODES: DecisionNode[] = [
     type: 'question',
     module: 1,
     title: 'Brain Herniation — Recognition',
-    body: '**Herniation = brain tissue displacement through rigid intracranial compartments.**\n\n**Immediately Concerning Signs:**\n\n| Finding | Significance |\n|---------|-------------|\n| 👁️ **Anisocoria** | CN III compression (uncal herniation) |\n| 💪 **Posturing** | Brainstem involvement |\n| 📉 **Declining GCS** | Progressing herniation |\n| 🫀 **Cushing triad** | Imminent/active herniation |\n\n**Cushing Triad (late, ominous):**\n1. Hypertension (often SBP >200)\n2. Bradycardia\n3. Irregular respirations\n\n⚠️ **Do NOT wait for CT** if clinical signs present — start treatment immediately! [1][2]',
+    body: '**Herniation = brain tissue displacement through rigid intracranial compartments.**\n\n**Immediately Concerning Signs:**\n\n| Finding | Significance |\n|---------|-------------|\n| 👁️ **Anisocoria** | CN III compression (uncal herniation) |\n| 💪 **Posturing** | Brainstem involvement |\n| 📉 **Declining GCS** | Progressing herniation |\n| 🫀 **Cushing triad** | Imminent/active herniation |\n\n**Cushing Triad (late, ominous):**\n1. Hypertension (often SBP >200)\n2. Bradycardia\n3. Irregular respirations\n\n⚠️ **Do NOT wait for CT** if clinical signs present — start treatment immediately! [1][2]\n\nRelated: [Head Trauma consult](#/tree/head-trauma)',
     options: [
       { label: 'Clinical herniation signs', description: 'Anisocoria, posturing, declining GCS, Cushing triad', next: 'hern-emergency', urgency: 'critical' },
       { label: 'CT shows mass effect', description: 'Midline shift, hematoma, edema on imaging', next: 'hern-imaging-findings' },
