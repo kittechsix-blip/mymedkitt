@@ -388,7 +388,7 @@ export const DEXMEDETOMIDINE_CITATIONS = [
     },
     {
         num: 9,
-        text: 'Mason KP, Lubisch NB, Robinson F, Roskos R. Intranasal Dexmedetomidine for Pediatric Magnetic Resonance Imaging Sedation. Pediatr Anesth. 2011;21(12):1234-1241.',
+        text: 'Tug A, Hanci A, Turk HS, et al. Comparison of Two Different Intranasal Doses of Dexmedetomidine in Children for Magnetic Resonance Imaging Sedation. Paediatr Drugs. 2015 Dec. PMID: 26323489.',
     },
     {
         num: 10,
