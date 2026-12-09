@@ -9,7 +9,7 @@ export const BRADYCARDIC_ARREST_CRITICAL_ACTIONS = [
   { text: 'Transcutaneous pacing FIRST — do not wait for medications', nodeId: 'brady-tcp' },
   { text: 'Set TCP rate 60-80 bpm, increase mA until electrical capture', nodeId: 'brady-tcp' },
   { text: 'Confirm mechanical capture — electrical capture alone is insufficient', nodeId: 'brady-capture' },
-  { text: 'Atropine 1mg IV × 3 doses — often ineffective in infranodal block', nodeId: 'brady-atropine' },
+  { text: 'Atropine 1mg IV q3-5 min, max 3mg: ONLY for bradycardia WITH a pulse. Not for pulseless arrest (PEA/asystole): give CPR + epinephrine 1mg. Often ineffective in infranodal block', nodeId: 'brady-atropine' },
   { text: 'Epinephrine infusion 2-10 mcg/min as bridge', nodeId: 'brady-epi-infusion' },
   { text: 'Hyperkalemia: calcium chloride 1 g IV immediately (preferred in arrest, even peripherally) or calcium gluconate 3 g IV', nodeId: 'brady-causes' },
   { text: 'Hypothermia exception: defer pacing, active rewarming to >30°C first', nodeId: 'brady-tor' },
