@@ -13,9 +13,9 @@ interface Citation {
 
 export const BRAIN_HERNIATION_CRITICAL_ACTIONS = [
   { text: 'Anisocoria + altered consciousness = ASSUME HERNIATION — treat immediately, do not wait for CT', nodeId: 'hern-start' },
-  { text: 'Mannitol 20% 1 g/kg IV over 15-20 min OR Hypertonic saline 3% 250 mL bolus — either is first-line', nodeId: 'hern-osmolar' },
+  { text: 'Mannitol 20% 0.25 to 1 g/kg IV over 15-20 min OR Hypertonic saline 3% 2 to 5 mL/kg (often 150 to 250 mL) over 10 to 20 min — either is first-line; in TBI hypertonic saline is suggested over mannitol', nodeId: 'hern-osmolar' },
   { text: 'Head of bed 30°, midline head position — simple interventions that reduce ICP', nodeId: 'hern-positioning' },
-  { text: 'Hyperventilation to PaCO2 32-35 mmHg is TEMPORIZING ONLY — max 2 hours, causes ischemia if prolonged', nodeId: 'hern-hypervent' },
+  { text: 'Hyperventilation is a TEMPORIZING bridge only — avoid prolonged prophylactic hyperventilation to PaCO2 25 mmHg or below, and avoid it in the first 24 hours after injury except as a brief bridge for active herniation; wean once osmotherapy or surgery takes effect', nodeId: 'hern-hypervent' },
   { text: 'Midline shift >5 mm on CT = CALL NEUROSURGERY STAT — threshold for surgical evacuation', nodeId: 'hern-imaging-findings' },
   { text: 'Cushing triad (HTN + bradycardia + irregular respirations) = IMMINENT HERNIATION — act NOW', nodeId: 'hern-tonsillar' },
 ] as const;
@@ -50,8 +50,8 @@ export const BRAIN_HERNIATION_NODES: DecisionNode[] = [
     type: 'info',
     module: 1,
     title: '🚨 EMERGENCY — Treat Herniation NOW',
-    body: '**Immediate Actions (parallel, not sequential):**\n\n**1. AIRWAY**\n• Intubate if GCS ≤8\n• Avoid hypoxia (SaO2 >95%)\n• Avoid hypotension during RSI\n\n**2. HYPEROSMOLAR THERAPY (choose one)**\n• [Mannitol 20%](#/drug/mannitol/herniation) **1 g/kg IV** over 15-20 min\n• [Hypertonic saline 3%](#/drug/hypertonic-saline/herniation) **250-500 mL IV** bolus\n\n**3. POSITIONING**\n• Head of bed **30 degrees**\n• Head **midline** (no rotation)\n• Loosen cervical collar if present\n\n**4. HYPERVENTILATION (temporizing)**\n• Target PaCO2 **32-35 mmHg**\n• **Maximum 2 hours** — causes ischemia if prolonged\n• Bridge to definitive therapy only\n\n**5. CALL NEUROSURGERY STAT**\n• While doing above interventions\n• Prep for emergent CT and possible OR\n\n**6. BLOOD PRESSURE**\n• Target SBP >100-110 mmHg\n• Avoid hypotension aggressively [1][3][4]',
-    citation: [1, 3, 4],
+    body: '**Immediate Actions (parallel, not sequential):**\n\n**1. AIRWAY**\n• Intubate if GCS ≤8\n• Avoid hypoxia (SaO2 >95%)\n• Avoid hypotension during RSI\n\n**2. HYPEROSMOLAR THERAPY (choose one)**\n• [Mannitol 20%](#/drug/mannitol/herniation) 0.25 to 1 g/kg IV over 15-20 min (1 g/kg is the top of the BTF range) [6]\n• [Hypertonic saline 3%](#/drug/hypertonic-saline/herniation) 2 to 5 mL/kg IV, often 150 to 250 mL, over 10 to 20 min [11]\n\n**3. POSITIONING**\n• Head of bed **30 degrees**\n• Head **midline** (no rotation)\n• Loosen cervical collar if present\n\n**4. HYPERVENTILATION (temporizing)**\n• Temporizing bridge only — bridge to definitive therapy [6]\n• Avoid prolonged prophylactic hyperventilation to PaCO2 25 mmHg or below [6]\n• Avoid it in the first 24 hours after injury except as a brief bridge for active herniation; wean once osmotherapy or surgery takes effect [6]\n\n**5. CALL NEUROSURGERY STAT**\n• While doing above interventions\n• Prep for emergent CT and possible OR\n\n**6. BLOOD PRESSURE**\n• Target SBP >100-110 mmHg\n• Avoid hypotension aggressively [1][3][4]',
+    citation: [1, 3, 4, 6, 11],
     next: 'hern-osmolar',
     summary: 'Parallel: intubate, osmolar therapy, HOB 30, hyperventilate, call neurosurgery',
     safetyLevel: 'critical',
@@ -158,18 +158,18 @@ export const BRAIN_HERNIATION_NODES: DecisionNode[] = [
     type: 'question',
     module: 4,
     title: 'Hyperosmolar Therapy — First-Line',
-    body: '**Choose ONE — Both Are Effective:**\n\n**[Mannitol 20%](#/drug/mannitol/herniation)**\n• Dose: **0.5-1 g/kg IV** over 15-20 min\n• Onset: 15-30 minutes\n• Duration: ~90 minutes\n• Max serum osmolarity: 320 mOsm/L\n• ⚠️ Diuretic effect — can drop BP\n\n**[Hypertonic Saline 3%](#/drug/hypertonic-saline/herniation)**\n• Dose: **250-500 mL** (or 2-5 mL/kg) IV bolus\n• Onset: 10-20 minutes\n• Duration: 60+ minutes (more sustained than mannitol)\n• May be preferred if hypotensive\n• Less rebound edema\n\n**Which to Choose?**\n\n| Prefer Mannitol | Prefer HTS |\n|-----------------|------------|\n| Euvolemic patient | Hypotensive |\n| No hypernatremia | Need sustained effect |\n| Renal function OK | Renal concerns |',
+    body: '**Choose ONE — Both Are Effective:**\n\n**[Mannitol 20%](#/drug/mannitol/herniation)**\n• Dose: 0.25 to 1 g/kg IV over 15-20 min (BTF 4th edition) [6]\n• Onset: 15-30 minutes\n• Duration: ~90 minutes\n• ⚠️ Diuretic effect — can drop BP\n\n**[Hypertonic Saline 3%](#/drug/hypertonic-saline/herniation)**\n• Dose: 2 to 5 mL/kg IV, often 150 to 250 mL, over 10 to 20 min [11]\n• Onset: 10-20 minutes\n• Duration: 60+ minutes (more sustained than mannitol)\n• May be preferred if hypotensive\n• Less rebound edema\n\n**Which to Choose?**\n\n| Prefer Mannitol | Prefer HTS |\n|-----------------|------------|\n| Euvolemic patient | Hypotensive |\n| No hypernatremia | Need sustained effect |\n| Renal function OK | Renal concerns |\n\n**In TBI, hypertonic saline is suggested over mannitol** for initial management of raised ICP (Cook 2020, conditional recommendation) [3].\n\n**Monitoring limits (Cook 2020) [3]:**\n• No recommended cutoff for the osmolar gap\n• Clinicians commonly use a serum osmolality of 320 mOsm/kg or an osmolar gap of 20 to 55 to estimate kidney-injury risk with mannitol\n• An upper serum sodium of 155 to 160 mEq/L may be reasonable with hypertonic saline\n• These are commonly used values, not guideline cutoffs',
     options: [
-      { label: 'Give Mannitol', description: '20% Mannitol 1 g/kg IV', next: 'hern-mannitol' },
-      { label: 'Give Hypertonic Saline', description: '3% HTS 250-500 mL IV', next: 'hern-hts' },
+      { label: 'Give Mannitol', description: '20% Mannitol 0.25 to 1 g/kg IV', next: 'hern-mannitol' },
+      { label: 'Give Hypertonic Saline', description: '3% HTS 2 to 5 mL/kg IV (often 150 to 250 mL)', next: 'hern-hts' },
       { label: 'Already given — next steps', description: 'Positioning, hyperventilation, surgery', next: 'hern-positioning' },
     ],
-    citation: [3, 4],
+    citation: [3, 4, 6, 11],
     calculatorLinks: [
       { id: 'hern-mannitol-dose', label: 'Mannitol Dose' },
       { id: 'hern-hts-dose', label: 'HTS Dose' },
     ],
-    summary: 'Mannitol 1g/kg or 3% HTS 250mL — HTS preferred if hypotensive',
+    summary: 'Mannitol 0.25-1 g/kg or 3% HTS 2-5 mL/kg (often 150-250 mL) — HTS suggested over mannitol in TBI and preferred if hypotensive',
   },
 
   {
@@ -177,22 +177,22 @@ export const BRAIN_HERNIATION_NODES: DecisionNode[] = [
     type: 'result',
     module: 4,
     title: 'Mannitol 20% Administration',
-    body: '**Dosing:**\n• **1 g/kg IV** over 15-20 minutes\n• Example: 70 kg patient → 350 mL of 20% mannitol\n• Can repeat 0.25-0.5 g/kg q6h as needed\n\n**Monitoring:**\n• Serum osmolarity (hold if >320 mOsm/L)\n• Urine output (expect diuresis)\n• Blood pressure (may drop)\n• Renal function\n\n**Onset:** 15-30 minutes\n**Peak effect:** 20-60 minutes\n**Duration:** ~90 minutes (variable)\n\n**Cautions:**\n• Avoid in hypovolemia — can worsen hypotension\n• Slower infusion (20 min) = less rebound edema\n• Nephrotoxic at high cumulative doses\n• May worsen rebound edema in traumatic BBB disruption\n\n**Reassess in 15-30 minutes:**\n• Pupil response\n• Motor exam\n• Vital signs\n\n[Drug details](#/drug/mannitol/herniation)',
-    recommendation: 'Mannitol 20% 1 g/kg IV over 15-20 min. Monitor osmolarity, BP, urine output. Reassess pupils/motor in 15-30 min. May repeat 0.25-0.5 g/kg q6h.',
-    citation: [3, 4],
+    body: '**Dosing:**\n• 0.25 to 1 g/kg IV over 15-20 minutes (1 g/kg is the top of the BTF range) [6]\n• Example: 70 kg patient at 1 g/kg → 350 mL of 20% mannitol\n• Can repeat 0.25-0.5 g/kg q6h as needed\n\n**Monitoring:**\n• Serum osmolality and osmolar gap — no recommended cutoff for the gap; clinicians commonly use 320 mOsm/kg or a gap of 20 to 55 [3]\n• Urine output (expect diuresis)\n• Blood pressure (may drop)\n• Renal function\n\n**Onset:** 15-30 minutes\n**Peak effect:** 20-60 minutes\n**Duration:** ~90 minutes (variable)\n\n**Cautions:**\n• Avoid in hypovolemia — can worsen hypotension\n• Hypertonic saline is suggested over mannitol in TBI [3]\n• Slower infusion (20 min) = less rebound edema\n• Nephrotoxic at high cumulative doses\n• May worsen rebound edema in traumatic BBB disruption\n\n**Reassess in 15-30 minutes:**\n• Pupil response\n• Motor exam\n• Vital signs\n\n[Drug details](#/drug/mannitol/herniation)',
+    recommendation: 'Mannitol 20% 0.25 to 1 g/kg IV over 15-20 min. Monitor osmolality/osmolar gap, BP, urine output. Reassess pupils/motor in 15-30 min. May repeat 0.25-0.5 g/kg q6h.',
+    citation: [3, 4, 6],
     treatment: {
       firstLine: {
         drug: 'Mannitol 20%',
-        dose: '1 g/kg (5 mL/kg)',
+        dose: '0.25 to 1 g/kg (1.25 to 5 mL/kg of 20%)',
         route: 'IV',
         frequency: 'Over 15-20 minutes',
         duration: 'Single dose; may repeat q6h',
-        notes: 'Max osmolarity 320. Expect diuresis. Hold if hypotensive.',
+        notes: 'No recommended osmolar gap cutoff (Cook 2020); osmolality 320 or gap 20-55 commonly used. Expect diuresis. Hold if hypotensive.',
       },
-      monitoring: 'Osmolarity q6h, urine output, BP, pupils/motor exam q15-30min. Hold if serum osm >320 mOsm/L.',
+      monitoring: 'Osmolality and osmolar gap, urine output, BP, pupils/motor exam q15-30min. No hard cutoff: osmolality 320 or gap 20-55 are commonly used values.',
     },
     next: 'hern-positioning',
-    summary: 'Mannitol 1g/kg IV 15-20min — hold if serum osm >320 or hypotensive',
+    summary: 'Mannitol 0.25-1 g/kg IV 15-20min — no hard osm/gap cutoff (320 or gap 20-55 commonly used); hold if hypotensive',
   },
 
   {
@@ -200,13 +200,13 @@ export const BRAIN_HERNIATION_NODES: DecisionNode[] = [
     type: 'result',
     module: 4,
     title: 'Hypertonic Saline 3% Administration',
-    body: '**Dosing Options:**\n• **3% NaCl: 250-500 mL** IV bolus (or 2-5 mL/kg)\n• **23.4% NaCl: 30 mL** via central line (more concentrated)\n\n**Monitoring:**\n• Serum sodium (goal 145-155 mEq/L for ICP control)\n• Central line for concentrations >3% (peripheral OK for 3%)\n• Avoid rapid correction if chronic hyponatremia\n\n**Onset:** 10-20 minutes\n**Duration:** 60+ minutes (more sustained than mannitol)\n\n**Advantages Over Mannitol:**\n• No diuretic effect — better for hypotensive patients\n• More sustained ICP reduction\n• Less rebound edema\n• Can repeat without cumulative toxicity\n\n**Cautions:**\n• Monitor for central pontine myelinolysis (rare, chronic hyponatremia)\n• May cause hyperchloremic acidosis with repeated doses\n\n**Reassess in 15-30 minutes:**\n• Pupil response\n• Motor exam\n• Vital signs\n\n[Drug details](#/drug/hypertonic-saline/herniation)',
-    recommendation: 'Hypertonic saline 3% 250-500 mL IV bolus. Target Na 145-155 for ICP control. Reassess pupils/motor in 15-30 min. May repeat.',
-    citation: [3, 4],
+    body: '**Dosing Options:**\n• 3% NaCl: 2-5 mL/kg IV bolus, often 150-250 mL, over 10-20 min [11]\n• **23.4% NaCl: 30 mL** via central line (more concentrated)\n\n**Monitoring:**\n• Serum sodium (goal 145-155 mEq/L for ICP control)\n• Central line for concentrations >3% (peripheral OK for 3%)\n• Avoid rapid correction if chronic hyponatremia\n\n**Onset:** 10-20 minutes\n**Duration:** 60+ minutes (more sustained than mannitol)\n\n**Advantages Over Mannitol:**\n• No diuretic effect — better for hypotensive patients\n• More sustained ICP reduction\n• Less rebound edema\n• Can repeat without cumulative toxicity\n\n**Cautions:**\n• Monitor for central pontine myelinolysis (rare, chronic hyponatremia)\n• May cause hyperchloremic acidosis with repeated doses\n\n**Reassess in 15-30 minutes:**\n• Pupil response\n• Motor exam\n• Vital signs\n\n[Drug details](#/drug/hypertonic-saline/herniation)',
+    recommendation: 'Hypertonic saline 3% 2-5 mL/kg IV (often 150-250 mL) over 10-20 min. Target Na 145-155 for ICP control. Reassess pupils/motor in 15-30 min. May repeat.',
+    citation: [3, 4, 11],
     treatment: {
       firstLine: {
         drug: 'Hypertonic Saline 3%',
-        dose: '250-500 mL (or 2-5 mL/kg)',
+        dose: '2-5 mL/kg (often 150-250 mL)',
         route: 'IV',
         frequency: 'Bolus over 10-20 min',
         duration: 'Single dose; may repeat',
@@ -215,7 +215,7 @@ export const BRAIN_HERNIATION_NODES: DecisionNode[] = [
       monitoring: 'Serum Na q2-4h (target 145-155), pupils/motor exam q15-30min. Watch for hyperchloremic acidosis with repeated doses.',
     },
     next: 'hern-positioning',
-    summary: '3% HTS 250-500mL bolus — target Na 145-155 for ICP control',
+    summary: '3% HTS 2-5 mL/kg (often 150-250 mL) over 10-20 min — target Na 145-155 for ICP control',
   },
 
   {
@@ -234,10 +234,10 @@ export const BRAIN_HERNIATION_NODES: DecisionNode[] = [
     type: 'info',
     module: 4,
     title: '⚠️ Hyperventilation — Use With Caution',
-    body: '**TEMPORIZING MEASURE ONLY**\n\n**When to Use:**\n• Acute herniation with clinical signs\n• Bridge to surgery or osmolar therapy\n• Impending herniation despite other interventions\n\n**Target:**\n• **PaCO2 32-35 mmHg** (mild hypocapnia)\n• Do NOT go below 25 mmHg\n\n**Duration:**\n• **Maximum 2 hours**\n• Shorter is better\n\n**Why It\'s Dangerous Long-Term:**\n• Causes cerebral vasoconstriction\n• Reduces cerebral blood flow\n• Leads to cerebral **ischemia** if prolonged\n• Effect wanes as brain adapts (rebound ICP elevation)\n\n**When NOT to Use:**\n• Prophylactically\n• First 24 hours post-injury (unless herniation)\n• As primary/sustained therapy\n\n**Key Point:**\n• Hyperventilation is a **BRIDGE** — not a destination\n• Must be weaned once definitive therapy initiated [3][7][8]',
-    citation: [3, 7, 8],
+    body: '**TEMPORIZING MEASURE ONLY**\n\n**When to Use:**\n• Acute herniation with clinical signs\n• Bridge to surgery or osmolar therapy\n• Impending herniation despite other interventions\n\n**BTF 4th edition [6]:**\n• Recommended only as a temporizing measure for raised ICP\n• Avoid prolonged prophylactic hyperventilation to PaCO2 25 mmHg or below\n• Avoid it in the first 24 hours after injury except as a brief bridge for active herniation; wean once osmotherapy or surgery takes effect [6]\n• If used, monitor oxygen delivery (SjO2 or BtpO2)\n\n**Why It\'s Dangerous Long-Term:**\n• Causes cerebral vasoconstriction\n• Reduces cerebral blood flow\n• Leads to cerebral **ischemia** if prolonged\n• Effect wanes as brain adapts (rebound ICP elevation)\n\n**When NOT to Use:**\n• Prophylactically\n• First 24 hours post-injury (unless herniation)\n• As primary/sustained therapy\n\n**Key Point:**\n• Hyperventilation is a **BRIDGE** — not a destination\n• Must be weaned once definitive therapy initiated [3][7][8]',
+    citation: [3, 6, 7, 8],
     next: 'hern-bp-targets',
-    summary: 'PaCO2 32-35 BRIDGE ONLY max 2hrs — prolonged causes ischemia',
+    summary: 'Temporizing BRIDGE ONLY — avoid prolonged prophylactic hyperventilation to PaCO2 25 or below; avoid in first 24 h except as brief herniation bridge',
     safetyLevel: 'warning',
   },
 
@@ -329,4 +329,5 @@ export const BRAIN_HERNIATION_CITATIONS: Citation[] = [
   { num: 8, text: 'Coles JP, et al. Hyperventilation therapy for control of posttraumatic intracranial hypertension. Crit Care Med. 2007;35(1):S589-S596.' },
   { num: 9, text: 'Donnelly J, et al. Cerebral perfusion pressure targets after traumatic brain injury: a reappraisal. Crit Care. 2025;29(1):82.' },
   { num: 10, text: 'Bor-Seng-Shu E, et al. Decompressive craniectomy in severe traumatic brain injury. J Clin Med. 2022;11(1):22.' },
+  { num: 11, text: 'myMedKitt drug cards: Hypertonic Saline (3% and 23.4% dosing). Dose copied from the app\'s drug card (also used in the Head Trauma consult); the card cites Cook 2020, which itself gives no dose.' },
 ];

@@ -45,10 +45,10 @@ export const RHF_NODES: DecisionNode[] = [
     type: 'info',
     module: 1,
     title: 'Unstable RHF — Initial Resuscitation',
-    body: '**Simultaneous priorities (90 seconds):**\n\n1. **Bedside POCUS** — RV/LV ratio, D-sign, McConnell, TAPSE, IVC, aorta, lung sliding\n2. **Norepinephrine** start 0.1 mcg/kg/min — TARGET MAP ≥65 (preserves RV coronary perfusion)\n3. **NO large-volume bolus** — give 250 mL crystalloid only if IVC <2 cm AND collapsing\n4. **12-lead ECG + V4R** — look for inferior STEMI (RV MI mimics PE)\n5. **Activate PERT / cards / pulm consults early** — RHF needs a team, not a hero\n6. **Plan disposition:** these patients need ICU, often advanced therapies (CDT, ECMO)\n\nIf already arrested or peri-arrest from suspected massive PE → **systemic alteplase 50 mg IV push** while compressions continue. [3][4][5]',
-    recommendation: '**Norepi first (NOT phenyl), POCUS in 90 sec, NO big bolus, V4R always, alteplase 50 mg push if peri-arrest PE.**',
+    body: '**Simultaneous priorities (90 seconds):**\n\n1. **Bedside POCUS** — RV/LV ratio, D-sign, McConnell, TAPSE, IVC, aorta, lung sliding\n2. **Norepinephrine** start 0.1 mcg/kg/min — TARGET MAP ≥65 (preserves RV coronary perfusion)\n3. **NO large-volume bolus** — give 250 mL crystalloid only if IVC <2 cm AND collapsing. **Known PAH or prostacyclin-pump patients: avoid fluid boluses** — a bolus can worsen heart failure; use vasopressors and inotropes instead [21][23][25]\n4. **12-lead ECG + V4R** — look for inferior STEMI (RV MI mimics PE)\n5. **Activate PERT / cards / pulm consults early** — RHF needs a team, not a hero\n6. **Plan disposition:** these patients need ICU, often advanced therapies (CDT, ECMO)\n\nIf already arrested or peri-arrest from suspected massive PE → **systemic alteplase 50 mg IV push** while compressions continue. [3][4][5]',
+    recommendation: '**Norepi first (NOT phenyl), POCUS in 90 sec, NO big bolus (avoid boluses in known PAH or prostacyclin-pump patients), V4R always, alteplase 50 mg push if peri-arrest PE.**',
     confidence: 'definitive',
-    citation: [3, 4, 5],
+    citation: [3, 4, 5, 21, 23, 25],
     summary: 'Unstable RHF: norepi + POCUS + V4R + restrained fluids + early PERT/ICU. Peri-arrest PE = 50 mg alteplase push.',
     safetyLevel: 'critical',
     options: [
@@ -184,11 +184,11 @@ export const RHF_NODES: DecisionNode[] = [
     type: 'result',
     module: 3,
     title: 'Acute-on-Chronic PAH Crisis',
-    body: '**Highest-mortality phenotype** — these patients live on the edge of RV failure. Triggers: missed home meds, infection, surgery, dehydration, arrhythmia, anemia.\n\n**STRONG WARN:**\n• ❌ **DO NOT abruptly stop home prostacyclin (epoprostenol/Flolan, treprostinil)** — rebound PH crisis can be fatal within hours\n• ❌ DO NOT give large fluid bolus (>500 mL) — RV dilation worsens ischemia\n• ❌ DO NOT intubate without preparation — induction-related arrest is the leading cause of death\n• ❌ DO NOT use phenylephrine alone — pure α-1 increases pulmonary vascular resistance\n\n**DO:**\n• ✅ **Continue / restart home prostacyclin** — call patient\'s PH center for dose\n• ✅ **Inhaled pulmonary vasodilators** ([overlay reference](#/info/rhf-inhaled-vasodilators)):\n   - Inhaled NO 20-40 ppm via face mask or HFNC\n   - Inhaled epoprostenol 50 ng/kg/min via neb (more available than iNO)\n   - Inhaled milrinone 5 mg via neb (off-label, evidence growing)\n• ✅ **Norepinephrine first** for MAP support — preserves RV coronary perfusion without raising PVR much\n• ✅ **Add vasopressin 0.03 U/min** — pulmonary-sparing (V1 receptors don\'t constrict pulm vasculature)\n• ✅ **Dobutamine or milrinone** if low CO\n• ✅ Treat the trigger (abx for infection, transfuse if anemic, cardiovert if arrhythmia)\n• ✅ **Call PH center early** — these patients often need transfer to specialty ICU [15][16]',
-    recommendation: '**PAH crisis: never stop home prostacyclin, no big bolus, iNO/inhaled epo, norepi+vaso, dobutamine. Call PH center.**',
+    body: '**Highest-mortality phenotype** — these patients live on the edge of RV failure. Triggers: missed home meds, infection, surgery, dehydration, arrhythmia, anemia.\n\n**STRONG WARN:**\n• ❌ **DO NOT abruptly stop home prostacyclin (epoprostenol/Flolan, treprostinil)** — even brief interruptions cause rapid deterioration within minutes and can be fatal (epoprostenol half-life is no more than 6 minutes) [24]\n• ❌ DO NOT give fluid boluses to a patient on a prostacyclin pump — a bolus can worsen heart failure [23]\n• ❌ DO NOT intubate without preparation — induction-related arrest is the leading cause of death\n• ❌ DO NOT use phenylephrine alone — pure α-1 increases pulmonary vascular resistance\n\n**DO:**\n• ✅ **Continue / restart home prostacyclin** — call patient\'s PH center for dose\n• ✅ **Inhaled pulmonary vasodilators** ([overlay reference](#/info/rhf-inhaled-vasodilators)):\n   - Inhaled NO 20-40 ppm via face mask or HFNC\n   - Inhaled epoprostenol 50 ng/kg/min via neb (more available than iNO)\n   - Inhaled milrinone 5 mg via neb (off-label, evidence growing)\n• ✅ **Norepinephrine first** for MAP support — preserves RV coronary perfusion without raising PVR much\n• ✅ **Add vasopressin 0.03 U/min** — pulmonary-sparing (V1 receptors don\'t constrict pulm vasculature)\n• ✅ **Dobutamine or milrinone** if low CO\n• ✅ Treat the trigger (abx for infection, transfuse if anemic, cardiovert if arrhythmia)\n• ✅ **Call PH center early** — these patients often need transfer to specialty ICU [15][16]',
+    recommendation: '**PAH crisis: never stop home prostacyclin, no fluid boluses for pump patients, iNO/inhaled epo, norepi+vaso, dobutamine. Call PH center.**',
     confidence: 'definitive',
-    citation: [15, 16],
-    summary: 'PAH crisis: keep home meds, iNO/epo, norepi+vaso, dobutamine, NO bolus, NO phenyl, call PH ctr.',
+    citation: [15, 16, 23, 24],
+    summary: 'PAH crisis: keep home meds, iNO/epo, norepi+vaso, dobutamine, NO fluid boluses for pump patients, NO phenyl, call PH ctr.',
     safetyLevel: 'critical',
   },
   {
@@ -234,10 +234,10 @@ export const RHF_NODES: DecisionNode[] = [
     type: 'info',
     module: 4,
     title: 'Fluid Strategy in RHF — POCUS-Guided',
-    body: '**The biggest mistake in RHF is reflexive fluid loading.** A dilated RV pushes the septum into the LV, drops LV filling, raises wall stress, and worsens RV ischemia.\n\n**Decision rule:**\n• IVC small/collapsing + small RV → 250-500 mL bolus, reassess\n• IVC plethoric OR RV already dilated → **NO fluid**, go straight to vasopressors/inotropes\n• Each bolus reassessed at the bedside — no "give 30 mL/kg" reflex\n\n**Exception:** RV MI is preload-dependent and **does** benefit from volume early — but still POCUS-guided.\n\n**Diuresis** if patient is volume-overloaded (peripheral edema + plethoric IVC + RV dilated): furosemide 40 mg IV or higher per home dose, ultrafiltration if refractory.',
+    body: '**The biggest mistake in RHF is reflexive fluid loading.** A dilated RV pushes the septum into the LV, drops LV filling, raises wall stress, and worsens RV ischemia.\n\n**Decision rule:**\n• IVC small/collapsing + small RV → 250-500 mL bolus, reassess\n• IVC plethoric OR RV already dilated → **NO fluid**, go straight to vasopressors/inotropes\n• Known PAH or prostacyclin pump → avoid boluses regardless of IVC; vasopressors and inotropes instead [21][23][25]\n• Each bolus reassessed at the bedside — no "give 30 mL/kg" reflex\n\n**Exception:** RV MI is preload-dependent and **does** benefit from volume early — but still POCUS-guided.\n\n**Diuresis** if patient is volume-overloaded (peripheral edema + plethoric IVC + RV dilated): furosemide 40 mg IV or higher per home dose, ultrafiltration if refractory.',
     recommendation: '**RHF fluid: POCUS first, 250-500 mL aliquots only if IVC small. Plethoric IVC = stop, escalate. RV MI is the exception — volume-dependent.**',
     confidence: 'definitive',
-    citation: [1, 2],
+    citation: [1, 2, 21, 23, 25],
     summary: 'RHF fluid = POCUS-guided 250-500 mL aliquots. Plethoric IVC = stop. RV MI = exception, give volume.',
     options: [
       { label: 'Continue to pressor/inotrope ladder', next: 'rhf-pressor-ladder' },
@@ -337,6 +337,9 @@ export const RHF_CITATIONS: Citation[] = [
     { num: 20, text: 'Russ MA, Prondzinsky R, Carter JM, et al. Right ventricular function in myocardial infarction complicated by cardiogenic shock. Crit Care Med. 2009;37(12):3017-3023.' },
     { num: 21, text: 'Wilcox SR, Kabrhel C, Channick RN. Pulmonary Hypertension and Right Ventricular Failure in Emergency Medicine. Ann Emerg Med. 2015;66(6):619-628.' },
     { num: 22, text: 'Rivera-Lebron B, McDaniel M, Ahrar K, et al. Diagnosis, Treatment and Follow Up of Acute Pulmonary Embolism: Consensus Practice from the PERT Consortium. Clin Appl Thromb Hemost. 2019;25:1076029619853037.' },
+    { num: 23, text: 'Pulmonary Hypertension Association. Information for EMS and Emergency Department Professionals (PH emergency checklist for patients on Flolan, Veletri or Remodulin). PHA Empowered Patient toolkit, modified 2023-09-20. Text extracted from the PDF. Grey literature, no PMID.' },
+    { num: 24, text: 'VELETRI (epoprostenol) prescribing information, Actelion/Janssen. DailyMed setid df502787-46ec-4dd1-a2c0-be90f6d95a5d, label version Nov 30, 2022. Sections 5.3 and 12.3 read in full: avoid abrupt withdrawal including interruptions in drug delivery; half-life no greater than 6 minutes.' },
+    { num: 25, text: 'Arrigo M, Price S, Harjola VP, et al. Diagnosis and treatment of right ventricular failure secondary to acutely increased right ventricular afterload (acute cor pulmonale): a clinical consensus statement of the Association for Acute CardioVascular Care of the ESC. Eur Heart J Acute Cardiovasc Care. 2024;13(3):304-312. PMID 38135288. PMC10927027. Fluid administration may be harmful and should be considered with the utmost caution.' },
 ];
 
 export const RHF_NODE_COUNT = RHF_NODES.length;

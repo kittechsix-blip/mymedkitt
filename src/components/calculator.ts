@@ -22200,7 +22200,7 @@ const RV_RISK_ASSESSMENT_CALCULATOR: CalculatorDefinition = {
       return {
         value: score.toString(),
         label: 'EXTREME RISK — RV dysfunction highly likely',
-        description: `**Score: ${score}**\n\n🚨 **EXTREME peri-intubation risk**\n\n**Before intubating:**\n• Perform POCUS (RV:LV ratio, TAPSE, D-sign)\n• Pre-optimize hemodynamics (SBP >120)\n• Have push-dose pressors at bedside\n• Consider awake intubation\n• Have inhaled pulmonary vasodilator ready\n\n**Strongly consider BiPAP** if able to avoid intubation.`,
+        description: `**Score: ${score}**\n\n🚨 **EXTREME peri-intubation risk**\n\n**Before intubating:**\n• Perform POCUS (RV:LV ratio, TAPSE, D-sign)\n• Pre-optimize hemodynamics (SBP >120)\n• Have a vasopressor infusion running; push-dose pressors at bedside as a rescue\n• Consider awake intubation\n• Have inhaled pulmonary vasodilator ready\n\n**Strongly consider BiPAP** if able to avoid intubation.`,
         colorVar: '--color-danger',
       };
     }
@@ -22302,7 +22302,7 @@ const RV_ECHO_INTERPRETER_CALCULATOR: CalculatorDefinition = {
       return {
         value: 'SEVERE',
         label: 'SEVERE RV dysfunction — EXTREME intubation risk',
-        description: `**SEVERE RV Dysfunction**\n\n🚨 **EXTREME peri-intubation risk**\n\n**Findings:**\n${rvLv === 3 ? '• RV > LV (severe dilation)\n' : ''}${tapse === 3 ? '• TAPSE <10mm (severe dysfunction)\n' : ''}${dSign > 0 ? '• D-sign present\n' : ''}${mcconnell > 0 ? "• McConnell's sign (suggests PE)\n" : ''}\n**Chronicity:** ${chronicity}\n\n**Pre-intubation:**\n• Target SBP >120, MAP ~80\n• Push-dose epi + vasopressin at bedside\n• Consider awake intubation\n• Have inhaled pulmonary vasodilator ready`,
+        description: `**SEVERE RV Dysfunction**\n\n🚨 **EXTREME peri-intubation risk**\n\n**Findings:**\n${rvLv === 3 ? '• RV > LV (severe dilation)\n' : ''}${tapse === 3 ? '• TAPSE <10mm (severe dysfunction)\n' : ''}${dSign > 0 ? '• D-sign present\n' : ''}${mcconnell > 0 ? "• McConnell's sign (suggests PE)\n" : ''}\n**Chronicity:** ${chronicity}\n\n**Pre-intubation:**\n• Target SBP >120, MAP ~80\n• Vasopressor infusion running before induction; push-dose epi + vasopressin at bedside as a rescue\n• Consider awake intubation\n• Have inhaled pulmonary vasodilator ready`,
         colorVar: '--color-danger',
       };
     }
@@ -22311,7 +22311,7 @@ const RV_ECHO_INTERPRETER_CALCULATOR: CalculatorDefinition = {
       return {
         value: 'MODERATE',
         label: 'Moderate RV dysfunction — elevated risk',
-        description: `**Moderate RV Dysfunction**\n\n⚠️ **Elevated peri-intubation risk**\n\n**Findings:**\n${rvLv === 1 ? '• RV dilated (approaching LV size)\n' : ''}${tapse === 1 ? '• TAPSE 10-17mm\n' : ''}${dSign > 0 ? '• D-sign present\n' : ''}${mcconnell > 0 ? "• McConnell's sign\n" : ''}\n**Chronicity:** ${chronicity}\n\n**Pre-intubation:**\n• Vasopressors running or push-dose at bedside\n• BiPAP preoxygenation\n• Optimize before induction`,
+        description: `**Moderate RV Dysfunction**\n\n⚠️ **Elevated peri-intubation risk**\n\n**Findings:**\n${rvLv === 1 ? '• RV dilated (approaching LV size)\n' : ''}${tapse === 1 ? '• TAPSE 10-17mm\n' : ''}${dSign > 0 ? '• D-sign present\n' : ''}${mcconnell > 0 ? "• McConnell's sign\n" : ''}\n**Chronicity:** ${chronicity}\n\n**Pre-intubation:**\n• Vasopressor infusion running before induction; push-dose at bedside as a rescue\n• BiPAP preoxygenation\n• Optimize before induction`,
         colorVar: '--color-warning',
       };
     }
@@ -22435,6 +22435,7 @@ const RV_HEMODYNAMIC_CALCULATOR: CalculatorDefinition = {
   thresholdNote: 'Target: SBP 120-130 (expect 20-30% drop), MAP ~80. SBP must exceed PA systolic pressure for RV perfusion.',
   citations: [
     'EMCrit IBCC. Right Ventricular Failure. 2025.',
+    'Lentz S, Grossman A, Koyfman A, Long B. High-risk airway management in the emergency department. Part I: diseases and approaches. J Emerg Med. 2020;59(1):84-95. PMID 32563613. PMC7214321. First 100k of 143k characters read. States that bolus or push-dose vasopressors risk dosing errors and lack a proven benefit over vasopressor infusions.',
   ],
   computeResult: (values: Record<string, number>) => {
     const sbp = values['current-sbp'] || 0;
@@ -22446,7 +22447,7 @@ const RV_HEMODYNAMIC_CALCULATOR: CalculatorDefinition = {
       return {
         value: 'NOT READY',
         label: 'OPTIMIZE FIRST — hypotension present',
-        description: targets + '**⚠️ DO NOT INTUBATE until SBP optimized**\n\n**Immediate actions:**\n1. Push-dose epi (10-20 mcg) + vasopressin (1-2 units)\n2. Start norepinephrine infusion\n3. Target SBP ≥120 mmHg before induction\n\n**Why:** Induction will drop BP 20-30%. Starting hypotensive → arrest.',
+        description: targets + '**⚠️ DO NOT INTUBATE until SBP optimized**\n\n**Immediate actions:**\n1. Start norepinephrine infusion\n2. Push-dose epi (10-20 mcg) or vasopressin (1-2 units) only as a rescue while the infusion is started (Lentz 2020)\n3. Target SBP ≥120 mmHg before induction\n\n**Why:** Induction will drop BP 20-30%. Starting hypotensive → arrest.',
         colorVar: '--color-danger',
       };
     }
@@ -22455,7 +22456,7 @@ const RV_HEMODYNAMIC_CALCULATOR: CalculatorDefinition = {
       return {
         value: 'MARGINAL',
         label: 'Marginally acceptable — have pressors ready',
-        description: targets + '**Marginal hemodynamics**\n\n**Before induction:**\n• Push-dose epi (10-20 mcg) + vasopressin (1-2 units) at bedside\n• Consider pre-treating with push-dose just before induction\n• Have norepinephrine infusion primed\n\nExpect 20-30% drop in BP with induction.',
+        description: targets + '**Marginal hemodynamics**\n\n**Before induction:**\n• Have norepinephrine infusion running\n• Push-dose epi (10-20 mcg) or vasopressin (1-2 units) at bedside as a rescue for peri-induction hypotension (Lentz 2020)\n\nExpect 20-30% drop in BP with induction.',
         colorVar: '--color-warning',
       };
     }
@@ -22463,7 +22464,7 @@ const RV_HEMODYNAMIC_CALCULATOR: CalculatorDefinition = {
     return {
       value: 'ACCEPTABLE',
       label: 'Hemodynamics acceptable for intubation',
-      description: targets + '**Hemodynamics acceptable**\n\n**Still prepare:**\n• Push-dose pressors at bedside\n• Vasopressor infusion primed\n• Monitor closely during and after induction\n\nEven with good starting hemodynamics, be prepared for decline.',
+      description: targets + '**Hemodynamics acceptable**\n\n**Still prepare:**\n• Vasopressor infusion primed\n• Push-dose pressors at bedside as a rescue\n• Monitor closely during and after induction\n\nEven with good starting hemodynamics, be prepared for decline.',
       colorVar: '--color-primary',
     };
   },
@@ -22488,10 +22489,11 @@ const RV_PUSH_DOSE_CALCULATOR: CalculatorDefinition = {
     },
   ],
   results: [],
-  thresholdNote: 'For RV failure: Give push-dose epi (10-20 mcg) + vasopressin (1-2 units) just PRIOR to induction.',
+  thresholdNote: 'For RV failure: have a vasopressor infusion running before induction; push-dose epi (10-20 mcg) or vasopressin (1-2 units) is a rescue for peri-induction hypotension (Lentz 2020).',
   citations: [
     'Weingart S. Push-Dose Pressors. EMCrit. 2023.',
     'EMCrit IBCC. Right Ventricular Failure. 2025.',
+    'Lentz S, Grossman A, Koyfman A, Long B. High-risk airway management in the emergency department. Part I: diseases and approaches. J Emerg Med. 2020;59(1):84-95. PMID 32563613. PMC7214321. First 100k of 143k characters read. States that bolus or push-dose vasopressors risk dosing errors and lack a proven benefit over vasopressor infusions.',
   ],
   computeResult: (values: Record<string, number>) => {
     const agent = values['agent'] || 0;
@@ -22500,7 +22502,7 @@ const RV_PUSH_DOSE_CALCULATOR: CalculatorDefinition = {
 
     const vasoPrep = '**PUSH-DOSE VASOPRESSIN:**\n\n**Dosing:**\n• 1-2 units IV push\n• Onset <1 minute\n• Longer duration than epinephrine\n\n**Note:** Vasopressin does not require dilution.\n\n';
 
-    const strategy = '**PRE-MEDICATION STRATEGY:**\n\nEven if patient is NOT yet hypotensive:\n\n✅ Give push-dose epi (10-20 mcg) + vasopressin (1-2 units) **just prior to induction**\n\nThis pre-emptively supports BP through the critical induction period.';
+    const strategy = '**RESCUE STRATEGY:**\n\nFor RV failure: have a vasopressor infusion running before induction; push-dose epi (10-20 mcg) or vasopressin (1-2 units) is a rescue for peri-induction hypotension (Lentz 2020).';
 
     if (agent === 1) {
       return {
@@ -23966,7 +23968,7 @@ const HERN_MANNITOL_CALCULATOR: CalculatorDefinition = {
   description: 'Calculate mannitol 20% dose for ICP reduction.',
   results: [],
   thresholdNote: '',
-  citations: ['Cook AM, et al. Guidelines for the Acute Treatment of Cerebral Edema in Neurocritical Care Patients. Neurocrit Care. 2020;32(3):647-666.'],
+  citations: ['Cook AM, et al. Guidelines for the Acute Treatment of Cerebral Edema in Neurocritical Care Patients. Neurocrit Care. 2020;32(3):647-666.', 'Carney N, et al. Guidelines for the Management of Severe Traumatic Brain Injury, Fourth Edition. Neurosurgery. 2017;80(1):6-15.'],
   fields: [
     {
       name: 'weight',
@@ -24005,7 +24007,7 @@ const HERN_MANNITOL_CALCULATOR: CalculatorDefinition = {
     return {
       value: `${totalGrams}g`,
       label: `Mannitol 20%: ${totalGrams}g (${volumeML} mL)`,
-      description: `**Mannitol 20% Dosing**\n\n• **Dose:** ${dosePerKg} g/kg × ${weight} kg = **${totalGrams} g**\n• **Volume:** ${volumeML} mL of 20% mannitol\n• **Rate:** Over 15-20 minutes\n\n**Monitoring:**\n• Serum osmolarity (hold if >320)\n• Urine output (expect diuresis)\n• Blood pressure\n• Repeat q6h PRN (0.25-0.5 g/kg)\n\n**Onset:** 15-30 min | **Duration:** ~90 min`,
+      description: `**Mannitol 20% Dosing**\n\n• **Dose:** ${dosePerKg} g/kg × ${weight} kg = **${totalGrams} g**\n• **Volume:** ${volumeML} mL of 20% mannitol\n• **Rate:** Over 15-20 minutes\n\n**Monitoring:**\n• Serum osmolality and osmolar gap (no hard cutoff; 320 mOsm/kg or gap 20-55 commonly used, Cook 2020)\n• Urine output (expect diuresis)\n• Blood pressure\n• Repeat q6h PRN (0.25-0.5 g/kg)\n\n**Onset:** 15-30 min | **Duration:** ~90 min`,
       colorVar: '--color-primary',
     };
   },
