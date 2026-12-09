@@ -1,0 +1,44 @@
+{
+  "olecranon-bursitis.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Bursitis_Elbow_WC.JPG",
+    "license_tag": "PD-self",
+    "license_evidence_url": "https://commons.wikimedia.org/wiki/File:Bursitis_Elbow_WC.JPG",
+    "author": "NJC123 (English Wikipedia user)",
+    "description": "Olecranon bursitis, lateral view with the elbow flexed",
+    "notes": "Commons extmetadata License=pd, LicenseShortName 'Public domain', checked 2026-12-08 via Commons API. Original 1600x1200, not resized. Credit shown anyway.",
+    "retrieval_timestamp": "2026-12-08T22:00:00Z",
+    "andy_approval_commit": "Andy requested the Bursitis consult 2026-12-08; image rule 2026-12-08-mymedkitt-image-rule-ai-own-work",
+    "sha256": "e8a0c8453d032ce61c932c276a5ff334ac8a2e5d25cc31bb9f07fae19859e5cc"
+  },
+  "prepatellar-chronic.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Left_knee_prepatellar_bursitis.jpg",
+    "license_tag": "CC0",
+    "license_evidence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "CheckDO (Wikimedia Commons user)",
+    "description": "Prepatellar bursitis of the left knee in a retired concrete finisher",
+    "notes": "Commons extmetadata LicenseShortName CC0, checked 2026-12-08. Resized from 3024x4032 to 900x1200.",
+    "retrieval_timestamp": "2026-12-08T22:00:00Z",
+    "andy_approval_commit": "Andy requested the Bursitis consult 2026-12-08; image rule 2026-12-08-mymedkitt-image-rule-ai-own-work",
+    "sha256": "bbfa2735696bc19ddd2e80ec61e450fcc579ec37923896dd707979a99a102621"
+  },
+  "prepatellar-acute.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Akute_Bursitis_pr%C3%A4patellaris.jpg",
+    "license_tag": "CC-BY-SA-4.0",
+    "license_evidence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "author": "Olaf Schmale",
+    "description": "Acute left prepatellar bursitis with redness, swelling and warmth",
+    "notes": "Commons extmetadata LicenseShortName CC BY-SA 4.0, checked 2026-12-08. Resized from 2185x1639 to 1600x1200. Cause (septic or aseptic) is not stated on the Commons page.",
+    "retrieval_timestamp": "2026-12-08T22:00:00Z",
+    "andy_approval_commit": "Andy requested the Bursitis consult 2026-12-08; image rule 2026-12-08-mymedkitt-image-rule-ai-own-work",
+    "sha256": "6887e6b199fd29ee52ec2e3f6135e9e0fb33f15740c79e3db9029251b7bfbd62"
+  },
+  "z-track-aspiration.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-08T22:00:00Z",
+    "andy_approval_commit": "Andy requested the Bursitis consult 2026-12-08; image rule 2026-12-08-mymedkitt-image-rule-ai-own-work",
+    "notes": "Original schematic of Z-track bursa aspiration (technique per Khodaee, Am Fam Physician 2017). Rendered with qlmanage and checked; text 14 to 16 px at 900 px width.",
+    "sha256": "e8ea43a710a65edcfcdc9d8b705b9dda584119d15cb8bdeb5aaa575cac5d2c95"
+  }
+}

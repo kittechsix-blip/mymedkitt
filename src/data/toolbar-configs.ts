@@ -68,6 +68,7 @@ export const TOOLBAR_OVERFLOW: ReadonlySet<string> = new Set<string>([
   'dystonic-reaction',
   'lithium-toxicity',
   'valproate-toxicity',
+  'bursitis',
   'teg',
   'hyperemesis',
   'pprom',
@@ -1479,6 +1480,15 @@ export const TOOLBAR_CONFIGS: Record<string, ToolbarItem[]> = {
     { id: 'vpa-pitfalls', label: 'Pitfalls', icon: '⚠️', action: 'overlay', target: 'vpa-pitfalls' },
     { id: 'vpa-decon', label: 'Decon', icon: '🧼', action: 'jump', target: 'vpa-decon' },
     { id: 'vpa-dispo', label: 'Dispo', icon: '🏥', action: 'jump', target: 'vpa-disposition' },
+  ],
+  'bursitis': [
+    { id: 'bur-fluid', label: 'Fluid', icon: '🧪', action: 'calculator', target: 'bursitis-fluid', pinned: true },
+    { id: 'bur-sites', label: 'Sites', icon: '📍', action: 'overlay', target: 'bursitis-sites', pinned: true },
+    { id: 'bur-abx', label: 'Antibiotics', icon: '💊', action: 'overlay', target: 'bursitis-antibiotics', pinned: true },
+    { id: 'bur-asp', label: 'Aspiration', icon: '💉', action: 'overlay', target: 'bursitis-aspiration', pinned: true },
+    { id: 'bur-steroid', label: 'Steroid', icon: '🛑', action: 'overlay', target: 'bursitis-steroid' },
+    { id: 'bur-surgery', label: 'Surgery', icon: '🔪', action: 'overlay', target: 'bursitis-surgery' },
+    { id: 'bur-steps', label: 'Steps', icon: '📋', action: 'overlay', target: 'bursitis-summary' },
   ],
   'isoniazid-toxicity': [
     { id: 'inh-seizures', label: 'Seizures', icon: '⚡', action: 'overlay', target: 'inh-seizures', pinned: true },

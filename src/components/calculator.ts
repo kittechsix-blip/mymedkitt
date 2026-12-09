@@ -31,6 +31,7 @@ import { VACCINE_CALCULATOR } from './vaccine-ui.js';
 import { PRIMARY_CARE_SCREENING_CALCULATOR } from './primary-care-screening-ui.js';
 import { INH_PYRIDOXINE_CALCULATOR } from '../data/inh-pyridoxine.js';
 import { VPA_L_CARNITINE_CALCULATOR, VPA_EXTRIP_CALCULATOR } from '../data/vpa-calculators.js';
+import { BURSAL_FLUID_CALCULATOR } from '../data/bursitis-calculators.js';
 // MedKitt — Clinical Calculator Component
 // Standalone calculators for scoring systems (PESI, sPESI, etc.)
 // Renders interactive forms with real-time score computation.
@@ -46626,6 +46627,7 @@ const CALCULATORS: Record<string, CalculatorDefinition> = {
   'inh-pyridoxine': INH_PYRIDOXINE_CALCULATOR,
   'vpa-l-carnitine': VPA_L_CARNITINE_CALCULATOR,
   'vpa-extrip': VPA_EXTRIP_CALCULATOR,
+  'bursitis-fluid': BURSAL_FLUID_CALCULATOR,
   // Pericarditis (added 2026-07-19 — fixes dead calculatorLinks)
   'pericarditis-diagnostic': PERICARDITIS_DIAGNOSTIC_CALCULATOR,
   'pericarditis-risk': PERICARDITIS_RISK_CALCULATOR,

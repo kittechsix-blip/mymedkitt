@@ -12,6 +12,7 @@ import { TDSE_STOP_PAGE } from './new-content/transplant-drug-side-effects-stop.
 import { IO_SITES, IO_SAFETY, IO_CONFIRM, IO_SOURCES } from './io-anatomy.js';
 import { INH_INFO_PAGES } from './inh-info-pages.js';
 import { VALPROATE_INFO_PAGES } from './new-content/valproate-toxicity-info.js';
+import { BURSITIS_INFO_PAGES } from './new-content/bursitis-info.js';
 import { INFO_PAGES_HTNE } from './new-content/hypertensive-emergency-adult-info.js';
 import { INFO_PAGES_ARDS } from './new-content/ards-info.js';
 import { INFO_PAGES_BCT } from './new-content/blunt-chest-trauma-info.js';
@@ -24384,6 +24385,10 @@ const ARTH_CONTRA_PAGE: InfoPage = {
     {
       body: 'Avoid or escalate:\n- Overlying cellulitis/abscess blocking the route\n- Prosthetic joint unless orthopedic/local policy supports ED tap\n- Hip or deep joint needing image guidance\n- Unclear anatomy or no effusion\n- Patient cannot cooperate safely\n- Severe coagulopathy/anticoagulation when risk outweighs diagnostic urgency\n\nSeptic arthritis risk may justify aspiration despite relative cautions.',
     },
+    {
+      heading: 'Related: swelling over the elbow or kneecap',
+      body: 'A swollen bursa can look like a joint problem. See the [Bursitis consult](#/tree/bursitis).',
+    },
   ],
   citations: [
     { num: 1, text: 'Horowitz DL, Katzap E, Horowitz S, Barilla-LaBarca ML. Approach to septic arthritis. Am Fam Physician. 2011;84(6):653-660.' },
@@ -26944,7 +26949,7 @@ const TRICKS_PROCEDURES_PAGE: InfoPage = {
     },
     {
       heading: 'Zigzag Posterolateral Tract for Olecranon Bursa Aspiration',
-      body: '**Accomplishes:** Aspirates an olecranon (or prepatellar) bursa while preventing the dreaded chronic draining fistula \u2014 a long, angled skin tract self-seals once the needle is out, unlike a straight perpendicular stick. [33]\n\n**How to:**\n1. Position the elbow flexed ~90 degrees resting on a table; prep the skin and avoid the MEDIAL approach (the ulnar nerve runs there).\n2. Enter from a posterolateral point a centimeter or two AWAY from the most fluctuant peak, not directly over it.\n3. Angle the needle obliquely (a \u201Czigzag\u201D / Z-track), advancing through skin and subcutaneous tissue before entering the bursa, so the skin and bursal puncture sites do not line up.\n4. Aspirate to dryness, keeping the needle parallel to the ulna; send fluid for cell count, Gram stain, culture, and crystals (initial fluid cannot rule out septic bursitis).\n5. Withdraw and let the offset tract collapse on itself; apply a compressive dressing to discourage reaccumulation.\n\n**Equipment:** 18\u201320G needle, 20\u201360 mL syringe, skin prep, compressive dressing, specimen tubes.\n\n_Source: Merck Manual Professional \u2014 How to aspirate or inject an olecranon bursa (zigzag/oblique tract); StatPearls \u2014 Olecranon Bursa Aspiration._',
+      body: '**Accomplishes:** Aspirates an olecranon (or prepatellar) bursa while preventing the dreaded chronic draining fistula \u2014 a long, angled skin tract self-seals once the needle is out, unlike a straight perpendicular stick. [33]\n\n**How to:**\n1. Position the elbow flexed ~90 degrees resting on a table; prep the skin and avoid the MEDIAL approach (the ulnar nerve runs there).\n2. Enter from a posterolateral point a centimeter or two AWAY from the most fluctuant peak, not directly over it.\n3. Angle the needle obliquely (a \u201Czigzag\u201D / Z-track), advancing through skin and subcutaneous tissue before entering the bursa, so the skin and bursal puncture sites do not line up.\n4. Aspirate to dryness, keeping the needle parallel to the ulna; send fluid for cell count, Gram stain, culture, and crystals (initial fluid cannot rule out septic bursitis).\n5. Withdraw and let the offset tract collapse on itself; apply a compressive dressing to discourage reaccumulation.\n\n**Equipment:** 18\u201320G needle, 20\u201360 mL syringe, skin prep, compressive dressing, specimen tubes.\n\n_Source: Merck Manual Professional \u2014 How to aspirate or inject an olecranon bursa (zigzag/oblique tract); StatPearls \u2014 Olecranon Bursa Aspiration._\n\nRelated: [Bursitis consult](#/tree/bursitis)',
     },
     {
       heading: 'Ultrasound to Find the Pedal Pulse for an ABI',
@@ -31930,6 +31935,7 @@ export const INFO_PAGES: Record<string, InfoPage> = {
   'block-visual-psa': { id: 'block-visual-psa', title: 'Posterior superior alveolar visual guide', subtitle: 'Coverage and landmarks', sections: [{ heading: 'Expected coverage', image: { src: 'images/dental-nerve-blocks/exec-d6b76739-6c01-41d4-a0c8-445df8df2dea.jpg', alt: 'Posterior superior alveolar expected sensory coverage', caption: 'Approximate distribution after a successful block; anatomy and response vary. Test before proceeding.' }, body: 'See the procedure for complete technique and safety checks.' }, { heading: 'Landmarks and deposition', image: { src: 'images/dental-nerve-blocks/exec-5390cebe-2437-46fe-9665-b8b4038c2e18.jpg', alt: 'Stepwise landmark illustration for PSA block', caption: 'Landmark illustration; verify anatomy and follow the written technique.' }, body: 'Identify the mucobuccal fold above the upper second molar and the maxillary tuberosity. The consult describes an upward, inward and posterior approach. Aspirate carefully because of nearby vessels and hematoma risk. The first molar mesiobuccal root may need supplemental anesthesia.' }], citations: [{ num: 1, text: 'MSD Manual Professional Edition: regional anesthesia procedure guides; see consult references.' }] },
   ...Object.fromEntries(INH_INFO_PAGES.map(page => [page.id, page])),
   ...Object.fromEntries(VALPROATE_INFO_PAGES.map(page => [page.id, page])),
+  ...Object.fromEntries(BURSITIS_INFO_PAGES.map(page => [page.id, page])),
   ...INFO_PAGES_HTNE,
   ...INFO_PAGES_ARDS,
   ...INFO_PAGES_BCT,

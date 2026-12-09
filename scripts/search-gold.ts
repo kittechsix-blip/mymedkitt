@@ -21,6 +21,13 @@ export const GOLD: GoldQuestion[] = [
   { q: 'valproic acid overdose dialysis', expect: ['tree:valproate-toxicity', 'node:valproate-toxicity/vpa-extrip'] },
   { q: 'valproate hyperammonemia carnitine dose', expect: ['tree:valproate-toxicity', 'node:valproate-toxicity/vpa-carnitine', 'calc:vpa-l-carnitine'] },
   { q: 'depakote overdose', expect: ['tree:valproate-toxicity'] },
+  // Ortho: bursitis
+  { q: 'septic olecranon bursitis workup', expect: ['tree:bursitis', 'node:bursitis/bur-workup', 'node:bursitis/bur-aspirate'] },
+  { q: 'prepatellar bursitis antibiotics', expect: ['tree:bursitis', 'node:bursitis/bur-septic-rx', 'info:bursitis-antibiotics'] },
+  { q: 'bursitis steroid injection', expect: ['tree:bursitis', 'node:bursitis/bur-steroid-q', 'info:bursitis-steroid'] },
+  { q: 'who needs bursectomy', expect: ['tree:bursitis', 'node:bursitis/bur-surgery-q', 'info:bursitis-surgery'] },
+  { q: 'bursal fluid wbc septic bursitis', expect: ['calc:bursitis-fluid', 'node:bursitis/bur-fluid', 'tree:bursitis'] },
+  { q: 'how to aspirate an olecranon bursa', expect: ['info:bursitis-aspiration', 'node:bursitis/bur-technique', 'tree:bursitis'] },
   { q: 'beta blocker overdose treatment', expect: ['tree:beta-blocker-od', 'calc:bb-agent-guide'] },
   { q: 'salicylate toxicity alkalinization', expect: ['tree:salicylate', 'calc:sal-tox-guide'] },
   { q: 'naloxone dose', expect: ['drug:naloxone'] },

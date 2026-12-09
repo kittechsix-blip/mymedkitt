@@ -5,6 +5,7 @@
 /** Alternative names that should resolve directly in the Home title lookup. */
 export const CONSULT_TITLE_ALIASES = {
     'valproate-toxicity': ['valproate', 'valproic acid', 'vpa', 'depakote', 'divalproex', 'depakene', 'depacon', 'valproate overdose', 'depakote overdose', 'depakote toxicity', 'valproate antidote', 'valproate hyperammonemia', 'vhe'],
+    'bursitis': ['bursa', 'bursae', 'olecranon bursitis', 'prepatellar bursitis', 'septic bursitis', 'septic olecranon bursitis', "housemaid's knee", "student's elbow", 'trochanteric bursitis', 'greater trochanteric pain syndrome', 'GTPS', 'pes anserine bursitis'],
     'first-trimester': ['early pregnancy loss', 'miscarriage', 'missed miscarriage', 'incomplete miscarriage', 'failed pregnancy'],
     'renal-colic': ['kidney stone', 'kidney stones', 'ureteral stone', 'ureteric colic', 'nephrolithiasis', 'urolithiasis', 'ureterolithiasis'],
     'bell-palsy': ['Bell palsy', "Bell's palsy", 'Bells palsy', 'idiopathic facial paralysis'],
@@ -21,6 +22,7 @@ export const CONSULT_TITLE_ALIASES = {
 /** Clinical synonyms for common queries */
 export const CLINICAL_SYNONYMS = {
     'valproate-toxicity': [...CONSULT_TITLE_ALIASES['valproate-toxicity'], 'depakote toxicity', 'valproate overdose antidote', 'depakote overdose', 'valproate hyperammonemia', 'L-carnitine valproate', 'levocarnitine'],
+    'bursitis': [...CONSULT_TITLE_ALIASES['bursitis'], 'septic olecranon bursitis workup', 'prepatellar bursitis antibiotics', 'bursitis steroid injection', 'who needs bursectomy', 'bursa aspiration', 'bursal fluid analysis', 'olecranon bursitis vs septic arthritis', 'bursitis septic or aseptic'],
     'first-trimester': [...CONSULT_TITLE_ALIASES['first-trimester'], 'pregnancy viability ultrasound criteria', 'serial hCG pregnancy loss', 'miscarriage treatment options', 'expectant miscarriage', 'mifepristone misoprostol miscarriage', 'suction aspiration miscarriage', 'D&C miscarriage', 'miscarriage recovery', 'pregnancy of unknown location'],
     'renal-colic': [...CONSULT_TITLE_ALIASES['renal-colic'], 'renal colic NSAID contraindications', 'kidney stone pain', 'refractory renal colic', 'infected obstructed stone', 'tamsulosin stone', 'when admit kidney stone', 'ureteroscopy', 'lithotripsy', 'renal colic ketorolac', 'renal colic prevention', 'forniceal rupture', 'medical expulsive therapy'],
     'bell-palsy': ['Bell palsy', "Bell's palsy", 'Bells palsy', 'Bell palsy steroid dose', 'Bell palsy prednisone', 'Bell palsy prednisolone', 'facial paralysis', 'facial weakness', 'peripheral facial palsy', 'bilateral facial palsy', 'Bell palsy eye protection', 'Bell palsy prognosis', 'Bell palsy diabetes', 'Bell palsy Lyme testing', 'Bell palsy antivirals', 'Bell palsy surgery'],

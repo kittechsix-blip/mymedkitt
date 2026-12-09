@@ -3022,6 +3022,15 @@ export const DEFAULT_CATEGORIES: Category[] = [
         entryNodeId: 'sports-start',
       },
       {
+        id: 'bursitis',
+        title: 'Bursitis',
+        subtitle: 'Bursa vs Joint → Septic vs Aseptic → Aspiration → Fluid → Antibiotics → Steroid Gate → Surgery',
+        categoryId: 'orthopedics',
+        version: '1.0',
+        nodeCount: 28,
+        entryNodeId: 'bur-start',
+      },
+      {
         id: 'neck-pain-hub',
         title: 'Neck Pain Hub',
         subtitle: 'Sick Check → Time-Critical Exclusions → Rescue/Reassess → Imaging → Dispo',
