@@ -257,7 +257,7 @@ export const LE_FORT_FRACTURE_NODES: DecisionNode[] = [
     type: 'info',
     module: 4,
     title: 'C-Spine & Associated Injuries',
-    body: '**C-Spine Injury:** [3]\n• **Incidence:** 1.4-5.4% have cervical spine injuries\n• C5-C7 commonly involved\n• Maintain inline stabilization until cleared\n• Le Fort III has highest association with C-spine injury\n\n**Associated Injuries:** [3]\n\n| Injury | Incidence |\n|--------|-----------||\n| Skull fracture | 40.7% |\n| Traumatic brain injury | 5.4-10% |\n| Cervical spine injury | 1.4-5.4% |\n| Ocular injury | 24-28% |\n| Mandibular fracture | Common |\n| Dental avulsion | Common |\n\n⚠️ Le Fort III has highest association with cervical spine, intracranial, and neck vascular injuries.',
+    body: '**C-Spine Injury:** [3]\n• **Incidence:** 1.4-5.4% have cervical spine injuries\n• C5-C7 commonly involved\n• Maintain inline stabilization until cleared\n• Le Fort III has highest association with C-spine injury\n\n**Associated Injuries:** [3]\n\n| Injury | Incidence |\n|--------|-----------|\n| Skull fracture | 40.7% |\n| Traumatic brain injury | 5.4-10% |\n| Cervical spine injury | 1.4-5.4% |\n| Ocular injury | 24-28% |\n| Mandibular fracture | Common |\n| Dental avulsion | Common |\n\n⚠️ Le Fort III has highest association with cervical spine, intracranial, and neck vascular injuries.',
     citation: [3],
     next: 'lefort-imaging',
     summary: 'C-spine injury in 10% of midface fractures — immobilize until cleared',
