@@ -385,7 +385,11 @@ This screening list is expert practice, not taken from a cited trial. Confirm it
 
 **Only after protective ventilation, prone (if eligible), and conservative fluids have been tried.**
 
-**ELSO 2021 referral trigger, after optimal management including a prone trial (any one):** [15]
+**ELSO 2021 threshold to consider starting ECMO, after optimal management including a prone trial (any one):** [15]
+- P/F below 80
+- pH below 7.25 with PaCO2 at least 60 mmHg
+
+**If this hospital cannot start ECMO, do not wait for these numbers.** ELSO 2021: plan transfer early and make the referral call early enough to allow for worsening without extremis. [15]
 - P/F below 80
 - pH below 7.25 with PaCO2 at least 60 mmHg
 
