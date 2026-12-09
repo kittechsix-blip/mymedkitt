@@ -42,7 +42,7 @@ export const FEBSZ_NODES: DecisionNode[] = [
     type: 'question',
     module: 1,
     title: 'Simple vs Complex',
-    body: '[Simple vs Complex Classifier](#/calculator/febsz-classifier)\n\n**Simple febrile seizure** (all four required): [1][2][4]\n• **Generalized** (no focal features)\n• **<15 minutes** duration\n• **Single episode in 24 hours**\n• Age 6 months to 5 years with previously normal development\n\n**Complex febrile seizure** (any one of): [1][2][4]\n• **Focal** features (focal motor, gaze deviation, post-ictal Todd\'s paralysis)\n• **≥15 minutes** duration\n• **≥1 episode in 24 hours** (recurrent)\n• Persistent post-ictal deficit >1 hour\n• Abnormal interictal exam or known neurodevelopmental concern\n\n**Febrile status epilepticus:** ≥30 minutes OR recurrent without return to baseline. [7]\n\nClassify the event:',
+    body: '[Simple vs Complex Classifier](#/calculator/febsz-classifier)\n\n**Simple febrile seizure** (all four required): [1][2][4]\n• **Generalized** (no focal features)\n• **<15 minutes** duration\n• **Single episode in 24 hours**\n• Age 6 months to 5 years with previously normal development\n\n**Complex febrile seizure** (any one of): [1][2][4]\n• **Focal** features (focal motor, gaze deviation, post-ictal Todd\'s paralysis)\n• **≥15 minutes** duration\n• **>1 episode in 24 hours** (recurrent)\n• Persistent post-ictal deficit >1 hour\n• Abnormal interictal exam or known neurodevelopmental concern\n\n**Febrile status epilepticus:** ≥30 minutes OR recurrent without return to baseline. [7]\n\nClassify the event:',
     citation: [1, 2, 4, 7],
     options: [
       {
