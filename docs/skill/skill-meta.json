@@ -1,8 +1,8 @@
 {
   "skillVersion": "v0.1",
-  "buildVersion": "v0.1+20261209.8abeb6f",
+  "buildVersion": "v0.1+20261209.7c32bbb",
   "buildDate": "2026-12-09",
-  "appCommit": "8abeb6f4b5b6508cf9621a22f05ab8845c78e3b5",
+  "appCommit": "7c32bbb364b41aaa2a63e1c946d0858801633bc4",
   "dirty": false,
   "dirtyFiles": [],
   "shape": "coordinator",

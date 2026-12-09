@@ -181,7 +181,7 @@ export const STEMI_NODES = [
         type: 'result',
         module: 2,
         title: 'NSTEMI / ACS Workup',
-        body: 'STEMI criteria not met but ACS remains on differential.\n\n\u2022 Serial troponins q3\u20136h\n\u2022 Continuous cardiac monitoring\n\u2022 [Aspirin](#/drug/aspirin/acs) 162\u2013325 mg if not already given\n\u2022 Consider anticoagulation per NSTEMI protocol\n\u2022 Consult cardiology for risk stratification\n\nSee [NSTEMI Management](#/tree/nstemi) for full NSTEMI decision pathway.',
+        body: 'STEMI criteria not met but ACS remains on differential.\n\n\u2022 Serial troponins: high-sensitivity assay (preferred) at 0 and 1\u20132 h; conventional assay at 0 and 3\u20136 h [23]\n\u2022 Continuous cardiac monitoring\n\u2022 [Aspirin](#/drug/aspirin/acs) 162\u2013325 mg if not already given\n\u2022 Consider anticoagulation per NSTEMI protocol\n\u2022 Consult cardiology for risk stratification\n\nSee [NSTEMI Management](#/tree/nstemi) for full NSTEMI decision pathway.',
         recommendation: 'Manage as NSTEMI/ACS. Serial troponins, cardiology consult, risk stratification. See NSTEMI consult for detailed management.',
         confidence: 'recommended',
         citation: [4, 5, 23],
