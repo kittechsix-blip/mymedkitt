@@ -416,7 +416,7 @@ export const AORTIC_DISSECTION_CITATIONS: Citation[] = [
   { num: 1, text: 'Isselbacher EM, et al. 2022 ACC/AHA Guideline for the Diagnosis and Management of Aortic Disease. J Am Coll Cardiol. 2022;80(24):e223-e393.' },
   { num: 2, text: 'Hagan PG, et al. The International Registry of Acute Aortic Dissection (IRAD): new insights into an old disease. JAMA. 2000;283(7):897-903.' },
   { num: 3, text: 'Klompas M. Does this patient have an acute thoracic aortic dissection? JAMA. 2002;287(17):2262-2272.' },
-  { num: 4, text: 'Imamura H, et al. Acute aortic dissection presenting as neurological symptoms. Ann Vasc Dis. 2019;12(2):141-144.' },
+  { num: 4, text: 'Imamura H, Sekiguchi Y, Iwashita T, et al. Painless acute aortic dissection: diagnostic, prognostic and clinical implications. Circ J. 2011;75(1):59-66. doi:10.1253/circj.CJ-10-0183' },
   { num: 5, text: 'Rogers AM, Hermann LK, Booher AM, et al. Sensitivity of the aortic dissection detection risk score, a novel guideline-based tool for identification of acute aortic dissection at initial presentation: results from the international registry of acute aortic dissection. Circulation. 2011;123(20):2213-2218.' },
   { num: 6, text: 'Nazerian P, et al. Diagnostic accuracy of the aortic dissection detection risk score plus D-dimer for acute aortic syndromes: the ADvISED prospective multicenter study. Circulation. 2018;137(3):250-258.' },
   { num: 7, text: 'Suzuki T, Distante A, Zizza A, et al. Diagnosis of acute aortic dissection by D-dimer: the International Registry of Acute Aortic Dissection Substudy on Biomarkers (IRAD-Bio) experience. Circulation. 2009;119(20):2702-2707.' },
