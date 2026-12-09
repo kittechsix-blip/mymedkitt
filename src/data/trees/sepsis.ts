@@ -249,7 +249,7 @@ export const SEPSIS_NODES: DecisionNode[] = [
         duration: 'per culture',
         notes: 'For MRSA pneumonia if vancomycin contraindicated',
       },
-      monitoring: 'Vancomycin trough 15-20 mcg/mL. D/C if no MRSA cultured within 48h.',
+      monitoring: 'Vancomycin: AUC-guided monitoring, target AUC/MIC 400-600 (trough-only target of 15-20 mcg/mL no longer recommended); follow local pharmacy protocol. D/C if no MRSA cultured within 48h.',
     },
     next: 'sepsis-source-ctrl',
   },
