@@ -366,7 +366,7 @@ export const TERRESTRIAL_ENVENOMATION_CITATIONS: Citation[] = [
   { num: 3, text: 'Boyer LV, Theodorou AA, Berg RA, et al. Antivenom for critically ill children with neurotoxicity from scorpion stings. N Engl J Med. 2009;360(20):2090-2098. doi:10.1056/NEJMoa0808455' },
   { num: 4, text: 'Monte AA. Black widow spider (Latrodectus mactans) antivenom in clinical practice. Curr Pharm Biotechnol. 2012;13(10):1935-1939.' },
   { num: 5, text: 'Swanson DL, Vetter RS. Loxoscelism. Clin Dermatol. 2006;24(3):213-221. doi:10.1016/j.clindermatol.2005.11.006' },
-  { num: 6, text: 'ACMT Position Statement: Anascorp for Centruroides Scorpion Envenomation. American College of Medical Toxicology. J Med Toxicol. 2012;8(1):72-73.' },
+  { num: 6, text: 'Anascorp (Centruroides (Scorpion) Immune F(ab\')2 (Equine) Injection) prescribing information. Rare Disease Therapeutics. https://dailymed.nlm.nih.gov/dailymed/search.cfm?labeltype=all&query=Anascorp' },
   { num: 7, text: 'Golden DBK. Insect sting anaphylaxis. Immunol Allergy Clin North Am. 2007;27(2):261-272.' },
   { num: 8, text: 'Shaker MS, Wallace DV, Golden DBK, et al. Anaphylaxis - a 2020 practice parameter update, systematic review, and Grading of Recommendations, Assessment, Development and Evaluation (GRADE) analysis. J Allergy Clin Immunol. 2020;145(4):1082-1123. doi:10.1016/j.jaci.2020.01.017' },
   { num: 9, text: 'Vetter RS, Visscher PK, Camazine S. Mass envenomations by honey bees and wasps. West J Med. 1999;170(4):223-227.' },
