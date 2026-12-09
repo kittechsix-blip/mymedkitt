@@ -7,5 +7,33 @@
     "andy_approval_commit": "Andy approved image audit fix batch 4, 2026-12-08",
     "notes": "Original SVG: umbilical cord cross-section, 2 arteries (thick wall, small lumen) and 1 vein (thin wall, large lumen). Replaces a hand-drawn smiley-face sketch plus an uncredited third-party cord drawing. The other four neonatal-resus images (annotated NICU photo, equipment table, NRP algorithm composite, setup composite) were removed: untraceable third-party screenshots, and the table disagreed with the node text.",
     "sha256": "7ec02966a7fa7feddd9eebdab12e1be224abd57190333760955e2c96e20641ef"
+  },
+  "neonatal-monitoring.png": {
+    "source_url": "unknown (restored as it was)",
+    "license_tag": "RESTORED-ANDY-2026-12-09",
+    "retrieval_timestamp": "2026-12-09T00:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-09: \"Shoot, I am frustrated with all the images which where removed. We needed to go thru each one, one at a time, so reverse all the ones you removed recently\"",
+    "sha256": "c86bdd45ccaf80e5a7d6204479721b66a40c656f23c6c7cf86ffcaea2aa1c40c"
+  },
+  "neonatal-numbers.png": {
+    "source_url": "unknown (restored as it was)",
+    "license_tag": "RESTORED-ANDY-2026-12-09",
+    "retrieval_timestamp": "2026-12-09T00:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-09: \"Shoot, I am frustrated with all the images which where removed. We needed to go thru each one, one at a time, so reverse all the ones you removed recently\"",
+    "sha256": "83a7025297a3ce34b80dc4663018228e32d06e8f5868458a1b3ba6f1c76f770a"
+  },
+  "nrp-algorithm.png": {
+    "source_url": "unknown (restored as it was)",
+    "license_tag": "RESTORED-ANDY-2026-12-09",
+    "retrieval_timestamp": "2026-12-09T00:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-09: \"Shoot, I am frustrated with all the images which where removed. We needed to go thru each one, one at a time, so reverse all the ones you removed recently\"",
+    "sha256": "d8d4c1c15172dd220786e2c93866fae9e0d3e445e122d8acae82d1f39d18d881"
+  },
+  "nrp-setup-tools.png": {
+    "source_url": "unknown (restored as it was)",
+    "license_tag": "RESTORED-ANDY-2026-12-09",
+    "retrieval_timestamp": "2026-12-09T00:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-09: \"Shoot, I am frustrated with all the images which where removed. We needed to go thru each one, one at a time, so reverse all the ones you removed recently\"",
+    "sha256": "0eefb07d2938939d09fae693582af6eac629d359fdabd5d2ffe59db0ce04f75c"
   }
 }

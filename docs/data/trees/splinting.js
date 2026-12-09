@@ -23,6 +23,11 @@ export const SPLINTING_NODES = [
         body: '[General Splinting Principles](#/info/splint-principles) — materials, padding, technique, neurovascular checks.\n[Quick Reference Table](#/info/splint-summary) — all fractures → splint types at a glance.\n\n**Select a body region:**',
         images: [
             {
+                src: 'images/splinting/proper-application.png',
+                alt: 'Illustration showing proper splint application technique with plaster dipped in lukewarm water, smoothed in layers, and molded with flat palms to avoid pressure points',
+                caption: 'General splinting technique: Dip plaster in lukewarm water, smooth layers, mold with flat palms (not fingers).',
+            },
+            {
                 src: 'images/splinting/splint-position.png',
                 alt: 'Reference diagram showing joints in position of function for splint immobilization including wrist extension, MCP flexion, and ankle neutral',
                 caption: 'Position of function: Maintain joint positioning unless otherwise specified by fracture type.',
@@ -109,6 +114,11 @@ export const SPLINTING_NODES = [
                 src: 'images/splinting/coaptation.png',
                 alt: 'Illustration showing coaptation splint applied in U-shape from axilla around the elbow to the deltoid, secured with elastic bandage and arm sling',
                 caption: 'Coaptation splint: U-shape from axilla around elbow to deltoid. Arm in sling at 90°.',
+            },
+            {
+                src: 'images/splinting/functional-brace.png',
+                alt: 'Photograph of a humeral functional brace for midshaft fractures, showing the prefabricated clamshell design that allows elbow and shoulder motion',
+                caption: 'Functional brace: Transition at 1–2 weeks. 98% union rate (Sarmiento 2000).',
             },
         ],
         next: 'splint-humerus',

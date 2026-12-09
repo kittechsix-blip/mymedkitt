@@ -417,6 +417,11 @@ export const PRIAPISM_NODES: DecisionNode[] = [
         alt: 'Cross-section of the penile shaft showing the corpora cavernosa, corpus spongiosum with urethra, dorsal neurovascular bundle and the 2 and 10 o\'clock entry points',
         caption: 'Penile cross-section: paired corpora cavernosa, corpus spongiosum with urethra (ventral), and the dorsal neurovascular bundle. Enter laterally at 2 or 10 o\'clock. Original illustration (Kittech Six).',
       },
+      {
+        src: 'images/priapism/aspiration-setup.jpg',
+        alt: 'Three-way stopcock connected to butterfly needle and syringes for priapism aspiration setup',
+        caption: 'Aspiration setup: Three-way stopcock, butterfly needle, aspiration syringe, and saline irrigation syringe. (Source: EmDocs.net)',
+      },
     ],
     next: 'priapism-aspiration-technique',
   },
@@ -429,6 +434,13 @@ export const PRIAPISM_NODES: DecisionNode[] = [
     body: 'PROCEDURE\n\n1. Insert needle at 2 or 10 o\'clock into corpus cavernosum\n2. Aspirate dark, deoxygenated blood\n3. Continue aspirating until blood turns bright red\n   (bright red = fresh arterial inflow restored)\n4. Typically 20\u201330 mL per aspiration cycle\n\nTIP: Can send initial aspirate for blood gas if type not yet confirmed.\n\nIRRIGATION\n5. After aspiration, irrigate with 20\u201330 mL normal saline\n6. Re-aspirate\n7. Repeat aspiration\u2013irrigation cycles until aspirate is bright red\n\nIrrigation clears clotted blood and metabolic waste, improving resolution rates.',
     citation: [1, 2, 3, 9],
     summary: 'Aspirate until blood turns bright red, irrigate with NS 20-30 mL, repeat cycles to clear stagnant blood',
+    images: [
+      {
+        src: 'images/priapism/aspiration-procedure.png',
+        alt: 'Corporal aspiration procedure showing needle inserted into corpus cavernosum with three-way stopcock and syringe connected',
+        caption: 'Aspiration in progress: Needle in corpus cavernosum, stopcock connected, syringe aspirating blood. (Source: Mieczkowski JM et al., 2021)',
+      },
+    ],
     next: 'priapism-aspiration-response',
   },
 

@@ -99,6 +99,7 @@ export const PNEUMOTHORAX_NODES = [
         title: 'Lung Point Identified?',
         body: 'The **lung point** is **pathognomonic** for pneumothorax — where lung sliding appears and disappears with respiration at the border of the collapsed lung.\n\n**Specificity: 100%**\n\nSlide the probe laterally from the area of absent sliding until you see intermittent sliding.',
         citation: [2, 3],
+        images: [{ src: 'images/pneumothorax/lung-point.png', alt: 'Lung point on POCUS — intermittent sliding at PTX border', caption: 'Lung point: intermittent appearance/disappearance of lung sliding with each breath at the edge of the pneumothorax. Pathognomonic for PTX (100% specificity). Location estimates size — more lateral = larger PTX.' }],
         options: [
             {
                 label: 'Lung Point Found',

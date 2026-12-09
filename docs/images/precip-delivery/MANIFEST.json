@@ -16,5 +16,33 @@
     "andy_approval_commit": "Andy approved image audit fix batch 3, 2026-12-08",
     "notes": "Original SVG; replaces a social-media graphic.",
     "sha256": "381239948e97a1e92db36634b46c8702694f9563e4e864bc188e4722151332e1"
+  },
+  "stages-of-labor.png": {
+    "source_url": "unknown (restored as it was)",
+    "license_tag": "RESTORED-ANDY-2026-12-09",
+    "retrieval_timestamp": "2026-12-09T00:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-09: \"Shoot, I am frustrated with all the images which where removed. We needed to go thru each one, one at a time, so reverse all the ones you removed recently\"",
+    "sha256": "f6b5ab5a8e780ea715697cdcb8a2ad061330db3551400e3e9679cb38aa0ade3c"
+  },
+  "perineum-support.png": {
+    "source_url": "unknown (restored as it was)",
+    "license_tag": "RESTORED-ANDY-2026-12-09",
+    "retrieval_timestamp": "2026-12-09T00:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-09: \"Shoot, I am frustrated with all the images which where removed. We needed to go thru each one, one at a time, so reverse all the ones you removed recently\"",
+    "sha256": "915a24b17420ec5436dc44c30677919428c9c54c48ab462f4240de6fbf8fd3ab"
+  },
+  "shoulder-delivery.png": {
+    "source_url": "unknown (restored as it was)",
+    "license_tag": "RESTORED-ANDY-2026-12-09",
+    "retrieval_timestamp": "2026-12-09T00:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-09: \"Shoot, I am frustrated with all the images which where removed. We needed to go thru each one, one at a time, so reverse all the ones you removed recently\"",
+    "sha256": "93266f2b40f2d134163f05a5a190318c10e28bdb408ec81b51ac5e8a178123f8"
+  },
+  "cord-clamping.png": {
+    "source_url": "unknown (restored as it was)",
+    "license_tag": "RESTORED-ANDY-2026-12-09",
+    "retrieval_timestamp": "2026-12-09T00:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-09: \"Shoot, I am frustrated with all the images which where removed. We needed to go thru each one, one at a time, so reverse all the ones you removed recently\"",
+    "sha256": "c44d79911ec6996a05db0e40b3a9201ef04516561bdd07b7d401570cc6219168"
   }
 }

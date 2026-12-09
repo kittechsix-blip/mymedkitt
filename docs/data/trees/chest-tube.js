@@ -479,6 +479,13 @@ export const CHEST_TUBE_NODES = [
         title: 'Confirm Placement & Check for Kinking',
         body: 'CHECK PLEURAL ENTRY\n\u2022 Re-insert finger alongside tube to confirm the tube is in the pleural space\n\nMAC SPIN TEST FOR KINKING\nGrasp the external portion of the tube and rotate clockwise 180\u00b0, then release [19]:\n\u2022 If the tube spins back to its previous position \u2192 the tube is kinked (reposition)\n\u2022 If it stays in the new position \u2192 the tube is NOT kinked (proceed)\n\nINITIAL SIGNS OF FUNCTION\n\u2022 Respiratory swing (tidaling) in the tubing\n\u2022 Fogging of the tube with respiration\n\u2022 Air or fluid drainage',
         citation: [19],
+        images: [
+            {
+                src: 'images/chest-tube/proper-placement-cxr.png',
+                alt: 'Side-by-side chest radiographs showing properly placed chest tube with tube tip, chest drain path, and lung edge annotated',
+                caption: 'Properly placed chest tube: tube tip directed apically, all drainage holes within the pleural space, lung edge visible.',
+            },
+        ],
         next: 'ctube-secure',
         summary: 'Confirm Placement & Check for Kinking — review key clinical information before proceeding',
     },

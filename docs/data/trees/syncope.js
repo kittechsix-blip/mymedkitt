@@ -93,6 +93,7 @@ export const SYNCOPE_NODES = [
         body: '**ECG is mandatory for ALL syncope patients** — even those with suspected vasovagal syncope. [1,2]\n\nPlace on continuous telemetry. In low-risk patients, 50% of arrhythmic causes are detected within 2 hours; 6 hours for medium/high-risk. [8]\n\nReview ECG carefully for:\n• Nonsinus rhythm or significant ectopy\n• Conduction abnormalities (AV block, BBB, pre-excitation)\n• QTc prolongation (>460 ms concerning, >500 ms high-risk)\n• ST changes or Q waves suggesting ischemia\n• [High-risk ECG patterns](#/info/syncope-ecg) (Brugada, HCM, epsilon waves)\n\nIs the ECG abnormal?',
         images: [
             { src: 'images/syncope/brugada-types-orphanet.jpg', alt: 'Three ECG strips of leads V1 to V3 labeled Type 1, Type 2 and Type 3. Type 1 shows coved ST elevation with T-wave inversion in V1 and V2; Types 2 and 3 show saddleback ST elevation.', caption: 'Brugada ECG patterns: only Type 1 (coved ST elevation in V1-V3) is diagnostic. Image: Napolitano C, Priori SG, Orphanet J Rare Dis 2006;1:35 (via Wikimedia Commons), CC BY 2.0.' },
+            { src: 'images/syncope/hcm-ecg.png', alt: 'Hypertrophic cardiomyopathy ECG showing deep narrow Q waves and LVH', caption: 'HCM ECG: Deep "dagger" Q waves with LVH voltage criteria.' },
         ],
         citation: [1, 2, 8, 9],
         options: [

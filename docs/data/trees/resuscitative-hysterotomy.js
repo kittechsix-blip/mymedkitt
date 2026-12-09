@@ -296,6 +296,13 @@ export const RESUSCITATIVE_HYSTEROTOMY_NODES = [
         title: 'Step 2 — Uterine Incision',
         body: '**VERTICAL (CLASSICAL) UTERINE INCISION.**\n\nLUD provider **releases** the uterus now.\n\n**LANDMARKS:**\n• **Start:** mid-fundus\n• **Direction:** vertical, midline\n• **Length:** 10-15 cm — enough to deliver the fetus\n\n**TECHNIQUE:**\n• **Shallow initial cut** — 1-2 cm deep only — to avoid lacerating the fetus\n• **Feel for fetal parts or amniotic sac** through the initial incision\n• **Once in the uterine cavity:** enlarge the incision with scissors or blunt finger extension\n• **Use two fingers as a guide** to protect the fetus while extending the incision\n\n**WHY CLASSICAL (VERTICAL) INCISION — NOT LOW TRANSVERSE:**\n• **Faster** — no bladder mobilization needed\n• **Better exposure** — can be extended cephalad if needed\n• **Works regardless of placental location** (anterior placenta would be in the way of a low transverse)\n• The patient will not have future pregnancies to worry about — this is a life-saving operation [1][2][17]\n\n**BEWARE THE ANTERIOR PLACENTA.** If you hit placenta instead of membranes, go through it — do not stop. Deliver the fetus through the placenta if needed.',
         citation: [1, 2, 17],
+        images: [
+            {
+                src: 'images/resuscitative-hysterotomy/hysterotomy-leishman-1888.jpg',
+                alt: 'Historical surgical engraving showing hysterotomy — exposure of the uterus and incision technique for delivery',
+                caption: 'Historical illustration of hysterotomy (Leishman & Stubbs, 1888). For resuscitative hysterotomy use a **classical vertical** uterine incision — faster, better exposure, avoids bladder mobilization, and works regardless of placental location. (Leishman & Stubbs, A System of Midwifery, 1888 — Public Domain)',
+            },
+        ],
         next: 'rh-extract-fetus',
         summary: 'Classical vertical uterine incision. Shallow 1-2cm entry to avoid fetal injury, then extend with fingers.',
         safetyLevel: 'warning',

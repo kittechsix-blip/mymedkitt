@@ -23071,6 +23071,11 @@ const THORAC_PERICARDIUM_PAGE = {
     id: 'thorac-pericardium',
     title: 'Pericardium',
     subtitle: 'Avoid phrenic nerve',
+    image: {
+        src: 'images/thoracotomy/pericardium-phrenic-nerve-photo.jpg',
+        alt: 'Pericardium opened parallel to the left phrenic nerve',
+        caption: 'Open the pericardium parallel/anterior to the left phrenic nerve.',
+    },
     sections: [
         {
             body: 'Identify the phrenic nerve on the lateral pericardium. Grasp/tent the pericardium anterior to the nerve, make a small opening, then extend longitudinally from apex toward aortic root. Evacuate clot and relieve tamponade. Avoid phrenic nerve and myocardium.',
@@ -30788,6 +30793,11 @@ export const INFO_PAGES = {
         "id": "awake-ez-spray",
         "title": "EZ-Spray: topical lidocaine",
         "subtitle": "4% aqueous lidocaine · O₂ 7–10 L/min",
+        "image": {
+            "src": "images/awake-intubation/ez-spray.jpg",
+            "alt": "Pulmodyne EZ-Spray powered atomizer producing a mist",
+            "caption": "Pulmodyne EZ-Spray manufacturer photograph. Oxygen-powered atomization at 7–10 L/min; not syringe-powered MAD."
+        },
         "sections": [
             {
                 "body": "**4% aqueous lidocaine = 40 mg/mL.** Select and document the planned dose before filling the reservoir; bottle capacity is NOT a recommended dose.\n\n1. Assemble EZ-Spray and connect its oxygen tubing to the oxygen source per the device instructions.\n2. Set the oxygen flowmeter to **7–10 L/min**. This setting powers EZ-Spray; it is not a universal nebulizer/MAD setting or a substitute for patient oxygenation.\n3. Position the directional tip toward the upper pharynx and use brief applications, reassessing topical anesthesia and tolerance. Follow the supplied device instructions for actuation. Avoid a continuous unmeasured dose.\n4. Record cumulative lidocaine across ALL topical routes. **Do not exceed 9 mg/kg LEAN body weight** (DAS maximum, not a target); use a lower dose where patient factors or local policy require. Maintain spontaneous ventilation, monitoring and an oxygenation/rescue plan.\n\n[Manufacturer instructions](https://www.pulmodyne.com/wp-content/uploads/2022/11/4142DFU.pdf). A syringe-powered MAD does not use an oxygen flow setting. [1,2]"

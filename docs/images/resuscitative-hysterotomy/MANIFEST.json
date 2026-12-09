@@ -44,5 +44,12 @@
     "andy_approval_commit": "Andy approved image audit fix batch 4, 2026-12-08",
     "notes": "Original SVG: midline vertical incision, xiphoid to pubic symphysis. Replaces the removed abdominal-incisions-torso.svg.",
     "sha256": "2be59bcb6aa6a1c67c13d5e41f2b8728176d582e66551cbbeb6a40fc9b7850e8"
+  },
+  "hysterotomy-leishman-1888.jpg": {
+    "source_url": "unknown (restored as it was)",
+    "license_tag": "RESTORED-ANDY-2026-12-09",
+    "retrieval_timestamp": "2026-12-09T00:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-09: \"Shoot, I am frustrated with all the images which where removed. We needed to go thru each one, one at a time, so reverse all the ones you removed recently\"",
+    "sha256": "f5048eff6a364fa10d9634c591c7ee09e37eb7e2787a8d65d0a87b6e967bea4a"
   }
 }

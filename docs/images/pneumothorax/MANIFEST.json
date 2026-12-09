@@ -16,5 +16,12 @@
     "andy_approval_commit": "Andy approved image audit fix batch 1, 2026-12-08",
     "notes": "Original SVG seashore vs barcode schematic; replaces an AI collage.",
     "sha256": "57144538e32ca12a438c8b589b9be943737c5ad33ee1ece3a49302ed999ba89b"
+  },
+  "lung-point.png": {
+    "source_url": "unknown (restored as it was)",
+    "license_tag": "RESTORED-ANDY-2026-12-09",
+    "retrieval_timestamp": "2026-12-09T00:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-09: \"Shoot, I am frustrated with all the images which where removed. We needed to go thru each one, one at a time, so reverse all the ones you removed recently\"",
+    "sha256": "d7fb6f58f9d05a3f304e342d033746781a002cd55979931c165c1f04c4cf00a4"
   }
 }

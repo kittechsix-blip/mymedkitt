@@ -272,6 +272,13 @@ export const EXTENSOR_TENDON_NODES = [
         title: 'Modified Bunnell Stitch',
         body: '**Indications:** Zones V, VI - alternative core suture technique [2][9]\n\n**Technique:**\n\n1. Single suture enters tendon 1/3 diameter deep\n2. Pass diagonally, exiting ulnar side\n3. Wrap around tendon\n4. Re-enter dorsally, pull through to exit radial side\n5. Diagonally cross initial stitch to exit ulnar side (creates X pattern)\n6. Repeat mirror image on opposite tendon end\n7. Tie ends together\n\n**Key Points:**\n- Creates crisscrossing pattern within tendon\n- Good purchase in flat tendons\n- Slightly more tendon trauma than Kessler\n- Provides strong repair\n\n**Zone VI Specific:**\n- Preferred technique for dorsal hand injuries\n- 4-0 suture adequate for larger tendons at this level\n\n**Post-Repair:**\n- Splint: Wrist 30 degrees extension, MCP neutral',
         citation: [2, 9],
+        images: [
+            {
+                src: 'images/extensor-tendon/bunnell-stitch.png',
+                alt: 'Modified Bunnell stitch showing crisscross pattern',
+                caption: 'Modified Bunnell: Crisscross core suture with good tendon purchase',
+            },
+        ],
         next: 'ext-repair-overview',
         summary: 'Modified Bunnell: crisscross pattern, good purchase in flat tendons — zones V-VI',
         skippable: true,
@@ -283,6 +290,13 @@ export const EXTENSOR_TENDON_NODES = [
         title: 'Figure-of-8 Suture',
         body: '**Indications:** All zones, especially thin distal tendons (I, II, III) [2][5][9]\n\n**Technique:**\n\n1. Insert needle through one tendon end, approximately 3-4 mm from cut edge\n2. Pass across to opposite tendon end\n3. Insert through opposite tendon, same distance from edge\n4. Cross back to first side, creating figure-of-8 pattern\n5. Tie knot on dorsal surface or buried\n6. May use 2-3 figure-of-8 sutures for broader tendons\n\n**Advantages:**\n- Simple technique familiar to ED physicians\n- Works well for flat, thin tendons\n- Less tendon trauma than core sutures\n- Acceptable strength for zones where tendons are thin\n\n**Zone I-II Application:**\n- 5-0 suture\n- 2 buried figure-of-8 sutures often sufficient\n\n**Zone VIII (Muscle Belly):**\n- Multiple figure-of-8 sutures required\n- Mattress configuration through muscle\n\n**Post-Repair:**\n- Extension splint appropriate to zone',
         citation: [2, 5, 9],
+        images: [
+            {
+                src: 'images/extensor-tendon/figure-8-suture.png',
+                alt: 'Figure-of-8 suture technique for extensor tendon',
+                caption: 'Figure-of-8: Simple, versatile technique for thin tendons',
+            },
+        ],
         next: 'ext-repair-overview',
         summary: 'Figure-of-8: simplest technique, works for all zones especially thin distal tendons',
         skippable: true,
@@ -294,6 +308,13 @@ export const EXTENSOR_TENDON_NODES = [
         title: 'Dermatotenodesis',
         body: '**Indications:** Zone I (DIP) open mallet injuries [2]\n\n**Concept:** Incorporates skin closure with tendon repair - single suture anchors skin edges while passing through dorsal tendon.\n\n**Technique:**\n\n1. Place 4-0 or 5-0 non-absorbable suture\n2. Enter skin edge approximately 3 mm from wound\n3. Pass through dorsal aspect of tendon stump\n4. Continue through opposite tendon stump\n5. Exit through opposite skin edge\n6. Tie suture - approximates skin AND tendon\n\n**Advantages:**\n- Single suture repairs tendon and closes wound\n- Useful when tendon is too thin for traditional repair\n- Effective for terminal tendon at DIP level\n\n**Post-Procedure:**\n- Stack splint x 8 weeks (same as closed mallet)\n- DIP in slight hyperextension\n- Leave PIP free\n\n**Alternative:** Standard figure-of-8 tendon repair + separate skin closure',
         citation: [2],
+        images: [
+            {
+                src: 'images/extensor-tendon/dermatotenodesis.png',
+                alt: 'Dermatotenodesis technique showing skin and tendon incorporation',
+                caption: 'Dermatotenodesis: Combined skin/tendon repair for distal injuries',
+            },
+        ],
         next: 'ext-repair-overview',
         summary: 'Dermatotenodesis: combined skin + tendon repair for Zone I open mallet injuries',
         skippable: true,

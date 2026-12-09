@@ -46,5 +46,26 @@
     "andy_approval_commit": "Andy approved image audit fix batch 1, 2026-12-08",
     "notes": "Original SVG probe-position and indicator-direction schematic.",
     "sha256": "0a2ee5515be57c05ffde2b63eeacbdf01e4c048d4415d59aea37665ccb1cd3b6"
+  },
+  "psax-anatomy.png": {
+    "source_url": "unknown (restored as it was)",
+    "license_tag": "RESTORED-ANDY-2026-12-09",
+    "retrieval_timestamp": "2026-12-09T00:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-09: \"Shoot, I am frustrated with all the images which where removed. We needed to go thru each one, one at a time, so reverse all the ones you removed recently\"",
+    "sha256": "df4fad1fbd17d03361f9a23c7898cfa73890facd7fe4c2f1a81db4e623b4963d"
+  },
+  "ivc-labeled.png": {
+    "source_url": "unknown (restored as it was)",
+    "license_tag": "RESTORED-ANDY-2026-12-09",
+    "retrieval_timestamp": "2026-12-09T00:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-09: \"Shoot, I am frustrated with all the images which where removed. We needed to go thru each one, one at a time, so reverse all the ones you removed recently\"",
+    "sha256": "2be8255b9044ad0b7e6c5f971d9c348e8bb0f76233dd25abea745e7cc56e12b3"
+  },
+  "better-views-tips.png": {
+    "source_url": "unknown (restored as it was)",
+    "license_tag": "RESTORED-ANDY-2026-12-09",
+    "retrieval_timestamp": "2026-12-09T00:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-09: \"Shoot, I am frustrated with all the images which where removed. We needed to go thru each one, one at a time, so reverse all the ones you removed recently\"",
+    "sha256": "47a3872dad41adb00d2666cc2105647a6006afa2d7ab06645d472bd75e0e3634"
   }
 }

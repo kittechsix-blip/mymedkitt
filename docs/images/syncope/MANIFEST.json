@@ -8,5 +8,12 @@
     "andy_approval_commit": "Andy approved image audit fix batch 1, 2026-12-08",
     "notes": "Open-access (BMC) figure uploaded to Commons under CC BY 2.0; unmodified, 568x620. Shows Type 1 (coved), 2 and 3 in V1-V3.",
     "sha256": "465fe0557dfc50e91c58293132283db46690b6e7757f43564591d08841e6278d"
+  },
+  "hcm-ecg.png": {
+    "source_url": "unknown (restored as it was)",
+    "license_tag": "RESTORED-ANDY-2026-12-09",
+    "retrieval_timestamp": "2026-12-09T00:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-09: \"Shoot, I am frustrated with all the images which where removed. We needed to go thru each one, one at a time, so reverse all the ones you removed recently\"",
+    "sha256": "b12144a1ae397014205dd5f0fbbc553c65da4b31c4fd49e3b1564117c3c6d683"
   }
 }

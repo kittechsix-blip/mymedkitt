@@ -16,5 +16,19 @@
     "andy_approval_commit": "Andy approved image audit fix batch 2, 2026-12-08",
     "notes": "Original SVG dorsal penile nerve block (sites at about 10 and 2 o'clock); replaces a low-resolution AI image with an unverified Corl / Johns Hopkins credit.",
     "sha256": "68703b3486a4b4283b29637eb71d02143ab6ca5898668e84469f8a246b437320"
+  },
+  "aspiration-setup.jpg": {
+    "source_url": "unknown (restored as it was)",
+    "license_tag": "RESTORED-ANDY-2026-12-09",
+    "retrieval_timestamp": "2026-12-09T00:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-09: \"Shoot, I am frustrated with all the images which where removed. We needed to go thru each one, one at a time, so reverse all the ones you removed recently\"",
+    "sha256": "53503daf43436308b6d3be004a63bc50565469ce45725229dc9ffa2c1e7eea29"
+  },
+  "aspiration-procedure.png": {
+    "source_url": "unknown (restored as it was)",
+    "license_tag": "RESTORED-ANDY-2026-12-09",
+    "retrieval_timestamp": "2026-12-09T00:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-09: \"Shoot, I am frustrated with all the images which where removed. We needed to go thru each one, one at a time, so reverse all the ones you removed recently\"",
+    "sha256": "4db0f3b74ef6c59ea05fcd1a575663f592e4c7c3f495a4679c43788f3f434697"
   }
 }

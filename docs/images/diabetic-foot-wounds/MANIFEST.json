@@ -53,5 +53,33 @@
     "retrieval_timestamp": "2026-12-08T19:00:00Z",
     "andy_approval_commit": "Andy approved image audit fix batch 3, 2026-12-08",
     "sha256": "219a82aae1efa84fc91f5730ee2d75b552fdaec59c198c35cc7d65bc34e70224"
+  },
+  "dfu-wet-gangrene.jpg": {
+    "source_url": "unknown (restored as it was)",
+    "license_tag": "RESTORED-ANDY-2026-12-09",
+    "retrieval_timestamp": "2026-12-09T00:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-09: \"Shoot, I am frustrated with all the images which where removed. We needed to go thru each one, one at a time, so reverse all the ones you removed recently\"",
+    "sha256": "9f8b8580ab73c42d412322ac030a3b308d3e62431e065f44dbdafe1baf970d5b"
+  },
+  "diabetic-foot-ulcer.jpg": {
+    "source_url": "unknown (restored as it was)",
+    "license_tag": "RESTORED-ANDY-2026-12-09",
+    "retrieval_timestamp": "2026-12-09T00:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-09: \"Shoot, I am frustrated with all the images which where removed. We needed to go thru each one, one at a time, so reverse all the ones you removed recently\"",
+    "sha256": "837bb68f87a5ba79bf82558d78894475491353f452afd9907a7910836e75ae99"
+  },
+  "dfu-toe.png": {
+    "source_url": "unknown (restored as it was)",
+    "license_tag": "RESTORED-ANDY-2026-12-09",
+    "retrieval_timestamp": "2026-12-09T00:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-09: \"Shoot, I am frustrated with all the images which where removed. We needed to go thru each one, one at a time, so reverse all the ones you removed recently\"",
+    "sha256": "23d00d1e24260da70b741d62799ec40377876805abad98a788a51f89d024ab17"
+  },
+  "dfu-charcot-active.jpg": {
+    "source_url": "unknown (restored as it was)",
+    "license_tag": "RESTORED-ANDY-2026-12-09",
+    "retrieval_timestamp": "2026-12-09T00:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-09: \"Shoot, I am frustrated with all the images which where removed. We needed to go thru each one, one at a time, so reverse all the ones you removed recently\"",
+    "sha256": "56597892a9b653cbb0fcf954684ec5dd16edb19a99d72313a31428b32bc9671f"
   }
 }

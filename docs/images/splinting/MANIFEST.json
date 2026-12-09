@@ -16,5 +16,19 @@
     "andy_approval_commit": "Andy approved image audit fix batch 2, 2026-12-08",
     "notes": "Original SVG ulnar gutter splint schematic (MCP 70-90 degrees); replaces ulnar-gutter.png (untraceable).",
     "sha256": "e97790002f6b2bbc5aa0f2fbd559079d7bbc327a795d5b8b519e3e45848a3734"
+  },
+  "proper-application.png": {
+    "source_url": "unknown (restored as it was)",
+    "license_tag": "RESTORED-ANDY-2026-12-09",
+    "retrieval_timestamp": "2026-12-09T00:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-09: \"Shoot, I am frustrated with all the images which where removed. We needed to go thru each one, one at a time, so reverse all the ones you removed recently\"",
+    "sha256": "363888d8ed04bc841d67d7e9f21ab11edfd9440bba550cedbf009555c46c11c0"
+  },
+  "functional-brace.png": {
+    "source_url": "unknown (restored as it was)",
+    "license_tag": "RESTORED-ANDY-2026-12-09",
+    "retrieval_timestamp": "2026-12-09T00:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-09: \"Shoot, I am frustrated with all the images which where removed. We needed to go thru each one, one at a time, so reverse all the ones you removed recently\"",
+    "sha256": "90526753b239912303ce755e2aecd8c474b0c0b56434c441a0e4ec04cd7c5ace"
   }
 }

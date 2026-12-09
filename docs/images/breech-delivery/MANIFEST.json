@@ -98,5 +98,19 @@
     "andy_approval_commit": "Andy approved image audit fix batch 2, 2026-12-08",
     "notes": "A Set of Anatomical Tables, with Explanations (Edinburgh, about 1792 edition; first published 1754), Plate 14. Local file is a slightly rescaled copy of the Commons file (775x1200 vs 763x1181). Commons describes it as 'vertex presentation, occiput anterior', but the plate shows a frank breech.",
     "sha256": "28def3fbd90d9a0ea1bff0e99e726d6665996a3d0ca785fccd62fdeedf7a7216"
+  },
+  "hirst-1898-fig542-forceps-on-breech.jpg": {
+    "source_url": "unknown (restored as it was)",
+    "license_tag": "RESTORED-ANDY-2026-12-09",
+    "retrieval_timestamp": "2026-12-09T00:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-09: \"Shoot, I am frustrated with all the images which where removed. We needed to go thru each one, one at a time, so reverse all the ones you removed recently\"",
+    "sha256": "3e1765c320ab27ebba70ca389bd6d75ac3b6d38e0836badbc59bdf2859ea32e5"
+  },
+  "hirst-1898-fig565-method-of-seizing-breech.jpg": {
+    "source_url": "unknown (restored as it was)",
+    "license_tag": "RESTORED-ANDY-2026-12-09",
+    "retrieval_timestamp": "2026-12-09T00:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-09: \"Shoot, I am frustrated with all the images which where removed. We needed to go thru each one, one at a time, so reverse all the ones you removed recently\"",
+    "sha256": "9273a24a07725baca309a91f9a648f7497ce7eea0f5cf819e7b496063e464894"
   }
 }

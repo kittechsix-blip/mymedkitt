@@ -25,5 +25,12 @@
     "andy_approval_commit": "Andy approved image audit fix batch 2, 2026-12-08",
     "notes": "Original SVG; replaces an uncredited image.",
     "sha256": "80079e3774a945a6d0b32d61e3c29dd1fb2ff2cd9466fe904f9df4ce1bbe0f28"
+  },
+  "proper-placement-cxr.png": {
+    "source_url": "unknown (restored as it was)",
+    "license_tag": "RESTORED-ANDY-2026-12-09",
+    "retrieval_timestamp": "2026-12-09T00:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-09: \"Shoot, I am frustrated with all the images which where removed. We needed to go thru each one, one at a time, so reverse all the ones you removed recently\"",
+    "sha256": "6332570d9002582e4201b80657df0967dbe07ac718cea38a0eb3c824c69a046c"
   }
 }

@@ -150,6 +150,12 @@ export const SHOULDER_DYSTOCIA_NODES: DecisionNode[] = [
     summary: 'MOST RELIABLE maneuver — 84% single-maneuver success (Hoffman 2011 NICHD). Flex elbow via antecubital pressure, grasp forearm/wrist only, sweep across fetal chest. Menticoglou axillary traction if arm cannot be reached.',
     safetyLevel: 'critical',
 
+    images: [
+      {
+        src: 'images/shoulder-dystocia/posterior-arm-delivery.jpg',
+        alt: 'Two-panel illustration showing delivery of the posterior arm: clinician\'s hand reaches along the sacral hollow, applies pressure to the antecubital fossa to flex the elbow, then grasps the forearm and sweeps the arm across the fetal chest to deliver it first, reducing the bisacromial diameter and releasing the impacted anterior shoulder',
+      },
+    ],
     next: 'sd-second-check',
   },
 

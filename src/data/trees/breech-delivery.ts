@@ -311,6 +311,13 @@ export const BREECH_DELIVERY_NODES: DecisionNode[] = [
     next: 'breech-extended-legs',
     summary: 'Keep back anterior (sacrum to mom\'s symphysis). Grip fetal iliac crests with thumbs on sacrum — NEVER abdomen.',
     safetyLevel: 'warning',
+    images: [
+      {
+        src: 'images/breech-delivery/hirst-1898-fig565-method-of-seizing-breech.jpg',
+        alt: 'Illustration showing the proper grip of the fetal pelvis with thumbs on the sacrum and fingers around the iliac crests',
+        caption: 'Method of seizing the breech: thumbs on sacrum, fingers wrapping the iliac crests. Never grip the abdomen. Hirst, 1898 — PD.',
+      },
+    ],
   },
 
   {
@@ -414,6 +421,13 @@ export const BREECH_DELIVERY_NODES: DecisionNode[] = [
     next: 'breech-burns-marshall-option',
     summary: 'MSV: Body straddles arm, middle finger in mouth on MAXILLA (not mandible), other hand on shoulders. Downward traction → elevate.',
     safetyLevel: 'critical',
+    images: [
+      {
+        src: 'images/breech-delivery/hirst-1898-fig542-forceps-on-breech.jpg',
+        alt: 'Illustration of forceps applied to the aftercoming fetal head during breech delivery, similar to Piper forceps technique',
+        caption: 'Forceps on the aftercoming head (Piper-style application) — alternative to MSV when manual head flexion fails. Hirst, 1898 — PD.',
+      },
+    ],
   },
 
   {

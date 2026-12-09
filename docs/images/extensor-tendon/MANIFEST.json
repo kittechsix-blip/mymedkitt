@@ -25,5 +25,26 @@
     "andy_approval_commit": "Andy approved image audit fix batch 1, 2026-12-08",
     "notes": "Original SVG: Boutonniere schematic. Replaces an AI-generated/unsuitable image.",
     "sha256": "42cf88ee369fdff6678e13365f4e7e450724ce4cf9de4c3f144cad57b585f535"
+  },
+  "bunnell-stitch.png": {
+    "source_url": "unknown (restored as it was)",
+    "license_tag": "RESTORED-ANDY-2026-12-09",
+    "retrieval_timestamp": "2026-12-09T00:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-09: \"Shoot, I am frustrated with all the images which where removed. We needed to go thru each one, one at a time, so reverse all the ones you removed recently\"",
+    "sha256": "1e50ee1bf2181bdea86857b00c18f4c1b1904e74b8c59f64d12f1547607c5029"
+  },
+  "figure-8-suture.png": {
+    "source_url": "unknown (restored as it was)",
+    "license_tag": "RESTORED-ANDY-2026-12-09",
+    "retrieval_timestamp": "2026-12-09T00:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-09: \"Shoot, I am frustrated with all the images which where removed. We needed to go thru each one, one at a time, so reverse all the ones you removed recently\"",
+    "sha256": "94bd738563a9376db323293584ae5715084906feaba8206f14554cac074e2960"
+  },
+  "dermatotenodesis.png": {
+    "source_url": "unknown (restored as it was)",
+    "license_tag": "RESTORED-ANDY-2026-12-09",
+    "retrieval_timestamp": "2026-12-09T00:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-09: \"Shoot, I am frustrated with all the images which where removed. We needed to go thru each one, one at a time, so reverse all the ones you removed recently\"",
+    "sha256": "e19e5fb9c89b712db226f2a0fc016d56370049477548817539efb5a7481c86b6"
   }
 }

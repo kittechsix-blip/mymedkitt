@@ -105,6 +105,13 @@ export const THORACOTOMY_PROCEDURE_NODES = [
         title: 'Open Pericardium',
         body: 'Open the pericardium when tamponade or cardiac injury is possible.\n\nSteps:\n1. Identify phrenic nerve running along the lateral pericardium.\n2. Grasp/tent pericardium anterior to the phrenic nerve.\n3. Make a small opening with scissors or scalpel.\n4. Extend longitudinally from apex toward aortic root, staying anterior to phrenic nerve.\n5. Evacuate clot, deliver the heart and inspect it fully; a small wound can hide significant tamponade.\n\nAvoid injuring the phrenic nerve or myocardium.',
         citation: [3, 4, 6],
+        images: [
+            {
+                src: 'images/thoracotomy/pericardium-phrenic-nerve-photo.jpg',
+                alt: 'Pericardium opened parallel to the left phrenic nerve',
+                caption: 'Open the pericardium parallel/anterior to the left phrenic nerve.',
+            },
+        ],
         next: 'thorac-cardiac-control',
         summary: 'Open pericardium anterior to phrenic nerve; evacuate tamponade and inspect heart.',
         safetyLevel: 'critical',

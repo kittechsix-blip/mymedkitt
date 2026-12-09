@@ -11,5 +11,13 @@
     "andy_approval_commit": "Andy approved image audit fix batch 4, 2026-12-08",
     "notes": "Replaces an uncredited PNG. Commons attribution request: Cancer Research UK / Wikimedia Commons (VRT permission confirmed).",
     "sha256": "268549952d474b684ef098fd5787f09b8a7e0933db6a67e6ce9664b8e60a01ef"
+  },
+  "ez-spray.jpg": {
+    "source_url": "https://www.pulmodyne.com/wp-content/uploads/2021/10/Pulmodyne-2021082518988-2-600x458.jpg",
+    "license_tag": "RESTORED-ANDY-2026-12-09",
+    "retrieval_timestamp": "2026-12-09T00:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-09: \"Shoot, I am frustrated with all the images which where removed. We needed to go thru each one, one at a time, so reverse all the ones you removed recently\"",
+    "notes": "Pulmodyne manufacturer photograph, no open license asserted (from the old EZ-SPRAY-SOURCE.json, restored alongside; approved 2026-09-13).",
+    "sha256": "bbeb780d732f745800fee128c6e33e2c5806b286e49a00a0de9bc3b1f5fe8640"
   }
 }

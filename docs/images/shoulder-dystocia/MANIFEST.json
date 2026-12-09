@@ -16,5 +16,12 @@
     "andy_approval_commit": "Andy approved image audit fix batch 2, 2026-12-08",
     "notes": "Original SVG side view of McRoberts with suprapubic pressure; replaces an AI image whose embedded text said the maneuver opens the birth canal, contradicting the node.",
     "sha256": "cb9165db265ce67b1088c27a9d8031a18ee753e1bd453803277836f3ff7e3517"
+  },
+  "posterior-arm-delivery.jpg": {
+    "source_url": "unknown (restored as it was)",
+    "license_tag": "RESTORED-ANDY-2026-12-09",
+    "retrieval_timestamp": "2026-12-09T00:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-09: \"Shoot, I am frustrated with all the images which where removed. We needed to go thru each one, one at a time, so reverse all the ones you removed recently\"",
+    "sha256": "3241f64d034d5e7bd03deeea984042e291f029b5d960d21803be3813df14226e"
   }
 }

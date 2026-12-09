@@ -18,5 +18,12 @@
     "retrieval_timestamp": "2026-12-08T19:00:00Z",
     "andy_approval_commit": "Andy approved image audit fix batch 3, 2026-12-08",
     "sha256": "bc8fa8e53a1fcf663c19e4c873345c0c0445ba6b6d58e411e9283a4a7037da72"
+  },
+  "pericardium-phrenic-nerve-photo.jpg": {
+    "source_url": "unknown (restored as it was)",
+    "license_tag": "RESTORED-ANDY-2026-12-09",
+    "retrieval_timestamp": "2026-12-09T00:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-09: \"Shoot, I am frustrated with all the images which where removed. We needed to go thru each one, one at a time, so reverse all the ones you removed recently\"",
+    "sha256": "03dc14ffd79762d0de3f538c1ff6ff9594c99b9590f12ef7b8dd456e7d562196"
   }
 }
