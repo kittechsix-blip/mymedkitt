@@ -5,7 +5,7 @@ export const BRADYCARDIC_ARREST_CRITICAL_ACTIONS = [
     { text: 'Transcutaneous pacing FIRST — do not wait for medications', nodeId: 'brady-tcp' },
     { text: 'Set TCP rate 60-80 bpm, increase mA until electrical capture', nodeId: 'brady-tcp' },
     { text: 'Confirm mechanical capture — electrical capture alone is insufficient', nodeId: 'brady-capture' },
-    { text: 'Atropine 1mg IV × 3 doses — often ineffective in infranodal block', nodeId: 'brady-atropine' },
+    { text: 'Atropine 1mg IV q3-5 min, max 3mg: ONLY for bradycardia WITH a pulse. Not for pulseless arrest (PEA/asystole): give CPR + epinephrine 1mg. Often ineffective in infranodal block', nodeId: 'brady-atropine' },
     { text: 'Epinephrine infusion 2-10 mcg/min as bridge', nodeId: 'brady-epi-infusion' },
     { text: 'Hyperkalemia: calcium chloride 1 g IV immediately (preferred in arrest, even peripherally) or calcium gluconate 3 g IV', nodeId: 'brady-causes' },
     { text: 'Hypothermia exception: defer pacing, active rewarming to >30°C first', nodeId: 'brady-tor' },
@@ -149,7 +149,7 @@ export const BRADYCARDIC_ARREST_NODES = [
         body: 'Treatable causes of bradycardic arrest:\n\n• **Hyperkalemia** (wide QRS, peaked T): [Calcium Chloride](#/drug/calcium-chloride/hyperkalemia) 1 g IV (preferred in arrest, even peripherally) or [Calcium Gluconate](#/drug/calcium-gluconate/hyperkalemia) 3 g IV + bicarb + insulin/dextrose\n• **Hypothermia**: active rewarming, defer pacing until >30°C (myocardium irritable below 30°C)\n• **Drug toxicity**: beta blocker → [Glucagon](#/drug/glucagon/beta blocker overdose) 3-10mg IV; Ca channel blocker → calcium + high-dose insulin; Digoxin → [DigiFab](#/drug/digifab/digoxin toxicity)\n• **AV block** (complete): temporary pacing bridge → TVP → permanent pacer\n• **Lyme carditis** (tick exposure, endemic area, young patient with high-grade AV block): [Lyme Carditis](#/tree/lyme-disease/node/lyme-carditis-recognize) — IV ceftriaxone, temporary pacing, no acute permanent pacemaker\n• **Hypoxia**: airway + oxygenation first\n• **Myocardial infarction**: inferior STEMI → right-sided ECG\n\n**Remember:** Treat the cause, not just the rhythm',
         citation: [2, 3, 5, 10],
         next: 'brady-cause-check',
-        summary: 'HyperK: calcium gluconate 1-3g IV stat — hypothermia: rewarm >30C before pacing',
+        summary: 'HyperK: calcium chloride 1g IV or calcium gluconate 3g IV stat — hypothermia: rewarm >30C before pacing',
         safetyLevel: 'critical',
     },
     {

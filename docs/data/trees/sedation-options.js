@@ -460,7 +460,7 @@ Major risks:
 - EPS/akathisia/dystonia, hypotension, oversedation when combined.
 
 Avoid/caution:
-- QTc >500 ms, congenital long QT, torsades history, severe hypoK/hypoMg, high-risk QT polypharmacy.
+- QTc >500 ms, congenital long QT, torsades history, severe hypoK/hypoMg, high-risk QT polypharmacy. Label note: the FDA label contraindicates droperidol with known or suspected QT prolongation (QTc >440 ms in males, >450 ms in females) and calls for a 12-lead ECG before dosing in all patients; giving it at a QTc between those cut-offs and 500 ms is off-label.
 - Parkinson disease, Lewy body dementia.
 - Antipsychotic-only therapy for stimulant-associated life-threatening hyperthermia.`,
         recommendation: 'Droperidol is a strong ED agitation option, but check QT risk when practical and avoid repeated dosing in high-risk QT patients.',
