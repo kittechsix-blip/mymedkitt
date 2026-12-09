@@ -461,7 +461,7 @@ export const UPPER_GI_BLEED_CITATIONS: Citation[] = [
   { num: 7, text: 'EMCrit IBCC. GI Bleeding Chapter. emcrit.org/ibcc/gib.' },
   { num: 8, text: 'Villanueva C, et al. Transfusion Strategies for Acute Upper Gastrointestinal Bleeding. N Engl J Med. 2013;368(1):11-21.' },
   { num: 9, text: 'Gralnek IM, et al. Diagnosis and management of nonvariceal upper gastrointestinal hemorrhage: European Society of Gastrointestinal Endoscopy (ESGE) Guideline. Endoscopy. 2021;53(3):300-332.' },
-  { num: 10, text: 'Barkun AN, et al. The effect of intravenous erythromycin prior to endoscopy in acute nonvariceal upper-GI bleeding: a systematic review and meta-analysis. Endoscopy. 2022.' },
+  { num: 10, text: 'Rahman R, et al. Pre-endoscopic erythromycin administration in upper gastrointestinal bleeding: an updated meta-analysis and systematic review. Ann Gastroenterol. 2016;29(3):312-317.' },
   { num: 11, text: 'Lau JYW, et al. Timing of Endoscopy for Acute Upper Gastrointestinal Bleeding. N Engl J Med. 2020;382(14):1299-1308.' },
   { num: 12, text: 'de Franchis R, et al. Baveno VII: Renewing consensus in portal hypertension. J Hepatol. 2022;76(4):959-974.' },
   { num: 13, text: 'Chavez-Tapia NC, et al. Antibiotic prophylaxis for cirrhotic patients with upper gastrointestinal bleeding. Cochrane Database Syst Rev. 2010.' },
