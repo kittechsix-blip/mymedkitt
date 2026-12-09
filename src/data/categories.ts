@@ -355,6 +355,15 @@ export const DEFAULT_CATEGORIES: Category[] = [
         entryNodeId: 'pe-start',
       },
       {
+        id: 'pulmonary-hypertension',
+        title: 'Pulmonary Hypertension: Critically Ill',
+        subtitle: 'First Look → The Pump → Diagnosis → RV Triad → Airway → Rescue → Do No Harm',
+        categoryId: 'critical-care',
+        version: '1.0',
+        nodeCount: 29,
+        entryNodeId: 'ph-start',
+      },
+      {
         id: 'dyspnea-hub',
         title: 'Shortness of Breath Hub',
         subtitle: 'Sick Check → Time-Critical Exclusions → Rescue/Reassess → Imaging → Dispo',

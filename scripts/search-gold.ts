@@ -21,6 +21,13 @@ export const GOLD: GoldQuestion[] = [
   { q: 'valproic acid overdose dialysis', expect: ['tree:valproate-toxicity', 'node:valproate-toxicity/vpa-extrip'] },
   { q: 'valproate hyperammonemia carnitine dose', expect: ['tree:valproate-toxicity', 'node:valproate-toxicity/vpa-carnitine', 'calc:vpa-l-carnitine'] },
   { q: 'depakote overdose', expect: ['tree:valproate-toxicity'] },
+  // Pulm/Critical Care: pulmonary hypertension, critically ill
+  { q: 'epoprostenol pump stopped', expect: ['tree:pulmonary-hypertension', 'node:pulmonary-hypertension/ph-pump-rules', 'info:ph-pump-emergency'] },
+  { q: 'flolan line broken', expect: ['tree:pulmonary-hypertension', 'node:pulmonary-hypertension/ph-line-steps', 'info:ph-pump-emergency'] },
+  { q: 'pulmonary hypertension intubation', expect: ['tree:pulmonary-hypertension', 'node:pulmonary-hypertension/ph-prep', 'info:ph-intubation-checklist'] },
+  { q: 'rv failure pressor', expect: ['tree:pulmonary-hypertension', 'node:pulmonary-hypertension/ph-pressure', 'info:ph-rv-triad'] },
+  { q: 'treprostinil half life', expect: ['info:ph-home-meds', 'node:pulmonary-hypertension/ph-pump-id', 'tree:pulmonary-hypertension'] },
+  { q: 'pulmonary hypertension do not', expect: ['info:ph-do-no-harm', 'node:pulmonary-hypertension/ph-dnh', 'tree:pulmonary-hypertension'] },
   // Ortho: bursitis
   { q: 'septic olecranon bursitis workup', expect: ['tree:bursitis', 'node:bursitis/bur-workup', 'node:bursitis/bur-aspirate'] },
   { q: 'prepatellar bursitis antibiotics', expect: ['tree:bursitis', 'node:bursitis/bur-septic-rx', 'info:bursitis-antibiotics'] },

@@ -1,0 +1,35 @@
+{
+  "ph-cxr.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Schwere_pulmonale_Hypertonie_51W_-_CR_pa_-_001.jpg",
+    "license_tag": "CC-BY-SA-4.0",
+    "license_evidence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "author": "Hellerhoff",
+    "description": "PA chest radiograph in severe pulmonary hypertension; arrows mark prominent central pulmonary arteries; incidental funnel chest",
+    "notes": "Commons extmetadata license CC BY-SA 4.0 read from the API on 2026-12-09. Fetched as a 1600 px thumbnail request; the original is smaller so delivered at 1057x1123. Viewed by eye before use.",
+    "retrieval_timestamp": "2026-12-09T18:00:00Z",
+    "andy_approval_commit": "Andy requested the Pulmonary Hypertension consult 2026-12-09 ('Get it done'); image rule decisions/2026-11-15-mymedkitt-image-license-rule.md",
+    "sha256": "9a5ab76185dae360f963ab9fefe4feabe016d140345ca36efcdacbde20fa6cc5"
+  },
+  "rv-strain-ecg.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Pulmonary_embolism_ECG.jpg",
+    "license_tag": "CC-BY-2.0",
+    "license_evidence_url": "https://creativecommons.org/licenses/by/2.0/",
+    "author": "Walter Serra, Giuseppe De Iaco, Claudio Reverberi, Tiziano Gherli",
+    "description": "12-lead ECG in pulmonary embolism: sinus tachycardia about 150 per minute with right bundle branch block (per the Commons description)",
+    "notes": "Commons extmetadata license CC BY 2.0 read from the API on 2026-12-09. Delivered at 922x670. Viewed by eye. Shows acute RV pressure load from PE, not chronic PH; the caption says so. The first candidate (Fallaner QR-in-V1) was a line schematic, not an ECG, and was replaced.",
+    "retrieval_timestamp": "2026-12-09T18:00:00Z",
+    "andy_approval_commit": "Andy requested the Pulmonary Hypertension consult 2026-12-09 ('Get it done'); image rule decisions/2026-11-15-mymedkitt-image-license-rule.md",
+    "sha256": "50735fdcdcd41b8db74c605656f81ae9baba1b29c564051fd5e195de9d6f3970"
+  },
+  "rv-hypertrophy.png": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Right_Ventricular_hypertrophy.svg",
+    "license_tag": "PD-self",
+    "license_evidence_url": "https://commons.wikimedia.org/wiki/File:Right_Ventricular_hypertrophy.svg",
+    "author": "Mariana Ruiz Villarreal (LadyofHats)",
+    "description": "Diagram comparing a normal heart with right ventricular hypertrophy (thickened RV wall)",
+    "notes": "Public domain, released by the author; Commons license read from the API on 2026-12-09. PNG rendering of the SVG at 1280x933 via Special:FilePath width=1200. Viewed by eye. Credit shown anyway.",
+    "retrieval_timestamp": "2026-12-09T18:00:00Z",
+    "andy_approval_commit": "Andy requested the Pulmonary Hypertension consult 2026-12-09 ('Get it done'); image rule decisions/2026-11-15-mymedkitt-image-license-rule.md",
+    "sha256": "2d332cf46f7c9120f1663625bff4dbab8475e41e13f5d2caca44dc4675604d34"
+  }
+}

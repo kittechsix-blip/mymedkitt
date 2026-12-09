@@ -22,7 +22,7 @@ export const RHF_NODES = [
         type: 'info',
         module: 1,
         title: 'Right Heart Failure — Phenotype Recognition',
-        body: 'Right heart failure (RHF) is high-mortality and easy to miss. Classic phenotype:\n\n• **Clear lungs + elevated JVP + cool extremities** (vs LHF: wet lungs + JVP + cool)\n• Hypotension out of proportion to exam\n• Hypoxia without obvious LV dysfunction\n• Refractory to fluids — or **gets worse** with fluids\n• Common ED triggers: massive/submassive PE, RV MI, acute-on-chronic PAH crisis, sepsis-induced RV failure, post-LVAD RV failure, severe ARDS\n\n**Why this consult exists:** RV physiology is opposite to LV. Things that help LV failure (fluids, afterload reducers, propofol, phenyl) frequently kill RV failure patients. [1][2]',
+        body: 'Right heart failure (RHF) is high-mortality and easy to miss. Classic phenotype:\n\n• **Clear lungs + elevated JVP + cool extremities** (vs LHF: wet lungs + JVP + cool)\n• Hypotension out of proportion to exam\n• Hypoxia without obvious LV dysfunction\n• Refractory to fluids — or **gets worse** with fluids\n• Common ED triggers: massive/submassive PE, RV MI, acute-on-chronic PAH crisis, sepsis-induced RV failure, post-LVAD RV failure, severe ARDS\n\n**Why this consult exists:** RV physiology is opposite to LV. Things that help LV failure (fluids, afterload reducers, propofol, phenyl) frequently kill RV failure patients. [1][2]\n\nRelated: [Pulmonary Hypertension consult](#/tree/pulmonary-hypertension)',
         options: [
             { label: 'Hemodynamically unstable now (SBP <90, lactate >4, AMS)', next: 'rhf-unstable-resus', urgency: 'critical' },
             { label: 'Stable but high suspicion — POCUS + workup', next: 'rhf-pocus' },
