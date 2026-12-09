@@ -66,7 +66,7 @@ export const UNKNOWN_INGESTION_HUB_NODES: DecisionNode[] = [
     type: 'result',
     module: 2,
     title: 'Salicylate Toxicity',
-    body: 'Open [Salicylate](#/tree/salicylate).\n\n**Next 5 minutes:** isotonic bicarbonate drip (target urine pH >7.5), serial levels q2h, EXTRIP-criteria hemodialysis \u2014 **recommended:** level >100 mg/dL, or >90 mg/dL with impaired kidney function, altered mental status, new hypoxemia requiring oxygen, or failure of standard therapy; **suggested:** level >90 mg/dL, or >80 mg/dL with impaired kidney function, or pH \u22647.20. (EXTRIP frames thresholds by kidney function, not acute vs chronic; many toxicologists call nephrology as levels approach 60.) AVOID intubation unless absolutely necessary - apnea + acidosis kills.',
+    body: 'Open [Salicylate](#/tree/salicylate).\n\n**Next 5 minutes:** isotonic bicarbonate drip (target urine pH >7.5), serial levels q2h, EXTRIP-criteria hemodialysis \u2014 **recommended (any one):** level >100 mg/dL; level >90 mg/dL with impaired kidney function; altered mental status (any level); new hypoxemia requiring oxygen (any level); or failure of standard therapy (any level); **suggested:** level >90 mg/dL, or >80 mg/dL with impaired kidney function, or pH \u22647.20. (EXTRIP frames thresholds by kidney function, not acute vs chronic; many toxicologists call nephrology as levels approach 60.) AVOID intubation unless absolutely necessary - apnea + acidosis kills.',
     recommendation: 'Bicarbonate + dialysis. Intubation is dangerous - the patient breathes off the acid.',
     citation: [3, 5, 9],
     safetyLevel: 'critical',
