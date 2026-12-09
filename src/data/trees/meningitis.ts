@@ -110,7 +110,7 @@ export const MENINGITIS_NODES: DecisionNode[] = [
     type: 'question',
     module: 2,
     title: 'CT Before Lumbar Puncture?',
-    body: '[CT Before LP Criteria](#/info/mening-ct-criteria) \u2014 international guideline comparison.\n\nCT is NOT needed before LP in most patients. CT is insensitive for meningitis/encephalitis. [12]\n\nHerniation after LP is rare: only **0.1%** deteriorated within 1 hour, and **91%** who deteriorated had a prior normal CT. [18]\n\n**CT IS indicated before LP if ANY of the following:** [12,18,27]',
+    body: '[CT Before LP Criteria](#/info/mening-ct-criteria) \u2014 international guideline comparison.\n\nCT is NOT needed before LP in most patients. CT is insensitive for meningitis/encephalitis. [12]\n\nHerniation after LP is rare: Herniation after LP is rare: only **0.1%** deteriorated within 1 hour, and 43 of the 47 patients (**91%**) with deterioration possibly related to LP had already had a CT before LP (raters agreed on a CT contraindication in only 14% of them), so a prior CT does not reliably predict deterioration. [18]\n\n**CT IS indicated before LP if ANY of the following:** [12,18,27]',
     citation: [12, 18, 27],
     options: [
       {
