@@ -348,7 +348,7 @@ export const LE_FORT_FRACTURE_MODULE_LABELS = [
 ];
 
 export const LE_FORT_FRACTURE_CITATIONS: Citation[] = [
-  { num: 1, text: 'Le Fort R. Etude expérimentale sur les fractures de la machoire supérieure. Rev Chir Paris. 1901;23:208-227, 360-379, 479-507.' },
+  { num: 1, text: 'Le Fort R. Étude expérimentale sur les fractures de la mâchoire supérieure. Rev Chir Paris. 1901;23:208-227, 360-379, 479-507.' },
   { num: 2, text: 'Nguyen M, Koshy JC, Hollier LH Jr. Pearls of nasoorbitoethmoid trauma management. Semin Plast Surg. 2010;24(4):383-388.' },
   { num: 3, text: 'Mundinger GS, et al. Le Fort Fractures: Current Classification, Evaluation, and Management. JAMA Facial Plast Surg. 2013;15(2):108-113.' },
   { num: 4, text: 'Kovács AF, Ghahremani M. Minimization of ischemic tissue necrosis by careful dissection and early revascularization. Br J Oral Maxillofac Surg. 2001;39:429-435.' },
