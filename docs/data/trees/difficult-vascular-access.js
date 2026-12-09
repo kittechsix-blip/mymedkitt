@@ -12,7 +12,7 @@ export const DIFFICULT_VASCULAR_ACCESS_NODES = [
             {
                 src: 'images/difficult-vascular-access/intraosseous-infusion.png',
                 alt: 'Intraosseous humeral head infusion contrast image',
-                caption: 'Intraosseous access provides rapid noncollapsible vascular access when IV access fails. Wikimedia Commons, CC BY-SA 4.0.',
+                caption: 'Axial CT with EZ-IO needle in the right humeral head and contrast infusion. Intraosseous access provides rapid noncollapsible vascular access when IV access fails. Image: JasonRobertYoungMD, Wikimedia Commons, CC BY-SA 4.0.',
             },
         ],
         next: 'dva-urgency',

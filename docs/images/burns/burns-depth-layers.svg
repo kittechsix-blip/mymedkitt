@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 500" width="860" height="500" role="img" aria-labelledby="title desc">
+  <title id="title">Burn depth tiers against skin layers</title>
+  <desc id="desc">Skin cross-section with epidermis, superficial and deep dermis, subcutaneous fat and muscle. Five horizontal lines mark how deep each burn tier reaches: 1 epidermal, 2 superficial partial thickness, 3 deep partial thickness, 4 full thickness, 5 fourth degree into muscle.</desc>
+  <style>
+    .bg { fill: #FBF8F2; }
+    .epi { fill: #F2C9B0; stroke: #8A6A55; stroke-width: 2; }
+    .sd { fill: #EBA98F; stroke: #8A6A55; stroke-width: 2; }
+    .dd { fill: #DB8D7B; stroke: #8A6A55; stroke-width: 2; }
+    .fat { fill: #F5E3A0; stroke: #8A6A55; stroke-width: 2; }
+    .mus { fill: #B5483F; stroke: #7E2E28; stroke-width: 2; }
+    .lay { font: 600 15px system-ui, -apple-system, Helvetica, Arial, sans-serif; fill: #2B2118; }
+    .tier { font: 400 16px system-ui, -apple-system, Helvetica, Arial, sans-serif; fill: #2B2118; }
+    .tierb { font: 700 16px system-ui, -apple-system, Helvetica, Arial, sans-serif; fill: #A12B20; }
+    .line { stroke: #C0392B; stroke-width: 2.5; stroke-dasharray: 8 5; }
+    .dot { fill: #C0392B; }
+    .foot { font: 400 14px system-ui, -apple-system, Helvetica, Arial, sans-serif; fill: #5A5148; }
+    .brace { fill: none; stroke: #6B6258; stroke-width: 2; }
+  </style>
+  <rect class="bg" width="860" height="500" rx="14"/>
+  <!-- skin layers, top y=60 -->
+  <rect class="epi" x="190" y="60" width="200" height="30"/>
+  <rect class="sd" x="190" y="90" width="200" height="60"/>
+  <rect class="dd" x="190" y="150" width="200" height="100"/>
+  <rect class="fat" x="190" y="250" width="200" height="90"/>
+  <rect class="mus" x="190" y="340" width="200" height="90"/>
+  <!-- layer labels -->
+  <text class="lay" x="176" y="81" text-anchor="end">Epidermis</text>
+  <text class="lay" x="176" y="124" text-anchor="end">Superficial</text>
+  <text class="lay" x="176" y="144" text-anchor="end">dermis</text>
+  <text class="lay" x="176" y="204" text-anchor="end">Deep dermis</text>
+  <text class="lay" x="176" y="300" text-anchor="end">Subcutaneous fat</text>
+  <text class="lay" x="176" y="390" text-anchor="end">Muscle</text>
+  <!-- depth lines -->
+  <line class="line" x1="190" y1="90" x2="430" y2="90"/><circle class="dot" cx="390" cy="90" r="4"/>
+  <line class="line" x1="190" y1="150" x2="430" y2="150"/><circle class="dot" cx="390" cy="150" r="4"/>
+  <line class="line" x1="190" y1="236" x2="430" y2="236"/><circle class="dot" cx="390" cy="236" r="4"/>
+  <line class="line" x1="190" y1="272" x2="430" y2="272"/><circle class="dot" cx="390" cy="272" r="4"/>
+  <line class="line" x1="190" y1="400" x2="430" y2="400"/><circle class="dot" cx="390" cy="400" r="4"/>
+  <!-- tier labels -->
+  <text class="tierb" x="446" y="96">1. Epidermal</text>
+  <text class="tierb" x="446" y="156">2. Superficial partial thickness</text>
+  <text class="tierb" x="446" y="226">3. Deep partial thickness</text>
+  <text class="tierb" x="446" y="284">4. Full thickness (3rd degree)</text>
+  <text class="tierb" x="446" y="406">5. Fourth degree</text>
+  <text class="tier" x="446" y="428">Muscle, tendon or bone</text>
+  <text class="foot" x="430" y="470" text-anchor="middle">Each tier burns down to its line and includes every layer above it. Original schematic, not to scale.</text>
+</svg>

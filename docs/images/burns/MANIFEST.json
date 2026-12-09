@@ -10,5 +10,40 @@
     "retrieval_timestamp": "2026-12-05T00:00:00Z",
     "andy_approval_commit": "Andy 2026-12-05: replace old escharotomy cut-line drawing with open-source image",
     "sha256": "c4af92846aa6b67b0284a7639273f4118625c15511021440cb8bdbf2f425839f"
+  },
+  "burns-rule-of-nines.svg": {
+    "title": "Wallace rule of nines-en.svg",
+    "author": "Jmarchn",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Wallace_rule_of_nines-en.svg",
+    "license_tag": "CC-BY-SA-3.0",
+    "license_evidence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "modifications": "None (byte-identical to Commons, sha1 1b91c73ce8e146ac911b0d3fdada5f0a5fe1c58a)",
+    "placement": "burn-tbsa-adult node",
+    "retrieval_timestamp": "2026-12-08T20:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 4, 2026-12-08",
+    "notes": "Replaces an uncredited web screenshot (Google image lens icon visible). Percentages checked against the node body: head and neck 9, each arm 9, trunk 36, genitalia 1, each leg 18.",
+    "sha256": "9e62dd74a998bdf265516c93f1472dc34626f587c8a177d1eac5896131ce067c"
+  },
+  "burns-lund-browder.png": {
+    "title": "Lund-Browder chart-burn injury area.PNG",
+    "author": "U.S. Department of Health and Human Services (REMM, National Library of Medicine)",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Lund-Browder_chart-burn_injury_area.PNG",
+    "license_tag": "PD-USGov",
+    "license_evidence_url": "https://commons.wikimedia.org/wiki/File:Lund-Browder_chart-burn_injury_area.PNG",
+    "modifications": "None (byte-identical to Commons, sha1 07756166e361e14e9ddd15dad398464393de5cd2)",
+    "placement": "burn-tbsa-peds node",
+    "retrieval_timestamp": "2026-12-08T20:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 4, 2026-12-08",
+    "notes": "Replaces two uncredited scanned charts; the one labelled child was an adult-style chart. Age table values (head 19/17/13/11, thigh 5.5/6.5/8/8.5, leg 5/5/5.5/6) match the node body table.",
+    "sha256": "23bd41d9804d2c6cec85b0a399406af2708c8e852ec55d35d4b66d99a2dcab7f"
+  },
+  "burns-depth-layers.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-08T20:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 4, 2026-12-08",
+    "notes": "Original SVG: five burn depth tiers against skin layers. Replaces an uncredited stock vector skin block.",
+    "sha256": "98ea4e159f416234aee15a37ad243ab6a2c21efd8008d38d8e53d7497e7a5710"
   }
 }

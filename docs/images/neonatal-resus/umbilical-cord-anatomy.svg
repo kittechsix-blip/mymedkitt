@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-labelledby="title desc">
+  <title id="title">Umbilical cord cross-section: two arteries and one vein</title>
+  <desc id="desc">Schematic cross-section of the umbilical cord. Two small, thick-walled arteries sit above one large, thin-walled vein. The vein is the vessel to catheterize for an emergency umbilical venous catheter.</desc>
+  <style>
+    .bg { fill: #FBF8F2; }
+    .cord { fill: #EBCFB8; stroke: #8A7358; stroke-width: 4; }
+    .aw { fill: #B23A3A; stroke: #7E2424; stroke-width: 2; }
+    .al { fill: #FBF8F2; stroke: #7E2424; stroke-width: 2; }
+    .vw { fill: #7FA6E0; stroke: #2F5FA8; stroke-width: 3; }
+    .vl { fill: #D6E4FA; stroke: #2F5FA8; stroke-width: 2; }
+    .lead { fill: none; stroke: #6B6258; stroke-width: 1.8; }
+    .ta { font: 700 18px system-ui, -apple-system, Helvetica, Arial, sans-serif; fill: #7E2424; }
+    .tv { font: 700 18px system-ui, -apple-system, Helvetica, Arial, sans-serif; fill: #2F5FA8; }
+    .t { font: 400 16px system-ui, -apple-system, Helvetica, Arial, sans-serif; fill: #2B2118; }
+    .foot { font: 400 14px system-ui, -apple-system, Helvetica, Arial, sans-serif; fill: #5A5148; }
+  </style>
+  <rect class="bg" width="800" height="420" rx="14"/>
+  <circle class="cord" cx="220" cy="196" r="150"/>
+  <!-- arteries: thick wall, small lumen -->
+  <circle class="aw" cx="190" cy="136" r="34"/>
+  <circle class="al" cx="190" cy="136" r="10"/>
+  <circle class="aw" cx="268" cy="186" r="34"/>
+  <circle class="al" cx="268" cy="186" r="10"/>
+  <!-- vein: thin wall, large lumen -->
+  <ellipse class="vw" cx="196" cy="262" rx="66" ry="46"/>
+  <ellipse class="vl" cx="196" cy="262" rx="60" ry="40"/>
+
+  <text class="ta" x="440" y="116">2 umbilical arteries</text>
+  <text class="t" x="440" y="140">Thick wall, small lumen</text>
+  <path class="lead" d="M432 126 L300 176"/>
+  <text class="tv" x="440" y="266">1 umbilical vein</text>
+  <text class="t" x="440" y="290">Thin wall, large lumen</text>
+  <text class="t" x="440" y="314">Catheterize the vein</text>
+  <path class="lead" d="M432 276 L262 268"/>
+  <text class="foot" x="220" y="396" text-anchor="middle">Cross-section of the cord. Original schematic, not to scale</text>
+</svg>

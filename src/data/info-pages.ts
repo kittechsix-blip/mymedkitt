@@ -2280,6 +2280,10 @@ const NRP_SUMMARY: InfoPage = {
       heading: '7. Post-Resuscitation',
       body: '• [APGAR at 1, 5, 10 min — normothermia 36.5-37.5°C](#/node/nrp-postresus)\n• [Glucose monitoring, NICU transfer, therapeutic hypothermia criteria](#/node/nrp-postresus)\n• [Family communication and team debrief](#/node/nrp-postresus)',
     },
+    {
+      heading: 'Image Credits',
+      body: '• **Umbilical cord cross-section (UVC procedure):** original myMedKitt work (Kittech Six).',
+    },
   ],
   citations: [
     { num: 1, text: 'AHA/AAP. 2025 Guidelines for Neonatal Resuscitation. Circulation. 2025;152(Suppl 1):S399-S445.' },
@@ -2998,6 +3002,10 @@ const BURNS_SUMMARY: InfoPage = {
     {
       heading: '7. Disposition',
       body: '• [Apply ABA burn center transfer criteria (10 indications)](#/node/burn-transfer)\n• [Disposition: transfer / admit / discharge](#/node/burn-disposition)',
+    },
+    {
+      heading: 'Image Credits',
+      body: '• **Burn depth diagram:** original myMedKitt work (Kittech Six).\n• **Rule of Nines (adult):** Jmarchn, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Wallace_rule_of_nines-en.svg). [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Unmodified.\n• **Lund-Browder diagram:** U.S. Department of Health and Human Services (REMM), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lund-Browder_chart-burn_injury_area.PNG). Public domain.\n• **Escharotomy incision lines:** MillaAndriana08, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Escharatomy_and_fasciotomy_milla_andriana.svg). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Unmodified.',
     },
   ],
   citations: [
@@ -14611,6 +14619,10 @@ const TIF_STEPS_SUMMARY: InfoPage = {
       heading: '5. Critical DO NOTs',
       body: '\u2022 Do NOT remove tracheostomy tube unless proceeding to finger tamponade\n\u2022 Do NOT delay for imaging (CTA/bronchoscopy only 20-30% sensitive)\n\u2022 Do NOT suction aggressively during active bleeding\n\u2022 Do NOT release finger tamponade before surgical takeover\n\u2022 Do NOT ligate without division (risk of re-fistulization)',
     },
+    {
+      heading: 'Image Credits',
+      body: '• **Fistula illustration, cuff hyperinflation and Utley maneuver illustrations:** original myMedKitt work (Kittech Six), AI-made art with labels.',
+    },
   ],
   citations: [
     { num: 1, text: 'ACEP Now. How To Manage Tracheo-Innominate Fistula. acepnow.com' },
@@ -16783,6 +16795,10 @@ const RH_SUMMARY: InfoPage = {
       heading: '6. Post-Delivery (maternal + neonatal)',
       body: '• [Reassess maternal pulse — ROSC often happens now](#/node/rh-maternal-outcome)\n• [If ROSC: pressors, uterotonics, TXA, cefazolin 2g, transfer to OR](#/node/rh-rosc-postop)\n• [Uterine atony: Oxytocin drip + TXA 1g IV + bimanual massage](#/node/rh-uterine-atony)\n• [Neonate: vigorous? routine care. Depressed? initiate NRP](#/node/rh-neonate)\n• [APGAR at 1, 5, 10 minutes — use the calculator](#/calculator/apgar)\n• [ICU + NICU — formal closure in OR — debrief team + family](#/node/rh-disposition)',
     },
+    {
+      heading: 'Image Credits',
+      body: '• **Fundal height vs gestational age chart:** Mikael Häggström, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gestational_age_and_fundal_height.svg). [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Unmodified.\n• **Pregnant human illustration (gravid abdomen cross-section):** Rose Perry-Gottschalk, courtesy of NIAID, [NIH BioArt](https://bioart.niaid.nih.gov/bioart/421). Public domain.\n• **Fetus in utero (Gray\'s Anatomy):** Henry Vandyke Carter, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gray38.png). Public domain.\n• **Midline incision diagram:** original myMedKitt work (Kittech Six).',
+    },
   ],
   citations: [
     { num: 1, text: 'Weingart S, Swaminathan A. Resuscitative Hysterotomy. EMCrit Project. https://emcrit.org/emcrit/resuscitative-hysterotomy/' },
@@ -17009,6 +17025,10 @@ const CORD_SUMMARY: InfoPage = {
       heading: '5. Cord Accidents / True Knots',
       body: '• [Unexplained brady ddx: compression, occult prolapse, abruption, rupture](#/node/cord-accident-recognize)\n• [In-utero resus: left tilt, O2, fluids, STOP oxytocin, tocolysis](#/node/cord-accident-resus)\n• [Mono-mono twins — always entangled, always C/S 32-34 wk](#/node/cord-monoamniotic)\n• [Fails in 5-10 min → Category 1/2 C-section](#/node/cord-accident-result)',
     },
+    {
+      heading: 'Image Credits',
+      body: '• **Overt cord prolapse:** William Smellie, A Sett of Anatomical Tables (1792), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cord.prolaps.jpg). Public domain. Cropped, arrow added.\n• **Knee-chest position:** W. A. Newman Dorland, The American Illustrated Medical Dictionary (1901), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Position_Knee_Chest.jpg). Public domain.\n• **Trendelenburg position (manikin):** Glynda Rees Doyle and Jodie Anita McCutcheon, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Trendelenburg_position.jpg). [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Resized.\n• **Nuchal cord, free (type A) and locked (type B) animations:** Philippe Jeanty, Arnold J. Rudolph, Latha Natarajan, Morarji Pessay, Wikimedia Commons ([free](https://commons.wikimedia.org/wiki/File:NuchalFree.gif), [locked](https://commons.wikimedia.org/wiki/File:NuchalLocked.gif)). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Unmodified.\n• **Vasa previa types 1 and 2:** Sigrid de Rooij, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vasa_Previa_-_English_Translation.jpg). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Unmodified.\n• **True umbilical knot:** Tbsdy lives, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Knotted_cord.jpg). [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Resized.\n• **Somersault maneuver diagram:** original myMedKitt work (Kittech Six).',
+    },
   ],
   citations: [
     { num: 1, text: 'RCOG Green-top Guideline No. 50. Umbilical Cord Prolapse. 2014.' },
@@ -17024,7 +17044,7 @@ const CORD_SOMERSAULT_GUIDE: InfoPage = {
   image: {
     src: 'images/cord-emergencies/somersault-maneuver.svg',
     alt: 'Three-panel diagram showing the somersault maneuver sequence',
-    caption: 'Somersault maneuver: keep head flexed near thigh, let body rotate up and over the perineum, unwind cord AFTER delivery.',
+    caption: 'Somersault maneuver: keep head flexed near thigh, let body rotate up and over the perineum, unwind cord AFTER delivery. Original work, Kittech Six.',
   },
   sections: [
     {
@@ -20314,6 +20334,10 @@ const CARDIAC_ARREST_SUMMARY: InfoPage = {
     {
       heading: '6. ROSC or Termination of Resuscitation',
       body: '• [ROSC pathway → post-arrest care, target temperature, reperfusion](#/node/ca-rosc)\n• [TOR criteria: ETCO₂ <10 mmHg after 20 min adequate CPR + no reversible cause](#/node/ca-tor-criteria)\n• [No cardiac activity on POCUS = poor prognosis](#/node/ca-no-activity)\n• [Code called — TOR documentation, family debrief, organ donation](#/node/ca-code-called)',
+    },
+    {
+      heading: 'Image Credits',
+      body: '• **Ventricular fibrillation 12-lead ECG:** Jer5150 (courtesy of Jason E. Roediger, CCT, CRAT), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ventricular_fibrillation.png). [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Unmodified.\n• **Asystole rhythm strip:** Rocuronium Bromide, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Asystole.svg). [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Unmodified.',
     },
   ],
   citations: [
@@ -24449,6 +24473,10 @@ const DVA_STEPS_PAGE: InfoPage = {
   sections: [
     {
       body: '1. Decide urgency.\n2. If arrest/peri-arrest/shock/time-critical drug: place IO now.\n3. If stable enough: use controlled ultrasound-guided PIV attempt.\n4. Pick compressible straight vein with catheter-length reserve.\n5. Track needle tip dynamically and confirm catheter in lumen.\n6. If US-PIV fails or access cannot wait: IO.\n7. Confirm flush/no swelling before relying on the line.\n8. Transition to durable IV/central access after stabilization.',
+    },
+    {
+      heading: 'Image Credits',
+      body: '• **Humeral head IO CT:** JasonRobertYoungMD, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Intraosseous_Infusion.PNG). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Unmodified.\n• **IO site landmark schematics (proximal tibia, distal tibia, proximal humerus, pediatric distal femur):** original myMedKitt work (Kittech Six).',
     },
   ],
   citations: [
@@ -32038,14 +32066,13 @@ export const INFO_PAGES: Record<string, InfoPage> = {
   "id": "awake-ez-spray",
   "title": "EZ-Spray: topical lidocaine",
   "subtitle": "4% aqueous lidocaine · O₂ 7–10 L/min",
-  "image": {
-    "src": "images/awake-intubation/ez-spray.jpg",
-    "alt": "Pulmodyne EZ-Spray powered atomizer producing a mist",
-    "caption": "Pulmodyne EZ-Spray manufacturer photograph. Oxygen-powered atomization at 7–10 L/min; not syringe-powered MAD."
-  },
   "sections": [
     {
       "body": "**4% aqueous lidocaine = 40 mg/mL.** Select and document the planned dose before filling the reservoir; bottle capacity is NOT a recommended dose.\n\n1. Assemble EZ-Spray and connect its oxygen tubing to the oxygen source per the device instructions.\n2. Set the oxygen flowmeter to **7–10 L/min**. This setting powers EZ-Spray; it is not a universal nebulizer/MAD setting or a substitute for patient oxygenation.\n3. Position the directional tip toward the upper pharynx and use brief applications, reassessing topical anesthesia and tolerance. Follow the supplied device instructions for actuation. Avoid a continuous unmeasured dose.\n4. Record cumulative lidocaine across ALL topical routes. **Do not exceed 9 mg/kg LEAN body weight** (DAS maximum, not a target); use a lower dose where patient factors or local policy require. Maintain spontaneous ventilation, monitoring and an oxygenation/rescue plan.\n\n[Manufacturer instructions](https://www.pulmodyne.com/wp-content/uploads/2022/11/4142DFU.pdf). A syringe-powered MAD does not use an oxygen flow setting. [1,2]"
+    },
+    {
+      "heading": "Image Credits",
+      "body": "Larynx in sagittal section (awake-intubation topical anesthesia node): Cancer Research UK, via Wikimedia Commons, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Diagram_of_the_larynx_CRUK_039.svg"
     }
   ],
   "citations": [
@@ -32058,6 +32085,30 @@ export const INFO_PAGES: Record<string, InfoPage> = {
       "text": "Difficult Airway Society. Awake tracheal intubation guideline. https://das.uk.com/guidelines/das-guidelines-for-awake-tracheal-intubation-ati-in-adults/"
     }
   ]
+},
+  'cs-image-credits': {
+  "id": "cs-image-credits",
+  "title": "Cardiogenic Shock: Image Credits",
+  "subtitle": "Author, source and license for the image",
+  "sections": [
+    {
+      "heading": "Image Credits",
+      "body": "Heart failure chest radiograph (cardiogenic shock clinical recognition node): Mikael Häggström, CC0, via Wikimedia Commons. https://commons.wikimedia.org/wiki/File:Chest_radiograph_with_signs_of_congestive_heart_failure_-_annotated.jpg"
+    }
+  ],
+  "citations": []
+},
+  'bd-image-credits': {
+  "id": "bd-image-credits",
+  "title": "Blood Draw: Image Credits",
+  "subtitle": "Author, source and license for the image",
+  "sections": [
+    {
+      "heading": "Image Credits",
+      "body": "Peripheral venipuncture with tourniquet (Prepare Before The Stick node): Sgt. Christopher Bigelow, U.S. Army, public domain, via Wikimedia Commons. https://commons.wikimedia.org/wiki/File:Blood_Draw_130504-A-PF724-001.jpg"
+    }
+  ],
+  "citations": []
 },
 
   // Tier-4b reference pages (calculator-backfill wave B, 2026-08-23)

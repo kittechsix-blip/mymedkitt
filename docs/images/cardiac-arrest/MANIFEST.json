@@ -1,0 +1,28 @@
+{
+  "asystole-ecg.svg": {
+    "title": "Asystole.svg",
+    "author": "Rocuronium Bromide",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Asystole.svg",
+    "license_tag": "CC0",
+    "license_evidence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "modifications": "None (byte-identical to Commons, sha1 e7bbd2a5c868cf602b2ab897ca284672c8787e77)",
+    "placement": "cardiac-arrest asystole node",
+    "retrieval_timestamp": "2026-12-08T20:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 4, 2026-12-08",
+    "notes": "Replaces an uncredited strip with wandering baseline. Three-second strip with a flat baseline.",
+    "sha256": "03ff6bd78802e086b677f3e7ecbdebe85761891ef766b4c6ff8dadd1bc473b68"
+  },
+  "vf-ecg.png": {
+    "title": "Ventricular fibrillation.png",
+    "author": "Jer5150 (courtesy of Jason E. Roediger, CCT, CRAT)",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Ventricular_fibrillation.png",
+    "license_tag": "CC-BY-SA-3.0",
+    "license_evidence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "modifications": "None (byte-identical to Commons, sha1 e542872ad7828d37a5cbfd28e76ba45eabc3b560). The previous app copy was this same ECG with the courtesy line cropped off; the uncropped Commons original is now used.",
+    "placement": "cardiac-arrest VF node",
+    "retrieval_timestamp": "2026-12-08T20:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 4, 2026-12-08",
+    "notes": "Twelve-lead ECG of ventricular fibrillation: chaotic activity with no organized QRS in any lead, consistent with the caption.",
+    "sha256": "3e51d56217cae5afda24009f15161af6b3a1363fea29f27069a0b1bc3614dd3c"
+  }
+}

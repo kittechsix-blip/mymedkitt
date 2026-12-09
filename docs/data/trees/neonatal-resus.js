@@ -25,7 +25,7 @@ export const NEONATAL_RESUS_NODES = [
         type: 'info',
         module: 1,
         title: 'Neonatal Resuscitation (NRP)',
-        body: '[Algorithm — Quick Reference](#/node/nrp-algorithm-ref)\n[Setup and Tools — Quick Reference](#/node/nrp-setup-ref)\n[NRP Steps Summary](#/info/nrp-summary) — quick-reference checklist for neonatal resuscitation.\n\n**Neonatal resuscitation** follows a systematic, stepwise approach from initial assessment through advanced interventions.\n\n**Key statistics:** [1]\n• ~90% of newborns transition without intervention beyond warmth, drying, and stimulation\n• ~10% need early support (PPV, supplemental O2)\n• <1% need extensive resuscitation (CPR + medications)\n\n**Modules:**\n• Module 1: Preparation & Initial Assessment — team, equipment, cord management, initial evaluation\n• Module 2: Initial Steps — Golden 30 Seconds (warm, dry, position, stimulate, clear)\n• Module 3: Positive Pressure Ventilation — PPV technique, corrective steps, advanced airway\n• Module 4: Chest Compressions — CPR technique, intubation\n• Module 5: Medications & Vascular Access — epinephrine, UVC, volume resuscitation\n• Module 6: Post-Resuscitation — APGAR, normothermia, NICU transfer\n\n**Cross-links:**\n• [Precipitous Delivery](#/tree/precip-delivery) — ED delivery management\n• [Shoulder Dystocia](#/tree/shoulder-dystocia) — if turtle sign during delivery\n\nFor the ED-specific context (precipitous delivery + neonatal resuscitation outside L&D), see McFarlin. [8]',
+        body: '[NRP Steps Summary](#/info/nrp-summary) — quick-reference checklist for neonatal resuscitation.\n\n**Neonatal resuscitation** follows a systematic, stepwise approach from initial assessment through advanced interventions.\n\n**Key statistics:** [1]\n• ~90% of newborns transition without intervention beyond warmth, drying, and stimulation\n• ~10% need early support (PPV, supplemental O2)\n• <1% need extensive resuscitation (CPR + medications)\n\n**Modules:**\n• Module 1: Preparation & Initial Assessment — team, equipment, cord management, initial evaluation\n• Module 2: Initial Steps — Golden 30 Seconds (warm, dry, position, stimulate, clear)\n• Module 3: Positive Pressure Ventilation — PPV technique, corrective steps, advanced airway\n• Module 4: Chest Compressions — CPR technique, intubation\n• Module 5: Medications & Vascular Access — epinephrine, UVC, volume resuscitation\n• Module 6: Post-Resuscitation — APGAR, normothermia, NICU transfer\n\n**Cross-links:**\n• [Precipitous Delivery](#/tree/precip-delivery) — ED delivery management\n• [Shoulder Dystocia](#/tree/shoulder-dystocia) — if turtle sign during delivery\n\nFor the ED-specific context (precipitous delivery + neonatal resuscitation outside L&D), see McFarlin. [8]',
         citation: [1, 2, 8],
         calculatorLinks: [{ id: 'neo-numbers', label: 'Neonate Numbers (<3 kg)' }],
         next: 'nrp-preparation',
@@ -39,13 +39,6 @@ export const NEONATAL_RESUS_NODES = [
         title: 'Team & Equipment Preparation',
         body: 'TEAM BRIEFING\n• Assign roles before delivery: **team leader**, airway manager, compressor, medication nurse, timekeeper/recorder\n• NRP pre-brief questions: gestational age, number of babies, risk factors (meconium, preeclampsia, prematurity), cord management plan\n• Communicate: **"vigorous" vs "non-vigorous"** dictates cord strategy\n\nEQUIPMENT CHECKLIST\n• **Radiant warmer** — turn ON now (prewarming)\n• **T-piece resuscitator** (preferred 2025) or self-inflating bag with manometer\n• **Pulse oximeter** — right hand/wrist (preductal)\n• **Cardiac monitor** — 3-lead ECG (most accurate HR)\n• **Suction** — bulb syringe + wall suction with 10F/12F catheter\n• **Intubation** — laryngoscope (Miller 0/00), ETT (2.5–4.0), stylet, tape\n• **UVC kit** — umbilical catheter (3.5F/5F), umbilical tape, sterile instruments\n• **Medications** — epinephrine 1:10,000, normal saline, D10W\n\n**Document:** cord clamping time, APGARs, time to ventilation [1][2]',
         citation: [1, 2],
-        images: [
-            {
-                src: 'images/neonatal-resus/neonatal-monitoring.png',
-                alt: 'Annotated photo of neonatal monitoring setup showing preductal O2 sat on right hand, temperature probe over liver (36.5-37.5°C), EKG probes, ETT, and umbilical catheter placement',
-                caption: 'Neonatal monitoring: SpO2 on right hand (preductal). Temperature probe over liver (36.5-37.5°C).',
-            },
-        ],
         next: 'nrp-cord-mgmt',
         summary: 'Assign team roles, prep radiant warmer, T-piece resuscitator, pulse ox (right hand), 3-lead ECG, suction, UVC kit, epinephrine',
     },
@@ -239,13 +232,6 @@ export const NEONATAL_RESUS_NODES = [
         title: 'ETT & Equipment Sizing',
         body: 'NEONATAL ETT SIZING [1][2]\n\nSame table as the Neonate Numbers tool (single source). Weight picks the band; use gestational age if weight is unknown.\n\n**Sizing table (uncuffed ETT, straight blade):**\n• <1 kg or <28 wk → ETT **2.5**, blade **00**\n• 1 to <2 kg or 28 to <34 wk → ETT **3.0**, blade **0**\n• 2 to <3 kg or 34 to <38 wk → ETT **3.5**, blade **0-1**\n• ≥3 kg or ≥38 wk → ETT **3.5-4.0**, blade **1**\n\n**ETT depth at lip:**\n• Kempley GA table (e.g. 28-29 wk 6.5 cm, 30-32 wk 7.0 cm, 38-40 wk 8.5 cm) with a check of **weight (kg) + 6 cm**\n• Example: 3 kg baby → 6 + 3 = 9 cm at lip\n• Lip values shown; NRP 9th ed reportedly measures at the gum line, so confirm against your protocol\n\n**Securing tips:**\n• Hold tube to roof of mouth during securing\n• Neonatal ETTs are **extremely easy to dislodge** — secure firmly\n• Confirm with CO2 detector + bilateral breath sounds\n• Recheck position after every patient movement',
         citation: [1, 2],
-        images: [
-            {
-                src: 'images/neonatal-resus/neonatal-numbers.png',
-                alt: 'Quick reference table comparing neonatal equipment sizes and medication doses for term versus preterm newborns',
-                caption: 'Neonatal Numbers: Term vs Pre-Term equipment sizing and medication dosing.',
-            },
-        ],
         calculatorLinks: [{ id: 'neo-numbers', label: 'Neonate Numbers (<3 kg)' }],
         next: 'nrp-hr60-check',
         summary: 'ETT 2.5 (<1 kg) / 3.0 (1-<2 kg) / 3.5 (2-<3 kg) / 3.5-4.0 (≥3 kg), same table as Neonate Numbers; depth at lip by Kempley GA table, check weight + 6 cm',
@@ -352,9 +338,9 @@ export const NEONATAL_RESUS_NODES = [
         citation: [1, 2],
         images: [
             {
-                src: 'images/neonatal-resus/uvc-anatomy.png',
-                alt: 'Umbilical cord cross-section showing 2 arteries and 1 vein, with side view of UVC insertion through umbilical stump — emergency insertion 2-4 cm, until free blood return',
-                caption: 'UVC anatomy: 2 arteries (thick, small) + 1 vein (thin, large). Emergency insertion: 2-4 cm, until blood aspirates freely.',
+                src: 'images/neonatal-resus/umbilical-cord-anatomy.svg',
+                alt: 'Umbilical cord cross-section showing 2 small thick-walled arteries and 1 large thin-walled vein; catheterize the vein',
+                caption: 'Umbilical cord cross-section: 2 arteries (thick wall, small lumen) + 1 vein (thin wall, large lumen). Catheterize the vein. Original work, Kittech Six.',
             },
         ],
         calculatorLinks: [{ id: 'neo-numbers', label: 'Neonate Numbers (<3 kg)' }],
@@ -455,43 +441,6 @@ export const NEONATAL_RESUS_NODES = [
             },
             monitoring: 'Temperature (target 36.5-37.5°C), glucose, APGAR at 1/5/10 min, continuous cardiorespiratory monitoring.',
         },
-    },
-    // =====================================================================
-    // QUICK REFERENCE IMAGE NODES (accessible via links on start page)
-    // =====================================================================
-    {
-        id: 'nrp-algorithm-ref',
-        type: 'info',
-        module: 1,
-        title: 'NRP Algorithm — Quick Reference',
-        body: 'Neonatal resuscitation algorithm overview — systematic stepwise approach from birth through compressions and epinephrine.\n\nReference: emergencymedicinecases.com',
-        images: [
-            {
-                src: 'images/neonatal-resus/nrp-algorithm.png',
-                alt: 'NRP algorithm flowchart showing stepwise neonatal resuscitation from birth assessment through initial steps, PPV, chest compressions, and epinephrine with SpO2 targets, ventilation numbers, and post-resuscitation STABLE mnemonic',
-                caption: 'NRP Algorithm. Reference: emergencymedicinecases.com',
-            },
-        ],
-        next: 'nrp-start',
-        summary: 'NRP algorithm quick-reference flowchart — birth assessment through initial steps, PPV, CPR, and epinephrine with SpO2 targets',
-        skippable: true,
-    },
-    {
-        id: 'nrp-setup-ref',
-        type: 'info',
-        module: 1,
-        title: 'NRP Setup and Tools — Quick Reference',
-        body: 'Neonatal resuscitation equipment sizing and setup reference — term vs preterm numbers, UVC anatomy, and monitoring placement.\n\nReference: Dr. Andrew Kitlowski MD, EM Simulation Cases',
-        images: [
-            {
-                src: 'images/neonatal-resus/nrp-setup-tools.png',
-                alt: 'Neonatal resuscitation setup reference showing term vs preterm equipment sizes (blade, ETT, UVC, epinephrine, glucose, fluid/blood), umbilical cord anatomy with 2 arteries and 1 vein, UVC insertion depth (2 cm), and annotated neonatal monitoring photo showing preductal O2 sat, EKG probes, ETT, NG tube, temperature probe placement over liver',
-                caption: 'NRP Setup and Tools. Reference: Dr. Andrew Kitlowski MD, EM Simulation Cases',
-            },
-        ],
-        next: 'nrp-start',
-        summary: 'Equipment sizing and setup reference — term vs preterm numbers, UVC anatomy, monitoring placement',
-        skippable: true,
     },
 ];
 export const NEONATAL_RESUS_NODE_COUNT = NEONATAL_RESUS_NODES.length;

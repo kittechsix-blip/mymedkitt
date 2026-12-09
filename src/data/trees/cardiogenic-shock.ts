@@ -29,7 +29,7 @@ export const CARDIOGENIC_SHOCK_NODES: DecisionNode[] = [
     type: 'info',
     module: 1,
     title: 'Cardiogenic Shock',
-    body: '[A-Line visual procedure](#/tree/arterial-line)\n\n**Definition:** Inadequate tissue perfusion due to primary cardiac dysfunction.\n\n**The SHOCK Spiral (EMCrit):**\n> Hypotension → Coronary hypoperfusion → Worsening ischemia → Further pump failure → More hypotension\n\n**Key Concept:** Every minute in shock = myocardial damage. **Time is myocardium.**\n\n**Mortality:** 40-50% even with modern therapy. Early recognition and aggressive intervention are critical. [1][2]',
+    body: '[A-Line visual procedure](#/tree/arterial-line)\n\n**Definition:** Inadequate tissue perfusion due to primary cardiac dysfunction.\n\n**The SHOCK Spiral (EMCrit):**\n> Hypotension → Coronary hypoperfusion → Worsening ischemia → Further pump failure → More hypotension\n\n**Key Concept:** Every minute in shock = myocardial damage. **Time is myocardium.**\n\n**Mortality:** 40-50% even with modern therapy. Early recognition and aggressive intervention are critical. [1][2]\n\n[Image credits](#/info/cs-image-credits)',
     citation: [1, 2],
     calculatorLinks: [
       { id: 'ecmo-scai-stages', label: 'SCAI Shock Stage' },
@@ -45,7 +45,7 @@ export const CARDIOGENIC_SHOCK_NODES: DecisionNode[] = [
     module: 1,
     title: 'Clinical Recognition',
     body: '**Classic Presentation:**\n| Finding | Significance |\n|---------|-------------|\n| SBP <90 or MAP <65 | Despite adequate volume |\n| Cold extremities | Peripheral vasoconstriction |\n| Mottled skin | Poor perfusion |\n| Altered mental status | Cerebral hypoperfusion |\n| Oliguria | Renal hypoperfusion |\n| Elevated lactate | Tissue hypoxia |\n\n**SCAI Shock Staging:**\n• **A** - At risk (e.g., large STEMI, no hypotension)\n• **B** - Beginning shock (SBP <90 or requiring support)\n• **C** - Classic (hypoperfusion + cold/wet)\n• **D** - Deteriorating (escalating support)\n• **E** - Extremis (refractory, dying) [1][2][3]',
-    images: [{ src: 'images/cardiogenic-shock/cardiogenic-shock-cxr.jpg', alt: 'Annotated chest radiograph showing cardiomegaly, Kerley B lines, vascular redistribution, and pleural effusion in CHF/cardiogenic shock', caption: 'Cardiogenic shock CXR — cardiomegaly, Kerley B lines, vascular congestion, pleural effusion. (CC0)' }],
+    images: [{ src: 'images/cardiogenic-shock/cardiogenic-shock-cxr.jpg', alt: 'Annotated chest radiograph of heart failure showing cardiomegaly, Kerley B lines, vascular redistribution, and pleural effusion', caption: 'Heart failure chest radiograph (intermediate-severity CHF, not frank pulmonary edema): cardiomegaly, Kerley B lines, cephalization of vessels, pleural effusion. Image: Mikael Häggström, CC0, via Wikimedia Commons.' }],
     citation: [1, 2, 3],
     options: [
       {

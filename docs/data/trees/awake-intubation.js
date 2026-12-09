@@ -596,7 +596,7 @@ Give antisialagogue NOW, then proceed to topicalization in 10-15 minutes. [3][4]
         title: 'Topical Spray: EZ-Spray or MAD',
         body: `**Final topicalization step: direct anesthesia of larynx.**
 
-**EZ-Spray option:** [Open device photo and setup](#/info/awake-ez-spray). Use **4% aqueous lidocaine (40 mg/mL)** with **oxygen 7–10 L/min** to power the atomizer. This is a different device from syringe-powered MAD. Track cumulative lidocaine from every route; DAS maximum is **9 mg/kg lean body weight**, not a target. [3,10]
+**EZ-Spray option:** [Open device setup](#/info/awake-ez-spray). Use **4% aqueous lidocaine (40 mg/mL)** with **oxygen 7–10 L/min** to power the atomizer. This is a different device from syringe-powered MAD. Track cumulative lidocaine from every route; DAS maximum is **9 mg/kg lean body weight**, not a target. [3,10]
 
 **Syringe-powered MAD equipment:**
 - 10 mL Luer-lock syringe
@@ -622,11 +622,7 @@ Give antisialagogue NOW, then proceed to topicalization in 10-15 minutes. [3][4]
 
 **Proceed to sedation →** [4]`,
         citation: [3, 4, 10],
-        images: [{
-                "src": "images/awake-intubation/ez-spray.jpg",
-                "alt": "Pulmodyne EZ-Spray powered atomizer producing a mist",
-                "caption": "Pulmodyne EZ-Spray manufacturer photograph. Oxygen-powered atomization at 7–10 L/min; not syringe-powered MAD."
-            }, { src: 'images/awake-intubation/larynx-anatomy.png', alt: 'Diagram of human larynx anatomy', caption: 'Larynx anatomy: epiglottis, arytenoids, and vocal cords — key landmarks for awake intubation topicalization and scope navigation (Wikimedia Commons, CC BY-SA 4.0)' }],
+        images: [{ src: 'images/awake-intubation/larynx-anatomy.svg', alt: 'Sagittal diagram of the head and neck showing the areas above, containing and beneath the vocal cords, and the thyroid cartilage', caption: 'Larynx in sagittal section: areas above, containing and beneath the vocal cords, and the thyroid cartilage. Image: Cancer Research UK, Wikimedia Commons, CC BY-SA 4.0.' }],
         calculatorLinks: [
             { id: 'awake-atomized-recipe', label: 'Atomized Recipe' },
         ],

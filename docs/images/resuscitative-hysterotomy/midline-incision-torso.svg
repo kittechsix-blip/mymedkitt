@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 760" width="780" height="760" role="img" aria-labelledby="title desc">
+  <title id="title">Midline vertical incision for resuscitative hysterotomy</title>
+  <desc id="desc">Front view schematic of a pregnant torso. A red dashed vertical line runs down the midline from just below the xiphoid process to the pubic symphysis. A grey dashed Pfannenstiel curve above the pubic symphysis is marked as not used here.</desc>
+  <style>
+    .bg { fill: #FBF8F2; }
+    .body { fill: #F3DCC8; stroke: #8A7358; stroke-width: 3; }
+    .rib { fill: none; stroke: #8A7358; stroke-width: 2.5; stroke-linecap: round; }
+    .mark { fill: #8A7358; }
+    .cut { fill: none; stroke: #C0392B; stroke-width: 5; stroke-dasharray: 14 8; stroke-linecap: round; }
+    .pf { fill: none; stroke: #7A7A7A; stroke-width: 4; stroke-dasharray: 6 7; stroke-linecap: round; }
+    .lead { fill: none; stroke: #6B6258; stroke-width: 1.8; }
+    .t { font: 400 16px system-ui, -apple-system, Helvetica, Arial, sans-serif; fill: #2B2118; }
+    .tb { font: 700 17px system-ui, -apple-system, Helvetica, Arial, sans-serif; fill: #A12B20; }
+    .tg { font: 600 16px system-ui, -apple-system, Helvetica, Arial, sans-serif; fill: #555; }
+    .foot { font: 400 14px system-ui, -apple-system, Helvetica, Arial, sans-serif; fill: #5A5148; }
+  </style>
+  <rect class="bg" width="780" height="760" rx="14"/>
+  <!-- torso: shoulders, chest, gravid abdomen, hips -->
+  <path class="body" d="M150 96 Q290 60 430 96 Q470 190 452 290 Q492 400 470 510 Q448 620 290 656 Q132 620 110 510 Q88 400 128 290 Q110 190 150 96 Z"/>
+  <!-- costal margins and xiphoid -->
+  <path class="rib" d="M290 246 Q232 262 184 326"/>
+  <path class="rib" d="M290 246 Q348 262 396 326"/>
+  <path class="mark" d="M290 226 L281 246 L299 246 Z"/>
+  <!-- umbilicus -->
+  <ellipse cx="290" cy="468" rx="9" ry="13" fill="none" stroke="#8A7358" stroke-width="2.5"/>
+  <!-- pubic symphysis -->
+  <path class="rib" d="M262 640 L318 640"/>
+  <!-- Pfannenstiel (not used) -->
+  <path class="pf" d="M196 586 Q290 628 384 586"/>
+  <!-- midline incision -->
+  <path class="cut" d="M290 256 L290 636"/>
+
+  <!-- left labels -->
+  <text class="t" x="20" y="214">Xiphoid process</text>
+  <path class="lead" d="M120 222 L276 238"/>
+  <text class="t" x="20" y="476">Umbilicus</text>
+  <path class="lead" d="M104 470 L276 468"/>
+  <text class="t" x="20" y="690">Pubic symphysis</text>
+  <path class="lead" d="M150 680 L262 646"/>
+
+  <!-- right labels -->
+  <text class="tb" x="470" y="330">Midline vertical incision</text>
+  <text class="t" x="470" y="354">From just below the xiphoid</text>
+  <text class="t" x="470" y="376">to the pubic symphysis</text>
+  <path class="lead" d="M464 340 L296 340"/>
+  <text class="tg" x="470" y="566">Pfannenstiel</text>
+  <text class="t" x="470" y="588">Not used for this</text>
+  <path class="lead" d="M464 576 L380 592"/>
+
+  <text class="foot" x="390" y="728" text-anchor="middle">Original schematic, not to scale</text>
+</svg>

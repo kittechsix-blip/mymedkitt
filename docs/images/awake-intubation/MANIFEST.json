@@ -1,0 +1,15 @@
+{
+  "larynx-anatomy.svg": {
+    "title": "Diagram of the larynx CRUK 039.svg",
+    "author": "Cancer Research UK",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Diagram_of_the_larynx_CRUK_039.svg",
+    "license_tag": "CC-BY-SA-4.0",
+    "license_evidence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "modifications": "None (byte-identical to Commons, sha1 f90c5a234f128b87440c0796c305252af1abb37b)",
+    "placement": "awake-intubation awake-mad-spray node (Topical Spray: EZ-Spray or MAD)",
+    "retrieval_timestamp": "2026-12-08T20:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 4, 2026-12-08",
+    "notes": "Replaces an uncredited PNG. Commons attribution request: Cancer Research UK / Wikimedia Commons (VRT permission confirmed).",
+    "sha256": "268549952d474b684ef098fd5787f09b8a7e0933db6a67e6ce9664b8e60a01ef"
+  }
+}

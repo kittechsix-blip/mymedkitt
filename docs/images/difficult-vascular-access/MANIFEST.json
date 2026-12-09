@@ -1,0 +1,51 @@
+{
+  "intraosseous-infusion.png": {
+    "title": "Intraosseous Infusion.PNG",
+    "author": "JasonRobertYoungMD",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Intraosseous_Infusion.PNG",
+    "license_tag": "CC-BY-SA-4.0",
+    "license_evidence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "modifications": "None (byte-identical to Commons, sha1 92eb15439482339a9c47774ec4b2edcf57c75fbd)",
+    "placement": "difficult-vascular-access start node and DVA steps info page",
+    "retrieval_timestamp": "2026-12-08T20:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 4, 2026-12-08",
+    "notes": "Axial CT with EZ-IO needle in the right humeral head and contrast infusion.",
+    "sha256": "cc94a89c6ee3ce85db9f69728f0107c65e8b0c54f2fed76ac8117c053505df92"
+  },
+  "io-proximal-tibia-anatomy.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-08T20:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 4, 2026-12-08",
+    "notes": "Original SVG schematic (created 2026-11-06, see attribution.md). Landmark reference: Teleflex Arrow EZ-IO Pocket Guide EMEA 2023. Schematic, not a puncture-point or depth guide.",
+    "sha256": "da9068ba6c4ebed9db92451a9289d5a5de27bc5ad1a7c486692500c2621fdb88"
+  },
+  "io-distal-tibia-anatomy.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-08T20:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 4, 2026-12-08",
+    "notes": "Original SVG schematic (created 2026-11-06, see attribution.md). Landmark reference: Teleflex Arrow EZ-IO Pocket Guide EMEA 2023.",
+    "sha256": "64a712d310c147ad84c453972de4b2fd8bf240276b70af7d0d8cd6e7956e0ae6"
+  },
+  "io-proximal-humerus-anatomy.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-08T20:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 4, 2026-12-08",
+    "notes": "Original SVG schematic (created 2026-11-06, see attribution.md). Direction reference: Teleflex EZ-IO Proximal Humerus Data Sheet MC-000620 rev 2b.",
+    "sha256": "638a79f3de03d46700061a572b7a16aa3d85bd10baa9cfe157f559d068c049e8"
+  },
+  "io-distal-femur-anatomy.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-08T20:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 4, 2026-12-08",
+    "notes": "Original SVG schematic (created 2026-11-06, see attribution.md). Pediatric distal femur, schematic only.",
+    "sha256": "36dc856c303d59e51ac37d4792dba1367d067f429c32eed64ffbe8c0957576d4"
+  }
+}

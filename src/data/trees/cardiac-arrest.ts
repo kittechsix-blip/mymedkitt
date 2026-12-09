@@ -100,7 +100,7 @@ export const CARDIAC_ARREST_NODES: DecisionNode[] = [
     title: 'First Rhythm Check',
     body: '**As soon as the defibrillator is attached:** pause compressions briefly (<10 sec) to analyze the rhythm, then check again every 2 minutes.\n\n**Is the rhythm shockable or non-shockable?**\n\n• **Shockable:** VF (chaotic, no organized QRS) or pulseless VT (wide, regular, fast)\n• **Non-shockable:** PEA (organized rhythm, no pulse) or asystole (flatline — confirm in 2 leads)',
     citation: [5],
-    images: [{ src: 'images/cardiac-arrest/vf-ecg.png', alt: 'Ventricular fibrillation ECG', caption: 'VF: chaotic irregular waveform — SHOCKABLE. Defibrillate immediately, minimize interruptions' }],
+    images: [{ src: 'images/cardiac-arrest/vf-ecg.png', alt: 'Twelve-lead ECG showing ventricular fibrillation', caption: 'VF: chaotic irregular waveform — SHOCKABLE. Defibrillate immediately, minimize interruptions. ECG: Jer5150 (courtesy of Jason E. Roediger, CCT, CRAT), CC BY-SA 3.0, via Wikimedia Commons.' }],
     options: [
       {
         label: 'Shockable (VF/pVT)',
@@ -215,7 +215,7 @@ export const CARDIAC_ARREST_NODES: DecisionNode[] = [
     title: 'Bradycardic Arrest / Asystole',
     body: 'Extreme bradycardia or asystole → pacing FIRST.\n\nConfirm asystole in 2 leads. Check lead connections. If any organized activity present, consider transcutaneous pacing.\n\n[Bradycardic Arrest Protocol](#/tree/bradycardic-arrest)',
     citation: [5, 6],
-    images: [{ src: 'images/cardiac-arrest/asystole-ecg.png', alt: 'Asystole ECG — flatline rhythm strip', caption: 'Asystole: no electrical activity — NON-SHOCKABLE. Continue CPR, treat reversible causes (H\'s and T\'s)' }],
+    images: [{ src: 'images/cardiac-arrest/asystole-ecg.svg', alt: 'Asystole ECG — flatline rhythm strip', caption: 'Asystole: no electrical activity — NON-SHOCKABLE. Continue CPR, treat reversible causes (H\'s and T\'s). ECG: Rocuronium Bromide, CC0, via Wikimedia Commons.' }],
     next: 'ca-universal',
     summary: 'Asystole: confirm 2 leads — consider pacing',
   },

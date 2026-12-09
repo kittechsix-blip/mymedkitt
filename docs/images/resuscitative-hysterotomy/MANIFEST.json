@@ -1,0 +1,48 @@
+{
+  "fundal-height-gestational-age.svg": {
+    "title": "Gestational age and fundal height.svg",
+    "author": "Mikael Häggström",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Gestational_age_and_fundal_height.svg",
+    "license_tag": "CC0",
+    "license_evidence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "modifications": "None (byte-identical to Commons, sha1 fde68d19837a9275664088fa2ef8c2d951c4297f)",
+    "placement": "resuscitative-hysterotomy fundal height node",
+    "retrieval_timestamp": "2026-12-08T20:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 4, 2026-12-08",
+    "sha256": "a3046860aa48bfe522a4558c3da91d0e9590be7a212514e76b367db4e0b9eb75"
+  },
+  "gravid-uterus-nih-bioart.svg": {
+    "title": "Pregnant Human and Fetus (NIH BioArt 421 - 633849).svg",
+    "author": "Rose Perry-Gottschalk, courtesy of NIAID",
+    "source_url": "https://bioart.niaid.nih.gov/bioart/421",
+    "license_tag": "PD-USGov-NIH-NIAID",
+    "license_evidence_url": "https://commons.wikimedia.org/wiki/File:Pregnant_Human_and_Fetus_(NIH_BioArt_421_-_633849).svg",
+    "modifications": "None (byte-identical to the Commons copy, sha1 c09da9f961e46847992af977a330e11bad833049)",
+    "placement": "resuscitative-hysterotomy aortocaval compression and LUD nodes",
+    "retrieval_timestamp": "2026-12-08T20:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 4, 2026-12-08",
+    "sha256": "41c4f7330df69f7419adc82310504cb1909efcdf238189eb810c5e94148e90f5"
+  },
+  "fetus-in-utero-gray38.png": {
+    "title": "Gray38.png (Illustration of a fetus in utero between the fifth and sixth months)",
+    "author": "Henry Vandyke Carter",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Gray38.png",
+    "license_tag": "PD-old-100",
+    "license_evidence_url": "https://commons.wikimedia.org/wiki/Template:PD-old-100",
+    "modifications": "None (byte-identical to Commons, sha1 8628f5996788eb505612de24bee40250bd08a482)",
+    "placement": "resuscitative-hysterotomy uterine anatomy node",
+    "retrieval_timestamp": "2026-12-08T20:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 4, 2026-12-08",
+    "notes": "Gray's Anatomy plate 38, 1858.",
+    "sha256": "ceb2238d9c6a49fa6dd71a2f1ae32860ce78a646cd3b0cd53f1fe7d0b9452043"
+  },
+  "midline-incision-torso.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-08T20:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 4, 2026-12-08",
+    "notes": "Original SVG: midline vertical incision, xiphoid to pubic symphysis. Replaces the removed abdominal-incisions-torso.svg.",
+    "sha256": "2be59bcb6aa6a1c67c13d5e41f2b8728176d582e66551cbbeb6a40fc9b7850e8"
+  }
+}

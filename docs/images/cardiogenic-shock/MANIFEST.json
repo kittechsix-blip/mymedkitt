@@ -1,0 +1,15 @@
+{
+  "cardiogenic-shock-cxr.jpg": {
+    "title": "Chest radiograph with signs of congestive heart failure - annotated.jpg",
+    "author": "Mikael Häggström",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Chest_radiograph_with_signs_of_congestive_heart_failure_-_annotated.jpg",
+    "license_tag": "CC0",
+    "license_evidence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "modifications": "None (byte-identical to Commons, sha1 e956f6564c01c2257610424cd4eedc27da862ea0)",
+    "placement": "cardiogenic-shock clinical recognition node",
+    "retrieval_timestamp": "2026-12-08T20:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 4, 2026-12-08",
+    "notes": "Annotated chest radiograph of intermediate-severity heart failure; caption says so and does not call it frank pulmonary edema.",
+    "sha256": "1d259362497e9a74cce70d141b13a845c0baa847c686d13f37119172793da840"
+  }
+}

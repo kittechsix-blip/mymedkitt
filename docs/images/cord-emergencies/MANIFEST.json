@@ -1,0 +1,98 @@
+{
+  "cord-prolapse-overt.jpg": {
+    "title": "Cord.prolaps.jpg",
+    "author": "William Smellie",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Cord.prolaps.jpg",
+    "license_tag": "PD-old-100",
+    "license_evidence_url": "https://commons.wikimedia.org/wiki/Template:PD-old-100",
+    "modifications": "Cropped, arrow added",
+    "placement": "cord-emergencies overt prolapse node",
+    "retrieval_timestamp": "2026-12-08T20:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 4, 2026-12-08",
+    "notes": "Commons describes the file as 'Cord prolapse, by W.Smellie, 1792' (public domain). File differs from Commons by crop and arrow, so no hash match is possible.",
+    "sha256": "78c49a73be5c7b72707d86a8f08122dc4ef923d7123f1412a6a83ff5d715814e"
+  },
+  "knee-chest-position.jpg": {
+    "title": "Position Knee Chest.jpg",
+    "author": "W. A. Newman Dorland",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Position_Knee_Chest.jpg",
+    "license_tag": "PD-1923",
+    "license_evidence_url": "https://commons.wikimedia.org/wiki/Template:PD-1923",
+    "modifications": "None (byte-identical to Commons, sha1 2dd352208121ea7b7669b0c58b34e233941839c0)",
+    "placement": "cord-emergencies knee-chest position node",
+    "retrieval_timestamp": "2026-12-08T20:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 4, 2026-12-08",
+    "notes": "The American Illustrated Medical Dictionary, 1901.",
+    "sha256": "6788571e9a234f211cf3d051a441f980230674c67e661527b241061f3a6ddb71"
+  },
+  "trendelenburg-position.jpg": {
+    "title": "Trendelenburg position.jpg",
+    "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Trendelenburg_position.jpg",
+    "license_tag": "CC-BY-4.0",
+    "license_evidence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "modifications": "Resized (sha1 differs from the Commons original)",
+    "placement": "cord-emergencies Trendelenburg transport node",
+    "retrieval_timestamp": "2026-12-08T20:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 4, 2026-12-08",
+    "notes": "Manikin photograph; caption notes that left lateral tilt is added per the text.",
+    "sha256": "d11e84a501866497aab1134383239ebe0d15a9bbdc482d89a0a27af89ca792dc"
+  },
+  "nuchal-cord-type-a-free.gif": {
+    "title": "NuchalFree.gif",
+    "author": "Philippe Jeanty, Arnold J. Rudolph, Latha Natarajan, Morarji Pessay",
+    "source_url": "https://commons.wikimedia.org/wiki/File:NuchalFree.gif",
+    "license_tag": "CC-BY-SA-4.0",
+    "license_evidence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "modifications": "None (byte-identical to Commons, sha1 9b6f71fa4b30fe509a19e8489df462b418e4095a)",
+    "placement": "cord-emergencies nuchal cord type A node",
+    "retrieval_timestamp": "2026-12-08T20:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 4, 2026-12-08",
+    "sha256": "f51e2bec85f2d0075f6be451452177ebda5b8c4417b35dba50003a88f7a71a8e"
+  },
+  "nuchal-cord-type-b-locked.gif": {
+    "title": "NuchalLocked.gif",
+    "author": "Philippe Jeanty, Arnold J. Rudolph, Latha Natarajan, Morarji Pessay",
+    "source_url": "https://commons.wikimedia.org/wiki/File:NuchalLocked.gif",
+    "license_tag": "CC-BY-SA-4.0",
+    "license_evidence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "modifications": "None (byte-identical to Commons, sha1 422e2c21e0ae7927d646d74cd6a6a28bb277d91c)",
+    "placement": "cord-emergencies nuchal cord type B node",
+    "retrieval_timestamp": "2026-12-08T20:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 4, 2026-12-08",
+    "sha256": "9bd850a84fca00b9b9e604a86835933725728aed1cfb987b2cfac5d345c3119a"
+  },
+  "somersault-maneuver.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-08T20:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 4, 2026-12-08",
+    "notes": "Original three-panel SVG of the somersault maneuver (Schaefer 1987, Mercer 2005 as the clinical basis); used on the cord node and the somersault info page.",
+    "sha256": "08e3747c79717afa7c1453a39636269d5e15d4be8f26b7dd31de8de5ab1a4461"
+  },
+  "vasa-previa-types.jpg": {
+    "title": "Vasa Previa - English Translation.jpg",
+    "author": "Sigrid de Rooij",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Vasa_Previa_-_English_Translation.jpg",
+    "license_tag": "CC-BY-SA-4.0",
+    "license_evidence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "modifications": "None (byte-identical to Commons, sha1 f229ac5cc5b018dad69b57124c75e14aed54ac0a)",
+    "placement": "cord-emergencies vasa previa node",
+    "retrieval_timestamp": "2026-12-08T20:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 4, 2026-12-08",
+    "sha256": "2d872fc830bfc44d4dcf305fdfc5b3c80a76bf854773029b26be17f3ac35636b"
+  },
+  "true-umbilical-knot.jpg": {
+    "title": "Knotted cord.jpg",
+    "author": "Tbsdy lives",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Knotted_cord.jpg",
+    "license_tag": "CC-BY-SA-3.0",
+    "license_evidence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "modifications": "Resized (sha1 differs from the Commons original)",
+    "placement": "cord-emergencies true umbilical knot node",
+    "retrieval_timestamp": "2026-12-08T20:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 4, 2026-12-08",
+    "sha256": "c8fa1452582baf428844184098e8f5b5b232a907b59cf84ff037c41a7ef827a6"
+  }
+}

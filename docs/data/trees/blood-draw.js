@@ -11,7 +11,9 @@ export const BLOOD_DRAW_NODES = [
 
 **Before drawing:** confirm the clinical question, check existing results, and use the local laboratory test directory. Cap colors, additives, fill volumes, inversion counts, and transport requirements can vary by manufacturer and institution. The label and local policy are the final authority. [1][2][3]
 
-For culture ordering and stewardship rather than collection technique, open the [Blood Culture Stewardship consult](#/tree/blood-culture-stewardship).`,
+For culture ordering and stewardship rather than collection technique, open the [Blood Culture Stewardship consult](#/tree/blood-culture-stewardship).
+
+[Image credits](#/info/bd-image-credits)`,
         citation: [1, 2, 3],
         next: 'bd-rainbow',
         summary: 'Choose the minimum needed specimen, then match the tube or bottle to the test and local lab policy.',
@@ -95,7 +97,7 @@ The photograph shows a peripheral venipuncture setup. It is a public-domain U.S.
             {
                 src: 'images/blood-draw/blood-draw-venipuncture.jpg',
                 alt: 'Clinician performing a peripheral venipuncture with a tourniquet and collection equipment',
-                caption: 'Peripheral venipuncture. U.S. Army photo, public domain.',
+                caption: 'Peripheral venipuncture with tourniquet. Photo: Sgt. Christopher Bigelow, U.S. Army, public domain, via Wikimedia Commons.',
             },
         ],
         next: 'bd-order',
@@ -333,14 +335,7 @@ Read the printed additive and test-directory instructions. Cap color alone does 
 - Draw from a line only when line infection is suspected or peripheral access is not possible, and label the source. Paired peripheral and line cultures may be needed.
 - Pediatric volumes are weight- and system-dependent. Follow the pediatric blood-culture policy; do not apply adult volumes automatically.
 
-The photograph shows a blood collection tube. It is licensed CC0. [1][5][8]`,
-        images: [
-            {
-                src: 'images/blood-draw/collection-tube.jpg',
-                alt: 'Close-up photograph of a blood collection tube used for laboratory specimen collection',
-                caption: 'Blood collection tube. Fumikas Sagisavas, CC0.',
-            },
-        ],
+[1][5][8]`,
         recommendation: 'Use aseptic skin and bottle preparation, adequate volume, separate sites when possible, complete documentation, and immediate transport.',
         confidence: 'recommended',
         citation: [1, 5, 8],

@@ -1,0 +1,11 @@
+{
+  "umbilical-cord-anatomy.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-08T20:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 4, 2026-12-08",
+    "notes": "Original SVG: umbilical cord cross-section, 2 arteries (thick wall, small lumen) and 1 vein (thin wall, large lumen). Replaces a hand-drawn smiley-face sketch plus an uncredited third-party cord drawing. The other four neonatal-resus images (annotated NICU photo, equipment table, NRP algorithm composite, setup composite) were removed: untraceable third-party screenshots, and the table disagreed with the node text.",
+    "sha256": "7ec02966a7fa7feddd9eebdab12e1be224abd57190333760955e2c96e20641ef"
+  }
+}

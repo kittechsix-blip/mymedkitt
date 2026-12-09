@@ -60,7 +60,7 @@ export const CORD_EMERGENCIES_NODES = [
             {
                 src: 'images/cord-emergencies/cord-prolapse-overt.jpg',
                 alt: 'Historical anatomical illustration showing overt umbilical cord prolapse with the cord visible past the presenting fetal part through the dilated cervix',
-                caption: 'Overt cord prolapse. Illustration: W. Smellie, A Sett of Anatomical Tables (1792), public domain via Wikimedia Commons.',
+                caption: 'Overt cord prolapse. Illustration: W. Smellie, A Sett of Anatomical Tables (1792), public domain via Wikimedia Commons (cropped, arrow added).',
             },
         ],
         safetyLevel: 'critical',
@@ -90,8 +90,8 @@ export const CORD_EMERGENCIES_NODES = [
             },
             {
                 src: 'images/cord-emergencies/trendelenburg-position.jpg',
-                alt: 'Patient in Trendelenburg position with head lower than feet',
-                caption: 'Trendelenburg with left lateral tilt — alternative for transport. CC BY 4.0, Doyle & McCutcheon via Wikimedia Commons.',
+                alt: 'Medical manikin lying supine on a bed tilted head-down in the Trendelenburg position',
+                caption: 'Trendelenburg position, shown on a manikin (add left lateral tilt per the text above) — alternative for transport. Image: Glynda Rees Doyle and Jodie Anita McCutcheon, CC BY 4.0, via Wikimedia Commons.',
             },
         ],
         next: 'cord-manual-elevate',
@@ -175,12 +175,12 @@ export const CORD_EMERGENCIES_NODES = [
             {
                 src: 'images/cord-emergencies/nuchal-cord-type-a-free.gif',
                 alt: 'Animated diagram showing Type A (unlocked / free) nuchal cord configuration where the cord can slide freely',
-                caption: 'Type A — "unlocked" nuchal cord. Cord can slide freely with fetal movement. CC BY-SA 4.0, Jeanty et al. via Wikimedia Commons.',
+                caption: 'Type A — "unlocked" nuchal cord. Cord can slide freely with fetal movement. CC BY-SA 4.0, Philippe Jeanty et al. via Wikimedia Commons.',
             },
             {
                 src: 'images/cord-emergencies/nuchal-cord-type-b-locked.gif',
                 alt: 'Animated diagram showing Type B (locked) nuchal cord where ends cross forming a true knot configuration',
-                caption: 'Type B — "locked" nuchal cord. Cannot spontaneously unwind; higher risk of fetal distress. CC BY-SA 4.0, Jeanty et al. via Wikimedia Commons.',
+                caption: 'Type B — "locked" nuchal cord. Cannot spontaneously unwind; higher risk of fetal distress. CC BY-SA 4.0, Philippe Jeanty et al. via Wikimedia Commons.',
             },
         ],
         next: 'cord-nuchal-loose',
@@ -210,7 +210,7 @@ export const CORD_EMERGENCIES_NODES = [
             {
                 src: 'images/cord-emergencies/somersault-maneuver.svg',
                 alt: 'Three-panel diagram showing the somersault maneuver: (1) head delivered and kept flexed toward mother\'s thigh with cord around neck, (2) shoulders delivering while body rotates up and over the perineum, (3) baby lying face-up on mother\'s thigh with cord still intact and wrapped',
-                caption: 'Somersault maneuver — keep head flexed near thigh, deliver shoulders, let body rotate over perineum, unwind cord after delivery. Schaefer (1987) / Mercer (2005).',
+                caption: 'Somersault maneuver — keep head flexed near thigh, deliver shoulders, let body rotate over perineum, unwind cord after delivery. Schaefer (1987) / Mercer (2005). Original work, Kittech Six.',
             },
         ],
         next: 'cord-nuchal-proceed',
@@ -274,7 +274,7 @@ export const CORD_EMERGENCIES_NODES = [
             {
                 src: 'images/cord-emergencies/vasa-previa-types.jpg',
                 alt: 'Diagram showing two types of vasa previa: Type 1 with velamentous cord insertion and Type 2 with vessels connecting a bilobed or succenturiate-lobed placenta, both with fetal vessels crossing over the cervical os',
-                caption: 'Vasa previa Types 1 and 2. Unprotected fetal vessels crossing the cervical os without Wharton\'s jelly. CC BY-SA 4.0, de Rooij via Wikimedia Commons.',
+                caption: 'Vasa previa Types 1 and 2. Unprotected fetal vessels crossing the cervical os without Wharton\'s jelly. CC BY-SA 4.0, Sigrid de Rooij via Wikimedia Commons.',
             },
         ],
         next: 'cord-vasa-result',
