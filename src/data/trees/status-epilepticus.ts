@@ -186,7 +186,7 @@ export const STATUS_EPILEPTICUS_NODES: DecisionNode[] = [
     type: 'info',
     module: 2,
     title: 'IV Lorazepam (First-Line)',
-    body: '[Lorazepam](#/drug/lorazepam/status epilepticus) 0.1 mg/kg IV (max 4 mg/dose), push over 2 min.\n\n**May repeat once** in 5-10 minutes if seizure persists. Total max: 8 mg.\n\n**Alternative if lorazepam unavailable:**\n• [Diazepam](#/drug/diazepam/status epilepticus iv) 0.15-0.2 mg/kg IV (max 10 mg), repeat once\n\nLorazepam is preferred over diazepam — higher seizure termination rate (65% vs 56%) and longer duration of action.\n\n**Monitor for respiratory depression** — have bag-valve mask and suction at bedside. Patients who received multiple BZD doses from EMS are at higher risk.',
+    body: '[Lorazepam](#/drug/lorazepam/status epilepticus) 0.1 mg/kg IV (max 4 mg/dose), push over 2 min.\n\n**May repeat once** in 5-10 minutes if seizure persists. Total max: 8 mg.\n\n**Alternative if lorazepam unavailable:**\n• [Diazepam](#/drug/diazepam/status epilepticus iv) 0.15-0.2 mg/kg IV (max 10 mg), repeat once\n\nIV lorazepam and IV diazepam are both Level A first-line options (AES 2016); no significant difference in effectiveness has been shown between them. In the VA trial, lorazepam terminated 64.9% of overt SE vs 55.8% for diazepam plus phenytoin (pairwise difference not significant).\n\n**Monitor for respiratory depression** — have bag-valve mask and suction at bedside. Patients who received multiple BZD doses from EMS are at higher risk.',
     citation: [1, 2, 5],
     calculatorLinks: [{ id: 'peds-dose', label: 'Peds Dose Calculator' }],
     treatment: {
