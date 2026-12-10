@@ -435,7 +435,7 @@ export const STATUS_EPILEPTICUS_NODES: DecisionNode[] = [
     type: 'question',
     module: 3,
     title: '2nd-Line ASM Response?',
-    body: 'Assess **20 minutes** after start of infusion.\n\nIf seizure persists or recurs, this is now **refractory status epilepticus (RSE)**.\n\n~30-40% of patients fail 2nd-line therapy. As SE duration increases, GABAA receptor internalization progresses and benzodiazepine/ASM resistance increases.\n\nIf the first 2nd-line agent fails, guidelines recommend either:\n• Adding another 2nd-line ASM, OR\n• Proceeding directly to anesthetic infusions',
+    body: 'Assess **20 minutes** after start of infusion.\n\nIf seizure persists or recurs, this is now **refractory status epilepticus (RSE)**.\n\nAbout half of patients (53-55% in ESETT) do not respond to the first 2nd-line agent. As SE duration increases, GABAA receptor internalization progresses and benzodiazepine/ASM resistance increases.\n\nIf the first 2nd-line agent fails, guidelines recommend either:\n• Adding another 2nd-line ASM, OR\n• Proceeding directly to anesthetic infusions',
     citation: [1, 2],
     options: [
       {
