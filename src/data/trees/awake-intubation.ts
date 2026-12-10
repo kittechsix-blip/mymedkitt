@@ -1001,7 +1001,7 @@ Give antisialagogue NOW, then proceed to topicalization in 10-15 minutes. [3][4]
 **If YES (Grade 1-2):**
 - Additional ketamine 20 mg IV
 - Advance ETT under direct vision
-- Once tube passes cords → full induction dose
+- Once tube passes cords → confirm with waveform capnography (two-point check: tube seen through cords + capnography trace) → THEN full induction dose
 - Then paralytic if desired
 
 **If NO (Grade 3-4):**
