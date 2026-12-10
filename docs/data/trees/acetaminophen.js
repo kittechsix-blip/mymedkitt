@@ -37,7 +37,7 @@ export const ACETAMINOPHEN_OD_NODES = [
                 next: 'apap-unknown',
             },
         ],
-        summary: 'NAC is 100% effective within 8h — determine ingestion pattern to guide risk stratification',
+        summary: 'NAC is most protective when started within 8h (hepatotoxicity 6.1% if started within 10h vs 26.4% at 10-24h); determine ingestion pattern to guide risk stratification',
         safetyLevel: 'critical',
     },
     {
