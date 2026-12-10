@@ -198,7 +198,7 @@ export const DELAYED_SEQUENCE_INTUBATION_NODES: DecisionNode[] = [
     type: 'info',
     module: 3,
     title: 'Apnea Response',
-    body: '**Apnea After Ketamine — Immediate Response:** [4]\n\n**This is rare but reported.** Usually occurs with rapid IV push.\n\n**Immediate Actions:**\n\n1. **Begin BVM ventilation** with 100% O2 immediately\n2. **Jaw thrust / head tilt** to open airway\n3. **Suction** if secretions present\n4. **Prepare for rapid intubation**\n\n**Convert to RSI:**\n- Patient is already sedated with ketamine\n- Give paralytic (rocuronium 1.2 mg/kg or succinylcholine 1.5 mg/kg)\n- Proceed with intubation\n\n**Prevention:**\n- Always give ketamine as SLOW IV push (over 60 seconds)\n- Avoid bolus dosing\n- Have BVM at bedside before ketamine administration',
+    body: '**Apnea After Ketamine — Immediate Response:** [4]\n\n**This is rare but reported, including after a low dose (25 mg IV) during attempted DSI.** [4] Rapid IV push and higher doses raise the risk, but slow administration does not eliminate it. Be at the bedside ready to ventilate every time.\n\n**Immediate Actions:**\n\n1. **Begin BVM ventilation** with 100% O2 immediately\n2. **Jaw thrust / head tilt** to open airway\n3. **Suction** if secretions present\n4. **Prepare for rapid intubation**\n\n**Convert to RSI:**\n- Patient is already sedated with ketamine\n- Give paralytic (rocuronium 1.2 mg/kg or succinylcholine 1.5 mg/kg)\n- Proceed with intubation\n\n**Prevention:**\n- Always give ketamine as SLOW IV push (over 60 seconds)\n- Avoid bolus dosing\n- Have BVM at bedside before ketamine administration',
     citation: [4],
     next: 'dsi-proceed-rsi',
 
