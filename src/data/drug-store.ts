@@ -12342,12 +12342,12 @@ const MANNITOL: DrugEntry = {
   dosing: [
     {
       indication: 'Brain herniation',
-      regimen: '**0.5-1.5 g/kg** IV over 10-15 min via in-line filter (crystals can form). Onset 5-10 min, duration ~6 hr. May redose q6-8h. Confirm serum osmolality <320 mOsm/L and SBP >100 before redose.',
+      regimen: '**0.25 to 1 g/kg IV** over 10-15 min via in-line filter (crystals can form) (BTF 4th edition, Carney 2017: mannitol is effective for control of raised ICP at 0.25 to 1 g/kg body weight). Onset 5-10 min, duration ~6 hr. May redose q6-8h. Avoid arterial hypotension, systolic below 90 (Carney 2017). Monitoring before a redose (Cook 2020): no recommended cutoff for the osmolar gap; clinicians commonly use a serum osmolality of 320 mOsm/kg or an osmolar gap of 20 to 55 to estimate kidney-injury risk with mannitol; these are commonly used values, not guideline cutoffs.',
       weightCalc: { dosePerKg: 1, unit: 'g', label: 'Standard herniation dose (1 g/kg)' },
     },
     {
       indication: 'Elevated ICP',
-      regimen: '**0.25-1 g/kg** IV over 10-15 min via in-line filter. Onset 5-10 min, duration 4-6 hr. Repeat dosing requires serum osmolality <320, osmolar gap <55, normovolemia.',
+      regimen: '**0.25-1 g/kg** IV over 10-15 min via in-line filter. Onset 5-10 min, duration 4-6 hr. Before a repeat dose (Cook 2020): no recommended cutoff for the osmolar gap; clinicians commonly use a serum osmolality of 320 mOsm/kg or an osmolar gap of 20 to 55; keep the patient normovolemic.',
       weightCalc: { dosePerKg: 0.5, unit: 'g', label: 'Standard ICP dose (0.5 g/kg)' },
     },
   ],
@@ -12360,7 +12360,7 @@ const MANNITOL: DrugEntry = {
   cautions: [
     'Use **in-line filter** — mannitol crystallizes at room temperature',
     'Hypotension can occur from rapid diuresis — preferred in normovolemic/hypervolemic patients',
-    'Check serum osmolality before redose — stop at >320 mOsm/L (risk of acute renal failure)',
+    'Check serum osmolality and osmolar gap before a redose: no guideline cutoff (Cook 2020); 320 mOsm/kg or a gap of 20 to 55 are commonly used to estimate acute kidney injury risk',
     'Hypertonic saline (3% or 23.4%) is preferred in hypotensive/hypovolemic patients',
     'Monitor electrolytes (Na, K) and renal function — rapid shifts',
     'Rebound ICP elevation possible 4-6 hr after dose if BBB disrupted',
@@ -12368,7 +12368,7 @@ const MANNITOL: DrugEntry = {
   monitoring: 'Serum osmolality (q6h), osmolar gap, Na, K, BUN/Cr. ICP if monitor in place. Urine output. Hemodynamics.',
   notes: 'First-line hyperosmolar therapy for impending herniation in normotensive patients. Hypertonic saline preferred when hypotensive/hypovolemic, as mannitol diuresis can worsen perfusion. Both work — choice is patient-specific.',
   citations: [
-    'Carney N et al. Guidelines for the Management of Severe Traumatic Brain Injury, 4th Edition. Neurosurgery. 2017;80(1):6-15.',
+    'Carney N, Totten AM, O\'Reilly C, et al. Guidelines for the Management of Severe Traumatic Brain Injury, Fourth Edition. Neurosurgery. 2017;80(1):6-15. PMID 27654000. doi:10.1227/NEU.0000000000001432. Executive summary read in full (2016 online-first PDF).',
     'Cook AM et al. Guidelines for the Acute Treatment of Cerebral Edema in Neurocritical Care Patients. Neurocrit Care. 2020;32(3):647-666.',
   ],
 };
@@ -15253,7 +15253,148 @@ const VALGANCICLOVIR: DrugEntry = {
   ],
 };
 
+// -------------------------------------------------------------------
+// Pulmonary hypertension home medicines (2026-12-09). Every fact below is from /tmp/pulmhtn/sources.md
+// (label quotes, PHA checklist). No home titration dose or ng/kg/min range is stated: the ED does not titrate.
+// -------------------------------------------------------------------
+
+const EPOPROSTENOL: DrugEntry = {
+  id: 'epoprostenol',
+  name: 'Epoprostenol (Flolan, Veletri)',
+  genericName: 'Epoprostenol',
+  drugClass: 'Prostacyclin (continuous IV infusion by home pump)',
+  route: 'IV (chronic infusion by home pump)',
+  indications: ['Patient arrives on a chronic home IV epoprostenol pump (pulmonary arterial hypertension)'],
+  dosing: [
+    {
+      indication: "ED rule: patient on a home epoprostenol pump",
+      regimen: "**ED MESSAGE: continue the patient's current dose. Do not stop, flush or bolus. Call the PH center.**\nThis card gives no dose to start, change or titrate. The ED does not titrate this drug; any change in the infusion is made with the patient's PAH specialist.\n\n**PHA EMS and ED checklist (PHA 2023):**\n• Don't turn off the pump. It could be fatal.\n• Involve a PAH specialist as soon as possible.\n• If there is a problem with the line or pump, start an IV in the patient's arm. When the IV line is in place, attach the pump tubing directly to the IV, and make sure the pump is running. Pump tubing should be connected to as short as possible IV tubing.\n• Don't prime or flush the IV line. Don't give a large volume (bolus) of IV fluids. It can worsen heart failure.\n• Don't infuse other medication into the PH medication line. Use a second peripheral IV for additional medications or IV fluids.\n• Don't change the infusion pump without first talking to the patient's PAH specialist (unless patient is capable).\n• Don't draw blood from the IV.\n\n**Veletri label (2.4):** do not reconstitute or mix with any other parenteral medications or solutions prior to or during administration.",
+    },
+  ],
+  cautions: [
+    "Abrupt withdrawal (including interruptions in drug delivery) or sudden large reductions in dosage can cause rebound pulmonary hypertension; avoid abrupt withdrawal (Veletri label, 5.3)",
+    "Even brief interruptions in delivery may result in rapid symptomatic deterioration (Veletri label, 17). Interruption can cause rapid cardiovascular collapse, sometimes within minutes; restart immediately and treat as decompensated right heart failure (UMEM Pearl, Sutherland 2019)",
+    "Half-life is no greater than 6 minutes, so loss of delivery acts within minutes (Veletri label, 12.3; Stanford Wall Center, Liu 2016)",
+    "A delivery-system malfunction can cause an inadvertent bolus or a reduction, with symptoms of excess or insufficient epoprostenol (Veletri label, 6.1)",
+    "Fever or drainage from the catheter can indicate a sudden, serious line infection (PHA checklist). Local infection rate was about 18% and sepsis 0.3 infections per patient per year (Veletri label, 6.1). Keep the drug running; do not draw blood or cultures from the pump line (PHA checklist); use a separate site",
+    "Additional reductions in blood pressure may occur with diuretics (Veletri label, 7)",
+    "The patient should have access to a backup infusion pump and infusion sets (Veletri label, 2.3); ask the patient or family for them",
+    "Not stated on this card: pump models, which drug goes in which pump, pump-specific troubleshooting, and label contraindications (not reviewed in the source file). The Flolan label was not retrieved; the Veletri label covers the same molecule",
+  ],
+  monitoring: "Is the pump running and is the line delivering? Blood pressure and signs of right heart failure. Keep the PH center and specialty pharmacy contacts and the patient's normal oxygen saturation range from the PHA form.",
+  notes: "Home medicine. The ED keeps it running and calls the PAH specialist. Peripheral IV is a bridge; the PH team plans central access (peripheral-infusion thrombophlebitis warning is from the Remodulin label, 2.6).",
+  citations: [
+    "Pulmonary Hypertension Association. Information for EMS and Emergency Department Professionals (PH emergency checklist). PHA Empowered Patient toolkit, PDF modified 2023-09-20. http://phassociation.org/wp-content/uploads/2025/10/empowered-pat-ems_checklist_toolkit-2023.pdf",
+    "VELETRI (epoprostenol) prescribing information. Actelion/Janssen. DailyMed setid df502787-46ec-4dd1-a2c0-be90f6d95a5d; label version Nov 30, 2022.",
+    "Sutherland M. Interruption of IV Prostacyclin Therapy Can Be Rapidly Fatal. UMEM Educational Pearls, University of Maryland School of Medicine; 2019-06-04. https://medschool.umaryland.edu/em/cme/umem-educational-pearls/?id=3610",
+    "Liu J. Tips on managing infused prostacyclin therapies. Vera Moulton Wall Center for Pulmonary Vascular Disease, Stanford Medicine; Summer 2016. https://med.stanford.edu/wallcenter/patient-resources/articles-external-and-videos/infused-prostacyclin-tips.html",
+  ],
+};
+
+const TREPROSTINIL: DrugEntry = {
+  id: 'treprostinil',
+  name: 'Treprostinil (Remodulin, Tyvaso)',
+  genericName: 'Treprostinil',
+  drugClass: 'Prostacyclin analog',
+  route: 'IV or SC infusion by home pump (Remodulin); inhaled (Tyvaso)',
+  indications: ['Patient arrives on home IV or subcutaneous treprostinil (Remodulin)', 'Patient arrives on inhaled treprostinil (Tyvaso)'],
+  dosing: [
+    {
+      indication: "ED rule: patient on a home IV or SC treprostinil pump (Remodulin)",
+      regimen: "**ED MESSAGE: continue the patient's current dose. Do not stop, flush or bolus. Call the PH center.**\nThis card gives no dose to start, change or titrate. The ED does not titrate this drug; any change in the infusion is made with the patient's PAH specialist.\n\nThe PHA checklist covers Flolan, Veletri and Remodulin alike (PHA 2023):\n• Don't turn off the pump. It could be fatal.\n• Involve a PAH specialist as soon as possible.\n• If there is a problem with the line or pump, start an IV in the patient's arm. When the IV line is in place, attach the pump tubing directly to the IV, and make sure the pump is running. Pump tubing should be connected to as short as possible IV tubing.\n• Don't prime or flush the IV line. Don't give a large volume (bolus) of IV fluids. It can worsen heart failure.\n• Don't infuse other medication into the PH medication line. Use a second peripheral IV for additional medications or IV fluids.\n• Don't change the infusion pump without first talking to the patient's PAH specialist (unless patient is capable).\n• Don't draw blood from the IV.",
+    },
+    {
+      indication: "Patient on inhaled treprostinil (Tyvaso)",
+      regimen: "If a scheduled treatment session is missed or interrupted, therapy should be resumed as soon as possible at the usual dose (Tyvaso label, 2.1). The usual dose is the patient's own; this card states no dose and the ED does not titrate. Call the PH center.",
+    },
+  ],
+  contraindications: [
+    "Tyvaso (inhaled): none listed on the label (Tyvaso label). Remodulin label contraindications were not reviewed for this card",
+  ],
+  cautions: [
+    "Avoid abrupt withdrawal or sudden large reductions in dosage; worsening PAH can follow (Remodulin label, 5.2)",
+    "Terminal elimination half-life is about 4 hours (Remodulin label, 12.3). A longer half-life does not make a stop safe, because the same label warns against abrupt withdrawal (Remodulin label, 5.2). A review table gives shorter figures (34 and 85 minutes); the FDA label figure is used here (Farber 2016)",
+    "Chronic IV infusion carries a risk of bloodstream infection and sepsis, which may be fatal (Remodulin label, 5.1). Fever or drainage from the catheter can indicate a sudden, serious line infection (PHA checklist)",
+    "IV route is used if the subcutaneous route is not tolerated because of severe site pain or reaction (Remodulin label, 2.2)",
+    "Peripheral IV infusion for more than a few hours increases the risk of thrombophlebitis; peripheral IV is a bridge, so plan central access with the PH team (Remodulin label, 2.6)",
+    "Infusion sets with an in-line 0.22 or 0.2 micron pore size filter should be used (Remodulin label, 2.6)",
+    "Inhaled (Tyvaso): in patients with low systemic arterial pressure, treatment may produce symptomatic hypotension (Tyvaso label, 5.1)",
+    "Not stated on this card: pump models (CADD-Legacy, CADD-Solis, Remunity), which drug goes in which pump, and pump-specific troubleshooting; no source reviewed verifies them",
+  ],
+  monitoring: "Is the pump running and is the line delivering? Blood pressure and signs of right heart failure. For inhaled therapy, blood pressure if systemic pressure is low.",
+  notes: "Home medicine. IV and SC routes use the PHA pump rules; inhaled treprostinil is a scheduled session, not a pump.",
+  citations: [
+    "Pulmonary Hypertension Association. Information for EMS and Emergency Department Professionals (PH emergency checklist). PHA Empowered Patient toolkit, PDF modified 2023-09-20. http://phassociation.org/wp-content/uploads/2025/10/empowered-pat-ems_checklist_toolkit-2023.pdf",
+    "REMODULIN (treprostinil) prescribing information. United Therapeutics. DailyMed setid 6c80bb38-e8db-4138-9f0d-dbbf9c673185; label version Jul 20, 2026.",
+    "TYVASO (treprostinil) inhalation solution prescribing information. United Therapeutics. DailyMed setid cbc31ab1-a80f-4b50-a3b1-39910b0fb609; label version 2026-04-20.",
+    "Farber HW, Gin-Sing W. Practical considerations for therapies targeting the prostacyclin pathway. Eur Respir Rev. 2016;25(142):418-430. PMID 27903664. doi:10.1183/16000617.0083-2016.",
+  ],
+};
+
+const SILDENAFIL: DrugEntry = {
+  id: 'sildenafil',
+  name: 'Sildenafil (Revatio)',
+  genericName: 'Sildenafil',
+  drugClass: 'Phosphodiesterase-5 (PDE5) inhibitor',
+  route: 'PO (home medicine)',
+  indications: ['Pulmonary arterial hypertension: patient arrives on home sildenafil (Revatio)'],
+  dosing: [
+    {
+      indication: "ED rule: patient on home sildenafil (Revatio) for PAH",
+      regimen: "**ED MESSAGE: continue the patient's current dose. Do not stop it. Call the PH center.**\nThis card gives no home dose and no titration: the sources reviewed quote none, and the ED does not titrate. All chronic PAH-specific therapies should be continued throughout intubation and should not be interrupted (Vahdatpour 2022). No do-not-stop-abruptly language was found in the part of the Revatio label that was read.\n\n**NEVER GIVE with (Revatio label, 4 and 7):**\n• Organic nitrates in any form, either regularly or intermittently\n• Riociguat, a guanylate cyclase stimulator",
+    },
+  ],
+  contraindications: [
+    "Concomitant use of organic nitrates in any form, either regularly or intermittently (Revatio label, 4); concomitant use with nitrates in any form is contraindicated (Revatio label, 7)",
+    "Concomitant use of riociguat, a guanylate cyclase stimulator (Revatio label, 4)",
+  ],
+  cautions: [
+    "Has vasodilatory properties, resulting in mild and transient decreases in blood pressure (Revatio label, 5.1)",
+    "Tadalafil is also a PDE-5 inhibitor (named as one in the Adempas label, 4.3); its own label was not reviewed, so apply the same nitrate rule",
+    "Only the first 100k of 268k characters of the Revatio label were read; other label warnings are not stated on this card",
+  ],
+  monitoring: "Blood pressure. Confirm no nitrate and no riociguat on the medication list before giving anything.",
+  notes: "PAH indication only, from the Revatio label. Home medicine; the ED continues it and calls the PH center.",
+  citations: [
+    "REVATIO (sildenafil) prescribing information. Pfizer/Viatris. DailyMed setid f158fe10-d5dc-4432-b2c9-fc665401291b; label version 2026-06-23 (first 100k of 268k characters read).",
+    "Vahdatpour CA, Ryan JJ, Zimmerman JM, MacCormick SJ, Palevsky HI, Alnuaimat H, Ataya A. Advanced airway management and respiratory care in decompensated pulmonary hypertension. Heart Fail Rev. 2022;27(5):1807-1817. PMID 34476657. doi:10.1007/s10741-021-10168-9.",
+  ],
+};
+
+const RIOCIGUAT: DrugEntry = {
+  id: 'riociguat',
+  name: 'Riociguat (Adempas)',
+  genericName: 'Riociguat',
+  drugClass: 'Soluble guanylate cyclase stimulator',
+  route: 'PO (home medicine)',
+  indications: ['Patient arrives on home riociguat (Adempas) for pulmonary hypertension'],
+  dosing: [
+    {
+      indication: "ED rule: patient on home riociguat (Adempas)",
+      regimen: "**ED MESSAGE: continue the patient's current dose. Do not stop it. Call the PH center.**\nThis card gives no home dose and no titration: the sources reviewed quote none, and the ED does not titrate. All chronic PAH-specific therapies should be continued throughout intubation and should not be interrupted (Vahdatpour 2022).\n\n**IF DOSES WERE MISSED:** in case Adempas is interrupted for 3 days or more, re-titrate Adempas (Adempas label, 2.2). The PH team directs the restart of an admitted patient who has missed doses.\n\n**NEVER GIVE with (Adempas label, 4.2 and 4.3):**\n• Nitrates or nitric oxide donors (such as amyl nitrite) in any form\n• Specific PDE-5 inhibitors (such as sildenafil, tadalafil, or vardenafil)",
+    },
+  ],
+  contraindications: [
+    "Co-administration with nitrates or nitric oxide donors (such as amyl nitrite) in any form is contraindicated (Adempas label, 4.2)",
+    "Concomitant administration with specific PDE-5 inhibitors (such as sildenafil, tadalafil, or vardenafil) is contraindicated (Adempas label, 4.3)",
+  ],
+  cautions: [
+    "Inhaled nitric oxide: whether the nitric oxide donor contraindication covers inhaled nitric oxide was not checked. Ask the PH center or the pharmacist before giving nitric oxide to a patient on riociguat",
+    "Only the first 100k of 280k characters of the Adempas label were read; other label contraindications and warnings are not stated on this card",
+  ],
+  monitoring: "Blood pressure. Confirm no nitrate, no nitric oxide donor and no PDE5 inhibitor on the medication list before giving anything.",
+  notes: "Home medicine; the ED continues it and calls the PH center. Nitrate and PDE5 inhibitor combinations are contraindicated.",
+  citations: [
+    "ADEMPAS (riociguat) prescribing information. Bayer. DailyMed setid 7b57509a-3d5d-41d4-8fed-1471e26372a3; label version 2026-08-19 (first 100k of 280k characters read).",
+    "Vahdatpour CA, Ryan JJ, Zimmerman JM, MacCormick SJ, Palevsky HI, Alnuaimat H, Ataya A. Advanced airway management and respiratory care in decompensated pulmonary hypertension. Heart Fail Rev. 2022;27(5):1807-1817. PMID 34476657. doi:10.1007/s10741-021-10168-9.",
+  ],
+};
+
 export const ALL_DRUGS: DrugEntry[] = [
+  EPOPROSTENOL,
+  TREPROSTINIL,
+  SILDENAFIL,
+  RIOCIGUAT,
   VANCOMYCIN_OPHTHALMIC,
   TOBRAMYCIN_OPHTHALMIC,
   GANCICLOVIR_OPHTHALMIC,

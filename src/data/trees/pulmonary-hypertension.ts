@@ -90,8 +90,8 @@ export const PULMONARY_HYPERTENSION_NODES: DecisionNode[] = [
     body: `**IDENTIFY THE DRUG** from the pump, the cassette label and the patient's records. The PHA emergency checklist has fields for the PAH specialist and specialty pharmacy contacts, the patient's normal oxygen saturation range and oxygen needs [7].
 
 **INFUSED PROSTACYCLINES:**
-- Epoprostenol (Flolan, Veletri): half-life no greater than 6 minutes [11]
-- Treprostinil (Remodulin), IV or subcutaneous: terminal half-life about 4 hours [12]
+- [Epoprostenol](#/drug/epoprostenol) (Flolan, Veletri): half-life no greater than 6 minutes [11]
+- [Treprostinil](#/drug/treprostinil) (Remodulin), IV or subcutaneous: terminal half-life about 4 hours [12]
 
 **A LONGER HALF-LIFE DOES NOT MAKE A STOP SAFE.** The treprostinil label also warns to avoid abrupt withdrawal or sudden large dose reductions [12], and the PHA checklist covers Flolan, Veletri and Remodulin alike [7].
 
@@ -198,11 +198,11 @@ Pick the closest picture. If the pump and line are working and the patient is st
     title: 'Oral and Inhaled PH Drugs',
     body: `**KEEP THEM GOING:** all chronic PAH-specific therapies should be continued throughout the intubation process and should not be interrupted [5]. One review states that selexipag should not be discontinued in patients already treated [4].
 
-**TYVASO (inhaled treprostinil):** if a session is missed or interrupted, the label says to resume as soon as possible at the usual dose. It can cause symptomatic hypotension when systemic pressure is low [15].
+**TYVASO ([inhaled treprostinil](#/drug/treprostinil)):** if a session is missed or interrupted, the label says to resume as soon as possible at the usual dose. It can cause symptomatic hypotension when systemic pressure is low [15].
 
-**ADEMPAS (riociguat):** if interrupted for 3 days or more, the label says to re-titrate [14]. An admitted patient who has missed doses should have the PH team direct the restart.
+**ADEMPAS ([riociguat](#/drug/riociguat)):** if interrupted for 3 days or more, the label says to re-titrate [14]. An admitted patient who has missed doses should have the PH team direct the restart.
 
-**REVATIO (sildenafil):** has vasodilatory properties that cause mild, transient decreases in blood pressure [13].
+**REVATIO ([sildenafil](#/drug/sildenafil)):** has vasodilatory properties that cause mild, transient decreases in blood pressure [13].
 
 **NITRATES AND RELATED DRUGS:** sildenafil and riociguat are contraindicated with nitrates in any form, and riociguat is contraindicated with PDE5 inhibitors [13][14]. See [Do no harm](#/node/ph-dnh).
 

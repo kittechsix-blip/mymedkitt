@@ -75,23 +75,23 @@ export const PULMONARY_HYPERTENSION_INFO_PAGES = [
         sections: [
             {
                 heading: 'Epoprostenol IV (Flolan, Veletri)',
-                body: '**HALF-LIFE:** no greater than 6 minutes. [11]\n\n**STOP RISK:** avoid abrupt withdrawal, including interruptions in drug delivery. [11] Even brief interruptions may cause rapid symptomatic deterioration. [11]\n\n**LINE:** do not mix with other drugs or solutions. [11] A delivery malfunction can cause an inadvertent bolus or a reduction, with symptoms of excess or insufficient drug. [11] Patient should have a backup pump and infusion sets. [11]\n\n**INTERACTION:** additional reductions in blood pressure may occur with diuretics. [11]\n\n**NOTE:** the Flolan label was not retrieved; the Veletri label covers the same molecule.',
+                body: '**HALF-LIFE:** no greater than 6 minutes. [11]\n\n**STOP RISK:** avoid abrupt withdrawal, including interruptions in drug delivery. [11] Even brief interruptions may cause rapid symptomatic deterioration. [11]\n\n**LINE:** do not mix with other drugs or solutions. [11] A delivery malfunction can cause an inadvertent bolus or a reduction, with symptoms of excess or insufficient drug. [11] Patient should have a backup pump and infusion sets. [11]\n\n**INTERACTION:** additional reductions in blood pressure may occur with diuretics. [11]\n\n**NOTE:** the Flolan label was not retrieved; the Veletri label covers the same molecule.\n\n**DRUG CARD:** [Epoprostenol](#/drug/epoprostenol)',
             },
             {
                 heading: 'Treprostinil IV or subcutaneous (Remodulin)',
-                body: '**HALF-LIFE:** terminal elimination half-life about 4 hours. [12] (A review table gives shorter figures; the FDA label figure is used here.)\n\n**STOP RISK:** avoid abrupt withdrawal or sudden large reductions in dosage; worsening PAH can follow. [12]\n\n**INFECTION:** chronic IV infusion carries a risk of bloodstream infection and sepsis, which may be fatal. [12]\n\n**PERIPHERAL IV:** use for more than a few hours increases the risk of thrombophlebitis. [12]\n\n**SET:** infusion sets with an in-line 0.22 or 0.2 micron filter should be used. [12]',
+                body: '**HALF-LIFE:** terminal elimination half-life about 4 hours. [12] (A review table gives shorter figures; the FDA label figure is used here.)\n\n**STOP RISK:** avoid abrupt withdrawal or sudden large reductions in dosage; worsening PAH can follow. [12]\n\n**INFECTION:** chronic IV infusion carries a risk of bloodstream infection and sepsis, which may be fatal. [12]\n\n**PERIPHERAL IV:** use for more than a few hours increases the risk of thrombophlebitis. [12]\n\n**SET:** infusion sets with an in-line 0.22 or 0.2 micron filter should be used. [12]\n\n**DRUG CARD:** [Treprostinil](#/drug/treprostinil)',
             },
             {
                 heading: 'Inhaled treprostinil (Tyvaso)',
-                body: '**MISSED SESSION:** the label says to resume as soon as possible at the usual dose. [15]\n\n**BLOOD PRESSURE:** can cause symptomatic hypotension in patients with low systemic arterial pressure. [15]',
+                body: '**MISSED SESSION:** the label says to resume as soon as possible at the usual dose. [15]\n\n**BLOOD PRESSURE:** can cause symptomatic hypotension in patients with low systemic arterial pressure. [15]\n\n**DRUG CARD:** [Treprostinil](#/drug/treprostinil)',
             },
             {
                 heading: 'Sildenafil (Revatio)',
-                body: '**VASODILATION:** mild, transient decreases in blood pressure. [13]\n\n**NEVER WITH:** organic nitrates in any form, regularly or intermittently, and riociguat. [13]',
+                body: '**VASODILATION:** mild, transient decreases in blood pressure. [13]\n\n**NEVER WITH:** organic nitrates in any form, regularly or intermittently, and riociguat. [13]\n\n**DRUG CARD:** [Sildenafil](#/drug/sildenafil)',
             },
             {
                 heading: 'Riociguat (Adempas)',
-                body: '**NEVER WITH:** nitrates or nitric oxide donors in any form, and PDE5 inhibitors such as sildenafil, tadalafil or vardenafil. [14]\n\n**INTERRUPTED 3 DAYS OR MORE:** re-titrate. [14]\n\n**INHALED NITRIC OXIDE:** whether the nitric oxide donor contraindication covers inhaled nitric oxide was not verified. Ask the PH center or the pharmacist.',
+                body: '**NEVER WITH:** nitrates or nitric oxide donors in any form, and PDE5 inhibitors such as sildenafil, tadalafil or vardenafil. [14]\n\n**INTERRUPTED 3 DAYS OR MORE:** re-titrate. [14]\n\n**INHALED NITRIC OXIDE:** whether the nitric oxide donor contraindication covers inhaled nitric oxide was not verified. Ask the PH center or the pharmacist.\n\n**DRUG CARD:** [Riociguat](#/drug/riociguat)',
             },
             {
                 heading: 'Selexipag, iloprost, endothelin receptor antagonists',
