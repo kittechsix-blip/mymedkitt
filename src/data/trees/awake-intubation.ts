@@ -401,6 +401,7 @@ Consider Delayed Sequence Intubation (DSI):
 □ Nasal trumpets (28-36 French)
 □ MAD atomizer device
 □ Nebulizer setup
+□ High-flow nasal oxygen running from start of prep until the tube is confirmed (DAS technique of choice); if unavailable, nasal cannula oxygen throughout
 
 **Medications:**
 □ 4% lidocaine solution (nebulizer + MAD)
