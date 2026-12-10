@@ -1,4 +1,4 @@
-// Home as an index: the specialty buttons sit in one sheet (head row, Hubs + Tricks front row, two-column index).
+// Home as a cabinet: the specialty buttons sit in one sheet (head row, Hubs + Tricks front row, two-column well of raised keys).
 // Real Chromium against the compiled docs/. Run: node --test scripts/home-specialty-index.test.ts
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
@@ -118,11 +118,15 @@ test('layout: two columns flowing down, rows at least 44px, no sideways scroll',
       const lefts = new Set(cards.map(c => Math.round(c.getBoundingClientRect().left)));
       return { min: Math.min(...cards.map(c => c.getBoundingClientRect().height)), cols: lefts.size,
         firstRight: cards[rows].getBoundingClientRect().top === cards[0].getBoundingClientRect().top,
+        colGap: cards[rows].getBoundingClientRect().left - cards[0].getBoundingClientRect().right,
+        rowGap: cards[1].getBoundingClientRect().top - cards[0].getBoundingClientRect().bottom,
         sw: [document.documentElement.scrollWidth, window.innerWidth] };
     });
     assert.ok(r.min >= 44, 'row height ' + r.min);
     assert.equal(r.cols, 2);
     assert.ok(r.firstRight, 'second column starts at the top');
+    assert.ok(r.colGap >= 7, 'column gap ' + r.colGap);
+    assert.ok(r.rowGap >= 10, 'row gap ' + r.rowGap);
     assert.ok(r.sw[0] <= r.sw[1], 'horizontal scroll at ' + w);
   }
   await ctx.close();
@@ -136,9 +140,11 @@ test('no overprint: every name\'s text ends before its count and inside its own 
       const name = c.querySelector('.category-card-v2__name')!;
       const rg = document.createRange(); rg.selectNodeContents(name);
       const right = Math.max(...[...rg.getClientRects()].map(r => r.right));
-      const countLeft = c.querySelector('.category-card-v2__count')!.getBoundingClientRect().left;
+      const cr = c.querySelector('.category-card-v2__count')!.getBoundingClientRect();
+      const countLeft = cr.left;
+      const nb = Math.max(...[...rg.getClientRects()].map(r => r.bottom));
       const rowRight = c.getBoundingClientRect().right;
-      return right <= countLeft + 0.01 && right <= rowRight + 0.01 ? [] : [`${name.textContent} text ${right.toFixed(1)} count ${countLeft.toFixed(1)} row ${rowRight.toFixed(1)}`];
+      return (right <= cr.left + 0.01 || nb <= cr.top + 0.01) && right <= rowRight + 0.01 ? [] : [`${name.textContent} text ${right.toFixed(1)} count ${countLeft.toFixed(1)} row ${rowRight.toFixed(1)}`];
     }));
     assert.deepEqual(bad, [], 'overprint at ' + w);
   }
