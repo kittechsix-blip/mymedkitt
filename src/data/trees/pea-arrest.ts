@@ -13,7 +13,7 @@ export const PEA_ARREST_CRITICAL_ACTIONS = [
   { text: 'RV dilation + McConnell sign → tPA 50mg IV push', nodeId: 'pea-massive-pe' },
   { text: 'Collapsed IVC → 1-2L rapid IV bolus', nodeId: 'pea-hypovolemia' },
   { text: 'True PEA (PRES): Epi 1mg IV/IO q3-5 min, give EARLY (PEA is non-shockable → epi ASAP, AHA 2025 COR 2a). No formal dose cap, but higher cumulative doses linked to worse neuro outcomes — do not prolong futile resus. In pseudo-PEA (PREM) do NOT give 1mg epi - use titratable vasopressors (norepi, push-dose epi 5-20 mcg, vasopressin)', nodeId: 'pea-epi' },
-  { text: 'No cardiac activity on POCUS after adequate resus = futility marker', nodeId: 'pea-no-activity' },
+  { text: 'No cardiac activity on POCUS after adequate resus = poor prognostic sign, never the sole reason to stop CPR (AHA 2025 COR 2b; RCUK 2025)', nodeId: 'pea-no-activity' },
 ];
 
 export const PEA_ARREST_NODES: DecisionNode[] = [
