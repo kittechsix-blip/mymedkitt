@@ -9,7 +9,7 @@ export const PEA_ARREST_CRITICAL_ACTIONS = [
     { text: 'RV dilation + McConnell sign → tPA 50mg IV push', nodeId: 'pea-massive-pe' },
     { text: 'Collapsed IVC → 1-2L rapid IV bolus', nodeId: 'pea-hypovolemia' },
     { text: 'True PEA (PRES): Epi 1mg IV/IO q3-5 min, give EARLY (PEA is non-shockable → epi ASAP, AHA 2025 COR 2a). No formal dose cap, but higher cumulative doses linked to worse neuro outcomes — do not prolong futile resus. In pseudo-PEA (PREM) do NOT give 1mg epi - use titratable vasopressors (norepi, push-dose epi 5-20 mcg, vasopressin)', nodeId: 'pea-epi' },
-    { text: 'No cardiac activity on POCUS after adequate resus = futility marker', nodeId: 'pea-no-activity' },
+    { text: 'No cardiac activity on POCUS after adequate resus = poor prognostic sign, never the sole reason to stop CPR (AHA 2025 COR 2b; RCUK 2025)', nodeId: 'pea-no-activity' },
 ];
 export const PEA_ARREST_NODES = [
     // =====================================================================
@@ -90,7 +90,7 @@ export const PEA_ARREST_NODES = [
         type: 'info',
         module: 2,
         title: 'Pseudo-PEA: Treat as Profound Shock',
-        body: '**Stop chest compressions** — this patient has cardiac output. CPR during contractility may actually impair output.\n\n**Vasopressor strategy (choose one):**\n• [Norepinephrine](#/drug/norepinephrine/post-rosc) 10-50 mcg/min IV infusion — **first choice** if drip ready\n• **Push-dose epinephrine:** 5-20 mcg IV q1-5 min (10 mcg/mL dilution) — bridge while starting drip\n• [Vasopressin](#/drug/vasopressin/post-rosc) 20 IU IV bolus — bridge to norepinephrine\n\n**⚠️ Do NOT give full-dose epi 1mg** — beta-adrenergic effects (tachycardia, increased O₂ demand) may be harmful in pseudo-PEA.\n\n**Simultaneously:**\n• **Volume** — wide-open IV fluids\n• Correct hypoxemia\n• Search for cause: POCUS (cardiac, lung, abdomen), ECG, blood gas electrolytes, EMS/collateral history\n• Target MAP ≥60 mmHg\n\n**If patient deteriorates to pulseless with no perfusion signs → resume CPR and standard ACLS.**',
+        body: '**Stop chest compressions** — this patient has cardiac output. CPR during contractility may actually impair output.\n\n**Vasopressor strategy (choose one):**\n• [Norepinephrine](#/drug/norepinephrine/post-rosc) 10-50 mcg/min IV infusion — **first choice** if drip ready\n• **Push-dose epinephrine:** 5-20 mcg IV q1-5 min (10 mcg/mL dilution) — bridge while starting drip\n• [Vasopressin](#/drug/vasopressin/post-rosc) 0.03 units/min IV infusion (label range 0.01-0.07 units/min; no bolus dose is labeled) — adjunct to norepinephrine\n\n**⚠️ Do NOT give full-dose epi 1mg** — beta-adrenergic effects (tachycardia, increased O₂ demand) may be harmful in pseudo-PEA.\n\n**Simultaneously:**\n• **Volume** — wide-open IV fluids\n• Correct hypoxemia\n• Search for cause: POCUS (cardiac, lung, abdomen), ECG, blood gas electrolytes, EMS/collateral history\n• Target MAP ≥60 mmHg\n\n**If patient deteriorates to pulseless with no perfusion signs → resume CPR and standard ACLS.**',
         citation: [12, 13, 14],
         next: 'pea-qrs-width',
         summary: 'Stop CPR if perfusion present; norepinephrine or push-dose epi 5-20 mcg; do NOT give full-dose 1mg epi in pseudo-PEA',

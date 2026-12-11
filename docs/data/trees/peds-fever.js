@@ -75,7 +75,7 @@ export const PEDS_FEVER_NODES = [
                 duration: 'Pending culture results',
                 notes: 'For age 0-7 days',
             },
-            monitoring: 'Blood cultures at 24-36h. Vancomycin trough before 4th dose (goal 15-20 mcg/mL). Renal function with aminoglycosides.',
+            monitoring: 'Blood cultures at 24-36h. Vancomycin and gentamicin levels are not needed unless therapy is anticipated or continued beyond 2 doses, creatinine rises >0.3 mg/dL above normal for age, or urine output falls below 1 mL/kg/hr. If vancomycin continues, use AUC-guided monitoring with pharmacy (AUC 400-600 mg·h/L); do not target troughs of 15-20 mcg/mL.',
         },
     },
     // =====================================================================
@@ -147,7 +147,7 @@ export const PEDS_FEVER_NODES = [
         type: 'info',
         module: 3,
         title: 'Add HSV Coverage',
-        body: '**Add [Acyclovir](#/drug/acyclovir/neonatal hsv) 20 mg/kg IV q8h**\n\nHSV TESTING TO ORDER\n\u2022 HSV PCR \u2014 blood (plasma)\n\u2022 HSV PCR \u2014 CSF (from held tube #4)\n\u2022 Surface cultures: conjunctiva, throat, nasopharynx, rectum\n\u2022 Vesicle fluid: viral culture + PCR (if lesions present)\n\u2022 AST, ALT (hepatic involvement screen)\n\nDURATION\n\u2022 Minimum 5 doses or until HSV PCR results negative\n\u2022 If PCR not resulted after 5 doses \u2192 contact Infectious Disease\n\u2022 Ensure adequate hydration (crystalline nephropathy risk)',
+        body: '**Add [Acyclovir](#/drug/acyclovir/neonatal hsv) 20 mg/kg IV q8h**\n\nHSV TESTING TO ORDER\n\u2022 HSV PCR \u2014 blood (plasma)\n\u2022 HSV PCR \u2014 CSF (from held tube #4)\n\u2022 Surface cultures: conjunctiva, throat, nasopharynx, rectum\n\u2022 Vesicle fluid: viral culture + PCR (if lesions present)\n\u2022 AST, ALT (hepatic involvement screen)\n\nDURATION\n\u2022 Continue for 5 doses OR until HSV surface cultures AND blood and CSF HSV PCR are all negative\n\u2022 Do not stop early if seizures, lethargy or ongoing fever: continue acyclovir and contact Infectious Disease\n\u2022 If PCR not resulted after 5 doses \u2192 contact Infectious Disease\n\u2022 Ensure adequate hydration (crystalline nephropathy risk)',
         citation: [1, 3],
         calculatorLinks: [{ id: 'peds-dose', label: 'Peds Dose Calculator' }],
         next: 'pf-neo-age',
@@ -768,7 +768,7 @@ export const PEDS_FEVER_NODES = [
                 route: 'IM/IV',
                 frequency: 'x1 dose before discharge; q24h if admitted',
                 duration: 'Single dose if discharged; continue until cultures at 24-36h if admitted',
-                notes: 'Required before discharge for high-risk patients',
+                notes: 'Optional, not required: may give one dose before discharge when an inflammatory marker is abnormal and CSF and UA are normal (shared decision, 24-hour follow-up mandatory). If admitted, antibiotics pending cultures are likewise optional.',
             },
             monitoring: 'Culture callback at 24-36h. Mandatory 24-hour follow-up. Monitor for clinical deterioration.',
         }
@@ -1034,7 +1034,7 @@ export const PEDS_FEVER_CRITICAL_ACTIONS = [
     { text: 'UTI most common serious bacterial infection in febrile infants (5-10%)', nodeId: 'pf-22-uti' },
     { text: 'Ceftriaxone contraindicated in neonates receiving calcium-containing IV fluids (risk of precipitation)', nodeId: 'pf-neo-age' },
     { text: 'Circumcised males <3 months have lower UTI risk, but still get urine culture if febrile without source', nodeId: 'pf-6m-uti' },
-    { text: 'LP required for infants <28 days and those appearing ill regardless of inflammatory markers', nodeId: 'pf-neo-labs' },
+    { text: 'LP required for infants ≤21 days and for any ill-appearing infant regardless of inflammatory markers; at 22-28 days, LP if any inflammatory marker is abnormal, shared decision if all are normal', nodeId: 'pf-neo-labs' },
     { text: 'Discharge criteria: well-appearing, normal inflammatory markers, reliable follow-up in 24h', nodeId: 'pf-22-dispo' },
     { text: 'Do NOT give antipyretics before LP (may mask fever and delay diagnosis)', nodeId: 'pf-start' },
 ];
