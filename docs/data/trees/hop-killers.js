@@ -417,7 +417,7 @@ export const HOP_KILLERS_NODES = [
         type: 'info',
         module: 6,
         title: 'Killer #6: Elevated ICP',
-        body: '**Why RSI Kills the Elevated ICP Patient:**\n\n1. **Laryngoscopy raises ICP** - Sympathetic response to airway manipulation\n2. **Hypotension drops CPP** - CPP = MAP - ICP. If MAP drops while ICP elevated, brain suffers\n3. **Hypoxia worsens secondary injury** - Injured brain is exquisitely sensitive\n4. **Hypercarbia increases ICP** - CO2 is a cerebral vasodilator\n\n**High-Risk Patients:**\n- Traumatic brain injury (TBI)\n- Stroke with mass effect\n- Intracranial hemorrhage (ICH)\n- Brain tumor with edema\n- Herniation signs\n\n**Key Goals:**\n- SBP > 100 mmHg\n- MAP > 80 mmHg\n- SpO2 > 95%\n- PaCO2 35-40 mmHg',
+        body: '**Why RSI Kills the Elevated ICP Patient:**\n\n1. **Laryngoscopy raises ICP** - Sympathetic response to airway manipulation\n2. **Hypotension drops CPP** - CPP = MAP - ICP. If MAP drops while ICP elevated, brain suffers\n3. **Hypoxia worsens secondary injury** - Injured brain is exquisitely sensitive\n4. **Hypercarbia increases ICP** - CO2 is a cerebral vasodilator\n\n**High-Risk Patients:**\n- Traumatic brain injury (TBI)\n- Stroke with mass effect\n- Intracranial hemorrhage (ICH)\n- Brain tumor with edema\n- Herniation signs\n\n**Key Goals:**\n- SBP ≥ 110 mmHg (TBI, age 15-49 or >70); ≥ 100 mmHg (age 50-69)\n- MAP > 80 mmHg\n- SpO2 > 95%\n- PaCO2 35-40 mmHg',
         citation: [1, 9],
         calculatorLinks: [
             { id: 'hop-elevated-icp-intubation', label: 'Elevated ICP Calculator' },

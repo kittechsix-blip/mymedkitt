@@ -399,7 +399,7 @@ Avoid this as antipsychotic-only therapy in cocaine/stimulant-associated life-th
         treatment: {
             firstLine: {
                 drug: 'Droperidol + midazolam',
-                dose: 'Droperidol 5-10 mg + midazolam 5 mg',
+                dose: 'Droperidol 5 mg + midazolam 5 mg',
                 route: 'IM or IV',
                 frequency: 'Once, reassess in 10-15 min',
                 duration: 'Single combination dose with reassessment',
