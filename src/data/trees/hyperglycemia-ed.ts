@@ -457,7 +457,7 @@ export const HYPERGLYCEMIA_ED_NODES: DecisionNode[] = [
     id: 'hg-r-e-nph', type: 'result', module: 6,
     title: 'E: morning prednisone: NPH given with the steroid',
     body: card({
-      rx: '[NPH](#/drug/hg-nph/ED bridge care) each morning with the prednisone: **0.15 units/kg for prednisone 10 to 40 mg; 0.3 units/kg for more than 40 mg** (round down; example 80 kg on 40 mg = 12 units). Taper the NPH as the steroid tapers; stop it the day the steroid stops. Any glucose under 70: cut the NPH 10 to 20% and call. Use the [Plan Builder](#/calculator/hg-plan-builder) for the exact units.',
+      rx: 'No sourced discharge dose of [NPH](#/drug/hg-nph/ED bridge care) exists for steroid hyperglycemia: the trial cited earlier (NCT03511521) was inpatient, dosed NPH per mg of prednisone on top of basal-bolus insulin, and stopped after 3 patients. Set the morning NPH dose with pharmacy or endocrine before discharge. Taper the NPH as the steroid tapers; stop it the day the steroid stops. Any glucose under 70: cut the NPH 10 to 20% and call. Use the [Plan Builder](#/calculator/hg-plan-builder) for the exact units.',
       unins: 'ReliOn NPH vial about $25 (unverified), or Novolin N $35 (MyInsulinRx) or Humulin N $35 (Lilly program). Plus syringes, meter and strips.',
       why: '[Steroid hyperglycemia](#/info/hg-x-steroid): NPH peaks several hours later, matching the steroid glucose peak. Lower-confidence rule (RCT, mostly inpatient); this is the conservative dose.',
       dont: 'eGFR under 30 (ask pharmacy/endocrine), frail or age 65+ without early follow-up, poor oral intake, steroid other than once-daily morning prednisone, type 1 or DKA.',
