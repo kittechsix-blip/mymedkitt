@@ -84,7 +84,7 @@ export const PEDS_FEVER_NODES: DecisionNode[] = [
         duration: 'Pending culture results',
         notes: 'For age 0-7 days',
       },
-      monitoring: 'Blood cultures at 24-36h. Vancomycin trough before 4th dose (goal 15-20 mcg/mL). Renal function with aminoglycosides.',
+      monitoring: 'Blood cultures at 24-36h. Vancomycin and gentamicin levels are not needed unless therapy is anticipated or continued beyond 2 doses, creatinine rises >0.3 mg/dL above normal for age, or urine output falls below 1 mL/kg/hr. If vancomycin continues, use AUC-guided monitoring with pharmacy (AUC 400-600 mg·h/L); do not target troughs of 15-20 mcg/mL.',
     },
   },
 
