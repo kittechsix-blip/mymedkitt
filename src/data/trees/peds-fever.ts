@@ -164,7 +164,7 @@ export const PEDS_FEVER_NODES: DecisionNode[] = [
     type: 'info',
     module: 3,
     title: 'Add HSV Coverage',
-    body: '**Add [Acyclovir](#/drug/acyclovir/neonatal hsv) 20 mg/kg IV q8h**\n\nHSV TESTING TO ORDER\n\u2022 HSV PCR \u2014 blood (plasma)\n\u2022 HSV PCR \u2014 CSF (from held tube #4)\n\u2022 Surface cultures: conjunctiva, throat, nasopharynx, rectum\n\u2022 Vesicle fluid: viral culture + PCR (if lesions present)\n\u2022 AST, ALT (hepatic involvement screen)\n\nDURATION\n\u2022 Minimum 5 doses or until HSV PCR results negative\n\u2022 If PCR not resulted after 5 doses \u2192 contact Infectious Disease\n\u2022 Ensure adequate hydration (crystalline nephropathy risk)',
+    body: '**Add [Acyclovir](#/drug/acyclovir/neonatal hsv) 20 mg/kg IV q8h**\n\nHSV TESTING TO ORDER\n\u2022 HSV PCR \u2014 blood (plasma)\n\u2022 HSV PCR \u2014 CSF (from held tube #4)\n\u2022 Surface cultures: conjunctiva, throat, nasopharynx, rectum\n\u2022 Vesicle fluid: viral culture + PCR (if lesions present)\n\u2022 AST, ALT (hepatic involvement screen)\n\nDURATION\n\u2022 Continue for 5 doses OR until HSV surface cultures AND blood and CSF HSV PCR are all negative\n\u2022 Do not stop early if seizures, lethargy or ongoing fever: continue acyclovir and contact Infectious Disease\n\u2022 If PCR not resulted after 5 doses \u2192 contact Infectious Disease\n\u2022 Ensure adequate hydration (crystalline nephropathy risk)',
     citation: [1, 3],
     calculatorLinks: [{ id: 'peds-dose', label: 'Peds Dose Calculator' }],
     next: 'pf-neo-age',
