@@ -1011,7 +1011,7 @@ export const BURNS_CRITICAL_ACTIONS = [
   { text: 'Escharotomy within 6 hours for circumferential burns with vascular compromise', nodeId: 'burn-eschar-extremity' },
   { text: 'CO poisoning: 100% O₂ via NRB regardless of SpO₂ (pulse oximetry reads COHb as oxyhemoglobin); measure carboxyhemoglobin by co-oximetry and continue O₂ until symptom-free and COHb normalized', nodeId: 'burn-co-treatment' },
   { text: 'Cyanide antidote (hydroxocobalamin 5 g IV) if lactate >8 + enclosed space fire', nodeId: 'burn-cyanide-rx' },
-  { text: 'Chemical burns: irrigate copiously (20-30 min minimum) before neutralization attempts', nodeId: 'burn-chem-start' },
+  { text: 'Chemical burns: irrigate copiously with water (20-30 min minimum; longer for alkali). Do NOT attempt neutralization', nodeId: 'burn-chem-start' },
   { text: 'HF burns: calcium gluconate gel topically + IV calcium for systemic toxicity', nodeId: 'burn-chem-hf' },
   { text: 'Target UOP 30-50 mL/hr (adults) or 1 mL/kg/hr (children) with fluid resuscitation', nodeId: 'burn-parkland' },
   { text: 'Burn center transfer: partial thickness >10% TBSA (any age), full thickness any size, face/hands/feet/genitals, electrical, inhalation injury', nodeId: 'burn-transfer' },
