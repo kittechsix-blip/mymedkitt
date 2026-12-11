@@ -337,7 +337,7 @@ Choose the closest. You can return here from any step.`,
     title: 'Pulmonary Embolism as the Trigger',
     body: `**SUSPECT PE WHEN:** chest pain, dyspnea or syncope are present, there are signs of deep vein thrombosis, or D-dimer is raised [2].
 
-**D-DIMER:** a value under 500 ng/mL (500 ug/L) can exclude PE with at least 95% sensitivity at low or intermediate pretest probability, but false positives are common in critical illness [2].
+**D-DIMER:** a value under 500 ng/mL (500 µg/L) can exclude PE with at least 95% sensitivity at low or intermediate pretest probability, but false positives are common in critical illness [2].
 
 **NEXT:** imaging and treatment follow the PE consult. For high-risk PE, VA-ECMO may be considered in combination with surgical embolectomy [2].
 
