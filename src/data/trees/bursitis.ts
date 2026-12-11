@@ -284,7 +284,7 @@ Location, cause and key exam finding for every site: [Sites atlas](#/info/bursit
 
 **LIMITS:** ranges overlap, and the Gram stain was positive in only 37% of one surgical cohort [5]. The culture decides.`,
     options: [
-      { label: 'Septic pattern', description: 'Purulent, Gram-positive, or several septic findings', next: 'bur-septic-rx', urgency: 'critical' },
+      { label: 'Septic pattern', description: 'Purulent, positive Gram stain, or several septic findings', next: 'bur-septic-rx', urgency: 'critical' },
       { label: 'Crystals seen', description: 'Gout or pseudogout; infection can coexist', next: 'bur-crystal' },
       { label: 'Noninflammatory or hemorrhagic', description: 'Low WBC, clear or bloody, ratio 0.5 or higher', next: 'bur-aseptic' },
       { label: 'Equivocal or pending', description: 'Some findings, negative Gram stain, culture not back', next: 'bur-equivocal', urgency: 'urgent' },
