@@ -315,7 +315,7 @@ export const HYPOTENSION_WORKUP_NODES: DecisionNode[] = [
         route: 'IV',
         frequency: 'See dosing',
         duration: 'Single dosing',
-        notes: 'Give within 3 hours of injury onset. No benefit if >3 hours.',
+        notes: 'Give as early as possible and within 3 hours of injury. Do not start after 3 hours: late treatment increased death due to bleeding in CRASH-2 (RR 1.44, 95% CI 1.12-1.84).',
       },
       monitoring: 'Serial Hgb. Coags (TEG if available). Lactate. Source control confirmation.',
     },
