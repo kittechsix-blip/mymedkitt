@@ -186,7 +186,7 @@ export const BRADYCARDIC_ARREST_NODES: DecisionNode[] = [
       {
         label: 'No — continue resuscitation',
         description: 'No reversible cause found, ongoing arrest',
-        next: 'brady-tvp',
+        next: 'brady-rosc-check',
         urgency: 'urgent',
       },
     ],
