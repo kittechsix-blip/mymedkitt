@@ -265,7 +265,7 @@ export const BETA_BLOCKER_OD_NODES: DecisionNode[] = [
     type: 'info',
     module: 4,
     title: 'Adjunct Vasopressors',
-    body: '**[Vasopressin](#/drug/vasopressin/beta blocker shock)**\n• 0.04 units/min (fixed dose)\n• Bypasses adrenergic receptors entirely — V1 receptor agonist\n• Add to norepinephrine for refractory hypotension [1][2]\n\n**Dopamine:**\n• Less effective — beta-2 effects blocked\n• Not recommended as first-line [1]\n\n**Dobutamine:**\n• Pure beta agonist — ineffective when beta receptors are blocked\n• Avoid [1]\n\n**Phenylephrine:**\n• Pure alpha agonist\n• May worsen bradycardia by reflex\n• Use only if severe tachycardia present\n\n**Key principle:** Multiple vasopressors often needed simultaneously. This is a toxicological emergency — don\'t be afraid to escalate rapidly.',
+    body: '**[Vasopressin](#/drug/vasopressin/beta blocker shock)**\n• 0.04 units/min (fixed dose)\n• Bypasses adrenergic receptors entirely — V1 receptor agonist\n• Add to norepinephrine for refractory hypotension [1][2]\n\n**Dopamine:**\n• Less effective — beta-2 effects blocked\n• Not recommended as first-line [1]\n\n**Dobutamine:**\n• Pure beta agonist — ineffective when beta receptors are blocked\n• Avoid [1]\n\n**Phenylephrine:**\n• Pure alpha agonist\n• May worsen bradycardia by reflex\n• Adds no inotropy or chronotropy; not a preferred agent in beta-blocker poisoning. Use norepinephrine or epinephrine with high-dose insulin instead\n\n**Key principle:** Multiple vasopressors often needed simultaneously. This is a toxicological emergency — don\'t be afraid to escalate rapidly.',
     citation: [1, 2],
     next: 'bb-pressors-response',
 
