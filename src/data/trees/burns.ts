@@ -833,7 +833,7 @@ export const BURNS_NODES: DecisionNode[] = [
         route: 'Topical',
         frequency: 'Daily with dressing changes',
         duration: 'Until healed or surgical management',
-        notes: 'For deep partial/full thickness. Avoid on face (staining) and superficial burns (impairs healing). Sulfa allergy caution.',
+        notes: 'For deep partial/full thickness. Avoid on face (staining) and superficial burns (impairs healing). Sulfa allergy caution. Do NOT use in pregnancy at or near term, premature infants, or infants <2 months (kernicterus risk).',
       },
       monitoring: 'Daily wound assessment. Watch for signs of infection (increasing erythema, purulence, fever).',
     },
