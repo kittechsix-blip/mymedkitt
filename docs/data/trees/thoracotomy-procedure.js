@@ -58,7 +58,7 @@ export const THORACOTOMY_PROCEDURE_NODES = [
         type: 'info',
         module: 2,
         title: 'Setup / Roles',
-        body: 'Roles (at least two clinicians dedicated to the procedure: one on the field, one on ventilation, instruments, sharps and swab counts):\n- Operator at left chest\n- Assistant for exposure/suction\n- Airway/ventilation lead: pause positive-pressure breaths during chest entry, pericardial opening, heart inspection and hilar control; resume small tidal volumes once massage or cardiac activity starts\n- Blood/MTP lead\n- Procedure nurse/tech for instruments\n- Trauma surgery/OR activation\n\nEquipment:\n- Large scalpel, heavy scissors, forceps, clamps\n- Finochietto/rib spreader if available\n- Suction x2 if possible\n- Vascular clamp for aorta\n- Satinsky/vascular clamps, needle driver, cardiac sutures (non-cutting needle)/stapler\n- Chest tubes and dressings\n\nUse full PPE and sharps discipline. Brief prebrief before, hot debrief after.',
+        body: 'Roles (at least two clinicians dedicated to the procedure: an operator and an assistant who manages instruments, sharps and swab counts):\n- Operator at left chest\n- Assistant for exposure/suction\n- Airway/ventilation lead: pause positive-pressure breaths during chest entry, pericardial opening, heart inspection and hilar control; resume small tidal volumes once massage or cardiac activity starts\n- Blood/MTP lead\n- Procedure nurse/tech for instruments\n- Trauma surgery/OR activation\n\nEquipment:\n- Large scalpel, heavy scissors, forceps, clamps\n- Finochietto/rib spreader if available\n- Suction x2 if possible\n- Vascular clamp for aorta\n- Satinsky/vascular clamps, needle driver, cardiac sutures (non-cutting needle)/stapler\n- Chest tubes and dressings\n\nUse full PPE and sharps discipline. Brief prebrief before, hot debrief after.',
         citation: [3, 4, 6],
         next: 'thorac-position',
         summary: 'Assign roles and prepare thoracotomy instruments while MTP and airway continue.',
@@ -243,7 +243,7 @@ export const THORACOTOMY_PROCEDURE_CRITICAL_ACTIONS = [
 export const THORACOTOMY_PROCEDURE_CITATIONS = [
     { num: 1, text: 'Seamon MJ, Haut ER, Van Arendonk K, et al. An evidence-based approach to patient selection for emergency department thoracotomy: EAST practice management guideline. J Trauma Acute Care Surg. 2015;79(1):159-173.' },
     { num: 2, text: 'Burlew CC, Moore EE, Moore FA, et al. Western Trauma Association Critical Decisions in Trauma: Resuscitative thoracotomy. J Trauma Acute Care Surg. 2012;73(6):1359-1363.' },
-    { num: 3, text: 'Aseni P, Rizzetto F, Grande AM, Bini R. Resuscitative thoracotomy. Ann Transl Med. 2016;4(18):302.' },
+    { num: 3, text: 'Aseni P, Rizzetto F, Grande AM, Bini R, et al. Emergency Department Resuscitative Thoracotomy: indications, surgical procedure and outcome. A narrative review. Am J Surg. 2021;221(5):1082-1092. doi:10.1016/j.amjsurg.2020.09.038.' },
     { num: 4, text: 'Wall MJ Jr, Soltero E. Damage control for thoracic injuries. Surg Clin North Am. 1997;77(4):863-878.' },
     { num: 5, text: 'Millin MG, Galvagno SM, Khandker SR, et al. Withholding and termination of resuscitation of adult cardiopulmonary arrest secondary to trauma. J Trauma Acute Care Surg. 2013;75(3):459-467.' },
     { num: 6, text: 'Chesters A, Hughes M, Ley E, O\'Meara M, Davies G, Hormis A. Emergency thoracotomy: how to do it in 2026. Emerg Med J. 2026 Aug 24 (epub ahead of print). doi:10.1136/emermed-2026-216110. PMID: 42637522.' },

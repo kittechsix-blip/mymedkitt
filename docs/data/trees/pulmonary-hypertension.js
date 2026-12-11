@@ -61,7 +61,7 @@ export const PULMONARY_HYPERTENSION_NODES = [
 - Arrhythmia: sinus tachycardia and atrial fibrillation or flutter are signs of RV stress [2]
 - Pump, line or missed-dose problem: see [The pump](#/node/ph-pump-id) [9]
 
-**GOAL TO HOLD:** sources differ on the pressure target (see [RV triad](#/node/ph-pressure)); do not let the pressure fall while you work.`,
+**GOAL TO HOLD:** sources differ on the pressure target (see [Pressure targets](#/node/ph-pressure)); do not let the pressure fall while you work.`,
         options: [
             { label: 'Shock or low output', description: 'Hypotension, poor perfusion, high lactate', next: 'ph-resus', urgency: 'critical' },
             { label: 'Hypoxic or tiring', description: 'Respiratory failure, possible need for a tube', next: 'ph-airway-q', urgency: 'critical' },
@@ -330,7 +330,7 @@ Choose the closest. You can return here from any step.`,
         title: 'Pulmonary Embolism as the Trigger',
         body: `**SUSPECT PE WHEN:** chest pain, dyspnea or syncope are present, there are signs of deep vein thrombosis, or D-dimer is raised [2].
 
-**D-DIMER:** a value under 500 ng/mL (500 ug/L) can exclude PE with at least 95% sensitivity at low or intermediate pretest probability, but false positives are common in critical illness [2].
+**D-DIMER:** a value under 500 ng/mL (500 µg/L) can exclude PE with at least 95% sensitivity at low or intermediate pretest probability, but false positives are common in critical illness [2].
 
 **NEXT:** imaging and treatment follow the PE consult. For high-risk PE, VA-ECMO may be considered in combination with surgical embolectomy [2].
 
