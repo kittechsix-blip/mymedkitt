@@ -833,7 +833,7 @@ export const PEDS_FEVER_NODES: DecisionNode[] = [
         route: 'IM/IV',
         frequency: 'x1 dose before discharge; q24h if admitted',
         duration: 'Single dose if discharged; continue until cultures at 24-36h if admitted',
-        notes: 'Required before discharge for high-risk patients',
+        notes: 'Optional, not required: may give one dose before discharge when an inflammatory marker is abnormal and CSF and UA are normal (shared decision, 24-hour follow-up mandatory). If admitted, antibiotics pending cultures are likewise optional.',
       },
       monitoring: 'Culture callback at 24-36h. Mandatory 24-hour follow-up. Monitor for clinical deterioration.',
     }
