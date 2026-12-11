@@ -1120,7 +1120,7 @@ export const PEDS_FEVER_CRITICAL_ACTIONS = [
   { text: 'UTI most common serious bacterial infection in febrile infants (5-10%)', nodeId: 'pf-22-uti' },
   { text: 'Ceftriaxone contraindicated in neonates receiving calcium-containing IV fluids (risk of precipitation)', nodeId: 'pf-neo-age' },
   { text: 'Circumcised males <3 months have lower UTI risk, but still get urine culture if febrile without source', nodeId: 'pf-6m-uti' },
-  { text: 'LP required for infants <28 days and those appearing ill regardless of inflammatory markers', nodeId: 'pf-neo-labs' },
+  { text: 'LP required for infants ≤21 days and for any ill-appearing infant regardless of inflammatory markers; at 22-28 days, LP if any inflammatory marker is abnormal, shared decision if all are normal', nodeId: 'pf-neo-labs' },
   { text: 'Discharge criteria: well-appearing, normal inflammatory markers, reliable follow-up in 24h', nodeId: 'pf-22-dispo' },
   { text: 'Do NOT give antipyretics before LP (may mask fever and delay diagnosis)', nodeId: 'pf-start' },
 ];
