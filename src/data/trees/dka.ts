@@ -828,7 +828,7 @@ export const DKA_NODES: DecisionNode[] = [
         route: 'IV',
         frequency: 'Prior to intubation',
         duration: 'Single dose',
-        notes: 'Not guideline-endorsed and not routine — the 2024 ADA/EASD consensus considers bicarbonate only if pH <7.0 (superseding the 2009 pH <6.9). Intended to blunt the acidosis worsening from loss of hyperventilation. Give slowly and recheck pH.',
+        notes: 'Not guideline-endorsed and not routine. Consider only if pH <7.0 (2024 ADA/EASD consensus, superseding the 2009 pH <6.9), given as 100 mmol of 8.4% sodium bicarbonate in 400 mL sterile water (isotonic), never an undiluted push. Intended to blunt the acidosis worsening from loss of hyperventilation. Recheck pH.',
       },
       monitoring: 'ABG q30min x2h then q1-2h. High MV (12-18 L/min). Minimize PEEP (0-5 cm H2O). Large ETT (>=7.5).',
     },
