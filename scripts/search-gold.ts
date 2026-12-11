@@ -28,6 +28,12 @@ export const GOLD: GoldQuestion[] = [
   { q: 'rv failure pressor', expect: ['tree:pulmonary-hypertension', 'node:pulmonary-hypertension/ph-pressure', 'info:ph-rv-triad'] },
   { q: 'treprostinil half life', expect: ['info:ph-home-meds', 'node:pulmonary-hypertension/ph-pump-id', 'tree:pulmonary-hypertension'] },
   { q: 'pulmonary hypertension do not', expect: ['info:ph-do-no-harm', 'node:pulmonary-hypertension/ph-dnh', 'tree:pulmonary-hypertension'] },
+  // Peds: pyloric stenosis
+  { q: 'projectile vomiting infant', expect: ['tree:pyloric-stenosis', 'node:pyloric-stenosis/ps-presentation'] },
+  { q: 'pyloric stenosis electrolytes', expect: ['tree:pyloric-stenosis', 'node:pyloric-stenosis/ps-labs'] },
+  { q: 'pyloric ultrasound criteria', expect: ['tree:pyloric-stenosis', 'node:pyloric-stenosis/ps-us-q', 'info:ps-us-criteria'] },
+  { q: 'pyloric stenosis fluids', expect: ['tree:pyloric-stenosis', 'node:pyloric-stenosis/ps-bolus', 'node:pyloric-stenosis/ps-maint', 'calc:ps-fluids'] },
+  { q: 'hypochloremic alkalosis infant', expect: ['tree:pyloric-stenosis', 'node:pyloric-stenosis/ps-labs'] },
   // Ortho: bursitis
   { q: 'septic olecranon bursitis workup', expect: ['tree:bursitis', 'node:bursitis/bur-workup', 'node:bursitis/bur-aspirate'] },
   { q: 'prepatellar bursitis antibiotics', expect: ['tree:bursitis', 'node:bursitis/bur-septic-rx', 'info:bursitis-antibiotics'] },

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-labelledby="t d">
+  <title id="t">Pyloric ultrasound measurement schematic</title>
+  <desc id="d">Long-axis schematic of the pylorus. A hypertrophied muscle wall above and below an echogenic mucosal channel. One caliper measures the thickness of a single muscle wall; a second caliper measures the canal length from the gastric antrum to the base of the duodenal cap.</desc>
+  <rect width="900" height="600" fill="#ffffff"/>
+  <text x="450" y="40" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#1a1a1a">Pyloric ultrasound, long axis (schematic)</text>
+  <!-- antrum and duodenal cap -->
+  <path d="M60 220 Q60 200 90 200 L250 215 L250 385 L90 400 Q60 400 60 380 Z" fill="#dfe9f5" stroke="#6b7f99" stroke-width="2"/>
+  <path d="M650 215 L810 200 Q840 200 840 220 L840 380 Q840 400 810 400 L650 385 Z" fill="#dfe9f5" stroke="#6b7f99" stroke-width="2"/>
+  <text x="150" y="305" font-family="Helvetica, Arial, sans-serif" font-size="18" text-anchor="middle" fill="#1a1a1a">Gastric</text>
+  <text x="150" y="328" font-family="Helvetica, Arial, sans-serif" font-size="18" text-anchor="middle" fill="#1a1a1a">antrum</text>
+  <text x="745" y="305" font-family="Helvetica, Arial, sans-serif" font-size="18" text-anchor="middle" fill="#1a1a1a">Duodenal</text>
+  <text x="745" y="328" font-family="Helvetica, Arial, sans-serif" font-size="18" text-anchor="middle" fill="#1a1a1a">cap</text>
+  <!-- muscle walls -->
+  <rect x="250" y="200" width="400" height="65" rx="28" fill="#7d838c" stroke="#3d4249" stroke-width="2"/>
+  <rect x="250" y="335" width="400" height="65" rx="28" fill="#7d838c" stroke="#3d4249" stroke-width="2"/>
+  <!-- mucosa and lumen -->
+  <rect x="250" y="265" width="400" height="70" fill="#f6e4c6" stroke="#b79a6a" stroke-width="1.5"/>
+  <line x1="250" y1="300" x2="650" y2="300" stroke="#3d4249" stroke-width="2" stroke-dasharray="10 6"/>
+  <text x="450" y="296" font-family="Helvetica, Arial, sans-serif" font-size="15" text-anchor="middle" fill="#1a1a1a">Mucosa and lumen (not measured)</text>
+  <text x="450" y="238" font-family="Helvetica, Arial, sans-serif" font-size="16" text-anchor="middle" fill="#ffffff">Hypertrophied muscle</text>
+  <!-- thickness caliper -->
+  <line x1="570" y1="200" x2="570" y2="265" stroke="#c0392b" stroke-width="4"/>
+  <line x1="552" y1="200" x2="588" y2="200" stroke="#c0392b" stroke-width="4"/>
+  <line x1="552" y1="265" x2="588" y2="265" stroke="#c0392b" stroke-width="4"/>
+  <line x1="580" y1="200" x2="640" y2="140" stroke="#c0392b" stroke-width="2.5"/>
+  <text x="650" y="125" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" fill="#c0392b">Muscle thickness</text>
+  <text x="650" y="147" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#1a1a1a">one wall, mucosa and</text>
+  <text x="650" y="168" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#1a1a1a">lumen excluded</text>
+  <!-- length caliper -->
+  <line x1="250" y1="400" x2="250" y2="470" stroke="#1f5fa8" stroke-width="2" stroke-dasharray="6 5"/>
+  <line x1="650" y1="400" x2="650" y2="470" stroke="#1f5fa8" stroke-width="2" stroke-dasharray="6 5"/>
+  <line x1="250" y1="460" x2="650" y2="460" stroke="#1f5fa8" stroke-width="4"/>
+  <polygon points="250,460 270,451 270,469" fill="#1f5fa8"/>
+  <polygon points="650,460 630,451 630,469" fill="#1f5fa8"/>
+  <text x="450" y="495" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#1f5fa8">Canal length</text>
+  <text x="450" y="517" font-family="Helvetica, Arial, sans-serif" font-size="16" text-anchor="middle" fill="#1a1a1a">gastric antrum to base of duodenal cap</text>
+  <!-- numbers and credit -->
+  <text x="450" y="556" font-family="Helvetica, Arial, sans-serif" font-size="15" text-anchor="middle" fill="#1a1a1a">Cut-offs: muscle thickness 3 mm or more; canal length over 15 mm or 16 mm or more (sources on the page)</text>
+  <text x="450" y="582" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" fill="#555555">Original work, Kittech Six. Schematic, not to scale.</text>
+</svg>

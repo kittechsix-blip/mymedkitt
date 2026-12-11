@@ -64,7 +64,7 @@ export const CRYING_INFANT_HUB_NODES = [
         type: 'result',
         module: 2,
         title: 'GI Emergency / Obstruction',
-        body: 'Open [Intussusception](#/tree/intussusception) when episodic severe crying, leg drawing, vomiting, bloody stool, or lethargy between episodes fits.\n\n**Do not miss:** bilious emesis, volvulus/malrotation, incarcerated hernia, intussusception, constipation with fissure, anal fissure, or feeding intolerance.\n\n**Actions:** NPO for concerning obstruction, IV access if ill/dehydrated, glucose if lethargic, abdominal exam including groin, ultrasound for intussusception, abdominal imaging/surgical consultation for bilious emesis or obstruction signs.',
+        body: 'Open [Intussusception](#/tree/intussusception) when episodic severe crying, leg drawing, vomiting, bloody stool, or lethargy between episodes fits.\n\n**Do not miss:** bilious emesis, volvulus/malrotation, incarcerated hernia, intussusception, constipation with fissure, anal fissure, or feeding intolerance.\n\n**Actions:** NPO for concerning obstruction, IV access if ill/dehydrated, glucose if lethargic, abdominal exam including groin, ultrasound for intussusception, abdominal imaging/surgical consultation for bilious emesis or obstruction signs.\n\nRelated: projectile non-bilious vomiting in an infant 2 to 12 weeks old, hungry after vomiting: [Pyloric Stenosis](#/tree/pyloric-stenosis).',
         recommendation: 'Bilious emesis or episodic severe crying with lethargy is an obstruction/intussusception pathway.',
         citation: [1, 2, 6],
         safetyLevel: 'critical',

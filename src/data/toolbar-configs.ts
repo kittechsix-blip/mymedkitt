@@ -69,6 +69,7 @@ export const TOOLBAR_OVERFLOW: ReadonlySet<string> = new Set<string>([
   'lithium-toxicity',
   'valproate-toxicity',
   'bursitis',
+  'pyloric-stenosis',
   'head-trauma',
   'pulmonary-hypertension',
   'teg',
@@ -1515,6 +1516,14 @@ export const TOOLBAR_CONFIGS: Record<string, ToolbarItem[]> = {
     { id: 'ph-norepi', label: 'Norepi', icon: '🧮', action: 'calculator', target: 'norepi-calc' },
     { id: 'ph-inhaled', label: 'Inhaled Vasodilators', icon: '🌬️', action: 'overlay', target: 'rhf-inhaled-vasodilators' },
     { id: 'ph-steps', label: 'Steps', icon: '📋', action: 'overlay', target: 'ph-summary' },
+  ],
+  'pyloric-stenosis': [
+    { id: 'ps-fluids', label: 'Fluids', icon: '💧', action: 'calculator', target: 'ps-fluids', pinned: true },
+    { id: 'ps-preop', label: 'Pre-op', icon: '🧪', action: 'calculator', target: 'ps-preop-ready', pinned: true },
+    { id: 'ps-us', label: 'Ultrasound', icon: '🩻', action: 'overlay', target: 'ps-us-criteria', pinned: true },
+    { id: 'ps-flags', label: 'Red Flags', icon: '🚩', action: 'overlay', target: 'ps-red-flags', pinned: true },
+    { id: 'ps-risk', label: 'Risk', icon: '📊', action: 'overlay', target: 'ps-risk-factors' },
+    { id: 'ps-steps', label: 'Steps', icon: '📋', action: 'overlay', target: 'ps-summary' },
   ],
   'isoniazid-toxicity': [
     { id: 'inh-seizures', label: 'Seizures', icon: '⚡', action: 'overlay', target: 'inh-seizures', pinned: true },

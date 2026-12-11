@@ -3099,6 +3099,15 @@ export const DEFAULT_CATEGORIES: Category[] = [
         entryNodeId: 'croup-start',
       },
       {
+        id: 'pyloric-stenosis',
+        title: 'Pyloric Stenosis (IHPS)',
+        subtitle: 'Projectile vomiting, alkalosis, ultrasound, pre-op correction',
+        categoryId: 'pediatrics',
+        version: '1.0',
+        nodeCount: 19,
+        entryNodeId: 'ps-start',
+      },
+      {
         id: 'uti-peds',
         title: 'UTI (First Febrile) / Neonatal',
         subtitle: 'Age → Screening → Antibiotics → Imaging → Disposition',

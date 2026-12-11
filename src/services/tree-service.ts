@@ -1103,6 +1103,10 @@ async function loadHardcodedFallback(treeId: string): Promise<TreeConfig | null>
       const m = await import('../data/trees/pulmonary-hypertension.js');
       return { nodes: m.PULMONARY_HYPERTENSION_NODES, entryNodeId: 'ph-start', categoryId: 'critical-care', moduleLabels: m.PULMONARY_HYPERTENSION_MODULE_LABELS, citations: m.PULMONARY_HYPERTENSION_CITATIONS, criticalActions: m.PULMONARY_HYPERTENSION_CRITICAL_ACTIONS };
     },
+    'pyloric-stenosis': async () => {
+      const m = await import('../data/trees/pyloric-stenosis.js');
+      return { nodes: m.PYLORIC_STENOSIS_NODES, entryNodeId: 'ps-start', categoryId: 'pediatrics', moduleLabels: m.PYLORIC_STENOSIS_MODULE_LABELS, citations: m.PYLORIC_STENOSIS_CITATIONS, criticalActions: m.PYLORIC_STENOSIS_CRITICAL_ACTIONS };
+    },
     'bursitis': async () => {
       const m = await import('../data/trees/bursitis.js');
       return { nodes: m.BURSITIS_NODES, entryNodeId: 'bur-start', categoryId: 'orthopedics', moduleLabels: m.BURSITIS_MODULE_LABELS, citations: m.BURSITIS_CITATIONS, criticalActions: m.BURSITIS_CRITICAL_ACTIONS };

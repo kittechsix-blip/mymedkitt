@@ -1,0 +1,31 @@
+{
+  "pyloric-anatomy.png": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Pyloric_Stenosis.png",
+    "license_tag": "CC-BY-SA-4.0",
+    "license_evidence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "author": "BruceBlaus",
+    "description": "Illustration of pyloric stenosis: thick pyloric muscle before surgery and the pyloric muscle after surgery",
+    "notes": "Commons extmetadata LicenseShortName CC BY-SA 4.0 (research pass 2026-12-11). Fetched through Special:FilePath at width 1600; Commons served 1024x768 (the largest available), so it is not resized. Viewed before use. Share-alike applies to this image only.",
+    "retrieval_timestamp": "2026-12-11T18:00:00Z",
+    "andy_approval_commit": "Andy requested the Pyloric Stenosis consult 2026-12-11 and asked for illustrations where the license permits with credit; image rule 2026-11-15-mymedkitt-image-license-rule",
+    "sha256": "068a21544243ffc0b7b73cae31ad098ae5bab253a7fd9471f762ea7b685b28bb"
+  },
+  "us-measurements.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-11T18:00:00Z",
+    "andy_approval_commit": "Andy requested the Pyloric Stenosis consult 2026-12-11 and asked for illustrations where the license permits with credit; image rule 2026-11-15-mymedkitt-image-license-rule",
+    "notes": "Original long-axis ultrasound measurement schematic. Muscle thickness excludes mucosa and lumen and canal length runs from the base of the duodenal cap to the gastric antrum (van den Bunder, Br J Radiol 2022). Cut-off numbers on the figure are from van den Bunder 2022 and NHS Greater Glasgow and Clyde. Rendered with qlmanage and checked; text 14 to 22 px at 900 px width.",
+    "sha256": "5afaaaf5cc20373b7a892e1a1838c813d2f88fd20bcf09b68f34516aa74fd27b"
+  },
+  "pyloromyotomy.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-11T18:00:00Z",
+    "andy_approval_commit": "Andy requested the Pyloric Stenosis consult 2026-12-11 and asked for illustrations where the license permits with credit; image rule 2026-11-15-mymedkitt-image-license-rule",
+    "notes": "Original two-panel schematic of pyloromyotomy: the thickened muscle is split along its length and the mucosa is left intact. Qualitative only, no numbers. Rendered with qlmanage and checked; text 14 to 20 px at 900 px width.",
+    "sha256": "68e364e7f4b87e73a0e38b874e99ad02e78b441d6774cfd612aca67bbdebe488"
+  }
+}

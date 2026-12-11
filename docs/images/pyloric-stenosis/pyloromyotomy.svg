@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-labelledby="t d">
+  <title id="t">Pyloromyotomy schematic</title>
+  <desc id="d">Two side-view panels of the pylorus. Left: thickened muscle narrows the channel. Right: after pyloromyotomy the thickened muscle is split along its length down to the mucosa, which stays intact and bulges into the gap, and the channel opens.</desc>
+  <rect width="900" height="600" fill="#ffffff"/>
+  <text x="225" y="48" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle" fill="#1a1a1a">1. Hypertrophied pylorus</text>
+  <text x="675" y="48" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle" fill="#1a1a1a">2. After pyloromyotomy</text>
+  <line x1="450" y1="70" x2="450" y2="465" stroke="#cccccc" stroke-width="2"/>
+
+  <!-- LEFT panel -->
+  <path d="M30 235 Q30 215 55 215 L130 225 L130 375 L55 385 Q30 385 30 365 Z" fill="#dfe9f5" stroke="#6b7f99" stroke-width="2"/>
+  <path d="M340 225 L395 215 Q420 215 420 235 L420 365 Q420 385 395 385 L340 375 Z" fill="#dfe9f5" stroke="#6b7f99" stroke-width="2"/>
+  <rect x="130" y="205" width="210" height="85" rx="30" fill="#7d838c" stroke="#3d4249" stroke-width="2"/>
+  <rect x="130" y="310" width="210" height="85" rx="30" fill="#7d838c" stroke="#3d4249" stroke-width="2"/>
+  <rect x="130" y="290" width="210" height="20" fill="#f6c9c9" stroke="#b86b6b" stroke-width="1.5"/>
+  <text x="235" y="178" font-family="Helvetica, Arial, sans-serif" font-size="17" text-anchor="middle" fill="#1a1a1a">Thick muscle</text>
+  <line x1="235" y1="184" x2="235" y2="212" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="235" y="440" font-family="Helvetica, Arial, sans-serif" font-size="17" text-anchor="middle" fill="#1a1a1a">Channel squeezed narrow</text>
+  <line x1="235" y1="418" x2="235" y2="302" stroke="#1a1a1a" stroke-width="2"/>
+
+  <!-- RIGHT panel -->
+  <path d="M480 235 Q480 215 505 215 L580 225 L580 375 L505 385 Q480 385 480 365 Z" fill="#dfe9f5" stroke="#6b7f99" stroke-width="2"/>
+  <path d="M790 225 L845 215 Q870 215 870 235 L870 365 Q870 385 845 385 L790 375 Z" fill="#dfe9f5" stroke="#6b7f99" stroke-width="2"/>
+  <!-- upper muscle, split along its length (side view): one block with a long slit along its top -->
+  <path d="M580 235 Q580 205 610 205 L760 205 Q790 205 790 235 L790 290 L580 290 Z" fill="#7d838c" stroke="#3d4249" stroke-width="2"/>
+  <!-- mucosa bulging up through the longitudinal slit -->
+  <ellipse cx="685" cy="214" rx="88" ry="13" fill="#f6c9c9" stroke="#b86b6b" stroke-width="2"/>
+  <!-- mucosa: wide channel -->
+  <path d="M580 290 L790 290 L790 320 L580 320 Z" fill="#f6c9c9" stroke="#b86b6b" stroke-width="2"/>
+  <rect x="580" y="320" width="210" height="75" rx="30" fill="#7d838c" stroke="#3d4249" stroke-width="2"/>
+  <line x1="580" y1="305" x2="790" y2="305" stroke="#3d4249" stroke-width="2" stroke-dasharray="10 6"/>
+  <text x="685" y="170" font-family="Helvetica, Arial, sans-serif" font-size="17" text-anchor="middle" fill="#1a1a1a">Muscle split along its length</text>
+  <line x1="685" y1="176" x2="685" y2="214" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="685" y="440" font-family="Helvetica, Arial, sans-serif" font-size="17" text-anchor="middle" fill="#1a1a1a">Mucosa intact, bulges through the split</text>
+  <line x1="770" y1="425" x2="770" y2="225" stroke="#1a1a1a" stroke-width="2"/>
+
+  <text x="450" y="500" font-family="Helvetica, Arial, sans-serif" font-size="16" text-anchor="middle" fill="#1a1a1a">The cut stops at the mucosa. A mucosal perforation is the complication to avoid.</text>
+  <text x="450" y="582" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" fill="#555555">Original work, Kittech Six. Schematic, not to scale.</text>
+</svg>
