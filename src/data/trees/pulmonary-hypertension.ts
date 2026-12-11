@@ -66,7 +66,7 @@ export const PULMONARY_HYPERTENSION_NODES: DecisionNode[] = [
 - Arrhythmia: sinus tachycardia and atrial fibrillation or flutter are signs of RV stress [2]
 - Pump, line or missed-dose problem: see [The pump](#/node/ph-pump-id) [9]
 
-**GOAL TO HOLD:** sources differ on the pressure target (see [RV triad](#/node/ph-pressure)); do not let the pressure fall while you work.`,
+**GOAL TO HOLD:** sources differ on the pressure target (see [Pressure targets](#/node/ph-pressure)); do not let the pressure fall while you work.`,
     options: [
       { label: 'Shock or low output', description: 'Hypotension, poor perfusion, high lactate', next: 'ph-resus', urgency: 'critical' },
       { label: 'Hypoxic or tiring', description: 'Respiratory failure, possible need for a tube', next: 'ph-airway-q', urgency: 'critical' },
