@@ -82,7 +82,7 @@ export const PEDS_SUBMERSION_NODES: DecisionNode[] = [
     type: 'question',
     module: 2,
     title: 'Cardiac Arrest — Hypothermia Status',
-    body: '**Assess core temperature:**\n\n**Mild hypothermia (32-35°C / 90-95°F):**\n• Standard PALS, active rewarming\n• Medications at standard intervals\n\n**Moderate hypothermia (28-32°C / 82-90°F):**\n• May have bradycardia, AF — often self-correcting\n• Space medication dosing (double intervals)\n\n**Severe hypothermia (<28°C / <82°F):**\n• VF may be refractory\n• Limit to 3 defibrillation attempts until >30°C\n• Withhold IV medications until >30°C\n• Consider ECMO rewarming if available\n\nWhat is the core temperature?',
+    body: '**Assess core temperature:**\n\n**Mild hypothermia (32-35°C / 90-95°F):**\n• Standard PALS, active rewarming\n• Medications at standard intervals\n\n**Moderate hypothermia (28-32°C / 82-90°F):**\n• May have bradycardia, AF — often self-correcting\n• Below 30°C (86°F): withhold epinephrine and other IV drugs; if VF persists after 3 shocks, delay further shocks until >30°C\n• 30°C and above: epinephrine at doubled intervals (every 6-10 min) until core temp reaches 35°C\n\n**Severe hypothermia (<28°C / <82°F):**\n• VF may be refractory\n• Limit to 3 defibrillation attempts until >30°C\n• Withhold IV medications until >30°C\n• Consider ECMO rewarming if available\n\nWhat is the core temperature?',
     citation: [4, 5],
     options: [
       { label: 'Normothermic (>35°C)', description: 'Standard resuscitation', next: 'submersion-rosc-or-term' },
