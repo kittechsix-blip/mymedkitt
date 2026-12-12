@@ -74,6 +74,11 @@ export const GOLD: GoldQuestion[] = [
   // Neurology
   { q: 'what is the nihss', expect: ['calc:nihss'] },
   { q: 'tpa window for ischemic stroke', expect: ['tree:stroke', 'tree:thrombolytic-protocols', 'info:stroke-contraindications'] },
+  { q: 'who qualifies for tnk', expect: ['calc:stroke-reperfusion', 'info:stroke-eligibility-grid'] },
+  { q: 'evt eligibility', expect: ['calc:stroke-reperfusion', 'info:stroke-eligibility-grid'] },
+  { q: 'thrombectomy criteria', expect: ['calc:stroke-reperfusion', 'info:stroke-eligibility-grid'] },
+  { q: 'stroke tpa contraindications', expect: ['calc:stroke-reperfusion', 'info:stroke-eligibility-grid'] },
+  { q: 'dapt minor stroke', expect: ['calc:stroke-reperfusion', 'info:stroke-eligibility-grid'] },
   { q: 'migraine abortive treatment', expect: ['tree:migraine', 'calc:migraine-tx-algo'] },
   { q: 'canadian ct head rule', expect: ['calc:canadian-ct-head'] },
   { q: 'ottawa sah rule', expect: ['calc:ottawa-sah', 'node:sah/sah-ottawa'] },

@@ -5,6 +5,7 @@ import { DRESS_SYNDROME_INFO_PAGES } from './new-content/dress-syndrome-info.js'
 import { LYME_DISEASE_INFO_PAGES } from './new-content/lyme-disease-info.js';
 import { HEARING_LOSS_INFO_PAGES } from './new-content/sudden-hearing-loss-info.js';
 import { ACUTE_KERATITIS_INFO_PAGES } from './new-content/acute-keratitis-info.js';
+import { STROKE_ELIGIBILITY_INFO_PAGES } from './new-content/stroke-eligibility-info.js';
 import { HG_INFO_PAGES } from './new-content/hyperglycemia-info.js';
 import { HTN_INFO_PAGES } from './new-content/hypertension-info.js';
 import { TPE_INFO_PAGES } from './new-content/transplant-patient-ed-info.js';
@@ -30741,6 +30742,7 @@ export const INFO_PAGES = {
     ...LYME_DISEASE_INFO_PAGES,
     ...HEARING_LOSS_INFO_PAGES,
     ...ACUTE_KERATITIS_INFO_PAGES,
+    ...STROKE_ELIGIBILITY_INFO_PAGES,
     'rad-reflex': {
         id: 'rad-reflex', title: 'Deep tendon reflexes', subtitle: 'Compare the response on both sides with the limb relaxed',
         sections: [

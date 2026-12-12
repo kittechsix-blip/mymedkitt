@@ -11,7 +11,7 @@ export const STROKE_NODES = [
         type: 'info',
         module: 1,
         title: 'Ischemic Stroke Assumed',
-        body: '[Ischemic Stroke Steps Summary](#/info/stroke-summary) — time-critical reperfusion pathway.\n\nWe do not yet know if this is ischemic or hemorrhagic. If ICH (intracerebral hemorrhage) is highly suspicious, rule out with **CT head non-contrast** before proceeding.\n\nEstablish **last known well** time.\n\n**Immediate actions:**\n\u2022 Fingerstick glucose (only pre-tPA lab required)\n\u2022 Obtain [NIHSS (NIH Stroke Scale) score](#/calculator/nihss)\n\u2022 Use [Syndrome Calculator](#/calculator/stroke-syndrome-calculator) for fast vascular-territory localization\n\u2022 Establish IV access \u00D7 2\n\u2022 Activate stroke team if not already done\n\u2022 [Stroke Syndromes](#/info/stroke-syndromes) \u2014 localize vascular territory and avoid low-NIHSS traps\n\u2022 [MRI vs CT Stroke Protocol](#/info/stroke-imaging) \u2014 determine best imaging modality\n\nAll other labs (CBC, BMP, coags, troponin) should be drawn but should NOT delay thrombolysis in patients without known coagulopathy.',
+        body: '[Ischemic Stroke Steps Summary](#/info/stroke-summary) — time-critical reperfusion pathway.\n\nWe do not yet know if this is ischemic or hemorrhagic. If ICH (intracerebral hemorrhage) is highly suspicious, rule out with **CT head non-contrast** before proceeding.\n\nEstablish **last known well** time.\n\n**Immediate actions:**\n\u2022 Fingerstick glucose (only pre-tPA lab required)\n\u2022 Obtain [NIHSS (NIH Stroke Scale) score](#/calculator/nihss)\n\u2022 Use [Syndrome Calculator](#/calculator/stroke-syndrome-calculator) for fast vascular-territory localization\n\u2022 Establish IV access \u00D7 2\n\u2022 Activate stroke team if not already done\n\u2022 [Stroke Syndromes](#/info/stroke-syndromes) \u2014 localize vascular territory and avoid low-NIHSS traps\n\u2022 [MRI vs CT Stroke Protocol](#/info/stroke-imaging) \u2014 determine best imaging modality\n• [Who Gets What: IVT, EVT, Antiplatelet](#/calculator/stroke-reperfusion) — see who qualifies for each treatment, and the [eligibility grid](#/info/stroke-eligibility-grid)\n\nAll other labs (CBC, BMP, coags, troponin) should be drawn but should NOT delay thrombolysis in patients without known coagulopathy.',
         citation: [1, 2],
         calculatorLinks: [
             { id: 'nihss', label: 'NIHSS Calculator' },
@@ -52,7 +52,7 @@ export const STROKE_NODES = [
         type: 'question',
         module: 1,
         title: 'Time from Last Known Well',
-        body: 'How long since the patient was **last known well** (not time of symptom discovery)?\n\nFor wake-up strokes or unknown onset: treat as time from when last seen normal. MRI DWI-FLAIR mismatch may help identify candidates within 4.5h window.',
+        body: 'How long since the patient was **last known well** (not time of symptom discovery)?\n\nFor wake-up strokes or unknown onset: treat as time from when last seen normal. MRI DWI-FLAIR mismatch may help identify candidates within 4.5h window.\n\n[Who Gets What: IVT, EVT, Antiplatelet](#/calculator/stroke-reperfusion) — who qualifies at each time window, plus the [eligibility grid](#/info/stroke-eligibility-grid).',
         citation: [1],
         options: [
             {

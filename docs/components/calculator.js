@@ -31,6 +31,7 @@ import { INH_PYRIDOXINE_CALCULATOR } from '../data/inh-pyridoxine.js';
 import { VPA_L_CARNITINE_CALCULATOR, VPA_EXTRIP_CALCULATOR } from '../data/vpa-calculators.js';
 import { BURSAL_FLUID_CALCULATOR } from '../data/bursitis-calculators.js';
 import { PS_FLUIDS_CALCULATOR, PS_PREOP_CALCULATOR } from '../data/pyloric-calculators.js';
+import { STROKE_REPERFUSION_CALCULATOR } from '../data/stroke-reperfusion.js';
 import { PEN_LA_MAX_CALCULATOR } from '../data/penile-calculators.js';
 import { PIT_APOPLEXY_CHECK_CALCULATOR } from '../data/pituitary-calculators.js';
 import { NEW_ORLEANS_CALCULATOR, GCS_CALCULATOR } from '../data/head-trauma-calculators.js';
@@ -45336,6 +45337,7 @@ const CALCULATORS = {
     'nihss': NIHSS_CALCULATOR,
     'nihss-calculator': NIHSS_CALCULATOR,
     'stroke-syndrome-calculator': STROKE_SYNDROME_CALCULATOR,
+    'stroke-reperfusion': STROKE_REPERFUSION_CALCULATOR,
     'syndrome-calculator': STROKE_SYNDROME_CALCULATOR,
     'ivt-consent': IVT_CONSENT_CALCULATOR,
     'stroke-ivt-consent': IVT_CONSENT_CALCULATOR,
