@@ -4467,7 +4467,7 @@ const MEDROXYPROGESTERONE: DrugEntry = {
   dosing: [
     {
       indication: 'AUB — Acute Management',
-      regimen: '20 mg PO TID × 7 days. 76% efficacy in stopping acute bleeding. If estrogen is unsuitable, screen independently before prescribing (DailyMed PROVERA). Do not use oral medroxyprogesterone with active or prior DVT, PE or arterial thrombosis, suspected or prior/current breast cancer, liver impairment or disease, known or suspected pregnancy, undiagnosed genital bleeding, hormone-dependent malignancy or serious allergy to the product. Especially appropriate for obese/PCOS patients — progesterone withdrawal stabilizes the endometrium.',
+      regimen: '20 mg PO TID × 7 days. 76% efficacy in stopping acute bleeding. If estrogen is unsuitable, screen independently before prescribing (DailyMed PROVERA). Do not use oral medroxyprogesterone with active or prior DVT, PE or arterial thrombosis, suspected or prior/current breast cancer, liver impairment or disease, known or suspected pregnancy, undiagnosed genital bleeding, known or suspected estrogen- or progesterone-dependent neoplasia or prior anaphylaxis or angioedema with PROVERA. Especially appropriate for obese/PCOS patients — progesterone withdrawal stabilizes the endometrium.',
     },
     {
       indication: 'Post-IV Estrogen Stabilization',
@@ -4489,7 +4489,7 @@ const MEDROXYPROGESTERONE: DrugEntry = {
     'For obese/PCOS patients: ongoing hormonal management needed to prevent endometrial hyperplasia',
   ],
   monitoring: 'Bleeding pattern reassessment at GYN follow-up (1-2 weeks). CBC if anemic at discharge.',
-  notes: 'Munro 2006 RCT compared MPA 20 mg TID vs OCPs TID for acute AUB: MPA stopped bleeding in 76% vs 88% for OCPs. MPA is preferred over OCPs when estrogen is contraindicated. Mechanism: stabilizes endometrium by providing the progesterone that anovulatory patients lack, then organized withdrawal bleeding occurs after stopping the course.',
+  notes: 'Munro 2006 RCT compared MPA 20 mg TID vs OCPs TID for acute AUB: MPA stopped bleeding in 76% vs 88% for OCPs. Check oral MPA contraindications independently even when estrogen is unsuitable. Mechanism: stabilizes endometrium by providing the progesterone that anovulatory patients lack, then organized withdrawal bleeding occurs after stopping the course.',
   citations: [
     'ACOG Committee Opinion No. 557. Management of Acute AUB in Nonpregnant Reproductive-Aged Women. Obstet Gynecol. 2013;121(4):891-896.',
     'Munro MG, et al. Oral MPA and combination OCPs for acute uterine bleeding: RCT. Obstet Gynecol. 2006;108:924-929.',

@@ -3376,7 +3376,7 @@ const AUB_TREATMENT_TABLE = {
         },
         {
             heading: 'Medroxyprogesterone Acetate (MPA)',
-            body: '**Dose:** 20 mg PO TID \u00d7 7 days\n**Efficacy:** 76% stop bleeding (median 3 days)\n**Key CI:** Current or prior venous or arterial thrombosis, breast cancer, liver disease or impairment\n**Notes:** Check oral MPA eligibility separately (DailyMed PROVERA). Do not use oral medroxyprogesterone with active or prior DVT, PE or arterial thrombosis, suspected or prior/current breast cancer, liver impairment or disease, known or suspected pregnancy, undiagnosed genital bleeding, hormone-dependent malignancy or serious allergy to the product. Alternative progestins (norethindrone acetate) may also be effective.',
+            body: '**Dose:** 20 mg PO TID \u00d7 7 days\n**Efficacy:** 76% stop bleeding (median 3 days)\n**Key CI:** Current or prior venous or arterial thrombosis, breast cancer, liver disease or impairment\n**Notes:** Check oral MPA eligibility separately (DailyMed PROVERA). Do not use oral medroxyprogesterone with active or prior DVT, PE or arterial thrombosis, suspected or prior/current breast cancer, liver impairment or disease, known or suspected pregnancy, undiagnosed genital bleeding, known or suspected estrogen- or progesterone-dependent neoplasia or prior anaphylaxis or angioedema with PROVERA. Alternative progestins (norethindrone acetate) may also be effective.',
         },
         {
             heading: 'Tranexamic Acid (TXA)',
@@ -3448,7 +3448,7 @@ const AUB_MAINTENANCE = {
         },
         {
             heading: 'Progestin Therapy',
-            body: '\u2022 **Oral progestins** (MPA, norethindrone) \u2014 cyclic (days 14\u201325) or continuous\n\u2022 **Depo-medroxyprogesterone** (DMPA) 150 mg IM q3 months\n\u2022 **Etonogestrel implant** (Nexplanon)\n\nPreferred when estrogen is contraindicated. Critical for obese/PCOS patients to prevent endometrial hyperplasia from chronic unopposed estrogen.',
+            body: '\u2022 **Oral progestins** (MPA, norethindrone) \u2014 cyclic (days 14\u201325) or continuous\n\u2022 **Depo-medroxyprogesterone** (DMPA) 150 mg IM q3 months\n\u2022 **Etonogestrel implant** (Nexplanon)\n\nScreen each product separately, including oral MPA contraindications. Discuss endometrial protection for chronic anovulation with gynecology.',
         },
         {
             heading: 'Tranexamic Acid',
@@ -3479,7 +3479,7 @@ const AUB_DISCHARGE = {
         },
         {
             heading: 'Medications',
-            body: '\u2022 Take your prescribed medication exactly as directed\n\u2022 Complete the **full course** (usually 7 days) even if bleeding improves\n\u2022 You may experience nausea with hormonal medications \u2014 take with food\n\u2022 If prescribed iron supplements, take on an empty stomach with vitamin C for best absorption (or with food if nausea occurs)',
+            body: '\u2022 Take your prescribed medication exactly as directed\n\u2022 Follow the written stop or dose-change date for your medicine. Do not take tranexamic acid tablets with a combined birth control pill, patch or ring\n\u2022 You may experience nausea with hormonal medications \u2014 take with food\n\u2022 If prescribed iron supplements, take on an empty stomach with vitamin C for best absorption (or with food if nausea occurs)',
         },
         {
             heading: 'Return to the ED Immediately If',

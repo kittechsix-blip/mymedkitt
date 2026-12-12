@@ -6080,7 +6080,7 @@ const AUB_TREATMENT_CALCULATOR: CalculatorDefinition = {
         colorVar: urgent ? '--color-critical' : '--color-urgent',
         description: (urgent ? 'Establish large-bore IV access, crossmatch blood and activate hemorrhage protocols as indicated. Do not delay bleeding control.\n' : '') +
           'Exclude pregnancy. Withhold automatic hormonal dosing and individualize hemostasis with gynecology.\n' +
-          'Do not use oral medroxyprogesterone with active or prior DVT, PE or arterial thrombosis, suspected or prior/current breast cancer, liver impairment or disease, known or suspected pregnancy, undiagnosed genital bleeding, hormone-dependent malignancy or serious allergy to the product.\n' +
+          'Do not use oral medroxyprogesterone with active or prior DVT, PE or arterial thrombosis, suspected or prior/current breast cancer, liver impairment or disease, known or suspected pregnancy, undiagnosed genital bleeding, known or suspected estrogen- or progesterone-dependent neoplasia or prior anaphylaxis or angioedema with PROVERA.\n' +
           'Isolated thrombophilia requires individual review and is distinct from prior thrombosis. Avoid oral TXA with active, prior or intrinsic thrombotic risk. Oral tranexamic acid (TXA) is contraindicated with combined hormonal contraception (pill, patch or ring) because of thrombotic risk.',
       };
     }
@@ -6170,7 +6170,7 @@ const AUB_TREATMENT_CALCULATOR: CalculatorDefinition = {
       if (coag === 1) notes.push('Coordinate bleeding-disorder treatment with hematology and gynecology.');
     }
 
-    if (estrogenContraindicated) notes.unshift('Before any oral dose: Do not use oral medroxyprogesterone with active or prior DVT, PE or arterial thrombosis, suspected or prior/current breast cancer, liver impairment or disease, known or suspected pregnancy, undiagnosed genital bleeding, hormone-dependent malignancy or serious allergy to the product.');
+    if (estrogenContraindicated) notes.unshift('Before any oral dose: Do not use oral medroxyprogesterone with active or prior DVT, PE or arterial thrombosis, suspected or prior/current breast cancer, liver impairment or disease, known or suspected pregnancy, undiagnosed genital bleeding, known or suspected estrogen- or progesterone-dependent neoplasia or prior anaphylaxis or angioedema with PROVERA.');
 
     // Age-based endometrial biopsy guidance
     if (age >= 45) {

@@ -402,7 +402,7 @@ export const AUB_NODES: DecisionNode[] = [
     type: 'info',
     module: 4,
     title: 'Medroxyprogesterone Acetate (MPA)',
-    body: '**Screen before prescribing** (DailyMed, PROVERA tablets). Do not use oral medroxyprogesterone with active or prior DVT, PE or arterial thrombosis, suspected or prior/current breast cancer, liver impairment or disease, known or suspected pregnancy, undiagnosed genital bleeding, hormone-dependent malignancy or serious allergy to the product. Isolated thrombophilia warrants individualized gynecology review.\n\nFor evaluated, stable, nonpregnant patients who cannot take estrogen (e.g., migraine with aura) and are eligible for a progestin, [Medroxyprogesterone](#/drug/medroxyprogesterone/aub) **20 mg PO TID × 7 days** was the initial off-label trial regimen. Bleeding stopped in 76% with a median of 3 days. Arrange follow-up and a maintenance plan.',
+    body: '**Screen before prescribing** (DailyMed, PROVERA tablets). Do not use oral medroxyprogesterone with active or prior DVT, PE or arterial thrombosis, suspected or prior/current breast cancer, liver impairment or disease, known or suspected pregnancy, undiagnosed genital bleeding, known or suspected estrogen- or progesterone-dependent neoplasia or prior anaphylaxis or angioedema with PROVERA. Isolated thrombophilia warrants individualized gynecology review.\n\nFor evaluated, stable, nonpregnant patients who cannot take estrogen (e.g., migraine with aura) and are eligible for a progestin, [Medroxyprogesterone](#/drug/medroxyprogesterone/aub) **20 mg PO TID × 7 days** was the initial off-label trial regimen. Bleeding stopped in 76% with a median of 3 days. Arrange follow-up and a maintenance plan.',
     citation: [2, 8],
     treatment: {
       firstLine: {
@@ -411,7 +411,7 @@ export const AUB_NODES: DecisionNode[] = [
         route: 'PO',
         frequency: 'TID (three times daily)',
         duration: '7 days',
-        notes: '76% efficacy within median 3 days. Do not use oral medroxyprogesterone with active or prior DVT, PE or arterial thrombosis, suspected or prior/current breast cancer, liver impairment or disease, known or suspected pregnancy, undiagnosed genital bleeding, hormone-dependent malignancy or serious allergy to the product.',
+        notes: '76% efficacy within median 3 days. Do not use oral medroxyprogesterone with active or prior DVT, PE or arterial thrombosis, suspected or prior/current breast cancer, liver impairment or disease, known or suspected pregnancy, undiagnosed genital bleeding, known or suspected estrogen- or progesterone-dependent neoplasia or prior anaphylaxis or angioedema with PROVERA.',
       },
       alternative: {
         drug: 'Norethindrone Acetate',
@@ -533,29 +533,10 @@ export const AUB_NODES: DecisionNode[] = [
     type: 'result',
     module: 5,
     title: 'Discharge with GYN Follow-up',
-    body: '[AUB Discharge Instructions](#/info/aub-discharge) — shareable patient handout\n\n**Discharge with:**\n• Prescription for chosen oral regimen (OCP or MPA) — **complete full 7-day course**\n• **Iron supplementation** — ferrous sulfate 325 mg PO daily if anemic\n• GYN follow-up within **1-2 weeks**\n• All patients with significant anemia should be started on iron\n\n**Return precautions:**\n• Soaking >1 pad/hour for 2+ consecutive hours\n• Lightheadedness, dizziness, or syncope\n• Persistent heavy bleeding despite completing prescribed regimen\n• Fever\n\n**Obese/PCOS patients:** Emphasize need for long-term hormonal management to prevent endometrial hyperplasia and reduce cancer risk.',
-    recommendation: 'Discharge with oral hormonal regimen, iron supplementation, and GYN follow-up in 1-2 weeks.',
+    body: '[AUB Discharge Instructions](#/info/aub-discharge) — shareable patient handout\n\n**Discharge with:**\n• Continue only the selected regimen after checking eligibility. Document the stop date or maintenance plan. **Do not combine oral TXA with combined hormonal contraception.**\n• For the multidose monophasic pill regimen only, switch on day 8 to one active tablet daily for 21 days. Skip reminder tablets. See [Pill Guide](#/info/aub-ocp-guide).\n• **Iron supplementation** — ferrous sulfate 325 mg PO daily if anemic until iron stores are replete\n• GYN follow-up within **1-2 weeks**\n• All patients with significant anemia should be started on iron\n\n**Return precautions:**\n• Soaking >1 pad/hour for 2+ consecutive hours\n• Lightheadedness, dizziness, or syncope\n• Persistent heavy bleeding despite completing prescribed regimen\n• Fever\n\n**Obese/PCOS patients:** Emphasize need for long-term hormonal management to prevent endometrial hyperplasia and reduce cancer risk.',
+    recommendation: 'Continue the selected treatment, add iron if anemic and arrange gynecology follow-up in 1-2 weeks.',
     confidence: 'recommended',
     citation: [1, 2],
-    treatment: {
-      firstLine: {
-        drug: 'Medroxyprogesterone Acetate OR Combined OCP',
-        dose: 'MPA 20 mg TID or OCP 1 tab TID',
-        route: 'PO',
-        frequency: 'Three times daily',
-        duration: '7 days',
-        notes: 'Complete full 7-day course. OCP preferred for ovulatory dysfunction; MPA only after separate eligibility screening.',
-      },
-      alternative: {
-        drug: 'Ferrous Sulfate',
-        dose: '325 mg',
-        route: 'PO',
-        frequency: 'Daily',
-        duration: 'Until iron stores replete',
-        notes: 'Start in all patients with significant anemia. Take with vitamin C for absorption.',
-      },
-      monitoring: 'GYN follow-up in 1-2 weeks. Return if soaking >1 pad/hr for 2+ hours, lightheadedness, syncope, or fever.',
-    },
   },
 
 ];
