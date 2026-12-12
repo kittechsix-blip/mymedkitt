@@ -15,7 +15,7 @@ export const CHEST_TUBE_CRITICAL_ACTIONS = [
   { text: 'Pigtail catheters (10-14 Fr) equivalent to large-bore for simple PTX - less pain, fewer complications', nodeId: 'ctube-pigtail' },
   { text: 'Primary spontaneous PTX: conservative management non-inferior (Brown NEJM 2020 - 98.5% resolution at 8 weeks)', nodeId: 'ctube-psp-conservative' },
   { text: 'MAC spin test for kinking - rotate tube 180° clockwise and release (spins back = kinked)', nodeId: 'ctube-confirm' },
-  { text: 'DO NOT clamp functioning chest tube without attending approval - tension PTX risk with ongoing air leak', nodeId: 'ctube-air-leak' },
+  { text: 'DO NOT clamp a functioning chest tube without explicit instruction from the responsible attending — tension pneumothorax risk with ongoing air leak. - tension PTX risk with ongoing air leak', nodeId: 'ctube-air-leak' },
 ] as const;
 
 export const CHEST_TUBE_NODES: DecisionNode[] = [
