@@ -300,7 +300,7 @@ export const PEDS_SUBMERSION_CITATIONS: Citation[] = [
   { num: 3, text: 'StatPearls. Drowning: Clinical Management. NCBI Bookshelf. 2024.' },
   { num: 4, text: 'Truhlář A, et al. European Resuscitation Council Guidelines: Cardiac arrest in special circumstances. Resuscitation. 2015;95:148-201.' },
   { num: 5, text: 'Brown DJ, et al. Accidental hypothermia. N Engl J Med. 2012;367(20):1930-1938.' },
-  { num: 6, text: 'Kieboom JK, et al. Outcome after resuscitation beyond 30 minutes in drowned children. Pediatrics. 2015;136(2):e400-e410.' },
+  { num: 6, text: 'Kieboom JK, et al. Outcome after resuscitation beyond 30 minutes in drowned children with cardiac arrest and hypothermia: Dutch nationwide retrospective cohort study. BMJ. 2015;350:h418.' },
   { num: 7, text: 'Fink EL, et al. Targeted temperature management after pediatric cardiac arrest. Pediatr Crit Care Med. 2021;22(1):e21-e33.' },
   { num: 8, text: 'Brenner RA, et al. The epidemiology of drowning. Pediatrics. 2003;112(2):440-445.' },
   { num: 9, text: 'Causey AL, et al. Predicting discharge in uncomplicated near-drowning. Am J Emerg Med. 2000;18(1):9-11.' },
