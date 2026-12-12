@@ -83,7 +83,8 @@ export const HD_EMERGENCIES_NODES: DecisionNode[] = [
     citation: [3],
     options: [
       { label: 'Yes — ECG changes present', description: 'Emergent treatment needed', next: 'hd-hyperkalemia-severe' },
-      { label: 'No — ECG normal, K+ 5.5-6.5', description: 'Moderate hyperkalemia', next: 'hd-hyperkalemia-moderate' },
+      { label: 'No — ECG normal, K+ ≥6.5', description: 'Severe hyperkalemia: treat emergently, a normal ECG does not exclude danger', next: 'hd-hyperkalemia-severe' },
+      { label: 'No — ECG normal, K+ 5.5-6.4', description: 'Moderate hyperkalemia', next: 'hd-hyperkalemia-moderate' },
       { label: 'No — ECG normal, K+ <5.5', description: 'Mild hyperkalemia', next: 'hd-hyperkalemia-mild' },
     ],
     summary: 'ECG changes: peaked T-waves → wide QRS → sine wave → arrest — treat ECG, not just K+ level',
