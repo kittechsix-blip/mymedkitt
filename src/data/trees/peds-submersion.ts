@@ -96,7 +96,7 @@ export const PEDS_SUBMERSION_NODES: DecisionNode[] = [
     type: 'info',
     module: 2,
     title: 'Mild Hypothermia Management',
-    body: '**Mild hypothermia (32-35°C):**\n\n**Rewarming methods:**\n• Remove wet clothing\n• Warm blankets, forced-air warming (Bair Hugger)\n• Warm IV fluids (38-42°C)\n• Warm humidified oxygen\n\n**Expected rate:** 1-2°C/hour with external methods\n\n**Resuscitation:**\n• Standard PALS medications and dosing\n• Active CPR — do not withhold\n• Defibrillation for VF/pVT\n\n**Monitor for:**\n• "Afterdrop" — core temp may drop during rewarming\n• Rewarming arrhythmias (usually benign)\n• Hyperkalemia (cellular release during rewarming)',
+    body: '**Mild hypothermia (32-35°C):**\n\n**Rewarming methods:**\n• Remove wet clothing\n• Warm blankets, forced-air warming blanket\n• Warm IV fluids (38-42°C)\n• Warm humidified oxygen\n\n**Expected rate:** 1-2°C/hour with external methods\n\n**Resuscitation:**\n• Standard PALS medications and dosing\n• Active CPR — do not withhold\n• Defibrillation for VF/pVT\n\n**Monitor for:**\n• "Afterdrop" — core temp may drop during rewarming\n• Rewarming arrhythmias (usually benign)\n• Hyperkalemia (cellular release during rewarming)',
     citation: [4, 5],
     next: 'submersion-rosc-or-term',
 
