@@ -330,7 +330,7 @@ export const HD_EMERGENCIES_CITATIONS: Citation[] = [
   { num: 9, text: 'Kalantar-Zadeh K, et al. Fluid retention is associated with cardiovascular mortality in chronic kidney disease. Circulation. 2009;119(5):671-679.' },
   { num: 10, text: 'Felker GM, et al. Diuretic strategies in patients with acute decompensated heart failure (DOSE). N Engl J Med. 2011;364(9):797-805.' },
   { num: 11, text: 'Meyer TW, Hostetter TH. Uremia. N Engl J Med. 2007;357(13):1316-1325.' },
-  { num: 12, text: 'Patel N, et al. Dialysis disequilibrium syndrome: a narrative review. Semin Dial. 2008;21(4):493-498.' },
+  { num: 12, text: 'Patel N, Dalal P, Panesar M. Dialysis disequilibrium syndrome: a narrative review. Semin Dial. 2008;21(5):493-498. doi:10.1111/j.1525-139X.2008.00474.x' },
   { num: 13, text: 'Alpert MA, Ravenscraft MD. Pericardial involvement in end-stage renal disease. Am J Med Sci. 2003;325(4):228-236.' },
   { num: 14, text: 'Hedges SJ, et al. Evidence-based treatment recommendations for uremic bleeding. Nat Clin Pract Nephrol. 2007;3(3):138-153.' },
   { num: 15, text: 'Cotter G, et al. Randomised trial of high-dose isosorbide dinitrate plus low-dose furosemide versus high-dose furosemide plus low-dose isosorbide dinitrate in severe pulmonary oedema. Lancet. 1998;351(9100):389-393.' },
