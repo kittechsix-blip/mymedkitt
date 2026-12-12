@@ -149,7 +149,7 @@ export const NEUROGENIC_SHOCK_NODES: DecisionNode[] = [
       { id: 'neuro-shock-map-calc', label: 'MAP Calculator' },
     ],
     next: 'neuro-shock-ancillary',
-    summary: 'MAP target 85-90 mmHg for 3-7 days — 2-3 mmHg difference correlates with neurologic recovery, use arterial line',
+    summary: 'MAP target (2024 AO Spine/Praxis): at least 75-80 mmHg, no higher than 90-95 mmHg, for 3-7 days. Avoid hypotension, use arterial line',
     safetyLevel: 'critical',
   },
 
