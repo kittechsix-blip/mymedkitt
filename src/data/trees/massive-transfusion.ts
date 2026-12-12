@@ -248,7 +248,7 @@ export const MASSIVE_TRANSFUSION_NODES: DecisionNode[] = [
     id: 'mtp-rhogam',
     type: 'info',
     module: 3,
-    title: 'RhoGAM Indications',
+    title: 'Rh Immune Globulin Indications',
     body: '**When to give RhoGAM (Rh Immune Globulin):**\n\nRh-negative female of childbearing age who receives Rh-positive blood products.\n\n**Dosing:**\n• [RhoGAM](#/drug/rh-immune-globulin/mtp) 300 mcg IM covers ~15 mL of Rh-positive RBCs (~30 mL whole blood)\n• For larger exposures: 300 mcg per 15 mL RBCs transfused\n• Give within 72 hours of exposure (earlier is better)\n\n**Calculating dose for massive transfusion:**\n• If patient received 10 units Rh-positive pRBCs (~2000 mL total, ~1400 mL RBCs)\n• Dose needed: ~1400 mL ÷ 15 mL = ~93 vials (not practical)\n• Consult hematology for large exposures — may need IV Rh immune globulin\n\n**Prevention is better:**\n• Use O-negative blood for Rh-unknown females <50\n• Switch to type-specific once Rh status confirmed\n• If Rh-positive blood given emergently, give RhoGAM afterward [17]',
     citation: [17],
     next: 'mtp-teg-q',
