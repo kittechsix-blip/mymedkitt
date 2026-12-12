@@ -55,7 +55,7 @@ export const POTASSIUM_NODES = [
         type: 'info',
         module: 1,
         title: 'Check ECG Immediately',
-        body: 'The **first response** to a lab report of hyperkalemia should be to look at telemetry and obtain an ECG.\n\n[Hyperkalemia ECG Findings](#/info/k-hyper-ecg-info) \u2014 progression by K+ level\n\n**If ECG shows hyperkalemia features** \u2192 confirms diagnosis, treat as severe.\n\n**If severe lab value but normal ECG** \u2192 consider pseudohyperkalemia, repeat lab.\n\nMost patients with hyperkalemia are **asymptomatic**, even with severe elevations.',
+        body: 'The **first response** to a lab report of hyperkalemia should be to look at telemetry and obtain an ECG.\n\n[Hyperkalemia ECG Findings](#/info/k-hyper-ecg-info) \u2014 progression by K+ level\n\n**If ECG shows hyperkalemia features** \u2192 confirms diagnosis, treat as severe.\n\n**If severe lab value but normal ECG** \u2192 a normal ECG does NOT exclude true severe hyperkalemia. Confirm quickly (blood gas or repeat sample; check for hemolysis), but do not delay treatment of K+ ≥6.5 while waiting.\n\nMost patients with hyperkalemia are **asymptomatic**, even with severe elevations.',
         images: [{ src: 'images/potassium/hyperkalemia-ecg.jpg', alt: 'ECG from a patient with K+ 8.2 mmol/L showing prominent peaked narrow T waves', caption: 'Hyperkalemia ECG (K⁺ 8.2 mmol/L) — peaked narrow T waves. Escalating findings: peaked T → PR prolongation → wide QRS → sine wave → PEA. (CC BY 4.0)' }],
         citation: [1, 5],
         next: 'k-hyper-severity',
@@ -75,7 +75,7 @@ export const POTASSIUM_NODES = [
         options: [
             {
                 label: 'Severe Hyperkalemia',
-                description: 'K+ \u22656.5 + ECG changes, K+ \u22657.0, or ongoing K+ release',
+                description: 'K+ \u22656.5 regardless of ECG, any hyperkalemic ECG changes, or rapid rise / ongoing K+ release',
                 next: 'k-hyper-step1',
             },
             {
@@ -156,7 +156,7 @@ export const POTASSIUM_NODES = [
         type: 'info',
         module: 3,
         title: 'Insulin + Dextrose \u2014 K+ Shift',
-        body: '**[Regular Insulin](#/drug/regular-insulin) IV \u2014 dose by hypoglycemia risk** (must be IV, NOT subcutaneous). Give WITH **25 g dextrose (D50W 50 mL)** unless glucose >250 mg/dL.\n\n\u2022 **5 units** (or 0.1 units/kg, max 10) \u2014 eGFR <60, dialysis-dependent, pre-treatment glucose <150 mg/dL, weight <60 kg, or no diabetes\n\u2022 **10 units** \u2014 normal renal function AND adequate glucose\n\n**Check glucose at 30, 60, 120 and 240 minutes.** If glucose < 70 \u2192 give additional dextrose.\n\n**Dextrose delivery:** D50W 50 mL (25 g) IV is the standard co-administration. **D10W 500 mL over 4 hours** is an acceptable alternative with less rebound hypoglycemia. Glucose > 250 mg/dL \u2192 no dextrose needed.\n\n**Effect:** Onset 15-30 min. K+ reduction: 0.5-1.2 mEq/L. Duration: ~4 hours \u2014 plan for redosing or definitive therapy.',
+        body: '**[Regular Insulin](#/drug/regular-insulin) IV \u2014 dose by hypoglycemia risk** (must be IV, NOT subcutaneous). Give WITH **25 g dextrose (D50W 50 mL)** unless glucose >250 mg/dL.\n\n\u2022 **5 units** (or 0.1 units/kg, max 10) \u2014 eGFR <60, dialysis-dependent, pre-treatment glucose <150 mg/dL, weight <60 kg, or no diabetes\n\u2022 **10 units** \u2014 normal renal function AND adequate glucose\n\n**Check glucose at 30, 60, 90 and 120 minutes, then hourly to at least 6 hours (180, 240, 300, 360 min); longer if high risk of late hypoglycemia (kidney disease, low pre-treatment glucose).** If glucose < 70 \u2192 give additional dextrose.\n\n**Dextrose delivery:** D50W 50 mL (25 g) IV is the standard co-administration. **D10W 500 mL over 4 hours** is an acceptable alternative with less rebound hypoglycemia. Glucose > 250 mg/dL \u2192 no dextrose needed.\n\n**Effect:** Onset 15-30 min. K+ reduction: 0.5-1.2 mEq/L. Duration: ~4 hours \u2014 plan for redosing or definitive therapy.',
         citation: [1, 3, 4],
         summary: 'Insulin 5 units IV (10 units if normal renal function AND adequate glucose) + 25 g dextrose — glucose at 30/60/120/240 min, K+ drops 0.5-1.2',
         safetyLevel: 'warning',
@@ -485,7 +485,7 @@ export const POTASSIUM_NODES = [
         type: 'info',
         module: 6,
         title: 'HypoPP: Acute Attack Management',
-        body: '**CRITICAL: This is NOT true K+ depletion \u2014 aggressive replacement causes dangerous rebound hyperkalemia.**\n\n[Potassium Chloride Oral](#/drug/potassium-chloride-oral) **1 mEq/kg oral** (~60 mEq for 60 kg patient)\n\u2022 Use **immediate-release or liquid** formulation ONLY\n\u2022 **AVOID slow-release** KCl \u2014 too slow and unpredictable\n\u2022 If no improvement in 30 min \u2192 0.3 mEq/kg additional dose\n\u2022 Monitor K+ every 30 minutes\n\n**For severe attacks requiring IV:**\n\u2022 Max rate 0.3 mEq/kg/hr with continuous cardiac monitoring\n\n**AVOID:**\n\u2022 Glucose-containing fluids (worsens intracellular shift)\n\u2022 Corticosteroids (known trigger)\n\u2022 Aggressive IV KCl (rebound hyperkalemia)\n\n**Resolution of weakness may lag behind K+ normalization.**',
+        body: '**CRITICAL: This is NOT true K+ depletion \u2014 aggressive replacement causes dangerous rebound hyperkalemia.**\n\n[Potassium Chloride Oral](#/drug/potassium-chloride-oral) **1 mEq/kg oral** (~60 mEq for 60 kg patient)\n\u2022 Use **immediate-release or liquid** formulation ONLY\n\u2022 **AVOID slow-release** KCl \u2014 too slow and unpredictable\n\u2022 If no improvement in 30 min \u2192 0.3 mEq/kg additional dose\n\u2022 Monitor K+ every 30 minutes\n\n**For severe attacks requiring IV:**\n\u2022 IV only if oral potassium is not tolerated: KCl 40 mEq/L in 5% mannitol, max 20 mEq/hr, not to exceed 200 mEq/day, with continuous cardiac monitoring\n\u2022 Avoid saline-containing as well as glucose-containing carrier fluids\n\n**AVOID:**\n\u2022 Glucose-containing fluids (worsens intracellular shift)\n\u2022 Corticosteroids (known trigger)\n\u2022 Aggressive IV KCl (rebound hyperkalemia)\n\n**Resolution of weakness may lag behind K+ normalization.**',
         citation: [17, 18],
         calculatorLinks: [{ id: 'weight-dose', label: 'Weight-Based Calculator' }],
         treatment: {

@@ -19,7 +19,7 @@ export const NEUROGENIC_SHOCK_NODES = [
         type: 'question',
         module: 1,
         title: 'Neurogenic Shock vs Spinal Shock',
-        body: '**These are DIFFERENT entities that can coexist:**\n\n| Term | Type | Definition |\n|------|------|------------|\n| **Neurogenic Shock** | Hemodynamic | Distributive shock from loss of sympathetic tone |\n| **Spinal Shock** | Neurologic | Transient loss of all function below lesion |\n\n**Neurogenic Shock Classic Triad:**\n1. ❤️ **Hypotension** — peripheral vasodilation, ↓SVR\n2. 🫀 **Bradycardia** — unopposed vagal tone\n3. 🌡️ **Hypothermia** — loss of thermoregulation\n\n⚠️ **Requires lesion at T6 or ABOVE** — 90% of complete injuries above T6 develop neurogenic shock [1][2]',
+        body: '**These are DIFFERENT entities that can coexist:**\n\n| Term | Type | Definition |\n|------|------|------------|\n| **Neurogenic Shock** | Hemodynamic | Distributive shock from loss of sympathetic tone |\n| **Spinal Shock** | Neurologic | Transient loss of all function below lesion |\n\n**Neurogenic Shock Classic Triad:**\n1. ❤️ **Hypotension** — peripheral vasodilation, ↓SVR\n2. 🫀 **Bradycardia** — unopposed vagal tone\n3. 🌡️ **Hypothermia** — loss of thermoregulation\n\n⚠️ **Usually requires lesion at T6 or ABOVE**, and it is uncommon at presentation: about 19% of cervical and 7% of thoracic cord injuries have neurogenic shock in the ED (Guly 2008). Hypotension is hemorrhage until proven otherwise.',
         options: [
             { label: 'Hypotension + bradycardia in spinal injury', description: 'Suspected neurogenic shock', next: 'neuro-shock-rule-out', urgency: 'critical' },
             { label: 'Flaccid paralysis + areflexia', description: 'Spinal shock (neurologic)', next: 'spinal-shock-definition' },
@@ -127,7 +127,7 @@ export const NEUROGENIC_SHOCK_NODES = [
             { id: 'neuro-shock-map-calc', label: 'MAP Calculator' },
         ],
         next: 'neuro-shock-ancillary',
-        summary: 'MAP target 85-90 mmHg for 3-7 days — 2-3 mmHg difference correlates with neurologic recovery, use arterial line',
+        summary: 'MAP target (2024 AO Spine/Praxis): at least 75-80 mmHg, no higher than 90-95 mmHg, for 3-7 days. Avoid hypotension, use arterial line',
         safetyLevel: 'critical',
     },
     {
