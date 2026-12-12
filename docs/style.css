@@ -12449,3 +12449,17 @@ body:has(> .contextual-toolbar) footer.legal-footer {
 .ob-history summary,.ob-history a { cursor:pointer; color:#792446; text-decoration:underline; padding:8px 0; }
 .ob-history [role=alert] { color:#9a1637; font-weight:600; }
 .ob-history [hidden] { display:none; }
+.ob-history form .ob-dating { padding-block:10px; border-block:1px solid #e4c5cd; }
+.ob-history form div.ob-choices[role=group] { display:flex; flex-wrap:wrap; gap:4px; }
+.ob-history .ob-choices button { flex:1 0 auto; padding:7px 8px; font-size:14px; }
+.ob-history .ob-dating .ob-row button { background:transparent; border:none; text-decoration:underline; color:#702444; }
+.ob-history .ob-choices button[aria-pressed=true] { color:white; background:#832749; border-color:#832749; }
+.ob-history .ob-choices button:focus-visible { outline:3px solid #21637b; outline-offset:2px; }
+.ob-history .ob-age { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.ob-history .ob-dating output:not(:empty) { display:grid; gap:4px; border-radius:10px; background:#f2e1e7; color:#5d1c39; padding:10px; font-variant-numeric:tabular-nums; }
+.ob-history .ob-dating select, .ob-history .ob-dating input { max-width:100%; }
+.ob-history .ob-dating input[type=date] { appearance:none; }
+.ob-history .ob-summary, .ob-history form { overflow-wrap:anywhere; }
+@media (max-width:380px) {
+  .ob-history form .ob-choices[aria-label="Dating method"] button { padding-inline:4px; font-size:13px; }
+}

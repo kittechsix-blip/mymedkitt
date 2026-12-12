@@ -40,3 +40,54 @@ test('living children require a possible delivery without restricting multiples'
   assert.throws(()=>validateOB({...patient,history:{G:2,T:null,P:null,A:1,L:1}}));
   validateOB({...patient,history:{G:2,T:1,P:0,A:0,L:3}});
 });
+
+import {scanComparison, type Dating} from '../src/services/ob-patient.ts';
+
+test('scan date plus GA at scan and all IVF anchors agree with established EDC', () => {
+  const today = '2026-04-20';
+  const expected = gestation({source:'lmp',date:'2026-01-01'},today);
+  assert.deepEqual(expected, {weeks:15,days:4,due:'2026-10-08'});
+  const inputs: Dating[] = [
+    {source:'us',mode:'report',date:'2026-03-10',weeks:9,days:5},
+    {source:'edd',date:'2026-10-08'},
+    {source:'ivf',date:'2026-01-20',event:'day5'},
+    {source:'ivf',date:'2026-01-18',event:'day3'},
+    {source:'ivf',date:'2026-01-15',event:'retrieval'},
+    {source:'estimate',date:today,mode:'stated',weeks:15,days:4},
+  ];
+  for (const input of inputs) assert.deepEqual(gestation(input,today),expected);
+});
+
+test('U/S compares on scan day without changing the selected basis', () => {
+  const scan = {source:'us',mode:'report',date:'2026-03-10',weeks:9,days:5,lmp:'2026-01-08'} as const;
+  assert.match(scanComparison(scan),/7 d ahead/);
+  assert.equal(gestation(scan,'2026-04-20').due,'2026-10-08');
+  assert.throws(()=>gestation({...scan,lmp:'2026-03-11'},'2026-04-20'));
+  const crl = {source:'us',mode:'crl',date:'2026-02-01',mm:20} as const;
+  assert.deepEqual(gestation(crl,'2026-02-08'),{weeks:9,days:4,due:'2026-09-09'});
+  for (const mm of [10,84]) assert.doesNotThrow(()=>gestation({...crl,mm},crl.date));
+  for (const mm of [NaN,1.5,9.99,84.1]) assert.throws(()=>gestation({...crl,mm},crl.date));
+});
+
+test('rejects future events, invalid GA, incomplete IVF and GA past 44w0d', () => {
+  const date = '2026-01-04';
+  const scan = {source:'us',mode:'report',date,weeks:12,days:3} as const;
+  const invalid: Dating[] = [
+    {...scan,weeks:1.5}, {...scan,days:7}, {...scan,days:-1}, {...scan,weeks:44,days:1},
+    {source:'ivf',event:'' as 'day3',date}, {source:'estimate',mode:'stated',date,weeks:NaN,days:0},
+  ];
+  for (const d of invalid) assert.throws(()=>gestation(d,date));
+  for (const d of [scan,{source:'ivf',event:'day5',date} as const]) assert.throws(()=>gestation(d,'2026-01-03'));
+  assert.throws(()=>gestation({...scan,weeks:44,days:0},'2026-01-05'));
+});
+
+test('estimated GA advances from its anchor over midnight without converting to established dating', () => {
+  const date = '2026-03-08';
+  for (const [landmark,weeks] of [['pubis',12],['umbilicus',20],['xiphoid',36]] as const) {
+    const input = {source:'estimate',mode:'fundus',date,landmark} as const;
+    assert.equal(gestation(input,date).weeks,weeks);
+    assert.equal(gestation(input,'2026-03-09').days,1);
+  }
+  const stated = {source:'estimate',mode:'stated',date,weeks:20,days:6} as const;
+  assert.equal(gestation(stated,'2026-03-09').weeks,21);
+});

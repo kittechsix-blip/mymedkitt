@@ -55,3 +55,6 @@ myMedKitt DVT is for clinicians across practice settings. Do not include Dell Se
 - User correction: listing treatment choices and generic side effects did not answer failure likelihood, event frequency or diagnostic certainty.
 - For pregnancy-loss counseling, show diagnosis-specific outcomes with time horizon, population and endpoint. Distinguish incomplete response from additional treatment and emergency surgery. Quantify common adverse effects and rare serious events from the relevant regimen trial, retaining uncertainty.
 - Irreversible-treatment diagnostic criteria must be visible before the confirmation choice, not hidden under More Details. State which findings are definitive, which are uncertain and the exact repeat interval; do not diagnose from hCG alone.
+
+## 2026-12-12: Match the reference OB calculator before calling parity
+- Inspect the named reference app’s actual inputs and save/edit behavior. Test each dating source in the shared category panel and verify the source survives navigation. A stand-alone calculator does not establish that the shared panel supports the same methods.
