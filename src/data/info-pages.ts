@@ -3507,21 +3507,36 @@ const AUB_PALM_COEIN: InfoPage = {
 
 const AUB_ENDO_CANCER_RISK: InfoPage = {
   id: 'aub-endo-cancer-risk',
-  title: 'Endometrial Cancer Risk Factors',
-  subtitle: 'Who needs endometrial biopsy?',
+  title: 'Endometrial stripe and biopsy',
+  subtitle: 'Transvaginal ultrasound (TVUS) · Abnormal uterine bleeding',
   sections: [
     {
-      heading: 'Risk Factors & Relative Risk',
-      body: '\u2022 **Increasing age** \u2014 1.4% prevalence in women 50\u201370\n\u2022 **Unopposed estrogen therapy** \u2014 RR 2\u201310\n\u2022 **Tamoxifen therapy** \u2014 RR 2\n\u2022 **Early menarche** \u2014 increased risk\n\u2022 **Late menopause (after age 55)** \u2014 RR 2\n\u2022 **Nulliparity** \u2014 RR 2\n\u2022 **PCOS (chronic anovulation)** \u2014 RR 3\n\u2022 **Obesity** \u2014 RR 2\u20134\n\u2022 **Diabetes mellitus** \u2014 RR 2\n\u2022 **Lynch syndrome (HNPCC)** \u2014 22\u201350% lifetime risk\n\u2022 **Cowden syndrome** \u2014 13\u201319% lifetime risk\n\u2022 **Family history** of endometrial, ovarian, breast, or colon cancer',
+      heading: "Postmenopausal bleeding · ACOG 2026",
+      body: "**TVUS plus endometrial sampling for most patients.** The 4 mm threshold applies to bleeding after menopause. [1]\n\n**>4 mm** → sample. **Not fully visualized** → report as nonmeasurable and arrange tissue evaluation. Do not use a partial measurement for reassurance.\n\n**≤4 mm** → TVUS alone may be considered only if all apply:\n• Single episode, now resolved\n• Entire stripe visualized and uniform, without a suspicious lesion\n• No strong endometrial cancer risk factors\n• Prompt GYN follow-up is accessible\n• Patient counseled to return immediately if bleeding persists or recurs\n\n**Recurrent or persistent bleeding → sample at any thickness**, even 2–3 mm. After a benign blind biopsy, pursue hysteroscopy if bleeding continues. [1,4]",
     },
     {
-      heading: 'Biopsy Indications (ACOG)',
-      body: '\u2022 **Age \u226545** with AUB \u2014 first-line test\n\u2022 **Age <45** with any of:\n  \u2014 Obesity or PCOS (unopposed estrogen exposure)\n  \u2014 Chronic anovulation\n  \u2014 Failed medical management of AUB\n  \u2014 Persistent AUB\n\u2022 Postmenopausal bleeding (always evaluate)\n\n**Obese patients** are at particularly high risk \u2014 adipose tissue converts androgens to estrogen via aromatase, creating chronic unopposed estrogen stimulation of the endometrium.',
+      heading: "Before menopause · No single cutoff",
+      body: "Cycle phase changes stripe thickness. Neither a 4 mm nor a 12 mm measurement alone determines biopsy in a menstruating patient. [3,4]\n\n**Age ≥45 with AUB** → sample regardless of stripe thickness.\n**Age <45** → sample for persistent AUB, failed medical therapy or increased cancer risk, including chronic anovulation, PCOS, obesity or unopposed estrogen.",
+    },
+    {
+      heading: "Measure the double layer",
+      body: "On a midline sagittal TVUS view, follow the endometrial canal from cervix to fundus. Measure the thickest anteroposterior double layer perpendicular to the midline, from one endometrial–myometrial interface to the other. Exclude myometrium. [2]\n\n**Cavity fluid** → measure anterior and posterior layers separately and add them. Exclude the fluid. Example: 2 mm anterior + 3 mm posterior = **5 mm**, regardless of the fluid depth.\n\nIf shadowing, clot or distortion obscures the lining, document the limitation. A partial view cannot establish a thin stripe.",
+    },
+    {
+      heading: "Morphology and Doppler",
+      body: "**Focal echogenic lesion with a feeding vessel** suggests a polyp. A blind Pipelle may miss it. Favor hysteroscopy with directed sampling or removal. [2,4]\n\n**Concerning features** include focal asymmetry, irregular or heterogeneous thickening, interruption of the endometrial–myometrial junction and multiple irregular branching vessels. Expedite GYN evaluation for tissue diagnosis. Ultrasound alone cannot distinguish hyperplasia from carcinoma. [2]\n\n**Diffuse thickening** without a focal lesion → office biopsy is often appropriate when sampling is indicated. An insufficient specimen requires further evaluation. [2,4]",
+    },
+    {
+      heading: "Risk factors and exceptions",
+      body: "Review obesity, diabetes, nulliparity, exogenous estrogen with or without progestin, tamoxifen, family history of endometrial cancer and hereditary risk (Lynch or Cowden syndrome). VA/DoD also flags the higher observed risk of high-grade endometrial cancers in Black patients when considering whether to defer sampling. [5] Review hormone therapy and bleeding pattern. In symptomatic tamoxifen users, do not rely on stripe thickness to defer sampling. [1,3,5]\n\n**Incidental thickening without bleeding** is a different question. Do not automatically apply the symptomatic 4 mm threshold. Individualize assessment by morphology and risk. [2,3]\n\nStabilize active hemorrhage first. Exclude pregnancy before sampling. Arrange prompt GYN follow-up and ensure pathology review. [4]",
     },
   ],
   citations: [
-    { num: 1, text: 'Smith RA, et al. ACS guidelines for early detection of cancer. CA Cancer J Clin. 2001;51:38.' },
-    { num: 2, text: 'ACOG Practice Bulletin No. 128. Diagnosis of AUB in reproductive-aged women. Obstet Gynecol. 2012;120:197-206.' },
+    { num: 1, text: "ACOG. Updated Guidance Regarding the Role of Transvaginal Ultrasonography in Evaluating the Endometrium of Individuals With Postmenopausal Bleeding. Obstet Gynecol. 2026. doi:10.1097/AOG.0000000000006275. PMID 41990335." },
+    { num: 2, text: "ISUOG Consensus Statement on sonographic assessment of the endometrium. Ultrasound Obstet Gynecol. 2026. doi:10.1002/uog.70163. PMID 41542753. Imaging technique and morphology." },
+    { num: 3, text: "Executive Summary of the Uterine Cancer Evidence Review Conference. Obstet Gynecol. 2022. PMCID PMC8936160. Premenopausal AUB and risk-based sampling." },
+    { num: 4, text: "Williams PM, Gaddey HL. Endometrial Biopsy: Tips and Pitfalls. Am Fam Physician. 2020;101:551-556. Indications before menopause and limitations of blind sampling." },
+    { num: 5, text: "VA/DoD Clinical Practice Guideline for Menopause. 2026. Appendix p. 165. Risk factors in postmenopausal bleeding. https://www.healthquality.va.gov/HEALTHQUALITY/guidelines/WH/menopause/Menopause-CPG_2026-Guideline_v1_20260910.pdf#page=165" },
   ],
 };
 

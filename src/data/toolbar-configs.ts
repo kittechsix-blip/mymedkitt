@@ -411,8 +411,9 @@ export const TOOLBAR_CONFIGS: Record<string, ToolbarItem[]> = {
   ],
   'aub': [
     { id: 'aub-treatment', label: 'Treatment', icon: '\uD83D\uDC8A', action: 'calculator', target: 'aub-treatment' },
+    { id: 'aub-biopsy', label: 'Biopsy', icon: '🔬', action: 'overlay', target: 'aub-endo-cancer-risk' },
     { id: 'pill-guide', label: 'Pill Guide', icon: '📖', action: 'overlay', target: 'aub-ocp-guide' },
-    { id: 'unstable', label: 'Unstable', icon: '\uD83D\uDEA8', action: 'jump', target: 'aub-unstable' },
+    { id: 'unstable', label: 'Unstable', icon: '\uD83D\uDEA8', action: 'jump', target: 'aub-hemodynamic' },
     { id: 'classify', label: 'Classify', icon: '\uD83E\uDE78', action: 'jump', target: 'aub-classify' },
   ],
   'distal-radius': [

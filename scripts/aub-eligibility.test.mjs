@@ -27,3 +27,41 @@ for (const hemodynamic of [1,2]) for (const severity of [1,2]) {
     }
   });
 }
+
+import { AUB_NODES } from '../docs/data/trees/aub.js';
+import { TOOLBAR_CONFIGS } from '../docs/data/toolbar-configs.js';
+import { INFO_PAGES } from '../docs/data/info-pages.js';
+
+const nodes = Object.fromEntries(AUB_NODES.map(n => [n.id, n]));
+test('Stable postmenopausal bleeding exits the reproductive-age treatment pathway', () => {
+  assert.deepEqual(nodes['aub-hemodynamic'].options.map(o => o.next),
+    ['aub-pmb-unstable', 'aub-unstable', 'aub-pmb', 'aub-pregnancy']);
+  assert.equal(TOOLBAR_CONFIGS.aub.find(i => i.id === 'unstable').target, 'aub-hemodynamic');
+  const emergency = nodes['aub-pmb-unstable'];
+  assert.equal(emergency.type, 'result');
+  assert.match(emergency.body, /Avoid empiric estrogen/);
+  assert.ok(!emergency.next && !emergency.treatment);
+  assert.deepEqual(nodes['aub-imaging'].options.slice(0, 2).map(o => o.next),
+    ['aub-pmb', 'aub-endometrial-sampling']);
+  const pmb = nodes['aub-pmb'];
+  assert.equal(pmb.type, 'result');
+  assert.ok(!pmb.next);
+  for (const phrase of ['both transvaginal ultrasound', '>4 mm', 'incompletely seen',
+    '≤4 mm', 'single resolved episode', 'fully seen uniform', 'no strong cancer risk',
+    'reliable prompt GYN access', 'return immediately', 'recurrent bleeding at any thickness'])
+    assert.ok(pmb.body.includes(phrase), phrase);
+});
+
+test('Biopsy overlay covers measurement, morphology and risk before menopause', () => {
+  const item = TOOLBAR_CONFIGS.aub.find(i => i.label === 'Biopsy');
+  assert.equal(item.action, 'overlay');
+  const guide = INFO_PAGES[item.target];
+  const body = guide.sections.map(s => s.body).join('\n');
+  for (const phrase of ['2 mm anterior + 3 mm posterior', 'Exclude the fluid',
+    'feeding vessel', 'endometrial–myometrial junction', 'branching vessels',
+    'Age ≥45', 'Age <45', 'persistent AUB', 'failed medical therapy', 'unopposed estrogen',
+    'Incidental thickening without bleeding', 'tamoxifen', 'hysteroscopy'])
+    assert.ok(body.includes(phrase), phrase);
+  assert.match(nodes['aub-imaging'].body, /no validated stripe cutoff/);
+  assert.match(nodes['aub-endometrial-sampling'].body, /exclude pregnancy before biopsy/);
+});

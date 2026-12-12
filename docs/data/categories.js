@@ -2668,7 +2668,7 @@ export const DEFAULT_CATEGORIES = [
                 subtitle: 'Stability \u2192 Workup \u2192 PALM-COEIN \u2192 Treatment \u2192 Disposition',
                 categoryId: 'ob-gyn',
                 version: '1.0',
-                nodeCount: 21,
+                nodeCount: 24,
                 entryNodeId: 'aub-start',
             },
             {

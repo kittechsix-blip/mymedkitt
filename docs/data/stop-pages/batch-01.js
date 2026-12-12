@@ -326,15 +326,15 @@ export const STOP_PAGES_01 = {
             },
             {
                 heading: '🛑 Do NOT give IV conjugated estrogen without planning a progestin follow-up',
-                body: 'IV estrogen (Premarin 25 mg IV) effectively stops bleeding but causes endometrial proliferation. It must be followed within 24 hours by a progestin (e.g., MPA 10 mg PO daily × 10 days) to prevent rebound hemorrhage. [See estrogen treatment node](#/node/aub-rx-estrogen).',
+                body: 'Avoid empiric estrogen in postmenopausal or undiagnosed bleeding. In eligible premenopausal patients, IV estrogen (Premarin 25 mg IV) effectively stops bleeding but causes endometrial proliferation. It must be followed within 24 hours by a progestin (e.g., MPA 10 mg PO daily × 10 days) to prevent rebound hemorrhage. [See estrogen treatment node](#/node/aub-rx-estrogen).',
             },
             {
                 heading: '🛑 Do NOT use NSAIDs if coagulopathy is suspected',
                 body: 'NSAIDs inhibit platelet aggregation and can significantly worsen bleeding in a patient with von Willebrand disease or thrombocytopenia — the two most common coagulopathic causes of heavy menstrual bleeding. [See coagulopathy node](#/node/aub-coagulopathy).',
             },
             {
-                heading: '🛑 Do NOT skip endometrial biopsy criteria in older or obese patients',
-                body: 'Endometrial biopsy is mandatory for women ≥45 with AUB, and for women <45 with obesity, PCOS, or unopposed estrogen exposure — endometrial cancer is the diagnosis you cannot afford to miss. [See imaging node](#/node/aub-imaging).',
+                heading: '🛑 Do NOT rule out cancer from a thin stripe alone',
+                body: 'Most postmenopausal bleeding warrants TVUS and sampling. Persistent or recurrent bleeding warrants histology even at ≤4 mm. Before menopause, use age and clinical risk regardless of thickness. [Stripe and biopsy guide](#/info/aub-endo-cancer-risk).',
             },
             {
                 heading: '🛑 Do NOT overlook coagulopathy as a cause of heavy menstrual bleeding',
@@ -346,7 +346,7 @@ export const STOP_PAGES_01 = {
             },
             {
                 heading: '🛑 Do NOT delay GYN consult in unstable AUB',
-                body: 'Hemodynamically unstable AUB requires emergent GYN consultation for potential procedural intervention (curettage, embolization). ED medications are temporizing — they buy time, not definitive control. [See unstable AUB node](#/node/aub-unstable).',
+                body: 'Hemodynamically unstable AUB requires emergent GYN consultation for potential procedural intervention (curettage, embolization). ED medications are temporizing — they buy time, not definitive control. [Assess stability and menopausal status](#/node/aub-hemodynamic).',
             },
         ],
         citations: [],
