@@ -86,7 +86,7 @@ export const POTASSIUM_NODES: DecisionNode[] = [
     options: [
       {
         label: 'Severe Hyperkalemia',
-        description: 'K+ \u22656.5 + ECG changes, K+ \u22657.0, or ongoing K+ release',
+        description: 'K+ \u22656.5 regardless of ECG, any hyperkalemic ECG changes, or rapid rise / ongoing K+ release',
         next: 'k-hyper-step1',
       },
       {
