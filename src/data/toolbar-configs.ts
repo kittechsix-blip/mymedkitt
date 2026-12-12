@@ -502,7 +502,7 @@ export const TOOLBAR_CONFIGS: Record<string, ToolbarItem[]> = {
     { id: 'image-credits', label: 'Image Credits', icon: '\u00A9\uFE0F', action: 'overlay', target: 'mri-image-credits' },
   ],
   'stroke': [
-    { id: 'who-gets-what', label: 'Who Gets What', icon: '\uD83C\uDFAF', action: 'calculator', target: 'stroke-reperfusion', pinned: true },
+    { id: 'intervention-calc', label: 'Intervention', icon: '\uD83C\uDFAF', action: 'calculator', target: 'stroke-reperfusion', pinned: true },
     { id: 'eligibility-grid', label: 'Grid', icon: '\uD83D\uDCCB', action: 'overlay', target: 'stroke-eligibility-grid', pinned: true },
     { id: 'nihss', label: 'NIHSS', icon: '\uD83E\uDDE0', action: 'calculator', target: 'nihss' },
     { id: 'syndrome-calc', label: 'Syn Calc', icon: '\uD83E\uDDED', action: 'calculator', target: 'stroke-syndrome-calculator' },

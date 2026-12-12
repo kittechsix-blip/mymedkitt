@@ -5,11 +5,13 @@
 export interface DockCalcLike {
   customRender?: unknown;
   image?: unknown;
+  /** A long result (three paragraphs) that must never pin to the top of a wide screen: questions first and the dock at every width. */
+  dockAlways?: boolean;
   fields: { type: string }[];
 }
 
 export function criteriaFirstEligible(calc: DockCalcLike, opts: { fastStroke: boolean; sticky: boolean }): boolean {
-  if (calc.customRender || opts.fastStroke || opts.sticky || calc.image) return false;
+  if (calc.customRender || opts.fastStroke || (opts.sticky && !calc.dockAlways) || calc.image) return false;
   if (calc.fields.length < 2) return false;
   return calc.fields.every((f) => f.type === 'toggle' || f.type === 'select');
 }

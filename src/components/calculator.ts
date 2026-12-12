@@ -44,6 +44,7 @@ import { NEW_ORLEANS_CALCULATOR, GCS_CALCULATOR } from '../data/head-trauma-calc
 import { mountTbsa, mountFluids, burnSession } from './burn-tools/tools.js';
 import { renderDescription, markFormulaResult } from './formula-fraction.js';
 import { markResultSheet } from './result-sheet.js';
+import { markRxResult } from './rx-result.js';
 import { markRangeBar } from './result-range-bar.js';
 import { router } from '../services/router.js';
 import { getFreshPatientContext, getContextFieldTime, setPatientContext, clearPatientContext, formatEnteredTime } from '../services/patient-context.js';
@@ -78,6 +79,8 @@ interface CalculatorField {
   hideOptionPoints?: boolean;
   /** For number fields: allow negative values (default false) */
   allowNegative?: boolean;
+  /** Select fields: a short bullet list shown under the description (e.g. the contraindications to screen) */
+  bullets?: string[];
 }
 
 interface CalculatorResultRange {
@@ -119,6 +122,8 @@ export interface CalculatorDefinition {
   explainer?: { infoPageId: string; label: string };
   /** Optional figure shown after the description and before the fields. Tap opens the image lightbox. */
   image?: { src: string; alt: string; caption?: string };
+  /** Long result: questions first and the docked result bar at every screen width (never the sticky top bar). */
+  dockAlways?: boolean;
 }
 
 // -------------------------------------------------------------------
@@ -47659,7 +47664,7 @@ export function renderCalculator(container: HTMLElement, calculatorId: string): 
   container.classList.toggle('calculator-container--nihss', isFastStrokeCalculator);
   container.classList.toggle('calculator-container--obsidian', !calc.customRender && !isFastStrokeCalculator);
   container.classList.toggle('calculator-container--scale', scaleModelOf(calc) !== null);
-  const useStickyScoreDisplay = shouldUseStickyScoreDisplay();
+  const useStickyScoreDisplay = shouldUseStickyScoreDisplay() && !calc.dockAlways;
   const criteriaFirst = criteriaFirstEligible(calc, { fastStroke: isFastStrokeCalculator, sticky: useStickyScoreDisplay });
   container.classList.toggle('calculator-container--criteria-first', criteriaFirst);
 
@@ -48135,6 +48140,16 @@ function renderSelectField(
     desc.textContent = field.description;
     labelWrap.appendChild(desc);
   }
+  if (field.bullets?.length) {
+    const ul = document.createElement('ul');
+    ul.className = 'calculator-field-bullets';
+    for (const b of field.bullets) {
+      const li = document.createElement('li');
+      li.textContent = b;
+      ul.appendChild(li);
+    }
+    labelWrap.appendChild(ul);
+  }
 
   row.appendChild(labelWrap);
   container.appendChild(row);
@@ -48284,6 +48299,7 @@ function updateScore(
     descEl.className = 'calculator-result-risk';
     renderBodyText(descEl, result.description);
     markResultSheet(descEl, calc.fields);
+    if (calc.id === 'stroke-reperfusion') markRxResult(descEl);
     descEl.addEventListener('click', (event) => handleInlineLinkClick(event));
     display.appendChild(descEl);
     markFormulaResult(display, result.value);

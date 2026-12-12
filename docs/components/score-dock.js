@@ -2,7 +2,7 @@
 // at the bottom that mirrors the app's own result (figure, class label, risk label) and scrolls to the full result.
 // Presentation only: the order comes from CSS; this module reads the result nodes' text and recomputes nothing.
 export function criteriaFirstEligible(calc, opts) {
-    if (calc.customRender || opts.fastStroke || opts.sticky || calc.image)
+    if (calc.customRender || opts.fastStroke || (opts.sticky && !calc.dockAlways) || calc.image)
         return false;
     if (calc.fields.length < 2)
         return false;

@@ -6,7 +6,8 @@ import { fileURLToPath } from 'node:url';
 import {
   reperfusion, renderReperfusion, STROKE_REPERFUSION_CALCULATOR as calc, STROKE_RX_REFERENCES,
   TIME, DEFICIT, MRS, AGE, NCCT, VESSEL, PC, ADV, ABS, REL, EVT_ACCESS,
-  type ReperfusionInput,
+  NIHSS_BAND, HEAD_CT, CORE, ctCode, inputFromForm, RX_NAMES,
+  type ReperfusionInput, type StrokeFormValues,
 } from '../src/data/stroke-reperfusion.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -27,7 +28,8 @@ test('IVT 0-4.5 h, disabling at NIHSS 2, no absolute contraindication: ELIGIBLE 
   assert.match(r.reason, /NIHSS number does not decide/);
   assert.match(r.reason, /0\.25 mg\/kg \(maximum 25 mg\)/);
   assert.match(r.reason, /185\/110/);
-  assert.match(r.imaging, /Non-contrast CT only/);
+  assert.match(r.imaging, /first images of the CT stroke protocol are enough/);
+  assert.doesNotMatch(r.imaging, /[Nn]on-contrast/);
 });
 test('IVT 0-4.5 h with a relative contraindication: CONSIDER, individualized', () => {
   const r = run({ relCI: REL.present }).ivt;
@@ -260,24 +262,155 @@ test('Antiplatelet hemorrhage: NOT ELIGIBLE', () => {
 
 // ---------------------------------------------------------------- Output and definition
 
-test('Output has three lines, each with status, COR, reason, imaging and source, plus the supports-not-replaces line', () => {
-  const out = calc.computeResult({
-    time: TIME.w0to45, deficit: DEFICIT.disabling, nihss: 8, mrs: MRS.m01, ageGroup: AGE.under80, ncct: NCCT.aspects610,
-    vessel: VESSEL.icaM1, pcAspects: PC.na, advanced: ADV.notDone, absCI: ABS.clear, relCI: REL.none, evtAccess: EVT_ACCESS.yes,
-  });
-  assert.match(out.description, /\*\*IVT: ELIGIBLE\*\* \(COR 1/);
-  assert.match(out.description, /\*\*EVT: ELIGIBLE\*\* \(COR 1/);
-  assert.match(out.description, /\*\*ANTIPLATELET: NOT ELIGIBLE\*\*/);
-  assert.equal((out.description.match(/• Imaging needed:/g) ?? []).length, 3);
-  assert.equal((out.description.match(/• Source:/g) ?? []).length, 3);
+/** The same fully answered baseline, as the form's plain answers. */
+const baseForm: StrokeFormValues = {
+  time: TIME.w0to45, deficit: DEFICIT.disabling, nihssBand: NIHSS_BAND.b6to9, mrs: MRS.m01, ageGroup: AGE.under80,
+  headCt: HEAD_CT.noBleed, core: CORE.small, vessel: VESSEL.icaM1, pcAspects: PC.na, advanced: ADV.notDone,
+  absCI: ABS.clear, relCI: REL.none, evtAccess: EVT_ACCESS.yes,
+};
+const form = (o: StrokeFormValues) => reperfusion(inputFromForm({ ...baseForm, ...o }));
+
+test('Output has three lines: status heading, reason, then small guideline-strength and imaging lines, plus the supports-not-replaces line', () => {
+  const out = calc.computeResult({ ...baseForm } as Record<string, number>);
+  assert.match(out.description, new RegExp(`\\*\\*${RX_NAMES.ivt.replace(/[()]/g, '\\$&')}: ELIGIBLE\\*\\*`));
+  assert.match(out.description, new RegExp(`\\*\\*${RX_NAMES.evt.replace(/[()]/g, '\\$&')}: ELIGIBLE\\*\\*`));
+  assert.match(out.description, new RegExp(`\\*\\*${RX_NAMES.apt.replace(/[()]/g, '\\$&')}: NOT ELIGIBLE\\*\\*`));
+  assert.equal((out.description.match(/^Guideline strength: COR /gm) ?? []).length, 3);
+  assert.equal((out.description.match(/^Imaging needed:/gm) ?? []).length, 3);
+  assert.equal((out.description.match(/Source: Reference 1/g) ?? []).length, 3);
   assert.match(out.description, /SUPPORTS, IT DOES NOT REPLACE, STROKE NEUROLOGY AND NEURO-IR JUDGMENT/);
+  assert.match(out.description, /mRS = modified Rankin Scale/);
+  assert.match(out.label, /^Drug ELIGIBLE \| Thrombectomy ELIGIBLE \| Antiplatelet NOT ELIGIBLE$/);
   assert.equal(out.colorVar, '--color-success');
+});
+
+// ---------------------------------------------------------------- Plain-language form (re-expression of the same inputs)
+
+test('Head CT and core size map to the engine CT code: bleed and established stroke need no core size', () => {
+  assert.equal(ctCode(HEAD_CT.noBleed, CORE.small), NCCT.aspects610);
+  assert.equal(ctCode(HEAD_CT.noBleed, CORE.large), NCCT.aspects35);
+  assert.equal(ctCode(HEAD_CT.noBleed, CORE.veryLarge), NCCT.aspects02);
+  assert.equal(ctCode(HEAD_CT.noBleed, CORE.none), NCCT.none);
+  assert.equal(ctCode(HEAD_CT.none, CORE.small), NCCT.none);
+  assert.equal(ctCode(HEAD_CT.ich, CORE.none), NCCT.ich);
+  assert.equal(ctCode(HEAD_CT.hypodensity, CORE.none), NCCT.hypodensity);
+  assert.equal(ctCode(HEAD_CT.ich, CORE.large), NCCT.ich);
+});
+test('Core size options: small or moderate, large and very large give the same answers as the ASPECTS 6-10, 3-5 and 0-2 rules', () => {
+  // 0-4.5 h: small ELIGIBLE, large CONSIDER, very large neuro review (IVT); EVT ELIGIBLE, ELIGIBLE, CONSIDER 2a
+  assert.equal(form({ core: CORE.small }).ivt.status, 'ELIGIBLE');
+  assert.equal(form({ core: CORE.large }).ivt.status, 'CONSIDER');
+  assert.equal(form({ core: CORE.veryLarge }).ivt.status, 'DISCUSS WITH NEURO-IR');
+  assert.equal(form({ core: CORE.small }).evt.status, 'ELIGIBLE');
+  assert.equal(form({ core: CORE.large }).evt.status, 'ELIGIBLE');
+  assert.match(form({ core: CORE.large }).evt.cor, /COR 1/);
+  assert.equal(form({ core: CORE.veryLarge }).evt.status, 'CONSIDER');
+  assert.match(form({ core: CORE.veryLarge }).evt.cor, /COR 2a/);
+  // 6-24 h: large needs age under 80 and independence; very large has no recommendation
+  assert.equal(form({ time: TIME.w9to24, core: CORE.large }).evt.status, 'ELIGIBLE');
+  assert.equal(form({ time: TIME.w9to24, core: CORE.large, ageGroup: AGE.over80 }).evt.status, 'DISCUSS WITH NEURO-IR');
+  assert.equal(form({ time: TIME.w9to24, core: CORE.veryLarge }).evt.status, 'DISCUSS WITH NEURO-IR');
+});
+test('Core size not reported: every line that needs it is INCOMPLETE, never a verdict', () => {
+  const r = form({ core: CORE.none });
+  assert.equal(r.ivt.status, 'INCOMPLETE');
+  assert.equal(r.evt.status, 'INCOMPLETE');
+  assert.equal(r.apt.status, 'INCOMPLETE');
+  assert.match(r.ivt.reason, /stroke core size/);
+  assert.equal(form({ headCt: HEAD_CT.none }).ivt.status, 'INCOMPLETE');
+});
+test('Bleed on the head CT stops the drug, thrombectomy and antiplatelet whatever core size is chosen', () => {
+  for (const core of [CORE.none, CORE.small, CORE.large, CORE.veryLarge]) {
+    const r = form({ headCt: HEAD_CT.ich, core });
+    assert.equal(r.ivt.status, 'NOT ELIGIBLE');
+    assert.equal(r.evt.status, 'NOT ELIGIBLE');
+    assert.equal(r.apt.status, 'NOT ELIGIBLE');
+  }
+});
+test('Established stroke (clear hypodensity): no drug, thrombectomy goes to neuro-IR, whatever core size is chosen', () => {
+  for (const core of [CORE.none, CORE.small, CORE.veryLarge]) {
+    const r = form({ headCt: HEAD_CT.hypodensity, core });
+    assert.equal(r.ivt.status, 'NOT ELIGIBLE');
+    assert.equal(r.evt.status, 'DISCUSS WITH NEURO-IR');
+  }
+});
+test('Before-the-stroke independence options map to mRS 0-1, 2 and 3 or more, with the same thrombectomy answers as before', () => {
+  const mrsField = calc.fields.find((f) => f.name === 'mrs')!;
+  const labels = mrsField.selectOptions!.map((o) => o.label);
+  assert.equal(mrsField.label, 'Before this stroke, how independent was the patient?');
+  assert.deepEqual(labels, [
+    'Not answered',
+    'Fully independent (no symptoms or no significant disability)',
+    'Slight disability: cannot do everything they used to, but manages own affairs without help',
+    'Needs some help from others (shopping, finances, housework) or more, even if they can still walk',
+  ]);
+  assert.match(mrsField.description!, /modified Rankin Scale/);
+  const by = Object.fromEntries(mrsField.selectOptions!.map((o) => [o.label.slice(0, 5), o.points]));
+  assert.equal(by['Fully'], MRS.m01);
+  assert.equal(by['Sligh'], MRS.m2);
+  assert.equal(by['Needs'], MRS.m3plus);
+  assert.equal(form({ mrs: MRS.m01 }).evt.status, 'ELIGIBLE');
+  assert.match(form({ mrs: MRS.m2 }).evt.cor, /COR 2a/);
+  assert.match(form({ mrs: MRS.m3plus }).evt.cor, /COR 2b/);
+  assert.equal(form({ mrs: MRS.none }).evt.status, 'INCOMPLETE');
+  assert.match(form({ mrs: MRS.none }).evt.reason, /how independent the patient was before this stroke/);
+  assert.doesNotMatch(form({ mrs: MRS.none }).evt.reason, /mRS/);
+});
+test('NIHSS bands keep every threshold the engine uses: 0-3, 4-5, 6-9 and 10 or more', () => {
+  assert.equal(inputFromForm({ nihssBand: NIHSS_BAND.none }).nihss, 0);
+  assert.equal(form({ nihssBand: NIHSS_BAND.none }).evt.status, 'INCOMPLETE');
+  assert.equal(form({ nihssBand: NIHSS_BAND.b0to3 }).evt.status, 'DISCUSS WITH NEURO-IR');
+  assert.equal(form({ nihssBand: NIHSS_BAND.b4to5 }).evt.status, 'DISCUSS WITH NEURO-IR');
+  assert.equal(form({ nihssBand: NIHSS_BAND.b6to9 }).evt.status, 'ELIGIBLE');
+  const b = { vessel: VESSEL.basilar, pcAspects: PC.pc6plus, time: TIME.w9to24 };
+  assert.equal(form({ ...b, nihssBand: NIHSS_BAND.b10plus }).evt.status, 'ELIGIBLE');
+  assert.equal(form({ ...b, nihssBand: NIHSS_BAND.b6to9 }).evt.status, 'CONSIDER');
+  // antiplatelet: 0-3 is DAPT COR 1, 4-5 is INSPIRES COR 2a, above 5 is aspirin
+  const noRx = { vessel: VESSEL.noLvo, absCI: ABS.present };
+  assert.match(form({ ...noRx, nihssBand: NIHSS_BAND.b0to3 }).apt.reason, /DAPT/);
+  assert.match(form({ ...noRx, nihssBand: NIHSS_BAND.b4to5 }).apt.cor, /COR 2a/);
+  assert.match(form({ ...noRx, nihssBand: NIHSS_BAND.b6to9 }).apt.reason, /aspirin within 48 h/);
+});
+test('Form: every question is a select with a plain label, no field is jargon-only, and the independence and core questions are worded as asked', () => {
+  const names = calc.fields.map((f) => f.name);
+  assert.deepEqual(names, ['time', 'deficit', 'nihssBand', 'mrs', 'ageGroup', 'absCI', 'relCI', 'headCt', 'core', 'vessel', 'pcAspects', 'advanced', 'evtAccess']);
+  assert.ok(!names.includes('ncct'), 'the non-contrast CT field is gone');
+  for (const f of calc.fields) {
+    assert.equal(f.type, 'select', f.name);
+    assert.ok(f.label.length > 12, `${f.name} has a plain question`);
+    assert.doesNotMatch(f.label, /^\d+\./, f.name);
+    assert.doesNotMatch(f.label, /mRS|ASPECTS|Non-contrast|LVO/, `${f.name} label avoids bare jargon`);
+  }
+  const core = calc.fields.find((f) => f.name === 'core')!;
+  assert.equal(core.label, 'How big is the stroke core?');
+  assert.deepEqual(core.selectOptions!.map((o) => o.label), [
+    'Not reported yet', 'Small or moderate (ASPECTS 6 to 10)', 'Large (ASPECTS 3 to 5)', 'Very large (ASPECTS 0 to 2)',
+  ]);
+  assert.match(core.description!, /10-point score/);
+  assert.match(core.description!, /SELECT2 core 50 mL or more/);
+  assert.match(core.description!, /ANGEL-ASPECT core 70 to 100 mL/);
+  const head = calc.fields.find((f) => f.name === 'headCt')!;
+  assert.deepEqual(head.selectOptions!.map((o) => o.label), ['Not answered', 'No bleed', 'Bleed (ICH)', 'Established stroke (clear hypodensity, darker than the opposite white matter, explaining the symptoms)']);
+  const abs = calc.fields.find((f) => f.name === 'absCI') as unknown as { bullets: string[] };
+  assert.ok(abs.bullets.length >= 8);
+  const rel = calc.fields.find((f) => f.name === 'relCI') as unknown as { bullets: string[] };
+  assert.ok(rel.bullets.length >= 5);
+  assert.match(calc.fields.find((f) => f.name === 'vessel')!.label, /Where is the clot on the CT angiogram \(CTA\)\?/);
+  assert.match(calc.fields.find((f) => f.name === 'advanced')!.label, /CT perfusion or MRI result/);
+});
+test('Calculator is renamed: title, id kept, long result docks at every width', () => {
+  assert.equal(calc.title, 'Stroke Intervention Calculator');
+  assert.equal(calc.id, 'stroke-reperfusion');
+  assert.equal(calc.dockAlways, true);
+  assert.doesNotMatch(JSON.stringify([calc.title, calc.subtitle, calc.description]), /Who Gets What/);
+  assert.match(calc.subtitle, /who gets TNK/i);
+  assert.match(calc.subtitle, /thrombectomy eligibility/i);
 });
 test('Empty form judges nothing', () => {
   const out = calc.computeResult({});
   assert.equal(out.value, 'Answer the fields');
   assert.doesNotMatch(out.description, /: ELIGIBLE\*\*/);
-  assert.match(out.description, /\*\*IVT: INCOMPLETE\*\*/);
+  assert.match(out.description, /\*\*Clot-busting drug \(TNK or alteplase\): INCOMPLETE\*\*/);
 });
 test('Calculator description and thresholdNote are plain text with the supports-not-replaces wording', () => {
   assert.doesNotMatch(calc.description, /\*\*|•/);
@@ -309,7 +442,7 @@ test('Sweep: no crash, always a status, and no bold inside any bullet line, over
           assert.ok(l.cor && l.reason && l.imaging && l.source);
         }
         for (const line of renderReperfusion(i).description.split('\n')) {
-          if (line.startsWith('•')) assert.doesNotMatch(line, /\*\*/, line);
+          if (line.startsWith('•') || line.startsWith('Guideline strength:') || line.startsWith('Imaging needed:') || line.startsWith('Terms:')) assert.doesNotMatch(line, /\*\*/, line);
         }
         combos++;
       }
@@ -324,10 +457,21 @@ test('Calculator is registered, linked from stroke-start and stroke-timing, and 
   const tree = fs.readFileSync(path.join(ROOT, 'src/data/trees/stroke.ts'), 'utf8');
   assert.equal((tree.match(/#\/calculator\/stroke-reperfusion/g) ?? []).length, 2);
   assert.equal((tree.match(/#\/info\/stroke-eligibility-grid/g) ?? []).length, 2);
+  assert.equal((tree.match(/\[Stroke Intervention Calculator\]\(#\/calculator\/stroke-reperfusion\)/g) ?? []).length, 2);
+  const info = fs.readFileSync(path.join(ROOT, 'src/data/new-content/stroke-eligibility-info.ts'), 'utf8');
+  assert.doesNotMatch(tree + info, /Who Gets What/);
+  assert.match(info, /\[Stroke Intervention Calculator\]\(#\/calculator\/stroke-reperfusion\)/);
 });
-test('Stroke toolbar pins Who Gets What first and the grid second', async () => {
+test('The stroke-reperfusion calculator turns into a criteria-first, docked calculator (it has no number field any more)', async () => {
+  const { criteriaFirstEligible } = await import('../docs/components/score-dock.js');
+  assert.equal(criteriaFirstEligible(calc as never, { fastStroke: false, sticky: false }), true);
+  assert.equal(criteriaFirstEligible(calc as never, { fastStroke: false, sticky: true }), true); // dockAlways: not the sticky top bar on a wide screen
+  assert.equal(criteriaFirstEligible({ ...calc, dockAlways: false } as never, { fastStroke: false, sticky: true }), false);
+});
+test('Stroke toolbar pins the Intervention calculator first and the grid second', async () => {
   const { TOOLBAR_CONFIGS } = await import('../docs/data/toolbar-configs.js');
   const t = TOOLBAR_CONFIGS['stroke'];
+  assert.equal(t[0].label, 'Intervention');
   assert.equal(t[0].target, 'stroke-reperfusion');
   assert.equal(t[0].action, 'calculator');
   assert.equal(t[0].pinned, true);

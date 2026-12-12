@@ -1,4 +1,5 @@
-// myMedKitt: "Who Gets What: IVT, EVT, Antiplatelet" for acute ischemic stroke.
+// myMedKitt: "Stroke Intervention Calculator" (clot-busting drug IVT, thrombectomy EVT, antiplatelet) for acute ischemic stroke.
+// Renamed 2026-12-12 from "Who Gets What: IVT, EVT, Antiplatelet"; the id stays stroke-reperfusion so links stay valid.
 // Pure functions plus a structural calculator definition (no runtime imports, so the Node tests and the
 // calculator registry load the same code). Source of every rule: 2026 AHA/ASA acute ischemic stroke guideline
 // (reference 1). The tool prints what the guideline says for the answers entered and the class of
@@ -45,6 +46,40 @@ export const ADV = { notDone: 0, mismatch: 1, noMismatch: 2, dwiFlair: 3 };
 export const ABS = { none: 0, clear: 1, present: 2 };
 export const REL = { none: 0, present: 1 };
 export const EVT_ACCESS = { yes: 0, no: 1 };
+// Form-level answers (what the clinician taps). They are re-expressed into the engine codes above by inputFromForm():
+// the engine and its rules are unchanged; only the questions are plainer.
+/** Stroke severity (NIHSS) as a band. The engine only ever asks <=3, <=5, <6, >=6 and >=10, so a band keeps every answer. */
+export const NIHSS_BAND = { none: 0, b0to3: 1, b4to5: 2, b6to9: 3, b10plus: 4 };
+/** The NIHSS the engine sees for each band (any value inside the band gives the same answer). */
+const NIHSS_OF_BAND = { 0: 0, 1: 3, 2: 5, 3: 8, 4: 12 };
+/** First images of the CT stroke protocol: bleeding, or an already established stroke. */
+export const HEAD_CT = { none: 0, noBleed: 1, ich: 2, hypodensity: 3 };
+/** Size of the stroke core, as the radiologist's ASPECTS read. */
+export const CORE = { none: 0, small: 1, large: 2, veryLarge: 3 };
+/** Head CT answer plus core size to the engine's single CT code. Bleed and established stroke need no core size. */
+export function ctCode(headCt, core) {
+    const h = n(headCt), c = n(core);
+    if (h === HEAD_CT.ich)
+        return NCCT.ich;
+    if (h === HEAD_CT.hypodensity)
+        return NCCT.hypodensity;
+    if (h !== HEAD_CT.noBleed)
+        return NCCT.none;
+    if (c === CORE.small)
+        return NCCT.aspects610;
+    if (c === CORE.large)
+        return NCCT.aspects35;
+    if (c === CORE.veryLarge)
+        return NCCT.aspects02;
+    return NCCT.none;
+}
+export function inputFromForm(v) {
+    return {
+        time: v.time, deficit: v.deficit, nihss: NIHSS_OF_BAND[n(v.nihssBand)] ?? 0, mrs: v.mrs, ageGroup: v.ageGroup,
+        ncct: ctCode(v.headCt, v.core), vessel: v.vessel, pcAspects: v.pcAspects, advanced: v.advanced,
+        absCI: v.absCI, relCI: v.relCI, evtAccess: v.evtAccess,
+    };
+}
 const n = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : 0);
 const TNK = 'Tenecteplase 0.25 mg/kg (maximum 25 mg) or alteplase 0.9 mg/kg (maximum 90 mg), both COR 1. Do not delay for an exact weight.';
 const incomplete = (what, imaging) => ({
@@ -59,7 +94,7 @@ export function ivtLine(i) {
     const noEvt = n(i.evtAccess) === EVT_ACCESS.no;
     const lvo = vessel === VESSEL.icaM1 || vessel === VESSEL.domM2;
     const relNote = rel ? ' A relative contraindication is present (Table 8): individualize benefit against risk with stroke neurology.' : '';
-    const ncctOnly = 'Non-contrast CT only (bleed, clear hypodensity). Do not wait for CTA, CTP or MRI.';
+    const ncctOnly = 'The first images of the CT stroke protocol are enough (bleed, clear hypodensity). Do not wait for CTA, CTP or MRI.';
     if (ncct === NCCT.ich) {
         return { status: 'NOT ELIGIBLE', cor: 'Table 8 absolute tier', reason: 'Acute intracranial hemorrhage on CT. IV thrombolysis is not given.', imaging: ncctOnly, source: 'Reference 1, Table 8' };
     }
@@ -75,7 +110,7 @@ export function ivtLine(i) {
     if (!deficit)
         missing.push('deficit type');
     if (!ncct)
-        missing.push('CT result');
+        missing.push('head CT: bleeding and stroke core size');
     if (!abs)
         missing.push('screen the Table 8 absolute tier');
     if (missing.length)
@@ -85,7 +120,7 @@ export function ivtLine(i) {
     }
     if (deficit !== DEFICIT.disabling) {
         const early = time === TIME.w0to45;
-        return { status: 'NOT ELIGIBLE', cor: early ? 'COR 3: No Benefit (B-R)' : 'No extended-window recommendation for non-disabling deficits', reason: 'Mild non-disabling deficit. IVT did not beat dual antiplatelet therapy (PRISMS, ARAMIS). Re-check with the disabling definition in the deficit field; if the deficit is disabling, change that answer. Use the antiplatelet line.', imaging: ncctOnly, source: early ? 'Reference 1, Sec 4.6.1 rec 8; references 2, 3' : 'Reference 1, Sec 4.6.1 rec 8 (0-4.5 h), Sec 4.6.3' };
+        return { status: 'NOT ELIGIBLE', cor: early ? 'COR 3: No Benefit (B-R)' : 'No extended-window recommendation for non-disabling deficits', reason: 'Mild non-disabling deficit. IVT did not beat dual antiplatelet therapy (PRISMS, ARAMIS). Re-check the disabling definition under the deficit question; if the deficit is disabling, change that answer. Use the antiplatelet line.', imaging: ncctOnly, source: early ? 'Reference 1, Sec 4.6.1 rec 8; references 2, 3' : 'Reference 1, Sec 4.6.1 rec 8 (0-4.5 h), Sec 4.6.3' };
     }
     if (ncct === NCCT.aspects02) {
         return { status: 'DISCUSS WITH NEURO-IR', cor: 'COR 1 covers mild to moderate early change (A)', reason: 'ASPECTS 0-2 is extensive early ischemic change. The guideline says extensive change should lead to revisiting the onset time. Review the CT with stroke neurology before treating.' + relNote, imaging: ncctOnly, source: 'Reference 1, Sec 4.6.1 rec 7' };
@@ -100,7 +135,7 @@ export function ivtLine(i) {
         }
         return { status: 'ELIGIBLE', cor: 'COR 1 (A)', reason: `Disabling deficit within 4.5 h, no hemorrhage or clear hypodensity, no absolute contraindication. The NIHSS number does not decide this. Before the bolus: BP below 185/110 and a glucose check. ${TNK}${bridge}`, imaging: ncctOnly, source: 'Reference 1, Sec 4.6.1 rec 1-2, 5, 7, Sec 4.6.2 rec 1, Sec 4.3 rec 5; reference 4' };
     }
-    const extImaging = 'Non-contrast CT, then automated CT perfusion or MR DWI-PWI (EXTEND: penumbra to core ratio above 1.2, penumbra minus core above 10 mL, core under 70 mL).';
+    const extImaging = 'Head CT (stroke protocol), then automated CT perfusion or MR DWI-PWI (EXTEND: penumbra to core ratio above 1.2, penumbra minus core above 10 mL, core under 70 mL).';
     if (time === TIME.w45to6 || time === TIME.w6to9) {
         if (adv === ADV.mismatch) {
             return { status: 'CONSIDER', cor: 'COR 2a (B-R)', reason: 'Salvageable penumbra on automated perfusion imaging, 4.5 to 9 h from last known well: IVT may be reasonable (EXTEND). Symptomatic ICH was higher (6.2% vs 0.9%).' + relNote, imaging: extImaging, source: 'Reference 1, Sec 4.6.3 rec 2; reference 5' };
@@ -124,7 +159,7 @@ export function ivtLine(i) {
         return { status: 'CONSIDER', cor: 'COR 2a only if mismatch is shown (B-R)', reason: 'Unknown onset needs an advanced image first: MRI DWI-FLAIR mismatch (within 4.5 h of symptom recognition) or perfusion mismatch (within 9 h of the midpoint of sleep). Get it only if it does not delay care.' + relNote, imaging: wakeImaging, source: 'Reference 1, Sec 4.6.3 rec 1-2, Sec 3.2 rec 6-7' };
     }
     // 9 to 24 h: only the TRACE-III branch (LVO, salvageable tissue, EVT not obtainable in time)
-    const lateImaging = 'Non-contrast CT, CTA for the occlusion, automated perfusion (TRACE-III: ratio above 1.8, mismatch above 15 mL, core under 70 mL).';
+    const lateImaging = 'Head CT (stroke protocol), CTA for the occlusion, automated perfusion (TRACE-III: ratio above 1.8, mismatch above 15 mL, core under 70 mL).';
     if (lvo && adv === ADV.mismatch && noEvt) {
         return { status: 'CONSIDER', cor: 'COR 2b (B-R)', reason: 'LVO with salvageable penumbra, 9 to 24 h, and EVT cannot be done in time (TRACE-III): tenecteplase 0.25 mg/kg (maximum 25 mg) directed by thrombolysis expertise may be beneficial.' + relNote, imaging: lateImaging, source: 'Reference 1, Sec 4.6.3 rec 3; reference 7' };
     }
@@ -143,18 +178,18 @@ export function evtLine(i, ivtStatus) {
     const time = n(i.time), ncct = n(i.ncct), vessel = n(i.vessel), nihss = n(i.nihss), mrs = n(i.mrs), age = n(i.ageGroup), adv = n(i.advanced), pc = n(i.pcAspects);
     const early = time === TIME.w0to45 || time === TIME.w45to6;
     const bridge = ivtStatus === 'ELIGIBLE' ? ' If IVT-eligible too, give IVT and do not delay EVT for it (COR 1).' : '';
-    const imgEarly = 'Non-contrast CT for ASPECTS and CTA head and neck for the vessel. Perfusion is not required in the first 6 h.';
-    const imgLate = 'Non-contrast CT ASPECTS plus CTA is enough for the COR 1 rules. CTP or MRI (DWI-FLAIR, DWI-PWI) is optional, COR 2a, and only if immediately available. FLAIR is not needed to pick EVT. If used: DEFUSE-3 (6-16 h) core under 70 mL, ratio 1.8 or more, mismatch 15 mL or more; DAWN tiers are in the grid (from secondary reviews).';
-    const imgBasilar = 'Non-contrast CT plus CTA for the basilar occlusion; pc-ASPECTS (CT or MRI). CTP or MRI picks up posterior and large cores better than CT.';
+    const imgEarly = 'Head CT (stroke protocol) for ASPECTS and CTA head and neck for the vessel. Perfusion is not required in the first 6 h.';
+    const imgLate = 'Head CT (stroke protocol) ASPECTS plus CTA is enough for the COR 1 rules. CTP or MRI (DWI-FLAIR, DWI-PWI) is optional, COR 2a, and only if immediately available. FLAIR is not needed to pick EVT. If used: DEFUSE-3 (6-16 h) core under 70 mL, ratio 1.8 or more, mismatch 15 mL or more; DAWN tiers are in the grid (from secondary reviews).';
+    const imgBasilar = 'Head CT (stroke protocol) plus CTA for the basilar occlusion; pc-ASPECTS (CT or MRI). CTP or MRI picks up posterior and large cores better than CT.';
     const imgFor = vessel === VESSEL.basilar ? imgBasilar : early ? imgEarly : imgLate;
     if (ncct === NCCT.ich) {
-        return { status: 'NOT ELIGIBLE', cor: 'Not applicable', reason: 'Acute hemorrhage on CT. The EVT recommendations are for ischemic stroke.', imaging: 'Non-contrast CT.', source: 'Reference 1, Sec 4.7' };
+        return { status: 'NOT ELIGIBLE', cor: 'Not applicable', reason: 'Acute hemorrhage on CT. The EVT recommendations are for ischemic stroke.', imaging: 'Head CT (stroke protocol).', source: 'Reference 1, Sec 4.7' };
     }
     const missing = [];
     if (!time)
         missing.push('time from last known well');
     if (!ncct)
-        missing.push('CT result');
+        missing.push('head CT: bleeding and stroke core size');
     if (!vessel)
         missing.push('vessel on CTA (get CTA head and neck now; never delay IVT for it)');
     if (missing.length)
@@ -175,7 +210,7 @@ export function evtLine(i, ivtStatus) {
         return { status: 'DISCUSS WITH NEURO-IR', cor: 'Below the guideline NIHSS threshold, no COR', reason: 'NIHSS under 6 is below the threshold of every EVT recommendation in the guideline. A disabling deficit with an LVO is a call to neuro-IR, not an automatic yes or no.', imaging: imgFor, source: 'Reference 1, Sec 4.7.2 and 4.7.3' };
     }
     if (!mrs)
-        return incomplete('pre-stroke mRS', imgFor);
+        return incomplete('how independent the patient was before this stroke', imgFor);
     if (vessel === VESSEL.basilar) {
         if (!pc)
             return incomplete('pc-ASPECTS for the basilar occlusion', imgBasilar);
@@ -198,7 +233,7 @@ export function evtLine(i, ivtStatus) {
     }
     // ICA or M1
     if (ncct === NCCT.hypodensity) {
-        return { status: 'DISCUSS WITH NEURO-IR', cor: 'Re-score ASPECTS', reason: 'Clear hypodensity: score ASPECTS on the CT and rerun with the ASPECTS answer (3-10, 0-2). Neuro-IR reviews the images.', imaging: imgFor, source: 'Reference 1, Sec 4.7.2' };
+        return { status: 'DISCUSS WITH NEURO-IR', cor: 'Re-score ASPECTS', reason: 'The head CT shows an already established stroke (clear hypodensity). Neuro-IR reviews the images. If it is not clearly established, change the head CT answer to no bleed and pick the stroke core size (the ASPECTS read).', imaging: imgFor, source: 'Reference 1, Sec 4.7.2' };
     }
     if (early) {
         if (ncct === NCCT.aspects610) {
@@ -244,7 +279,7 @@ export function evtLine(i, ivtStatus) {
 // -------------------------------------------------------------------
 export function antiplateletLine(i, ivtStatus, evtStatus) {
     const time = n(i.time), deficit = n(i.deficit), ncct = n(i.ncct), nihssIn = n(i.nihss);
-    const img = 'Non-contrast CT first to exclude hemorrhage. After IVT: repeat CT or MRI at 24 h before any antithrombotic.';
+    const img = 'Head CT (stroke protocol) first to exclude hemorrhage. After IVT: repeat CT or MRI at 24 h before any antithrombotic.';
     if (ncct === NCCT.ich) {
         return { status: 'NOT ELIGIBLE', cor: 'Not applicable', reason: 'Acute hemorrhage on CT: no antiplatelet. This is not an ischemic stroke pathway.', imaging: img, source: 'Reference 1, Sec 4.8' };
     }
@@ -254,7 +289,7 @@ export function antiplateletLine(i, ivtStatus, evtStatus) {
     if (!deficit)
         missing.push('deficit type');
     if (!ncct)
-        missing.push('CT result');
+        missing.push('head CT: bleeding and stroke core size');
     if (missing.length)
         return incomplete(missing.join(', '), img);
     if (ivtStatus === 'ELIGIBLE') {
@@ -284,13 +319,22 @@ export function reperfusion(i) {
 // -------------------------------------------------------------------
 // Rendering text (no bold inside bullet lines)
 // -------------------------------------------------------------------
-const lineBlock = (name, r) => `**${name}: ${r.status}** (${r.cor})\n• Why: ${r.reason}\n• Imaging needed: ${r.imaging}\n• Source: ${r.source}`;
-const FOOTER = '**THIS SUPPORTS, IT DOES NOT REPLACE, STROKE NEUROLOGY AND NEURO-IR JUDGMENT.** It prints what the 2026 AHA/ASA guideline says for the answers entered. Final decisions, consent and dosing are the stroke team\'s. [Open the full grid](#/info/stroke-eligibility-grid) for criteria, contraindications and doses.';
+// One result line = status heading, the reason, then two small lines (guideline strength plus source, imaging).
+// The small lines start with fixed labels so the renderer (rx-result.ts) can set them in smaller type.
+export const RX_NAMES = {
+    ivt: 'Clot-busting drug (TNK or alteplase)',
+    evt: 'Thrombectomy (clot removal)',
+    apt: 'Antiplatelet (aspirin or DAPT)',
+};
+export const RX_META_LABELS = ['Guideline strength:', 'Imaging needed:'];
+const lineBlock = (name, r) => `**${name}: ${r.status}**\n${r.reason}\n${RX_META_LABELS[0]} ${r.cor}. Source: ${r.source}\n${RX_META_LABELS[1]} ${r.imaging}`;
+const TERMS = 'Terms: IVT = the clot-busting drug. EVT = thrombectomy. COR = the guideline\'s class of recommendation (1 recommended, 2a reasonable, 2b may be considered, 3 not recommended). ASPECTS = the radiologist\'s 10-point score of how much brain is already damaged. mRS = modified Rankin Scale, how independent the patient was before the stroke. LVO = large vessel occlusion. CTA = CT angiogram. CTP = CT perfusion.';
+const FOOTER = '**THIS SUPPORTS, IT DOES NOT REPLACE, STROKE NEUROLOGY AND NEURO-IR JUDGMENT.** It prints what the 2026 AHA/ASA guideline says for the answers entered. Final decisions, consent and dosing are the stroke team\'s. [Open the full grid](#/info/stroke-eligibility-grid) for criteria, contraindications and doses.\n' + TERMS;
 export function renderReperfusion(i) {
     const r = reperfusion(i);
     const all = [r.ivt, r.evt, r.apt];
     const done = all.filter((x) => x.status !== 'INCOMPLETE');
-    const description = `${lineBlock('IVT', r.ivt)}\n\n${lineBlock('EVT', r.evt)}\n\n${lineBlock('ANTIPLATELET', r.apt)}\n\n${FOOTER}`;
+    const description = `${lineBlock(RX_NAMES.ivt, r.ivt)}\n\n${lineBlock(RX_NAMES.evt, r.evt)}\n\n${lineBlock(RX_NAMES.apt, r.apt)}\n\n${FOOTER}`;
     const short = (s) => (s === 'INCOMPLETE' ? 'ANSWER' : s);
     if (done.length === 0) {
         return { value: 'Answer the fields', label: 'Nothing is judged from an empty form', colorVar: '--color-warning', description };
@@ -298,20 +342,22 @@ export function renderReperfusion(i) {
     const anyEligible = all.some((x) => x.status === 'ELIGIBLE');
     const anyOpen = all.some((x) => x.status === 'CONSIDER' || x.status === 'DISCUSS WITH NEURO-IR' || x.status === 'INCOMPLETE');
     return {
-        value: `IVT ${short(r.ivt.status)} | EVT ${short(r.evt.status)} | ANTIPLATELET ${short(r.apt.status)}`,
-        label: 'Guideline view; final call with stroke neurology and neuro-IR',
+        value: 'Guideline view',
+        // The label is what the docked bar at the bottom of the phone screen mirrors, so it carries the three answers.
+        label: `Drug ${short(r.ivt.status)} | Thrombectomy ${short(r.evt.status)} | Antiplatelet ${short(r.apt.status)}`, // kept whole: the dock wraps it on a phone
         colorVar: anyEligible ? '--color-success' : anyOpen ? '--color-warning' : '--color-danger',
         description,
     };
 }
-const sel = (name, label, selectOptions, description) => ({ name, label, type: 'select', points: 0, hideOptionPoints: true, selectOptions, ...(description ? { description } : {}) });
+const sel = (name, label, selectOptions, description, bullets) => ({ name, label, type: 'select', points: 0, hideOptionPoints: true, selectOptions, ...(description ? { description } : {}), ...(bullets ? { bullets } : {}) });
 export const STROKE_REPERFUSION_CALCULATOR = {
     id: 'stroke-reperfusion',
-    title: 'Who Gets What: IVT, EVT, Antiplatelet',
-    subtitle: 'Who qualifies for tenecteplase (TNK) or alteplase (tPA) thrombolysis, thrombectomy (EVT) or DAPT: eligibility, criteria, contraindications, minor stroke',
-    description: 'Answer top to bottom. The tool prints three lines (IVT, EVT, antiplatelet), each with a status, the guideline class of recommendation, the reason, the imaging needed and the source. It follows the 2026 AHA/ASA guideline. It supports, and does not replace, stroke neurology and neuro-IR judgment. Nothing is judged until the needed fields are answered.',
+    dockAlways: true,
+    title: 'Stroke Intervention Calculator',
+    subtitle: 'Who gets TNK (tenecteplase) or alteplase (tPA), thrombectomy (EVT) or antiplatelet (DAPT): thrombectomy eligibility, criteria, contraindications, minor stroke',
+    description: 'Answer the questions top to bottom; the result is at the bottom. It prints three lines (clot-busting drug, thrombectomy, antiplatelet), each with a status, the reason, the guideline class of recommendation, the source and the imaging needed. It follows the 2026 AHA/ASA guideline. It supports, and does not replace, stroke neurology and neuro-IR judgment. Nothing is judged until the needed questions are answered.',
     fields: [
-        sel('time', '1. Time from last known well', [
+        sel('time', 'When was the patient last known well?', [
             { label: 'Select', points: TIME.none },
             { label: '0 to 4.5 hours', points: TIME.w0to45 },
             { label: '4.5 to 6 hours', points: TIME.w45to6 },
@@ -319,75 +365,99 @@ export const STROKE_REPERFUSION_CALCULATOR = {
             { label: '9 to 24 hours', points: TIME.w9to24 },
             { label: 'Wake-up or unknown onset (last known well under 24 h)', points: TIME.unknown },
             { label: 'More than 24 hours', points: TIME.over24 },
-        ], 'Count from last known well, not discovery. For EVT the wake-up answer uses the 6 to 24 h rules.'),
-        sel('deficit', '2. Deficit', [
-            { label: 'Select', points: DEFICIT.none },
-            { label: 'Disabling (any NIHSS)', points: DEFICIT.disabling },
-            { label: 'Non-disabling, NIHSS 0 to 3', points: DEFICIT.minor03 },
-            { label: 'Non-disabling, NIHSS 4 to 5', points: DEFICIT.minor45 },
-        ], 'Disabling means that if it persists the patient could not do basic daily activities or return to work (bathing, dressing, walking, toileting, eating). Clearly disabling: complete hemianopia, severe aphasia, severe neglect, any weakness that cannot sustain effort against gravity. A leg too weak to walk is disabling even at NIHSS 2. Often not disabling: isolated mild aphasia, facial droop alone, mild hand weakness, sensory loss alone. (2026 guideline Table 4, PRISMS definition.)'),
-        { name: 'nihss', label: '3. NIHSS', type: 'number', points: 0, valueIsPoints: true, unit: 'points',
-            description: 'Needed for EVT (6 or more; basilar 10 or more) and DAPT. Leave 0 if not scored yet. It does not decide IVT.' },
-        sel('mrs', '4. Pre-stroke mRS', [
-            { label: 'Select', points: MRS.none },
-            { label: '0 to 1', points: MRS.m01 },
-            { label: '2', points: MRS.m2 },
-            { label: '3 or more', points: MRS.m3plus },
-        ]),
-        sel('ageGroup', '5. Age', [
-            { label: 'Select (needed only for large-core EVT)', points: AGE.none },
+        ], 'Count from the last time the patient was seen normal, not from when the symptoms were found. For thrombectomy a wake-up stroke uses the 6 to 24 hour rules.'),
+        sel('deficit', 'Is the stroke deficit disabling?', [
+            { label: 'Not answered', points: DEFICIT.none },
+            { label: 'Yes, disabling (any NIHSS)', points: DEFICIT.disabling },
+            { label: 'No, mild: NIHSS 0 to 3', points: DEFICIT.minor03 },
+            { label: 'No, mild: NIHSS 4 to 5', points: DEFICIT.minor45 },
+        ], 'Disabling = if it lasted, the patient could not walk, dress, bathe, eat or work (even a leg too weak to walk at NIHSS 2). Often not disabling: facial droop, mild speech trouble, mild hand weakness or numbness alone. (2026 guideline Table 4.)'),
+        sel('nihssBand', 'What is the stroke severity score (NIHSS)?', [
+            { label: 'Not scored yet', points: NIHSS_BAND.none },
+            { label: '0 to 3', points: NIHSS_BAND.b0to3 },
+            { label: '4 to 5', points: NIHSS_BAND.b4to5 },
+            { label: '6 to 9', points: NIHSS_BAND.b6to9 },
+            { label: '10 or more', points: NIHSS_BAND.b10plus },
+        ], 'NIHSS is the standard 0 to 42 stroke exam score. Thrombectomy needs 6 or more (basilar clot: 10 or more). It does not decide the clot-busting drug.'),
+        sel('mrs', 'Before this stroke, how independent was the patient?', [
+            { label: 'Not answered', points: MRS.none },
+            { label: 'Fully independent (no symptoms or no significant disability)', points: MRS.m01 },
+            { label: 'Slight disability: cannot do everything they used to, but manages own affairs without help', points: MRS.m2 },
+            { label: 'Needs some help from others (shopping, finances, housework) or more, even if they can still walk', points: MRS.m3plus },
+        ], 'This is the modified Rankin Scale (mRS) before the stroke: independent = 0 to 1, slight disability but no help needed = 2, needs any help from others = 3 or higher. It matters for thrombectomy.'),
+        sel('ageGroup', 'Is the patient 80 or older?', [
+            { label: 'Not answered', points: AGE.none },
             { label: 'Under 80', points: AGE.under80 },
-            { label: '80 or over', points: AGE.over80 },
+            { label: '80 or older', points: AGE.over80 },
+        ], 'Only matters when the stroke core is large or very large.'),
+        sel('absCI', 'Any absolute reason TNK or alteplase is unsafe?', [
+            { label: 'Not checked yet', points: ABS.none },
+            { label: 'Checked: none of these', points: ABS.clear },
+            { label: 'Yes, one or more present', points: ABS.present },
+        ], 'Any one of these means do not give it (2026 guideline Table 8, wording flagged for re-check). The head CT bleed question below covers bleeding.', [
+            'Moderate or severe head injury in the last 14 days',
+            'Brain or spine surgery in the last 14 days',
+            'Spinal cord injury in the last 3 months',
+            'Tumor inside the brain tissue',
+            'Infective endocarditis',
+            'Platelets under 100,000, INR above 1.7, aPTT above 40 s or PT above 15 s',
+            'Aortic arch dissection',
+            'Amyloid antibody therapy (ARIA risk)',
         ]),
-        sel('ncct', '6. Non-contrast CT', [
-            { label: 'Select', points: NCCT.none },
-            { label: 'No bleed, ASPECTS 6 to 10', points: NCCT.aspects610 },
-            { label: 'No bleed, ASPECTS 3 to 5', points: NCCT.aspects35 },
-            { label: 'No bleed, ASPECTS 0 to 2', points: NCCT.aspects02 },
-            { label: 'Acute intracranial hemorrhage', points: NCCT.ich },
-            { label: 'Clear hypodensity explaining the symptoms', points: NCCT.hypodensity },
-        ]),
-        sel('vessel', '7. Vessel on CTA', [
-            { label: 'CTA not done or not read yet', points: VESSEL.none },
-            { label: 'No large vessel occlusion', points: VESSEL.noLvo },
-            { label: 'ICA or M1', points: VESSEL.icaM1 },
-            { label: 'Dominant proximal M2', points: VESSEL.domM2 },
-            { label: 'Non-dominant or co-dominant M2, or distal MCA, ACA, PCA', points: VESSEL.distal },
-            { label: 'Basilar', points: VESSEL.basilar },
-        ]),
-        sel('pcAspects', '8. Basilar only: pc-ASPECTS', [
-            { label: 'Not basilar', points: PC.na },
-            { label: 'pc-ASPECTS 6 to 10', points: PC.pc6plus },
-            { label: 'pc-ASPECTS under 6', points: PC.pcUnder6 },
-        ]),
-        sel('advanced', '9. Advanced imaging (optional)', [
-            { label: 'Not done', points: ADV.notDone },
-            { label: 'CTP or MRI perfusion shows mismatch (EXTEND, TRACE-III or DEFUSE-3 style)', points: ADV.mismatch },
-            { label: 'Perfusion shows no mismatch', points: ADV.noMismatch },
-            { label: 'MRI DWI-FLAIR mismatch (wake-up or unknown onset)', points: ADV.dwiFlair },
-        ], 'Needed for IVT after 4.5 h. Optional for EVT. Never delay care for it.'),
-        sel('absCI', '10. IVT absolute contraindication (2026 Table 8)', [
-            { label: 'Not screened yet', points: ABS.none },
-            { label: 'Screened: none present', points: ABS.clear },
-            { label: 'One or more present', points: ABS.present },
-        ], 'Absolute tier: hemorrhage or clear hypodensity on CT, moderate to severe TBI within 14 days, intracranial or spinal surgery within 14 days, spinal cord injury within 3 months, intra-axial tumor, infective endocarditis, platelets under 100,000 or INR above 1.7 or aPTT above 40 s or PT above 15 s, aortic arch dissection, amyloid antibody therapy (ARIA). Full list in the grid.'),
-        sel('relCI', '11. IVT relative contraindication present', [
+        sel('relCI', 'Any relative reason for caution?', [
             { label: 'No', points: REL.none },
-            { label: 'Yes (individualize)', points: REL.present },
-        ], 'For example DOAC within 48 h, stroke within 3 months, prior ICH, major surgery within 10 days, GI or GU bleed within 21 days, pregnancy, active malignancy. Full list in the grid.'),
-        sel('evtAccess', '12. EVT available on site or by transfer in time', [
+            { label: 'Yes: weigh benefit against risk', points: REL.present },
+        ], 'These are cautions, not an automatic stop: weigh them with stroke neurology (2026 guideline Table 8). Full list in the eligibility grid.', [
+            'Blood thinner (DOAC) within 48 hours',
+            'Stroke in the last 3 months or a prior brain bleed',
+            'Major surgery in the last 10 days',
+            'Stomach, bowel or urinary bleeding in the last 21 days',
+            'Pregnancy or active cancer',
+        ]),
+        sel('headCt', 'Bleeding on the head CT (first images of the stroke protocol)?', [
+            { label: 'Not answered', points: HEAD_CT.none },
+            { label: 'No bleed', points: HEAD_CT.noBleed },
+            { label: 'Bleed (ICH)', points: HEAD_CT.ich },
+            { label: 'Established stroke (clear hypodensity, darker than the opposite white matter, explaining the symptoms)', points: HEAD_CT.hypodensity },
+        ], 'Look at the first images of the CT stroke protocol; no separate head CT is needed. ICH = intracranial hemorrhage. Hypodensity = a dark area on CT where the brain is already dead.'),
+        sel('core', 'How big is the stroke core?', [
+            { label: 'Not reported yet', points: CORE.none },
+            { label: 'Small or moderate (ASPECTS 6 to 10)', points: CORE.small },
+            { label: 'Large (ASPECTS 3 to 5)', points: CORE.large },
+            { label: 'Very large (ASPECTS 0 to 2)', points: CORE.veryLarge },
+        ], 'The core is brain already damaged. ASPECTS is the radiologist\'s 10-point score of it (10 = none, lower = bigger stroke). If only a CT perfusion core volume is reported, ask for the ASPECTS: the guideline is written for ASPECTS, and large-core trials also enrolled by volume (SELECT2 core 50 mL or more, ANGEL-ASPECT core 70 to 100 mL).'),
+        sel('vessel', 'Where is the clot on the CT angiogram (CTA)?', [
+            { label: 'CTA not done or not read yet', points: VESSEL.none },
+            { label: 'No large-artery clot (no LVO)', points: VESSEL.noLvo },
+            { label: 'ICA or M1 (carotid, or first MCA segment)', points: VESSEL.icaM1 },
+            { label: 'Dominant M2 (a main MCA branch)', points: VESSEL.domM2 },
+            { label: 'Smaller branch (other M2, distal MCA, ACA, PCA)', points: VESSEL.distal },
+            { label: 'Basilar (back of the brain)', points: VESSEL.basilar },
+        ], 'LVO = large vessel occlusion, a blocked big brain artery. ICA = internal carotid artery; M1 and M2 = the first and second segments of the middle cerebral artery (MCA); ACA and PCA = anterior and posterior cerebral arteries. The CTA is the CT scan of the blood vessels. Never delay the clot-busting drug to wait for it.'),
+        sel('pcAspects', 'Basilar clot only: how much of the back of the brain is already damaged?', [
+            { label: 'Not a basilar clot (skip)', points: PC.na },
+            { label: 'Little damage (pc-ASPECTS 6 to 10)', points: PC.pc6plus },
+            { label: 'More damage (pc-ASPECTS under 6)', points: PC.pcUnder6 },
+        ], 'pc-ASPECTS is the radiologist\'s 10-point score of the back of the brain on CT or MRI: 10 = none damaged, lower = more damaged.'),
+        sel('advanced', 'CT perfusion or MRI result (if done)?', [
+            { label: 'Not done', points: ADV.notDone },
+            { label: 'Enough salvageable brain (perfusion mismatch)', points: ADV.mismatch },
+            { label: 'No mismatch (little salvageable brain)', points: ADV.noMismatch },
+            { label: 'MRI DWI-FLAIR mismatch (wake-up or unknown onset only)', points: ADV.dwiFlair },
+        ], 'Mismatch = brain starved of blood but not yet dead, so it can still be saved. Needed for the drug after 4.5 hours; optional for thrombectomy. DWI-FLAIR mismatch = MRI sign a wake-up stroke is still early. Never delay care for it.'),
+        sel('evtAccess', 'Can thrombectomy be done here, or by transfer in time?', [
             { label: 'Yes', points: EVT_ACCESS.yes },
             { label: 'No', points: EVT_ACCESS.no },
-        ], 'Matters only for tenecteplase at 9 to 24 h (TRACE-III).'),
+        ], 'Changes the answer only for TNK at 9 to 24 hours (TRACE-III).'),
     ],
     results: [],
-    thresholdNote: 'Source: 2026 AHA/ASA acute ischemic stroke guideline (reference 1). Status words: ELIGIBLE means the guideline recommends it (COR 1) for these answers; CONSIDER means it is reasonable or may be considered (COR 2a, 2b) or needs a pending image or relative-contraindication review; NOT ELIGIBLE means the guideline recommends against it or an absolute contraindication applies; DISCUSS WITH NEURO-IR means the case falls outside the guideline or needs specialist judgment. DAWN age, NIHSS and core tiers come from secondary reviews, not the NEJM paper. The 2026 Table 8 contraindication wording was read from an image and is flagged for re-check against the published table. Supports, and does not replace, stroke neurology and neuro-IR judgment.',
+    thresholdNote: 'Source: 2026 AHA/ASA acute ischemic stroke guideline (reference 1). Status words: ELIGIBLE means the guideline recommends it (COR 1) for these answers; CONSIDER means it is reasonable or may be considered (COR 2a, 2b) or needs a pending image or relative-contraindication review; NOT ELIGIBLE means the guideline recommends against it or an absolute contraindication applies; DISCUSS WITH NEURO-IR means the case falls outside the guideline or needs specialist judgment. DAWN age, NIHSS and core tiers come from secondary reviews, not the NEJM paper. Stroke core size is entered as the ASPECTS read because the guideline recommendations are written for ASPECTS; no CT perfusion volume is converted to an ASPECTS band. The 2026 Table 8 contraindication wording was read from an image and is flagged for re-check against the published table. Supports, and does not replace, stroke neurology and neuro-IR judgment.',
     citations: STROKE_RX_REFERENCES.map((r) => r.text),
     computeResult(values) {
-        return renderReperfusion({
-            time: values.time, deficit: values.deficit, nihss: values.nihss, mrs: values.mrs, ageGroup: values.ageGroup,
-            ncct: values.ncct, vessel: values.vessel, pcAspects: values.pcAspects, advanced: values.advanced,
+        return renderReperfusion(inputFromForm({
+            time: values.time, deficit: values.deficit, nihssBand: values.nihssBand, mrs: values.mrs, ageGroup: values.ageGroup,
+            headCt: values.headCt, core: values.core, vessel: values.vessel, pcAspects: values.pcAspects, advanced: values.advanced,
             absCI: values.absCI, relCI: values.relCI, evtAccess: values.evtAccess,
-        });
+        }));
     },
 };

@@ -41,6 +41,7 @@ import { NEW_ORLEANS_CALCULATOR, GCS_CALCULATOR } from '../data/head-trauma-calc
 import { mountTbsa, mountFluids, burnSession } from './burn-tools/tools.js';
 import { renderDescription, markFormulaResult } from './formula-fraction.js';
 import { markResultSheet } from './result-sheet.js';
+import { markRxResult } from './rx-result.js';
 import { markRangeBar } from './result-range-bar.js';
 import { router } from '../services/router.js';
 import { getFreshPatientContext, getContextFieldTime, setPatientContext, clearPatientContext, formatEnteredTime } from '../services/patient-context.js';
@@ -45993,7 +45994,7 @@ export function renderCalculator(container, calculatorId) {
     container.classList.toggle('calculator-container--nihss', isFastStrokeCalculator);
     container.classList.toggle('calculator-container--obsidian', !calc.customRender && !isFastStrokeCalculator);
     container.classList.toggle('calculator-container--scale', scaleModelOf(calc) !== null);
-    const useStickyScoreDisplay = shouldUseStickyScoreDisplay();
+    const useStickyScoreDisplay = shouldUseStickyScoreDisplay() && !calc.dockAlways;
     const criteriaFirst = criteriaFirstEligible(calc, { fastStroke: isFastStrokeCalculator, sticky: useStickyScoreDisplay });
     container.classList.toggle('calculator-container--criteria-first', criteriaFirst);
     // Add custom scroll indicator for TBSA calculators (iOS hides native scrollbar)
@@ -46396,6 +46397,16 @@ function renderSelectField(container, field, values, onChange) {
         desc.textContent = field.description;
         labelWrap.appendChild(desc);
     }
+    if (field.bullets?.length) {
+        const ul = document.createElement('ul');
+        ul.className = 'calculator-field-bullets';
+        for (const b of field.bullets) {
+            const li = document.createElement('li');
+            li.textContent = b;
+            ul.appendChild(li);
+        }
+        labelWrap.appendChild(ul);
+    }
     row.appendChild(labelWrap);
     container.appendChild(row);
     const selectRow = document.createElement('div');
@@ -46521,6 +46532,8 @@ function updateScore(calc, values, display) {
         descEl.className = 'calculator-result-risk';
         renderBodyText(descEl, result.description);
         markResultSheet(descEl, calc.fields);
+        if (calc.id === 'stroke-reperfusion')
+            markRxResult(descEl);
         descEl.addEventListener('click', (event) => handleInlineLinkClick(event));
         display.appendChild(descEl);
         markFormulaResult(display, result.value);

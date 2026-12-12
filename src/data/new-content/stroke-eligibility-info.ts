@@ -1,4 +1,4 @@
-// MedKitt: Stroke eligibility grid. Companion to the stroke-reperfusion calculator ("Who Gets What").
+// MedKitt: Stroke eligibility grid. Companion to the stroke-reperfusion calculator ("Stroke Intervention Calculator").
 // Every row cites the 2026 AHA/ASA acute ischemic stroke guideline (reference 1) or a named trial.
 // Reference numbers match STROKE_RX_REFERENCES in ../stroke-reperfusion.ts.
 import type { InfoPage } from '../info-pages.js';
@@ -7,12 +7,12 @@ import { STROKE_RX_REFERENCES } from '../stroke-reperfusion.js';
 export const STROKE_ELIGIBILITY_INFO_PAGES: Record<string, InfoPage> = {
   'stroke-eligibility-grid': {
     id: 'stroke-eligibility-grid',
-    title: 'Who Gets What: Eligibility Grid',
+    title: 'Stroke Intervention Eligibility Grid',
     subtitle: 'Who qualifies for tenecteplase (TNK) or alteplase (tPA), thrombectomy (EVT) criteria, DAPT for minor stroke, and tPA contraindications, by time window',
     sections: [
       {
         heading: 'How to use this',
-        body: '• The tool [Who Gets What: IVT, EVT, Antiplatelet](#/calculator/stroke-reperfusion) answers for one patient. This page is the whole grid at a glance.\n• It follows the 2026 AHA/ASA guideline. It supports, and does not replace, stroke neurology and neuro-IR judgment. [1]\n• COR 1 = recommended, 2a = reasonable, 2b = may be considered, 3 = not recommended (No Benefit or Harm). Level of evidence in brackets where the guideline gives it.\n• Never delay IVT for CTA, CTP or MRI. Never delay EVT to watch the response to IVT. [1]',
+        body: '• The [Stroke Intervention Calculator](#/calculator/stroke-reperfusion) answers for one patient, in plain questions. This page is the whole grid at a glance.\n• It follows the 2026 AHA/ASA guideline. It supports, and does not replace, stroke neurology and neuro-IR judgment. [1]\n• COR 1 = recommended, 2a = reasonable, 2b = may be considered, 3 = not recommended (No Benefit or Harm). Level of evidence in brackets where the guideline gives it.\n• Never delay IVT for CTA, CTP or MRI. Never delay EVT to watch the response to IVT. [1]',
       },
       {
         heading: 'Your questions, answered',
