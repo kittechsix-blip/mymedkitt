@@ -580,6 +580,15 @@ export function showInfoModal(pageId, anchorId) {
         textEl.textContent = cite.text;
         item.appendChild(numEl);
         item.appendChild(textEl);
+        if (cite.url?.startsWith('https://')) {
+            const linkEl = document.createElement('a');
+            linkEl.className = 'body-inline-link';
+            linkEl.textContent = ' PubMed';
+            linkEl.href = cite.url;
+            linkEl.target = '_blank';
+            linkEl.rel = 'noopener noreferrer';
+            item.appendChild(linkEl);
+        }
         citList.appendChild(item);
     }
     citSection.appendChild(citList);

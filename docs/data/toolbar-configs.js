@@ -477,11 +477,13 @@ export const TOOLBAR_CONFIGS = {
         { id: 'mri-screen', label: 'MRI Screen', icon: '\uD83E\uDDA8', action: 'overlay', target: 'stroke-mri-screen' },
         { id: 'windows', label: 'Windows', icon: '\u23F1\uFE0F', action: 'jump', target: 'stroke-timing' },
         { id: 'mismatch', label: 'Mismatch', icon: '\uD83E\uDDEC', action: 'jump', target: 'stroke-evt-window' },
+        { id: 'hob', label: 'HOB', icon: '\uD83D\uDECF\uFE0F', action: 'overlay', target: 'stroke-hob' },
     ],
     'ich': [
         { id: 'reversal', label: 'Reversal', icon: '\uD83E\uDE78', action: 'jump', target: 'ich-anticoag' },
         { id: 'cerebellar', label: 'Cerebellar', icon: '\uD83D\uDEA8', action: 'jump', target: 'ich-cerebellar-surg' },
         { id: 'bp', label: 'BP Mgmt', icon: '\uD83E\uDE7A', action: 'jump', target: 'ich-bp' },
+        { id: 'hob', label: 'HOB', icon: '\uD83D\uDECF\uFE0F', action: 'overlay', target: 'ich-hob' },
     ],
     'status-epilepticus': [
         { id: 'bao-check', label: 'BAO?', icon: '\uD83D\uDC41\uFE0F', action: 'jump', target: 'se-bao-check' },
