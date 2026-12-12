@@ -56,7 +56,7 @@ export const ACUTE_JAUNDICE_HUB_NODES: DecisionNode[] = [
       },
       {
         label: 'Encephalopathy + INR ≥1.5 + no known cirrhosis',
-        description: 'Acute liver failure — Kings College criteria, NAC, transplant center NOW',
+        description: 'Acute liver failure — King\'s College criteria, NAC, transplant center NOW',
         next: 'aj-exc-alf',
         urgency: 'critical',
       },
