@@ -1,0 +1,35 @@
+{
+  "apoplexy-mri-ct.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Hypophyseninfarkt_mit_Einblutung_44W_-_MR_CT_-_001_-_Annotation.jpg",
+    "license_tag": "CC-BY-SA-4.0",
+    "license_evidence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "author": "Hellerhoff",
+    "description": "Pituitary infarction with hemorrhage and a cystic structure with a fluid level. Top: T2 axial, T1 post-contrast axial and sagittal. Bottom: T1 sagittal, FLAIR sagittal, native CT sagittal reformat (linear motion artifact at the pituitary level).",
+    "notes": "Annotated twin (sequence labels T2, T1KM, T1, FLAIR, CT). License box on the Commons file page read 2026-12-12 (CC BY-SA 4.0, Own work, Hellerhoff, 22 Sep 2022). Viewed before use. Resized from 1920 to 1600 px wide and recompressed. Share-alike applies to this image only. The unannotated twin was not used.",
+    "retrieval_timestamp": "2026-12-12T09:00:00Z",
+    "andy_approval_commit": "Andy requested the Pituitary Emergencies consult 2026-12-12 and asked for illustrations where the license permits with credit; image rule 2026-11-15-mymedkitt-image-license-rule",
+    "sha256": "f78643585967b3abe47ed37cf62da26059e925a018f131e0f52f90a9cafe18b5"
+  },
+  "pituitary-chiasm-sagittal.png": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Gray1180.png",
+    "license_tag": "PD-1923",
+    "license_evidence_url": "https://commons.wikimedia.org/wiki/File:Gray1180.png",
+    "author": "Henry Vandyke Carter (Gray's Anatomy, 1918, plate 1180)",
+    "description": "Sagittal view of the pituitary: anterior lobe, posterior lobe, infundibulum, optic chiasm, optic recess, lamina terminalis, circular sinus, basilar artery",
+    "notes": "Commons file page license box read 2026-12-12: public domain (published before 1931 in the US; author died 1897). Viewed before use: labels legible, chiasm lies above the anterior lobe. Not edited, 672 x 375 px.",
+    "retrieval_timestamp": "2026-12-12T09:00:00Z",
+    "andy_approval_commit": "Andy requested the Pituitary Emergencies consult 2026-12-12 and asked for illustrations where the license permits with credit; image rule 2026-11-15-mymedkitt-image-license-rule",
+    "sha256": "1aace2154705b9f22e13a0e635d8f05e407c9f09cfd0c7eb9ec03eb96eb5251e"
+  },
+  "bitemporal-hemianopia.svg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Bitemporal-heteronymous-hemianopia.svg",
+    "license_tag": "CC0",
+    "license_evidence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Mudsk",
+    "description": "Bitemporal heteronymous hemianopia: each eye loses its temporal half field (left eye left half black, right eye right half black)",
+    "notes": "Commons file page license box read 2026-12-12 (CC0 1.0 Universal, Own work, 15 Feb 2023). Original SVG downloaded from upload.wikimedia.org, not edited; rendered and viewed before use. Qualitative diagram, no numbers.",
+    "retrieval_timestamp": "2026-12-12T09:00:00Z",
+    "andy_approval_commit": "Andy requested the Pituitary Emergencies consult 2026-12-12 and asked for illustrations where the license permits with credit; image rule 2026-11-15-mymedkitt-image-license-rule",
+    "sha256": "321b3aba8a77f01d466baca144238d04db5c0033624449e1c9b980669d40ba6d"
+  }
+}

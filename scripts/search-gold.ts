@@ -28,6 +28,16 @@ export const GOLD: GoldQuestion[] = [
   { q: 'rv failure pressor', expect: ['tree:pulmonary-hypertension', 'node:pulmonary-hypertension/ph-pressure', 'info:ph-rv-triad'] },
   { q: 'treprostinil half life', expect: ['info:ph-home-meds', 'node:pulmonary-hypertension/ph-pump-id', 'tree:pulmonary-hypertension'] },
   { q: 'pulmonary hypertension do not', expect: ['info:ph-do-no-harm', 'node:pulmonary-hypertension/ph-dnh', 'tree:pulmonary-hypertension'] },
+  // Pituitary emergencies
+  { q: 'pituitary apoplexy hydrocortisone', expect: ['tree:pituitary-emergencies', 'node:pituitary-emergencies/pit-ap-steroids', 'info:pit-steroid-card', 'calc:pit-apoplexy-check'] },
+  { q: 'hyponatremia after pituitary surgery', expect: ['tree:pituitary-emergencies', 'node:pituitary-emergencies/pit-po-hypona', 'info:pit-postop-timeline'] },
+  { q: 'levothyroxine before steroids central hypothyroidism', expect: ['tree:pituitary-emergencies', 'node:pituitary-emergencies/pit-hc-thyroid', 'info:pit-stop'] },
+  { q: 'known diabetes insipidus desmopressin omitted', expect: ['tree:pituitary-emergencies', 'node:pituitary-emergencies/pit-avp-known', 'info:pit-avpd-safety'] },
+  // Penile emergencies
+  { q: 'paraphimosis reduction', expect: ['tree:penile-emergencies', 'node:penile-emergencies/pen-para-compress', 'info:pen-paraphimosis-ladder'] },
+  { q: 'penile fracture', expect: ['tree:penile-emergencies', 'node:penile-emergencies/pen-fx-entry', 'node:penile-emergencies/pen-fx-repair', 'info:pen-fracture-check'] },
+  { q: 'ring stuck on penis', expect: ['tree:penile-emergencies', 'node:penile-emergencies/pen-strang-ladder', 'info:pen-ring-removal'] },
+  { q: 'max lidocaine penile block', expect: ['tree:penile-emergencies', 'info:pen-block', 'calc:pen-la-max'] },
   // Peds: pyloric stenosis
   { q: 'projectile vomiting infant', expect: ['tree:pyloric-stenosis', 'node:pyloric-stenosis/ps-presentation'] },
   { q: 'pyloric stenosis electrolytes', expect: ['tree:pyloric-stenosis', 'node:pyloric-stenosis/ps-labs'] },

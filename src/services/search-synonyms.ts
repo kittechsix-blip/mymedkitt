@@ -5,6 +5,8 @@
 
 /** Alternative names that should resolve directly in the Home title lookup. */
 export const CONSULT_TITLE_ALIASES: Record<string, string[]> = {
+  'pituitary-emergencies': ['pituitary emergencies', 'pituitary', 'pituitary gland', 'pituitary apoplexy', 'hypopituitarism', 'panhypopituitarism', 'hypophysitis', 'AVP deficiency', 'central diabetes insipidus', 'Sheehan syndrome', 'after pituitary surgery', 'delayed hyponatremia after pituitary surgery', 'checkpoint inhibitor hypophysitis'],
+  'penile-emergencies': ['penile emergencies', 'penis emergencies', 'paraphimosis', 'penile fracture', 'broken penis', 'penile strangulation', 'ring stuck on penis', 'hair tourniquet penis', 'balanitis', 'balanoposthitis', 'phimosis', 'penile amputation', 'Mondor disease', 'penile prosthesis infection', 'bleeding after circumcision', 'acute prostatitis'],
   'pyloric-stenosis': ['pyloric stenosis', 'IHPS', 'HPS', 'infantile hypertrophic pyloric stenosis', 'hypertrophic pyloric stenosis', 'projectile vomiting infant', 'projectile vomiting in an infant', 'olive sign', 'hypochloremic alkalosis infant', 'pyloromyotomy', 'pyloric olive'],
   'valproate-toxicity': ['valproate', 'valproic acid', 'vpa', 'depakote', 'divalproex', 'depakene', 'depacon', 'valproate overdose', 'depakote overdose', 'depakote toxicity', 'valproate antidote', 'valproate hyperammonemia', 'vhe'],
   'pulmonary-hypertension': ['pulmonary hypertension', 'PH', 'PAH', 'pulmonary arterial hypertension', 'decompensated pulmonary hypertension', 'PAH crisis', 'pulmonary hypertensive crisis', 'RV failure pulmonary hypertension', 'epoprostenol', 'Flolan', 'Veletri', 'treprostinil', 'Remodulin', 'prostacyclin pump', 'home prostacyclin', 'PH pump'],
@@ -26,6 +28,8 @@ export const CONSULT_TITLE_ALIASES: Record<string, string[]> = {
 
 /** Clinical synonyms for common queries */
 export const CLINICAL_SYNONYMS: Record<string, string[]> = {
+  'pituitary-emergencies': [...CONSULT_TITLE_ALIASES['pituitary-emergencies'], 'steroids before levothyroxine', 'pituitary panel', 'desmopressin never omit', 'transsphenoidal', 'prolactinoma cabergoline CSF leak', 'incidental pituitary mass', 'apoplexy steroid dose'],
+  'penile-emergencies': [...CONSULT_TITLE_ALIASES['penile-emergencies'], 'penile block', 'dorsal slit', 'lidocaine max dose penis', 'foreskin stuck', 'ring removal penis', 'amputated penis', 'urethral foreign body'],
   'pyloric-stenosis': [...CONSULT_TITLE_ALIASES['pyloric-stenosis'], 'pyloric stenosis electrolytes', 'pyloric ultrasound criteria', 'pyloric stenosis fluids', 'pyloric stenosis fluid bolus', 'pyloric stenosis pre-op bicarbonate', 'pyloric stenosis macrolide', 'azithromycin pyloric stenosis', 'bilious vomiting infant', 'infant vomiting after feeds hungry', 'infant projectile vomiting 4 weeks'],
   'valproate-toxicity': [...CONSULT_TITLE_ALIASES['valproate-toxicity'], 'depakote toxicity', 'valproate overdose antidote', 'depakote overdose', 'valproate hyperammonemia', 'L-carnitine valproate', 'levocarnitine'],
   'pulmonary-hypertension': [...CONSULT_TITLE_ALIASES['pulmonary-hypertension'], 'epoprostenol pump stopped', 'flolan line broken', 'pulmonary hypertension intubation', 'rv failure pressor', 'treprostinil half life', 'pulmonary hypertension do not', 'prostacyclin pump interrupted', 'pump alarm pulmonary hypertension', 'PAH pump failure', 'never stop epoprostenol', 'sildenafil nitrates contraindicated', 'intubating pulmonary hypertension'],

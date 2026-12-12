@@ -2098,6 +2098,7 @@ export const DEFAULT_CATEGORIES = [
                 nodeCount: 34,
                 entryNodeId: 'ab-start',
             },
+            { id: 'pituitary-emergencies', title: 'Pituitary Emergencies', subtitle: 'Apoplexy · Hypopituitary crisis · Hypophysitis · AVP deficiency · Post-op', categoryId: 'nephro-rheum-endo', version: '1.0', nodeCount: 36, entryNodeId: 'pit-start' },
             {
                 id: 'adrenal-insufficiency',
                 title: 'Adrenal Insufficiency',
@@ -4691,6 +4692,7 @@ export const DEFAULT_CATEGORIES = [
         name: 'Urology',
         icon: 'urology.png',
         decisionTrees: [
+            { id: 'penile-emergencies', title: 'Penile Emergencies', subtitle: 'Paraphimosis · Fracture · Strangulation · Balanitis · Prostatitis', categoryId: 'urology', version: '1.0', nodeCount: 44, entryNodeId: 'pen-start' },
             { id: 'renal-colic', title: 'Renal Colic', subtitle: 'Kidney stones · NSAID-first pain relief · Infected obstruction · Passage and follow-up', categoryId: 'urology', version: '1.0', nodeCount: 32, entryNodeId: 'renal-colic-start' },
             {
                 id: 'painless-scrotal-swelling-hub',

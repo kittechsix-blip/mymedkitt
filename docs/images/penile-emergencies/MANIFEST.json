@@ -1,0 +1,67 @@
+{
+  "Paraphimosis.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Paraphimosis.jpg",
+    "license_tag": "CC-BY-3.0",
+    "license_evidence_url": "https://creativecommons.org/licenses/by/3.0/",
+    "author": "Drvgaikwad",
+    "description": "Paraphimosis of four days duration in a 45-year-old diabetic patient; blue arrow marks the constricting ring",
+    "notes": "Commons API extmetadata LicenseShortName CC BY 3.0, Artist Drvgaikwad, Credit Own work (checked 2026-12-12). Original 1533x1402, re-encoded with sips -Z 1600 (not enlarged). Viewed before use.",
+    "retrieval_timestamp": "2026-12-12T14:00:00Z",
+    "andy_approval_commit": "Andy requested the Penile Emergencies consult 2026-12-12 and asked for illustrations where the license permits with credit; image rule 2026-11-15-mymedkitt-image-license-rule",
+    "sha256": "a61abd5f37f496e1ae93dad5f79375443ce7ffc33bde596b79ebf259e64b4a83"
+  },
+  "PhimosisGrades.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:PhimosisGrades.jpg",
+    "license_tag": "CC-BY-4.0",
+    "license_evidence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "author": "Michael George, John Gibson, Ayaz Khan, Vaibhav Modgil, Ian Pearce, Theodora Stasinou",
+    "description": "Kikiros classification of phimosis severity, grades 0 to 5 (grades 4 and 5 shown together)",
+    "notes": "From George M et al., Wiley doi:10.1002/tre.70003. Commons API extmetadata CC BY 4.0 (checked 2026-12-12). Resized to a maximum 1600 px. Viewed before use; the figure's own labels are legible.",
+    "retrieval_timestamp": "2026-12-12T14:00:00Z",
+    "andy_approval_commit": "Andy requested the Penile Emergencies consult 2026-12-12 and asked for illustrations where the license permits with credit; image rule 2026-11-15-mymedkitt-image-license-rule",
+    "sha256": "d7b1e49f495a934f281622ef911f77615aa145fc08d75bfbcf1dccff1bb2b2ca"
+  },
+  "Penile_fracture_resembling_an_eggplant.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Penile_fracture_resembling_an_eggplant.jpg",
+    "license_tag": "CC-BY-4.0",
+    "license_evidence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "author": "Yan C, Liang BX, Huang HB, Liang BR, Zhou Z, Wang LJ, Yang ZQ, Xian SX",
+    "description": "Penile fracture in a 28-year-old man: markedly swollen, purple penis resembling an eggplant",
+    "notes": "From CT-guided minimally-invasive penile fracture repair, Int Braz J Urol 2019;45(1):183-186, doi:10.1590/S1677-5538.IBJU.2018.0525, PMC6442154. Commons API extmetadata CC BY 4.0 (checked 2026-12-12). Not resized (764x459). Viewed before use.",
+    "retrieval_timestamp": "2026-12-12T14:00:00Z",
+    "andy_approval_commit": "Andy requested the Penile Emergencies consult 2026-12-12 and asked for illustrations where the license permits with credit; image rule 2026-11-15-mymedkitt-image-license-rule",
+    "sha256": "cda4e96eedb59b544ddfd33ad4d1bfebada43abde54d7fbb37a9e0c2e5138ecb"
+  },
+  "Severe_balanoposthitis.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Severe_balanoposthitis.jpg",
+    "license_tag": "CC0",
+    "license_evidence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "MFN24",
+    "description": "Balanoposthitis with redness of the glans and coronal sulcus",
+    "notes": "Commons API extmetadata CC0, Artist MFN24, Credit Own work (checked 2026-12-12). Resized from 3293x4390 to a maximum 1600 px. Viewed before use; the caption says balanoposthitis with redness, not 'severe'.",
+    "retrieval_timestamp": "2026-12-12T14:00:00Z",
+    "andy_approval_commit": "Andy requested the Penile Emergencies consult 2026-12-12 and asked for illustrations where the license permits with credit; image rule 2026-11-15-mymedkitt-image-license-rule",
+    "sha256": "01642bdb937975722fdd9ea87e973dd6b033a17afb0d49bbbfca62ef9891484d"
+  },
+  "Penis_cross_section.svg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Penis_cross_section.svg",
+    "license_tag": "CC-BY-3.0",
+    "license_evidence_url": "https://creativecommons.org/licenses/by/3.0/",
+    "author": "Mcstrother",
+    "description": "Cross-section of the penis with fascial layers, corpora, dorsal vessels and nerve, and urethra labeled",
+    "notes": "Commons API extmetadata CC BY 3.0, Artist Mcstrother (checked 2026-12-12). Not edited. Rendered and viewed: all labels legible and anatomically correct (dorsal vein, artery and nerve above the corpora cavernosa; corpus spongiosum with urethra below; Buck's fascia and tunica albuginea).",
+    "retrieval_timestamp": "2026-12-12T14:00:00Z",
+    "andy_approval_commit": "Andy requested the Penile Emergencies consult 2026-12-12 and asked for illustrations where the license permits with credit; image rule 2026-11-15-mymedkitt-image-license-rule",
+    "sha256": "e7fdf1635bfb51cb1e6ad6ca18cd734042efe5975ac498c5134af6bc4d924dfa"
+  },
+  "penile-block.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "description": "Dorsal penile nerve block: injection sites at about 10 and 2 o'clock and base cross-section",
+    "notes": "Copied unchanged from docs/images/priapism/ (same sha256) with its manifest entry. Original SVG, Andy approved image audit fix batch 2, 2026-12-08; replaced a low-resolution AI image with an unverified Corl / Johns Hopkins credit. Rendered and viewed.",
+    "retrieval_timestamp": "2026-12-08T19:00:00Z",
+    "andy_approval_commit": "Andy approved image audit fix batch 2, 2026-12-08",
+    "sha256": "68703b3486a4b4283b29637eb71d02143ab6ca5898668e84469f8a246b437320"
+  }
+}

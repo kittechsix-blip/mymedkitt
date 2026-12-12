@@ -1036,6 +1036,14 @@ async function loadHardcodedFallback(treeId) {
             const m = await import('../data/trees/pyloric-stenosis.js');
             return { nodes: m.PYLORIC_STENOSIS_NODES, entryNodeId: 'ps-start', categoryId: 'pediatrics', moduleLabels: m.PYLORIC_STENOSIS_MODULE_LABELS, citations: m.PYLORIC_STENOSIS_CITATIONS, criticalActions: m.PYLORIC_STENOSIS_CRITICAL_ACTIONS };
         },
+        'pituitary-emergencies': async () => {
+            const m = await import('../data/trees/pituitary-emergencies.js');
+            return { nodes: m.PITUITARY_EMERGENCIES_NODES, entryNodeId: 'pit-start', categoryId: 'nephro-rheum-endo', moduleLabels: m.PITUITARY_EMERGENCIES_MODULE_LABELS, citations: m.PITUITARY_EMERGENCIES_CITATIONS, criticalActions: m.PITUITARY_EMERGENCIES_CRITICAL_ACTIONS };
+        },
+        'penile-emergencies': async () => {
+            const m = await import('../data/trees/penile-emergencies.js');
+            return { nodes: m.PENILE_EMERGENCIES_NODES, entryNodeId: 'pen-start', categoryId: 'urology', moduleLabels: m.PENILE_EMERGENCIES_MODULE_LABELS, citations: m.PENILE_EMERGENCIES_CITATIONS, criticalActions: m.PENILE_EMERGENCIES_CRITICAL_ACTIONS };
+        },
         'bursitis': async () => {
             const m = await import('../data/trees/bursitis.js');
             return { nodes: m.BURSITIS_NODES, entryNodeId: 'bur-start', categoryId: 'orthopedics', moduleLabels: m.BURSITIS_MODULE_LABELS, citations: m.BURSITIS_CITATIONS, criticalActions: m.BURSITIS_CRITICAL_ACTIONS };

@@ -252,6 +252,8 @@ export const TREE_REGISTRY = {
   'shoulder-dislocation': { prefix: 'SHOULDER_DISLOCATION', entryNodeId: 'shoulder-start',     categoryId: 'orthopedics' },
   'wrist-injuries':   { prefix: 'WRIST_INJURIES',      entryNodeId: 'wrist-start',           categoryId: 'orthopedics' },
   'pyloric-stenosis': { prefix: 'PYLORIC_STENOSIS', entryNodeId: 'ps-start', categoryId: 'pediatrics' },
+  'penile-emergencies': { prefix: 'PENILE_EMERGENCIES', entryNodeId: 'pen-start', categoryId: 'urology' },
+  'pituitary-emergencies': { prefix: 'PITUITARY_EMERGENCIES', entryNodeId: 'pit-start', categoryId: 'nephro-rheum-endo' },
   'bursitis': { prefix: 'BURSITIS', entryNodeId: 'bur-start', categoryId: 'orthopedics' },
   'head-trauma': { prefix: 'HEAD_TRAUMA', entryNodeId: 'ht-start', categoryId: 'trauma-surg' },
   'pulmonary-hypertension': { prefix: 'PULMONARY_HYPERTENSION', entryNodeId: 'ph-start', categoryId: 'critical-care' },
