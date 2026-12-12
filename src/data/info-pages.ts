@@ -3529,6 +3529,73 @@ const AUB_ENDO_CANCER_RISK: InfoPage = {
 // AUB — Treatment Regimens Table
 // -------------------------------------------------------------------
 
+const AUB_OCP_GUIDE: InfoPage = {
+  "id": "aub-ocp-guide",
+  "title": "Pill Guide",
+  "subtitle": "How to identify a monophasic 35 mcg pill",
+  "sections": [
+    {
+      "heading": "Read both ingredients",
+      "body": "**EE = ethinyl estradiol**, a synthetic estrogen. The 35 mcg (0.035 mg) is the estrogen dose in **one active tablet**. A combined pill also contains a progestin. **Monophasic** means every active tablet contains the same dose of each hormone. Inactive reminders do not count as another phase. [1, 2, 3, 4]"
+    },
+    {
+      "heading": "Trial formulation  •  Alyacen 1/35",
+      "body": "**Norethindrone 1 mg + ethinyl estradiol 35 mcg** per active tablet. In this product, 1 is the progestin dose in mg and 35 is the EE dose in mcg. This matches the ingredients and strengths studied for acute bleeding. Confirm the generic ingredients on the dispensed pack. [1, 2]"
+    },
+    {
+      "heading": "Same estrogen, different progestin  •  Sprintec",
+      "body": "Each active tablet has **norgestimate 0.25 mg + EE 35 mcg**. This is another monophasic 35 mcg example. The acute bleeding trial used norethindrone, so its response rate cannot be assigned to Sprintec. [1, 3]"
+    },
+    {
+      "heading": "Look-alike  •  Tri-Sprintec",
+      "body": "**Triphasic.** EE stays at 35 mcg, but norgestimate changes every seven active tablets. [4]\n• Week 1 — 0.18 mg\n• Week 2 — 0.215 mg\n• Week 3 — 0.25 mg\nA constant estrogen dose alone does not qualify. Check the ingredient table, not tablet color or the number of pills."
+    },
+    {
+      "heading": "Which estrogen is on the label?",
+      "body": "**Ethinyl estradiol** at 20 or 30 mcg is a different strength even if the pack is monophasic. A progestin-only pill has no estrogen.\n\n**Estradiol valerate** is converted to estradiol. **Estetrol** is a distinct estrogen. Neither is a dose equivalent of EE. **IV conjugated estrogens** are a mixture used in a separate acute regimen. Do not convert between these products by comparing milligrams. [5, 6]"
+    },
+    {
+      "heading": "Count active tablets before discharge",
+      "body": "For stable, nonpregnant patients with acute abnormal uterine bleeding who are eligible for estrogen, the trial used **one active tablet three times daily for 7 days**, then **one active tablet daily for 21 days**. This is off-label and differs from routine contraceptive instructions. [1, 2, 6]\n\n**21 + 21 = 42 active tablets.** With Alyacen 1/35, the first week uses all 21 active tablets in pack one. Skip the seven reminders and start active tablets from pack two on day 8. Verify supply and follow-up."
+    },
+    {
+      "heading": "Before choosing estrogen",
+      "body": "Exclude pregnancy and assess hemodynamic stability first. Urgent resuscitation and gynecology assessment take priority in unstable bleeding. Check blood pressure, smoking at age 35 or older, migraine with aura, thrombosis history, thrombophilia, postpartum timing, liver disease and breast cancer. Oral tranexamic acid (TXA) is contraindicated with combined hormonal contraception (pill, patch or ring) because of thrombotic risk. [7] Review full eligibility and interactions. Contraceptive eligibility guidance does not establish safety of multidose treatment. [5, 6]"
+    },
+    {
+      "heading": "Label check  •  What changes the answer?",
+      "body": "A pack lists 0.035 mg EE throughout, but the second ingredient changes strength. **Reject it for this monophasic regimen.** If both doses remain fixed but EE is 0.030 mg, it is monophasic but supplies only 30 mcg."
+    }
+  ],
+  "citations": [
+    {
+      "num": 1,
+      "text": "Munro et al. Acute uterine bleeding trial. Obstet Gynecol 2006. PMID 17012455."
+    },
+    {
+      "num": 2,
+      "text": "DailyMed. Alyacen 1/35. Description and dosage."
+    },
+    {
+      "num": 3,
+      "text": "DailyMed. Sprintec. Dosage forms and strengths."
+    },
+    {
+      "num": 4,
+      "text": "DailyMed. Tri-Sprintec. Dosage forms and strengths."
+    },
+    {
+      "num": 5,
+      "text": "CDC. U.S. Medical Eligibility Criteria 2024, Appendix D. Combined hormonal contraceptives."
+    },
+    {
+      "num": 6,
+      "text": "ACOG Committee Opinion 557. Acute abnormal uterine bleeding. PMID 23635706."
+    },
+    {"num": 7, "text": "DailyMed. Tranexamic acid tablets, sections 4.1 and 5.1. Combined hormonal contraceptives."}
+  ]
+};
+
 const AUB_TREATMENT_TABLE: InfoPage = {
   id: 'aub-treatment-table',
   title: 'AUB Treatment Regimens',
@@ -3536,19 +3603,19 @@ const AUB_TREATMENT_TABLE: InfoPage = {
   sections: [
     {
       heading: 'IV Conjugated Equine Estrogen (Premarin)',
-      body: '**Dose:** 25 mg IV q4\u20136h for up to 24h\n**Efficacy:** 72% stop bleeding within 8h\n**Key CI:** Active VTE, breast cancer, hepatic disease\n**Notes:** Only FDA-approved treatment for acute AUB. Must follow with progestin (MPA 10 mg PO \u00d7 10d). Premedicate with antiemetic.',
+      body: '**Dose:** 25 mg IV q4\u20136h for up to 24h\n**Efficacy:** 72% stop bleeding within 8h\n**Key CI:** Current or prior venous or arterial thrombosis, breast cancer, liver disease or impairment\n**Notes:** Only FDA-approved treatment for acute AUB. Must follow with progestin (MPA 10 mg PO \u00d7 10d). Premedicate with antiemetic.',
     },
     {
       heading: 'Combined Oral Contraceptives (OCPs)',
-      body: '**Dose:** Monophasic OCP with 35 mcg ethinyl estradiol, 1 tab TID \u00d7 7 days\n**Efficacy:** 88% stop bleeding (median 3 days)\n**Key CI:** Smoking + age >35, HTN, VTE history, migraine with aura, breast cancer\n**Notes:** Preferred for ovulatory dysfunction AUB. Provides cycle regulation. Can transition to daily OCP for maintenance.',
+      body: '**Monophasic** means the same estrogen and progestin doses in every active tablet. **Alyacen 1/35** contains norethindrone 1 mg plus ethinyl estradiol (EE) 35 mcg (0.035 mg).\n[Pill Guide: compare active tablets](#/info/aub-ocp-guide)\nOral tranexamic acid (TXA) is contraindicated with combined hormonal contraception (pill, patch or ring) because of thrombotic risk.\n**Dose:** 1 active tablet TID \u00d7 7 days, then 1 active tablet daily. Skip reminders.\n**Efficacy:** 88% stop bleeding (median 3 days)\n**Screen for:** Smoking + age ≥35, HTN, VTE history, migraine with aura, breast cancer\n**Notes:** Preferred for ovulatory dysfunction AUB. Provides cycle regulation. Can transition to daily OCP for maintenance.',
     },
     {
       heading: 'Medroxyprogesterone Acetate (MPA)',
-      body: '**Dose:** 20 mg PO TID \u00d7 7 days\n**Efficacy:** 76% stop bleeding (median 3 days)\n**Key CI:** Active VTE, breast cancer, hepatic disease\n**Notes:** Preferred when estrogen contraindicated. Good for obese/PCOS patients. Alternative progestins (norethindrone acetate) may also be effective.',
+      body: '**Dose:** 20 mg PO TID \u00d7 7 days\n**Efficacy:** 76% stop bleeding (median 3 days)\n**Key CI:** Current or prior venous or arterial thrombosis, breast cancer, liver disease or impairment\n**Notes:** Check oral MPA eligibility separately (DailyMed PROVERA). Do not use oral medroxyprogesterone with active or prior DVT, PE or arterial thrombosis, suspected or prior/current breast cancer, liver impairment or disease, known or suspected pregnancy, undiagnosed genital bleeding, hormone-dependent malignancy or serious allergy to the product. Alternative progestins (norethindrone acetate) may also be effective.',
     },
     {
       heading: 'Tranexamic Acid (TXA)',
-      body: '**Dose:** [Tranexamic Acid](#/drug/tranexamic-acid/aub) 1.3 g PO TID \u00d7 5 days OR 10 mg/kg IV (max 600 mg) q8h\n**Efficacy:** Reduces menstrual blood loss 30\u201355%\n**Key CI:** Active thrombosis, impaired color vision\n**Notes:** Antifibrinolytic \u2014 can use alone or as adjunct. Does not affect fertility. Caution with concurrent OCPs (additive thrombotic risk).',
+      body: '**Dose:** [Tranexamic Acid](#/drug/tranexamic-acid/aub) 1.3 g PO TID \u00d7 5 days OR 10 mg/kg IV (max 600 mg) q8h\n**Efficacy:** Reduces menstrual blood loss 30\u201355%\n**Key CI:** Active thrombosis, impaired color vision\n**Notes:** Antifibrinolytic \u2014 Oral tranexamic acid (TXA) is contraindicated with combined hormonal contraception (pill, patch or ring) because of thrombotic risk. Avoid oral TXA with active or prior thrombosis or intrinsic thrombotic risk. Check renal dosing.',
     },
     {
       heading: 'Intrauterine Tamponade (Procedural)',
@@ -3624,7 +3691,7 @@ const AUB_MAINTENANCE: InfoPage = {
     },
     {
       heading: 'Tranexamic Acid',
-      body: '1.3 g PO TID during menses (first 5 days). Non-hormonal option. Can be combined with hormonal therapies. Does not affect fertility or cycle regularity.',
+      body: '1.3 g PO TID during menses (first 5 days). Non-hormonal option. Oral tranexamic acid (TXA) is contraindicated with combined hormonal contraception (pill, patch or ring) because of thrombotic risk. Avoid oral TXA with active or prior thrombosis or intrinsic thrombotic risk. Check renal dosing. Does not affect fertility or cycle regularity.',
     },
     {
       heading: 'NSAIDs',
@@ -32661,6 +32728,7 @@ export const INFO_PAGES: Record<string, InfoPage> = {
   'aub-coag-screen': AUB_COAG_SCREEN,
   'aub-palm-coein': AUB_PALM_COEIN,
   'aub-endo-cancer-risk': AUB_ENDO_CANCER_RISK,
+  'aub-ocp-guide': AUB_OCP_GUIDE,
   'aub-treatment-table': AUB_TREATMENT_TABLE,
   'aub-surgical': AUB_SURGICAL,
   'aub-maintenance': AUB_MAINTENANCE,

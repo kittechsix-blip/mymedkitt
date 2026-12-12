@@ -5652,10 +5652,10 @@ const AUB_TREATMENT_CALCULATOR = {
         },
         {
             name: 'vte-history',
-            label: 'VTE/PE History',
+            label: 'Thrombosis or thrombophilia',
             type: 'toggle',
             points: 1,
-            description: 'History of DVT, PE, or known thrombophilia',
+            description: 'Current or prior DVT, PE, arterial thrombosis (stroke or MI), or known thrombophilia',
         },
         {
             name: 'migraine-aura',
@@ -5669,18 +5669,18 @@ const AUB_TREATMENT_CALCULATOR = {
             label: 'Smoker Age ≥35',
             type: 'toggle',
             points: 1,
-            description: 'Estrogen contraindicated in smoker ≥35',
+            description: 'Age ≥35 and smoking: favor a nonestrogen option. CDC contraceptive categories 3 below 15 cigarettes/day and 4 at 15 or more.',
         },
         {
             name: 'liver-disease',
-            label: 'Active Liver Disease',
+            label: 'Liver disease or impairment',
             type: 'toggle',
             points: 1,
-            description: 'Severe hepatic dysfunction',
+            description: 'Known hepatic impairment or liver disease',
         },
         {
             name: 'breast-cancer',
-            label: 'Current/Past Breast Cancer',
+            label: 'Suspected, current or prior breast cancer',
             type: 'toggle',
             points: 1,
             description: 'Estrogen contraindicated',
@@ -5690,7 +5690,7 @@ const AUB_TREATMENT_CALCULATOR = {
             label: 'Known Coagulopathy',
             type: 'toggle',
             points: 1,
-            description: 'vWD or other bleeding disorder — TXA beneficial',
+            description: 'von Willebrand disease or another bleeding disorder. Review treatment with hematology.',
         },
     ],
     results: [],
@@ -5698,6 +5698,10 @@ const AUB_TREATMENT_CALCULATOR = {
     citations: [
         'ACOG Committee Opinion No. 557. Management of Acute Abnormal Uterine Bleeding in Nonpregnant Reproductive-Aged Women. Obstet Gynecol. 2013;121(4):891-896.',
         'Munro MG, Mainor N, Basu R. Oral medroxyprogesterone acetate and combination oral contraceptives for acute uterine bleeding: a randomized controlled trial. Obstet Gynecol. 2006;108:924-929.',
+        'DailyMed. PROVERA oral tablets. Contraindications. Pfizer.',
+        'CDC. U.S. Medical Eligibility Criteria 2024, Appendix D. Smoking and combined hormonal contraception.',
+        'DailyMed. Tranexamic acid tablets, sections 4.1 and 5.1. Combined hormonal contraceptives.',
+        'DailyMed. Alyacen 1/35, active tablet formulation.',
         'DeVore GR, Owens O, Kase N. Use of intravenous Premarin in the treatment of dysfunctional uterine bleeding. Obstet Gynecol. 1982;59(3):285-291.',
     ],
     computeResult: (values) => {
@@ -5726,6 +5730,18 @@ const AUB_TREATMENT_CALCULATOR = {
         let efficacy = '';
         let notes = [];
         let colorVar = '--color-text-secondary';
+        if (vte === 1 || liver === 1 || breastCa === 1) {
+            const urgent = hemodynamic === 2;
+            const action = urgent ? 'Resuscitate now and call gynecology emergently' : 'Gynecology review before treatment';
+            return {
+                value: action, label: action,
+                colorVar: urgent ? '--color-critical' : '--color-urgent',
+                description: (urgent ? 'Establish large-bore IV access, crossmatch blood and activate hemorrhage protocols as indicated. Do not delay bleeding control.\n' : '') +
+                    'Exclude pregnancy. Withhold automatic hormonal dosing and individualize hemostasis with gynecology.\n' +
+                    'Do not use oral medroxyprogesterone with active or prior DVT, PE or arterial thrombosis, suspected or prior/current breast cancer, liver impairment or disease, known or suspected pregnancy, undiagnosed genital bleeding, hormone-dependent malignancy or serious allergy to the product.\n' +
+                    'Isolated thrombophilia requires individual review and is distinct from prior thrombosis. Avoid oral TXA with active, prior or intrinsic thrombotic risk. Oral tranexamic acid (TXA) is contraindicated with combined hormonal contraception (pill, patch or ring) because of thrombotic risk.',
+            };
+        }
         // UNSTABLE → IV Conjugated Estrogen (Premarin)
         if (hemodynamic === 2) {
             if (estrogenContraindicated) {
@@ -5756,30 +5772,23 @@ const AUB_TREATMENT_CALCULATOR = {
         else if (severity === 2) {
             if (estrogenContraindicated) {
                 regimen = 'Medroxyprogesterone Acetate (MPA)';
-                dosing = '• MPA 20 mg PO TID × 7 days\n• Add TXA 1.3 g PO TID × 5 days for more rapid hemostasis';
+                dosing = '• MPA 20 mg PO TID × 7 days';
                 efficacy = '76% stop bleeding within median 3 days';
                 colorVar = '--color-urgent';
-                notes.push('🚫 Estrogen contraindicated — progestin-only regimen');
+                notes.push('🚫 Estrogen risk identified. Progestin-only regimen.');
                 if (obesity === 1) {
                     notes.push('💡 EXCELLENT choice for obesity/PCOS — anovulation is likely mechanism');
-                }
-                if (coag === 1) {
-                    notes.push('🧪 COAGULOPATHY: TXA is ESSENTIAL adjunct (reduces bleeding 30-55%)');
                 }
                 notes.push('Iron supplementation: Ferrous sulfate 325 mg PO daily');
             }
             else {
                 // Heavy bleeding + no estrogen contraindications → OCPs preferred over IV estrogen if stable
                 regimen = 'Combined Oral Contraceptive (High-Dose Taper)';
-                dosing = '• Monophasic OCP (35 mcg ethinyl estradiol): 1 tablet TID × 7 days\n• Then taper to 1 tablet daily for cycle regulation\n• Add TXA 1.3 g PO TID × 5 days for more rapid control';
+                dosing = '• Alyacen 1/35 example: norethindrone 1 mg + ethinyl estradiol (EE) 35 mcg per active tablet. Monophasic = both doses stay constant.\n• 1 active tablet three times daily for 7 days, then 1 active tablet daily for 21 days in the trial. Skip reminders. Week 1 requires 21 active tablets.';
                 efficacy = '88% stop bleeding within median 3 days';
                 colorVar = '--color-urgent';
                 notes.push('Preferred for ovulatory dysfunction AUB (most common cause)');
                 notes.push('Provides both acute control and long-term cycle regulation');
-                if (coag === 1) {
-                    notes.push('🧪 COAGULOPATHY: TXA adjunct reduces bleeding 30-55%');
-                    notes.push('⚠️ Caution: Additive thrombotic risk with OCP + TXA (use clinical judgment)');
-                }
                 if (obesity === 1) {
                     notes.push('💡 PCOS/Obesity: OCPs reduce endometrial hyperplasia risk long-term');
                 }
@@ -5789,33 +5798,36 @@ const AUB_TREATMENT_CALCULATOR = {
         // STABLE + MODERATE BLEEDING
         else {
             if (estrogenContraindicated) {
-                regimen = 'Medroxyprogesterone Acetate (MPA) ± TXA';
-                dosing = '• MPA 20 mg PO TID × 7 days\n• Optional: TXA 1.3 g PO TID × 5 days if more rapid control needed';
+                regimen = 'Medroxyprogesterone Acetate (MPA)';
+                dosing = '• MPA 20 mg PO TID × 7 days';
                 efficacy = '76% stop bleeding within median 3 days';
                 colorVar = '--color-warning';
-                notes.push('🚫 Estrogen contraindicated — progestin-only regimen');
+                notes.push('🚫 Estrogen risk identified. Progestin-only regimen.');
                 if (obesity === 1) {
                     notes.push('💡 EXCELLENT choice for obesity/PCOS');
-                }
-                if (coag === 1) {
-                    notes.push('🧪 COAGULOPATHY: Add TXA (reduces bleeding 30-55%)');
                 }
             }
             else {
                 regimen = 'Combined Oral Contraceptive (Standard Taper)';
-                dosing = '• Monophasic OCP (35 mcg ethinyl estradiol): 1 tablet TID × 7 days\n• Then taper to 1 tablet daily for cycle regulation';
+                dosing = '• Alyacen 1/35 example: norethindrone 1 mg + ethinyl estradiol (EE) 35 mcg per active tablet. Monophasic = both doses stay constant.\n• 1 active tablet three times daily for 7 days, then 1 active tablet daily for 21 days in the trial. Skip reminders. Week 1 requires 21 active tablets.';
                 efficacy = '88% stop bleeding within median 3 days';
                 colorVar = '--color-warning';
                 notes.push('First-line for moderate AUB with no estrogen contraindications');
                 notes.push('Provides cycle regulation as well as acute control');
-                if (coag === 1) {
-                    notes.push('🧪 COAGULOPATHY: Consider adding TXA 1.3 g PO TID × 5 days');
-                }
                 if (obesity === 1) {
                     notes.push('💡 PCOS/Obesity: Long-term OCPs reduce endometrial cancer risk');
                 }
             }
         }
+        if (hemodynamic !== 2) {
+            notes.unshift('Oral tranexamic acid (TXA) is contraindicated with combined hormonal contraception (pill, patch or ring) because of thrombotic risk.');
+            if (estrogenContraindicated)
+                notes.push('Avoid oral TXA with active or prior thrombosis or intrinsic thrombotic risk. Check renal dosing.');
+            if (coag === 1)
+                notes.push('Coordinate bleeding-disorder treatment with hematology and gynecology.');
+        }
+        if (estrogenContraindicated)
+            notes.unshift('Before any oral dose: Do not use oral medroxyprogesterone with active or prior DVT, PE or arterial thrombosis, suspected or prior/current breast cancer, liver impairment or disease, known or suspected pregnancy, undiagnosed genital bleeding, hormone-dependent malignancy or serious allergy to the product.');
         // Age-based endometrial biopsy guidance
         if (age >= 45) {
             notes.push(`🔬 AGE ≥45: Endometrial biopsy INDICATED per ACOG (rule out hyperplasia/malignancy)`);

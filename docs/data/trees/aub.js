@@ -223,7 +223,7 @@ export const AUB_NODES = [
         type: 'info',
         module: 3,
         title: 'Coagulopathy-Related AUB',
-        body: 'Up to **20% of women** with heavy menstrual bleeding have an underlying bleeding disorder. **von Willebrand disease** is most common (up to 13%).\n\n**Testing:**\n• vWF antigen, ristocetin cofactor activity, Factor VIII\n• Consult hematology for interpretation\n\n**Treatment of AUB with coagulopathy:**\n• [Tranexamic Acid](#/drug/tranexamic-acid/aub) — first-line adjunct, reduces bleeding 30-55%\n• [Desmopressin (DDAVP)](#/drug/desmopressin/vwd aub) 0.3 mcg/kg IV — for known vWD responders. Use with caution: risk of fluid retention and hyponatremia. Do NOT give with massive hemorrhage + IV fluid resuscitation.\n• Recombinant factor VIII and vWF concentrate for severe vWD\n• Hormonal therapy (OCPs, progestins) also effective\n• **Avoid NSAIDs** — impair platelet aggregation\n\n**Hematology consult** recommended for all confirmed coagulopathies.',
+        body: 'Up to **20% of women** with heavy menstrual bleeding have an underlying bleeding disorder. **von Willebrand disease** is most common (up to 13%).\n\n**Testing:**\n• vWF antigen, ristocetin cofactor activity, Factor VIII\n• Consult hematology for interpretation\n\n**Treatment of AUB with coagulopathy:**\n• [Tranexamic Acid](#/drug/tranexamic-acid/aub) — Oral tranexamic acid (TXA) is contraindicated with combined hormonal contraception (pill, patch or ring) because of thrombotic risk.\n• [Desmopressin (DDAVP)](#/drug/desmopressin/vwd aub) 0.3 mcg/kg IV — for known vWD responders. Use with caution: risk of fluid retention and hyponatremia. Do NOT give with massive hemorrhage + IV fluid resuscitation.\n• Recombinant factor VIII and vWF concentrate for severe vWD\n• Hormonal therapy (OCPs, progestins) also effective\n• **Avoid NSAIDs** — impair platelet aggregation\n\n**Hematology consult** recommended for all confirmed coagulopathies.',
         citation: [2, 5, 6],
         treatment: {
             firstLine: {
@@ -232,7 +232,7 @@ export const AUB_NODES = [
                 route: 'PO',
                 frequency: 'TID (three times daily)',
                 duration: '5 days',
-                notes: 'First-line adjunct. Reduces bleeding 30-55%.',
+                notes: 'Oral tranexamic acid (TXA) is contraindicated with combined hormonal contraception (pill, patch or ring) because of thrombotic risk.',
             },
             alternative: {
                 drug: 'Desmopressin (DDAVP)',
@@ -278,7 +278,7 @@ export const AUB_NODES = [
         type: 'question',
         module: 4,
         title: 'Medical Management Selection',
-        body: 'Medical therapy is the **preferred initial treatment** for most patients with acute AUB.\n\n[AUB Treatment Regimens](#/info/aub-treatment-table) — comparison table with dosing, efficacy, and contraindications\n\nChoose regimen based on severity, contraindications, and patient factors. All hormonal therapies require **pregnancy exclusion** (already confirmed).',
+        body: 'Medical therapy is the **preferred initial treatment** for most patients with acute AUB.\n\n[Pill Guide: compare active tablets](#/info/aub-ocp-guide)\nOral tranexamic acid (TXA) is contraindicated with combined hormonal contraception (pill, patch or ring) because of thrombotic risk.\n\n[AUB Treatment Regimens](#/info/aub-treatment-table) — comparison table with dosing, efficacy, and contraindications\n\nChoose regimen based on severity, contraindications, and patient factors. All hormonal therapies require **pregnancy exclusion** (already confirmed).',
         citation: [1, 2],
         options: [
             {
@@ -294,16 +294,16 @@ export const AUB_NODES = [
             },
             {
                 label: 'Medroxyprogesterone (MPA)',
-                description: 'Estrogen contraindicated — VTE, migraine, smoker >35 (76% efficacy)',
+                description: 'If eligible for progestin after separate screening (76% efficacy)',
                 next: 'aub-rx-mpa',
             },
             {
                 label: 'Tranexamic Acid (TXA)',
-                description: 'Adjunct to hormonal therapy, or when hormones contraindicated',
+                description: 'Nonhormonal option. Do not combine oral TXA with combined contraception.',
                 next: 'aub-rx-txa',
             },
         ],
-        summary: 'Select regimen: IV estrogen (72% efficacy 8h), OCPs (88%), MPA if estrogen contraindicated (76%), TXA adjunct',
+        summary: 'Select regimen: IV estrogen (72% efficacy 8h), OCPs (88%), MPA only after separate eligibility screening (76%), TXA after screening',
     },
     {
         id: 'aub-rx-estrogen',
@@ -340,28 +340,28 @@ export const AUB_NODES = [
         type: 'info',
         module: 4,
         title: 'Combined OCP Regimen',
-        body: 'Monophasic OCP containing **35 mcg ethinyl estradiol** — **1 tablet TID × 7 days**, then taper to 1 tablet daily.\n\n**Efficacy:** 88% stop bleeding within median 3 days.\n\nPreferred for **ovulatory dysfunction AUB** — provides cycle regulation as well as acute control. Can transition directly to daily OCP use for long-term maintenance.\n\n**Contraindications (CDC MEC):**\n• Age >35 + cigarette smoking\n• Uncontrolled hypertension\n• History of DVT/PE or known thrombophilia\n• Migraine with aura\n• Current or past breast cancer\n• Severe liver disease\n• Major surgery with prolonged immobilization\n\nConsult CDC Medical Eligibility Criteria (MEC) for comprehensive list.',
+        body: '**Monophasic** means the same estrogen and progestin doses in every active tablet. **Alyacen 1/35** contains norethindrone 1 mg plus ethinyl estradiol (EE) 35 mcg (0.035 mg).\n\n**1 active tablet three times daily for 7 days**, then 1 active tablet daily. Skip reminders. [Pill Guide: compare active tablets](#/info/aub-ocp-guide)\nOral tranexamic acid (TXA) is contraindicated with combined hormonal contraception (pill, patch or ring) because of thrombotic risk.\n\n**Efficacy:** In a small randomized trial, 88% of the combined pill group stopped bleeding. Median time to cessation was 3 days.\n\nPreferred for **ovulatory dysfunction AUB** — provides cycle regulation as well as acute control. Can transition directly to daily OCP use for long-term maintenance.\n\n**Estrogen risk screen (CDC contraceptive eligibility criteria; restrictions vary by condition):**\n• Age ≥35 + cigarette smoking (review eligibility by smoking intensity)\n• Uncontrolled hypertension\n• History of DVT/PE or known thrombophilia\n• Migraine with aura\n• Current or past breast cancer\n• Severe liver disease\n• Major surgery with prolonged immobilization\n\nConsult CDC Medical Eligibility Criteria (MEC) for comprehensive list.',
         citation: [2, 8],
         treatment: {
             firstLine: {
-                drug: 'Monophasic Combined OCP (35 mcg ethinyl estradiol)',
+                drug: 'Norethindrone 1 mg + ethinyl estradiol 35 mcg (monophasic)',
                 dose: '1 tablet',
                 route: 'PO',
                 frequency: 'TID (three times daily)',
                 duration: '7 days, then taper to 1 tablet daily',
-                notes: '88% efficacy within median 3 days. Preferred for ovulatory dysfunction. Can continue daily for maintenance.',
+                notes: 'Trial: 88% stopped bleeding, median 3 days. Preferred for ovulatory dysfunction. Can continue daily for maintenance.',
             },
             monitoring: 'Assess bleeding response at 48-72h. Monitor for VTE symptoms. Check contraindications per CDC MEC.',
         },
         next: 'aub-disposition',
-        summary: 'Monophasic OCP 35mcg EE TID x7d then taper — 88% efficacy; contraindicated if >35 + smoker, VTE, migraine with aura',
+        summary: 'Alyacen 1/35 example: each active tablet contains norethindrone 1 mg and ethinyl estradiol 35 mcg. Check estrogen eligibility.',
     },
     {
         id: 'aub-rx-mpa',
         type: 'info',
         module: 4,
         title: 'Medroxyprogesterone Acetate (MPA)',
-        body: '[Medroxyprogesterone](#/drug/medroxyprogesterone/aub) **20 mg PO TID × 7 days**.\n\n**Efficacy:** 76% stop bleeding within median 3 days.\n\n**Preferred when estrogen is contraindicated:**\n• History of VTE/PE\n• Migraine with aura\n• Smoker age >35\n• Known thrombophilia\n\n**Especially appropriate for obese/PCOS patients** — anovulation is the mechanism, and progesterone withdrawal stabilizes the endometrium.\n\n**Contraindications:**\n• Active VTE/PE\n• Current or past breast cancer\n• Severe hepatic disease\n• Known or suspected pregnancy\n\nOther progestins (norethindrone acetate) may also be effective.',
+        body: '**Screen before prescribing** (DailyMed, PROVERA tablets). Do not use oral medroxyprogesterone with active or prior DVT, PE or arterial thrombosis, suspected or prior/current breast cancer, liver impairment or disease, known or suspected pregnancy, undiagnosed genital bleeding, hormone-dependent malignancy or serious allergy to the product. Isolated thrombophilia warrants individualized gynecology review.\n\nFor evaluated, stable, nonpregnant patients who cannot take estrogen (e.g., migraine with aura) and are eligible for a progestin, [Medroxyprogesterone](#/drug/medroxyprogesterone/aub) **20 mg PO TID × 7 days** was the initial off-label trial regimen. Bleeding stopped in 76% with a median of 3 days. Arrange follow-up and a maintenance plan.',
         citation: [2, 8],
         treatment: {
             firstLine: {
@@ -370,7 +370,7 @@ export const AUB_NODES = [
                 route: 'PO',
                 frequency: 'TID (three times daily)',
                 duration: '7 days',
-                notes: '76% efficacy within median 3 days. Preferred when estrogen contraindicated (VTE, migraine with aura, smoker >35).',
+                notes: '76% efficacy within median 3 days. Do not use oral medroxyprogesterone with active or prior DVT, PE or arterial thrombosis, suspected or prior/current breast cancer, liver impairment or disease, known or suspected pregnancy, undiagnosed genital bleeding, hormone-dependent malignancy or serious allergy to the product.',
             },
             alternative: {
                 drug: 'Norethindrone Acetate',
@@ -383,14 +383,14 @@ export const AUB_NODES = [
             monitoring: 'Assess bleeding response at 48-72h. Follow up for long-term cycle management.',
         },
         next: 'aub-disposition',
-        summary: 'MPA 20mg TID x7d — 76% efficacy, preferred when estrogen contraindicated (VTE, migraine, smoker >35, PCOS/obesity)',
+        summary: 'MPA 20mg TID x7d — 76% efficacy, only after checking oral MPA contraindications',
     },
     {
         id: 'aub-rx-txa',
         type: 'info',
         module: 4,
         title: 'Tranexamic Acid (TXA)',
-        body: '[Tranexamic Acid](#/drug/tranexamic-acid/aub) — antifibrinolytic that prevents fibrin degradation.\n\n**Dosing:**\n• **Oral:** 1.3 g PO TID × 5 days\n• **IV:** 10 mg/kg IV (max 600 mg/dose) q8h\n\n**Efficacy:** Reduces menstrual blood loss **30-55%**.\n\nCan be used **alone** if hormonal therapy is contraindicated, or as **adjunct** to hormonal regimens for more rapid hemostasis.\n\nDoes not affect fertility or cycle regularity.\n\n**Contraindications:**\n• Active thromboembolic disease (DVT, PE)\n• Impaired color vision\n• Subarachnoid hemorrhage\n\n**Caution:** Uncertain thrombotic risk — use carefully in patients with thrombosis history. Concurrent OCP use requires careful consideration of additive thrombotic risk.',
+        body: '[Tranexamic Acid](#/drug/tranexamic-acid/aub) — antifibrinolytic that prevents fibrin degradation.\n\n**Dosing:**\n• **Oral:** 1.3 g PO TID × 5 days\n• **IV:** 10 mg/kg IV (max 600 mg/dose) q8h\n\n**Efficacy:** Reduces menstrual blood loss **30-55%**.\n\nOral tranexamic acid (TXA) is contraindicated with combined hormonal contraception (pill, patch or ring) because of thrombotic risk. Avoid oral TXA with active or prior thrombosis or intrinsic thrombotic risk. Check renal dosing. [Pill Guide](#/info/aub-ocp-guide)\n\nDoes not affect fertility or cycle regularity.\n\n**Contraindications:**\n• Active thromboembolic disease (DVT, PE)\n• Impaired color vision\n• Subarachnoid hemorrhage\n\nCheck all current contraceptives before prescribing oral TXA.',
         citation: [2, 9],
         treatment: {
             firstLine: {
@@ -399,7 +399,7 @@ export const AUB_NODES = [
                 route: 'PO',
                 frequency: 'TID (three times daily)',
                 duration: '5 days (during menses)',
-                notes: 'Reduces bleeding 30-55%. Can use alone or as adjunct to hormonal therapy.',
+                notes: 'Reduces bleeding 30-55%. Oral tranexamic acid (TXA) is contraindicated with combined hormonal contraception (pill, patch or ring) because of thrombotic risk.',
             },
             alternative: {
                 drug: 'Tranexamic Acid',
@@ -409,10 +409,10 @@ export const AUB_NODES = [
                 duration: 'Until bleeding controlled',
                 notes: 'IV route for acute severe bleeding or when PO not tolerated.',
             },
-            monitoring: 'Monitor for VTE symptoms. Caution with concurrent OCP use (additive thrombotic risk).',
+            monitoring: 'Monitor for VTE symptoms. Oral tranexamic acid (TXA) is contraindicated with combined hormonal contraception (pill, patch or ring) because of thrombotic risk.',
         },
         next: 'aub-disposition',
-        summary: 'TXA 1.3g PO TID x5d reduces bleeding 30-55% — adjunct to hormones or standalone; contraindicated in active VTE',
+        summary: 'TXA 1.3g PO TID x5d reduces bleeding 30-55% — Oral tranexamic acid (TXA) is contraindicated with combined hormonal contraception (pill, patch or ring) because of thrombotic risk.',
     },
     {
         id: 'aub-surgical',
@@ -494,7 +494,7 @@ export const AUB_NODES = [
                 route: 'PO',
                 frequency: 'Three times daily',
                 duration: '7 days',
-                notes: 'Complete full 7-day course. OCP preferred for ovulatory dysfunction; MPA if estrogen contraindicated.',
+                notes: 'Complete full 7-day course. OCP preferred for ovulatory dysfunction; MPA only after separate eligibility screening.',
             },
             alternative: {
                 drug: 'Ferrous Sulfate',

@@ -4467,7 +4467,7 @@ const MEDROXYPROGESTERONE: DrugEntry = {
   dosing: [
     {
       indication: 'AUB — Acute Management',
-      regimen: '20 mg PO TID × 7 days. 76% efficacy in stopping acute bleeding. Preferred when estrogen is contraindicated (VTE history, migraine with aura, smoker >35). Especially appropriate for obese/PCOS patients — progesterone withdrawal stabilizes the endometrium.',
+      regimen: '20 mg PO TID × 7 days. 76% efficacy in stopping acute bleeding. If estrogen is unsuitable, screen independently before prescribing (DailyMed PROVERA). Do not use oral medroxyprogesterone with active or prior DVT, PE or arterial thrombosis, suspected or prior/current breast cancer, liver impairment or disease, known or suspected pregnancy, undiagnosed genital bleeding, hormone-dependent malignancy or serious allergy to the product. Especially appropriate for obese/PCOS patients — progesterone withdrawal stabilizes the endometrium.',
     },
     {
       indication: 'Post-IV Estrogen Stabilization',
@@ -4475,11 +4475,12 @@ const MEDROXYPROGESTERONE: DrugEntry = {
     },
   ],
   contraindications: [
-    'Active deep vein thrombosis or pulmonary embolism',
-    'Active or recent arterial thromboembolic disease',
-    'Current or past breast cancer',
+    'Active or prior deep vein thrombosis or pulmonary embolism',
+    'Active or prior arterial thromboembolic disease',
+    'Suspected, current or past breast cancer',
     'Impaired liver function or liver disease',
     'Known or suspected pregnancy',
+    'Undiagnosed genital bleeding, known or suspected estrogen- or progesterone-dependent neoplasia, or prior anaphylaxis or angioedema with PROVERA',
   ],
   cautions: [
     'Breakthrough bleeding common during first cycle of treatment',
@@ -8916,7 +8917,7 @@ const TRANEXAMIC_ACID: DrugEntry = {
     },
     {
       indication: 'Abnormal Uterine Bleeding (AUB)',
-      regimen: 'Oral: 1.3 g PO TID \u00d7 5 days. IV: 10 mg/kg IV (max 600 mg/dose) q8h. Reduces menstrual blood loss 30\u201355%. Can be used alone if hormonal therapy is contraindicated, or as adjunct to hormonal regimens. Does not affect fertility or cycle regularity.',
+      regimen: 'Oral: 1.3 g PO TID \u00d7 5 days. IV: 10 mg/kg IV (max 600 mg/dose) q8h. Reduces menstrual blood loss 30\u201355%. Oral tranexamic acid (TXA) is contraindicated with combined hormonal contraception (pill, patch or ring) because of thrombotic risk. Avoid oral TXA with active or prior thrombosis or intrinsic thrombotic risk. Check renal dosing. Does not affect fertility or cycle regularity.',
       weightCalc: { dosePerKg: 10, unit: 'mg', maxDose: 600, label: 'IV dosing (q8h)' },
     },
     {
@@ -8950,6 +8951,7 @@ const TRANEXAMIC_ACID: DrugEntry = {
     },
   ],
   contraindications: [
+    'Oral tranexamic acid (TXA) is contraindicated with combined hormonal contraception (pill, patch or ring) because of thrombotic risk. Avoid oral TXA with active or prior thrombosis or intrinsic thrombotic risk. Check renal dosing.',
     'Active thromboembolic disease (DVT, PE, stroke)',
     'Subarachnoid hemorrhage (risk of vasospasm)',
     'Impaired color vision (acquired defective)',
@@ -8959,7 +8961,6 @@ const TRANEXAMIC_ACID: DrugEntry = {
     'Seizure risk at high doses (>2 g)',
     'Renal impairment \u2014 dose reduce if CrCl <50 mL/min',
     'Thrombotic risk \u2014 avoid in patients with active DVT/PE',
-    'Concurrent OCP use requires careful consideration of additive thrombotic risk',
   ],
   monitoring: 'ICH: Repeat CT at 6h to assess hematoma stability. AUB: Bleeding pattern assessment. Watch for thrombotic complications.',
   notes: 'Competitively inhibits plasminogen activation, stabilizing clots. ICH: TICH-2 trial (2,325 patients) showed significant reduction in hematoma expansion but no functional outcome benefit. AUB: Cochrane review (Lethaby 2000) showed 30\u201355% reduction in menstrual blood loss. FDA-approved for cyclic heavy menstrual bleeding (Lysteda).',
