@@ -1623,7 +1623,7 @@ const LAZY_HASHES = {
   './infographics/wide-complex-tachycardia.html': '75747d52e6',
   './infographics/wrist-injuries.html': 'bb87eb596a',
   './infographics/xylazine-toxicity.html': 'c41e63537e',
-  './skill/skill-meta.json': '3a46fd5404',
+  './skill/skill-meta.json': '9c1c30a72e',
 };
 // AUTO-GENERATED ASSETS END
 
