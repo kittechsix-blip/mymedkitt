@@ -1,3 +1,4 @@
+import { obPanel } from './ob-patient.js';
 // myMedKitt — Specialty View (replaces category-view.ts)
 // Header in specialty color, 3D consult buttons, specialty-aware order.
 import { getAllCategories } from '../services/category-service.js';
@@ -76,6 +77,8 @@ export function renderSpecialtyView(container, categoryId) {
     header.appendChild(countEl);
     header.appendChild(homeBtn);
     wrapper.appendChild(header);
+    if (categoryId === 'ob-gyn')
+        wrapper.appendChild(obPanel());
     // Filter shared mode
     let trees = category.decisionTrees;
     if (isSharedMode()) {

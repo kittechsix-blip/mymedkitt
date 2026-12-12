@@ -12432,3 +12432,20 @@ body:has(> .contextual-toolbar) footer.legal-footer {
 }
 @media (prefers-reduced-motion: reduce) { .pwc__key { transition: none; } }
 /* end */
+
+/* Volatile OB history, kept separate from the consult's answers. */
+.ob-history { margin: 8px 12px; padding: 8px 12px; background: #fff7f8; color: #422534; border: 1px solid #e4c5cd; border-left: 4px solid #993a5d; border-radius: 14px; font: 15px/1.4 system-ui,sans-serif; text-align: left; }
+.ob-history .ob-row { display:flex; gap:8px; justify-content:space-between; align-items:center; flex-wrap:wrap; }
+.ob-history button, .ob-history input, .ob-history select { min-height:44px; border:1px solid #cfaab8; border-radius:10px; padding:7px 10px; color:#702444; background:white; font:600 16px/1.25 system-ui,sans-serif; white-space:normal; }
+.ob-history button { cursor:pointer; font-size:14px; }
+.ob-history .ob-row:first-child button, .ob-history button[type=submit] { background:#832749; color:white; border-color:#832749; }
+.ob-history .ob-summary { display:grid; gap:2px; font-variant-numeric:tabular-nums; padding:5px 0; }
+.ob-history .ob-summary strong { font-size:19px; word-spacing:4px; }
+.ob-history form, .ob-history label, .ob-history form div:not([hidden],.ob-row) { display:grid; gap:8px; min-width:0; }
+.ob-history label { font-size:14px; font-weight:600; gap:3px; }
+.ob-history input,.ob-history select { min-width:0; width:100%; box-sizing:border-box; }
+.ob-history .ob-counts { grid-template-columns:repeat(auto-fit,minmax(116px,1fr)); }
+.ob-history small { font-size:13px; color:#674c59; flex:1 1 120px; }
+.ob-history summary,.ob-history a { cursor:pointer; color:#792446; text-decoration:underline; padding:8px 0; }
+.ob-history [role=alert] { color:#9a1637; font-weight:600; }
+.ob-history [hidden] { display:none; }

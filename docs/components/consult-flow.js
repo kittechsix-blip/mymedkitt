@@ -1,3 +1,4 @@
+import { obPanel } from './ob-patient.js';
 // myMedKitt — Consult Flow (replaces tree-wizard.ts)
 // Renders stacked decision cards on pearl white background.
 // Uses ConsultFlowController for state management.
@@ -706,6 +707,9 @@ function renderFlow(container) {
     // Specialty-colored header
     const categoryId = currentConfig.categoryId || findCategoryId(currentTreeId ?? '');
     renderFlowHeader(container, categoryId);
+    if (categoryId === 'ob-gyn' || getAllCategories().some(c => c.id === 'ob-gyn' && c.decisionTrees.some(tree => tree.id === currentTreeId))) {
+        container.appendChild(obPanel());
+    }
     // Open-consult bar (colour, age, close) and the same-consult note
     renderOpenBar(container);
     // Consult search bar
