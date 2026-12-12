@@ -546,7 +546,7 @@ export const CHF_EXACERBATION_NODES: DecisionNode[] = [
     type: 'info',
     module: 4,
     title: 'Profound Shock — Vasopressor First',
-    body: '**SBP <80 — need BP support before inotrope can work**\n\n**[Norepinephrine](#/drug/norepinephrine/cardiogenic-shock)**\n- Start 0.1-0.5 mcg/kg/min\n- Strong alpha (vasoconstriction) + beta-1 (mild inotropy)\n- First-line vasopressor in cardiogenic shock\n\n**[Dopamine](#/drug/dopamine/cardiogenic-shock)**\n- 5-20 mcg/kg/min for combined inotrope + pressor\n- Higher doses = more alpha effect\n- More arrhythmias than norepinephrine\n\n**Once SBP >80:**\n- Add dobutamine or milrinone for inotropic support\n- Goal: wean vasopressor as cardiac output improves\n\n**Consider ECMO/mechanical support if:**\n- Refractory to 2+ vasopressors/inotropes\n- Lactate rising despite treatment\n- Transfer to ECMO center [1][2]',
+    body: '**SBP <80 — need BP support before inotrope can work**\n\n**[Norepinephrine](#/drug/norepinephrine/cardiogenic-shock)**\n- Start 8-12 mcg/min (about 0.1-0.15 mcg/kg/min at 80 kg), then titrate to response\n- Strong alpha (vasoconstriction) + beta-1 (mild inotropy)\n- First-line vasopressor in cardiogenic shock\n\n**[Dopamine](#/drug/dopamine/cardiogenic-shock)**\n- 5-20 mcg/kg/min for combined inotrope + pressor\n- Higher doses = more alpha effect\n- More arrhythmias than norepinephrine\n\n**Once SBP >80:**\n- Add dobutamine or milrinone for inotropic support\n- Goal: wean vasopressor as cardiac output improves\n\n**Consider ECMO/mechanical support if:**\n- Refractory to 2+ vasopressors/inotropes\n- Lactate rising despite treatment\n- Transfer to ECMO center [1][2]',
     citation: [1, 2],
     treatment: {
       firstLine: {
