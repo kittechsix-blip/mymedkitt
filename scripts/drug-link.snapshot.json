@@ -478,7 +478,6 @@
  "Massive Transfusion Protocol [route: IV]": null,
  "Medroxyprogesterone 1% [route: Ophthalmic]": null,
  "Medroxyprogesterone Acetate (MPA) [route: PO]": "medroxyprogesterone",
- "Medroxyprogesterone Acetate [route: PO]": "medroxyprogesterone",
  "Merocel sponge [route: Intranasal]": null,
  "Meropenem + Vancomycin + Clindamycin [route: IV]": "meropenem",
  "Meropenem + Vancomycin + Dexamethasone [route: IV]": "meropenem",

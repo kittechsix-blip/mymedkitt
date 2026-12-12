@@ -3619,7 +3619,7 @@ const AUB_TREATMENT_TABLE: InfoPage = {
   sections: [
     {
       heading: 'IV Conjugated Equine Estrogen (Premarin)',
-      body: '**Dose:** 25 mg IV q4\u20136h for up to 24h\n**Efficacy:** 72% stop bleeding within 8h\n**Key CI:** Current or prior venous or arterial thrombosis, breast cancer, liver disease or impairment\n**Notes:** Only FDA-approved treatment for acute AUB. Must follow with progestin (MPA 10 mg PO \u00d7 10d). Premedicate with antiemetic.',
+      body: "Only for confirmed hormonal AUB without organic pathology. No empiric estrogen for unexplained or postmenopausal bleeding. Exclude pregnancy, current or prior VTE, stroke or MI, thrombophilia, breast cancer history or suspicion, estrogen-dependent malignancy, hepatic disease and allergy. Avoid concurrent TXA.\n**Dose:** 25 mg IV slowly once. May repeat in 6–12 hours if needed after reassessment.\nAfter control, arrange progestin therapy with GYN. Screen for progestin contraindications independently. [4,5]",
     },
     {
       heading: 'Combined Oral Contraceptives (OCPs)',
@@ -3631,17 +3631,22 @@ const AUB_TREATMENT_TABLE: InfoPage = {
     },
     {
       heading: 'Tranexamic Acid (TXA)',
-      body: '**Dose:** [Tranexamic Acid](#/drug/tranexamic-acid/aub) 1.3 g PO TID \u00d7 5 days OR 10 mg/kg IV (max 600 mg) q8h\n**Efficacy:** Reduces menstrual blood loss 30\u201355%\n**Key CI:** Active thrombosis, impaired color vision\n**Notes:** Antifibrinolytic \u2014 Oral tranexamic acid (TXA) is contraindicated with combined hormonal contraception (pill, patch or ring) because of thrombotic risk. Avoid oral TXA with active or prior thrombosis or intrinsic thrombotic risk. Check renal dosing.',
+      body: '**Dose:** [Tranexamic Acid](#/drug/tranexamic-acid/aub) 1.3 g PO TID \u00d7 5 days OR 10 mg/kg IV (max 600 mg/dose) q8h at ≤100 mg/min [5,8]\n**Efficacy:** Reduces menstrual blood loss 30\u201355%\n**IV precautions:** Avoid concurrent estrogen, active intravascular clotting, SAH and hypersensitivity. Check renal dosing. [5]\n**Notes:** Antifibrinolytic \u2014 Oral tranexamic acid (TXA) is contraindicated with combined hormonal contraception (pill, patch or ring) because of thrombotic risk. Avoid oral TXA with active or prior thrombosis or intrinsic thrombotic risk. Check renal dosing.',
     },
     {
       heading: 'Intrauterine Tamponade (Procedural)',
-      body: '**Method:** 26F Foley catheter inflated with 30 mL saline in uterine cavity. Bakri balloon (up to 300 mL) for enlarged uterus. Alternative: gauze packing with thrombin.\n**When:** GYN unavailable and medical therapy insufficient\n**Notes:** Temporizing measure while arranging definitive care. Consult GYN STAT.',
+      body: "For refractory confirmed nonpregnant uterine bleeding, consider GYN-guided intrauterine Foley tamponade as a bridge to definitive control. Evidence is limited. Exclude infection, perforation and cavity distortion. Avoid blind packing. Bakri is a postpartum device. [6,7]",
     },
   ],
   citations: [
     { num: 1, text: 'ACOG Committee Opinion No. 557. Management of Acute AUB. Obstet Gynecol. 2013;121(4):891-896.' },
     { num: 2, text: 'DeVore GR, et al. IV Premarin for DUB. Obstet Gynecol. 1982;59(3):285-291.' },
     { num: 3, text: 'Munro MG, et al. Oral MPA and OCPs for acute uterine bleeding: RCT. Obstet Gynecol. 2006;108:924-929.' },
+    { num: 4, text: "Pfizer · Premarin IV labeling https://labeling.pfizer.com/showlabeling.aspx?id=467" },
+    { num: 5, text: "DailyMed · TXA injection labeling https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=80465b90-3f92-4e35-b2ba-69871bbd4a7f" },
+    { num: 6, text: "Munro et al. · acute AUB, tamponade and procedures https://pmc.ncbi.nlm.nih.gov/articles/PMC3783080/" },
+    { num: 7, text: "CooperSurgical · Bakri indications and exclusions https://www.coopersurgical.com/wp-content/uploads/2025/05/Bakri-Instructions-for-Use.pdf" },
+    { num: 8, text: "MSF Clinical Guidelines. Abnormal uterine bleeding (in the absence of pregnancy), p. 323. https://medicalguidelines.msf.org/sites/default/files/2025-07/guideline-170-en.pdf#page=323" },
   ],
 };
 
@@ -3652,11 +3657,11 @@ const AUB_TREATMENT_TABLE: InfoPage = {
 const AUB_SURGICAL: InfoPage = {
   id: 'aub-surgical',
   title: 'Surgical Management Options',
-  subtitle: 'When medical therapy fails or is contraindicated',
+  subtitle: 'Clinical instability, treatment failure or medication contraindications',
   sections: [
     {
       heading: 'Indications for Surgery',
-      body: '\u2022 Clinically unstable despite medical management\n\u2022 Failed medical therapy\n\u2022 Contraindications to all medical therapies\n\u2022 Suspected structural pathology requiring tissue diagnosis\n\u2022 Known malignancy',
+      body: '\u2022 Clinical instability warrants immediate surgical evaluation\n\u2022 Failed medical therapy\n\u2022 Contraindications to all medical therapies\n\u2022 Suspected structural pathology requiring tissue diagnosis\n\u2022 Known malignancy',
     },
     {
       heading: 'D&C with Hysteroscopy',

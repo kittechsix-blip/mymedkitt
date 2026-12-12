@@ -326,7 +326,7 @@ export const STOP_PAGES_01 = {
             },
             {
                 heading: '🛑 Do NOT give IV conjugated estrogen without planning a progestin follow-up',
-                body: 'Avoid empiric estrogen in postmenopausal or undiagnosed bleeding. In eligible premenopausal patients, IV estrogen (Premarin 25 mg IV) effectively stops bleeding but causes endometrial proliferation. It must be followed within 24 hours by a progestin (e.g., MPA 10 mg PO daily × 10 days) to prevent rebound hemorrhage. [See estrogen treatment node](#/node/aub-rx-estrogen).',
+                body: "Only for confirmed hormonal AUB without organic pathology. No empiric estrogen for unexplained or postmenopausal bleeding. Exclude pregnancy, current or prior VTE, stroke or MI, thrombophilia, breast cancer history or suspicion, estrogen-dependent malignancy, hepatic disease and allergy. Avoid concurrent TXA. After control, arrange progestin therapy with GYN. Screen for progestin contraindications independently. [See estrogen treatment node](#/node/aub-rx-estrogen).",
             },
             {
                 heading: '🛑 Do NOT use NSAIDs if coagulopathy is suspected',
@@ -342,7 +342,7 @@ export const STOP_PAGES_01 = {
             },
             {
                 heading: '🛑 Do NOT give DDAVP to a massively hemorrhaging patient receiving IV fluids',
-                body: 'Desmopressin causes fluid retention and hyponatremia — combining it with aggressive IV resuscitation can precipitate dangerous dilutional hyponatremia. Use tranexamic acid as first-line in the unstable patient. [See coagulopathy node](#/node/aub-coagulopathy).',
+                body: 'Desmopressin causes fluid retention and hyponatremia — combining it with aggressive IV resuscitation can precipitate dangerous dilutional hyponatremia. Prioritize blood and source control. Consult hematology for targeted treatment. Avoid concurrent TXA and estrogen. [See coagulopathy node](#/node/aub-coagulopathy).',
             },
             {
                 heading: '🛑 Do NOT delay GYN consult in unstable AUB',

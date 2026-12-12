@@ -1,13 +1,15 @@
 // MedKitt — Abnormal Uterine Bleeding (AUB)
 // Based on ACOG Committee Opinion 557 (2013, reaffirmed 2019) + Mendez ER Lecture
 // Stability → Workup → PALM-COEIN → Treatment → Disposition
-// 5 modules, 23 nodes total.
+// 5 modules, 24 pathway nodes and 7 Rapid destinations.
 
 import type { DecisionNode } from '../../models/types.js';
 import type { Citation } from './neurosyphilis.js';
 
 export const AUB_CRITICAL_ACTIONS = [
-  { text: 'Unstable bleeding requires immediate resuscitation, blood bank activation and emergency GYN assessment for source control.', nodeId: 'aub-hemodynamic' },
+  { text: 'Hemorrhagic shock: activate MTP, give emergency blood and mobilize OB/GYN, anesthesia and OR now.', nodeId: 'aub-hemodynamic' },
+  { text: 'No empiric estrogen for unexplained or postmenopausal bleeding. Avoid concurrent TXA. Plan progestin after estrogen.', nodeId: 'aub-rx-estrogen' },
+  { text: 'Identify the source before tamponade. Use Bakri only for postpartum bleeding.', nodeId: 'aub-hemodynamic' },
   { text: 'Unstable postmenopausal bleeding requires emergency GYN care. Avoid empiric estrogen.', nodeId: 'aub-pmb-unstable' },
   { text: 'Before menopause, exclude pregnancy and assess cause and contraindications before hormonal treatment.', nodeId: 'aub-pregnancy' },
   { text: 'Postmenopausal bleeding usually needs TVUS and sampling, even with a thin stripe. Before menopause, use age and risk.', nodeId: 'aub-imaging' },
@@ -89,33 +91,15 @@ export const AUB_NODES: DecisionNode[] = [
     type: 'info',
     module: 1,
     title: 'Unstable AUB · Premenopausal only',
-    body: '**Immediate resuscitation:**\n• 2 large-bore IVs, IV crystalloid bolus\n• **Type & crossmatch** — prepare for PRBC transfusion\n• Activate MTP if massive hemorrhage\n• **hCG stat** — must rule out pregnancy\n\n**Acute hemostatic therapy:**\n• [Tranexamic Acid](#/drug/tranexamic-acid/aub) 1 g IV over 10 min\n• [Conjugated Estrogen (Premarin)](#/drug/conjugated-estrogen/unstable aub) 25 mg IV q4-6h\n• **Emergent GYN consult**\n\n**If GYN unavailable — intrauterine tamponade:**\n• 26F Foley catheter — inflate balloon with **30 mL saline** in uterine cavity\n• Bakri balloon (up to 300 mL) if available or uterus enlarged\n• Alternative: gauze packing impregnated with **5000 units thrombin** in 5 mL sterile saline\n• Stabilize cervix with tenaculum or ring forceps before insertion\n• Thread balloon/gauze through cervical os into uterus',
-    citation: [1, 3, 6, 7],
+    body: "**Activate massive transfusion for hemorrhagic shock. Call OB/GYN, anesthesia and the OR now.** Begin transfer during resuscitation if local capability is limited. [2,3]\n\nTwo large-bore IVs or IO, warmed emergency-release RBCs and balanced components per protocol. Send hCG if pregnancy is possible, type and crossmatch, CBC, coagulation studies, fibrinogen and ionized calcium. Do not wait for hemoglobin or imaging. [Resuscitation details](#/node/aub-rapid-blood)\n\n**Identify the source during resuscitation.** [Pregnancy or recent delivery](#/node/aub-rapid-source) requires obstetric evaluation. Early pregnancy with shock raises concern for ruptured ectopic. [Postpartum hemorrhage](#/node/aub-rapid-birth) requires its own treatment bundle. [17,18]\n\n**Control bleeding now.** Apply direct pressure to visible tears. [Packing or intrauterine Foley](#/node/aub-rapid-pressure) depends on source and operator expertise. Do not pack the uterine cavity blindly. [Bakri](#/node/aub-rapid-bakri) is for postpartum bleeding only. [19,20,24]\n\n[Review anticoagulants and reverse in parallel](#/node/aub-rapid-reverse). Escalate ongoing shock directly to surgery. Alert IR early for potential embolization. [2,20,26]\n\n**Avoid concurrent [IV estrogen](#/drug/conjugated-estrogen/unstable aub) and [TXA](#/drug/tranexamic-acid/aub).** No empiric estrogen for unexplained or postmenopausal bleeding. [Check drug eligibility](#/node/aub-rapid-aub) before selecting an adjunct. [22,23]",
+    citation: [2, 3, 17, 18, 19, 20, 22, 23, 24, 26],
     images: [
       { src: 'images/aub/aub-tamponade.svg', alt: 'Schematic of the uterus with an inflated intrauterine balloon filling the cavity above the internal os; the catheter passes through the cervix and vagina to a saline syringe', caption: 'Intrauterine balloon tamponade: the inflated balloon fills the uterine cavity and compresses the bleeding endometrium; the catheter exits through the cervix (original diagram).', uncapped: true },
     ],
-    treatment: {
-      firstLine: {
-        drug: 'Tranexamic Acid',
-        dose: '1 g',
-        route: 'IV',
-        frequency: 'Once, over 10 minutes',
-        duration: 'Single dose',
-        notes: 'Antifibrinolytic for acute hemostasis',
-      },
-      alternative: {
-        drug: 'Conjugated Estrogen (Premarin)',
-        dose: '25 mg',
-        route: 'IV',
-        frequency: 'Every 4-6 hours',
-        duration: 'Up to 24 hours (max 6 doses)',
-        notes: 'Give concurrently with TXA. Must follow with progestin.',
-      },
-      monitoring: 'Serial vitals, CBC q4-6h, urine output. Activate MTP if ongoing hemorrhage.',
-    },
+
     next: 'aub-treatment-unstable',
 
-    summary: 'TXA 1g IV + conjugated estrogen 25mg IV, activate MTP if massive — Foley balloon tamponade 30mL if GYN unavailable',
+    summary: "Emergency blood and OB/GYN source control now. Check pregnancy, recent delivery, anticoagulants and drug exclusions in parallel.",
     safetyLevel: 'critical',
   },
 
@@ -329,23 +313,23 @@ export const AUB_NODES: DecisionNode[] = [
     type: 'question',
     module: 4,
     title: 'Ongoing Unstable Bleeding',
-    body: 'Reassess hemodynamics after initial resuscitation and IV conjugated estrogen.\n\n**If bleeding controlled:** transition to oral medical management.\n**If refractory** despite IV estrogen and tamponade: emergent procedural intervention needed.',
-    citation: [1, 3],
+    body: "Reassess perfusion, ongoing loss and transfusion needs continuously. Continued shock or brisk bleeding requires immediate operative management. Do not wait for medication or tamponade failure. [2,20]\n\nOnce stable, confirm nonpregnant uterine bleeding and determine the cause before choosing ongoing therapy. Unexplained postmenopausal bleeding requires urgent GYN assessment and tissue diagnosis.",
+    citation: [2, 20, 22],
     options: [
       {
         label: 'Bleeding controlled',
-        description: 'Hemodynamics improved — proceed to oral medical management',
+        description: 'Stable with confirmed nonpregnant reproductive-age AUB. Review eligibility.',
         next: 'aub-treatment-medical',
       },
       {
         label: 'Refractory — needs procedural intervention',
-        description: 'Ongoing hemorrhage despite medical therapy and tamponade',
+        description: 'Ongoing hemorrhage or shock. Do not delay for a medication trial.',
         next: 'aub-surgical',
         urgency: 'critical',
       },
     ],
 
-    summary: 'Reassess after resuscitation — bleeding controlled moves to oral therapy, refractory needs procedural intervention',
+    summary: "Persistent instability requires emergency source control. Select ongoing therapy only after stabilization and diagnosis.",
   },
 
   {
@@ -353,12 +337,12 @@ export const AUB_NODES: DecisionNode[] = [
     type: 'question',
     module: 4,
     title: 'Medical Management Selection',
-    body: 'Medical therapy is the **preferred initial treatment** for most patients with acute AUB.\n\n[Pill Guide: compare active tablets](#/info/aub-ocp-guide)\nOral tranexamic acid (TXA) is contraindicated with combined hormonal contraception (pill, patch or ring) because of thrombotic risk.\n\n[AUB Treatment Regimens](#/info/aub-treatment-table) — comparison table with dosing, efficacy, and contraindications\n\nChoose regimen based on severity, contraindications, and patient factors. All hormonal therapies require **pregnancy exclusion** (already confirmed).',
+    body: 'Medical therapy is the **preferred initial treatment** for most patients with acute AUB.\n\n[Pill Guide: compare active tablets](#/info/aub-ocp-guide)\nOral tranexamic acid (TXA) is contraindicated with combined hormonal contraception (pill, patch or ring) because of thrombotic risk.\n\n[AUB Treatment Regimens](#/info/aub-treatment-table) — comparison table with dosing, efficacy, and contraindications\n\nChoose regimen based on severity, contraindications, and patient factors. Confirm pregnancy exclusion. Unexplained or postmenopausal bleeding requires GYN evaluation before treatment.',
     citation: [1, 2],
     options: [
       {
         label: 'IV Conjugated Estrogen (Premarin)',
-        description: 'Heavy active bleeding — most rapid onset (72% efficacy in 8h)',
+        description: 'Confirmed hormonal AUB only. Exclude thrombotic risks and concurrent TXA.',
         next: 'aub-rx-estrogen',
         urgency: 'urgent',
       },
@@ -387,30 +371,22 @@ export const AUB_NODES: DecisionNode[] = [
     type: 'info',
     module: 4,
     title: 'IV Conjugated Estrogen (Premarin)',
-    body: '[Conjugated Estrogen](#/drug/conjugated-estrogen/unstable aub) **25 mg IV** q4-6h for up to **24 hours** (max 6 doses).\n\n**Efficacy:** 72% stop bleeding within 8 hours.\n\nOnly FDA-approved treatment for acute AUB.\n\n**MUST follow with progestin** — [Medroxyprogesterone](#/drug/medroxyprogesterone/post-estrogen stabilization) 10 mg PO daily × 10 days after bleeding controlled. Unopposed estrogen risks endometrial hyperplasia and rebound bleeding.\n\n**Start antiemetic prophylactically** (ondansetron) — IV estrogen causes significant nausea.\n\n**Contraindications:**\n• Active or past VTE/PE\n• Breast cancer (estrogen-receptor positive)\n• Active hepatic disease\n• Known thrombophilia\n\nUse with **caution** in patients with cardiovascular or thromboembolic risk factors.',
-    citation: [2, 7],
+    body: "**Eligibility first.** Only for confirmed hormonal AUB without organic pathology. No empiric estrogen for unexplained or postmenopausal bleeding. Exclude pregnancy, current or prior VTE, stroke or MI, thrombophilia, breast cancer history or suspicion, estrogen-dependent malignancy, hepatic disease and allergy. Avoid concurrent TXA. [22,23]\n\n**[Conjugated estrogen](#/drug/conjugated-estrogen/unstable aub)** 25 mg IV slowly once. May repeat in 6–12 hours if needed after reassessment. [22]\n\nAfter control, arrange progestin therapy with GYN. Check [medroxyprogesterone eligibility](#/drug/medroxyprogesterone/post-iv estrogen stabilization) independently before prescribing. [20,34]\n\nPersistent shock requires urgent procedural control. Do not wait for a repeat dose.",
+    citation: [2, 7, 20, 22, 23, 34],
     treatment: {
-      firstLine: {
-        drug: 'Conjugated Estrogen (Premarin)',
-        dose: '25 mg',
-        route: 'IV',
-        frequency: 'Every 4-6 hours',
-        duration: 'Up to 24 hours (max 6 doses)',
-        notes: 'Only FDA-approved treatment for acute AUB. 72% efficacy within 8 hours. Give antiemetic prophylaxis.',
+      "firstLine": {
+        "drug": "Conjugated Estrogen (Premarin)",
+        "dose": "25 mg",
+        "route": "IV",
+        "frequency": "Administer slowly once. Repeat in 6–12 hours only if needed after reassessment.",
+        "notes": "Only for confirmed hormonal AUB without organic pathology. No empiric estrogen for unexplained or postmenopausal bleeding. Exclude pregnancy, current or prior VTE, stroke or MI, thrombophilia, breast cancer history or suspicion, estrogen-dependent malignancy, hepatic disease and allergy. Avoid concurrent TXA.",
+        "duration": "Single dose with reassessment before any repeat"
       },
-      alternative: {
-        drug: 'Medroxyprogesterone Acetate',
-        dose: '10 mg',
-        route: 'PO',
-        frequency: 'Daily',
-        duration: '10 days',
-        notes: 'REQUIRED follow-up after IV estrogen to prevent endometrial hyperplasia and rebound bleeding.',
-      },
-      monitoring: 'Serial vitals, CBC. Monitor for nausea, VTE symptoms. Reassess hemostasis q4-6h.',
+      "monitoring": "Reassess perfusion, ongoing bleeding and thrombosis risk. After control, arrange progestin therapy with GYN. Screen for progestin contraindications independently."
     },
     next: 'aub-disposition',
 
-    summary: 'IV Premarin 25mg q4-6h (max 24h) — MUST follow with progestin to prevent rebound; contraindicated in VTE/thrombophilia',
+    summary: "IV estrogen only for eligible hormonal AUB. Avoid concurrent TXA. Arrange progestin after control.",
     safetyLevel: 'warning',
   },
 
@@ -473,8 +449,8 @@ export const AUB_NODES: DecisionNode[] = [
     type: 'info',
     module: 4,
     title: 'Tranexamic Acid (TXA)',
-    body: '[Tranexamic Acid](#/drug/tranexamic-acid/aub) — antifibrinolytic that prevents fibrin degradation.\n\n**Dosing:**\n• **Oral:** 1.3 g PO TID × 5 days\n• **IV:** 10 mg/kg IV (max 600 mg/dose) q8h\n\n**Efficacy:** Reduces menstrual blood loss **30-55%**.\n\nOral tranexamic acid (TXA) is contraindicated with combined hormonal contraception (pill, patch or ring) because of thrombotic risk. Avoid oral TXA with active or prior thrombosis or intrinsic thrombotic risk. Check renal dosing. [Pill Guide](#/info/aub-ocp-guide)\n\nDoes not affect fertility or cycle regularity.\n\n**Contraindications:**\n• Active thromboembolic disease (DVT, PE)\n• Impaired color vision\n• Subarachnoid hemorrhage\n\nCheck all current contraceptives before prescribing oral TXA.',
-    citation: [2, 9],
+    body: '[Tranexamic Acid](#/drug/tranexamic-acid/aub) — antifibrinolytic that prevents fibrin degradation.\n\n**Dosing:**\n• **Oral:** 1.3 g PO TID × 5 days\n• **IV:** 10 mg/kg IV (max 600 mg/dose) q8h per MSF (rate ≤100 mg/min). Off-label. Avoid concurrent estrogen, active intravascular clotting, SAH and hypersensitivity. Check renal dosing. Never neuraxial. [21,23,37]\n\n**Efficacy:** Reduces menstrual blood loss **30-55%**.\n\nOral tranexamic acid (TXA) is contraindicated with combined hormonal contraception (pill, patch or ring) because of thrombotic risk. Avoid oral TXA with active or prior thrombosis or intrinsic thrombotic risk. Check renal dosing. [Pill Guide](#/info/aub-ocp-guide)\n\nDoes not affect fertility or cycle regularity.\n\n**Contraindications:**\n• Active thromboembolic disease (DVT, PE)\n• Impaired color vision\n• Subarachnoid hemorrhage\n\nCheck all current contraceptives before prescribing oral TXA.',
+    citation: [2, 9, 21, 23, 37],
     treatment: {
       firstLine: {
         drug: 'Tranexamic Acid (Lysteda)',
@@ -488,9 +464,9 @@ export const AUB_NODES: DecisionNode[] = [
         drug: 'Tranexamic Acid',
         dose: '10 mg/kg (max 600 mg/dose)',
         route: 'IV',
-        frequency: 'Every 8 hours',
-        duration: 'Until bleeding controlled',
-        notes: 'IV route for acute severe bleeding or when PO not tolerated.',
+        frequency: 'Every 8 hours at ≤100 mg/min',
+        duration: 'Reassess bleeding and renal function before repeat dosing',
+        notes: 'Off-label for selected AUB. Avoid concurrent estrogen. Check renal function and thrombotic risk.',
       },
       monitoring: 'Monitor for VTE symptoms. Oral tranexamic acid (TXA) is contraindicated with combined hormonal contraception (pill, patch or ring) because of thrombotic risk.',
     },
@@ -504,7 +480,7 @@ export const AUB_NODES: DecisionNode[] = [
     type: 'result',
     module: 4,
     title: 'Surgical / Procedural Management',
-    body: '[Surgical Management Options](#/info/aub-surgical) — procedure comparison table\n\n**Indications for surgical management:**\n• Hemodynamically unstable despite medical therapy\n• Failure of medical management\n• Suspected structural pathology requiring tissue diagnosis\n• Contraindications to all medical therapies\n\n**Options (GYN to determine):**\n• **D&C with hysteroscopy** — diagnostic + therapeutic, preferred if intrauterine pathology suspected\n• **Endometrial ablation** — only if childbearing complete and malignancy excluded\n• **Uterine artery embolization (UAE)** — for fibroids or refractory bleeding\n• **Hysterectomy** — definitive treatment for refractory cases\n\nD&C alone (without hysteroscopy) is inadequate for evaluation and provides only temporary reduction in bleeding.',
+    body: '[Surgical Management Options](#/info/aub-surgical) — procedure comparison table\n\n**Indications for surgical management:**\n• Hemodynamically unstable at presentation or during care\n• Failure of medical management\n• Suspected structural pathology requiring tissue diagnosis\n• Contraindications to all medical therapies\n\n**Options (GYN to determine):**\n• **D&C with hysteroscopy** — diagnostic + therapeutic, preferred if intrauterine pathology suspected\n• **Endometrial ablation** — only if childbearing complete and malignancy excluded\n• **Uterine artery embolization (UAE)** — for fibroids or refractory bleeding\n• **Hysterectomy** — definitive treatment for refractory cases\n\nD&C alone (without hysteroscopy) is inadequate for evaluation and provides only temporary reduction in bleeding.',
     recommendation: 'Emergent GYN consult. Admit for procedural intervention.',
     confidence: 'definitive',
     citation: [1, 2],
@@ -543,29 +519,11 @@ export const AUB_NODES: DecisionNode[] = [
     type: 'result',
     module: 5,
     title: 'Admit',
-    body: '**Admission orders:**\n• GYN consult (or Medicine with GYN consult)\n• Continue medical management (IV estrogen, TXA, progestins as indicated)\n• Serial CBC q6-8h\n• Type & crossmatch — keep active\n• Transfuse PRBCs if Hgb <7 or symptomatic\n• Reassess need for procedural intervention\n• Hematology consult if coagulopathy identified\n• VTE prophylaxis once hemostasis achieved',
-    recommendation: 'Admit to GYN or Medicine. Continue IV hormonal therapy. Serial Hgb monitoring.',
+    body: "**Admit with GYN.** Shock or ongoing major blood loss requires immediate source control, blood products and critical care support. Do not wait for a hemoglobin threshold. [2,3]\n\nMaintain a current crossmatch. Follow bleeding, perfusion, CBC, coagulation studies and fibrinogen. Involve hematology for suspected coagulopathy. [5,6]\n\nContinue only the selected, eligible treatment after reassessment. Avoid IV estrogen with TXA. If estrogen was given, coordinate progestin follow-up. [20,22,23]",
+    recommendation: "Admit with GYN. Reassess source control and eligibility before further medication.",
     confidence: 'recommended',
-    citation: [1],
-    treatment: {
-      firstLine: {
-        drug: 'Conjugated Estrogen (Premarin)',
-        dose: '25 mg',
-        route: 'IV',
-        frequency: 'Every 4-6 hours',
-        duration: 'Until bleeding controlled (max 24h)',
-        notes: 'Continue IV estrogen until stable. Transition to oral therapy when controlled.',
-      },
-      alternative: {
-        drug: 'Tranexamic Acid',
-        dose: '1 g',
-        route: 'IV',
-        frequency: 'Every 8 hours',
-        duration: 'Until bleeding controlled',
-        notes: 'Can be used as adjunct to hormonal therapy.',
-      },
-      monitoring: 'Serial CBC q6-8h. Keep type & crossmatch active. Transfuse PRBCs if Hgb <7 or symptomatic. VTE prophylaxis once hemostasis achieved.',
-    },
+    citation: [2, 3, 5, 6, 20, 22, 23],
+
   },
 
   {
@@ -577,6 +535,85 @@ export const AUB_NODES: DecisionNode[] = [
     recommendation: 'Continue the selected treatment, add iron if anemic and arrange gynecology follow-up in 1-2 weeks.',
     confidence: 'recommended',
     citation: [1, 2],
+  },
+
+  // Direct destinations for the AUB Rapid card. Keep emergency branches independent.
+  {
+    "id": "aub-rapid-blood",
+    "type": "result",
+    "module": 1,
+    "title": "Activate MTP and mobilize the OR",
+    "body": "**OB/GYN + anesthesia + OR**\n- Activate massive transfusion and OR. Give emergency RBCs now. Call OB/GYN and anesthesia to bedside. Start transfer if unavailable.\n- Support airway and oxygenation. Two large IVs or IO. Give warmed emergency-release RBCs now, then balanced products per MTP. Do not wait for Hb.\n- Send type/cross, CBC, PT/INR, aPTT, fibrinogen, ionized calcium, lactate and stat hCG if pregnancy possible. Repeat during active loss.\n- Quantify ongoing loss. Recheck perfusion, temperature and calcium after each pack. Correct hypocalcemia per MTP. Alert IR and blood bank early.\n- Persistent shock or escalating blood needs → operative control now. Do not wait for imaging, reversal, balloon response or IR availability.\n\n**Sources** [2, 3, 17, 18]",
+    "citation": [2, 3, 17, 18],
+    "safetyLevel": "critical",
+    "recommendation": "Activate massive transfusion and OR. Give emergency RBCs now. Call OB/GYN and anesthesia to bedside. Start transfer if unavailable.",
+    "confidence": "recommended"
+  },
+  {
+    "id": "aub-rapid-source",
+    "type": "result",
+    "module": 1,
+    "title": "Identify the bleeding source",
+    "body": "**Pregnant or postpartum?**\n- Check recent birth, miscarriage or procedure. Bedside US for free fluid, pregnancy location and uterine contents while blood runs.\n- Early pregnancy or unknown location with shock → presume ruptured ectopic until excluded. Emergency laparoscopy or laparotomy even with scant vaginal loss.\n- Later pregnancy → left uterine displacement for a large uterus, OB, neonatal team and urgent delivery assessment. No digital exam until previa excluded.\n- Painful rigid uterus → consider abruption and DIC even with little visible blood. A normal ultrasound cannot exclude abruption.\n- Loss or abortion with retained tissue → urgent suction evacuation by trained team. Suspected perforation → surgery. Sepsis → IV broad-spectrum antibiotics now.\n- Nonpregnant → suction and speculum to distinguish vaginal injury, cervical mass and bleeding through the os. Apply direct pressure to a visible source.\n- Postmenopausal bleeding → no empiric estrogen. Urgent GYN for exam under anesthesia, hemostasis and tissue diagnosis. Engage GYN oncology for a mass.\n\n**Sources** [2, 3, 18, 20, 25]",
+    "citation": [2, 3, 18, 20, 25],
+    "safetyLevel": "critical",
+    "recommendation": "Check recent birth, miscarriage or procedure. Bedside US for free fluid, pregnancy location and uterine contents while blood runs.",
+    "confidence": "recommended"
+  },
+  {
+    "id": "aub-rapid-pressure",
+    "type": "result",
+    "module": 1,
+    "title": "Direct pressure, packing and uterine tamponade",
+    "body": "**Pack vs uterine Foley**\n- Vaginal tear → direct pressure and repair under visualization. Deep or expanding injury → OR. Friable tumor → avoid blind clamps or sutures.\n- Vaginal or cervical bleeding → under vision pack continuous gauze firmly against the source. Consider TXA-soaked gauze per local protocol only.\n- Topical TXA is off-label with limited evidence and no standard vaginal dose. Do not blindly pack the uterus. Place a urinary Foley for drainage.\n- Count packs, leave a retrieval tail, record time and removal owner. Monitor for concealed loss. Persistent bleeding → immediate OR or arterial embolization.\n- Refractory nonpregnant uterine bleeding through the os → GYN-guided intrauterine Foley as a bridge only. Limited case evidence.\n- Exclude pregnancy, infection, perforation and distorted cavity. Trained operator under US guidance may pass a 30 mL balloon Foley through the cervix.\n- Confirm intrauterine position, fill incrementally within rated volume to effect. Stop for resistance or pain. Monitor drainage and shock. GYN directs removal.\n- GYN may perform hysteroscopy with D&C for intracavitary pathology. Suspected AVM → avoid curettage, call IR. Refractory loss → embolization or hysterectomy.\n\n**Sources** [2, 3, 20, 24, 25]",
+    "citation": [2, 3, 20, 24, 25],
+    "safetyLevel": "critical",
+    "recommendation": "Vaginal tear → direct pressure and repair under visualization. Deep or expanding injury → OR. Friable tumor → avoid blind clamps or sutures.",
+    "confidence": "recommended"
+  },
+  {
+    "id": "aub-rapid-aub",
+    "type": "result",
+    "module": 1,
+    "title": "Acute AUB medication eligibility",
+    "body": "**No empiric estrogen**\n- No empiric estrogen for postmenopausal or unexplained bleeding. Exclude pregnancy and recent delivery. Source control continues.\n- Before estrogen exclude organic disease, estrogen-sensitive cancer, liver disease and thrombophilia.\n- Avoid estrogen with current or prior VTE, stroke or MI. Screen for severe HTN, migraine with aura, smoking at age ≥35 and drug allergy.\n- Eligible hormonal AUB only → GYN may give conjugated estrogens 25 mg IV slowly. Label allows repeat in 6–12 h if needed. Plan progestin after control.\n- Selected nonpregnant AUB only, off-label TXA 10 mg/kg IV every 8 h (max 600 mg/dose, rate ≤100 mg/min) per MSF dosing. Check renal and clot risk.\n- Avoid TXA with active intravascular clotting, SAH or allergy. Never neuraxial. Avoid with estrogen. Oral TXA plus combined contraception is contraindicated.\n- Stable only → oral medroxyprogesterone 20 mg three times daily for 7 days then 20 mg daily for 3 weeks if eligible. No oral regimen rescues shock.\n- No MPA for unexplained bleeding, pregnancy, VTE or arterial events (even prior), breast or hormone-dependent cancer, liver disease or allergy.\n\n**Sources** [2, 3, 20, 21, 22, 23, 33, 34, 37]",
+    "citation": [2, 3, 20, 21, 22, 23, 33, 34, 37],
+    "safetyLevel": "critical",
+    "recommendation": "No empiric estrogen for postmenopausal or unexplained bleeding. Exclude pregnancy and recent delivery. Source control continues.",
+    "confidence": "recommended"
+  },
+  {
+    "id": "aub-rapid-reverse",
+    "type": "result",
+    "module": 1,
+    "title": "Reversal and factor replacement",
+    "body": "**Check last dose**\n- Hold anticoagulant. Call pharmacy and hematology. Warfarin → vitamin K + PCC if eligible. Dabigatran → idarucizumab. Check time, dose and renal function.\n- Warfarin → vitamin K 10 mg IV over 30 min plus 4F-PCC. INR 2 to <4, 4–6, >6 → 25, 35, 50 units/kg IV respectively, cap weight at 100 kg. Recheck INR.\n- If PCC unavailable use plasma for warfarin. Avoid Kcentra in HIT, DIC or severe component allergy. PCC carries thrombosis risk. Do not stack reversal agents.\n- Active apixaban, rivaroxaban or edoxaban → 4F-PCC per protocol (UW example 2,000 units IV off-label). Andexxa sales ended in the US in 2025.\n- Dabigatran → idarucizumab 5 g IV as two consecutive 2.5 g doses. Monitor rebound. If unavailable discuss dialysis or PCC with hematology.\n- UFH → protamine 1 mg per 100 units just given, reduce for elapsed time. For either heparin give slowly IV, max 50 mg over 10 min. Watch for anaphylaxis.\n- Enoxaparin <8 h → protamine 1 mg per mg, 8–12 h → 0.5 mg per mg. Dalteparin use same ratios per 100 units. Partial reversal. Check renal delay.\n- PPH fibrinogen <200 mg/dL → cryoprecipitate to ≥200. Active microvascular bleeding with platelets <50,000/μL → platelets. Treat DIC trigger now.\n\n**Other exposures and factor disorders**\n- Normal INR does not exclude DOAC activity. Send drug-specific assays when available.\n- Fondaparinux → no specific antidote. Discuss off-label rFVIIa only with hematology for refractory hemorrhage. Argatroban or bivalirudin → stop infusion, monitor aPTT.\n- Recent alteplase or tenecteplase → stop any infusion. Activate local lytic-bleed pathway, check fibrinogen urgently and discuss immediate cryoprecipitate. Evidence extrapolated from intracranial bleeding.\n- Aspirin or P2Y12 inhibitor → no universal antidote. Consult transfusion medicine for platelet support based on count, drug, timing and planned surgery. Involve cardiology for a recent stent.\n- Known severe von Willebrand disease → VWF concentrate per emergency plan. Avoid empiric DDAVP in massive fluid resuscitation, type 2B or type 3 disease.\n- Hemophilia A or B without inhibitors → immediate factor VIII or IX per emergency plan. With inhibitors on emicizumab prefer rFVIIa and avoid activated PCC.\n- New isolated prolonged aPTT with postpartum soft tissue or vaginal bleeding → suspect acquired factor VIII inhibitor. Send FVIII and inhibitor assay. Hematology may select rFVIIa, activated PCC or recombinant porcine FVIII.\n- DIC → correct the cause and replace depleted components with blood bank guidance. Follow platelets, PT/aPTT and fibrinogen serially. Plasma for bleeding factor deficiency, cryoprecipitate for low fibrinogen.\n\n**Sources** [2, 3, 17, 26, 27, 28, 29, 30, 31, 32, 35, 36]",
+    "citation": [2, 3, 17, 26, 27, 28, 29, 30, 31, 32, 35, 36],
+    "safetyLevel": "critical",
+    "recommendation": "Hold anticoagulant. Call pharmacy and hematology. Warfarin → vitamin K + PCC if eligible. Dabigatran → idarucizumab. Check time, dose and renal function.",
+    "confidence": "recommended"
+  },
+  {
+    "id": "aub-rapid-birth",
+    "type": "result",
+    "module": 1,
+    "title": "Postpartum hemorrhage only",
+    "body": "**TXA ≤3 h from birth**\n- PPH → assess tone, trauma, tissue and clotting. TXA within 3 h of birth if eligible. Replace inversion before uterotonics. Rupture → OR.\n- Boggy uterus → empty bladder, massage and bimanual compression. Oxytocin 10 units IM or 20–40 units in 1 L IV infusion per protocol. No rapid IV push.\n- PPH within 3 h of birth → TXA 1 g IV over 10 min now unless contraindicated. Repeat 1 g once if still bleeding at 30 min or rebleeding within 24 h.\n- Avoid TXA with known thromboembolic event in pregnancy, active clotting, SAH or allergy. Never neuraxial. Check renal impairment.\n- Persistent atony → methylergonovine 0.2 mg IM unless HTN or preeclampsia, or carboprost 250 mcg IM every 15–90 min up to 8 doses. Avoid in asthma.\n- Avoid carboprost in active cardiac, pulmonary, renal or hepatic disease. Misoprostol 800 mcg sublingual once is an alternative if oxytocin fails or unavailable.\n- Repair tears, remove retained tissue with OB. Do not force a nonseparating placenta. Escalate to balloon, compression sutures, ligation or hysterectomy.\n\n**Sources** [2, 3, 17, 18, 23]",
+    "citation": [2, 3, 17, 18, 23],
+    "safetyLevel": "critical",
+    "recommendation": "PPH → assess tone, trauma, tissue and clotting. TXA within 3 h of birth if eligible. Replace inversion before uterotonics. Rupture → OR.",
+    "confidence": "recommended"
+  },
+  {
+    "id": "aub-rapid-bakri",
+    "type": "result",
+    "module": 1,
+    "title": "Postpartum atony only | Bakri balloon",
+    "body": "**Refractory atony**\n- Use only with trained staff, blood, continuous monitoring and immediate surgery available. Exclude retained tissue, trauma and rupture first.\n- Do not use in pregnancy, DIC, purulent genital infection, cervical cancer, untreated uterine anomaly or an operative site preventing tamponade.\n- Arterial source requiring surgery or embolization, or hysterectomy indicated → bypass balloon. Continue compression while arranging definitive care.\n- After delivery and cavity clearance, pass deflated balloon fully above internal os under guidance. Place urinary Foley. Confirm position by ultrasound.\n- Fill with sterile saline to effect per device instructions, maximum 500 mL, never gas. Connect drainage port to collection bag and verify patency.\n- Track output, fundal height, vitals and urine. Shock despite low drainage may mean concealed loss. Escalate immediately for failure. Remove within 24 h.\n\n**Sources** [2, 3, 17, 19]",
+    "citation": [2, 3, 17, 19],
+    "safetyLevel": "critical",
+    "recommendation": "Use only with trained staff, blood, continuous monitoring and immediate surgery available. Exclude retained tissue, trauma and rupture first.",
+    "confidence": "recommended"
   },
 
 ];
@@ -606,4 +643,25 @@ export const AUB_CITATIONS: Citation[] = [
   { num: 14, text: "Williams PM, Gaddey HL. Endometrial Biopsy: Tips and Pitfalls. Am Fam Physician. 2020;101:551-556. Indications before menopause and limitations of blind sampling." },
   { num: 15, text: "VA/DoD Clinical Practice Guideline for Menopause. 2026. Appendix p. 165. Risk factors in postmenopausal bleeding. https://www.healthquality.va.gov/HEALTHQUALITY/guidelines/WH/menopause/Menopause-CPG_2026-Guideline_v1_20260910.pdf#page=165" },
   { num: 16, text: 'Premarin Intravenous. US prescribing information. Contraindications include undiagnosed abnormal genital bleeding. https://www.pfizermedical.com/patient/premarin-intravenous' },
+  { num: 17, text: "WHO 2025 · PPH bundle and component therapy https://www.who.int/publications/i/item/9789240115637/" },
+  { num: 18, text: "FIGO 2022 · PPH drugs, compression and surgery https://pmc.ncbi.nlm.nih.gov/articles/PMC9313855/" },
+  { num: 19, text: "CooperSurgical · Bakri indications and exclusions https://www.coopersurgical.com/wp-content/uploads/2025/05/Bakri-Instructions-for-Use.pdf" },
+  { num: 20, text: "Munro et al. · acute AUB, tamponade and procedures https://pmc.ncbi.nlm.nih.gov/articles/PMC3783080/" },
+  { num: 21, text: "Clinics 2025 · acute AUB and IV TXA https://pmc.ncbi.nlm.nih.gov/articles/PMC11931224/" },
+  { num: 22, text: "Pfizer · Premarin IV labeling https://labeling.pfizer.com/showlabeling.aspx?id=467" },
+  { num: 23, text: "DailyMed · TXA injection labeling https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=80465b90-3f92-4e35-b2ba-69871bbd4a7f" },
+  { num: 24, text: "RCEM Learning · packing and topical TXA https://www.rcemlearning.org/modules/vaginal-bleeding-in-the-non-pregnant-patient/lessons/management-81/topic/unstable-patients/" },
+  { num: 25, text: "ESGO · malignant bleeding https://pmc.ncbi.nlm.nih.gov/articles/PMC10247855/" },
+  { num: 26, text: "UW Medicine May 2026 · reversal protocols https://bpb-us-e1.wpmucdn.com/sites.uw.edu/dist/8/9473/files/2026/05/GUIDELINES-FOR-REVERSAL-OF-ANTICOAGULANTS-May-2026.pdf" },
+  { num: 27, text: "FDA · Kcentra labeling https://www.fda.gov/media/85512/download" },
+  { num: 28, text: "FDA · Andexxa US safety update https://www.fda.gov/vaccines-blood-biologics/safety-availability-biologics/update-safety-andexxa" },
+  { num: 29, text: "ASH · VWD management https://www.hematology.org/-/media/hematology/files/clinicians/guidelines/update-vwd-resources-01_2024/management-executive-summary/vwd-guidelines_management-summary_english_nov-2023.pdf" },
+  { num: 30, text: "MASAC · bleeding disorders https://www.bleeding.org/healthcare-professionals/guidelines-on-care/emergency-management" },
+  { num: 31, text: "International recommendations · acquired hemophilia https://pmc.ncbi.nlm.nih.gov/articles/PMC7327664/" },
+  { num: 32, text: "AHA · lytic-associated hemorrhage, indirect evidence https://www.stroke.org/-/media/files/affiliates/gra/gra-qsi/2019-scbc-presentations/4--emergency-management-of-the-hemorrhage-patient-v2.pdf" },
+  { num: 33, text: "Munro et al. · stable oral regimens https://pubmed.ncbi.nlm.nih.gov/17012455/" },
+  { num: 34, text: "DailyMed · medroxyprogesterone exclusions https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=a586be28-96af-4fed-a13f-9b94fd4c7405" },
+  { num: 35, text: "DailyMed · idarucizumab https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c7400f8a-dcf4-a6df-6d07-983081b1bf34" },
+  { num: 36, text: "DailyMed · protamine https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=c76876da-b9a8-45d0-9278-7df3288d3a06" },
+  { num: 37, text: "MSF Clinical Guidelines. Abnormal uterine bleeding (in the absence of pregnancy), p. 323. https://medicalguidelines.msf.org/sites/default/files/2025-07/guideline-170-en.pdf#page=323" },
 ];

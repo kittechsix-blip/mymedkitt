@@ -5614,7 +5614,7 @@ const AUB_TREATMENT_CALCULATOR = {
     id: 'aub-treatment',
     title: 'AUB Treatment Selector',
     subtitle: 'Evidence-Based Medical Management for Acute Uterine Bleeding',
-    description: 'Recommends optimal medical therapy for acute abnormal uterine bleeding based on hemodynamic status, bleeding severity, age, comorbidities, and contraindications. All regimens require pregnancy exclusion.',
+    description: 'For nonpregnant reproductive-age AUB. Exclude pregnancy, recent delivery and unexplained or postmenopausal bleeding before using a drug regimen. Instability requires immediate resuscitation.',
     fields: [
         {
             name: 'hemodynamic',
@@ -5696,7 +5696,7 @@ const AUB_TREATMENT_CALCULATOR = {
         },
     ],
     results: [],
-    thresholdNote: 'All hormonal therapies require pregnancy exclusion (hCG negative). Consult ACOG Committee Opinion 557.',
+    thresholdNote: 'No empiric hormones for unexplained or postmenopausal bleeding. Exclude pregnancy first. ACOG Committee Opinion 557.',
     citations: [
         'ACOG Committee Opinion No. 557. Management of Acute Abnormal Uterine Bleeding in Nonpregnant Reproductive-Aged Women. Obstet Gynecol. 2013;121(4):891-896.',
         'Munro MG, Mainor N, Basu R. Oral medroxyprogesterone acetate and combination oral contraceptives for acute uterine bleeding: a randomized controlled trial. Obstet Gynecol. 2006;108:924-929.',
@@ -5717,6 +5717,18 @@ const AUB_TREATMENT_CALCULATOR = {
         const liver = values['liver-disease'] || 0;
         const breastCa = values['breast-cancer'] || 0;
         const coag = values['coagulopathy'] || 0;
+        // Shock takes precedence even before the remaining fields are completed.
+        if (hemodynamic === 2) {
+            const action = 'Resuscitate now and call OB/GYN and anesthesia';
+            return {
+                value: action, label: action, colorVar: '--color-critical',
+                description: 'Activate MTP for hemorrhagic shock. Give emergency blood and mobilize the OR. Do not wait for a drug trial.\n' +
+                    'Check pregnancy, recent delivery and bleeding source. No empiric estrogen for unexplained or postmenopausal bleeding. Avoid concurrent estrogen and TXA.\n' +
+                    'Check anticoagulants and reverse when indicated. ' +
+                    (coag === 1 ? 'Involve hematology immediately. ' : '') +
+                    'Admit for definitive care.',
+            };
+        }
         if (hemodynamic === 0 || severity === 0) {
             return {
                 value: '—',
@@ -5733,45 +5745,16 @@ const AUB_TREATMENT_CALCULATOR = {
         let notes = [];
         let colorVar = '--color-text-secondary';
         if (vte === 1 || liver === 1 || breastCa === 1) {
-            const urgent = hemodynamic === 2;
-            const action = urgent ? 'Resuscitate now and call gynecology emergently' : 'Gynecology review before treatment';
+            const action = 'Gynecology review before treatment';
             return {
-                value: action, label: action,
-                colorVar: urgent ? '--color-critical' : '--color-urgent',
-                description: (urgent ? 'Establish large-bore IV access, crossmatch blood and activate hemorrhage protocols as indicated. Do not delay bleeding control.\n' : '') +
-                    'Exclude pregnancy. Withhold automatic hormonal dosing and individualize hemostasis with gynecology.\n' +
+                value: action, label: action, colorVar: '--color-urgent',
+                description: 'Exclude pregnancy. Withhold automatic hormonal dosing and individualize hemostasis with gynecology.\n' +
                     'Do not use oral medroxyprogesterone with active or prior DVT, PE or arterial thrombosis, suspected or prior/current breast cancer, liver impairment or disease, known or suspected pregnancy, undiagnosed genital bleeding, known or suspected estrogen- or progesterone-dependent neoplasia or prior anaphylaxis or angioedema with PROVERA.\n' +
                     'Isolated thrombophilia requires individual review and is distinct from prior thrombosis. Avoid oral TXA with active, prior or intrinsic thrombotic risk. Oral tranexamic acid (TXA) is contraindicated with combined hormonal contraception (pill, patch or ring) because of thrombotic risk.',
             };
         }
-        // UNSTABLE → IV Conjugated Estrogen (Premarin)
-        if (hemodynamic === 2) {
-            if (estrogenContraindicated) {
-                regimen = 'Tranexamic Acid + Medroxyprogesterone + GYN Consult';
-                dosing = '• TXA: 10 mg/kg IV (max 600 mg) q8h\n• MPA: 20 mg PO TID × 7 days (when able to tolerate PO)\n• EMERGENT GYN CONSULT — consider intrauterine tamponade';
-                efficacy = 'TXA reduces bleeding 30-55%; MPA 76% efficacy when stable';
-                colorVar = '--color-critical';
-                notes.push('⚠️ UNSTABLE + ESTROGEN CONTRAINDICATED — limited options');
-                notes.push('2 large-bore IVs, crystalloid bolus, type & crossmatch');
-                notes.push('Intrauterine tamponade: 26F Foley with 30 mL saline in uterine cavity');
-                notes.push('May need procedural intervention (D&C, embolization)');
-            }
-            else {
-                regimen = 'IV Conjugated Estrogen (Premarin)';
-                dosing = '• Premarin 25 mg IV q4-6h × max 24h (max 6 doses)\n• Ondansetron 4-8 mg IV prophylactically (significant nausea)\n• MUST follow with MPA 10 mg PO daily × 10 days after bleeding controlled';
-                efficacy = '72% stop bleeding within 8 hours — ONLY FDA-approved therapy for acute AUB';
-                colorVar = '--color-critical';
-                notes.push('⚠️ HEMODYNAMICALLY UNSTABLE');
-                notes.push('2 large-bore IVs, crystalloid bolus, type & crossmatch');
-                notes.push('Emergent GYN consult');
-                notes.push('Unopposed estrogen risks endometrial hyperplasia — progestin follow-up mandatory');
-                if (coag === 1) {
-                    notes.push('🧪 COAGULOPATHY: Add TXA 10 mg/kg IV q8h as adjunct');
-                }
-            }
-        }
-        // STABLE + HEAVY ACTIVE BLEEDING
-        else if (severity === 2) {
+        // Stable with heavy active bleeding
+        if (severity === 2) {
             if (estrogenContraindicated) {
                 regimen = 'Medroxyprogesterone Acetate (MPA)';
                 dosing = '• MPA 20 mg PO TID × 7 days';
@@ -5821,13 +5804,11 @@ const AUB_TREATMENT_CALCULATOR = {
                 }
             }
         }
-        if (hemodynamic !== 2) {
-            notes.unshift('Oral tranexamic acid (TXA) is contraindicated with combined hormonal contraception (pill, patch or ring) because of thrombotic risk.');
-            if (estrogenContraindicated)
-                notes.push('Avoid oral TXA with active or prior thrombosis or intrinsic thrombotic risk. Check renal dosing.');
-            if (coag === 1)
-                notes.push('Coordinate bleeding-disorder treatment with hematology and gynecology.');
-        }
+        notes.unshift('Oral tranexamic acid (TXA) is contraindicated with combined hormonal contraception (pill, patch or ring) because of thrombotic risk.');
+        if (estrogenContraindicated)
+            notes.push('Avoid oral TXA with active or prior thrombosis or intrinsic thrombotic risk. Check renal dosing.');
+        if (coag === 1)
+            notes.push('Coordinate bleeding-disorder treatment with hematology and gynecology.');
         if (estrogenContraindicated)
             notes.unshift('Before any oral dose: Do not use oral medroxyprogesterone with active or prior DVT, PE or arterial thrombosis, suspected or prior/current breast cancer, liver impairment or disease, known or suspected pregnancy, undiagnosed genital bleeding, known or suspected estrogen- or progesterone-dependent neoplasia or prior anaphylaxis or angioedema with PROVERA.');
         // Age-based endometrial biopsy guidance
@@ -5839,7 +5820,7 @@ const AUB_TREATMENT_CALCULATOR = {
             notes.push('🔬 Consider endometrial biopsy: Age <45 with obesity/PCOS or persistent AUB');
         }
         // Disposition guidance
-        const disposition = hemodynamic === 2 ? 'ADMIT' : (severity === 2 ? 'Consider admission vs close GYN follow-up' : 'Discharge with GYN follow-up in 1-2 weeks');
+        const disposition = severity === 2 ? 'Consider admission vs close GYN follow-up' : 'Discharge with GYN follow-up in 1-2 weeks';
         notes.push(`📋 Disposition: ${disposition}`);
         // Return precautions
         notes.push('⚠️ Return if: soaking >1 pad/hour × 2+ hours, lightheadedness, syncope, fever');

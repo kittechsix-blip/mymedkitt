@@ -58,3 +58,8 @@ myMedKitt DVT is for clinicians across practice settings. Do not include Dell Se
 
 ## 2026-12-12: Match the reference OB calculator before calling parity
 - Inspect the named reference app’s actual inputs and save/edit behavior. Test each dating source in the shared category panel and verify the source survives navigation. A stand-alone calculator does not establish that the shared panel supports the same methods.
+
+## 2026-12-12: Confirm the exact consult before adding a Rapid card
+- Resolve the user's wording against the category list and verify the consult title in the rendered card. Abnormal Uterine Bleeding is `aub`. The separate `vaginal-bleeding-hub` cannot substitute for it. Scope changes to the named app.
+- Check per-dose limits and infusion rate limits separately across Rapid, the source node, the treatment table and the drug store. Test a weight above the cap.
+- Test the first-screen RAPID key by opening the named consult without a deep link. Check production registration and approval separately from the local preview.

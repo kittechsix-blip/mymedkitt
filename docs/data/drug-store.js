@@ -2346,31 +2346,34 @@ const CONJUGATED_ESTROGEN = {
     genericName: 'Conjugated equine estrogens',
     drugClass: 'Estrogen',
     route: 'IV',
-    indications: ['Acute abnormal uterine bleeding (unstable or heavy)'],
+    indications: ['Acute uterine bleeding due to hormonal imbalance without organic pathology'],
     dosing: [
         {
             indication: 'Unstable AUB / Acute Heavy Bleeding',
-            regimen: '25 mg IV over 5 min, may repeat q4-6h for up to 24h (max 6 doses). 72% stop bleeding within 8h (only FDA-approved treatment for acute AUB). MUST follow with progestin (medroxyprogesterone 10 mg PO daily × 10 days) after bleeding controlled to stabilize endometrium and prevent rebound. Start antiemetic prophylaxis (ondansetron) — IV estrogen causes significant nausea.',
+            regimen: "Only for confirmed hormonal AUB without organic pathology. No empiric estrogen for unexplained or postmenopausal bleeding. Exclude pregnancy, current or prior VTE, stroke or MI, thrombophilia, breast cancer history or suspicion, estrogen-dependent malignancy, hepatic disease and allergy. Avoid concurrent TXA. 25 mg IV slowly once. May repeat in 6–12 hours if needed after reassessment. After control, arrange progestin therapy with GYN. Screen for progestin contraindications independently.",
         },
     ],
     contraindications: [
         'Active or past venous thromboembolism (DVT/PE)',
         'Active or past arterial thromboembolic disease (stroke, MI)',
-        'Breast cancer (estrogen-receptor positive)',
-        'Active hepatic disease or liver dysfunction',
+        'Known, suspected or prior breast cancer or estrogen-dependent neoplasia',
+        'Undiagnosed genital bleeding or known or suspected pregnancy',
+        'Anaphylaxis, angioedema or hypersensitivity to the product',
+        'Hepatic impairment or disease',
         'Known thrombophilia',
     ],
     cautions: [
-        'VTE risk increases with duration of use — limit to 24h acute treatment',
+        'Avoid concurrent TXA because of thrombotic risk. No empiric use for postmenopausal bleeding.',
         'Nausea/vomiting very common with IV dosing — premedicate with ondansetron',
         'Must be followed by progestin therapy to stabilize endometrium',
         'Use with caution in patients with cardiovascular risk factors',
         'Not for long-term use — transition to OCPs or progestin for maintenance',
     ],
     monitoring: 'Bleeding reassessment q4-6h. Hemodynamics. CBC q6h if unstable. Watch for signs of VTE.',
-    notes: 'Only treatment specifically FDA-approved for acute AUB. Mechanism: promotes rapid endometrial growth over denuded areas, stabilizing fragile vessels. DeVore 1982 RCT showed 72% efficacy vs 38% placebo within 8h. Must always be followed by a progestin course to prevent unopposed estrogen effects (endometrial hyperplasia).',
+    notes: "Short-term treatment for abnormal uterine bleeding due to hormonal imbalance without organic pathology. After control, arrange progestin therapy with GYN. Screen for progestin contraindications independently.",
     citations: [
         'ACOG Committee Opinion No. 557. Management of Acute AUB in Nonpregnant Reproductive-Aged Women. Obstet Gynecol. 2013;121(4):891-896.',
+        'Pfizer. Premarin Intravenous prescribing information. https://labeling.pfizer.com/showlabeling.aspx?id=467',
         'DeVore GR, et al. IV Premarin for dysfunctional uterine bleeding. Obstet Gynecol. 1982;59(3):285-291.',
     ],
 };
@@ -4328,7 +4331,7 @@ const MEDROXYPROGESTERONE = {
         },
         {
             indication: 'Post-IV Estrogen Stabilization',
-            regimen: '10 mg PO daily × 10 days. Must follow IV conjugated estrogen to prevent rebound bleeding from unopposed estrogen stimulation of the endometrium.',
+            regimen: 'After bleeding control with IV estrogen, arrange progestin therapy with GYN. If eligible for oral medroxyprogesterone after separate contraindication screening, one option is 10 mg PO daily × 10 days.',
         },
     ],
     contraindications: [
@@ -8663,7 +8666,7 @@ const TRANEXAMIC_ACID = {
         },
         {
             indication: 'Abnormal Uterine Bleeding (AUB)',
-            regimen: 'Oral: 1.3 g PO TID \u00d7 5 days. IV: 10 mg/kg IV (max 600 mg/dose) q8h. Reduces menstrual blood loss 30\u201355%. Oral tranexamic acid (TXA) is contraindicated with combined hormonal contraception (pill, patch or ring) because of thrombotic risk. Avoid oral TXA with active or prior thrombosis or intrinsic thrombotic risk. Check renal dosing. Does not affect fertility or cycle regularity.',
+            regimen: 'Oral: 1.3 g PO TID \u00d7 5 days. IV: 10 mg/kg IV (max 600 mg/dose) q8h at ≤100 mg/min per protocol. Avoid concurrent estrogen. Reduces menstrual blood loss 30\u201355%. Oral tranexamic acid (TXA) is contraindicated with combined hormonal contraception (pill, patch or ring) because of thrombotic risk. Avoid oral TXA with active or prior thrombosis or intrinsic thrombotic risk. Check renal dosing. Does not affect fertility or cycle regularity.',
             weightCalc: { dosePerKg: 10, unit: 'mg', maxDose: 600, label: 'IV dosing (q8h)' },
         },
         {
@@ -8711,6 +8714,8 @@ const TRANEXAMIC_ACID = {
     monitoring: 'ICH: Repeat CT at 6h to assess hematoma stability. AUB: Bleeding pattern assessment. Watch for thrombotic complications.',
     notes: 'Competitively inhibits plasminogen activation, stabilizing clots. ICH: TICH-2 trial (2,325 patients) showed significant reduction in hematoma expansion but no functional outcome benefit. AUB: Cochrane review (Lethaby 2000) showed 30\u201355% reduction in menstrual blood loss. FDA-approved for cyclic heavy menstrual bleeding (Lysteda).',
     citations: [
+        "MSF Clinical Guidelines. Abnormal uterine bleeding (in the absence of pregnancy), p. 323. https://medicalguidelines.msf.org/sites/default/files/2025-07/guideline-170-en.pdf#page=323",
+        "DailyMed. Tranexamic acid injection. https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=80465b90-3f92-4e35-b2ba-69871bbd4a7f",
         'Sprigg N, et al. Tranexamic acid for hyperacute primary IntraCerebral Haemorrhage (TICH-2). Lancet. 2018;391(10135):2107-2115.',
         'Steiner T, et al. ESO/EANS guideline on stroke due to spontaneous ICH. Eur Stroke J. 2025;10(4):1007-1086.',
         'Beauch\u00EAne C, et al. TXA as first-line for ACEi bradykinin angioedema. Rev Med Interne. 2018;39(10):772-776.',

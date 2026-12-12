@@ -1,0 +1,198 @@
+[
+  {
+    "kind": "other",
+    "nodeIds": [
+      "aub-unstable",
+      "aub-rx-estrogen",
+      "aub-treatment-unstable",
+      "aub-admit",
+      "aub-rapid-aub",
+      "aub-rapid-pressure"
+    ],
+    "text": "Reconciled shock, medication eligibility and admission instructions. Estrogen and TXA are no longer automatic combined orders. Foley selection depends on source and operator expertise."
+  },
+  {
+    "kind": "other",
+    "nodeIds": [
+      "aub-imaging",
+      "aub-pregnancy",
+      "aub-classify",
+      "aub-coagulopathy"
+    ],
+    "text": "Pregnancy assessment and hemostasis are on the card. Outpatient sampling and classification are deferred in shock. Postpartum tiles apply only after birth."
+  },
+  {
+    "kind": "other",
+    "nodeIds": [
+      "aub-rapid-blood",
+      "aub-rapid-source",
+      "aub-rapid-pressure",
+      "aub-rapid-aub",
+      "aub-rapid-reverse",
+      "aub-rapid-birth",
+      "aub-rapid-bakri"
+    ],
+    "text": "These are independent Rapid destinations. Confirm local antidote protocol, ED procedural scope, and low-evidence topical TXA and nonpregnant Foley use."
+  },
+  {
+    "kind": "gap",
+    "tileId": "aub",
+    "drugId": "conjugated-estrogen",
+    "nodeIds": [
+      "aub-rapid-aub"
+    ],
+    "text": "conjugated-estrogen: The multi-agent eligibility comparison includes labeled IV estrogen timing and stable oral step-down only. A single drug regimen omits the competing exclusions."
+  },
+  {
+    "kind": "gap",
+    "tileId": "aub",
+    "drugId": "medroxyprogesterone",
+    "nodeIds": [
+      "aub-rapid-aub"
+    ],
+    "text": "medroxyprogesterone: The multi-agent eligibility comparison includes labeled IV estrogen timing and stable oral step-down only. A single drug regimen omits the competing exclusions."
+  },
+  {
+    "kind": "gap",
+    "tileId": "birth",
+    "drugId": "oxytocin",
+    "nodeIds": [
+      "aub-rapid-birth"
+    ],
+    "text": "oxytocin: The FIGO atony sequence compares routes and contraindications for alternative agents. No single drug entry contains this sequence."
+  },
+  {
+    "kind": "gap",
+    "tileId": "birth",
+    "drugId": "carboprost",
+    "nodeIds": [
+      "aub-rapid-birth"
+    ],
+    "text": "carboprost: The FIGO atony sequence compares routes and contraindications for alternative agents. No single drug entry contains this sequence."
+  },
+  {
+    "kind": "gap",
+    "tileId": "birth",
+    "drugId": "methylergonovine",
+    "nodeIds": [
+      "aub-rapid-birth"
+    ],
+    "text": "methylergonovine: The FIGO atony sequence compares routes and contraindications for alternative agents. No single drug entry contains this sequence."
+  },
+  {
+    "kind": "gap",
+    "tileId": "birth",
+    "drugId": "misoprostol",
+    "nodeIds": [
+      "aub-rapid-birth"
+    ],
+    "text": "misoprostol: The FIGO atony sequence compares routes and contraindications for alternative agents. No single drug entry contains this sequence."
+  },
+  {
+    "kind": "gap",
+    "tileId": "reverse",
+    "drugId": "warfarin",
+    "nodeIds": [
+      "aub-rapid-reverse"
+    ],
+    "text": "warfarin: Exposure being reversed. Doses refer to the antidote."
+  },
+  {
+    "kind": "gap",
+    "tileId": "reverse",
+    "drugId": "apixaban",
+    "nodeIds": [
+      "aub-rapid-reverse"
+    ],
+    "text": "apixaban: Exposure being reversed. Doses refer to the antidote."
+  },
+  {
+    "kind": "gap",
+    "tileId": "reverse",
+    "drugId": "edoxaban",
+    "nodeIds": [
+      "aub-rapid-reverse"
+    ],
+    "text": "edoxaban: Exposure being reversed. Doses refer to the antidote."
+  },
+  {
+    "kind": "gap",
+    "tileId": "reverse",
+    "drugId": "rivaroxaban",
+    "nodeIds": [
+      "aub-rapid-reverse"
+    ],
+    "text": "rivaroxaban: Exposure being reversed. Doses refer to the antidote."
+  },
+  {
+    "kind": "gap",
+    "tileId": "reverse",
+    "drugId": "dabigatran",
+    "nodeIds": [
+      "aub-rapid-reverse"
+    ],
+    "text": "dabigatran: Exposure being reversed. Doses refer to the antidote."
+  },
+  {
+    "kind": "gap",
+    "tileId": "reverse",
+    "drugId": "ufh",
+    "nodeIds": [
+      "aub-rapid-reverse"
+    ],
+    "text": "ufh: Exposure being reversed. Doses refer to the antidote."
+  },
+  {
+    "kind": "gap",
+    "tileId": "reverse",
+    "drugId": "enoxaparin",
+    "nodeIds": [
+      "aub-rapid-reverse"
+    ],
+    "text": "enoxaparin: Exposure being reversed. Doses refer to the antidote."
+  },
+  {
+    "kind": "gap",
+    "tileId": "reverse",
+    "drugId": "vitamin-k",
+    "nodeIds": [
+      "aub-rapid-reverse"
+    ],
+    "text": "vitamin-k: The multi-agent reversal guide is keyed to culprit, elapsed time and local protocol. No single store entry covers this comparison."
+  },
+  {
+    "kind": "gap",
+    "tileId": "reverse",
+    "drugId": "idarucizumab",
+    "nodeIds": [
+      "aub-rapid-reverse"
+    ],
+    "text": "idarucizumab: The multi-agent reversal guide is keyed to culprit, elapsed time and local protocol. No single store entry covers this comparison."
+  },
+  {
+    "kind": "gap",
+    "tileId": "reverse",
+    "drugId": "protamine",
+    "nodeIds": [
+      "aub-rapid-reverse"
+    ],
+    "text": "protamine: The multi-agent reversal guide is keyed to culprit, elapsed time and local protocol. No single store entry covers this comparison."
+  },
+  {
+    "kind": "gap",
+    "tileId": "reverse",
+    "drugId": "vitamin-a-measles",
+    "nodeIds": [
+      "aub-rapid-reverse"
+    ],
+    "text": "vitamin-a-measles: False match on vitamin K. There is no vitamin A recommendation."
+  },
+  {
+    "kind": "other",
+    "nodeIds": [
+      "aub-hemodynamic",
+      "aub-pmb-unstable"
+    ],
+    "text": "The blood and source tiles cover immediate resuscitation. Dedicated postmenopausal evaluation and triage remain in the consult."
+  }
+]

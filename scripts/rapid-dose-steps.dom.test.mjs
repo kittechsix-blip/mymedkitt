@@ -156,3 +156,31 @@ test('fixtures: typesetter declines or leaves doubtful paragraphs untouched, and
   assert.equal(r.e.res, 'steps'); assert.ok(r.e.sameText);
   assert.deepEqual(errs, []); await ctx.close();
 });
+
+// Exercise the opening screen, so a working direct Rapid URL cannot mask a missing key.
+test('AUB opens Rapid from the first screen using the Aortic Dissection key', async () => {
+  const { RAPID_APPROVALS } = await import('../docs/data/rapid/approvals.js');
+  const aub = RAPID_APPROVALS.aub ? '#/tree/aub' : '?rapid-preview=1#/tree/aub';
+  let reference;
+  for (const route of ['#/tree/aortic-dissection', aub]) {
+    const { ctx, page, errs } = await open(route, 375, 812);
+    try {
+      const key = page.locator('.rapid-key');
+      await key.waitFor({ state: 'visible', timeout: 5000 });
+      const { x, y, width, height } = await key.boundingBox();
+      assert.ok(y >= 0 && y + height < 406, 'Rapid must be in the top half of the first screen');
+      if (route === aub) {
+        assert.deepEqual({ x, width, height }, reference);
+        await key.tap();
+        await page.locator('#rapid-title').waitFor({ timeout: 5000 });
+        assert.match(await page.locator('#rapid-title').innerText(), /Abnormal Uterine Bleeding/i);
+        assert.equal(await page.locator('[id^="rapid-tile-"]').count(), 7);
+      } else {
+        reference = { x, width, height };
+      }
+      assert.deepEqual(errs, []);
+    } finally {
+      await ctx.close();
+    }
+  }
+});

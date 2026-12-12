@@ -7,6 +7,7 @@ import { RAPID_AORTIC_ANEURYSM } from './aortic-aneurysm.js';
 import { RAPID_AORTIC_DISSECTION } from './aortic-dissection.js';
 import { RAPID_ASTHMA_EXACERBATION } from './asthma-exacerbation.js';
 import { RAPID_ASYSTOLE } from './asystole.js';
+import { RAPID_AUB } from './aub.js';
 import { RAPID_BETA_BLOCKER_OD } from './beta-blocker-od.js';
 import { RAPID_BRADYCARDIC_ARREST } from './bradycardic-arrest.js';
 import { RAPID_BRAIN_HERNIATION } from './brain-herniation.js';
@@ -51,6 +52,7 @@ export const RAPID_STRIPS = {
     [RAPID_AORTIC_DISSECTION.treeId]: RAPID_AORTIC_DISSECTION,
     [RAPID_ASTHMA_EXACERBATION.treeId]: RAPID_ASTHMA_EXACERBATION,
     [RAPID_ASYSTOLE.treeId]: RAPID_ASYSTOLE,
+    [RAPID_AUB.treeId]: RAPID_AUB,
     [RAPID_BETA_BLOCKER_OD.treeId]: RAPID_BETA_BLOCKER_OD,
     [RAPID_BRADYCARDIC_ARREST.treeId]: RAPID_BRADYCARDIC_ARREST,
     [RAPID_BRAIN_HERNIATION.treeId]: RAPID_BRAIN_HERNIATION,
