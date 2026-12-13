@@ -48253,6 +48253,111 @@ function setScoreNumber(el: HTMLElement, text: string): void {
   }
 }
 
+// Present the existing result only. Copy and scoring still use the calculator definition.
+function resultPart(tag: string, name: string, text = ''): HTMLElement {
+  const node = document.createElement(tag);
+  node.className = 'calc-readout-' + name;
+  node.textContent = text;
+  return node;
+}
+
+function showContributions(root: HTMLElement, fields: CalculatorField[], values: Record<string, number>): void {
+  const receipt = resultPart('div', 'receipt');
+  for (const field of fields) {
+    if (field.type !== 'toggle' || !values[field.name]) continue;
+    const line = resultPart('div', 'item');
+    line.append(resultPart('span', 'name', field.label), resultPart('b', 'points', '+' + field.points));
+    receipt.append(line);
+  }
+  if (receipt.childElementCount) {
+    root.dataset.readout = 'wells-pe';
+    root.append(receipt);
+  }
+}
+
+function formatCalculatorReadout(id: string, root: HTMLElement): void {
+  const rows = [...root.querySelectorAll<HTMLElement>(':scope > p')];
+  const text = rows.map(p => p.textContent ?? '');
+  if (!rows.length) return;
+
+  // Only reflow complete, recognized lines. Preserve links, emphasis and original text.
+  function split(start: number, patterns: RegExp[], name: string): boolean {
+    const parts = patterns.map((pattern, i) => {
+      const row = rows[start + i];
+      if (!row || row.querySelector(':not(strong)')) return null;
+      const match = text[start + i].match(pattern);
+      if (!match || match.slice(1).join('') !== row.textContent) return null;
+      const bold = [...row.querySelectorAll('strong')].map(el => el.textContent);
+      const pieces = match.slice(1);
+      if (bold.some(label => !pieces.some(s => s.trim() === label))) return null;
+      return pieces.map((s, j) => resultPart(bold.includes(s.trim()) ? 'strong' : 'span', 'part' + j, s));
+    });
+    if (parts.includes(null)) return false;
+    parts.forEach((nodes, i) => {
+      if (!nodes) return;
+      rows[start + i].replaceChildren(...nodes);
+      rows[start + i].classList.add('calc-readout-' + name);
+    });
+    return true;
+  }
+
+  switch (id) {
+    case 'co-half-life': {
+      const times = text.slice(1, 4).map(t => Number(t.match(/~(\d+) min\b/)?.[1]));
+      if (times.length !== 3 || !times.every(n => n > 0 && Number.isFinite(n))) return;
+      const longest = Math.max(...times);
+      times.forEach((v, i) => {
+        rows[i + 1].classList.add('calc-readout-bar');
+        rows[i + 1].style.setProperty('--len', 100 * v / longest + '%');
+      });
+      break;
+    }
+    case 'pdp-epi-quick': {
+      const diluent = rows[1]?.querySelectorAll('strong')[1]?.textContent;
+      const draw = rows[2]?.querySelector('strong')?.textContent;
+      // The graduated illustration is specific to this exact preparation.
+      if (diluent !== '9 mL NS' || draw !== '1 mL from cardiac epi amp' ||
+          !text[4]?.startsWith('RESULT: 10 mL at ')) return;
+      const mix = resultPart('div', 'mix');
+      mix.setAttribute('aria-hidden', 'true');
+      mix.append(resultPart('div', 'tube'), resultPart('span', 'diluent', diluent), resultPart('span', 'draw', draw));
+      rows[4].before(mix);
+      rows[4].classList.add('calc-readout-final');
+      break;
+    }
+    case 'nac-dosing':
+      if (!split(0, Array(3).fill(/^(Bag \d.*?:)( .+?)( over .+)$/), 'bag')) return;
+      break;
+    case 'corrected-na':
+      if (!split(0, Array(3).fill(/^([^:]+:)( [+-]?[\d.]+ mEq\/L)(.*)$/), 'sum')) return;
+      break;
+    case 'epi-infusion':
+      if (!split(0, [/^(.+? mcg\/min)( at .+? mcg\/mL)( = .+? mL\/min)( = .+ mL\/hr)$/], 'pump')) return;
+      break;
+    case 'steroid-equivalency':
+      if (text[1] !== 'EQUIVALENT DOSES:' || rows.length < 8 ||
+          !rows.slice(2, 8).every(p => p.textContent?.startsWith('•') && p.querySelector('strong'))) return;
+      rows.slice(2, 8).forEach(p => p.classList.add('calc-readout-equiv'));
+      break;
+    case 'mtp-component':
+      if (!split(1, [/^(• )(FFP:)( .+)$/, /^(• )(Platelets:)( .+?)( OR )(.*)$/], 'supply')) return;
+      rows[0].classList.add('calc-readout-head');
+      break;
+    case 'bot-timeline':
+      if (text[1] !== 'Typical Progression:' || !split(2, Array(6).fill(/^(- .+?:)( .+)$/), 'date')) return;
+      break;
+    case 'chf-bipap': {
+      if (!/^START:/i.test(text[0]) || !/^TARGET:/i.test(text[1])) return;
+      const pair = resultPart('div', 'settings');
+      rows[0].before(pair);
+      pair.append(rows[0], rows[1]);
+      break;
+    }
+    default: return;
+  }
+  root.dataset.readout = id;
+}
+
 function updateScore(
   calc: CalculatorDefinition,
   values: Record<string, number>,
@@ -48288,6 +48393,7 @@ function updateScore(
     display.appendChild(descEl);
     markFormulaResult(display, result.value);
     markRangeBar(display, calc.id);
+    formatCalculatorReadout(calc.id, descEl);
 
     // Feature 5: Copy Results Button (formula-based)
     addCopyButton(display, calc.title, result.label, result.description);
@@ -48348,6 +48454,7 @@ function updateScore(
     mortality.className = 'calculator-mortality';
     mortality.textContent = result.mortality;
     display.appendChild(mortality);
+    if (calc.id === 'wells-pe') showContributions(mortality, calc.fields, values);
 
     // Feature 5: Copy Results Button (standard sum-based)
     addCopyButton(display, calc.title, `${result.label} (${score} points)`, result.mortality);
