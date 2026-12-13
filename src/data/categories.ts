@@ -1039,7 +1039,7 @@ export const DEFAULT_CATEGORIES: Category[] = [
         subtitle: 'Sick Check → Localize Source → Initial Bundle → Imaging → Dispo',
         categoryId: 'emergency-medicine',
         version: '1.0',
-        nodeCount: 27,
+        nodeCount: 28,
         entryNodeId: 'arb-start',
         type: 'hub',
         displayCategoryId: 'gastroenterology',
@@ -1614,7 +1614,7 @@ export const DEFAULT_CATEGORIES: Category[] = [
         subtitle: 'Sick Check → Localize Source → Initial Bundle → Imaging → Dispo',
         categoryId: 'emergency-medicine',
         version: '1.0',
-        nodeCount: 27,
+        nodeCount: 28,
         entryNodeId: 'arb-start',
         type: 'hub',
         displayCategoryId: 'gastroenterology',
@@ -4272,6 +4272,15 @@ export const DEFAULT_CATEGORIES: Category[] = [
     name: 'Trauma/Surg',
     icon: 'trauma-surg.png',
     decisionTrees: [
+      {
+        id: 'hemorrhoids',
+        title: 'Hemorrhoids',
+        subtitle: 'Thrombosed external hemorrhoid management · 72 h decision · Excision · Abscess vs prolapse',
+        categoryId: 'trauma-surg',
+        version: '1.0',
+        nodeCount: 11,
+        entryNodeId: 'hemorrhoids-start',
+      },
       {
         id: 'surgical-complications',
         title: 'Complications',

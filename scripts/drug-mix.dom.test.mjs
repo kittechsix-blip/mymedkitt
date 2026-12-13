@@ -37,6 +37,9 @@ after(async () => { await browser?.close(); server?.close(); });
 async function open({ off = false, width = 390, height = 780 } = {}) {
   const ctx = await browser.newContext({ viewport: { width, height }, serviceWorkers: 'block' });
   await ctx.addInitScript(() => { localStorage.setItem('medkitt-legal-acknowledged', 'true'); localStorage.setItem('medkitt-legal-acknowledged-date', new Date().toISOString()); localStorage.setItem('medkitt-banner-dismissed', 'true'); });
+  // Compare both renderers against the same bundled regimens. A background
+  // Supabase refresh can otherwise change the input between the two sweeps.
+  await ctx.route(url => url.origin !== new URL(base).origin, route => route.abort());
   if (off) await ctx.route('**/components/drug-mix.js', (r) => r.fulfill({ contentType: 'text/javascript', body: 'export function drawMixLabels(){}; export function findRecipes(){return []}; export function planMix(){return []}; export function textWithoutCaps(n){return n.textContent}' }));
   const page = await ctx.newPage(); const errs = [];
   page.on('pageerror', (e) => errs.push(String(e)));

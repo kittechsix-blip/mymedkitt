@@ -92,6 +92,13 @@ export const TOOLBAR_CONFIGS = {
         { id: 'timeline', label: 'Timeline', icon: '⏱️', action: 'overlay', target: 'hearing-loss-timeline' },
         { id: 'workup', label: 'Workup', icon: '🔎', action: 'overlay', target: 'hearing-loss-workup' },
     ],
+    'hemorrhoids': [
+        { id: 'timing', label: '72 h', icon: '⏱️', action: 'calculator', target: 'hemorrhoids-72h' },
+        { id: 'anatomy', label: 'Anatomy', icon: '🩻', action: 'overlay', target: 'hemorrhoids-anatomy' },
+        { id: 'differential', label: 'Differential', icon: '🔎', action: 'overlay', target: 'hemorrhoids-differential' },
+        { id: 'excision', label: 'Excision', icon: '✂️', action: 'overlay', target: 'hemorrhoids-excision' },
+        { id: 'aftercare', label: 'Aftercare', icon: '📋', action: 'overlay', target: 'hemorrhoids-aftercare' },
+    ],
     'acute-keratitis': [
         { id: 'steps', label: 'Steps', icon: '📋', action: 'overlay', target: 'keratitis-steps' },
         { id: 'atlas', label: 'Stain Atlas', icon: '👁️', action: 'overlay', target: 'keratitis-stain-atlas' },

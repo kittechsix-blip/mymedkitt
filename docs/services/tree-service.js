@@ -1200,6 +1200,10 @@ async function loadHardcodedFallback(treeId) {
             const m = await import('../data/trees/sudden-hearing-loss.js');
             return { nodes: m.HEARING_LOSS_NODES, entryNodeId: 'sudden-hearing-loss-start', categoryId: 'ent', moduleLabels: m.HEARING_LOSS_MODULE_LABELS, citations: m.HEARING_LOSS_CITATIONS, criticalActions: m.HEARING_LOSS_CRITICAL_ACTIONS };
         },
+        'hemorrhoids': async () => {
+            const m = await import('../data/trees/hemorrhoids.js');
+            return { nodes: m.HEMORRHOIDS_NODES, entryNodeId: 'hemorrhoids-start', categoryId: 'trauma-surg', moduleLabels: m.HEMORRHOIDS_MODULE_LABELS, citations: m.HEMORRHOIDS_CITATIONS, criticalActions: m.HEMORRHOIDS_CRITICAL_ACTIONS };
+        },
         'acute-keratitis': async () => {
             const m = await import('../data/trees/acute-keratitis.js');
             return { nodes: m.ACUTE_KERATITIS_NODES, entryNodeId: 'acute-keratitis-start', categoryId: 'ophthalmology', moduleLabels: m.ACUTE_KERATITIS_MODULE_LABELS, citations: m.ACUTE_KERATITIS_CITATIONS, criticalActions: m.ACUTE_KERATITIS_CRITICAL_ACTIONS };

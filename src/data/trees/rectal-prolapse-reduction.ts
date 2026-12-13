@@ -58,12 +58,12 @@ export const RECTAL_PROLAPSE_REDUCTION_NODES: DecisionNode[] = [
     type: 'info',
     module: 1,
     title: 'Mucosal Prolapse / Prolapsing Hemorrhoids',
-    body: 'Mucosal prolapse and prolapsing internal hemorrhoids are usually reducible with gentle pressure and rarely strangulate, but the same edema-reduction principles apply.\n\n- Reduce gently after analgesia; the granulated-sugar technique works here too if the tissue is edematous.\n- A thrombosed or strangulated hemorrhoid that will not reduce, or one with necrosis, warrants surgical/colorectal evaluation rather than forced reduction.\n- Treat the underlying driver: constipation, straining, prolonged toileting.\n\nIf the picture is actually full-thickness prolapse (concentric rings + sulcus), return to the [recognition step](#/node/rpr-confirm).',
-    recommendation: 'Reduce gently, treat constipation, and refer non-reducible or strangulated hemorrhoids for surgical evaluation.',
+    body: 'Only consider gentle reduction of viable prolapsed mucosa after analgesia. Do not force reduction. Obtain urgent surgical assessment for severe pain, ischemia, necrosis or irreducibility. [2,6]\n\n**Skin-covered blue nodule at the anal verge?** Do not reduce or band a thrombosed external hemorrhoid. Open [Hemorrhoids](#/tree/hemorrhoids) for the 72-hour decision. [13]\n\nConcentric rings with a palpable sulcus suggest full-thickness prolapse. Return to the [recognition step](#/node/rpr-confirm).',
+    recommendation: 'Assess viability first. Reduce only appropriate mucosal prolapse and address constipation.',
     confidence: 'recommended',
-    citation: [2, 6],
+    citation: [2, 6, 13],
     next: 'rpr-dispo',
-    summary: 'Mucosal/hemorrhoidal prolapse: gentle reduction, treat constipation, refer if strangulated.',
+    summary: 'Only gently reduce viable prolapsed mucosa. Never reduce an external clot. Urgent surgical assessment for ischemia or irreducibility.',
   },
   {
     id: 'rpr-viability',
@@ -200,6 +200,7 @@ export const RECTAL_PROLAPSE_REDUCTION_CITATIONS: Citation[] = [
   { num: 10, text: 'Antao B, Bradley V, Roberts JP, Shawis R. Management of rectal prolapse in children. Dis Colon Rectum. 2005;48(8):1620-1625.' },
   { num: 11, text: 'Albeladi B, et al. Acute Irreducible Rectal Prolapse Managed in the Emergency Department. Cureus. 2021;13(8):e17086.' },
   { num: 12, text: 'Bordeianou L, Hicks CW, Kaiser AM, et al. Rectal prolapse: an overview of clinical features, diagnosis, and patient-specific management strategies. J Gastrointest Surg. 2014;18(5):1059-1069.' },
+  { num: 13, text: 'Management of Acute Hemorrhoidal Crisis. https://pmc.ncbi.nlm.nih.gov/articles/PMC11466518/' },
 ];
 
 export const RECTAL_PROLAPSE_REDUCTION_NODE_COUNT = RECTAL_PROLAPSE_REDUCTION_NODES.length;

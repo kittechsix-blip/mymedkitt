@@ -134,7 +134,23 @@ function renderInfoImage(container, image) {
     img.alt = image.alt;
     img.className = 'wizard-image';
     img.loading = 'lazy';
-    figure.appendChild(img);
+    if (image.openable) {
+        const zoom = document.createElement('button');
+        zoom.type = 'button';
+        zoom.className = 'info-image-zoom';
+        zoom.setAttribute('aria-label', 'Open full size image: ' + image.alt);
+        zoom.appendChild(img);
+        zoom.addEventListener('click', async () => {
+            const { showImageLightbox } = await import('./text-renderer.js');
+            if (zoom.isConnected && !document.querySelector('.image-lightbox-overlay')) {
+                showImageLightbox(img.src, image.caption || image.alt);
+            }
+        });
+        figure.appendChild(zoom);
+    }
+    else {
+        figure.appendChild(img);
+    }
     if (image.caption) {
         const caption = document.createElement('figcaption');
         caption.className = 'wizard-image-caption';

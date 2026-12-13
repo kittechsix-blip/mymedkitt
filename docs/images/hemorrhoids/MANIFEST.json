@@ -1,0 +1,26 @@
+{
+  "Blausen_0408_Hemorrhoids.png": {
+    "author": "BruceBlaus, Blausen Medical",
+    "title": "Blausen 0408 Hemorrhoids",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Blausen_0408_Hemorrhoids.png",
+    "license_evidence_url": "https://commons.wikimedia.org/wiki/File:Blausen_0408_Hemorrhoids.png",
+    "license_tag": "CC-BY-3.0",
+    "placement": "Anatomy",
+    "modifications": "None. Display size adjusted in CSS.",
+    "retrieval_timestamp": "2026-12-13T14:09:02.116379+00:00",
+    "sha256": "27b56ae48132cf9d31e2bc059ebe26ca27317d2a1dbcc9c0d2c4292f4d2a8db8",
+    "andy_approval_commit": "Conversation 2026-12-13: approved outline and both displayed illustrations"
+  },
+  "Abscess_diag_02.svg": {
+    "author": "McortNGHH, adapted from Armin Kübelbeck (CC BY 3.0, https://commons.wikimedia.org/wiki/File:Piles_diffdiag_01.svg)",
+    "title": "Abscess diag 02",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Abscess_diag_02.svg",
+    "license_evidence_url": "https://commons.wikimedia.org/wiki/File:Abscess_diag_02.svg",
+    "license_tag": "CC-BY-SA-4.0",
+    "placement": "Differential",
+    "modifications": "None. Display size adjusted in CSS.",
+    "retrieval_timestamp": "2026-12-13T14:09:24.748666+00:00",
+    "sha256": "eb4a80e0a8ebfe655e2432e54fb440ccb67dc01fe4701bc08ef1f5636544dfbf",
+    "andy_approval_commit": "Conversation 2026-12-13: approved outline and both displayed illustrations"
+  }
+}

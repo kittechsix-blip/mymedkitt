@@ -5952,6 +5952,42 @@ const LP_INTERP_CALCULATOR: CalculatorDefinition = {
 // AUB TREATMENT CALCULATOR
 // -------------------------------------------------------------------
 
+const HEMORRHOIDS_72H: CalculatorDefinition = {
+  id: 'hemorrhoids-72h',
+  title: 'Thrombosed external hemorrhoid',
+  subtitle: '72 h decision • adults',
+  description: 'Exclude shock, major bleeding, sepsis and necrosis first. Count from pain onset. Complete the exam before selecting treatment.',
+  fields: [
+    { name: 'exam', label: 'Exam', type: 'select', points: 0, hideOptionPoints: true, selectOptions: [
+      {label:'Select finding',points:0},{label:'Focal tender blue verge nodule',points:1},{label:'Possible abscess or deep infection',points:2},{label:'Prolapsed mucosa or bleeding',points:3},{label:'Uncertain, mixed or necrotic lesion',points:4},
+    ] },
+    { name: 'duration', label: 'Time since pain began', type:'select', points:0, hideOptionPoints:true, selectOptions:[
+      {label:'Select time',points:0},{label:'Up to and including 72 h',points:1},{label:'Over 72 h',points:2},{label:'Uncertain',points:3},
+    ] },
+    { name:'pain',label:'Pain trajectory',type:'select',points:0,hideOptionPoints:true,selectOptions:[
+      {label:'Select severity',points:0},{label:'Persistent severe pain',points:1},{label:'Tolerable or clearly improving',points:2},
+    ] },
+    { name:'context',label:'Bedside eligibility',description:'Review anticoagulation, coagulopathy, pregnancy, immune compromise, Crohn disease, exposure and follow-up.',type:'select',points:0,hideOptionPoints:true,selectOptions:[
+      {label:'Select context',points:0},{label:'Low risk, trained and equipped',points:1},{label:'Risk, limited resources or uncertainty',points:2},
+    ] },
+  ],
+  results: [],
+  thresholdNote: '72 hours is a practical window. Clinical findings, pain trajectory and patient preference guide management.',
+  citations: ['ASCRS clinical practice guideline, 2024. PMID 38294832.','Management of Acute Hemorrhoidal Crisis. PMC11466518.','WSES-AAST anorectal emergencies. PMC8447593.'],
+  computeResult: ({exam, duration, pain, context}) => {
+    const result = (value: string, description: string, colorVar = '--color-warning') => ({value, label:'Next step',description,colorVar});
+    if (exam === 2) return result('Assess for abscess','Arrange prompt drainage evaluation. Assess for sepsis and deep infection.','--color-danger');
+    if (exam === 3) return result('Assess bleeding and viability','Urgent surgical review for painful irreducible or ischemic prolapse. Investigate bleeding independently.');
+    if (exam === 4) return result('Urgent surgical review','Defer bedside excision. Escalate necrosis immediately.','--color-danger');
+    if (exam !== 1) return result('Check the lesion','Select an exam finding. Exclude emergencies first.');
+    if (pain === 1 && (duration === 2 || duration === 3)) return result('Reassess now','Defer bedside excision. Exclude abscess, ischemia or necrosis and seek urgent surgical input.','--color-danger');
+    if (context === 2) return result('Defer bedside excision','Seek specialist input for risk or uncertainty.');
+    if (context !== 1 || ![1,2,3].includes(duration) || ![1,2].includes(pain)) return result('Complete assessment','Select time since onset, pain trajectory and eligibility.');
+    if (pain === 2) return result('Conservative care','Stool softening, sitz baths and nonopioid analgesia. Reassess worsening pain.','--color-primary');
+    return result('Offer elliptical excision','If the patient consents, excise the focal thrombosed plexus under local anesthesia. Avoid simple incision. Conservative care remains an option.','--color-primary');
+  },
+};
+
 const AUB_TREATMENT_CALCULATOR: CalculatorDefinition = {
   id: 'aub-treatment',
   title: 'AUB Treatment Selector',
@@ -47017,6 +47053,7 @@ const CALCULATORS: Record<string, CalculatorDefinition> = {
   'map-calculator': MAP_CALCULATOR,
   'mening-abx': MENING_ABX_CALCULATOR,
   'lp-interp': LP_INTERP_CALCULATOR,
+  'hemorrhoids-72h': HEMORRHOIDS_72H,
   'aub-treatment': AUB_TREATMENT_CALCULATOR,
   'pe-treatment': PE_TREATMENT_CALCULATOR,
   'hf-treatment': HF_TREATMENT_CALCULATOR,
