@@ -175,7 +175,7 @@ export const UNILATERAL_LEG_SWELLING_HUB_NODES: DecisionNode[] = [
     confidence: 'recommended',
   },
 
-  // -------------------- COMPARTMENT SYNDROME (consult gap: plain-text) --------------------
+  // -------------------- COMPARTMENT SYNDROME (dedicated consult: compartment-syndrome) --------------------
   {
     id: 'uls-compartment-entry',
     type: 'question',
@@ -195,7 +195,7 @@ export const UNILATERAL_LEG_SWELLING_HUB_NODES: DecisionNode[] = [
     type: 'result',
     module: 2,
     title: 'Compartment Syndrome — Emergent Fasciotomy',
-    body: '**Acute compartment syndrome** (no dedicated consult yet \u2014 manage here):\n\n- **Emergent orthopedic / surgical consult for fasciotomy \u2014 the only definitive treatment.** Time to decompression drives outcome; irreversible damage begins within hours.\n- **Immediate first aid:** remove all constricting casts/dressings, keep the limb at heart level (do NOT elevate above the heart \u2014 it lowers perfusion pressure), supplemental oxygen, correct hypotension.\n- **Measure compartment pressures** to confirm if the diagnosis is uncertain (delta pressure <30 mmHg), but a convincing clinical picture goes to fasciotomy without delay.\n- Analgesia, IV fluids; monitor for rhabdomyolysis (CK, renal function) and treat.\n- (Consult gap \u2014 managed in-hub.)\n\nRelated: [Compartment Syndrome consult](#/tree/compartment-syndrome)',
+    body: '**Acute compartment syndrome** (full pathway: [Compartment Syndrome consult](#/tree/compartment-syndrome)):\n\n- **Emergent orthopedic / surgical consult for fasciotomy \u2014 the only definitive treatment.** Time to decompression drives outcome; irreversible damage begins within hours.\n- **Immediate first aid:** remove all constricting casts/dressings, keep the limb at heart level (do NOT elevate above the heart \u2014 it lowers perfusion pressure), supplemental oxygen, correct hypotension.\n- **Measure compartment pressures** to confirm if the diagnosis is uncertain (delta pressure <30 mmHg), but a convincing clinical picture goes to fasciotomy without delay.\n- Analgesia, IV fluids; monitor for rhabdomyolysis (CK, renal function) and treat.\n\nRelated: [Compartment Syndrome consult](#/tree/compartment-syndrome)',
     recommendation: 'Emergent fasciotomy; remove constricting dressings, keep limb at heart level, correct hypotension; check pressures if unsure; monitor for rhabdo.',
     citation: [5],
     safetyLevel: 'critical',
