@@ -2054,6 +2054,15 @@ export const DEFAULT_CATEGORIES = [
                 entryNodeId: 'k-start',
             },
             {
+                id: 'psychogenic-polydipsia',
+                title: 'Psychogenic Polydipsia',
+                subtitle: 'Primary polydipsia · Water intoxication · Hyponatremia and rapid correction',
+                categoryId: 'nephro-rheum-endo',
+                version: '1.0',
+                nodeCount: 12,
+                entryNodeId: 'psychogenic-polydipsia-start',
+            },
+            {
                 id: 'sodium',
                 title: 'Sodium Disorders',
                 subtitle: 'HypoNa vs HyperNa \u2192 Etiology \u2192 Treatment \u2192 Monitoring',

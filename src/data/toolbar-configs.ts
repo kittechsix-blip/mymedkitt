@@ -129,6 +129,13 @@ export const TOOLBAR_CONFIGS: Record<string, ToolbarItem[]> = {
     { id: 'timeline', label: 'Timeline', icon: '⏱️', action: 'overlay', target: 'hearing-loss-timeline' },
     { id: 'workup', label: 'Workup', icon: '🔎', action: 'overlay', target: 'hearing-loss-workup' },
   ],
+  'psychogenic-polydipsia': [
+    { id: 'steps', label: 'Steps', icon: '📋', action: 'overlay', target: 'pp-steps' },
+    { id: 'labs', label: 'Lab Split', icon: '🔬', action: 'calculator', target: 'polydipsia-labs' },
+    { id: 'saline', label: '3% Saline', icon: '💧', action: 'overlay', target: 'pp-saline' },
+    { id: 'trend', label: 'Na Trend', icon: '📈', action: 'calculator', target: 'polydipsia-trend' },
+    { id: 'rescue', label: 'Rescue', icon: '🛟', action: 'overlay', target: 'pp-rescue' },
+  ],
   'hemorrhoids': [
     { id: 'timing', label: '72 h', icon: '⏱️', action: 'calculator', target: 'hemorrhoids-72h' },
     { id: 'anatomy', label: 'Anatomy', icon: '🩻', action: 'overlay', target: 'hemorrhoids-anatomy' },

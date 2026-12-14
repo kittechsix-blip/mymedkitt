@@ -4,6 +4,7 @@ import { BELL_PALSY_INFO_PAGES } from './new-content/bell-palsy-info.js';
 import { DRESS_SYNDROME_INFO_PAGES } from './new-content/dress-syndrome-info.js';
 import { LYME_DISEASE_INFO_PAGES } from './new-content/lyme-disease-info.js';
 import { HEARING_LOSS_INFO_PAGES } from './new-content/sudden-hearing-loss-info.js';
+import { POLYDIPSIA_INFO_PAGES } from './new-content/psychogenic-polydipsia-info.js';
 import { HEMORRHOIDS_INFO_PAGES } from './new-content/hemorrhoids-info.js';
 import { ACUTE_KERATITIS_INFO_PAGES } from './new-content/acute-keratitis-info.js';
 import { STROKE_ELIGIBILITY_INFO_PAGES } from './new-content/stroke-eligibility-info.js';
@@ -2314,11 +2315,11 @@ const NA_SUMMARY = {
         },
         {
             heading: '2. Emergency HypoNa (Severe Symptoms)',
-            body: '• [3% Hypertonic Saline 100-150 mL bolus x3 — target 4-6 mEq/L rise](#/node/na-hypo-emergency)\n• [Correction limits: max 10 mEq/L in 24h (8 for high-risk)](#/node/na-hypo-correction-limits)\n• [DDAVP clamp-bolus protocol for controlled correction](#/node/na-hypo-ddavp-protocol)',
+            body: '• [3% Hypertonic Saline reassess after each bolus, stop with improvement or +4–6](#/node/na-hypo-emergency)\n• [Correction limits: max 10 mEq/L in 24h (8 for high-risk)](#/node/na-hypo-correction-limits)\n• [Specialist clamp only if appropriate. Avoid in primary polydipsia](#/node/na-hypo-ddavp-protocol)',
         },
         {
             heading: '3. HypoNa Etiology',
-            body: '• [Serum Osm >275 → non-hypotonic (check glucose, lipids)](#/node/na-non-hypotonic)\n• [Urine Osm <100 → water excess (potomania, polydipsia)](#/node/na-hypo-water-excess)\n• [Urine Na <30 → volume assessment (hypo- vs hypervolemic)](#/node/na-hypo-low-una)\n• [Urine Na >30 → SIAD, diuretics, or adrenal insufficiency](#/node/na-hypo-high-una)',
+            body: '• [Serum Osm >275 → non-hypotonic (check glucose, lipids)](#/node/na-non-hypotonic)\n• [Psychogenic Polydipsia](#/tree/psychogenic-polydipsia)\n• [Urine Osm ≤100 → water excess (potomania, polydipsia)](#/node/na-hypo-water-excess)\n• [Urine Na <30 → volume assessment (hypo- vs hypervolemic)](#/node/na-hypo-low-una)\n• [Urine Na >30 → SIAD, diuretics, or adrenal insufficiency](#/node/na-hypo-high-una)',
         },
         {
             heading: '4. SIAD & Specific Causes',
@@ -2342,16 +2343,16 @@ const NA_DDAVP_CLAMP = {
     subtitle: 'Controlled sodium correction in hyponatremia',
     sections: [
         {
-            heading: 'Concept',
-            body: 'The DDAVP clamp separates the **water problem** from the **sodium problem**. DDAVP blocks renal free water excretion via V2 receptors, preventing dangerous autocorrection. Then 3% NaCl boluses raise Na at a predictable, controlled rate.\n\nThis is especially critical in patients at HIGH risk of overcorrection: alcoholics, malnourished, hypokalemia, thiazide-induced, beer potomania.',
+            heading: 'Patient selection',
+            body: 'No routine DDAVP clamp in primary polydipsia. Never give DDAVP with uncontrolled drinking. The injection label contraindicates polydipsia and hyponatremia. Correction protocols are off-label and require specialist oversight and reliable control of intake.\n\nA clamp may reduce aquaresis during correction of selected chronic cases. The response varies. Monitor sodium and fluid balance closely. [Water intoxication](#/info/pp-rescue)',
         },
         {
-            heading: 'Initiation',
-            body: '**Step 1:** Give **Desmopressin (DDAVP) 2 mcg IV** as first dose.\n**Step 2:** Start DDAVP 2 mcg IV **q6-8h** (scheduled, not PRN).\n**Step 3:** Give **Thiamine 100 mg IV** empirically (ODS prophylaxis).\n**Step 4:** Check serum Na **q2h** from initiation.\n\n**Do NOT wait for labs before starting DDAVP** in high-risk patients — start the clamp immediately.',
+            heading: 'Specialist initiation',
+            body: 'Only after specialist selection and control of intake, a typical protocol uses desmopressin 2 mcg IV every 6–8 h with serum sodium every 2 h. Do not delay emergency 3% saline for this decision.',
         },
         {
             heading: 'Bolus Correction',
-            body: '**While DDAVP clamp is active:**\n• Give **3% NaCl 100 mL IV bolus** to raise Na.\n• Each 100 mL bolus raises Na **~2 mEq/L** in a 70 kg adult.\n• Check Na **2 hours after each bolus**.\n• Target correction: **4-6 mEq/L** in the first 6 hours for severe symptoms.\n• Max: **8 mEq/L in 24h** for high-risk, **10 mEq/L** for standard risk.\n\n**If Na rises too fast:** Hold 3% boluses. DDAVP will prevent further rise. If already overcorrected → Overcorrection Rescue Protocol.',
+            body: 'For severe adult symptoms use the [3% saline protocol](#/info/pp-saline). Check sodium and reassess after each emergency bolus. Aim for an initial +4–6 mmol/L within the first hour. Stop boluses sooner if severe symptoms improve. Aquaresis and further rises can still occur during a clamp. At threatened limits stop active correction and seek ICU and renal review. [Overcorrection rescue](#/info/na-overcorrection)',
         },
         {
             heading: 'Monitoring',
@@ -2366,6 +2367,10 @@ const NA_DDAVP_CLAMP = {
         { num: 1, text: 'Adrogué HJ et al. Diagnosis and Management of Hyponatremia. JAMA. 2022;328(3):280-291.' },
         { num: 2, text: 'Sterns RH. Disorders of Plasma Sodium. NEJM. 2015;372(1):55-65.' },
         { num: 3, text: 'Verbalis JG et al. Hyponatremia: Expert Panel Recommendations. Am J Med. 2013;126(10S1):S1-42.' },
+        { num: 4, text: 'Sterns et al. Treatment Guidelines for Hyponatremia. https://pmc.ncbi.nlm.nih.gov/articles/PMC10843202/' },
+        { num: 5, text: 'Endocrine Reviews • SIAD and overcorrection. https://pmc.ncbi.nlm.nih.gov/articles/PMC10502587/' },
+        { num: 6, text: 'DailyMed • desmopressin acetate injection. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2a2a6eba-c5bf-4ee4-bb18-c992ae59dce5' },
+        { num: 7, text: 'Sood et al. Hypertonic saline and desmopressin. Am J Kidney Dis. 2013. https://pubmed.ncbi.nlm.nih.gov/23266328/' },
     ],
 };
 // -------------------------------------------------------------------
@@ -2458,24 +2463,27 @@ const NA_OVERCORRECTION = {
     sections: [
         {
             heading: 'When to Activate',
-            body: '**Activate rescue if:**\n• Na rises **>10 mEq/L in 24 hours** (standard risk)\n• Na rises **>8 mEq/L in 24 hours** (high-risk patients)\n• Na correction rate exceeds **1 mEq/L per hour** sustained\n\n**High-risk patients:** Alcoholics, malnourished, hypokalemia, thiazide-induced, beer potomania, Na <105 mEq/L.',
+            body: 'At threatened or exceeded limits stop active correction, review all sodium values and call ICU and nephrology. No routine DDAVP clamp in primary polydipsia. Never give DDAVP with uncontrolled drinking. The injection label contraindicates polydipsia and hyponatremia. Correction protocols are off-label and require specialist oversight and reliable control of intake. For documented acute isolated water intoxication without ODS risks, avoid automatic relowering. [Water intoxication rescue](#/info/pp-rescue)',
         },
         {
             heading: 'Rescue Protocol',
-            body: '**Step 1:** **Desmopressin (DDAVP) 2 mcg IV stat** — blocks free water excretion immediately.\n\n**Step 2:** **D5W 3 mL/kg/hr IV** — provides free water to re-lower Na back to safe trajectory.\n\n**Step 3:** Check Na **q1-2h** until correction rate is back within limits.\n\n**Step 4:** Once Na back on safe trajectory, transition to DDAVP clamp protocol for controlled correction.',
+            body: 'For excessive correction of chronic or unknown-duration hyponatremia with ODS risk, discuss D5W to replace water losses or relower sodium. Consider off-label desmopressin only under specialist direction for uncontrolled aquaresis when fluid intake is reliably controlled. Monitor urine hourly, sodium every 1–2 h, glucose and fluid balance.',
         },
         {
             heading: 'Target',
-            body: 'Re-lower Na to bring the **24-hour correction** back to within 8-10 mEq/L from baseline.\n\nExample: If baseline Na was 112 mEq/L and rose to 126 mEq/L in 12 hours (+14 mEq/L), give DDAVP + D5W to re-lower Na toward ~120-122 mEq/L.',
+            body: 'If relowering is indicated, aim just below the applicable ceiling. High risk limit +8 mmol/L in any 24 h. Standard risk +10 in the first 24 h, +8 per subsequent day and +18 in 48 h.',
         },
         {
             heading: 'Prevention (Better Than Rescue)',
-            body: '• **Proactive DDAVP clamp** in all high-risk patients — do not wait for overcorrection to occur\n• **Thiamine 100 mg IV** empirically — reduces ODS susceptibility\n• **Correct hypokalemia** — K+ correction raises Na (1 mEq K+ repleted = ~1 mEq Na rise)\n• **Avoid NS boluses** in patients with reversible ADH excess — can trigger rapid autocorrection\n• **Monitor Na q2h** during active treatment',
+            body: 'Watch urine output and sodium closely when water intake stops, solute is restored or hypovolemia resolves. Include potassium replacement in the correction assessment.',
         },
     ],
     citations: [
         { num: 1, text: 'Sterns RH. Disorders of Plasma Sodium. NEJM. 2015;372(1):55-65.' },
         { num: 2, text: 'Ayus JC et al. Correction Rates in Severe Hyponatremia Meta-Analysis. JAMA Intern Med. 2025;185(1):38-51.' },
+        { num: 3, text: 'Sterns et al. Treatment Guidelines for Hyponatremia. https://pmc.ncbi.nlm.nih.gov/articles/PMC10843202/' },
+        { num: 4, text: 'Endocrine Reviews • SIAD and overcorrection. https://pmc.ncbi.nlm.nih.gov/articles/PMC10502587/' },
+        { num: 5, text: 'DailyMed • desmopressin acetate injection. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2a2a6eba-c5bf-4ee4-bb18-c992ae59dce5' },
     ],
 };
 // -------------------------------------------------------------------
@@ -2500,12 +2508,15 @@ const NA_ODS_RISK = {
         },
         {
             heading: 'Prevention',
-            body: '• **Proactive DDAVP clamp** for all high-risk patients\n• **Thiamine 100 mg IV** empirically\n• **Correct hypokalemia** alongside Na (but account for K+ effect on Na)\n• **Max correction:** 8 mEq/L in 24h for high-risk, 10 mEq/L for standard\n• **Avoid NS boluses** in reversible causes — triggers autocorrection\n• If overcorrection occurs → **immediate DDAVP + D5W rescue**\n• **Do NOT give vaptans** — unpredictable, uncontrolled aquaresis',
+            body: 'No routine DDAVP clamp in primary polydipsia. Never give DDAVP with uncontrolled drinking. The injection label contraindicates polydipsia and hyponatremia. Correction protocols are off-label and require specialist oversight and reliable control of intake.\n\nAim for +4–6 mmol/L in 24 h in high-risk chronic cases. Avoid exceeding +8 in any 24 h. Account for potassium repletion. [Overcorrection rescue](#/info/na-overcorrection)',
         },
     ],
     citations: [
         { num: 1, text: 'Sterns RH. Disorders of Plasma Sodium. NEJM. 2015;372(1):55-65.' },
         { num: 2, text: 'Spasovski G et al. Clinical Practice Guideline on Hyponatraemia. Eur J Endocrinol. 2014;170(3):G1-G47.' },
+        { num: 3, text: 'Sterns et al. Treatment Guidelines for Hyponatremia. https://pmc.ncbi.nlm.nih.gov/articles/PMC10843202/' },
+        { num: 4, text: 'Endocrine Reviews • SIAD and overcorrection. https://pmc.ncbi.nlm.nih.gov/articles/PMC10502587/' },
+        { num: 5, text: 'DailyMed • desmopressin acetate injection. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2a2a6eba-c5bf-4ee4-bb18-c992ae59dce5' },
     ],
 };
 // -------------------------------------------------------------------
@@ -2522,7 +2533,7 @@ const NA_LAB_INTERPRETATION = {
         },
         {
             heading: 'Step 2: Urine Osmolality',
-            body: '**Urine Osm <100 mOsm/kg → Dilute urine (ADH appropriately suppressed)**\n• Primary polydipsia (>15-20 L/day intake)\n• Beer potomania (low solute intake, high free water)\n• "Tea-and-toast" diet in elderly\n• Marathon runners / dilutional\n\n**HIGH overcorrection risk** — once water intake normalizes, kidneys excrete massive free water volumes. **Proactive DDAVP clamp** recommended.\n\n**Urine Osm >100 mOsm/kg → Concentrated urine (ADH active)** → proceed to Step 3',
+            body: '**Urine Osm ≤100 mOsm/kg** suggests relative water excess. Assess [Psychogenic Polydipsia](#/tree/psychogenic-polydipsia), beer potomania and low dietary solute. Monitor for abrupt aquaresis. No routine DDAVP clamp in primary polydipsia. Never give DDAVP with uncontrolled drinking. The injection label contraindicates polydipsia and hyponatremia. Correction protocols are off-label and require specialist oversight and reliable control of intake.\n\n**Urine Osm >100 mOsm/kg** suggests impaired dilution or an AVP stimulus. Proceed to Step 3.',
         },
         {
             heading: 'Step 3: Urine Sodium',
@@ -2536,6 +2547,9 @@ const NA_LAB_INTERPRETATION = {
     citations: [
         { num: 1, text: 'Adrogué HJ et al. Diagnosis and Management of Hyponatremia. JAMA. 2022;328(3):280-291.' },
         { num: 2, text: 'Hoorn EJ, Zietse R. Diagnosis and Treatment of Hyponatremia: Guidelines. JASN. 2017;28(5):1340-1349.' },
+        { num: 3, text: 'Sterns et al. Treatment Guidelines for Hyponatremia. https://pmc.ncbi.nlm.nih.gov/articles/PMC10843202/' },
+        { num: 4, text: 'Endocrine Reviews • SIAD and overcorrection. https://pmc.ncbi.nlm.nih.gov/articles/PMC10502587/' },
+        { num: 5, text: 'DailyMed • desmopressin acetate injection. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2a2a6eba-c5bf-4ee4-bb18-c992ae59dce5' },
     ],
 };
 // -------------------------------------------------------------------
@@ -30748,6 +30762,7 @@ export const INFO_PAGES = {
     ...DRESS_SYNDROME_INFO_PAGES,
     ...LYME_DISEASE_INFO_PAGES,
     ...HEARING_LOSS_INFO_PAGES,
+    ...POLYDIPSIA_INFO_PAGES,
     ...HEMORRHOIDS_INFO_PAGES,
     ...ACUTE_KERATITIS_INFO_PAGES,
     ...STROKE_ELIGIBILITY_INFO_PAGES,

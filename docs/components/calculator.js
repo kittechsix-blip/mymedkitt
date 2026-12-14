@@ -1,3 +1,4 @@
+import { POLYDIPSIA_LABS, POLYDIPSIA_TREND } from '../data/polydipsia-calculators.js';
 import { FIRST_TRIMESTER_LOSS_ASSESSMENT_CALCULATOR } from '../data/first-trimester-loss-assessment.js';
 import { RENAL_COLIC_DISPOSITION_CALCULATOR } from '../data/renal-colic-disposition.js';
 import { BELL_PALSY_PROGNOSIS_CALCULATOR } from '../data/bell-palsy-prognosis.js';
@@ -45438,6 +45439,8 @@ const CALCULATORS = {
     'map-calculator': MAP_CALCULATOR,
     'mening-abx': MENING_ABX_CALCULATOR,
     'lp-interp': LP_INTERP_CALCULATOR,
+    'polydipsia-labs': POLYDIPSIA_LABS,
+    'polydipsia-trend': POLYDIPSIA_TREND,
     'hemorrhoids-72h': HEMORRHOIDS_72H,
     'aub-treatment': AUB_TREATMENT_CALCULATOR,
     'pe-treatment': PE_TREATMENT_CALCULATOR,

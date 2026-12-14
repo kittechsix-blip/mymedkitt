@@ -1271,6 +1271,10 @@ async function loadHardcodedFallback(treeId: string): Promise<TreeConfig | null>
       const m = await import('../data/trees/sudden-hearing-loss.js');
       return { nodes: m.HEARING_LOSS_NODES, entryNodeId: 'sudden-hearing-loss-start', categoryId: 'ent', moduleLabels: m.HEARING_LOSS_MODULE_LABELS, citations: m.HEARING_LOSS_CITATIONS, criticalActions: m.HEARING_LOSS_CRITICAL_ACTIONS };
     },
+    'psychogenic-polydipsia': async () => {
+      const m = await import('../data/trees/psychogenic-polydipsia.js');
+      return { nodes: m.PSYCHOGENIC_POLYDIPSIA_NODES, entryNodeId: 'psychogenic-polydipsia-start', categoryId: 'nephro-rheum-endo', moduleLabels: m.PSYCHOGENIC_POLYDIPSIA_MODULE_LABELS, citations: m.PSYCHOGENIC_POLYDIPSIA_CITATIONS, criticalActions: m.PSYCHOGENIC_POLYDIPSIA_CRITICAL_ACTIONS };
+    },
     'hemorrhoids': async () => {
       const m = await import('../data/trees/hemorrhoids.js');
       return { nodes: m.HEMORRHOIDS_NODES, entryNodeId: 'hemorrhoids-start', categoryId: 'trauma-surg', moduleLabels: m.HEMORRHOIDS_MODULE_LABELS, citations: m.HEMORRHOIDS_CITATIONS, criticalActions: m.HEMORRHOIDS_CRITICAL_ACTIONS };

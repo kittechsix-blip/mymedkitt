@@ -8,6 +8,7 @@ export const TREE_REGISTRY = {
   'dress-syndrome': { prefix: 'DRESS_SYNDROME', entryNodeId: 'dress-start', categoryId: 'dermatology' },
   'lyme-disease': { prefix: 'LYME_DISEASE', entryNodeId: 'lyme-start', categoryId: 'infectious-disease' },
   'sudden-hearing-loss': { prefix: 'HEARING_LOSS', entryNodeId: 'sudden-hearing-loss-start', categoryId: 'ent' },
+  'psychogenic-polydipsia': { prefix: 'PSYCHOGENIC_POLYDIPSIA', entryNodeId: 'psychogenic-polydipsia-start', categoryId: 'nephro-rheum-endo' },
   'hemorrhoids': { prefix: 'HEMORRHOIDS', entryNodeId: 'hemorrhoids-start', categoryId: 'trauma-surg' },
   'acute-keratitis': { prefix: 'ACUTE_KERATITIS', entryNodeId: 'acute-keratitis-start', categoryId: 'ophthalmology' },
   'sialolithiasis': { prefix: 'SIALOLITHIASIS', entryNodeId: 'sialo-start', categoryId: 'ent' },
