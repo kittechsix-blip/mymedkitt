@@ -578,6 +578,15 @@ export const DEFAULT_CATEGORIES: Category[] = [
   "entryNodeId": "asystole-start"
 },
       {
+        id: 'alpha-gal-syndrome',
+        title: 'Alpha-gal Syndrome',
+        subtitle: 'Delayed anaphylaxis · Red meat allergy · Lone star tick',
+        categoryId: 'emergency-medicine',
+        version: '1.0',
+        nodeCount: 10,
+        entryNodeId: 'alpha-gal-syndrome-start',
+      },
+      {
         id: 'anaphylaxis',
         title: 'Anaphylaxis Management',
         subtitle: 'Recognition → Epinephrine → Resuscitation → Refractory → Disposition',

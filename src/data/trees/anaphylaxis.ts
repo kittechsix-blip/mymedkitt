@@ -34,8 +34,8 @@ export const ANAPHYLAXIS_NODES: DecisionNode[] = [
     type: 'question',
     module: 1,
     title: 'Does This Meet Anaphylaxis Criteria?',
-    body: '**WAO 2020 Diagnostic Criteria — either criterion:**\n\n**Criterion 1:** Skin/mucosal involvement (urticaria, flushing, angioedema) PLUS at least one of:\n• Respiratory compromise (dyspnea, wheeze, stridor, hypoxemia)\n• Hypotension or end-organ dysfunction (syncope, incontinence, collapse)\n• Severe GI symptoms (crampy abdominal pain, repetitive vomiting)\n\n**Criterion 2:** Acute onset of **hypotension OR bronchospasm OR laryngeal involvement** (stridor, voice change, odynophagia) after exposure to a **known or highly probable allergen** for that patient (minutes to several hours), **even without typical skin involvement**\n\n[Differential Diagnosis](#/info/anaph-ddx)\n\n**Onset timing:** IV medications <30 min, insect stings ~15 min, food minutes to hours. [1][3][9]\n\nFlushing during a vancomycin infusion? See [Vancomycin Infusion Reaction](#/info/vanc-infusion-reaction).',
-    citation: [1, 3, 9],
+    body: '**WAO 2020 Diagnostic Criteria — either criterion:**\n\n**Criterion 1:** Skin/mucosal involvement (urticaria, flushing, angioedema) PLUS at least one of:\n• Respiratory compromise (dyspnea, wheeze, stridor, hypoxemia)\n• Hypotension or end-organ dysfunction (syncope, incontinence, collapse)\n• Severe GI symptoms (crampy abdominal pain, repetitive vomiting)\n\n**Criterion 2:** Acute onset of **hypotension OR bronchospasm OR laryngeal involvement** (stridor, voice change, odynophagia) after exposure to a **known or highly probable allergen** for that patient (minutes to several hours), **even without typical skin involvement**\n\n[Differential Diagnosis](#/info/anaph-ddx)\n\nRecurrent nighttime reactions? Ask about mammalian meat 2–6 hours earlier and tick bites. After stabilization, see [Alpha-gal Syndrome](#/tree/alpha-gal-syndrome). [14]\n\n**Onset timing:** IV medications <30 min, insect stings ~15 min, food minutes to hours. [1][3][9]\n\nFlushing during a vancomycin infusion? See [Vancomycin Infusion Reaction](#/info/vanc-infusion-reaction).',
+    citation: [1, 3, 9, 14],
     images: [{ src: 'images/anaphylaxis/anaphylaxis-signs.png', alt: 'Signs and symptoms of anaphylaxis body diagram', caption: 'Anaphylaxis recognition: multi-system involvement required — skin (urticaria/angioedema) + respiratory or cardiovascular compromise (Wikimedia Commons, CC BY-SA 3.0)' }],
     options: [
       {
@@ -718,4 +718,5 @@ export const ANAPHYLAXIS_CITATIONS: Citation[] = [
   { num: 11, text: 'Krishnaswamy G. Critical Care Management of the Patient With Anaphylaxis: A Concise Definitive Review. Crit Care Med. 2021;49(5):838-857.' },
   { num: 12, text: 'Pumphrey RS. Lessons for management of anaphylaxis from a study of fatal reactions. Clin Exp Allergy. 2000;30(8):1144-50.' },
   { num: 13, text: 'Jackson CA, et al. Retrospective comparison between 0.3 mg and 0.5 mg dosing of intramuscular epinephrine for anaphylaxis. Am J Emerg Med. Jan 2026. doi:10.1016/j.ajem.2025.10.020.' },
+  { num: 14, text: 'CDC. Symptoms of Alpha-gal Syndrome. https://www.cdc.gov/alpha-gal-syndrome/signs-symptoms/index.html' },
 ];

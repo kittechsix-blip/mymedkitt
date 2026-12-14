@@ -92,6 +92,13 @@ export const TOOLBAR_CONFIGS = {
         { id: 'timeline', label: 'Timeline', icon: '⏱️', action: 'overlay', target: 'hearing-loss-timeline' },
         { id: 'workup', label: 'Workup', icon: '🔎', action: 'overlay', target: 'hearing-loss-workup' },
     ],
+    'alpha-gal-syndrome': [
+        { id: 'steps', label: 'Steps', icon: '📋', action: 'overlay', target: 'ags-steps' },
+        { id: 'timeline', label: 'Timeline', icon: '⏱️', action: 'calculator', target: 'ags-timeline' },
+        { id: 'differential', label: 'Differential', icon: '🔎', action: 'overlay', target: 'ags-differential' },
+        { id: 'testing', label: 'Testing', icon: '🔬', action: 'overlay', target: 'ags-testing' },
+        { id: 'discharge', label: 'Discharge', icon: '✓', action: 'calculator', target: 'ags-discharge' },
+    ],
     'psychogenic-polydipsia': [
         { id: 'steps', label: 'Steps', icon: '📋', action: 'overlay', target: 'pp-steps' },
         { id: 'labs', label: 'Lab Split', icon: '🔬', action: 'calculator', target: 'polydipsia-labs' },

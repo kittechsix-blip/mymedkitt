@@ -1271,6 +1271,10 @@ async function loadHardcodedFallback(treeId: string): Promise<TreeConfig | null>
       const m = await import('../data/trees/sudden-hearing-loss.js');
       return { nodes: m.HEARING_LOSS_NODES, entryNodeId: 'sudden-hearing-loss-start', categoryId: 'ent', moduleLabels: m.HEARING_LOSS_MODULE_LABELS, citations: m.HEARING_LOSS_CITATIONS, criticalActions: m.HEARING_LOSS_CRITICAL_ACTIONS };
     },
+    'alpha-gal-syndrome': async () => {
+      const m = await import('../data/trees/alpha-gal-syndrome.js');
+      return { nodes: m.ALPHA_GAL_SYNDROME_NODES, entryNodeId: 'alpha-gal-syndrome-start', categoryId: 'emergency-medicine', moduleLabels: m.ALPHA_GAL_SYNDROME_MODULE_LABELS, citations: m.ALPHA_GAL_SYNDROME_CITATIONS, criticalActions: m.ALPHA_GAL_SYNDROME_CRITICAL_ACTIONS };
+    },
     'psychogenic-polydipsia': async () => {
       const m = await import('../data/trees/psychogenic-polydipsia.js');
       return { nodes: m.PSYCHOGENIC_POLYDIPSIA_NODES, entryNodeId: 'psychogenic-polydipsia-start', categoryId: 'nephro-rheum-endo', moduleLabels: m.PSYCHOGENIC_POLYDIPSIA_MODULE_LABELS, citations: m.PSYCHOGENIC_POLYDIPSIA_CITATIONS, criticalActions: m.PSYCHOGENIC_POLYDIPSIA_CRITICAL_ACTIONS };

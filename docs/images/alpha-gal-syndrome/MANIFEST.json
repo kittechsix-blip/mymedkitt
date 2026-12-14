@@ -1,0 +1,26 @@
+{
+  "Amblyomma_americanum_P1210460b.jpg": {
+    "author": "Robert Webster / xpda.com",
+    "title": "Amblyomma americanum P1210460b",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Amblyomma_americanum_P1210460b.jpg",
+    "license_evidence_url": "https://commons.wikimedia.org/wiki/File:Amblyomma_americanum_P1210460b.jpg",
+    "license_tag": "CC-BY-SA-4.0",
+    "placement": "ags-history",
+    "modifications": "Resized and compressed for mobile. No crop.",
+    "retrieval_timestamp": "2026-12-14T18:42:19.603209+00:00",
+    "sha256": "098b1c832d39caa5d8e6d40025bbf0fc22a1beff620df1fbe6e6165132b2a670",
+    "andy_approval_commit": "2026-12-14 conversation, approved displayed photos and clinical outline before integration"
+  },
+  "Cold_Urticaria.jpg": {
+    "author": "Rylan7667",
+    "title": "Cold Urticaria",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Cold_Urticaria.jpg",
+    "license_evidence_url": "https://commons.wikimedia.org/wiki/File:Cold_Urticaria.jpg",
+    "license_tag": "CC0-1.0",
+    "placement": "ags-recognize",
+    "modifications": "Unmodified.",
+    "retrieval_timestamp": "2026-12-14T18:42:19.855331+00:00",
+    "sha256": "a798154e941fb3e97693d183fcbddcaf4022194574990f7232df10e96a2d8ff0",
+    "andy_approval_commit": "2026-12-14 conversation, approved displayed photos and clinical outline before integration"
+  }
+}
