@@ -1044,6 +1044,10 @@ async function loadHardcodedFallback(treeId) {
             const m = await import('../data/trees/penile-emergencies.js');
             return { nodes: m.PENILE_EMERGENCIES_NODES, entryNodeId: 'pen-start', categoryId: 'urology', moduleLabels: m.PENILE_EMERGENCIES_MODULE_LABELS, citations: m.PENILE_EMERGENCIES_CITATIONS, criticalActions: m.PENILE_EMERGENCIES_CRITICAL_ACTIONS };
         },
+        'compartment-syndrome': async () => {
+            const m = await import('../data/trees/compartment-syndrome.js');
+            return { nodes: m.COMPARTMENT_SYNDROME_NODES, entryNodeId: 'cs-start', categoryId: 'orthopedics', moduleLabels: m.COMPARTMENT_SYNDROME_MODULE_LABELS, citations: m.COMPARTMENT_SYNDROME_CITATIONS, criticalActions: m.COMPARTMENT_SYNDROME_CRITICAL_ACTIONS };
+        },
         'bursitis': async () => {
             const m = await import('../data/trees/bursitis.js');
             return { nodes: m.BURSITIS_NODES, entryNodeId: 'bur-start', categoryId: 'orthopedics', moduleLabels: m.BURSITIS_MODULE_LABELS, citations: m.BURSITIS_CITATIONS, criticalActions: m.BURSITIS_CRITICAL_ACTIONS };

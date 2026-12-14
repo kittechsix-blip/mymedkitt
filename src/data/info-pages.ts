@@ -18,6 +18,7 @@ import { IO_SITES, IO_SAFETY, IO_CONFIRM, IO_SOURCES } from './io-anatomy.js';
 import { INH_INFO_PAGES } from './inh-info-pages.js';
 import { VALPROATE_INFO_PAGES } from './new-content/valproate-toxicity-info.js';
 import { BURSITIS_INFO_PAGES } from './new-content/bursitis-info.js';
+import { COMPARTMENT_SYNDROME_INFO_PAGES } from './new-content/compartment-syndrome-info.js';
 import { PYLORIC_STENOSIS_INFO_PAGES } from './new-content/pyloric-stenosis-info.js';
 import { PENILE_EMERGENCIES_INFO_PAGES } from './new-content/penile-emergencies-info.js';
 import { PITUITARY_EMERGENCIES_INFO_PAGES } from './new-content/pituitary-emergencies-info.js';
@@ -32087,6 +32088,7 @@ export const INFO_PAGES: Record<string, InfoPage> = {
   ...Object.fromEntries(INH_INFO_PAGES.map(page => [page.id, page])),
   ...Object.fromEntries(VALPROATE_INFO_PAGES.map(page => [page.id, page])),
   ...Object.fromEntries(BURSITIS_INFO_PAGES.map(page => [page.id, page])),
+  ...Object.fromEntries(COMPARTMENT_SYNDROME_INFO_PAGES.map(page => [page.id, page])),
   ...Object.fromEntries(PYLORIC_STENOSIS_INFO_PAGES.map(page => [page.id, page])),
   ...Object.fromEntries(PENILE_EMERGENCIES_INFO_PAGES.map(page => [page.id, page])),
   ...Object.fromEntries(PITUITARY_EMERGENCIES_INFO_PAGES.map(page => [page.id, page])),

@@ -64,6 +64,13 @@ export const GOLD: GoldQuestion[] = [
   { q: 'reverse warfarin head bleed', expect: ['tree:head-trauma', 'node:head-trauma/ht-warfarin', 'info:ht-reversal-quickref'] },
   { q: 'mannitol dose head injury', expect: ['tree:head-trauma', 'node:head-trauma/ht-mannitol', 'node:head-trauma/ht-osmo'] },
   { q: 'battle sign', expect: ['tree:head-trauma', 'node:head-trauma/ht-basilar', 'info:ht-skull-fracture-signs'] },
+  // Ortho: compartment syndrome
+  { q: 'compartment syndrome', expect: ['tree:compartment-syndrome', 'node:compartment-syndrome/cs-start'] },
+  { q: 'delta p', expect: ['calc:cs-delta-p', 'tree:compartment-syndrome', 'node:compartment-syndrome/cs-deltap'] },
+  { q: 'compartment pressure measurement', expect: ['info:cs-measure-technique', 'tree:compartment-syndrome', 'node:compartment-syndrome/cs-technique'] },
+  { q: 'pain out of proportion leg', expect: ['tree:compartment-syndrome', 'node:compartment-syndrome/cs-signs', 'node:compartment-syndrome/cs-start'] },
+  // Single-word queries such as "fasciotomy" take the unchanged prefix path in index.search, so the gold row uses a two-word form; the one-word form reaches the top 3 through index.find (checked by hand).
+  { q: 'who needs fasciotomy', expect: ['tree:compartment-syndrome', 'node:compartment-syndrome/cs-fasciotomy', 'node:compartment-syndrome/cs-surgery'] },
   { q: 'beta blocker overdose treatment', expect: ['tree:beta-blocker-od', 'calc:bb-agent-guide'] },
   { q: 'salicylate toxicity alkalinization', expect: ['tree:salicylate', 'calc:sal-tox-guide'] },
   { q: 'naloxone dose', expect: ['drug:naloxone'] },

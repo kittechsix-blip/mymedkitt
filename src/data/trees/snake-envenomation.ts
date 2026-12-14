@@ -351,7 +351,7 @@ export const SNAKE_ENVENOMATION_NODES: DecisionNode[] = [
     type: 'info',
     module: 4,
     title: 'Inadequate Response',
-    body: '**Continued progression despite antivenom:**\n\n**Repeat antivenom:**\n- CroFab: Repeat 4-6 vials\n- Anavip: Repeat 10 vials\n- Continue hourly until control\n\n**No maximum dose** — give what is needed.\n\n**Persistent coagulopathy without bleeding:**\n- More antivenom (NOT blood products)\n- Antivenom addresses underlying cause\n- Blood products only temporarily effective\n\n**Persistent coagulopathy WITH significant bleeding:**\n- Antivenom PLUS blood products\n- FFP, platelets, cryo as needed\n\n**Consult Poison Center:** 1-800-222-1222\n\n**Tissue swelling:**\n- Antivenom is the treatment\n- True compartment syndrome is RARE\n- Fasciotomy is historical/last resort only [3][4]',
+    body: '**Continued progression despite antivenom:**\n\n**Repeat antivenom:**\n- CroFab: Repeat 4-6 vials\n- Anavip: Repeat 10 vials\n- Continue hourly until control\n\n**No maximum dose** — give what is needed.\n\n**Persistent coagulopathy without bleeding:**\n- More antivenom (NOT blood products)\n- Antivenom addresses underlying cause\n- Blood products only temporarily effective\n\n**Persistent coagulopathy WITH significant bleeding:**\n- Antivenom PLUS blood products\n- FFP, platelets, cryo as needed\n\n**Consult Poison Center:** 1-800-222-1222\n\n**Tissue swelling:**\n- Antivenom is the treatment\n- True compartment syndrome is RARE\n- Fasciotomy is historical/last resort only [3][4]\n\nRelated: [Compartment Syndrome consult](#/tree/compartment-syndrome)',
     citation: [3, 4],
     treatment: {
       firstLine: {

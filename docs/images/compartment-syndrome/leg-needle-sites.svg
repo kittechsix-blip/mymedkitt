@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 680" role="img" aria-label="Schematic cross-section of the lower leg showing needle entry directions for the four compartments: anterior, lateral, deep posterior and superficial posterior">
+  <title>Lower-leg compartment pressure needle entry directions (schematic cross-section)</title>
+  <rect width="900" height="680" fill="#faf6ee"/>
+  <defs>
+    <marker id="arr" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 z" fill="#222"/></marker>
+  </defs>
+  <g font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#2b2118">
+    <text x="450" y="28" text-anchor="middle" font-weight="700" font-size="18">Needle entry for the four lower-leg compartments</text>
+    <text x="450" y="50" text-anchor="middle">Cross-section at the junction of the proximal and middle thirds of the leg</text>
+    <!-- skin and fat -->
+    <ellipse cx="450" cy="330" rx="230" ry="200" fill="#f3e2c6" stroke="#8a6a44" stroke-width="3"/>
+    <!-- anterior compartment (red) -->
+    <path d="M345 190 Q420 140 505 195 L500 255 L395 300 L335 262 Z" fill="#f0a3a0" stroke="#a83a35" stroke-width="2.5"/>
+    <!-- lateral compartment (blue) -->
+    <path d="M258 262 Q300 235 345 268 L345 312 Q300 322 262 305 Z" fill="#a9c4f0" stroke="#2f55a8" stroke-width="2.5"/>
+    <!-- deep posterior compartment (green) -->
+    <path d="M372 345 Q440 310 520 335 Q535 385 470 405 Q400 410 372 375 Z" fill="#a9e0a9" stroke="#2e7d32" stroke-width="2.5"/>
+    <!-- superficial posterior compartment (purple) -->
+    <path d="M285 385 Q330 470 450 485 Q570 470 640 380 Q585 420 520 410 Q430 430 360 405 Z" fill="#cfa9ea" stroke="#6a2f9a" stroke-width="2.5"/>
+    <!-- tibia and fibula -->
+    <ellipse cx="560" cy="245" rx="52" ry="44" fill="#ece6da" stroke="#6b5d48" stroke-width="3"/>
+    <ellipse cx="332" cy="352" rx="23" ry="29" fill="#ece6da" stroke="#6b5d48" stroke-width="3"/>
+    <text x="560" y="251" text-anchor="middle" font-weight="700">Tibia</text>
+    <text x="332" y="357" text-anchor="middle" font-weight="700" font-size="14">Fibula</text>
+    <!-- compartment names inside -->
+    <text x="420" y="232" text-anchor="middle" font-weight="700" fill="#7a1f1a">Anterior</text>
+    <text x="303" y="296" text-anchor="middle" font-weight="700" fill="#173a85" font-size="14">Lateral</text>
+    <text x="448" y="372" text-anchor="middle" font-weight="700" fill="#1b5e20" font-size="14">Deep posterior</text>
+    <text x="450" y="455" text-anchor="middle" font-weight="700" fill="#4a1d72">Superficial posterior</text>
+    <!-- side labels -->
+    <text x="450" y="95" text-anchor="middle" font-weight="700">ANTERIOR (shin)</text>
+    <text x="450" y="660" text-anchor="middle" font-weight="700">POSTERIOR (calf)</text>
+    <text x="20" y="335" font-weight="700">LATERAL</text>
+    <text x="880" y="335" text-anchor="end" font-weight="700">MEDIAL</text>
+    <!-- needle arrows -->
+    <line x1="458" y1="112" x2="458" y2="200" stroke="#222" stroke-width="4" marker-end="url(#arr)"/>
+    <text x="470" y="125" font-size="14">1</text>
+    <line x1="150" y1="285" x2="250" y2="285" stroke="#222" stroke-width="4" marker-end="url(#arr)"/>
+    <text x="150" y="275" font-size="14">2</text>
+    <line x1="700" y1="352" x2="530" y2="372" stroke="#222" stroke-width="4" marker-end="url(#arr)"/>
+    <text x="705" y="348" font-size="14">3</text>
+    <line x1="400" y1="620" x2="400" y2="474" stroke="#222" stroke-width="4" marker-end="url(#arr)"/>
+    <text x="410" y="612" font-size="14">4</text>
+    <!-- key -->
+    <g font-size="14">
+      <text x="20" y="90" font-weight="700">Needle key</text>
+      <text x="20" y="110">1 Anterior: about 1 cm lateral</text>
+      <text x="20" y="128">to the tibial border, perpendicular</text>
+      <text x="20" y="146">to the skin</text>
+      <text x="20" y="190" font-weight="700">2 Lateral: just in front of the</text>
+      <text x="20" y="208">fibular posterior border, toward</text>
+      <text x="20" y="226">the fibula, 1 to 1.5 cm deep</text>
+      <text x="700" y="400" font-weight="700">3 Deep posterior: just behind</text>
+      <text x="700" y="418">the medial tibial border, angled</text>
+      <text x="700" y="436">toward the fibula, 2 to 4 cm</text>
+      <text x="560" y="560" font-weight="700">4 Superficial posterior: patient prone,</text>
+      <text x="560" y="578">3 to 5 cm either side of midline,</text>
+      <text x="560" y="596">toward the center, 2 to 4 cm</text>
+    </g>
+    <text x="20" y="640" font-size="13">Schematic, not to scale. Original work, Kittech Six.</text>
+    <text x="20" y="660" font-size="13">Sites and depths: MSD Manual Professional.</text>
+  </g>
+</svg>

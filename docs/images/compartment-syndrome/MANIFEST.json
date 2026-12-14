@@ -1,0 +1,33 @@
+{
+  "leg-compartments-gray440.svg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Gray440_-_Fascial_compartments_of_leg.svg",
+    "license_tag": "PD-old-100",
+    "license_evidence_url": "https://commons.wikimedia.org/wiki/Template:PD-old-100",
+    "author": "Henry Vandyke Carter (Gray's Anatomy, fig. 440)",
+    "description": "Cross-section through the middle of the leg with the four fascial compartments colored (anterior red, lateral blue, deep posterior green, superficial posterior purple) and a legend",
+    "notes": "Commons API extmetadata (2026-12-14): LicenseShortName 'Public domain', categories PD-old-100-expired and CC-PD-Mark; artist Henry Vandyke Carter (1831-1897). Fetched with one curl from upload.wikimedia.org, 1200x875 SVG with embedded raster, not resized. Rendered with qlmanage and checked.",
+    "retrieval_timestamp": "2026-12-14T19:00:00Z",
+    "andy_approval_commit": "Andy requested the Compartment Syndrome consult 2026-12-14 and supplied the figure in his photo; image rule decisions/2026-11-15-mymedkitt-image-license-rule.md",
+    "sha256": "d58b823dc54c5086aa47bdc684bd643039a8e9dd8a7315afa4e7f0d4d6918439"
+  },
+  "forearm-section-gray417.png": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Gray417_color.PNG",
+    "license_tag": "PD-old-100",
+    "license_evidence_url": "https://commons.wikimedia.org/wiki/Template:PD-old-100",
+    "author": "Henry Vandyke Carter (Gray's Anatomy, fig. 417, color version)",
+    "description": "Cross-section of the forearm with labelled muscles, radius, ulna, arteries and nerves",
+    "notes": "Commons API extmetadata (2026-12-14): LicenseShortName 'Public domain', artist Henry Vandyke Carter. Fetched with one curl, 550x422, not resized. Viewed before use.",
+    "retrieval_timestamp": "2026-12-14T19:00:00Z",
+    "andy_approval_commit": "Andy requested the Compartment Syndrome consult 2026-12-14; image rule decisions/2026-11-15-mymedkitt-image-license-rule.md",
+    "sha256": "159754ba279f04005143f7121ce794b30a2f26ecddf06adc33efe3da3944b4bc"
+  },
+  "leg-needle-sites.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-14T19:00:00Z",
+    "andy_approval_commit": "Andy requested the Compartment Syndrome consult 2026-12-14 (needle-site illustration if no credit-licensed image exists; none was found on Commons); image rule decisions/2026-11-15-mymedkitt-image-license-rule.md",
+    "notes": "Original schematic of needle entry directions for the four lower-leg compartments. Sites and depths from the MSD Manual Professional procedure page (How to Measure Compartment Pressure in the Lower Leg). Compartment colors follow the Gray's figure. Rendered with qlmanage and checked; text 13 to 18 px at 900 px width.",
+    "sha256": "590d18f4dad354157811f35c8cd0e8bded9a15173730ca6fe0eafb11201274c1"
+  }
+}

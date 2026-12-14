@@ -34,6 +34,7 @@ export const TOOLBAR_OVERFLOW = new Set([
     'lithium-toxicity',
     'valproate-toxicity',
     'bursitis',
+    'compartment-syndrome',
     'pyloric-stenosis',
     'penile-emergencies',
     'pituitary-emergencies',
@@ -1549,6 +1550,14 @@ export const TOOLBAR_CONFIGS = {
         { id: 'pen-zipper', label: 'Zipper', icon: '🔗', action: 'route', target: 'penile-zipper-release' },
         { id: 'pen-steps', label: 'Steps', icon: '📋', action: 'overlay', target: 'pen-summary' },
         { id: 'stop', label: 'Stop', icon: '🛑', action: 'overlay', target: 'pen-stop' },
+    ],
+    'compartment-syndrome': [
+        { id: 'cs-deltap', label: 'Delta-P', icon: '🧮', action: 'calculator', target: 'cs-delta-p', pinned: true },
+        { id: 'cs-map', label: 'Compartments', icon: '🦵', action: 'overlay', target: 'cs-compartments-map', pinned: true },
+        { id: 'cs-measure', label: 'Measure', icon: '📏', action: 'overlay', target: 'cs-measure-technique', pinned: true },
+        { id: 'cs-ddx', label: 'Differential', icon: '🔀', action: 'overlay', target: 'cs-differential', pinned: true },
+        { id: 'cs-causes', label: 'Causes', icon: '⚠️', action: 'overlay', target: 'cs-causes' },
+        { id: 'cs-steps', label: 'Steps', icon: '📋', action: 'overlay', target: 'cs-summary' },
     ],
     'isoniazid-toxicity': [
         { id: 'inh-seizures', label: 'Seizures', icon: '⚡', action: 'overlay', target: 'inh-seizures', pinned: true },

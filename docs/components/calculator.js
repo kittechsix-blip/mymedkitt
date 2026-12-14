@@ -32,6 +32,7 @@ import { PRIMARY_CARE_SCREENING_CALCULATOR } from './primary-care-screening-ui.j
 import { INH_PYRIDOXINE_CALCULATOR } from '../data/inh-pyridoxine.js';
 import { VPA_L_CARNITINE_CALCULATOR, VPA_EXTRIP_CALCULATOR } from '../data/vpa-calculators.js';
 import { BURSAL_FLUID_CALCULATOR } from '../data/bursitis-calculators.js';
+import { CS_DELTA_P_CALCULATOR } from '../data/compartment-calculators.js';
 import { PS_FLUIDS_CALCULATOR, PS_PREOP_CALCULATOR } from '../data/pyloric-calculators.js';
 import { STROKE_REPERFUSION_CALCULATOR } from '../data/stroke-reperfusion.js';
 import { PEN_LA_MAX_CALCULATOR } from '../data/penile-calculators.js';
@@ -45063,6 +45064,7 @@ const CALCULATORS = {
     'vpa-l-carnitine': VPA_L_CARNITINE_CALCULATOR,
     'vpa-extrip': VPA_EXTRIP_CALCULATOR,
     'bursitis-fluid': BURSAL_FLUID_CALCULATOR,
+    'cs-delta-p': CS_DELTA_P_CALCULATOR,
     'ps-fluids': PS_FLUIDS_CALCULATOR,
     'ps-preop-ready': PS_PREOP_CALCULATOR,
     'pen-la-max': PEN_LA_MAX_CALCULATOR,

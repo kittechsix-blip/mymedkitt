@@ -3056,6 +3056,15 @@ export const DEFAULT_CATEGORIES = [
                 entryNodeId: 'bur-start',
             },
             {
+                id: 'compartment-syndrome',
+                title: 'Compartment Syndrome',
+                subtitle: 'Recognize → Release → Measure (Delta-P) → Fasciotomy → Sites → Differential',
+                categoryId: 'orthopedics',
+                version: '1.0',
+                nodeCount: 35,
+                entryNodeId: 'cs-start',
+            },
+            {
                 id: 'neck-pain-hub',
                 title: 'Neck Pain Hub',
                 subtitle: 'Sick Check → Time-Critical Exclusions → Rescue/Reassess → Imaging → Dispo',

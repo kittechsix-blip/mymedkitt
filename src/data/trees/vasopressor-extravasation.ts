@@ -21,7 +21,7 @@ export const VASOPRESSOR_EXTRAVASATION_NODES: DecisionNode[] = [
     type: 'question',
     module: 1,
     title: 'Recognition',
-    body: 'What is present at the infusion site?\n\nConcerning findings include pain, blanching, cool skin, swelling, mottling, delayed capillary refill, numbness, paresthesia, tense compartments, blistering, or rapidly expanding discoloration.',
+    body: 'What is present at the infusion site?\n\nConcerning findings include pain, blanching, cool skin, swelling, mottling, delayed capillary refill, numbness, paresthesia, tense compartments, blistering, or rapidly expanding discoloration.\n\nRelated: [Compartment Syndrome consult](#/tree/compartment-syndrome)',
     options: [
       {
         label: 'Possible extravasation, no ischemia',

@@ -258,6 +258,7 @@ export const TREE_REGISTRY = {
   'penile-emergencies': { prefix: 'PENILE_EMERGENCIES', entryNodeId: 'pen-start', categoryId: 'urology' },
   'pituitary-emergencies': { prefix: 'PITUITARY_EMERGENCIES', entryNodeId: 'pit-start', categoryId: 'nephro-rheum-endo' },
   'bursitis': { prefix: 'BURSITIS', entryNodeId: 'bur-start', categoryId: 'orthopedics' },
+  'compartment-syndrome': { prefix: 'COMPARTMENT_SYNDROME', entryNodeId: 'cs-start', categoryId: 'orthopedics' },
   'head-trauma': { prefix: 'HEAD_TRAUMA', entryNodeId: 'ht-start', categoryId: 'trauma-surg' },
   'pulmonary-hypertension': { prefix: 'PULMONARY_HYPERTENSION', entryNodeId: 'ph-start', categoryId: 'critical-care' },
   'fingertip-infections': { prefix: 'FTI',              entryNodeId: 'fti-start',          categoryId: 'orthopedics' },

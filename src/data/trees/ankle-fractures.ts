@@ -195,7 +195,7 @@ export const ANKLE_FRACTURES_NODES: DecisionNode[] = [
     type: 'result',
     module: 6,
     title: 'Admit — Operative Management',
-    body: '**Admission Orders:**\n\n• NPO after midnight (anticipate OR)\n• Posterior splint, elevate on pillows\n• Ice 20 min q2h while awake\n• Strict non-weight-bearing\n• DVT prophylaxis if prolonged immobility expected\n• Pain management (consider regional block)\n• Ortho to determine OR timing\n\n**Open Fracture Protocol:**\n• Tetanus update\n• IV antibiotics (cefazolin ± gentamicin per Gustilo grade)\n• Irrigation in ED if contaminated\n• OR within 6-24h depending on grade\n\n**Neurovascular Compromise:**\n• Emergent reduction\n• Vascular surgery if pulse not restored\n• Compartment syndrome watch [7]',
+    body: '**Admission Orders:**\n\n• NPO after midnight (anticipate OR)\n• Posterior splint, elevate on pillows\n• Ice 20 min q2h while awake\n• Strict non-weight-bearing\n• DVT prophylaxis if prolonged immobility expected\n• Pain management (consider regional block)\n• Ortho to determine OR timing\n\n**Open Fracture Protocol:**\n• Tetanus update\n• IV antibiotics (cefazolin ± gentamicin per Gustilo grade)\n• Irrigation in ED if contaminated\n• OR within 6-24h depending on grade\n\n**Neurovascular Compromise:**\n• Emergent reduction\n• Vascular surgery if pulse not restored\n• Compartment syndrome watch [7]\n\nRelated: [Compartment Syndrome consult](#/tree/compartment-syndrome)',
     recommendation: 'Admit for operative ankle fracture. NPO, posterior splint, elevation, DVT prophylaxis. Ortho to schedule OR.',
     citation: [7],
   },
