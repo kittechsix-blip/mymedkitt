@@ -50,6 +50,7 @@ export interface ToolbarConfig {
  */
 export const TOOLBAR_OVERFLOW: ReadonlySet<string> = new Set<string>([
   'dvt',
+  'hemorrhoids',
   'decompression-sickness',
   'burns',
   'mri-for-dummies',
@@ -144,11 +145,15 @@ export const TOOLBAR_CONFIGS: Record<string, ToolbarItem[]> = {
     { id: 'rescue', label: 'Rescue', icon: '🛟', action: 'overlay', target: 'pp-rescue' },
   ],
   'hemorrhoids': [
-    { id: 'timing', label: '72 h', icon: '⏱️', action: 'calculator', target: 'hemorrhoids-72h' },
+    { id: 'timing', label: '72 h', icon: '⏱️', action: 'calculator', target: 'hemorrhoids-72h', pinned: true },
+    { id: 'differential', label: 'Abscess?', icon: '🔎', action: 'overlay', target: 'hemorrhoids-differential', pinned: true },
+    { id: 'excision', label: 'Excision', icon: '✂️', action: 'overlay', target: 'hemorrhoids-excision', pinned: true },
+    { id: 'redflags', label: 'Red flags', icon: '🚩', action: 'overlay', target: 'hemorrhoids-redflags', pinned: true },
     { id: 'anatomy', label: 'Anatomy', icon: '🩻', action: 'overlay', target: 'hemorrhoids-anatomy' },
-    { id: 'differential', label: 'Differential', icon: '🔎', action: 'overlay', target: 'hemorrhoids-differential' },
-    { id: 'excision', label: 'Excision', icon: '✂️', action: 'overlay', target: 'hemorrhoids-excision' },
+    { id: 'grades', label: 'Grades', icon: '📊', action: 'overlay', target: 'hemorrhoids-grades' },
+    { id: 'conservative', label: 'Conservative', icon: '🛁', action: 'overlay', target: 'hemorrhoids-conservative' },
     { id: 'aftercare', label: 'Aftercare', icon: '📋', action: 'overlay', target: 'hemorrhoids-aftercare' },
+    { id: 'summary', label: 'Steps', icon: '🧾', action: 'overlay', target: 'hemorrhoids-summary' },
   ],
   'acute-keratitis': [
     { id: 'steps', label: 'Steps', icon: '📋', action: 'overlay', target: 'keratitis-steps' },

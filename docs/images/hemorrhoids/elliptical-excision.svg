@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" role="img" aria-label="Three-step schematic of elliptical excision of a thrombosed external hemorrhoid">
+  <rect width="900" height="400" fill="#fbf7f1"/>
+  <g font-family="Helvetica, Arial, sans-serif" fill="#2b2118">
+    <!-- Panel 1: top view -->
+    <text x="150" y="34" font-size="20" font-weight="700" text-anchor="middle">1. Mark the ellipse</text>
+    <rect x="20" y="50" width="260" height="290" rx="10" fill="#f3d9c0" stroke="#b08a66" stroke-width="2"/>
+    <circle cx="150" cy="250" r="34" fill="#c4616e" stroke="#7a2f3a" stroke-width="2"/>
+    <circle cx="150" cy="250" r="14" fill="#7a2f3a"/>
+    <ellipse cx="150" cy="170" rx="24" ry="34" fill="#6b3f8f"/>
+    <ellipse cx="150" cy="164" rx="40" ry="62" fill="none" stroke="#1d5fa8" stroke-width="3.5" stroke-dasharray="9 6"/>
+    <text x="150" y="86" font-size="16" text-anchor="middle" fill="#1d5fa8" font-weight="700">radial ellipse</text>
+    <text x="150" y="310" font-size="16" text-anchor="middle">Long axis points at the anus</text>
+    <text x="150" y="330" font-size="16" text-anchor="middle">Radial, not circumferential</text>
+
+    <!-- Panel 2: cross-section -->
+    <text x="450" y="34" font-size="20" font-weight="700" text-anchor="middle">2. Take clot and plexus</text>
+    <rect x="320" y="50" width="260" height="290" rx="10" fill="#fff" stroke="#b08a66" stroke-width="2"/>
+    <rect x="320" y="210" width="260" height="80" fill="#f3d9c0"/>
+    <path d="M320 150 L420 150 Q450 138 480 150 L580 150 L580 210 L320 210 Z" fill="#f3d9c0"/>
+    <path d="M320 150 L420 150 Q450 138 480 150 L580 150" fill="none" stroke="#8a5a36" stroke-width="4"/>
+    <ellipse cx="450" cy="172" rx="42" ry="20" fill="#6b3f8f"/>
+    <rect x="320" y="240" width="260" height="46" fill="#a33b3b"/>
+    <text x="450" y="270" font-size="16" text-anchor="middle" fill="#fff" font-weight="700">sphincter</text>
+    <text x="450" y="124" font-size="16" text-anchor="middle">skin (ellipse out)</text>
+    <path d="M450 128 L450 136" stroke="#2b2118" stroke-width="2"/>
+    <text x="450" y="206" font-size="16" text-anchor="middle" fill="#1d5fa8" font-weight="700">clot + plexus out</text>
+    <text x="450" y="312" font-size="16" text-anchor="middle">Stay above the sphincter</text>
+    <text x="450" y="332" font-size="16" text-anchor="middle">Blunt scissors, no stray sticks</text>
+
+    <!-- Panel 3: why not just incise -->
+    <text x="750" y="34" font-size="20" font-weight="700" text-anchor="middle">3. Why not just incise</text>
+    <rect x="620" y="50" width="260" height="290" rx="10" fill="#fff" stroke="#b08a66" stroke-width="2"/>
+    <rect x="636" y="66" width="228" height="120" rx="8" fill="#e3f1e3" stroke="#3f7d3f" stroke-width="2"/>
+    <text x="750" y="94" font-size="17" text-anchor="middle" font-weight="700" fill="#2d5f2d">Elliptical excision</text>
+    <text x="750" y="120" font-size="16" text-anchor="middle">Plexus removed</text>
+    <text x="750" y="142" font-size="16" text-anchor="middle">Lower recurrence</text>
+    <text x="750" y="164" font-size="16" text-anchor="middle">in the trials</text>
+    <rect x="636" y="200" width="228" height="124" rx="8" fill="#f8e3e3" stroke="#a33b3b" stroke-width="2"/>
+    <text x="750" y="228" font-size="17" text-anchor="middle" font-weight="700" fill="#8a2d2d">Simple incision</text>
+    <text x="750" y="254" font-size="16" text-anchor="middle">Clot out, vessels left</text>
+    <text x="750" y="276" font-size="16" text-anchor="middle">Rethrombosis, bleeding,</text>
+    <text x="750" y="298" font-size="16" text-anchor="middle">more pain at day 4</text>
+  </g>
+  <text x="450" y="378" font-size="15" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" fill="#5a4a3a">Original work, Kittech Six. Schematic only, not to scale. Technique per Zuber 2002; evidence per Cavcic 2001, Greenspon 2004.</text>
+</svg>

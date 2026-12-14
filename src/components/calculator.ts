@@ -5975,7 +5975,7 @@ const HEMORRHOIDS_72H: CalculatorDefinition = {
   ],
   results: [],
   thresholdNote: '72 hours is a practical window. Clinical findings, pain trajectory and patient preference guide management.',
-  citations: ['ASCRS clinical practice guideline, 2024. PMID 38294832.','Management of Acute Hemorrhoidal Crisis. PMC11466518.','WSES-AAST anorectal emergencies. PMC8447593.'],
+  citations: ['Tarasconi A, et al. Anorectal emergencies: WSES-AAST guidelines. World J Emerg Surg. 2021;16:48. PMC8447593.','Picciariello A, et al. Management and treatment of external hemorrhoidal thrombosis. Front Surg. 2022;9:898850. PMC9110961.','Zuber TJ. Hemorrhoidectomy for thrombosed external hemorrhoids. Am Fam Physician. 2002;65(8):1629-1632.','Hawkins AT, et al. ASCRS hemorrhoid guideline. Dis Colon Rectum. 2024. PMID 38294832 (text not reviewed).'],
   computeResult: ({exam, duration, pain, context}) => {
     const result = (value: string, description: string, colorVar = '--color-warning') => ({value, label:'Next step',description,colorVar});
     if (exam === 2) return result('Assess for abscess','Arrange prompt drainage evaluation. Assess for sepsis and deep infection.','--color-danger');

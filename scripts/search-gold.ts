@@ -51,6 +51,12 @@ export const GOLD: GoldQuestion[] = [
   { q: 'who needs bursectomy', expect: ['tree:bursitis', 'node:bursitis/bur-surgery-q', 'info:bursitis-surgery'] },
   { q: 'bursal fluid wbc septic bursitis', expect: ['calc:bursitis-fluid', 'node:bursitis/bur-fluid', 'tree:bursitis'] },
   { q: 'how to aspirate an olecranon bursa', expect: ['info:bursitis-aspiration', 'node:bursitis/bur-technique', 'tree:bursitis'] },
+  // Trauma/Surg: hemorrhoids
+  { q: 'thrombosed external hemorrhoid', expect: ['tree:hemorrhoids', 'calc:hemorrhoids-72h', 'node:hemorrhoids/hemorrhoids-timing', 'node:hemorrhoids/hemorrhoids-start'] },
+  { q: 'hemorrhoid excision', expect: ['tree:hemorrhoids', 'node:hemorrhoids/hemorrhoids-excision', 'info:hemorrhoids-excision'] },
+  { q: 'hemorrhoid vs abscess', expect: ['tree:hemorrhoids', 'node:hemorrhoids/hemorrhoids-abscess', 'info:hemorrhoids-differential'] },
+  { q: 'hemorrhoid banding', expect: ['tree:hemorrhoids', 'node:hemorrhoids/hemorrhoids-banding', 'node:hemorrhoids/hemorrhoids-grade'] },
+  { q: 'hemorrhoids pregnancy', expect: ['tree:hemorrhoids', 'node:hemorrhoids/hemorrhoids-pregnancy'] },
   // Trauma/Surg: head trauma
   { q: 'who needs head ct', expect: ['tree:head-trauma', 'node:head-trauma/ht-ct-q', 'node:head-trauma/ht-cchr'] },
   { q: 'new orleans criteria', expect: ['calc:ht-new-orleans', 'node:head-trauma/ht-noc', 'tree:head-trauma'] },

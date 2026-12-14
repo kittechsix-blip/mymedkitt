@@ -4293,10 +4293,10 @@ export const DEFAULT_CATEGORIES: Category[] = [
       {
         id: 'hemorrhoids',
         title: 'Hemorrhoids',
-        subtitle: 'Thrombosed external hemorrhoid management · 72 h decision · Excision · Abscess vs prolapse',
+        subtitle: 'Thrombosed external hemorrhoid · 72 h decision · Elliptical excision · Hemorrhoid vs abscess · Grades and banding · Red flags',
         categoryId: 'trauma-surg',
-        version: '1.0',
-        nodeCount: 11,
+        version: '2.0',
+        nodeCount: 31,
         entryNodeId: 'hemorrhoids-start',
       },
       {
