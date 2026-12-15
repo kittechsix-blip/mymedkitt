@@ -109,7 +109,7 @@ export const ACUTE_AGITATION_NODES = [
             { label: 'Stimulants (cocaine, meth, PCP)', description: 'Sympathomimetic, high-threat', next: 'agit-stimulant', urgency: 'urgent' },
             { label: 'Alcohol / Benzo withdrawal', description: 'Tremor, diaphoresis, tachycardia', next: 'agit-withdrawal' },
             { label: 'Unknown intoxication', description: 'Unclear substance', next: 'agit-unknown-intox' },
-            { label: 'Hallucinogens (LSD, shrooms)', description: 'Perceptual disturbances, not usually violent', next: 'agit-hallucinogen' },
+            { label: 'Hallucinogens (LSD, psilocybin)', description: 'Perceptual disturbances, not usually violent', next: 'agit-hallucinogen' },
         ],
         summary: 'Substance type guides treatment approach.',
     },
@@ -420,14 +420,14 @@ export const ACUTE_AGITATION_MODULE_LABELS = [
     'Workup & Disposition',
 ];
 export const ACUTE_AGITATION_CITATIONS = [
-    { num: 1, text: 'ACEP Clinical Policy: Critical Issues in the Evaluation and Management of Adult Patients Presenting to the Emergency Department With Severe Agitation. Ann Emerg Med. 2024;83:e1-e30.' },
+    { num: 1, text: 'Thiessen MEW, et al. Clinical Policy: Critical Issues in the Evaluation and Management of Adult Out-of-Hospital or Emergency Department Patients Presenting With Severe Agitation. Ann Emerg Med. 2024;83(1):e1-e30. https://pubmed.ncbi.nlm.nih.gov/38105109/' },
     { num: 2, text: 'Richmond JS, et al. Verbal De-escalation of the Agitated Patient: Consensus Statement of the American Association for Emergency Psychiatry Project BETA De-escalation Workgroup. West J Emerg Med 2012;13:17-25.' },
     { num: 3, text: 'Wilson MP, et al. The Psychopharmacology of Agitation: Consensus Statement of the American Association for Emergency Psychiatry Project BETA. West J Emerg Med 2012;13:26-34.' },
     { num: 4, text: 'Shenvi C, et al. Managing Delirium and Agitation in the Older ED Patient: The ADEPT Tool. Ann Emerg Med 2020;75:136-45.' },
     { num: 5, text: 'ACEP Task Force Report on Hyperactive Delirium with Severe Agitation in Emergency Settings. 2021.' },
     { num: 6, text: 'ASAM Clinical Practice Guideline on Alcohol Withdrawal Management. 2020.' },
-    { num: 7, text: 'Martel M, et al. A Randomized Double-Blind Trial of Intramuscular Midazolam, Olanzapine, Ziprasidone, or Haloperidol for Acute Undifferentiated Agitation in the ED. Ann Emerg Med 2019;74:e57.' },
-    { num: 8, text: 'Strote J, et al. Rhabdomyolysis and Prehospital Use of Physical Restraint. Prehosp Emerg Care 2013;17:508-13.' },
+    { num: 7, text: 'Klein LR, Driver BE, et al. Intramuscular Midazolam, Olanzapine, Ziprasidone, or Haloperidol for Treating Acute Agitation in the Emergency Department. Ann Emerg Med 2018;72(4):374-385. https://pubmed.ncbi.nlm.nih.gov/29885904/' },
+    { num: 8, text: 'Strote J, Walsh M, Auerbach D, Burns T, Maher P. Medical conditions and restraint in patients experiencing excited delirium. Am J Emerg Med 2014;32(9):1093-6.' },
     { num: 9, text: 'ACEP. ACEP Reaffirms Positions on Hyperactive Delirium. 2023; ACMT. Position Statement: End the Use of the Term "Excited Delirium." J Med Toxicol. 2023;19(3):310-312.' },
 ];
 export const ACUTE_AGITATION_NODE_COUNT = ACUTE_AGITATION_NODES.length;

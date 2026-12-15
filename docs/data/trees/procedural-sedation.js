@@ -211,7 +211,7 @@ export const PROCEDURAL_SEDATION_CRITICAL_ACTIONS = [
 ];
 export const PROCEDURAL_SEDATION_CITATIONS = [
     { num: 1, text: 'Godwin SA, Burton JH, Gerardo CJ, et al. Clinical policy: procedural sedation and analgesia in the emergency department. Ann Emerg Med. 2014;63(2):247-258.e18.' },
-    { num: 2, text: 'American College of Emergency Physicians. Unscheduled procedural sedation: patient care policy statement. ACEP Policy Statement.' },
+    { num: 2, text: 'Green SM, Roback MG, Krauss BS, et al. Unscheduled procedural sedation: a multidisciplinary consensus practice guideline. Ann Emerg Med. 2019;73(5):e51-e65. doi:10.1016/j.annemergmed.2019.02.022' },
     { num: 3, text: 'Green SM, Roback MG, Kennedy RM, Krauss B. Clinical practice guideline for emergency department ketamine dissociative sedation. Ann Emerg Med. 2011;57(5):449-461.' },
     { num: 4, text: 'Practice Guidelines for Moderate Procedural Sedation and Analgesia 2018: a report by the American Society of Anesthesiologists Task Force. Anesthesiology. 2018;128(3):437-479.' },
     { num: 5, text: 'Gavel G, Walker RWM. Laryngospasm in anaesthesia. Contin Educ Anaesth Crit Care Pain. 2014;14(2):47-51. doi:10.1093/bjaceaccp/mkt031' },

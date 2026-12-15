@@ -269,7 +269,7 @@ export const SUPRAGLOTTIC_AIRWAY_NODES = [
         title: 'Disposition / Handoff',
         body: 'Document indication, device, size, attempts, EtCO2/ventilation evidence, complications, and definitive airway plan.\n\nHandoff must explicitly state whether the SGA is a bridge or the current airway plan.',
         citation: [1, 2, 3],
-        recommendation: 'Secure device, monitor continuously, and communicate whether this is bridge oxygenation or definitive short-term airway management.',
+        recommendation: 'Secure device, monitor continuously, and communicate whether this is bridge oxygenation or the planned short-term airway.',
         confidence: 'recommended',
         summary: 'Document device/size/attempts/confirmation and whether the SGA is bridge or endpoint.',
     },
@@ -284,10 +284,10 @@ export const SUPRAGLOTTIC_AIRWAY_MODULE_LABELS = [
 export const SUPRAGLOTTIC_AIRWAY_CITATIONS = [
     { num: 1, text: 'Ahmad I, El-Boghdadly K, Iliff HA, et al. Difficult Airway Society 2025 guidelines for management of unanticipated difficult tracheal intubation in adults. Br J Anaesth. 2026;136(1):283-307. doi:10.1016/j.bja.2025.10.006.' },
     { num: 2, text: 'Apfelbaum JL, Hagberg CA, Connis RT, et al. 2022 American Society of Anesthesiologists Practice Guidelines for Management of the Difficult Airway. Anesthesiology. 2022;136(1):31-81. doi:10.1097/ALN.0000000000004002.' },
-    { num: 3, text: 'American Heart Association. Part 9: Adult Advanced Life Support. CPR and ECC Guidelines. https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support' },
+    { num: 3, text: 'Part 9: Adult Advanced Life Support: 2025 American Heart Association Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care. Circulation. 2025;152(16_suppl_2):S538-S577. doi:10.1161/CIR.0000000000001376.' },
     { num: 4, text: 'Benger JR, Kirby K, Black S, et al. Effect of a Strategy of a Supraglottic Airway Device vs Tracheal Intubation During Out-of-Hospital Cardiac Arrest on Functional Outcome: The AIRWAYS-2 Randomized Clinical Trial. JAMA. 2018;320(8):779-791. doi:10.1001/jama.2018.11597.' },
     { num: 5, text: 'Wang HE, Schmicker RH, Daya MR, et al. Effect of a Strategy of Initial Laryngeal Tube Insertion vs Endotracheal Intubation on 72-Hour Survival in Adults With Out-of-Hospital Cardiac Arrest: A Randomized Clinical Trial. JAMA. 2018;320(8):769-778. doi:10.1001/jama.2018.7044.' },
-    { num: 6, text: 'Intersurgical. i-gel supraglottic airway size guide. https://ie.intersurgical.com/content/files/135266/222676155' },
+    { num: 6, text: 'Intersurgical. i-gel supraglottic airway: product sizes and weight ranges. https://www.intersurgical.com/products/airway-management/i-gel-supraglottic-airway' },
     { num: 7, text: 'Zhang K, Zhou M, Zou Z, Zhu C, Jiang R. Supraglottic airway devices: a powerful strategy in airway management. Am J Cancer Res. 2024;14(1):16-32. doi:10.62347/KJRU4855.' },
 ];
 export const SUPRAGLOTTIC_AIRWAY_NODE_COUNT = SUPRAGLOTTIC_AIRWAY_NODES.length;

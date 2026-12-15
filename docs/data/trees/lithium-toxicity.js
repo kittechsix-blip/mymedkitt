@@ -340,6 +340,6 @@ export const LITHIUM_TOXICITY_CITATIONS = [
     { num: 3, text: 'Hedya SA, Avula A, Swoboda HD. Lithium Toxicity. StatPearls. NCBI Bookshelf. Last update June 26, 2023.' },
     { num: 4, text: 'Emergency Care BC. Lithium Toxicity clinical summary: workup, fluids, decontamination, and hemodialysis indications.' },
     { num: 5, text: 'Baird-Gunning J, Lea-Henry T, Hoegberg LCG, Gosselin S, Roberts DM. Lithium Poisoning. J Intensive Care Med. 2017;32(4):249-263.' },
-    { num: 6, text: 'Buckley NA, Cheng S, Isoardi K, Chiew AL, Siu A, Graudins A. Haemodialysis for lithium poisoning: translating EXTRIP recommendations into practical guidelines. Br J Clin Pharmacol. 2020;86(5):999-1006.' },
+    { num: 6, text: 'Buckley NA, Cheng S, Isoardi K, Chiew AL, Siu W, Vecellio E, Chan BS. Haemodialysis for lithium poisoning: translating EXTRIP recommendations into practical guidelines. Br J Clin Pharmacol. 2020;86(5):999-1006. https://doi.org/10.1111/bcp.14212' },
 ];
 export const LITHIUM_TOXICITY_NODE_COUNT = LITHIUM_TOXICITY_NODES.length;

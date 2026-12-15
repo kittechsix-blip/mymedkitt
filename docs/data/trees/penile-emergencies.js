@@ -609,7 +609,7 @@ Silberstein grouped these as low grade (I to III) and high grade (IV and V), the
         type: 'result',
         module: 6,
         title: 'After Removal',
-        body: `**CHECK:** skin for ulceration, sensation of the distal penis, and the urethra: can he void, is there blood at the meatus? If yes, go to [urethral injury](#/node/pen-urethral).
+        body: `**CHECK:** skin for ulceration, sensation of the distal penis, and the urethra. If he cannot void or there is blood at the meatus, go to [urethral injury](#/node/pen-urethral).
 
 **FOLLOW-UP MATTERS.** The review of post-extrication follow-up lists sequelae including circumcision, partial penectomy, urethroplasty and skin graft [6].
 
@@ -891,7 +891,7 @@ export const PENILE_EMERGENCIES_MODULE_LABELS = [
 export const PENILE_EMERGENCIES_CITATIONS = [
     { num: 1, text: 'Choe JM. Paraphimosis: current treatment options. Am Fam Physician. 2000 Dec 15;62(12):2623-6, 2628. PMID 11142469. https://www.aafp.org/pubs/afp/issues/2000/1215/p2623.html. Narrative review; the methods are not compared.' },
     { num: 2, text: 'Moreno G, Ramirez C, Corbalan J, Penaloza B, Morel Marambio M, Pantoja T. Topical corticosteroids for treating phimosis in boys. Cochrane Database Syst Rev. 2024;1:CD008973. doi:10.1002/14651858.CD008973.pub3. PMC10809033. https://pmc.ncbi.nlm.nih.gov/articles/PMC10809033/. Boys; low-certainty evidence.' },
-    { num: 3, text: 'European Association of Urology. EAU Guidelines on Paediatric Urology 2026, Phimosis chapter. https://uroweb.org/guidelines/paediatric-urology/chapter/phimosis. Pediatric guideline.' },
+    { num: 3, text: 'European Association of Urology. EAU Guidelines on Paediatric Urology 2026, Phimosis chapter. https://uroweb.org/guidelines/paediatric-urology/chapter/phimosis-and-other-abnormalities-of-the-penile-skin. Pediatric guideline.' },
     { num: 4, text: 'Brandes S, Coburn M, Armenakas N, et al. American Urological Association Urotrauma Guideline (amended 2020). https://www.auanet.org/documents/Guidelines/PDF/clinical-guidance/Urotrauma.PDF.' },
     { num: 5, text: 'European Association of Urology. EAU Guidelines on Urological Trauma, urogenital trauma chapter. https://uroweb.org/guidelines/urological-trauma/chapter/urogenital-trauma-guidelines.' },
     { num: 6, text: 'Campbell KJ, Kwenda EP, Bozorgmehri S, Terry RS, Yeung LL. Penile Strangulation: Analysis of Postextrication Follow-Up, Sequelae, and a Review of Literature. Am J Mens Health. 2024. doi:10.1177/15579883231223366. PMID 38293721. PMC10832435.' },
