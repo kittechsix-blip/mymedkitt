@@ -134,7 +134,7 @@ export const NSTEMI_NODES: DecisionNode[] = [
     calculatorLinks: [{ id: 'timi', label: 'TIMI Risk Score' }],
     options: [
       {
-        label: 'TIMI 0\u20132 (Low risk)',
+        label: 'TIMI 0\u20132 (Lower score; confirmed NSTEMI still warrants an invasive strategy during this admission)',
         description: '14-day event rate 4.7\u20138.3%',
         next: 'nstemi-conservative',
       },
