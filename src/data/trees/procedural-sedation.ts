@@ -107,7 +107,7 @@ export const PROCEDURAL_SEDATION_NODES: DecisionNode[] = [
     type: 'info',
     module: 3,
     title: 'Dissociative Ketamine Plan',
-    body: 'Use [Ketamine](#/drug/ketamine/procedural-sedation) when dissociation is the desired endpoint.\n\nPractical reminders:\n- Dose intentionally; avoid repeated small under-doses that prolong agitation\n- Monitor for vomiting, hypersalivation, emergence reaction, and rare laryngospasm\n- Avoid when severe uncontrolled hypertension, active psychosis, or concerning airway secretions make another strategy safer',
+    body: 'Use [Ketamine](#/drug/ketamine/procedural-sedation) when dissociation is the desired endpoint.\n\nPractical reminders:\n- Dose intentionally; avoid repeated small under-doses that prolong agitation\n- Monitor for vomiting, hypersalivation, emergence reaction, and rare laryngospasm\n- Do not use in infants under 3 months (airway complications)\n- Avoid with active psychosis or a history of schizophrenia or other psychosis\n- Do not use as the sole agent for procedures of the pharynx, larynx or bronchial tree; airway reflexes are not suppressed\n- Avoid when severe uncontrolled hypertension or concerning airway secretions make another strategy safer',
     citation: [2, 3],
     next: 'ps-monitoring',
     summary: 'Ketamine: dissociative option with airway vigilance and emesis/laryngospasm planning.',
