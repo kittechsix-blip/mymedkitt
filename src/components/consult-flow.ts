@@ -3,6 +3,7 @@ import { obPanel } from './ob-patient.js';
 // Renders stacked decision cards on pearl white background.
 // Uses ConsultFlowController for state management.
 
+import { consultOpened } from '../services/fact-adoption.js';
 import { ConsultFlowController } from '../services/consult-flow-controller.js';
 import { getTreeConfig } from '../services/tree-service.js';
 import type { TreeConfig } from '../services/tree-service.js';
@@ -438,6 +439,7 @@ async function openConsultFlow(container: HTMLElement, treeId: string, options?:
   }
   const heldId = controller.getEngine().getSlotId() ?? slotId;
   setConsultSlot(heldId); // the id the engine actually holds (a dropped slot was replaced)
+  consultOpened(heldId, treeId); // typed facts from a Home search are adopted into a new empty slot (services/fact-adoption.ts)
 
   // The way back to the consult whose link opened this one. Home, lists and search never set it (forgetLeftConsult).
   if (hop) crossReturn = hop.prev;

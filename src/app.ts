@@ -2,6 +2,7 @@
 // Registers service worker, sets up routes, renders views.
 // Pearl white theme — no dark/light toggle needed.
 
+import { initFactAdoption } from './services/fact-adoption.js';
 import { renderProcedureApp } from './components/procedure-app.js';
 import { router } from './services/router.js';
 import type { RouteParams } from './services/router.js';
@@ -466,6 +467,9 @@ async function init(): Promise<void> {
   // Open on the search bar: only when the app's first screen is Home (see focusSearchOnOpen).
   initialSearchFocusPending = ['', '#', '#/'].includes(window.location.hash);
   initSearchShortcut();
+
+  // Typed facts follow every route change (services/fact-adoption.ts); listen before the router starts.
+  initFactAdoption();
 
   // Start routing
   router.start();

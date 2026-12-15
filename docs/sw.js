@@ -896,12 +896,14 @@ const CORE_ASSETS = [
   './services/app-update.js',
   './services/cache-db.js',
   './services/category-service.js',
+  './services/consult-facts.js',
   './services/consult-flow-controller.js',
   './services/consult-history.js',
   './services/consult-usage.js',
   './services/dosing-list.js',
   './services/drug-service.js',
   './services/drug-usage-index.js',
+  './services/fact-adoption.js',
   './services/forward-steps.js',
   './services/history-steps.js',
   './services/home-shelves.js',
@@ -938,6 +940,7 @@ const CORE_ASSETS = [
   './services/telemetry.js',
   './services/tree-engine.js',
   './services/tree-service.js',
+  './services/typed-facts.js',
   './services/update-decision.js',
   './skill.html',
   './skill.js',
@@ -1640,7 +1643,7 @@ const LAZY_HASHES = {
   './infographics/wide-complex-tachycardia.html': '75747d52e6',
   './infographics/wrist-injuries.html': 'bb87eb596a',
   './infographics/xylazine-toxicity.html': 'c41e63537e',
-  './skill/skill-meta.json': '3c35e0d348',
+  './skill/skill-meta.json': 'f654f51789',
 };
 // AUTO-GENERATED ASSETS END
 

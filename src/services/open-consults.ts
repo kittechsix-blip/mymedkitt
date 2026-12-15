@@ -5,6 +5,7 @@
 // Holds navigation state and verbatim display snapshots only: no patient identifiers, no labels.
 
 import type { TreeSession } from '../models/types.js';
+import type { FactMap } from './consult-facts.js';
 import { storageGet, storageSet, storageRemove } from './storage.js';
 
 export const OPEN_CONSULTS_KEY = 'mymedkitt_open_consults';
@@ -51,6 +52,8 @@ export interface OpenConsult extends OpenConsultDisplay {
   startNodeId: string;
   /** Set on a slot migrated from the legacy single session; the first screen to open that consult without a named slot takes it. */
   legacy?: boolean;
+  /** Numbers typed on Home and carried into this consult (services/consult-facts.ts reads and sanitizes it). Absent when none. Close and expiry drop it with the slot. */
+  facts?: FactMap;
 }
 
 interface OpenState {
@@ -141,6 +144,7 @@ function cleanSlot(raw: unknown): OpenConsult | null {
     session: o['session'],
     startNodeId: str(o['startNodeId']),
     ...(o['legacy'] === true ? { legacy: true } : {}),
+    ...(o['facts'] && typeof o['facts'] === 'object' && !Array.isArray(o['facts']) ? { facts: o['facts'] as FactMap } : {}),
     title: str(o['title']),
     waitingOn: str(o['waitingOn']),
     lastQuestion: strOrNull(o['lastQuestion']),
@@ -355,4 +359,27 @@ export function clearLegacy(id: string, now: number): void {
   const state = read(now);
   const slot = state.slots.find(s => s.id === id);
   if (slot && slot.legacy) { delete slot.legacy; write(state); }
+}
+
+// ---------------------------------------------------------------------------
+// Typed facts (services/fact-adoption.ts). The facts field rides on the slot, so close and expiry clear it.
+// ---------------------------------------------------------------------------
+
+/** Every slot id in storage, empty ones included, with its raw facts. Read-only: nothing is pruned (listOpen would drop empty slots). */
+export function readSlotFacts(now: number): Array<{ id: string; facts?: FactMap }> {
+  return read(now).slots.map(s => (s.facts ? { id: s.id, facts: s.facts } : { id: s.id }));
+}
+
+/** Writes the facts field of the listed slots (absent or empty = remove it) and nothing else; a slot that is gone is skipped. */
+export function saveSlotFacts(slots: Array<{ id: string; facts?: FactMap }>, now: number): void {
+  const state = read(now);
+  let dirty = false;
+  for (const given of slots) {
+    const slot = state.slots.find(s => s.id === given.id);
+    if (!slot) continue;
+    const has = !!given.facts && Object.keys(given.facts).length > 0;
+    if (has) { slot.facts = given.facts; dirty = true; }
+    else if (slot.facts) { delete slot.facts; dirty = true; }
+  }
+  if (dirty) write(state);
 }

@@ -1,0 +1,5008 @@
+{
+ "note": "Synthetic typed lines. No real patient data. group bedside = bedside-style questions written for this set; the repo gold and bedside question files are not inside docs/, so they are not included.",
+ "cases": [
+  {
+   "group": "reads",
+   "q": "68yo male k 6.8 what do i give",
+   "facts": [
+    {
+     "key": "age",
+     "value": 68,
+     "unit": "y"
+    },
+    {
+     "key": "sex",
+     "value": "male",
+     "unit": ""
+    },
+    {
+     "key": "k",
+     "value": 6.8,
+     "unit": "mEq/L"
+    }
+   ],
+   "rule": "age-needs-marker",
+   "rest": "what do i give"
+  },
+  {
+   "group": "reads",
+   "q": "68 yo male k 6.8",
+   "facts": [
+    {
+     "key": "age",
+     "value": 68,
+     "unit": "y"
+    },
+    {
+     "key": "sex",
+     "value": "male",
+     "unit": ""
+    },
+    {
+     "key": "k",
+     "value": 6.8,
+     "unit": "mEq/L"
+    }
+   ],
+   "rule": "age-needs-marker",
+   "rest": ""
+  },
+  {
+   "group": "reads",
+   "q": "68 y/o m hyperkalemia",
+   "facts": [
+    {
+     "key": "age",
+     "value": 68,
+     "unit": "y"
+    },
+    {
+     "key": "sex",
+     "value": "male",
+     "unit": ""
+    }
+   ],
+   "rule": "age-needs-marker",
+   "rest": "hyperkalemia"
+  },
+  {
+   "group": "reads",
+   "q": "34 year old female pregnant bleeding",
+   "facts": [
+    {
+     "key": "age",
+     "value": 34,
+     "unit": "y"
+    },
+    {
+     "key": "sex",
+     "value": "female",
+     "unit": ""
+    }
+   ],
+   "rule": "age-needs-marker",
+   "rest": "pregnant bleeding"
+  },
+  {
+   "group": "reads",
+   "q": "34-year-old male syncope",
+   "facts": [
+    {
+     "key": "age",
+     "value": 34,
+     "unit": "y"
+    },
+    {
+     "key": "sex",
+     "value": "male",
+     "unit": ""
+    }
+   ],
+   "rule": "age-needs-marker",
+   "rest": "syncope"
+  },
+  {
+   "group": "reads",
+   "q": "68 yrs male",
+   "facts": [
+    {
+     "key": "age",
+     "value": 68,
+     "unit": "y"
+    },
+    {
+     "key": "sex",
+     "value": "male",
+     "unit": ""
+    }
+   ],
+   "rule": "sex-words"
+  },
+  {
+   "group": "reads",
+   "q": "2 yo seizure",
+   "facts": [
+    {
+     "key": "age",
+     "value": 2,
+     "unit": "y"
+    }
+   ],
+   "rule": "age-needs-marker",
+   "rest": "seizure"
+  },
+  {
+   "group": "reads",
+   "q": "6 mo fever",
+   "facts": [],
+   "rule": "age-needs-marker",
+   "rest": "6 mo fever"
+  },
+  {
+   "group": "reads",
+   "q": "6 months old fever",
+   "facts": [
+    {
+     "key": "age",
+     "value": 6,
+     "unit": "mo"
+    }
+   ],
+   "rule": "age-needs-marker",
+   "rest": "fever"
+  },
+  {
+   "group": "reads",
+   "q": "18 mo sepsis",
+   "facts": [],
+   "rule": "age-needs-marker"
+  },
+  {
+   "group": "reads",
+   "q": "68yom chest pain",
+   "facts": [
+    {
+     "key": "age",
+     "value": 68,
+     "unit": "y"
+    },
+    {
+     "key": "sex",
+     "value": "male",
+     "unit": ""
+    }
+   ],
+   "rule": "age-needs-marker",
+   "rest": "chest pain"
+  },
+  {
+   "group": "reads",
+   "q": "72 yof weak",
+   "facts": [
+    {
+     "key": "age",
+     "value": 72,
+     "unit": "y"
+    },
+    {
+     "key": "sex",
+     "value": "female",
+     "unit": ""
+    }
+   ],
+   "rule": "age-needs-marker",
+   "rest": "weak"
+  },
+  {
+   "group": "reads",
+   "q": "68 weak dizzy",
+   "facts": [],
+   "rule": "age-needs-marker",
+   "rest": "68 weak dizzy"
+  },
+  {
+   "group": "reads",
+   "q": "70 chest pain",
+   "facts": [],
+   "rule": "age-needs-marker",
+   "rest": "70 chest pain"
+  },
+  {
+   "group": "reads",
+   "q": "45 abdominal pain",
+   "facts": [],
+   "rule": "age-needs-marker"
+  },
+  {
+   "group": "reads",
+   "q": "age 68",
+   "facts": [],
+   "rule": "age-needs-marker"
+  },
+  {
+   "group": "reads",
+   "q": "68",
+   "facts": [],
+   "rule": "age-needs-marker"
+  },
+  {
+   "group": "reads",
+   "q": "68M chest pain",
+   "facts": [
+    {
+     "key": "age",
+     "value": 68,
+     "unit": "y"
+    },
+    {
+     "key": "sex",
+     "value": "male",
+     "unit": ""
+    }
+   ],
+   "rule": "mf-range",
+   "rest": "chest pain"
+  },
+  {
+   "group": "reads",
+   "q": "45 F abdominal pain",
+   "facts": [],
+   "rule": "mf-range",
+   "rest": "45 F abdominal pain"
+  },
+  {
+   "group": "reads",
+   "q": "72F weak dizzy",
+   "facts": [
+    {
+     "key": "age",
+     "value": 72,
+     "unit": "y"
+    },
+    {
+     "key": "sex",
+     "value": "female",
+     "unit": ""
+    }
+   ],
+   "rule": "mf-range",
+   "rest": "weak dizzy"
+  },
+  {
+   "group": "reads",
+   "q": "18M seizure",
+   "facts": [
+    {
+     "key": "age",
+     "value": 18,
+     "unit": "y"
+    },
+    {
+     "key": "sex",
+     "value": "male",
+     "unit": ""
+    }
+   ],
+   "rule": "mf-range"
+  },
+  {
+   "group": "reads",
+   "q": "94 F fall",
+   "facts": [],
+   "rule": "mf-range"
+  },
+  {
+   "group": "reads",
+   "q": "95F fever",
+   "facts": [],
+   "rule": "mf-range"
+  },
+  {
+   "group": "reads",
+   "q": "98 F fever",
+   "facts": [],
+   "rule": "mf-range"
+  },
+  {
+   "group": "reads",
+   "q": "100 m fever",
+   "facts": [],
+   "rule": "mf-range"
+  },
+  {
+   "group": "reads",
+   "q": "17M seizure",
+   "facts": [],
+   "rule": "mf-range"
+  },
+  {
+   "group": "reads",
+   "q": "68 m",
+   "facts": [],
+   "rule": "mf-range"
+  },
+  {
+   "group": "reads",
+   "q": "male k 6.8",
+   "facts": [],
+   "rule": "sex-words"
+  },
+  {
+   "group": "reads",
+   "q": "woman 34yo",
+   "facts": [
+    {
+     "key": "sex",
+     "value": "female",
+     "unit": ""
+    },
+    {
+     "key": "age",
+     "value": 34,
+     "unit": "y"
+    }
+   ],
+   "rule": "sex-words"
+  },
+  {
+   "group": "reads",
+   "q": "man with chest pain",
+   "facts": [],
+   "rule": "sex-words"
+  },
+  {
+   "group": "reads",
+   "q": "68 male",
+   "facts": [
+    {
+     "key": "age",
+     "value": 68,
+     "unit": "y"
+    },
+    {
+     "key": "sex",
+     "value": "male",
+     "unit": ""
+    }
+   ],
+   "rule": "sex-words"
+  },
+  {
+   "group": "reads",
+   "q": "mandible fracture",
+   "facts": [],
+   "rule": "sex-words"
+  },
+  {
+   "group": "reads",
+   "q": "males and females",
+   "facts": [],
+   "rule": "sex-words"
+  },
+  {
+   "group": "reads",
+   "q": "k 6.8",
+   "facts": [
+    {
+     "key": "k",
+     "value": 6.8,
+     "unit": "mEq/L"
+    }
+   ],
+   "rule": "label-required",
+   "rest": ""
+  },
+  {
+   "group": "reads",
+   "q": "K+ 6.8 ekg changes",
+   "facts": [
+    {
+     "key": "k",
+     "value": 6.8,
+     "unit": "mEq/L"
+    }
+   ],
+   "rule": "label-required",
+   "rest": "ekg changes"
+  },
+  {
+   "group": "reads",
+   "q": "potassium 6.8",
+   "facts": [
+    {
+     "key": "k",
+     "value": 6.8,
+     "unit": "mEq/L"
+    }
+   ],
+   "rule": "label-required"
+  },
+  {
+   "group": "reads",
+   "q": "k=6.8",
+   "facts": [
+    {
+     "key": "k",
+     "value": 6.8,
+     "unit": "mEq/L"
+    }
+   ],
+   "rule": "label-required"
+  },
+  {
+   "group": "reads",
+   "q": "k: 6.8",
+   "facts": [
+    {
+     "key": "k",
+     "value": 6.8,
+     "unit": "mEq/L"
+    }
+   ],
+   "rule": "label-required"
+  },
+  {
+   "group": "reads",
+   "q": "k of 6.8",
+   "facts": [
+    {
+     "key": "k",
+     "value": 6.8,
+     "unit": "mEq/L"
+    }
+   ],
+   "rule": "label-required"
+  },
+  {
+   "group": "reads",
+   "q": "k 6.8, hyperkalemia",
+   "facts": [
+    {
+     "key": "k",
+     "value": 6.8,
+     "unit": "mEq/L"
+    }
+   ],
+   "rule": "label-required",
+   "rest": "hyperkalemia"
+  },
+  {
+   "group": "reads",
+   "q": "hyperkalemia k 6.8",
+   "facts": [
+    {
+     "key": "k",
+     "value": 6.8,
+     "unit": "mEq/L"
+    }
+   ],
+   "rule": "label-required",
+   "rest": "hyperkalemia",
+   "known": [
+    "hyperkalemia"
+   ]
+  },
+  {
+   "group": "reads",
+   "q": "na 118 seizure",
+   "facts": [
+    {
+     "key": "na",
+     "value": 118,
+     "unit": "mEq/L"
+    }
+   ],
+   "rule": "label-required",
+   "rest": "seizure"
+  },
+  {
+   "group": "reads",
+   "q": "sodium 118",
+   "facts": [
+    {
+     "key": "na",
+     "value": 118,
+     "unit": "mEq/L"
+    }
+   ],
+   "rule": "label-required"
+  },
+  {
+   "group": "reads",
+   "q": "cr 1.4 egfr",
+   "facts": [
+    {
+     "key": "cr",
+     "value": 1.4,
+     "unit": "mg/dL"
+    }
+   ],
+   "rule": "label-required",
+   "rest": "egfr"
+  },
+  {
+   "group": "reads",
+   "q": "creatinine 2.1",
+   "facts": [
+    {
+     "key": "cr",
+     "value": 2.1,
+     "unit": "mg/dL"
+    }
+   ],
+   "rule": "label-required"
+  },
+  {
+   "group": "reads",
+   "q": "creat 3.2",
+   "facts": [
+    {
+     "key": "cr",
+     "value": 3.2,
+     "unit": "mg/dL"
+    }
+   ],
+   "rule": "label-required"
+  },
+  {
+   "group": "reads",
+   "q": "glucose 450 dka",
+   "facts": [
+    {
+     "key": "glucose",
+     "value": 450,
+     "unit": "mg/dL"
+    }
+   ],
+   "rule": "label-required",
+   "rest": "dka"
+  },
+  {
+   "group": "reads",
+   "q": "bg 600",
+   "facts": [
+    {
+     "key": "glucose",
+     "value": 600,
+     "unit": "mg/dL"
+    }
+   ],
+   "rule": "label-required"
+  },
+  {
+   "group": "reads",
+   "q": "glu 52",
+   "facts": [
+    {
+     "key": "glucose",
+     "value": 52,
+     "unit": "mg/dL"
+    }
+   ],
+   "rule": "label-required"
+  },
+  {
+   "group": "reads",
+   "q": "hgb 6.2",
+   "facts": [
+    {
+     "key": "hgb",
+     "value": 6.2,
+     "unit": "g/dL"
+    }
+   ],
+   "rule": "label-required"
+  },
+  {
+   "group": "reads",
+   "q": "hb 7.1 transfuse",
+   "facts": [
+    {
+     "key": "hgb",
+     "value": 7.1,
+     "unit": "g/dL"
+    }
+   ],
+   "rule": "label-required",
+   "rest": "transfuse"
+  },
+  {
+   "group": "reads",
+   "q": "inr 4.5 warfarin",
+   "facts": [
+    {
+     "key": "inr",
+     "value": 4.5,
+     "unit": ""
+    }
+   ],
+   "rule": "label-required",
+   "rest": "warfarin"
+  },
+  {
+   "group": "reads",
+   "q": "inr 2",
+   "facts": [
+    {
+     "key": "inr",
+     "value": 2,
+     "unit": ""
+    }
+   ],
+   "rule": "label-required"
+  },
+  {
+   "group": "reads",
+   "q": "lactate 5",
+   "facts": [
+    {
+     "key": "lactate",
+     "value": 5,
+     "unit": "mmol/L"
+    }
+   ],
+   "rule": "label-required"
+  },
+  {
+   "group": "reads",
+   "q": "lac 4.2",
+   "facts": [],
+   "rule": "label-required"
+  },
+  {
+   "group": "reads",
+   "q": "ph 7.1",
+   "facts": [
+    {
+     "key": "ph",
+     "value": 7.1,
+     "unit": ""
+    }
+   ],
+   "rule": "label-required"
+  },
+  {
+   "group": "reads",
+   "q": "ph 7.35",
+   "facts": [
+    {
+     "key": "ph",
+     "value": 7.35,
+     "unit": ""
+    }
+   ],
+   "rule": "label-required"
+  },
+  {
+   "group": "reads",
+   "q": "hr 140 afib",
+   "facts": [
+    {
+     "key": "hr",
+     "value": 140,
+     "unit": "/min"
+    }
+   ],
+   "rule": "label-required",
+   "rest": "afib"
+  },
+  {
+   "group": "reads",
+   "q": "hr: 110",
+   "facts": [
+    {
+     "key": "hr",
+     "value": 110,
+     "unit": "/min"
+    }
+   ],
+   "rule": "label-required"
+  },
+  {
+   "group": "reads",
+   "q": "pulse 130",
+   "facts": [
+    {
+     "key": "hr",
+     "value": 130,
+     "unit": "/min"
+    }
+   ],
+   "rule": "label-required"
+  },
+  {
+   "group": "reads",
+   "q": "heart rate 130",
+   "facts": [
+    {
+     "key": "hr",
+     "value": 130,
+     "unit": "/min"
+    }
+   ],
+   "rule": "label-required"
+  },
+  {
+   "group": "reads",
+   "q": "sat 88",
+   "facts": [
+    {
+     "key": "spo2",
+     "value": 88,
+     "unit": "%"
+    }
+   ],
+   "rule": "label-required"
+  },
+  {
+   "group": "reads",
+   "q": "spo2 88%",
+   "facts": [
+    {
+     "key": "spo2",
+     "value": 88,
+     "unit": "%"
+    }
+   ],
+   "rule": "label-required"
+  },
+  {
+   "group": "reads",
+   "q": "sat 88 ra",
+   "facts": [
+    {
+     "key": "spo2",
+     "value": 88,
+     "unit": "%"
+    }
+   ],
+   "rule": "label-required",
+   "rest": "ra"
+  },
+  {
+   "group": "reads",
+   "q": "o2 sat 91",
+   "facts": [
+    {
+     "key": "spo2",
+     "value": 91,
+     "unit": "%"
+    }
+   ],
+   "rule": "label-required"
+  },
+  {
+   "group": "reads",
+   "q": "temp 39.2",
+   "facts": [
+    {
+     "key": "temp",
+     "value": 39.2,
+     "unit": "\u00b0C"
+    }
+   ],
+   "rule": "label-required"
+  },
+  {
+   "group": "reads",
+   "q": "temp 101.4",
+   "facts": [
+    {
+     "key": "temp",
+     "value": 101.4,
+     "unit": "\u00b0F"
+    }
+   ],
+   "rule": "label-required"
+  },
+  {
+   "group": "reads",
+   "q": "temp 39.2 c",
+   "facts": [
+    {
+     "key": "temp",
+     "value": 39.2,
+     "unit": "\u00b0C"
+    }
+   ],
+   "rule": "label-required"
+  },
+  {
+   "group": "reads",
+   "q": "temp 101.4 f",
+   "facts": [
+    {
+     "key": "temp",
+     "value": 101.4,
+     "unit": "\u00b0F"
+    }
+   ],
+   "rule": "label-required"
+  },
+  {
+   "group": "reads",
+   "q": "temp 98.6 f",
+   "facts": [
+    {
+     "key": "temp",
+     "value": 98.6,
+     "unit": "\u00b0F"
+    }
+   ],
+   "rule": "label-required"
+  },
+  {
+   "group": "reads",
+   "q": "temperature 38.5",
+   "facts": [
+    {
+     "key": "temp",
+     "value": 38.5,
+     "unit": "\u00b0C"
+    }
+   ],
+   "rule": "label-required"
+  },
+  {
+   "group": "reads",
+   "q": "sbp 82",
+   "facts": [
+    {
+     "key": "sbp",
+     "value": 82,
+     "unit": "mmHg"
+    }
+   ],
+   "rule": "label-required"
+  },
+  {
+   "group": "reads",
+   "q": "dbp 40",
+   "facts": [
+    {
+     "key": "dbp",
+     "value": 40,
+     "unit": "mmHg"
+    }
+   ],
+   "rule": "label-required"
+  },
+  {
+   "group": "reads",
+   "q": "k 5.0",
+   "facts": [
+    {
+     "key": "k",
+     "value": 5,
+     "unit": "mEq/L"
+    }
+   ],
+   "rule": "label-required"
+  },
+  {
+   "group": "reads",
+   "q": "hr 140 bpm",
+   "facts": [
+    {
+     "key": "hr",
+     "value": 140,
+     "unit": "/min"
+    }
+   ],
+   "rule": "label-required"
+  },
+  {
+   "group": "reads",
+   "q": "hr 140/min",
+   "facts": [
+    {
+     "key": "hr",
+     "value": 140,
+     "unit": "/min"
+    }
+   ],
+   "rule": "label-required"
+  },
+  {
+   "group": "reads",
+   "q": "hgb 6.2 g/dl",
+   "facts": [
+    {
+     "key": "hgb",
+     "value": 6.2,
+     "unit": "g/dL"
+    }
+   ],
+   "rule": "label-required"
+  },
+  {
+   "group": "reads",
+   "q": "k 6.8 meq/l",
+   "facts": [
+    {
+     "key": "k",
+     "value": 6.8,
+     "unit": "mEq/L"
+    }
+   ],
+   "rule": "label-required"
+  },
+  {
+   "group": "reads",
+   "q": "na 118 mmol/l",
+   "facts": [
+    {
+     "key": "na",
+     "value": 118,
+     "unit": "mEq/L"
+    }
+   ],
+   "rule": "label-required"
+  },
+  {
+   "group": "reads",
+   "q": "cr 1.4 mg/dl",
+   "facts": [
+    {
+     "key": "cr",
+     "value": 1.4,
+     "unit": "mg/dL"
+    }
+   ],
+   "rule": "label-required"
+  },
+  {
+   "group": "reads",
+   "q": "lactate 5 mmol/l",
+   "facts": [
+    {
+     "key": "lactate",
+     "value": 5,
+     "unit": "mmol/L"
+    }
+   ],
+   "rule": "label-required"
+  },
+  {
+   "group": "reads",
+   "q": "glucose 40 mg/dl",
+   "facts": [
+    {
+     "key": "glucose",
+     "value": 40,
+     "unit": "mg/dL"
+    }
+   ],
+   "rule": "label-required"
+  },
+  {
+   "group": "reads",
+   "q": "glucose 35 mg/dl",
+   "facts": [
+    {
+     "key": "glucose",
+     "value": 35,
+     "unit": "mg/dL"
+    }
+   ],
+   "rule": "label-required"
+  },
+  {
+   "group": "reads",
+   "q": "k",
+   "facts": [],
+   "rule": "label-required"
+  },
+  {
+   "group": "reads",
+   "q": "na",
+   "facts": [],
+   "rule": "label-required"
+  },
+  {
+   "group": "reads",
+   "q": "hr",
+   "facts": [],
+   "rule": "label-required"
+  },
+  {
+   "group": "reads",
+   "q": "ph",
+   "facts": [],
+   "rule": "label-required"
+  },
+  {
+   "group": "reads",
+   "q": "bp",
+   "facts": [],
+   "rule": "label-required"
+  },
+  {
+   "group": "reads",
+   "q": "labs k na cr",
+   "facts": [],
+   "rule": "label-required"
+  },
+  {
+   "group": "reads",
+   "q": "bp 82/40",
+   "facts": [
+    {
+     "key": "sbp",
+     "value": 82,
+     "unit": "mmHg"
+    },
+    {
+     "key": "dbp",
+     "value": 40,
+     "unit": "mmHg"
+    }
+   ],
+   "rule": "bp-needs-diastolic",
+   "rest": ""
+  },
+  {
+   "group": "reads",
+   "q": "bp: 90/60",
+   "facts": [
+    {
+     "key": "sbp",
+     "value": 90,
+     "unit": "mmHg"
+    },
+    {
+     "key": "dbp",
+     "value": 60,
+     "unit": "mmHg"
+    }
+   ],
+   "rule": "bp-needs-diastolic"
+  },
+  {
+   "group": "reads",
+   "q": "blood pressure 82/40",
+   "facts": [
+    {
+     "key": "sbp",
+     "value": 82,
+     "unit": "mmHg"
+    },
+    {
+     "key": "dbp",
+     "value": 40,
+     "unit": "mmHg"
+    }
+   ],
+   "rule": "bp-needs-diastolic"
+  },
+  {
+   "group": "reads",
+   "q": "bp 82/40 hr 140",
+   "facts": [
+    {
+     "key": "sbp",
+     "value": 82,
+     "unit": "mmHg"
+    },
+    {
+     "key": "dbp",
+     "value": 40,
+     "unit": "mmHg"
+    },
+    {
+     "key": "hr",
+     "value": 140,
+     "unit": "/min"
+    }
+   ],
+   "rule": "bp-needs-diastolic"
+  },
+  {
+   "group": "reads",
+   "q": "hr 140 bp 82/40 sat 88",
+   "facts": [
+    {
+     "key": "hr",
+     "value": 140,
+     "unit": "/min"
+    },
+    {
+     "key": "sbp",
+     "value": 82,
+     "unit": "mmHg"
+    },
+    {
+     "key": "dbp",
+     "value": 40,
+     "unit": "mmHg"
+    },
+    {
+     "key": "spo2",
+     "value": 88,
+     "unit": "%"
+    }
+   ],
+   "rule": "bp-needs-diastolic"
+  },
+  {
+   "group": "reads",
+   "q": "bp 180",
+   "facts": [],
+   "rule": "bp-needs-diastolic"
+  },
+  {
+   "group": "reads",
+   "q": "bp 82",
+   "facts": [],
+   "rule": "bp-needs-diastolic"
+  },
+  {
+   "group": "reads",
+   "q": "bp 40/82",
+   "facts": [],
+   "rule": "bp-needs-diastolic"
+  },
+  {
+   "group": "reads",
+   "q": "bp 120/80/60",
+   "facts": [],
+   "rule": "bp-needs-diastolic"
+  },
+  {
+   "group": "reads",
+   "q": "80 kg rsi",
+   "facts": [
+    {
+     "key": "weight",
+     "value": 80,
+     "unit": "kg"
+    }
+   ],
+   "rule": "pediatric-handoff",
+   "rest": "rsi"
+  },
+  {
+   "group": "reads",
+   "q": "10 kg seizure dose",
+   "facts": [
+    {
+     "key": "weight",
+     "value": 10,
+     "unit": "kg"
+    }
+   ],
+   "rule": "pediatric-handoff",
+   "rest": "seizure dose"
+  },
+  {
+   "group": "reads",
+   "q": "3.5 kg neonate",
+   "facts": [
+    {
+     "key": "weight",
+     "value": 3.5,
+     "unit": "kg"
+    }
+   ],
+   "rule": "pediatric-handoff",
+   "rest": "neonate"
+  },
+  {
+   "group": "reads",
+   "q": "peds 20 kg dka insulin",
+   "facts": [],
+   "rule": "pediatric-handoff",
+   "rest": "peds 20 kg dka insulin"
+  },
+  {
+   "group": "reads",
+   "q": "2 yo 12 kg fever",
+   "facts": [
+    {
+     "key": "age",
+     "value": 2,
+     "unit": "y"
+    },
+    {
+     "key": "weight",
+     "value": 12,
+     "unit": "kg"
+    }
+   ],
+   "rule": "pediatric-handoff"
+  },
+  {
+   "group": "reads",
+   "q": "150 kg rsi",
+   "facts": [
+    {
+     "key": "weight",
+     "value": 150,
+     "unit": "kg"
+    }
+   ],
+   "rule": "pediatric-handoff"
+  },
+  {
+   "group": "reads",
+   "q": "10 mg/kg",
+   "facts": [],
+   "rule": "pediatric-handoff"
+  },
+  {
+   "group": "reads",
+   "q": "20 ml/kg bolus",
+   "facts": [],
+   "rule": "pediatric-handoff"
+  },
+  {
+   "group": "reads",
+   "q": "0.1 mg/kg",
+   "facts": [],
+   "rule": "pediatric-handoff"
+  },
+  {
+   "group": "reads",
+   "q": "mcg/kg/min",
+   "facts": [],
+   "rule": "pediatric-handoff"
+  },
+  {
+   "group": "reads",
+   "q": "etomidate 0.3 mg/kg 80 kg",
+   "facts": [],
+   "rule": "pediatric-handoff"
+  },
+  {
+   "group": "reads",
+   "q": "vancomycin 25 mg/kg 100 kg",
+   "facts": [],
+   "rule": "pediatric-handoff"
+  },
+  {
+   "group": "reads",
+   "q": "bmi 32 kg/m2",
+   "facts": [],
+   "rule": "pediatric-handoff"
+  },
+  {
+   "group": "reads",
+   "q": "ml per 10 kg",
+   "facts": [],
+   "rule": "pediatric-handoff"
+  },
+  {
+   "group": "reads",
+   "q": "temp 100 f",
+   "facts": [
+    {
+     "key": "temp",
+     "value": 100,
+     "unit": "\u00b0F"
+    }
+   ],
+   "rule": "labelled-first"
+  },
+  {
+   "group": "reads",
+   "q": "temp 90 f",
+   "facts": [
+    {
+     "key": "temp",
+     "value": 90,
+     "unit": "\u00b0F"
+    }
+   ],
+   "rule": "labelled-first"
+  },
+  {
+   "group": "reads",
+   "q": "temp 95 f 68yo",
+   "facts": [
+    {
+     "key": "temp",
+     "value": 95,
+     "unit": "\u00b0F"
+    },
+    {
+     "key": "age",
+     "value": 68,
+     "unit": "y"
+    }
+   ],
+   "rule": "labelled-first"
+  },
+  {
+   "group": "reads",
+   "q": "68M temp 100 f",
+   "facts": [
+    {
+     "key": "age",
+     "value": 68,
+     "unit": "y"
+    },
+    {
+     "key": "sex",
+     "value": "male",
+     "unit": ""
+    },
+    {
+     "key": "temp",
+     "value": 100,
+     "unit": "\u00b0F"
+    }
+   ],
+   "rule": "labelled-first"
+  },
+  {
+   "group": "reads",
+   "q": "68M k 6.8 cr 2.1",
+   "facts": [
+    {
+     "key": "age",
+     "value": 68,
+     "unit": "y"
+    },
+    {
+     "key": "sex",
+     "value": "male",
+     "unit": ""
+    },
+    {
+     "key": "k",
+     "value": 6.8,
+     "unit": "mEq/L"
+    },
+    {
+     "key": "cr",
+     "value": 2.1,
+     "unit": "mg/dL"
+    }
+   ],
+   "rule": "multi"
+  },
+  {
+   "group": "reads",
+   "q": "68yo male k 6.8 cr 2.1 hr 52 bp 90/50 what do i give",
+   "facts": [
+    {
+     "key": "age",
+     "value": 68,
+     "unit": "y"
+    },
+    {
+     "key": "sex",
+     "value": "male",
+     "unit": ""
+    },
+    {
+     "key": "k",
+     "value": 6.8,
+     "unit": "mEq/L"
+    },
+    {
+     "key": "cr",
+     "value": 2.1,
+     "unit": "mg/dL"
+    },
+    {
+     "key": "hr",
+     "value": 52,
+     "unit": "/min"
+    },
+    {
+     "key": "sbp",
+     "value": 90,
+     "unit": "mmHg"
+    },
+    {
+     "key": "dbp",
+     "value": 50,
+     "unit": "mmHg"
+    }
+   ],
+   "rule": "multi",
+   "rest": "what do i give"
+  },
+  {
+   "group": "reads",
+   "q": "pt is 68 year old male with k 6.8",
+   "facts": [],
+   "rule": "multi"
+  },
+  {
+   "group": "reads",
+   "q": "k 6.8, na 128, cr 2.1",
+   "facts": [
+    {
+     "key": "k",
+     "value": 6.8,
+     "unit": "mEq/L"
+    },
+    {
+     "key": "na",
+     "value": 128,
+     "unit": "mEq/L"
+    },
+    {
+     "key": "cr",
+     "value": 2.1,
+     "unit": "mg/dL"
+    }
+   ],
+   "rule": "multi"
+  },
+  {
+   "group": "reads",
+   "q": "k 6.8 and na 118",
+   "facts": [
+    {
+     "key": "k",
+     "value": 6.8,
+     "unit": "mEq/L"
+    },
+    {
+     "key": "na",
+     "value": 118,
+     "unit": "mEq/L"
+    }
+   ],
+   "rule": "multi",
+   "rest": "and"
+  },
+  {
+   "group": "reads",
+   "q": "bp 82/40 hr 140 sat 88 temp 39.2 lactate 5",
+   "facts": [
+    {
+     "key": "sbp",
+     "value": 82,
+     "unit": "mmHg"
+    },
+    {
+     "key": "dbp",
+     "value": 40,
+     "unit": "mmHg"
+    },
+    {
+     "key": "hr",
+     "value": 140,
+     "unit": "/min"
+    },
+    {
+     "key": "spo2",
+     "value": 88,
+     "unit": "%"
+    },
+    {
+     "key": "temp",
+     "value": 39.2,
+     "unit": "\u00b0C"
+    },
+    {
+     "key": "lactate",
+     "value": 5,
+     "unit": "mmol/L"
+    }
+   ],
+   "rule": "multi"
+  },
+  {
+   "group": "reads",
+   "q": "3 yo sepsis 15 kg fluids",
+   "facts": [
+    {
+     "key": "age",
+     "value": 3,
+     "unit": "y"
+    }
+   ],
+   "rule": "multi"
+  },
+  {
+   "group": "collisions",
+   "q": "12 lead ecg",
+   "facts": [],
+   "rule": "label-after-number"
+  },
+  {
+   "group": "collisions",
+   "q": "4 hr 30 min",
+   "facts": [],
+   "rule": "label-after-number"
+  },
+  {
+   "group": "collisions",
+   "q": "within 4 hr 30 min",
+   "facts": [],
+   "rule": "label-after-number"
+  },
+  {
+   "group": "collisions",
+   "q": "2 hr 140",
+   "facts": [],
+   "rule": "label-after-number"
+  },
+  {
+   "group": "collisions",
+   "q": "3 k 6.8",
+   "facts": [],
+   "rule": "label-after-number"
+  },
+  {
+   "group": "collisions",
+   "q": "5 na 118",
+   "facts": [],
+   "rule": "label-after-number"
+  },
+  {
+   "group": "collisions",
+   "q": "hr of onset",
+   "facts": [],
+   "rule": "label-after-number"
+  },
+  {
+   "group": "collisions",
+   "q": "24 hour urine",
+   "facts": [],
+   "rule": "label-after-number"
+  },
+  {
+   "group": "collisions",
+   "q": "6 hours symptoms",
+   "facts": [],
+   "rule": "label-after-number"
+  },
+  {
+   "group": "collisions",
+   "q": "vitamin k 10",
+   "facts": [],
+   "rule": "vitamin-and-dose-units"
+  },
+  {
+   "group": "collisions",
+   "q": "vit k 5 mg",
+   "facts": [],
+   "rule": "vitamin-and-dose-units"
+  },
+  {
+   "group": "collisions",
+   "q": "k 40 meq",
+   "facts": [],
+   "rule": "vitamin-and-dose-units"
+  },
+  {
+   "group": "collisions",
+   "q": "k 20 meq iv",
+   "facts": [],
+   "rule": "vitamin-and-dose-units"
+  },
+  {
+   "group": "collisions",
+   "q": "k 10 mg",
+   "facts": [],
+   "rule": "vitamin-and-dose-units"
+  },
+  {
+   "group": "collisions",
+   "q": "kcl 40 meq",
+   "facts": [],
+   "rule": "vitamin-and-dose-units"
+  },
+  {
+   "group": "collisions",
+   "q": "mag 2 g",
+   "facts": [],
+   "rule": "vitamin-and-dose-units"
+  },
+  {
+   "group": "collisions",
+   "q": "na 40 mg",
+   "facts": [],
+   "rule": "vitamin-and-dose-units"
+  },
+  {
+   "group": "collisions",
+   "q": "hr 30 min",
+   "facts": [],
+   "rule": "vitamin-and-dose-units"
+  },
+  {
+   "group": "collisions",
+   "q": "cr 5 ml",
+   "facts": [],
+   "rule": "vitamin-and-dose-units"
+  },
+  {
+   "group": "collisions",
+   "q": "lac 2 cm forehead",
+   "facts": [],
+   "rule": "vitamin-and-dose-units"
+  },
+  {
+   "group": "collisions",
+   "q": "3 percent saline",
+   "facts": [],
+   "rule": "label-required"
+  },
+  {
+   "group": "collisions",
+   "q": "3% saline",
+   "facts": [],
+   "rule": "label-required"
+  },
+  {
+   "group": "collisions",
+   "q": "50 dextrose",
+   "facts": [],
+   "rule": "label-required"
+  },
+  {
+   "group": "collisions",
+   "q": "d50",
+   "facts": [],
+   "rule": "label-required"
+  },
+  {
+   "group": "collisions",
+   "q": "d5w",
+   "facts": [],
+   "rule": "label-required"
+  },
+  {
+   "group": "collisions",
+   "q": "20 gauge iv",
+   "facts": [],
+   "rule": "label-required"
+  },
+  {
+   "group": "collisions",
+   "q": "18 g iv",
+   "facts": [],
+   "rule": "label-required"
+  },
+  {
+   "group": "collisions",
+   "q": "5 fu toxicity",
+   "facts": [],
+   "rule": "label-required"
+  },
+  {
+   "group": "collisions",
+   "q": "5-fu toxicity",
+   "facts": [],
+   "rule": "label-required"
+  },
+  {
+   "group": "collisions",
+   "q": "2 pam dose",
+   "facts": [],
+   "rule": "label-required"
+  },
+  {
+   "group": "collisions",
+   "q": "k centra dose",
+   "facts": [],
+   "rule": "label-required"
+  },
+  {
+   "group": "collisions",
+   "q": "na bicarb",
+   "facts": [],
+   "rule": "label-required"
+  },
+  {
+   "group": "collisions",
+   "q": "na bicarb 50 meq",
+   "facts": [],
+   "rule": "label-required"
+  },
+  {
+   "group": "collisions",
+   "q": "hypertonic saline 3 percent 100 ml",
+   "facts": [],
+   "rule": "label-required"
+  },
+  {
+   "group": "collisions",
+   "q": "g6pd deficiency",
+   "facts": [],
+   "rule": "label-required"
+  },
+  {
+   "group": "collisions",
+   "q": "t2dm",
+   "facts": [],
+   "rule": "label-required"
+  },
+  {
+   "group": "collisions",
+   "q": "sat night",
+   "facts": [],
+   "rule": "label-required"
+  },
+  {
+   "group": "collisions",
+   "q": "o2 4 l nasal cannula",
+   "facts": [],
+   "rule": "label-required"
+  },
+  {
+   "group": "collisions",
+   "q": "naloxone 0.4 mg",
+   "facts": [],
+   "rule": "label-required"
+  },
+  {
+   "group": "collisions",
+   "q": "txa 1 g",
+   "facts": [],
+   "rule": "label-required"
+  },
+  {
+   "group": "collisions",
+   "q": "x 3 days",
+   "facts": [],
+   "rule": "duration-words"
+  },
+  {
+   "group": "collisions",
+   "q": "for 3 days",
+   "facts": [],
+   "rule": "duration-words"
+  },
+  {
+   "group": "collisions",
+   "q": "for 5 years",
+   "facts": [],
+   "rule": "duration-words"
+  },
+  {
+   "group": "collisions",
+   "q": "5 years ago",
+   "facts": [],
+   "rule": "duration-words"
+  },
+  {
+   "group": "collisions",
+   "q": "3 months ago",
+   "facts": [],
+   "rule": "duration-words"
+  },
+  {
+   "group": "collisions",
+   "q": "x 3 months",
+   "facts": [],
+   "rule": "duration-words"
+  },
+  {
+   "group": "collisions",
+   "q": "last 6 months",
+   "facts": [],
+   "rule": "duration-words"
+  },
+  {
+   "group": "collisions",
+   "q": "10 years of smoking",
+   "facts": [],
+   "rule": "duration-words"
+  },
+  {
+   "group": "collisions",
+   "q": "5 years on dialysis",
+   "facts": [],
+   "rule": "duration-words"
+  },
+  {
+   "group": "collisions",
+   "q": "x5 years",
+   "facts": [],
+   "rule": "duration-words"
+  },
+  {
+   "group": "collisions",
+   "q": "2 weeks pregnant",
+   "facts": [],
+   "rule": "duration-words"
+  },
+  {
+   "group": "collisions",
+   "q": "20 f gauge iv",
+   "facts": [],
+   "rule": "mf-range"
+  },
+  {
+   "group": "collisions",
+   "q": "28 f chest tube",
+   "facts": [],
+   "rule": "mf-range"
+  },
+  {
+   "group": "collisions",
+   "q": "28f chest tube",
+   "facts": [],
+   "rule": "mf-range"
+  },
+  {
+   "group": "collisions",
+   "q": "20 fr foley",
+   "facts": [],
+   "rule": "mf-range"
+  },
+  {
+   "group": "collisions",
+   "q": "14 fr",
+   "facts": [],
+   "rule": "mf-range"
+  },
+  {
+   "group": "collisions",
+   "q": "101 f",
+   "facts": [],
+   "rule": "mf-range"
+  },
+  {
+   "group": "collisions",
+   "q": "walked 68 m/s",
+   "facts": [],
+   "rule": "mf-range"
+  },
+  {
+   "group": "collisions",
+   "q": "pt 68",
+   "facts": [],
+   "rule": "bare-number"
+  },
+  {
+   "group": "collisions",
+   "q": "6 mg",
+   "facts": [],
+   "rule": "bare-number"
+  },
+  {
+   "group": "collisions",
+   "q": "6 mm",
+   "facts": [],
+   "rule": "bare-number"
+  },
+  {
+   "group": "collisions",
+   "q": "50 mg",
+   "facts": [],
+   "rule": "bare-number"
+  },
+  {
+   "group": "collisions",
+   "q": "12 y2k",
+   "facts": [],
+   "rule": "bare-number"
+  },
+  {
+   "group": "collisions",
+   "q": "mg/kg dosing",
+   "facts": [],
+   "rule": "kg-not-after-slash"
+  },
+  {
+   "group": "collisions",
+   "q": "1 mg/kg",
+   "facts": [],
+   "rule": "kg-not-after-slash"
+  },
+  {
+   "group": "collisions",
+   "q": "5 mcg/kg/min",
+   "facts": [],
+   "rule": "kg-not-after-slash"
+  },
+  {
+   "group": "collisions",
+   "q": "0.3 mg/kg etomidate",
+   "facts": [],
+   "rule": "kg-not-after-slash"
+  },
+  {
+   "group": "collisions",
+   "q": "glucose 35",
+   "facts": [],
+   "rule": "glucose-low-needs-unit"
+  },
+  {
+   "group": "collisions",
+   "q": "bg 40",
+   "facts": [],
+   "rule": "glucose-low-needs-unit"
+  },
+  {
+   "group": "collisions",
+   "q": "glu 10",
+   "facts": [],
+   "rule": "glucose-low-needs-unit"
+  },
+  {
+   "group": "collisions",
+   "q": "glucose 40",
+   "facts": [],
+   "rule": "glucose-low-needs-unit"
+  },
+  {
+   "group": "collisions",
+   "q": "glucose 25 hypoglycemia",
+   "facts": [],
+   "rule": "glucose-low-needs-unit"
+  },
+  {
+   "group": "collisions",
+   "q": "k 6.8 k 5.1",
+   "facts": [],
+   "rule": "same-key-twice"
+  },
+  {
+   "group": "collisions",
+   "q": "68 yo 70 yo",
+   "facts": [],
+   "rule": "same-key-twice"
+  },
+  {
+   "group": "collisions",
+   "q": "male female",
+   "facts": [],
+   "rule": "same-key-twice"
+  },
+  {
+   "group": "collisions",
+   "q": "80 kg 90 kg",
+   "facts": [],
+   "rule": "same-key-twice"
+  },
+  {
+   "group": "collisions",
+   "q": "hr 90 hr 100",
+   "facts": [],
+   "rule": "same-key-twice"
+  },
+  {
+   "group": "collisions",
+   "q": "bp 82/40 bp 90/60",
+   "facts": [],
+   "rule": "same-key-twice"
+  },
+  {
+   "group": "collisions",
+   "q": "68M 40F",
+   "facts": [],
+   "rule": "same-key-twice"
+  },
+  {
+   "group": "collisions",
+   "q": "6 mo 68 yo",
+   "facts": [],
+   "rule": "same-key-twice"
+  },
+  {
+   "group": "collisions",
+   "q": "hr 140/80",
+   "facts": [],
+   "rule": "number-shape"
+  },
+  {
+   "group": "collisions",
+   "q": "k 6/8",
+   "facts": [],
+   "rule": "number-shape"
+  },
+  {
+   "group": "collisions",
+   "q": "cr 1,4",
+   "facts": [],
+   "rule": "number-shape"
+  },
+  {
+   "group": "collisions",
+   "q": "k 6.8.1",
+   "facts": [],
+   "rule": "number-shape"
+  },
+  {
+   "group": "collisions",
+   "q": "na 118/120",
+   "facts": [],
+   "rule": "number-shape"
+  },
+  {
+   "group": "out-of-range",
+   "q": "k 68",
+   "facts": [],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "k 0.5",
+   "facts": [],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "k 12",
+   "facts": [],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "na 12",
+   "facts": [],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "na 1180",
+   "facts": [],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "na 85",
+   "facts": [],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "cr 0.05",
+   "facts": [],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "cr 30",
+   "facts": [],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "glucose 5",
+   "facts": [],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "glucose 2500",
+   "facts": [],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "hgb 0.5",
+   "facts": [],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "hgb 30",
+   "facts": [],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "inr 25",
+   "facts": [],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "inr 0.2",
+   "facts": [],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "lactate 35",
+   "facts": [],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "ph 7.9",
+   "facts": [],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "ph 6.2",
+   "facts": [],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "ph 71",
+   "facts": [],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "hr 5",
+   "facts": [],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "hr 400",
+   "facts": [],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "sat 105",
+   "facts": [],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "sat 20",
+   "facts": [],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "temp 150",
+   "facts": [],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "temp 60",
+   "facts": [],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "temp 20",
+   "facts": [],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "temp 39 f",
+   "facts": [],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "temp 100 c",
+   "facts": [],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "bp 20/10",
+   "facts": [],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "bp 320/100",
+   "facts": [],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "500 kg",
+   "facts": [],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "0.2 kg",
+   "facts": [],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "130 yo",
+   "facts": [],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "0 yo",
+   "facts": [],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "61 mo",
+   "facts": [],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "0 mo",
+   "facts": [],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "k 10",
+   "facts": [],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "k 1",
+   "facts": [
+    {
+     "key": "k",
+     "value": 1,
+     "unit": "mEq/L"
+    }
+   ],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "na 190",
+   "facts": [
+    {
+     "key": "na",
+     "value": 190,
+     "unit": "mEq/L"
+    }
+   ],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "na 90",
+   "facts": [
+    {
+     "key": "na",
+     "value": 90,
+     "unit": "mEq/L"
+    }
+   ],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "cr 25",
+   "facts": [
+    {
+     "key": "cr",
+     "value": 25,
+     "unit": "mg/dL"
+    }
+   ],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "cr 0.1",
+   "facts": [
+    {
+     "key": "cr",
+     "value": 0.1,
+     "unit": "mg/dL"
+    }
+   ],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "glucose 2000",
+   "facts": [
+    {
+     "key": "glucose",
+     "value": 2000,
+     "unit": "mg/dL"
+    }
+   ],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "glucose 10 mg/dl",
+   "facts": [
+    {
+     "key": "glucose",
+     "value": 10,
+     "unit": "mg/dL"
+    }
+   ],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "hgb 25",
+   "facts": [
+    {
+     "key": "hgb",
+     "value": 25,
+     "unit": "g/dL"
+    }
+   ],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "hgb 1.5",
+   "facts": [
+    {
+     "key": "hgb",
+     "value": 1.5,
+     "unit": "g/dL"
+    }
+   ],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "inr 20",
+   "facts": [
+    {
+     "key": "inr",
+     "value": 20,
+     "unit": ""
+    }
+   ],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "inr 0.5",
+   "facts": [
+    {
+     "key": "inr",
+     "value": 0.5,
+     "unit": ""
+    }
+   ],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "lactate 30",
+   "facts": [
+    {
+     "key": "lactate",
+     "value": 30,
+     "unit": "mmol/L"
+    }
+   ],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "lactate 0.1",
+   "facts": [
+    {
+     "key": "lactate",
+     "value": 0.1,
+     "unit": "mmol/L"
+    }
+   ],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "ph 7.8",
+   "facts": [
+    {
+     "key": "ph",
+     "value": 7.8,
+     "unit": ""
+    }
+   ],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "ph 6.5",
+   "facts": [
+    {
+     "key": "ph",
+     "value": 6.5,
+     "unit": ""
+    }
+   ],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "hr 300",
+   "facts": [
+    {
+     "key": "hr",
+     "value": 300,
+     "unit": "/min"
+    }
+   ],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "hr 10",
+   "facts": [
+    {
+     "key": "hr",
+     "value": 10,
+     "unit": "/min"
+    }
+   ],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "sat 100",
+   "facts": [
+    {
+     "key": "spo2",
+     "value": 100,
+     "unit": "%"
+    }
+   ],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "sat 30",
+   "facts": [
+    {
+     "key": "spo2",
+     "value": 30,
+     "unit": "%"
+    }
+   ],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "temp 45",
+   "facts": [
+    {
+     "key": "temp",
+     "value": 45,
+     "unit": "\u00b0C"
+    }
+   ],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "temp 25",
+   "facts": [
+    {
+     "key": "temp",
+     "value": 25,
+     "unit": "\u00b0C"
+    }
+   ],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "temp 77",
+   "facts": [
+    {
+     "key": "temp",
+     "value": 77,
+     "unit": "\u00b0F"
+    }
+   ],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "temp 113",
+   "facts": [
+    {
+     "key": "temp",
+     "value": 113,
+     "unit": "\u00b0F"
+    }
+   ],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "350 kg",
+   "facts": [
+    {
+     "key": "weight",
+     "value": 350,
+     "unit": "kg"
+    }
+   ],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "0.4 kg",
+   "facts": [
+    {
+     "key": "weight",
+     "value": 0.4,
+     "unit": "kg"
+    }
+   ],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "120 yo",
+   "facts": [
+    {
+     "key": "age",
+     "value": 120,
+     "unit": "y"
+    }
+   ],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "60 mo",
+   "facts": [],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "bp 300/200",
+   "facts": [
+    {
+     "key": "sbp",
+     "value": 300,
+     "unit": "mmHg"
+    },
+    {
+     "key": "dbp",
+     "value": 200,
+     "unit": "mmHg"
+    }
+   ],
+   "rule": "range"
+  },
+  {
+   "group": "out-of-range",
+   "q": "bp 30/10",
+   "facts": [
+    {
+     "key": "sbp",
+     "value": 30,
+     "unit": "mmHg"
+    },
+    {
+     "key": "dbp",
+     "value": 10,
+     "unit": "mmHg"
+    }
+   ],
+   "rule": "range"
+  },
+  {
+   "group": "bedside",
+   "q": "K 6.8 what do I give",
+   "facts": [
+    {
+     "key": "k",
+     "value": 6.8,
+     "unit": "mEq/L"
+    }
+   ],
+   "rule": "bedside-style",
+   "rest": "what do I give"
+  },
+  {
+   "group": "bedside",
+   "q": "max lidocaine awake intubation",
+   "facts": [],
+   "rule": "bedside-style"
+  },
+  {
+   "group": "bedside",
+   "q": "peds seizure 20 kg",
+   "facts": [],
+   "rule": "bedside-style",
+   "rest": "peds seizure 20 kg"
+  },
+  {
+   "group": "bedside",
+   "q": "68M sbp 82 hr 140 what pressor",
+   "facts": [
+    {
+     "key": "age",
+     "value": 68,
+     "unit": "y"
+    },
+    {
+     "key": "sex",
+     "value": "male",
+     "unit": ""
+    },
+    {
+     "key": "sbp",
+     "value": 82,
+     "unit": "mmHg"
+    },
+    {
+     "key": "hr",
+     "value": 140,
+     "unit": "/min"
+    }
+   ],
+   "rule": "bedside-style",
+   "rest": "what pressor"
+  },
+  {
+   "group": "bedside",
+   "q": "dka insulin drip glucose 540",
+   "facts": [],
+   "rule": "bedside-style",
+   "rest": "dka insulin drip glucose 540"
+  },
+  {
+   "group": "bedside",
+   "q": "warfarin inr 8 bleeding reverse",
+   "facts": [
+    {
+     "key": "inr",
+     "value": 8,
+     "unit": ""
+    }
+   ],
+   "rule": "bedside-style",
+   "rest": "warfarin bleeding reverse",
+   "known": [
+    "warfarin"
+   ]
+  },
+  {
+   "group": "bedside",
+   "q": "hyponatremia na 118 seizing 3% saline",
+   "facts": [],
+   "rule": "bedside-style",
+   "rest": "hyponatremia na 118 seizing 3% saline"
+  },
+  {
+   "group": "bedside",
+   "q": "tca overdose qrs 140",
+   "facts": [],
+   "rule": "bedside-style"
+  },
+  {
+   "group": "bedside",
+   "q": "rsi dose 80 kg ketamine",
+   "facts": [],
+   "rule": "bedside-style",
+   "rest": "rsi dose 80 kg ketamine"
+  },
+  {
+   "group": "bedside",
+   "q": "3 yo sepsis 15 kg fluids",
+   "facts": [
+    {
+     "key": "age",
+     "value": 3,
+     "unit": "y"
+    }
+   ],
+   "rule": "bedside-style",
+   "rest": "sepsis 15 kg fluids"
+  },
+  {
+   "group": "bedside",
+   "q": "afib rvr hr 160 bp 90/60 what do i do",
+   "facts": [
+    {
+     "key": "hr",
+     "value": 160,
+     "unit": "/min"
+    },
+    {
+     "key": "sbp",
+     "value": 90,
+     "unit": "mmHg"
+    },
+    {
+     "key": "dbp",
+     "value": 60,
+     "unit": "mmHg"
+    }
+   ],
+   "rule": "bedside-style",
+   "rest": "afib rvr what do i do",
+   "known": [
+    "afib rvr"
+   ]
+  },
+  {
+   "group": "bedside",
+   "q": "sat 82 copd",
+   "facts": [
+    {
+     "key": "spo2",
+     "value": 82,
+     "unit": "%"
+    }
+   ],
+   "rule": "bedside-style",
+   "rest": "copd"
+  },
+  {
+   "group": "bedside",
+   "q": "ph 7.1 bicarb",
+   "facts": [
+    {
+     "key": "ph",
+     "value": 7.1,
+     "unit": ""
+    }
+   ],
+   "rule": "bedside-style",
+   "rest": "bicarb"
+  },
+  {
+   "group": "bedside",
+   "q": "lactate 6 sepsis",
+   "facts": [
+    {
+     "key": "lactate",
+     "value": 6,
+     "unit": "mmol/L"
+    }
+   ],
+   "rule": "bedside-style",
+   "rest": "sepsis"
+  },
+  {
+   "group": "bedside",
+   "q": "temp 40.1 c rigidity",
+   "facts": [
+    {
+     "key": "temp",
+     "value": 40.1,
+     "unit": "\u00b0C"
+    }
+   ],
+   "rule": "bedside-style",
+   "rest": "rigidity"
+  },
+  {
+   "group": "bedside",
+   "q": "hgb 5.8 transfuse",
+   "facts": [
+    {
+     "key": "hgb",
+     "value": 5.8,
+     "unit": "g/dL"
+    }
+   ],
+   "rule": "bedside-style",
+   "rest": "transfuse"
+  },
+  {
+   "group": "bedside",
+   "q": "k 7.2 ecg wide qrs calcium",
+   "facts": [
+    {
+     "key": "k",
+     "value": 7.2,
+     "unit": "mEq/L"
+    }
+   ],
+   "rule": "bedside-style",
+   "rest": "ecg wide qrs calcium"
+  },
+  {
+   "group": "bedside",
+   "q": "12 lead stemi",
+   "facts": [],
+   "rule": "bedside-style"
+  },
+  {
+   "group": "bedside",
+   "q": "wells pe 68yo",
+   "facts": [
+    {
+     "key": "age",
+     "value": 68,
+     "unit": "y"
+    }
+   ],
+   "rule": "bedside-style",
+   "rest": "wells pe",
+   "known": [
+    "wells pe"
+   ]
+  },
+  {
+   "group": "bedside",
+   "q": "ketamine 1 mg/kg",
+   "facts": [],
+   "rule": "bedside-style"
+  },
+  {
+   "group": "bedside",
+   "q": "tpa 0.9 mg/kg",
+   "facts": [],
+   "rule": "bedside-style"
+  },
+  {
+   "group": "bedside",
+   "q": "3% saline bolus 100 ml",
+   "facts": [],
+   "rule": "bedside-style"
+  },
+  {
+   "group": "bedside",
+   "q": "heart score",
+   "facts": [],
+   "rule": "bedside-style"
+  },
+  {
+   "group": "bedside",
+   "q": "ottawa ankle rules",
+   "facts": [],
+   "rule": "bedside-style"
+  },
+  {
+   "group": "bedside",
+   "q": "d50 amp hypoglycemia",
+   "facts": [],
+   "rule": "bedside-style"
+  },
+  {
+   "group": "bedside",
+   "q": "hypoglycemia glucose 38 mg/dl",
+   "facts": [
+    {
+     "key": "glucose",
+     "value": 38,
+     "unit": "mg/dL"
+    }
+   ],
+   "rule": "bedside-style",
+   "rest": "hypoglycemia",
+   "known": [
+    "hypoglycemia"
+   ]
+  },
+  {
+   "group": "bedside",
+   "q": "status epilepticus 90 kg benzodiazepine dose",
+   "facts": [
+    {
+     "key": "weight",
+     "value": 90,
+     "unit": "kg"
+    }
+   ],
+   "rule": "bedside-style",
+   "rest": "status epilepticus benzodiazepine dose",
+   "known": [
+    "status epilepticus"
+   ]
+  },
+  {
+   "group": "bedside",
+   "q": "anaphylaxis epi dose 25 kg",
+   "facts": [],
+   "rule": "bedside-style",
+   "rest": "anaphylaxis epi dose 25 kg"
+  },
+  {
+   "group": "bedside",
+   "q": "digoxin toxicity k 6.1 fab",
+   "facts": [
+    {
+     "key": "k",
+     "value": 6.1,
+     "unit": "mEq/L"
+    }
+   ],
+   "rule": "bedside-style",
+   "rest": "digoxin toxicity fab",
+   "known": [
+    "digoxin toxicity"
+   ]
+  },
+  {
+   "group": "bedside",
+   "q": "dka cr 2.4 k 3.1 phos",
+   "facts": [
+    {
+     "key": "cr",
+     "value": 2.4,
+     "unit": "mg/dL"
+    },
+    {
+     "key": "k",
+     "value": 3.1,
+     "unit": "mEq/L"
+    }
+   ],
+   "rule": "bedside-style",
+   "rest": "dka phos",
+   "known": [
+    "dka"
+   ]
+  },
+  {
+   "group": "bedside",
+   "q": "6 mo fever workup",
+   "facts": [],
+   "rule": "bedside-style",
+   "rest": "6 mo fever workup"
+  },
+  {
+   "group": "bedside",
+   "q": "neonate 3.2 kg fever",
+   "facts": [],
+   "rule": "bedside-style",
+   "rest": "neonate 3.2 kg fever"
+  },
+  {
+   "group": "bedside",
+   "q": "pregnant 28 yo bp 150/100 headache",
+   "facts": [],
+   "rule": "bedside-style",
+   "rest": "pregnant 28 yo bp 150/100 headache"
+  },
+  {
+   "group": "bedside",
+   "q": "gi bleed hgb 6.9 inr 3.1",
+   "facts": [
+    {
+     "key": "hgb",
+     "value": 6.9,
+     "unit": "g/dL"
+    },
+    {
+     "key": "inr",
+     "value": 3.1,
+     "unit": ""
+    }
+   ],
+   "rule": "bedside-style",
+   "rest": "gi bleed",
+   "known": [
+    "gi bleed"
+   ]
+  },
+  {
+   "group": "reads",
+   "q": "K 6.8",
+   "facts": [
+    {
+     "key": "k",
+     "value": 6.8,
+     "unit": "mEq/L"
+    }
+   ],
+   "rule": "case-and-punctuation"
+  },
+  {
+   "group": "reads",
+   "q": "HR 140",
+   "facts": [
+    {
+     "key": "hr",
+     "value": 140,
+     "unit": "/min"
+    }
+   ],
+   "rule": "case-and-punctuation"
+  },
+  {
+   "group": "reads",
+   "q": "BP 82/40",
+   "facts": [
+    {
+     "key": "sbp",
+     "value": 82,
+     "unit": "mmHg"
+    },
+    {
+     "key": "dbp",
+     "value": 40,
+     "unit": "mmHg"
+    }
+   ],
+   "rule": "case-and-punctuation"
+  },
+  {
+   "group": "reads",
+   "q": "SpO2 88",
+   "facts": [
+    {
+     "key": "spo2",
+     "value": 88,
+     "unit": "%"
+    }
+   ],
+   "rule": "case-and-punctuation"
+  },
+  {
+   "group": "reads",
+   "q": "68YO MALE",
+   "facts": [
+    {
+     "key": "age",
+     "value": 68,
+     "unit": "y"
+    },
+    {
+     "key": "sex",
+     "value": "male",
+     "unit": ""
+    }
+   ],
+   "rule": "case-and-punctuation"
+  },
+  {
+   "group": "reads",
+   "q": "Na: 118.",
+   "facts": [
+    {
+     "key": "na",
+     "value": 118,
+     "unit": "mEq/L"
+    }
+   ],
+   "rule": "case-and-punctuation"
+  },
+  {
+   "group": "collisions",
+   "q": "k 6-7",
+   "facts": [],
+   "rule": "range-or-pair"
+  },
+  {
+   "group": "collisions",
+   "q": "sat 88-92",
+   "facts": [],
+   "rule": "range-or-pair"
+  },
+  {
+   "group": "collisions",
+   "q": "hr 40-50",
+   "facts": [],
+   "rule": "range-or-pair"
+  },
+  {
+   "group": "collisions",
+   "q": "ph 7.1-7.2",
+   "facts": [],
+   "rule": "range-or-pair"
+  },
+  {
+   "group": "collisions",
+   "q": "inr 2 3",
+   "facts": [],
+   "rule": "range-or-pair"
+  },
+  {
+   "group": "collisions",
+   "q": "k 5.9 5.4",
+   "facts": [],
+   "rule": "range-or-pair"
+  },
+  {
+   "group": "collisions",
+   "q": "k 5-6",
+   "facts": [],
+   "rule": "range-or-pair"
+  },
+  {
+   "group": "collisions",
+   "q": "sats 70s",
+   "facts": [],
+   "rule": "range-or-pair"
+  },
+  {
+   "group": "collisions",
+   "q": "na 125-130",
+   "facts": [],
+   "rule": "range-or-pair"
+  },
+  {
+   "group": "collisions",
+   "q": "glucose 200 300",
+   "facts": [],
+   "rule": "range-or-pair"
+  },
+  {
+   "group": "collisions",
+   "q": "hgb 7s",
+   "facts": [],
+   "rule": "range-or-pair"
+  },
+  {
+   "group": "collisions",
+   "q": "ph 7.2 7.3",
+   "facts": [],
+   "rule": "range-or-pair"
+  },
+  {
+   "group": "collisions",
+   "q": "hgb 12 now 8",
+   "facts": [],
+   "rule": "trend"
+  },
+  {
+   "group": "collisions",
+   "q": "baseline cr 1.0 now 3.2",
+   "facts": [],
+   "rule": "trend"
+  },
+  {
+   "group": "collisions",
+   "q": "cr 1.0 baseline, 3.2 today",
+   "facts": [],
+   "rule": "trend"
+  },
+  {
+   "group": "collisions",
+   "q": "k 6.8 -> 5.2",
+   "facts": [],
+   "rule": "trend"
+  },
+  {
+   "group": "collisions",
+   "q": "k 6.8 \u2192 5.2",
+   "facts": [],
+   "rule": "trend"
+  },
+  {
+   "group": "collisions",
+   "q": "cr 1.2 then 2.4",
+   "facts": [],
+   "rule": "trend"
+  },
+  {
+   "group": "collisions",
+   "q": "hgb 10 -> 7",
+   "facts": [],
+   "rule": "trend"
+  },
+  {
+   "group": "collisions",
+   "q": "k 6.8 to 5.0",
+   "facts": [],
+   "rule": "trend"
+  },
+  {
+   "group": "collisions",
+   "q": "target na 130",
+   "facts": [],
+   "rule": "goal-or-limit"
+  },
+  {
+   "group": "collisions",
+   "q": "target hr 60",
+   "facts": [],
+   "rule": "goal-or-limit"
+  },
+  {
+   "group": "collisions",
+   "q": "max hr 220",
+   "facts": [],
+   "rule": "goal-or-limit"
+  },
+  {
+   "group": "collisions",
+   "q": "target bp 140/90",
+   "facts": [],
+   "rule": "goal-or-limit"
+  },
+  {
+   "group": "collisions",
+   "q": "sat 90 goal",
+   "facts": [],
+   "rule": "goal-or-limit"
+  },
+  {
+   "group": "collisions",
+   "q": "inr 2.5 goal",
+   "facts": [],
+   "rule": "goal-or-limit"
+  },
+  {
+   "group": "collisions",
+   "q": "goal inr 2.5",
+   "facts": [],
+   "rule": "goal-or-limit"
+  },
+  {
+   "group": "collisions",
+   "q": "target k 4.5",
+   "facts": [],
+   "rule": "goal-or-limit"
+  },
+  {
+   "group": "collisions",
+   "q": "hr 60 target",
+   "facts": [],
+   "rule": "goal-or-limit"
+  },
+  {
+   "group": "collisions",
+   "q": "min sbp 90",
+   "facts": [],
+   "rule": "goal-or-limit"
+  },
+  {
+   "group": "collisions",
+   "q": "cough 3 months",
+   "facts": [],
+   "rule": "duration-not-age"
+  },
+  {
+   "group": "collisions",
+   "q": "chest pain 2 y",
+   "facts": [],
+   "rule": "duration-not-age"
+  },
+  {
+   "group": "collisions",
+   "q": "smoker 30 years",
+   "facts": [],
+   "rule": "duration-not-age"
+  },
+  {
+   "group": "collisions",
+   "q": "10 year ascvd risk",
+   "facts": [],
+   "rule": "duration-not-age"
+  },
+  {
+   "group": "collisions",
+   "q": "3 mo pregnant",
+   "facts": [],
+   "rule": "duration-not-age"
+  },
+  {
+   "group": "collisions",
+   "q": "diabetes 5 years",
+   "facts": [],
+   "rule": "duration-not-age"
+  },
+  {
+   "group": "collisions",
+   "q": "cough 2 yr",
+   "facts": [],
+   "rule": "duration-not-age"
+  },
+  {
+   "group": "collisions",
+   "q": "headache 6 mo",
+   "facts": [],
+   "rule": "duration-not-age"
+  },
+  {
+   "group": "collisions",
+   "q": "ibd 12 years",
+   "facts": [],
+   "rule": "duration-not-age"
+  },
+  {
+   "group": "collisions",
+   "q": "lost 10 kg",
+   "facts": [],
+   "rule": "weight-change"
+  },
+  {
+   "group": "collisions",
+   "q": "10 kg weight loss",
+   "facts": [],
+   "rule": "weight-change"
+  },
+  {
+   "group": "collisions",
+   "q": "gained 20 kg",
+   "facts": [],
+   "rule": "weight-change"
+  },
+  {
+   "group": "collisions",
+   "q": "ibw 70 kg",
+   "facts": [],
+   "rule": "weight-change"
+  },
+  {
+   "group": "collisions",
+   "q": "fetus 2 kg",
+   "facts": [],
+   "rule": "weight-change"
+  },
+  {
+   "group": "collisions",
+   "q": "lost 5 kg",
+   "facts": [],
+   "rule": "weight-change"
+  },
+  {
+   "group": "collisions",
+   "q": "15 kg weight gain",
+   "facts": [],
+   "rule": "weight-change"
+  },
+  {
+   "group": "collisions",
+   "q": "ideal body weight 55 kg",
+   "facts": [],
+   "rule": "weight-change"
+  },
+  {
+   "group": "collisions",
+   "q": "dry 60 kg",
+   "facts": [],
+   "rule": "weight-change"
+  },
+  {
+   "group": "collisions",
+   "q": "vit. k 10",
+   "facts": [],
+   "rule": "not-this-patient"
+  },
+  {
+   "group": "collisions",
+   "q": "phytonadione k 10",
+   "facts": [],
+   "rule": "not-this-patient"
+  },
+  {
+   "group": "collisions",
+   "q": "no k 6.8",
+   "facts": [],
+   "rule": "not-this-patient"
+  },
+  {
+   "group": "collisions",
+   "q": "prior k 6.8",
+   "facts": [],
+   "rule": "not-this-patient"
+  },
+  {
+   "group": "collisions",
+   "q": "mom's k 6.8",
+   "facts": [],
+   "rule": "not-this-patient"
+  },
+  {
+   "group": "collisions",
+   "q": "not male",
+   "facts": [],
+   "rule": "not-this-patient"
+  },
+  {
+   "group": "collisions",
+   "q": "no na 128",
+   "facts": [],
+   "rule": "not-this-patient"
+  },
+  {
+   "group": "collisions",
+   "q": "family k 6.8",
+   "facts": [],
+   "rule": "not-this-patient"
+  },
+  {
+   "group": "collisions",
+   "q": "not female",
+   "facts": [],
+   "rule": "not-this-patient"
+  },
+  {
+   "group": "collisions",
+   "q": "prior hgb 9",
+   "facts": [],
+   "rule": "not-this-patient"
+  },
+  {
+   "group": "collisions",
+   "q": "vit k 5",
+   "facts": [],
+   "rule": "not-this-patient"
+  },
+  {
+   "group": "collisions",
+   "q": "urine na 100",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "mom k 6.8",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "keep sat 92",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "threshold k 6.5",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "csf glucose 45",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "hemolyzed k 6.8",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "last k 6.8",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "denies hr 120",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "chf up 5 kg",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "down 10 kg in 2 months",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "corrected sodium urine na 100 glucose 600",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "acetaminophen overdose down 10 kg",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "dropped 8 kg",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "weight down 6 kg",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "efw 2 kg",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "twin a 2 kg",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "dog 30 kg bite",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "lifted 20 kg back pain",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "pre-pregnancy 60 kg",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "downtime 20 m",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "fall 20 f",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "preop hgb 12 postop 8",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "initial k 6.8",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "mother k 6.8",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "wife's k 6.8",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "dad inr 5",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "sister's hgb 6",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "baby hr 180",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "donor k 5.5",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "titrate o2 to sat 92",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "keep hr 60",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "keep hgb 7",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "transfusion threshold hgb 7",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "reverse to inr 1.5",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "cool to temp 33",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "rewarm to temp 36",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "pace hr 80",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "normal k 3.5",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "pleural ph 7.1",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "cord ph 7.0",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "csf lactate 4",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "lac 4 forehead",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "urine ph 7.5 salicylate",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "shock index target hr 60 sbp 90",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "serum k 6.8",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "repeat k 6.8",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "goal na 135",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "history of k 6.8",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "vomiting x3 days na 118",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "ed course hr 120",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "flow 15 l sat 94",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "pulse ox sat 91 on 2 l",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "lab k 6.8",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "missed dialysis k 7.1",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "drug level inr 3",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "hospital day 3 hgb 7",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "tachy hr 150",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "well hr 60",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "sepsis lactate 4",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "trauma 80 kg",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "peds 20 kg",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "pregnant bp 150/100",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "3rd trimester hgb 10",
+   "facts": [],
+   "rule": "position-allow-list"
+  },
+  {
+   "group": "collisions",
+   "q": "k 6.8 down to 5.2",
+   "facts": [],
+   "rule": "rest-taints-run"
+  },
+  {
+   "group": "collisions",
+   "q": "k 6.8 > 5.2",
+   "facts": [],
+   "rule": "rest-taints-run"
+  },
+  {
+   "group": "collisions",
+   "q": "k 6.8, now 5.2",
+   "facts": [],
+   "rule": "rest-taints-run"
+  },
+  {
+   "group": "collisions",
+   "q": "hgb 12; now 8",
+   "facts": [],
+   "rule": "rest-taints-run"
+  },
+  {
+   "group": "collisions",
+   "q": "hgb 12 dropped to 8",
+   "facts": [],
+   "rule": "rest-taints-run"
+  },
+  {
+   "group": "collisions",
+   "q": "lactate 4 repeat 2",
+   "facts": [],
+   "rule": "rest-taints-run"
+  },
+  {
+   "group": "collisions",
+   "q": "glucose 45 after d50",
+   "facts": [],
+   "rule": "rest-taints-run"
+  },
+  {
+   "group": "collisions",
+   "q": "bp 80/40 after 2l 110/60",
+   "facts": [],
+   "rule": "rest-taints-run"
+  },
+  {
+   "group": "collisions",
+   "q": "k 6.8 yesterday",
+   "facts": [],
+   "rule": "rest-taints-run"
+  },
+  {
+   "group": "collisions",
+   "q": "corrected sodium na 128 glucose 600 down to 300",
+   "facts": [],
+   "rule": "rest-taints-run"
+  },
+  {
+   "group": "collisions",
+   "q": "k 10 iv",
+   "facts": [],
+   "rule": "rest-taints-run"
+  },
+  {
+   "group": "collisions",
+   "q": "cr 1.0 up to 3.2",
+   "facts": [],
+   "rule": "rest-taints-run"
+  },
+  {
+   "group": "collisions",
+   "q": "k 6.8 was 5.0",
+   "facts": [],
+   "rule": "rest-taints-run"
+  },
+  {
+   "group": "collisions",
+   "q": "na 120 from 128",
+   "facts": [],
+   "rule": "rest-taints-run"
+  },
+  {
+   "group": "collisions",
+   "q": "hgb 7 before transfusion",
+   "facts": [],
+   "rule": "rest-words"
+  },
+  {
+   "group": "collisions",
+   "q": "inr 9 after vit k 10 mg",
+   "facts": [],
+   "rule": "rest-taints-run"
+  },
+  {
+   "group": "collisions",
+   "q": "glucose 45 then 120",
+   "facts": [],
+   "rule": "rest-taints-run"
+  },
+  {
+   "group": "collisions",
+   "q": "k 6.8 prior 5.1",
+   "facts": [],
+   "rule": "rest-taints-run"
+  },
+  {
+   "group": "collisions",
+   "q": "k 6.8 baseline 4.2",
+   "facts": [],
+   "rule": "rest-taints-run"
+  },
+  {
+   "group": "collisions",
+   "q": "k 6.8 goal 4.5",
+   "facts": [],
+   "rule": "rest-taints-run"
+  },
+  {
+   "group": "collisions",
+   "q": "lactate 4 last 2",
+   "facts": [],
+   "rule": "rest-taints-run"
+  },
+  {
+   "group": "collisions",
+   "q": "na 118 3% saline 100 ml",
+   "facts": [],
+   "rule": "rest-taints-run"
+  },
+  {
+   "group": "collisions",
+   "q": "k 6.8 2 g calcium",
+   "facts": [],
+   "rule": "rest-taints-run"
+  },
+  {
+   "group": "collisions",
+   "q": "hr 130 and 140 yesterday",
+   "facts": [],
+   "rule": "rest-taints-run"
+  },
+  {
+   "group": "collisions",
+   "q": "hgb 6.1 ago",
+   "facts": [],
+   "rule": "rest-taints-run"
+  },
+  {
+   "group": "collisions",
+   "q": "sat 82 now 94",
+   "facts": [],
+   "rule": "rest-taints-run"
+  },
+  {
+   "group": "collisions",
+   "q": "k 6.5 up from 5",
+   "facts": [],
+   "rule": "rest-taints-run"
+  },
+  {
+   "group": "collisions",
+   "q": "k 5.9 < 5.4",
+   "facts": [],
+   "rule": "rest-taints-run"
+  },
+  {
+   "group": "collisions",
+   "q": "k 5.9 \u2265 5.4",
+   "facts": [],
+   "rule": "rest-taints-run"
+  },
+  {
+   "group": "collisions",
+   "q": "sbp 90 po",
+   "facts": [],
+   "rule": "rest-taints-run"
+  },
+  {
+   "group": "collisions",
+   "q": "glucose 50 mg",
+   "facts": [],
+   "rule": "rest-taints-run"
+  },
+  {
+   "group": "collisions",
+   "q": "k 6.1 meq",
+   "facts": [],
+   "rule": "rest-taints-run"
+  },
+  {
+   "group": "collisions",
+   "q": "3 months cough",
+   "facts": [],
+   "rule": "duration-and-sex"
+  },
+  {
+   "group": "collisions",
+   "q": "6 mo s/p transplant",
+   "facts": [],
+   "rule": "duration-and-sex"
+  },
+  {
+   "group": "collisions",
+   "q": "2 years s/p cabg",
+   "facts": [],
+   "rule": "duration-and-sex"
+  },
+  {
+   "group": "collisions",
+   "q": "30 yr smoker",
+   "facts": [],
+   "rule": "duration-and-sex"
+  },
+  {
+   "group": "collisions",
+   "q": "40 years diabetic",
+   "facts": [],
+   "rule": "duration-and-sex"
+  },
+  {
+   "group": "collisions",
+   "q": "18 m old fever",
+   "facts": [],
+   "rule": "duration-and-sex"
+  },
+  {
+   "group": "collisions",
+   "q": "24 m old febrile seizure",
+   "facts": [],
+   "rule": "duration-and-sex"
+  },
+  {
+   "group": "collisions",
+   "q": "10 years dm foot ulcer",
+   "facts": [],
+   "rule": "duration-and-sex"
+  },
+  {
+   "group": "collisions",
+   "q": "28 f thoracostomy",
+   "facts": [],
+   "rule": "duration-and-sex"
+  },
+  {
+   "group": "collisions",
+   "q": "36 f ct",
+   "facts": [],
+   "rule": "duration-and-sex"
+  },
+  {
+   "group": "collisions",
+   "q": "cpr 45 m",
+   "facts": [],
+   "rule": "duration-and-sex"
+  },
+  {
+   "group": "collisions",
+   "q": "man o war sting",
+   "facts": [],
+   "rule": "duration-and-sex"
+  },
+  {
+   "group": "collisions",
+   "q": "female partner hiv",
+   "facts": [],
+   "rule": "duration-and-sex"
+  },
+  {
+   "group": "collisions",
+   "q": "28F thoracostomy tray",
+   "facts": [],
+   "rule": "duration-and-sex"
+  },
+  {
+   "group": "collisions",
+   "q": "36F chest tube",
+   "facts": [],
+   "rule": "duration-and-sex"
+  },
+  {
+   "group": "collisions",
+   "q": "28F foley",
+   "facts": [],
+   "rule": "duration-and-sex"
+  },
+  {
+   "group": "collisions",
+   "q": "40M ett",
+   "facts": [],
+   "rule": "duration-and-sex"
+  },
+  {
+   "group": "collisions",
+   "q": "22F ng tube",
+   "facts": [],
+   "rule": "duration-and-sex"
+  },
+  {
+   "group": "collisions",
+   "q": "68 y k 6.8",
+   "facts": [],
+   "rule": "duration-and-sex"
+  },
+  {
+   "group": "reads",
+   "q": "68 years male",
+   "facts": [
+    {
+     "key": "age",
+     "value": 68,
+     "unit": "y"
+    },
+    {
+     "key": "sex",
+     "value": "male",
+     "unit": ""
+    }
+   ],
+   "rule": "sex-words"
+  },
+  {
+   "group": "reads",
+   "q": "2 yr old",
+   "facts": [
+    {
+     "key": "age",
+     "value": 2,
+     "unit": "y"
+    }
+   ],
+   "rule": "strong-age-marker"
+  },
+  {
+   "group": "collisions",
+   "q": "5 months",
+   "facts": [],
+   "rule": "duration-and-sex"
+  },
+  {
+   "group": "collisions",
+   "q": "male",
+   "facts": [],
+   "rule": "duration-and-sex"
+  },
+  {
+   "group": "collisions",
+   "q": "female",
+   "facts": [],
+   "rule": "duration-and-sex"
+  },
+  {
+   "group": "collisions",
+   "q": "girl",
+   "facts": [],
+   "rule": "duration-and-sex"
+  },
+  {
+   "group": "collisions",
+   "q": "boy 10 kg fever",
+   "facts": [],
+   "rule": "duration-and-sex"
+  },
+  {
+   "group": "collisions",
+   "q": "68 f",
+   "facts": [],
+   "rule": "duration-and-sex"
+  },
+  {
+   "group": "collisions",
+   "q": "woman 60 kg",
+   "facts": [],
+   "rule": "duration-and-sex"
+  },
+  {
+   "group": "collisions",
+   "q": "3 mo cough 6 kg",
+   "facts": [],
+   "rule": "duration-and-sex"
+  },
+  {
+   "group": "collisions",
+   "q": "3 weeks cough",
+   "facts": [],
+   "rule": "duration-and-sex"
+  },
+  {
+   "group": "collisions",
+   "q": "12 days fever",
+   "facts": [],
+   "rule": "duration-and-sex"
+  },
+  {
+   "group": "collisions",
+   "q": "68 m cough",
+   "facts": [],
+   "rule": "duration-and-sex"
+  },
+  {
+   "group": "collisions",
+   "q": "70 yrs",
+   "facts": [],
+   "rule": "duration-and-sex"
+  },
+  {
+   "group": "collisions",
+   "q": "45 year diabetic",
+   "facts": [],
+   "rule": "duration-and-sex"
+  },
+  {
+   "group": "collisions",
+   "q": "-5 kg",
+   "facts": [],
+   "rule": "weight-position"
+  },
+  {
+   "group": "collisions",
+   "q": "+5 kg",
+   "facts": [],
+   "rule": "weight-position"
+  },
+  {
+   "group": "collisions",
+   "q": "5 kg weight loss",
+   "facts": [],
+   "rule": "weight-position"
+  },
+  {
+   "group": "collisions",
+   "q": "10 kg weight gain",
+   "facts": [],
+   "rule": "weight-position"
+  },
+  {
+   "group": "collisions",
+   "q": "3 kg over dry weight missed dialysis",
+   "facts": [],
+   "rule": "weight-position"
+  },
+  {
+   "group": "collisions",
+   "q": "10 kg loss",
+   "facts": [],
+   "rule": "weight-position"
+  },
+  {
+   "group": "collisions",
+   "q": "weight loss 5 kg",
+   "facts": [],
+   "rule": "weight-position"
+  },
+  {
+   "group": "collisions",
+   "q": "weight 80 lb",
+   "facts": [],
+   "rule": "weight-position"
+  },
+  {
+   "group": "collisions",
+   "q": "80 lb",
+   "facts": [],
+   "rule": "weight-position"
+  },
+  {
+   "group": "reads",
+   "q": "68yo male 80 kg k 6.8 hyperkalemia",
+   "facts": [
+    {
+     "key": "age",
+     "value": 68,
+     "unit": "y"
+    },
+    {
+     "key": "sex",
+     "value": "male",
+     "unit": ""
+    },
+    {
+     "key": "weight",
+     "value": 80,
+     "unit": "kg"
+    },
+    {
+     "key": "k",
+     "value": 6.8,
+     "unit": "mEq/L"
+    }
+   ],
+   "rule": "run-start"
+  },
+  {
+   "group": "reads",
+   "q": "68 yo m k 6.8",
+   "facts": [
+    {
+     "key": "age",
+     "value": 68,
+     "unit": "y"
+    },
+    {
+     "key": "sex",
+     "value": "male",
+     "unit": ""
+    },
+    {
+     "key": "k",
+     "value": 6.8,
+     "unit": "mEq/L"
+    }
+   ],
+   "rule": "run-start"
+  },
+  {
+   "group": "reads",
+   "q": "bp 180/110, hr 90",
+   "facts": [
+    {
+     "key": "sbp",
+     "value": 180,
+     "unit": "mmHg"
+    },
+    {
+     "key": "dbp",
+     "value": 110,
+     "unit": "mmHg"
+    },
+    {
+     "key": "hr",
+     "value": 90,
+     "unit": "/min"
+    }
+   ],
+   "rule": "run-start"
+  },
+  {
+   "group": "reads",
+   "q": "k 5.2",
+   "facts": [
+    {
+     "key": "k",
+     "value": 5.2,
+     "unit": "mEq/L"
+    }
+   ],
+   "rule": "run-start"
+  },
+  {
+   "group": "reads",
+   "q": "k 4.0",
+   "facts": [
+    {
+     "key": "k",
+     "value": 4,
+     "unit": "mEq/L"
+    }
+   ],
+   "rule": "run-start"
+  },
+  {
+   "group": "reads",
+   "q": "pt 68yo female k 5.1 na 131",
+   "facts": [
+    {
+     "key": "age",
+     "value": 68,
+     "unit": "y"
+    },
+    {
+     "key": "sex",
+     "value": "female",
+     "unit": ""
+    },
+    {
+     "key": "k",
+     "value": 5.1,
+     "unit": "mEq/L"
+    },
+    {
+     "key": "na",
+     "value": 131,
+     "unit": "mEq/L"
+    }
+   ],
+   "rule": "run-start"
+  },
+  {
+   "group": "reads",
+   "q": "68 year old male, k 6.8 and na 128",
+   "facts": [
+    {
+     "key": "age",
+     "value": 68,
+     "unit": "y"
+    },
+    {
+     "key": "sex",
+     "value": "male",
+     "unit": ""
+    },
+    {
+     "key": "k",
+     "value": 6.8,
+     "unit": "mEq/L"
+    },
+    {
+     "key": "na",
+     "value": 128,
+     "unit": "mEq/L"
+    }
+   ],
+   "rule": "run-start"
+  },
+  {
+   "group": "reads",
+   "q": "6 mo old weight 7 kg",
+   "facts": [
+    {
+     "key": "age",
+     "value": 6,
+     "unit": "mo"
+    },
+    {
+     "key": "weight",
+     "value": 7,
+     "unit": "kg"
+    }
+   ],
+   "rule": "run-start"
+  },
+  {
+   "group": "reads",
+   "q": "2 weeks old 3.4 kg",
+   "facts": [
+    {
+     "key": "age",
+     "value": 2,
+     "unit": "wk"
+    },
+    {
+     "key": "weight",
+     "value": 3.4,
+     "unit": "kg"
+    }
+   ],
+   "rule": "run-start"
+  },
+  {
+   "group": "reads",
+   "q": "68 m k 6.8",
+   "facts": [
+    {
+     "key": "age",
+     "value": 68,
+     "unit": "y"
+    },
+    {
+     "key": "sex",
+     "value": "male",
+     "unit": ""
+    },
+    {
+     "key": "k",
+     "value": 6.8,
+     "unit": "mEq/L"
+    }
+   ],
+   "rule": "run-start"
+  },
+  {
+   "group": "reads",
+   "q": "68M k 6.8",
+   "facts": [
+    {
+     "key": "age",
+     "value": 68,
+     "unit": "y"
+    },
+    {
+     "key": "sex",
+     "value": "male",
+     "unit": ""
+    },
+    {
+     "key": "k",
+     "value": 6.8,
+     "unit": "mEq/L"
+    }
+   ],
+   "rule": "run-start"
+  },
+  {
+   "group": "reads",
+   "q": "shock index hr 120 sbp 90",
+   "facts": [
+    {
+     "key": "hr",
+     "value": 120,
+     "unit": "/min"
+    },
+    {
+     "key": "sbp",
+     "value": 90,
+     "unit": "mmHg"
+    }
+   ],
+   "rule": "known-name",
+   "known": [
+    "shock index",
+    "corrected sodium",
+    "hyperkalemia",
+    "dka"
+   ]
+  },
+  {
+   "group": "reads",
+   "q": "corrected sodium na 128 glucose 600",
+   "facts": [
+    {
+     "key": "na",
+     "value": 128,
+     "unit": "mEq/L"
+    },
+    {
+     "key": "glucose",
+     "value": 600,
+     "unit": "mg/dL"
+    }
+   ],
+   "rule": "known-name",
+   "known": [
+    "shock index",
+    "corrected sodium",
+    "hyperkalemia",
+    "dka"
+   ]
+  },
+  {
+   "group": "reads",
+   "q": "hyperkalemia k 6.8 what do i give",
+   "facts": [
+    {
+     "key": "k",
+     "value": 6.8,
+     "unit": "mEq/L"
+    }
+   ],
+   "rule": "known-name",
+   "known": [
+    "shock index",
+    "corrected sodium",
+    "hyperkalemia",
+    "dka"
+   ]
+  },
+  {
+   "group": "reads",
+   "q": "dka ph 7.1",
+   "facts": [
+    {
+     "key": "ph",
+     "value": 7.1,
+     "unit": ""
+    }
+   ],
+   "rule": "known-name",
+   "known": [
+    "shock index",
+    "corrected sodium",
+    "hyperkalemia",
+    "dka"
+   ]
+  },
+  {
+   "group": "reads",
+   "q": "gcs 3 bp 70/40 hr 130 sat 82",
+   "facts": [
+    {
+     "key": "sbp",
+     "value": 70,
+     "unit": "mmHg"
+    },
+    {
+     "key": "dbp",
+     "value": 40,
+     "unit": "mmHg"
+    },
+    {
+     "key": "hr",
+     "value": 130,
+     "unit": "/min"
+    },
+    {
+     "key": "spo2",
+     "value": 82,
+     "unit": "%"
+    }
+   ],
+   "rule": "run-start"
+  },
+  {
+   "group": "reads",
+   "q": "k 6.8 what do i give now",
+   "facts": [
+    {
+     "key": "k",
+     "value": 6.8,
+     "unit": "mEq/L"
+    }
+   ],
+   "rule": "run-start"
+  },
+  {
+   "group": "reads",
+   "q": "68 y f",
+   "facts": [
+    {
+     "key": "age",
+     "value": 68,
+     "unit": "y"
+    },
+    {
+     "key": "sex",
+     "value": "female",
+     "unit": ""
+    }
+   ],
+   "rule": "sex-words"
+  },
+  {
+   "group": "reads",
+   "q": "68 woman k 6.8",
+   "facts": [
+    {
+     "key": "age",
+     "value": 68,
+     "unit": "y"
+    },
+    {
+     "key": "sex",
+     "value": "female",
+     "unit": ""
+    },
+    {
+     "key": "k",
+     "value": 6.8,
+     "unit": "mEq/L"
+    }
+   ],
+   "rule": "sex-words"
+  },
+  {
+   "group": "collisions",
+   "q": "68 yrs",
+   "facts": [],
+   "rule": "duration-and-sex"
+  },
+  {
+   "group": "collisions",
+   "q": "17 male",
+   "facts": [],
+   "rule": "duration-and-sex"
+  },
+  {
+   "group": "collisions",
+   "q": "45 f",
+   "facts": [],
+   "rule": "duration-and-sex"
+  },
+  {
+   "group": "collisions",
+   "q": "68 yrs cough",
+   "facts": [],
+   "rule": "duration-and-sex"
+  },
+  {
+   "group": "collisions",
+   "q": "hr 12o",
+   "facts": [],
+   "rule": "malformed-number"
+  },
+  {
+   "group": "collisions",
+   "q": "glucose 60o",
+   "facts": [],
+   "rule": "malformed-number"
+  },
+  {
+   "group": "collisions",
+   "q": "inr 1o",
+   "facts": [],
+   "rule": "malformed-number"
+  },
+  {
+   "group": "collisions",
+   "q": "cr 1o",
+   "facts": [],
+   "rule": "malformed-number"
+  },
+  {
+   "group": "collisions",
+   "q": "lactate 1o",
+   "facts": [],
+   "rule": "malformed-number"
+  },
+  {
+   "group": "collisions",
+   "q": "k 5.o",
+   "facts": [],
+   "rule": "malformed-number"
+  },
+  {
+   "group": "collisions",
+   "q": "ph 7.o",
+   "facts": [],
+   "rule": "malformed-number"
+  },
+  {
+   "group": "collisions",
+   "q": "glucose 45o",
+   "facts": [],
+   "rule": "malformed-number"
+  },
+  {
+   "group": "collisions",
+   "q": "na 13o",
+   "facts": [],
+   "rule": "malformed-number"
+  },
+  {
+   "group": "collisions",
+   "q": "sbp 9o",
+   "facts": [],
+   "rule": "malformed-number"
+  },
+  {
+   "group": "collisions",
+   "q": "bp 12o/80",
+   "facts": [],
+   "rule": "malformed-number"
+  },
+  {
+   "group": "collisions",
+   "q": "hr 1l0",
+   "facts": [],
+   "rule": "malformed-number"
+  },
+  {
+   "group": "collisions",
+   "q": "68yo na 130 glucose 60o",
+   "facts": [],
+   "rule": "malformed-number"
+  },
+  {
+   "group": "collisions",
+   "q": "k 6.8 hr 12o",
+   "facts": [],
+   "rule": "malformed-number"
+  },
+  {
+   "group": "collisions",
+   "q": "k 5.0 or less digoxin toxicity risk stratification",
+   "facts": [],
+   "rule": "worded-comparator"
+  },
+  {
+   "group": "collisions",
+   "q": "k 5.5 or higher",
+   "facts": [],
+   "rule": "worded-comparator"
+  },
+  {
+   "group": "collisions",
+   "q": "k 6.5 or more",
+   "facts": [],
+   "rule": "worded-comparator"
+  },
+  {
+   "group": "collisions",
+   "q": "k 6.5+",
+   "facts": [],
+   "rule": "worded-comparator"
+  },
+  {
+   "group": "collisions",
+   "q": "sbp 90 or less",
+   "facts": [],
+   "rule": "worded-comparator"
+  },
+  {
+   "group": "collisions",
+   "q": "temp 38 or higher",
+   "facts": [],
+   "rule": "worded-comparator"
+  },
+  {
+   "group": "collisions",
+   "q": "65yo or older",
+   "facts": [],
+   "rule": "worded-comparator"
+  },
+  {
+   "group": "collisions",
+   "q": "k 3.5 normal",
+   "facts": [],
+   "rule": "worded-comparator"
+  },
+  {
+   "group": "collisions",
+   "q": "k 5.5 cutoff",
+   "facts": [],
+   "rule": "worded-comparator"
+  },
+  {
+   "group": "collisions",
+   "q": "na 135 vs 140",
+   "facts": [],
+   "rule": "worded-comparator"
+  },
+  {
+   "group": "collisions",
+   "q": "hgb 7 or lower",
+   "facts": [],
+   "rule": "worded-comparator"
+  },
+  {
+   "group": "collisions",
+   "q": "hr 100 above",
+   "facts": [],
+   "rule": "worded-comparator"
+  },
+  {
+   "group": "collisions",
+   "q": "80 kg or less",
+   "facts": [],
+   "rule": "worded-comparator"
+  },
+  {
+   "group": "collisions",
+   "q": "k 6.8 under",
+   "facts": [],
+   "rule": "worded-comparator"
+  },
+  {
+   "group": "collisions",
+   "q": "65 yo+",
+   "facts": [],
+   "rule": "worded-comparator"
+  },
+  {
+   "group": "collisions",
+   "q": "k 6.8 versus 5.2",
+   "facts": [],
+   "rule": "worded-comparator"
+  },
+  {
+   "group": "collisions",
+   "q": "wt 180",
+   "facts": [],
+   "rule": "weight-needs-kg"
+  },
+  {
+   "group": "collisions",
+   "q": "weight 176",
+   "facts": [],
+   "rule": "weight-needs-kg"
+  },
+  {
+   "group": "collisions",
+   "q": "weighs 80",
+   "facts": [],
+   "rule": "weight-needs-kg"
+  },
+  {
+   "group": "collisions",
+   "q": "wt 80 lb",
+   "facts": [],
+   "rule": "weight-needs-kg"
+  },
+  {
+   "group": "collisions",
+   "q": "weight 80 lbs",
+   "facts": [],
+   "rule": "weight-needs-kg"
+  },
+  {
+   "group": "collisions",
+   "q": "k 6.8 before",
+   "facts": [],
+   "rule": "rest-words"
+  },
+  {
+   "group": "collisions",
+   "q": "k 6.8 this morning",
+   "facts": [],
+   "rule": "rest-words"
+  },
+  {
+   "group": "collisions",
+   "q": "k 6.8 hemolyzed",
+   "facts": [],
+   "rule": "rest-words"
+  },
+  {
+   "group": "collisions",
+   "q": "k 6.8 earlier",
+   "facts": [],
+   "rule": "rest-words"
+  },
+  {
+   "group": "collisions",
+   "q": "k 6.8 old",
+   "facts": [],
+   "rule": "rest-words"
+  },
+  {
+   "group": "collisions",
+   "q": "k 6.8 earlier today",
+   "facts": [],
+   "rule": "rest-words"
+  },
+  {
+   "group": "collisions",
+   "q": "sbp 90 hr 12o shock index",
+   "facts": [],
+   "rule": "malformed-number"
+  },
+  {
+   "group": "collisions",
+   "q": "na 130 glucose 60o dka",
+   "facts": [],
+   "rule": "malformed-number"
+  },
+  {
+   "group": "collisions",
+   "known": [
+    "shock index",
+    "corrected sodium",
+    "dka"
+   ],
+   "q": "shock index hr 12o sbp 90",
+   "facts": [],
+   "rule": "malformed-number"
+  },
+  {
+   "group": "collisions",
+   "known": [
+    "shock index",
+    "corrected sodium",
+    "dka"
+   ],
+   "q": "corrected sodium na 130 glucose 60o",
+   "facts": [],
+   "rule": "malformed-number"
+  },
+  {
+   "group": "reads",
+   "q": "wt 80 kg",
+   "facts": [
+    {
+     "key": "weight",
+     "value": 80,
+     "unit": "kg"
+    }
+   ],
+   "rule": "weight-needs-kg"
+  },
+  {
+   "group": "reads",
+   "q": "80 kg",
+   "facts": [
+    {
+     "key": "weight",
+     "value": 80,
+     "unit": "kg"
+    }
+   ],
+   "rule": "weight-needs-kg"
+  },
+  {
+   "group": "reads",
+   "q": "80kg",
+   "facts": [
+    {
+     "key": "weight",
+     "value": 80,
+     "unit": "kg"
+    }
+   ],
+   "rule": "weight-needs-kg"
+  },
+  {
+   "group": "reads",
+   "q": "k 6.8 what do i give",
+   "facts": [
+    {
+     "key": "k",
+     "value": 6.8,
+     "unit": "mEq/L"
+    }
+   ],
+   "rule": "weight-needs-kg"
+  },
+  {
+   "group": "reads",
+   "q": "68yo k 6.8 what to give",
+   "facts": [
+    {
+     "key": "age",
+     "value": 68,
+     "unit": "y"
+    },
+    {
+     "key": "k",
+     "value": 6.8,
+     "unit": "mEq/L"
+    }
+   ],
+   "rule": "weight-needs-kg"
+  }
+ ]
+}

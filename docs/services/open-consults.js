@@ -100,6 +100,7 @@ function cleanSlot(raw) {
         session: o['session'],
         startNodeId: str(o['startNodeId']),
         ...(o['legacy'] === true ? { legacy: true } : {}),
+        ...(o['facts'] && typeof o['facts'] === 'object' && !Array.isArray(o['facts']) ? { facts: o['facts'] } : {}),
         title: str(o['title']),
         waitingOn: str(o['waitingOn']),
         lastQuestion: strOrNull(o['lastQuestion']),
@@ -320,4 +321,32 @@ export function clearLegacy(id, now) {
         delete slot.legacy;
         write(state);
     }
+}
+// ---------------------------------------------------------------------------
+// Typed facts (services/fact-adoption.ts). The facts field rides on the slot, so close and expiry clear it.
+// ---------------------------------------------------------------------------
+/** Every slot id in storage, empty ones included, with its raw facts. Read-only: nothing is pruned (listOpen would drop empty slots). */
+export function readSlotFacts(now) {
+    return read(now).slots.map(s => (s.facts ? { id: s.id, facts: s.facts } : { id: s.id }));
+}
+/** Writes the facts field of the listed slots (absent or empty = remove it) and nothing else; a slot that is gone is skipped. */
+export function saveSlotFacts(slots, now) {
+    const state = read(now);
+    let dirty = false;
+    for (const given of slots) {
+        const slot = state.slots.find(s => s.id === given.id);
+        if (!slot)
+            continue;
+        const has = !!given.facts && Object.keys(given.facts).length > 0;
+        if (has) {
+            slot.facts = given.facts;
+            dirty = true;
+        }
+        else if (slot.facts) {
+            delete slot.facts;
+            dirty = true;
+        }
+    }
+    if (dirty)
+        write(state);
 }

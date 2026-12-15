@@ -25,6 +25,8 @@ import { listOpen, closeSlot, isStale, formatAge, colourName, colourHex, OPEN_FR
 import { getRecent, recordRecent, saveRecent, clearRecent, routeFor as recentRoute, entryKey } from '../services/recent-answers.js';
 import { nodeBelongsToTree } from '../services/node-resolver.js';
 import { mountHomeBrowse } from './home-browse.js';
+import { formatChips } from '../services/typed-facts.js';
+import { homeSend, visibleFacts, dismissChip, whenNamesReady } from '../services/fact-adoption.js';
 /** Tool categories route to special pages instead of category view */
 const TOOL_ROUTES = {
     'pharmacy': { route: '/drugs', getCount: () => getAllDrugs().length, unit: 'drug' },
@@ -489,6 +491,12 @@ export function renderDashboard(container) {
     searchInput.enterKeyHint = 'search';
     searchField.appendChild(searchIcon);
     searchField.appendChild(searchInput);
+    // One removable chip per number the shared reader read from the field (services/typed-facts.ts). Read-only on the field and the results.
+    const searchFacts = document.createElement('div');
+    searchFacts.className = 'dashboard-hero-search__facts';
+    searchFacts.setAttribute('role', 'group');
+    searchFacts.setAttribute('aria-label', 'Numbers read from your question');
+    searchFacts.hidden = true;
     const searchStatus = document.createElement('p');
     searchStatus.className = 'dashboard-hero-search__status';
     searchStatus.setAttribute('role', 'status');
@@ -499,6 +507,7 @@ export function renderDashboard(container) {
     resultsList.hidden = true;
     heroSearch.appendChild(searchPrompt);
     heroSearch.appendChild(searchField);
+    heroSearch.appendChild(searchFacts);
     heroSearch.appendChild(searchStatus);
     heroSearch.appendChild(resultsList);
     dashboard.appendChild(heroSearch);
@@ -544,7 +553,42 @@ export function renderDashboard(container) {
             t = chooser.byTap ? CHOOSER_LEAD_TAP : CHOOSER_LEAD; // announced by the status live region
         if (searchStatus.textContent !== t)
             searchStatus.textContent = t;
+        refreshFacts(); // every place that clears or changes the field in code ends here
     }
+    /** Redraw the chip row from the field text; hidden when nothing is read. */
+    function refreshFacts() {
+        const facts = visibleFacts(searchInput.value);
+        const chips = formatChips(facts);
+        const sig = chips.map((c) => c.label).join('|');
+        if (searchFacts.dataset.sig === sig)
+            return;
+        searchFacts.dataset.sig = sig;
+        searchFacts.replaceChildren();
+        searchFacts.hidden = chips.length === 0;
+        for (const c of chips) {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'dashboard-hero-search__fact';
+            b.setAttribute('aria-label', 'Remove ' + c.label);
+            const label = document.createElement('span');
+            label.className = 'dashboard-hero-search__fact-label';
+            label.textContent = c.label;
+            const x = document.createElement('span');
+            x.className = 'dashboard-hero-search__fact-x';
+            x.setAttribute('aria-hidden', 'true');
+            b.append(label, x);
+            b.addEventListener('click', (ev) => {
+                ev.stopPropagation(); // the chip is redrawn here; a detached target would read as a tap outside and close the results
+                dismissChip(c.keys, facts);
+                searchFacts.dataset.sig = '';
+                refreshFacts();
+                searchFacts.querySelector('.dashboard-hero-search__fact')?.focus({ preventScroll: true });
+            });
+            searchFacts.appendChild(b);
+        }
+    }
+    void whenNamesReady().then(() => { if (heroSearch.isConnected)
+        refreshFacts(); });
     function stopHold() {
         if (stopHoldWatch)
             stopHoldWatch();
@@ -755,6 +799,7 @@ export function renderDashboard(container) {
         if (rank > 0)
             sinkTrack('search_select', { screen_id: 'home', props: { surface: 'hero', rank_bucket: rankBucket(rank) } });
         noteSearchLanding(searchInput.value, lastResults, r, Date.now()); // memory only, for the "You asked" strip; see services/search-asked.ts
+        homeSend(searchInput.value, r, Date.now()); // the one moment typed numbers become pending, before the field is cleared; a drug or calculator row clears them
         searchInput.value = '';
         resultsList.hidden = true;
         resultsList.innerHTML = '';
@@ -884,6 +929,7 @@ export function renderDashboard(container) {
     // Debounce keystrokes (~120 ms); Enter and clear/Escape act immediately.
     let debounceTimer;
     searchInput.addEventListener('input', () => {
+        refreshFacts(); // typing only reads: nothing is stored until a result is opened
         holdExpired = false;
         closeChooser(); // editing the text dismisses it
         dropHold(); // the text changed: an earlier Enter no longer applies
