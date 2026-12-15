@@ -76,7 +76,7 @@ export const HIGH_PRESSURE_INJECTION_NODES: DecisionNode[] = [
     "id": "high-pressure-injection-start",
     "module": 1,
     "title": "Paint, oil or grease injection",
-    "body": "**Call hand surgery now for wide operative exploration and debridement.** NPO. Transfer immediately if unavailable.\n\n**Avoid** digital blocks, ice, solvent, observation alone and irrigation followed by discharge.\n\n**Start IV antibiotics**, check tetanus, splint loosely and elevate if perfused. Heart level if ischemia or compartment syndrome suspected. X-ray for spread without delaying transfer. [1–5]",
+    "body": "**Call hand surgery now** for wide operative exploration and debridement. NPO. Transfer now if unavailable.\n**Avoid** digital blocks, ice, solvent, observation alone and irrigation with discharge.\n**IV antibiotics**, tetanus check, loose splint. Elevate if perfused. Heart level for ischemia or suspected compartment syndrome.\n**X-ray** for spread. Never delay transfer.",
     "citation": [
       1,
       2,

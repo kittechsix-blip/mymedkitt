@@ -12714,3 +12714,12 @@ body:has(> .contextual-toolbar) footer.legal-footer {
 .calculator-result-risk .rx-terms { margin: 10px 0 0; font-size: 12px; line-height: 1.4; color: #4A545C; overflow-wrap: anywhere; }
 .calculator-result-risk .rx-foot { margin: 16px 0 0; font-size: 13px; line-height: 1.4; color: #141414; overflow-wrap: anywhere; }
 .calculator-result-risk .rx-foot > strong:first-child { display: inline; margin: 0; text-transform: none; letter-spacing: 0; font: 700 13px/1.4 var(--font-sans); }
+
+/* Keep the hand injection emergency actions together above the mobile toolbar. */
+@media (max-width: 540px) {
+  .decision-card--active[data-node-id="high-pressure-injection-start"] > .decision-card__body.card-answer {
+    font-size: 1rem;
+    line-height: 1.3;
+    padding: 10px 12px;
+  }
+}
