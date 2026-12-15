@@ -77,7 +77,7 @@ export function beginVisit(treeId: string, nodes: AnyNode[]): Rec {
     const rec = all[treeId];
     if (!isObj(rec)) { all[treeId] = { ...cur }; writeAll(all); return cur; }
     for (const id of Object.keys(rec)) if (!(id in cur)) delete rec[id];
-    writeAll(all);
+    if (!writeAll(all)) { delete all[treeId]; writeAll(all); } // storage full: drop this consult's record rather than keep a line that cannot clear
   } catch { /* no record kept */ }
   return cur;
 }
