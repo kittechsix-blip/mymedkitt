@@ -6,7 +6,7 @@ import { kindPlate } from './search-kind.js';
 import { router } from '../services/router.js';
 import { isSharedMode, getSharedTreeIds, grantFullAccess } from '../services/shared-mode.js';
 import { getAllDrugs } from '../services/drug-service.js';
-import { getAllCalculators } from './calculator.js';
+import { getAllCalculators, calculatorDefinition } from './calculator.js';
 import { buildSearchIndex, getNodeCards, getSearchState, onSearchStateChange, retrySearchIndexes, search } from '../services/search-service.js';
 import { clearSearchAsked, noteSearchLanding } from '../services/search-asked.js';
 import { createPendingEnter, decideEnter } from '../services/search-ready.js';
@@ -27,6 +27,7 @@ import { getRecent, recordRecent, saveRecent, clearRecent, routeFor as recentRou
 import { nodeBelongsToTree } from '../services/node-resolver.js';
 import { mountHomeBrowse } from './home-browse.js';
 import { formatChips } from '../services/typed-facts.js';
+import { calcPlate } from '../services/calc-in-row.js';
 import { homeSend, visibleFacts, dismissChip, whenNamesReady, routeChanged } from '../services/fact-adoption.js';
 /** Tool categories route to special pages instead of category view */
 const TOOL_ROUTES = {
@@ -558,6 +559,54 @@ export function renderDashboard(container) {
             searchStatus.textContent = t;
         refreshFacts(); // every place that clears or changes the field in code ends here
     }
+    /** The flat read-only plate a calculator row carries: its inputs as chips, and its own answer when all are typed. */
+    function calcPlateEl(p) {
+        const mk = (cls, text) => {
+            const e = document.createElement('span');
+            e.className = cls;
+            if (text != null)
+                e.textContent = text;
+            return e;
+        };
+        const root = mk('calc-in-row');
+        root.dataset.state = p.state;
+        const strip = mk('calc-in-row__chips');
+        for (const c of p.chips) {
+            const chip = mk('calc-in-row__chip' + (c.value == null ? ' calc-in-row__chip--empty' : ''));
+            chip.append(mk('calc-in-row__chip-name', c.label));
+            if (c.value != null)
+                chip.append(mk('calc-in-row__chip-val', c.value));
+            else {
+                if (c.unit)
+                    chip.append(mk('calc-in-row__chip-unit', c.unit));
+                chip.setAttribute('aria-label', c.label + ', not supplied');
+            }
+            strip.append(chip);
+        }
+        root.append(strip);
+        if (p.answer) {
+            const ans = mk('calc-in-row__ans');
+            ans.append(mk('calc-in-row__num', p.answer.value));
+            if (p.answer.label)
+                ans.append(mk('calc-in-row__lab', p.answer.label));
+            root.append(ans);
+        }
+        return root;
+    }
+    /** Add, refresh or drop the plate on every calculator row from the facts the field shows as chips. */
+    function syncCalcPlates() {
+        const rows = resultsList.querySelectorAll('li[data-calc-id]');
+        if (!rows.length)
+            return;
+        const facts = visibleFacts(searchInput.value);
+        for (const li of rows) {
+            li.querySelector('.calc-in-row')?.remove();
+            const id = li.dataset.calcId;
+            const plate = calcPlate(id, calculatorDefinition(id), facts);
+            if (plate)
+                (li.querySelector('.dashboard-hero-search__label-wrap') ?? li).append(calcPlateEl(plate));
+        }
+    }
     /** Redraw the chip row from the field text; hidden when nothing is read. */
     function refreshFacts() {
         const facts = visibleFacts(searchInput.value);
@@ -566,6 +615,7 @@ export function renderDashboard(container) {
         if (searchFacts.dataset.sig === sig)
             return;
         searchFacts.dataset.sig = sig;
+        syncCalcPlates(); // a removed chip, or the known names arriving, changes what the calculator rows may show
         searchFacts.replaceChildren();
         searchFacts.hidden = chips.length === 0;
         for (const c of chips) {
@@ -872,6 +922,9 @@ export function renderDashboard(container) {
                 preview.textContent = r.preview;
                 labelWrap.appendChild(preview);
             }
+            const calcId = r.type === 'calculator' ? /^\/calculator\/([^/?#]+)/.exec(r.route)?.[1] : undefined;
+            if (calcId)
+                li.dataset.calcId = calcId;
             li.appendChild(badge);
             li.appendChild(labelWrap);
             // The first row is the one Enter opens: a drawn Return key says so
@@ -928,6 +981,7 @@ export function renderDashboard(container) {
             resultsList.appendChild(li);
         }
         resultsList.hidden = false;
+        syncCalcPlates();
     }
     // Debounce keystrokes (~120 ms); Enter and clear/Escape act immediately.
     let debounceTimer;

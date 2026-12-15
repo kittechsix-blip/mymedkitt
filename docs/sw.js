@@ -900,6 +900,7 @@ const CORE_ASSETS = [
   './script.js',
   './services/app-update.js',
   './services/cache-db.js',
+  './services/calc-in-row.js',
   './services/category-service.js',
   './services/changed-steps.js',
   './services/consult-facts.js',
