@@ -124,7 +124,7 @@ export const ACUTE_AGITATION_NODES: DecisionNode[] = [
       { label: 'Stimulants (cocaine, meth, PCP)', description: 'Sympathomimetic, high-threat', next: 'agit-stimulant', urgency: 'urgent' },
       { label: 'Alcohol / Benzo withdrawal', description: 'Tremor, diaphoresis, tachycardia', next: 'agit-withdrawal' },
       { label: 'Unknown intoxication', description: 'Unclear substance', next: 'agit-unknown-intox' },
-      { label: 'Hallucinogens (LSD, shrooms)', description: 'Perceptual disturbances, not usually violent', next: 'agit-hallucinogen' },
+      { label: 'Hallucinogens (LSD, psilocybin)', description: 'Perceptual disturbances, not usually violent', next: 'agit-hallucinogen' },
     ],
     summary: 'Substance type guides treatment approach.',
   },
