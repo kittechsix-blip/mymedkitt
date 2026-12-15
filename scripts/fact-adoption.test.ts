@@ -223,3 +223,18 @@ test('end to end on the real store: send, open, adopt into the new empty slot; p
   const again = await a.consultOpened({ slotId: slot.id, treeId: HK, idsBefore: rawSlotIds() }, T0 + 1);
   assert.equal(again.k!.value, 6.8);
 });
+
+test('unanswered slots left by a killed app never push two open patients onto one colour', () => {
+  let t = T0;
+  const live = (): number => { const s = oc.createSlot(HK, ++t)!; oc.saveSlot(s.id, sess(HK, 'n0'), disp, t); oc.saveSlot(s.id, sess(HK, 'n2', ['n0'], { n0: 'Yes' }), disp, t); return oc.getSlot(s.id, t)!.colour; };
+  const colours = [live(), live()];
+  for (let i = 0; i < 4; i++) { const s = oc.createSlot(HK, ++t)!; oc.saveSlot(s.id, sess(HK, 'n0'), disp, t); factStore.setFacts(s.id, readFacts('68yo male k 6.8').facts, t); }
+  oc.listOpen(++t);
+  assert.equal(rawDoc().slots.length, 6, 'the four unanswered ones are kept');
+  assert.equal(oc.listOpen(t).length, 2, 'but not listed');
+  for (let i = 0; i < 4; i++) colours.push(live());
+  assert.equal(new Set(colours).size, 6, 'six open patients, six colours: ' + colours.join());
+  assert.equal(oc.createSlot(HK, ++t), null, 'the limit counts answered consults only');
+  assert.equal(oc.listOpen(T0 + 25 * 3600e3).length, 0);
+  assert.equal(rawDoc().slots.length, 0, 'all of them are gone at 24 h');
+});

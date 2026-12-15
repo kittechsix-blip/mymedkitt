@@ -173,11 +173,14 @@ function positionSigOf(s) {
 export function positionSig(s) {
     return positionSigOf(s);
 }
+/** A colour no slot uses; failing that, one no answered consult uses (unanswered ones left by a killed app may hold the rest). */
 function firstUnusedColour(state) {
-    const used = new Set(state.slots.map(s => s.colour));
-    for (let i = 0; i < SLOT_COLOURS.length; i++)
-        if (!used.has(i))
-            return i;
+    for (const slots of [state.slots, state.slots.filter(s => !isEmptySlot(s))]) {
+        const used = new Set(slots.map(s => s.colour));
+        for (let i = 0; i < SLOT_COLOURS.length; i++)
+            if (!used.has(i))
+                return i;
+    }
     return state.slots.length % SLOT_COLOURS.length;
 }
 export function newSlotId(now) {
