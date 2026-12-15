@@ -32049,7 +32049,7 @@ export const INFO_PAGES: Record<string, InfoPage> = {
   ...LYME_DISEASE_INFO_PAGES,
   ...HEARING_LOSS_INFO_PAGES,
   'maoi-tyramine-stop': {
-    id: 'maoi-tyramine-stop', title: 'MAOI crisis • Safety checks', subtitle: 'Adult • Dietary tyramine',
+    id: 'maoi-tyramine-stop', title: 'Tyramine reaction • Safety checks', subtitle: 'Adult • Dietary tyramine',
     citations: maoiReferences,
     sections: [
       { heading: 'Do not dismiss a thunderclap headache', body: 'Evaluate urgently for hemorrhage and other acute organ injury. A normal neurologic exam alone does not exclude SAH. [2, 3]' },
