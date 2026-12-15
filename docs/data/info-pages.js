@@ -4,6 +4,7 @@ import { BELL_PALSY_INFO_PAGES } from './new-content/bell-palsy-info.js';
 import { DRESS_SYNDROME_INFO_PAGES } from './new-content/dress-syndrome-info.js';
 import { LYME_DISEASE_INFO_PAGES } from './new-content/lyme-disease-info.js';
 import { HEARING_LOSS_INFO_PAGES } from './new-content/sudden-hearing-loss-info.js';
+import { MAOI_TYRAMINE_CITATIONS as maoiReferences } from './trees/maoi-tyramine.js';
 import { HPI_INFO_PAGES } from './new-content/high-pressure-injection-info.js';
 import { ALPHA_GAL_INFO_PAGES } from './new-content/alpha-gal-syndrome-info.js';
 import { POLYDIPSIA_INFO_PAGES } from './new-content/psychogenic-polydipsia-info.js';
@@ -30765,6 +30766,16 @@ export const INFO_PAGES = {
     ...DRESS_SYNDROME_INFO_PAGES,
     ...LYME_DISEASE_INFO_PAGES,
     ...HEARING_LOSS_INFO_PAGES,
+    'maoi-tyramine-stop': {
+        id: 'maoi-tyramine-stop', title: 'MAOI crisis • Safety checks', subtitle: 'Adult • Dietary tyramine',
+        citations: maoiReferences,
+        sections: [
+            { heading: 'Do not dismiss a thunderclap headache', body: 'Evaluate urgently for hemorrhage and other acute organ injury. A normal neurologic exam alone does not exclude SAH. [2, 3]' },
+            { heading: 'Avoid isolated beta blockade', body: 'Metoprolol can worsen vasoconstriction. Avoid immediate-release nifedipine and rapid normalization as the surge may resolve abruptly. [4, 7]' },
+            { heading: 'Check coronary history before phentolamine', body: 'Do not give with prior or current MI, coronary insufficiency, angina, other evidence of CAD or relevant hypersensitivity. Monitor for hypotension and ischemia. No automatic repeat. [1, 5]' },
+            { heading: 'Exclude overdose before dietary observation', body: 'Hospitalize suspected phenelzine overdose immediately. Severe effects can peak at 24 to 48 hours. Contact US Poison Control at 1-800-222-1222. [1, 10, 11]' },
+        ],
+    },
     ...HPI_INFO_PAGES,
     ...ALPHA_GAL_INFO_PAGES,
     ...POLYDIPSIA_INFO_PAGES,

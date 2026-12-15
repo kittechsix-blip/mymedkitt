@@ -1,3 +1,4 @@
+import { INFO_PAGES } from '../docs/data/info-pages.js';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import { MAOI_TYRAMINE_NODES as nodes, MAOI_TYRAMINE_CITATIONS as refs, MAOI_TYRAMINE_CRITICAL_ACTIONS as actions } from '../docs/data/trees/maoi-tyramine.js';
@@ -29,6 +30,7 @@ test('MAOI • Toxicology and all clinical paths are reachable with citations',(
   assert.deepEqual(TOOLBAR_CONFIGS[id].map(t=>t.target),Object.values(MAOI_TOOLS).map(t=>t.id));
 });
 test('MAOI • persistent crisis, timed observation and overdose stay distinct',()=>{
+  assert.equal(INFO_PAGES[id+'-stop'].sections.length,4);
   assert.equal(node('case').options.length,5);
   assert.equal(node('bp').options.length,3);
   assert.match(node('answer-2').body,/Correct/);
