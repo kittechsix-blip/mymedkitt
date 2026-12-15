@@ -3059,6 +3059,15 @@ export const DEFAULT_CATEGORIES: Category[] = [
         entryNodeId: 'bur-start',
       },
       {
+        id: 'high-pressure-injection',
+        title: 'High-Pressure Injection Injury of the Hand',
+        subtitle: 'Paint gun · Grease gun · Hydraulic fluid · Emergency hand surgery',
+        categoryId: 'orthopedics',
+        version: '1.0',
+        nodeCount: 15,
+        entryNodeId: 'high-pressure-injection-start',
+      },
+      {
         id: 'compartment-syndrome',
         title: 'Compartment Syndrome',
         subtitle: 'Recognize → Release → Measure (Delta-P) → Fasciotomy → Sites → Differential',

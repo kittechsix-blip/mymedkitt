@@ -1275,6 +1275,10 @@ async function loadHardcodedFallback(treeId: string): Promise<TreeConfig | null>
       const m = await import('../data/trees/sudden-hearing-loss.js');
       return { nodes: m.HEARING_LOSS_NODES, entryNodeId: 'sudden-hearing-loss-start', categoryId: 'ent', moduleLabels: m.HEARING_LOSS_MODULE_LABELS, citations: m.HEARING_LOSS_CITATIONS, criticalActions: m.HEARING_LOSS_CRITICAL_ACTIONS };
     },
+    'high-pressure-injection': async () => {
+      const m = await import('../data/trees/high-pressure-injection.js');
+      return { nodes: m.HIGH_PRESSURE_INJECTION_NODES, entryNodeId: 'high-pressure-injection-start', categoryId: 'orthopedics', moduleLabels: m.HIGH_PRESSURE_INJECTION_MODULE_LABELS, citations: m.HIGH_PRESSURE_INJECTION_CITATIONS, criticalActions: m.HIGH_PRESSURE_INJECTION_CRITICAL_ACTIONS };
+    },
     'alpha-gal-syndrome': async () => {
       const m = await import('../data/trees/alpha-gal-syndrome.js');
       return { nodes: m.ALPHA_GAL_SYNDROME_NODES, entryNodeId: 'alpha-gal-syndrome-start', categoryId: 'emergency-medicine', moduleLabels: m.ALPHA_GAL_SYNDROME_MODULE_LABELS, citations: m.ALPHA_GAL_SYNDROME_CITATIONS, criticalActions: m.ALPHA_GAL_SYNDROME_CRITICAL_ACTIONS };

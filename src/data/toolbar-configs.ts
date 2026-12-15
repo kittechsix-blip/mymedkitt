@@ -131,6 +131,13 @@ export const TOOLBAR_CONFIGS: Record<string, ToolbarItem[]> = {
     { id: 'timeline', label: 'Timeline', icon: '⏱️', action: 'overlay', target: 'hearing-loss-timeline' },
     { id: 'workup', label: 'Workup', icon: '🔎', action: 'overlay', target: 'hearing-loss-workup' },
   ],
+  'high-pressure-injection': [
+    { id: 'steps', label: 'Steps', icon: '📋', action: 'overlay', target: 'hpi-steps' },
+    { id: 'material', label: 'Material', icon: '💧', action: 'calculator', target: 'hpi-material' },
+    { id: 'images', label: 'Images', icon: '🩻', action: 'overlay', target: 'hpi-images' },
+    { id: 'tetanus', label: 'Tetanus', icon: '💉', action: 'calculator', target: 'hpi-tetanus' },
+    { id: 'transfer', label: 'Transfer', icon: '✓', action: 'calculator', target: 'hpi-transfer' },
+  ],
   'alpha-gal-syndrome': [
     { id: 'steps', label: 'Steps', icon: '📋', action: 'overlay', target: 'ags-steps' },
     { id: 'timeline', label: 'Timeline', icon: '⏱️', action: 'calculator', target: 'ags-timeline' },

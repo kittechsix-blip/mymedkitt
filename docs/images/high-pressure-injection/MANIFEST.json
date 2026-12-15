@@ -1,0 +1,26 @@
+{
+  "figure-1.png": {
+    "author": "Pertea et al.",
+    "title": "High-Pressure Injection Injury of the Hand, Figure 1",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11721198/",
+    "license_evidence_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11721198/",
+    "license_tag": "CC-BY-4.0",
+    "placement": "Recognition",
+    "modifications": "None",
+    "retrieval_timestamp": "2026-12-15T11:22:19.441541+00:00",
+    "sha256": "ce02f68cb0bb37e14721871163a272f16ae86ac3218bd4b4c0727430d91d5872",
+    "andy_approval_commit": "2026-12-15 conversation: approved updated consult and figures 1 and 3."
+  },
+  "figure-3.png": {
+    "author": "Pertea et al.",
+    "title": "High-Pressure Injection Injury of the Hand, Figure 3",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11721198/",
+    "license_evidence_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11721198/",
+    "license_tag": "CC-BY-4.0",
+    "placement": "Radiographs and operative spread",
+    "modifications": "None",
+    "retrieval_timestamp": "2026-12-15T11:22:19.825549+00:00",
+    "sha256": "ae09e7869d49b6ace0e88c93b0f4a26fd4db2615b6d645cd5e70a48d84a397d6",
+    "andy_approval_commit": "2026-12-15 conversation: approved updated consult and figures 1 and 3."
+  }
+}

@@ -69,6 +69,7 @@ Full list of causes: [Causes and high-risk list](#/info/cs-causes).`,
 - Burns, including circumferential eschar [7]
 - Tight casts, bandages and other rigid circumferential devices [7]; bivalving a cast lowers pressure by as much as 47% [6]
 - Prolonged compression of a limb during coma or after drug overdose [7]
+- [High-pressure injection injury of the hand](#/tree/high-pressure-injection) after a paint gun, grease gun or hydraulic leak requires immediate hand surgery consultation [15].
 - Snakebite [7]; intravenous drug injection or infiltration [6][13]
 - Severe or unaccustomed exertion [4][7]
 - Anticoagulation or bleeding disorders such as hemophilia and leukemia [4][10]
@@ -79,7 +80,8 @@ Full list of causes: [Causes and high-risk list](#/info/cs-causes).`,
 
 **RELATED CONSULTS:** [Burns](#/tree/burns), [Snake Envenomation](#/tree/snake-envenomation), [Rhabdomyolysis](#/tree/rhabdomyolysis), [Hemophilia](#/tree/hemophilia), [Vasopressor Extravasation](#/tree/vasopressor-extravasation), [Splinting](#/tree/splinting).`,
     next: 'cs-signs',
-    citation: [3, 4, 5, 6, 7, 10, 13],
+    calculatorLinks: [{ id: 'high-pressure-injection', kind: 'tree', label: 'High-pressure injection injury' }],
+    citation: [3, 4, 5, 6, 7, 10, 13, 15],
     summary: 'Burns, tight casts, compression, snakebite, infiltration, exertion and bleeding disorders also cause it, often with delay.',
   },
   {
@@ -754,6 +756,7 @@ export const COMPARTMENT_SYNDROME_CITATIONS: Citation[] = [
   { num: 12, text: 'Buerba RA, Fretes NF, Devana SK, Beck JJ. Chronic exertional compartment syndrome: current management strategies. Open Access J Sports Med. 2019;10:71-79. PMID 31213933. PMC6537460. Full text read.' },
   { num: 13, text: 'Candusso F, De Salvo S, Cabrioli C, Bari LJ, Facchi R, Lanari E, Natale M, Canavese F. Acute, chronic, and non-fracture-related compartment syndrome in children. A current concepts review. J Child Orthop. 2026;20:585. PMID 42698594. PMC13542002. doi 10.1177/18632521261485657. Full text read.' },
   { num: 14, text: 'Wikipedia. Fascial compartments of leg (nerve per compartment). Secondary source, read through a web-fetch extract.' },
+  { num: 15, text: 'Amsdell and Hammert. High-pressure injection injuries in the hand. https://pubmed.ncbi.nlm.nih.gov/24076706/' },
 ];
 
 export const COMPARTMENT_SYNDROME_NODE_COUNT = COMPARTMENT_SYNDROME_NODES.length;

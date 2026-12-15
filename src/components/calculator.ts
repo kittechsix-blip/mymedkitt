@@ -1,3 +1,4 @@
+import { HPI_MATERIAL, HPI_TETANUS, HPI_TRANSFER } from '../data/high-pressure-injection-calculators.js';
 import { AGS_TIMELINE, AGS_DISCHARGE } from '../data/alpha-gal-calculators.js';
 import { POLYDIPSIA_LABS, POLYDIPSIA_TREND } from '../data/polydipsia-calculators.js';
 import { FIRST_TRIMESTER_LOSS_ASSESSMENT_CALCULATOR } from '../data/first-trimester-loss-assessment.js';
@@ -47057,6 +47058,9 @@ const CALCULATORS: Record<string, CalculatorDefinition> = {
   'map-calculator': MAP_CALCULATOR,
   'mening-abx': MENING_ABX_CALCULATOR,
   'lp-interp': LP_INTERP_CALCULATOR,
+  'hpi-material': HPI_MATERIAL,
+  'hpi-tetanus': HPI_TETANUS,
+  'hpi-transfer': HPI_TRANSFER,
   'ags-timeline': AGS_TIMELINE,
   'ags-discharge': AGS_DISCHARGE,
   'polydipsia-labs': POLYDIPSIA_LABS,
