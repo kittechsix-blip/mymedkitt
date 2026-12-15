@@ -262,7 +262,7 @@ export const PEDS_SUBMERSION_NODES: DecisionNode[] = [
     type: 'info',
     module: 6,
     title: 'ED Observation Criteria',
-    body: '**ED observation for low-risk patients:**\n\n**Observe for 4-8 hours if:**\n• GCS 15, normal mentation throughout\n• SpO2 ≥95% on room air at 4-6 hours\n• Normal vital signs\n• No respiratory symptoms or symptoms resolving\n• Adequate home observation possible\n\n**Safe discharge criteria at 4-8 hours:**\n• Asymptomatic throughout observation\n• Normal SpO2 on room air\n• Normal respiratory exam\n• Reliable caregiver for home observation\n\n**Return precautions:**\n• Any difficulty breathing\n• Persistent cough\n• Drowsiness or confusion\n• Vomiting\n• Fever',
+    body: '**ED observation for low-risk patients:**\n\n**Observe for 4-8 hours if:**\n• GCS 15, normal mentation throughout\n• SpO2 ≥95% on room air at 4-6 hours\n• Normal vital signs\n• No respiratory symptoms or symptoms resolving\n• Adequate home observation possible\n\n**Safe discharge criteria after at least 6 hours of observation:**\n• Asymptomatic throughout observation\n• Normal SpO2 on room air\n• Normal respiratory exam\n• Reliable caregiver for home observation\n\n**Return precautions:**\n• Any difficulty breathing\n• Persistent cough\n• Drowsiness or confusion\n• Vomiting\n• Fever',
     citation: [9, 10],
     calculatorLinks: [
       { id: 'submersion-observation', label: 'Observation Criteria' },
