@@ -209,7 +209,7 @@ export const PEDS_SUBMERSION_NODES: DecisionNode[] = [
     type: 'info',
     module: 4,
     title: 'Seizure Management',
-    body: '**Post-submersion seizures:**\n\n**First-line:** [Lorazepam](#/drug/lorazepam/seizure)\n• 0.1 mg/kg IV (max 4 mg)\n• May repeat x1 in 5 minutes\n\n**Second-line:** [Levetiracetam](#/drug/levetiracetam/seizure)\n• 60 mg/kg IV (max 4500 mg)\n• OR fosphenytoin 20 mg PE/kg\n\n**Refractory status:**\n• Intubate if not already\n• Midazolam or propofol infusion\n• Neurology consultation\n\n**Important considerations:**\n• Seizures may be due to hypoxic-ischemic injury\n• Also consider: hypoglycemia, hyponatremia, trauma\n• Aggressive treatment — seizures worsen brain injury\n• Continuous EEG monitoring in ICU',
+    body: '**Post-submersion seizures:**\n\n**First-line:** [Lorazepam](#/drug/lorazepam/seizure)\n• 0.1 mg/kg IV (max 4 mg)\n• May repeat x1 in 5 minutes\n\n**Second-line:** [Levetiracetam](#/drug/levetiracetam/status-epilepticus)\n• 60 mg/kg IV (max 4500 mg)\n• OR fosphenytoin 20 mg PE/kg\n\n**Refractory status:**\n• Intubate if not already\n• Midazolam or propofol infusion\n• Neurology consultation\n\n**Important considerations:**\n• Seizures may be due to hypoxic-ischemic injury\n• Also consider: hypoglycemia, hyponatremia, trauma\n• Aggressive treatment — seizures worsen brain injury\n• Continuous EEG monitoring in ICU',
     citation: [7, 11],
     next: 'submersion-post-arrest',
   },
