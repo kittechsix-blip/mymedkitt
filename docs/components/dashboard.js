@@ -26,7 +26,7 @@ import { getRecent, recordRecent, saveRecent, clearRecent, routeFor as recentRou
 import { nodeBelongsToTree } from '../services/node-resolver.js';
 import { mountHomeBrowse } from './home-browse.js';
 import { formatChips } from '../services/typed-facts.js';
-import { homeSend, visibleFacts, dismissChip, whenNamesReady } from '../services/fact-adoption.js';
+import { homeSend, visibleFacts, dismissChip, whenNamesReady, routeChanged } from '../services/fact-adoption.js';
 /** Tool categories route to special pages instead of category view */
 const TOOL_ROUTES = {
     'pharmacy': { route: '/drugs', getCount: () => getAllDrugs().length, unit: 'drug' },
@@ -448,6 +448,7 @@ const CHOOSER_LABEL = 'Choose a consult';
 export function renderDashboard(container) {
     container.innerHTML = '';
     clearSearchAsked(); // Home is on screen: a question asked earlier is over
+    routeChanged('/', false); // and so are numbers left waiting by an empty consult or a failed open: none wait on Home
     const dashboard = document.createElement('div');
     dashboard.className = 'dashboard';
     // ---- Logo Header ----

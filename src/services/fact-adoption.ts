@@ -5,8 +5,9 @@
 // expiry clear them. The typed text is never stored; a stored fact is value, unit, time, source.
 
 import { readFacts as readAll, type Fact, type ReadResult } from './typed-facts.js';
-import { createConsultFacts, slotFieldAdapter, type Pending, type SlotDoc } from './consult-facts.js';
+import { createConsultFacts, slotFieldAdapter, type FactMap, type Pending, type SlotDoc } from './consult-facts.js';
 import { getSlot, isEmptySlot, readSlotFacts, saveSlotFacts } from './open-consults.js';
+import { historySlotId } from './consult-history.js';
 
 type KnownNames = ReadonlySet<string>;
 type Reader = (query: string, opts?: { knownNames?: KnownNames }) => ReadResult;
@@ -193,10 +194,26 @@ let lastBack = false;
 export function homeSend(query: string, result: unknown, now: number = Date.now()): void {
   try { idsBefore = rawSlotIds(); rule().homeSend(query, result, now); } catch { /* facts are simply not carried */ }
 }
-/** A consult screen holds its slot: one call per opening, after the slot exists. */
-export function consultOpened(slotId: string, treeId: string, now: number = Date.now()): void {
-  try { void rule().consultOpened({ slotId, treeId, idsBefore, back: lastBack }, now).catch(() => {}); } catch { /* facts are simply not carried */ }
+/** A consult screen holds its slot: one call per opening, after the slot exists. Resolves (never rejects) once its facts are in place, so the first draw can show them. */
+export async function consultOpened(slotId: string, treeId: string, now: number = Date.now()): Promise<void> {
+  const back = lastBack;
+  lastBack = false; // serves this one opening
+  try { await rule().consultOpened({ slotId, treeId, idsBefore, back }, now); } catch { /* facts are simply not carried */ }
 }
+/** The consult screen lets go of its slot: call BEFORE the slot is released. An empty slot is discarded by the app, so its facts wait for Back to the same consult. */
+export function consultLeft(slotId: string, treeId: string, now: number = Date.now()): void {
+  try {
+    const s = getSlot(slotId, now);
+    if (s && isEmptySlot(s)) rule().slotReleased(slotId, treeId, now);
+  } catch { /* facts are simply not kept */ }
+}
+
+// The patient strip reads and edits the facts of one slot; a removed fact is put back exactly as it was (value and original time).
+export const slotFacts = (slotId: string): FactMap => factStore.getFacts(slotId);
+export const slotFactsList = (map: FactMap) => factStore.list(map);
+export const removeSlotFact = (slotId: string, key: Parameters<typeof factStore.clearFact>[1]): void => factStore.clearFact(slotId, key);
+export const restoreSlotFacts = (slotId: string, map: FactMap): void => { factStore.setFacts(slotId, map, Date.now()); };
+
 /** Every route change goes through here. */
 export function routeChanged(route: string, back: boolean, now: number = Date.now()): void {
   lastBack = back;
@@ -207,15 +224,13 @@ export function routeChanged(route: string, back: boolean, now: number = Date.no
 }
 
 let wired = false;
-/** Listen for route changes (hashchange; back = popstate came first). Call once, before the router starts. */
+/** Listen for route changes. Back = the history entry now on screen already names a consult slot, the same test the consult screen
+ *  uses (consult-history.ts historySlotId). A link or a row makes a new entry with no state; popstate fires for those too, so it is not used. */
 export function initFactAdoption(): void {
   if (wired || typeof window === 'undefined') return;
   wired = true;
-  let pop = false;
-  window.addEventListener('popstate', () => { pop = true; setTimeout(() => { pop = false; }, 100); });
   window.addEventListener('hashchange', (ev) => {
     if ((ev as unknown as Record<string, unknown>)['mkOverlayClose']) return; // the route itself did not change
-    const back = pop; pop = false;
-    routeChanged(window.location.hash.replace(/^#/, '') || '/', back);
+    routeChanged(window.location.hash.replace(/^#/, '') || '/', historySlotId() !== null);
   });
 }

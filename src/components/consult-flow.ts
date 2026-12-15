@@ -3,7 +3,7 @@ import { obPanel } from './ob-patient.js';
 // Renders stacked decision cards on pearl white background.
 // Uses ConsultFlowController for state management.
 
-import { consultOpened, routeChanged } from '../services/fact-adoption.js';
+import { consultOpened, consultLeft, routeChanged } from '../services/fact-adoption.js';
 import { ConsultFlowController } from '../services/consult-flow-controller.js';
 import { getTreeConfig } from '../services/tree-service.js';
 import type { TreeConfig } from '../services/tree-service.js';
@@ -48,6 +48,7 @@ import {
 } from '../services/consult-history.js';
 import type { ConsultReturn } from '../services/consult-history.js';
 import { scheduleConsultHeaderFit } from './consult-header-fit.js';
+import { buildPatientStrip, patientFactsFor, dropPatientUndo } from './patient-strip.js';
 import { getToolbarConfig } from '../data/toolbar-configs.js';
 import { buildCardNav, showCardNavHint, attachCardSwipe } from './card-nav.js';
 import type { CardNavHandlers } from './card-nav.js';
@@ -192,6 +193,8 @@ export function leaveConsultScreen(): void {
   pendingFocus = null;
   resetUndoToast?.dismiss();
   resetUndoToast = null;
+  dropPatientUndo();
+  stopStripClock();
   const id = controller?.getEngine().getSlotId();
   // Remembered (this tab, in memory) so a link into the same consult from anywhere but a consult-picking screen
   // resumes this slot even when the navigation lost history.state.
@@ -200,6 +203,7 @@ export function leaveConsultScreen(): void {
     ? { treeId: currentTreeId, slotId: id, nodeId: leftNode?.id ?? null, title: getConsultTitle(currentTreeId), nodeTitle: leftNode?.title ?? null, ret: crossReturn }
     : null;
   crossReturn = null;
+  if (id && currentTreeId) consultLeft(id, currentTreeId); // an empty slot's typed numbers wait for Back to this consult
   if (id) releaseSlot(id, Date.now());
   controller?.getEngine().bindSlot(null);
   closeConfirming = false;
@@ -441,7 +445,7 @@ async function openConsultFlow(container: HTMLElement, treeId: string, options?:
   }
   const heldId = controller.getEngine().getSlotId() ?? slotId;
   setConsultSlot(heldId); // the id the engine actually holds (a dropped slot was replaced)
-  consultOpened(heldId, treeId); // typed facts from a Home search are adopted into a new empty slot (services/fact-adoption.ts)
+  const factsReady = consultOpened(heldId, treeId); // typed facts from a Home search are adopted into a new empty slot (services/fact-adoption.ts)
 
   // The way back to the consult whose link opened this one. Home, lists and search never set it (forgetLeftConsult).
   if (hop) crossReturn = hop.prev;
@@ -483,6 +487,10 @@ async function openConsultFlow(container: HTMLElement, treeId: string, options?:
     renderFlow(delegatedContainer);
     if (pendingFocus) { focusNav(pendingFocus); pendingFocus = null; }
   });
+
+  // The numbers typed on Home for this consult are in its slot before the first draw.
+  flowStage = 'facts';
+  await factsReady;
 
   flowStage = 'render';
   renderFlow(container);
@@ -821,7 +829,7 @@ function buildResumeNote(n: NonNullable<typeof resumeNote>): HTMLElement {
 }
 
 /** The slot this screen shows was closed on another screen: say so, and offer a new consult from the first card (the closed one is never revived). */
-function renderClosedBar(container: HTMLElement): void {
+function renderClosedBar(container: HTMLElement, mount: ParentNode = container): void {
   const bar = document.createElement('div');
   bar.className = 'open-consult-bar open-consult-bar--closed';
   bar.setAttribute('role', 'status');
@@ -851,22 +859,24 @@ function renderClosedBar(container: HTMLElement): void {
   });
   actions.appendChild(again);
   bar.append(text, actions);
-  container.appendChild(bar);
+  mount.appendChild(bar);
 }
 
 /** Slim bar under the header: colour chip, "<Colour>, started <age> ago", Close this consult (one inline confirmation). */
-function renderOpenBar(container: HTMLElement): void {
+function renderOpenBar(container: HTMLElement, mount: ParentNode = container): void {
   if (!currentTreeId) return;
   const now = Date.now();
   const heldId = controller?.getEngine().getSlotId();
   const slot = heldId ? getSlot(heldId, now) : null;
   if (!slot) {
-    if (heldId && isClosed(heldId, now)) renderClosedBar(container);
+    if (heldId && isClosed(heldId, now)) renderClosedBar(container, mount);
     return;
   }
   const others = listOpen(now, slot.id).filter(s => s.id !== slot.id);
   const slotEmpty = isEmptySlot(slot);
-  if (slotEmpty && others.length === 0) return;
+  // Numbers typed for this consult's patient (null when none, then the bar is exactly as it always was).
+  const facts = patientFactsFor(slot.id);
+  if (slotEmpty && others.length === 0 && !facts) return;
 
   const bar = document.createElement('div');
   bar.className = 'open-consult-bar';
@@ -877,7 +887,10 @@ function renderOpenBar(container: HTMLElement): void {
   const actions = document.createElement('span');
   actions.className = 'open-consult-bar__actions';
 
-  if (!closeConfirming) {
+  if (slotEmpty && facts) {
+    // A consult just opened has no answer to close yet: the tag and the "started" sentence give the numbers a place.
+    text.textContent = `${colourName(slot)}, started ${formatAge(now - slot.session.startedAt)} ago`;
+  } else if (!closeConfirming) {
     text.textContent = `${colourName(slot)}, started ${formatAge(now - slot.session.startedAt)} ago`;
     const closeBtn = document.createElement('button');
     closeBtn.type = 'button';
@@ -893,6 +906,7 @@ function renderOpenBar(container: HTMLElement): void {
     yes.textContent = 'Yes, close it';
     yes.addEventListener('click', () => {
       closeConfirming = false;
+      dropPatientUndo(); // its numbers go with the slot
       closeSlot(slot.id, Date.now());
       removeContextualToolbar();
       router.navigate('/');
@@ -904,8 +918,14 @@ function renderOpenBar(container: HTMLElement): void {
     keep.addEventListener('click', () => { closeConfirming = false; renderFlow(container); });
     actions.append(yes, keep);
   }
-  bar.append(text, actions);
-  container.appendChild(bar);
+  bar.append(text);
+  if (actions.childElementCount > 0 || !facts) bar.append(actions);
+  if (facts) {
+    bar.classList.add('open-consult-bar--strip');
+    bar.append(buildPatientStrip(slot.id, facts, now, () => refreshOpenBar(container)));
+    startStripClock(container);
+  } else stopStripClock();
+  mount.appendChild(bar);
 
   // Same consult already open elsewhere, and this one has no answer yet: offer the way back to it.
   const other = slotEmpty ? findOtherFor(currentTreeId, slot.id, now) : null;
@@ -937,7 +957,50 @@ function renderOpenBar(container: HTMLElement): void {
       }
     });
     note.append(swatch, msg, go);
-    container.appendChild(note);
+    mount.appendChild(note);
+  }
+}
+
+/** "typed N ago" ages with the clock: while a strip is mounted the bar redraws every 30 s and when the page becomes visible again. */
+let stripClock: number | null = null;
+let stripClockContainer: HTMLElement | null = null;
+const onStripVisible = (): void => { if (document.visibilityState === 'visible' && stripClockContainer) refreshOpenBar(stripClockContainer); };
+function startStripClock(container: HTMLElement): void {
+  stripClockContainer = container;
+  if (stripClock !== null) return;
+  stripClock = window.setInterval(() => { if (stripClockContainer) refreshOpenBar(stripClockContainer); }, 30000);
+  document.addEventListener('visibilitychange', onStripVisible);
+}
+function stopStripClock(): void {
+  if (stripClock !== null) { window.clearInterval(stripClock); stripClock = null; document.removeEventListener('visibilitychange', onStripVisible); }
+  stripClockContainer = null;
+}
+
+/** Redraws only the open-consult bar (and its same-consult note) in place: a number removed or put back must not rebuild the cards or move the scroll. */
+function refreshOpenBar(container: HTMLElement): void {
+  if (!controller || !currentConfig || !container.isConnected) { stopStripClock(); return; }
+  // Focus on any button of the bar, its keys or the note goes back to the same button after the redraw. If that button is
+  // gone: the first number key when it was in the strip, otherwise the first button of the bar. A key is known by its number,
+  // not its label, because the label can carry "typed N ago".
+  const PARTS = ':scope > .open-consult-bar, :scope > .open-consult-note--other';
+  const buttonKey = (b: Element): string => b.querySelector('.patient-strip__val')?.textContent ?? b.getAttribute('aria-label') ?? b.textContent ?? '';
+  const active = document.activeElement as HTMLElement | null;
+  const held = active?.closest('button') ?? null;
+  const hadFocus = !!held && Array.from(container.querySelectorAll(PARTS)).some(n => n.contains(held));
+  const inStrip = hadFocus && !!held!.closest('.patient-strip');
+  const focusKey = hadFocus ? buttonKey(held!) : null;
+  const old = Array.from(container.querySelectorAll(PARTS));
+  const fresh = document.createElement('div');
+  renderOpenBar(container, fresh);
+  const before = old.length ? old[0].nextSibling : container.querySelector(':scope > .consult-search');
+  old.forEach(n => n.remove());
+  const anchor = before && before.parentNode === container ? before : container.querySelector(':scope > .consult-search');
+  while (fresh.firstChild) container.insertBefore(fresh.firstChild, anchor);
+  if (hadFocus) {
+    const buttons = Array.from(container.querySelectorAll(PARTS)).flatMap(n => Array.from(n.querySelectorAll<HTMLElement>('button')));
+    const same = buttons.find(b => buttonKey(b) === focusKey);
+    const firstKey = inStrip ? buttons.find(b => b.closest('.patient-strip')) : undefined;
+    (same ?? firstKey ?? buttons[0])?.focus({ preventScroll: true });
   }
 }
 

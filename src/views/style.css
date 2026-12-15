@@ -6758,6 +6758,43 @@ body.critical-actions-open {
   .open-consult-bar .open-consult-btn:active, .open-consult-note--other .open-consult-btn:active { transform: none; }
 }
 
+/* The patient strip inside the open-consult bar. The bar keeps its tag, "started N ago" and Close at today's size; the strip is a second row of raised paper keys (they press: tapping removes that number), data in the mono face. */
+.open-consult-bar.open-consult-bar--strip { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 10px; row-gap: 0; padding-bottom: 7px; }
+.open-consult-bar.open-consult-bar--strip > .open-consult-bar__text { justify-self: start; max-width: 100%; }
+.open-consult-bar.open-consult-bar--strip:not(:has(.open-consult-btn)) { padding-top: 7px; }
+.open-consult-bar.open-consult-bar--strip:has(.open-consult-btn--confirm) > .open-consult-bar__text,
+.open-consult-bar.open-consult-bar--strip:has(.open-consult-btn--confirm) > .open-consult-bar__actions { grid-column: 1 / -1; }
+.patient-strip { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; align-content: flex-start; gap: 5px; margin: 0; padding: 0; min-width: 0; } /* wraps to as many rows as needed: every number stays visible */
+.patient-strip__fact, .patient-strip__undo {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 5px; flex: 0 0 auto;
+  min-height: 44px; min-width: 44px; margin: 0; padding: 0 7px 0 8px; box-sizing: border-box;
+  background: linear-gradient(to bottom, #FFFFFF 0%, #FBF5EC 100%);
+  border: 1px solid #D5BFA5; border-bottom-color: #A98B6D; border-radius: 6px;
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 1px 0 rgba(255,255,255,.55), 0 3px 4px -2px rgba(36,16,4,.4);
+  color: #141414; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
+}
+.patient-strip__fact:active, .patient-strip__undo:active { transform: translateY(1px) scale(.97); background: linear-gradient(to bottom, #F3E8DA, #FBF5EC); box-shadow: inset 0 1px 3px rgba(36,16,4,.28), 0 1px 1px rgba(36,16,4,.2); }
+.patient-strip__fact:focus-visible, .patient-strip__undo:focus-visible { outline: 3px solid var(--color-umber, #8A3324); outline-offset: 2px; }
+.patient-strip__val { font: 600 14px/1.1 'IBM Plex Mono', var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -.02em; white-space: nowrap; }
+.patient-strip__fact--aged { flex-wrap: wrap; row-gap: 0; padding-top: 3px; padding-bottom: 3px; }
+.patient-strip__fact--aged .patient-strip__val { flex: 0 0 auto; }
+.patient-strip__ago { order: 3; flex: 1 1 100%; font: 500 13px/1.1 var(--font-sans); color: #5B4636; text-align: left; white-space: nowrap; }
+.patient-strip__x { position: relative; flex: 0 0 auto; width: 8px; height: 10px; }
+.patient-strip__fact--aged .patient-strip__x { order: 2; }
+.patient-strip__x::before, .patient-strip__x::after { content: ''; position: absolute; left: -2px; top: 4px; width: 11px; height: 2px; border-radius: 1px; background: var(--color-umber, #8A3324); transform: rotate(45deg); }
+.patient-strip__x::after { transform: rotate(-45deg); }
+.patient-strip__undo { padding: 0 14px; font: 600 13px/1.1 var(--font-sans); color: var(--color-primary-dark); }
+@media (max-width: 380px) { .patient-strip { gap: 5px; } .patient-strip__fact { padding: 0 6px 0 7px; gap: 4px; } .patient-strip__val { font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) { .patient-strip__fact, .patient-strip__undo { transition: none; } .patient-strip__fact:active, .patient-strip__undo:active { transform: none; } }
+/* past 6 h: flat (not raised), dashed edge, quiet ink, and the caption says old in words. Still a key: tap removes it. No red or orange. */
+.patient-strip__fact--stale { background: #EFE5D6; border: 1px dashed #A98B6D; box-shadow: none; }
+.patient-strip__fact--stale .patient-strip__val { color: #6B5A4A; font-weight: 500; }
+.patient-strip__fact--stale .patient-strip__ago { color: #5B4636; font-weight: 600; }
+
+/* one age line for the whole strip when its numbers were typed together (within 5 minutes); same 13 px as the bar's own text */
+.patient-strip__agoline { flex: 1 1 100%; font: 500 13px/1.25 var(--font-sans); color: #5B4636; }
+
 .open-consult-note--resume {
   margin: 0 0 12px;
   display: block;
