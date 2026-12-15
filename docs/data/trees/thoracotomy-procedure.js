@@ -24,7 +24,7 @@ export const THORACOTOMY_PROCEDURE_NODES = [
         type: 'question',
         module: 1,
         title: 'Is Thoracotomy Indicated?',
-        body: 'Proceed only for selected traumatic arrest or profound peri-arrest shock where thoracotomy can correct a survivable physiology.\n\nWindow: consider within 15 minutes of loss of signs of life (ERC, cited by the 2026 EMJ guide). That window mainly applies to tamponade; after more than about 5 minutes of arrest from exsanguination, thoracotomy may be futile. The best chance can come before full arrest, when progressive tamponade or bleeding is recognized early. [6]',
+        body: 'Proceed only for selected traumatic arrest or profound peri-arrest shock where thoracotomy can correct a survivable physiology.\n\nWindow: consider within 15 minutes of loss of signs of life (ERC, cited by the 2026 EMJ guide). That window mainly applies to tamponade; after more than about 5 minutes of arrest from exsanguination, thoracotomy may be futile. Western Trauma Association prehospital CPR limits by mechanism: blunt trauma under 10 minutes, penetrating torso under 15 minutes, penetrating neck or extremity under 5 minutes [2]. Do not apply the 15-minute window to blunt arrest. The best chance can come before full arrest, when progressive tamponade or bleeding is recognized early. [6]',
         options: [
             {
                 label: 'Indicated / reasonable to proceed',

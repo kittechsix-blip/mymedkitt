@@ -170,7 +170,7 @@ export const CHEST_TUBE_NODES = [
         type: 'question',
         module: 1,
         title: 'Primary Spontaneous Pneumothorax',
-        body: 'Conservative management is increasingly favored for PSP.\n\nKEY EVIDENCE\n\u2022 Brown et al (NEJM 2020): Conservative management non-inferior to interventional treatment for moderate-sized first-episode PSP. At 8 weeks, 98.5% resolution without intervention [1].\n\u2022 BTS/ERS guidelines support aspiration as first-line for symptomatic PSP before chest tube [20].\n\u2022 Ambulatory management with Heimlich valve feasible for selected patients [20].',
+        body: 'Conservative management is increasingly favored for PSP.\n\nKEY EVIDENCE\n\u2022 Brown et al (NEJM 2020): in moderate-to-large primary spontaneous pneumothorax, re-expansion at 8 weeks was 94.4% with conservative management vs 98.5% with intervention. This met the non-inferiority margin in complete cases, but not when missing data were counted as treatment failure. 15.4% of the conservative group needed an intervention. Serious adverse events were less likely with conservative care [1].\n\u2022 BTS/ERS guidelines support aspiration as first-line for symptomatic PSP before chest tube [20].\n\u2022 Ambulatory management with Heimlich valve feasible for selected patients [20].',
         citation: [1, 20, 22],
         options: [
             {
