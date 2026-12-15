@@ -7,6 +7,7 @@ import { wrapNumericRuns } from './comparison-numbers.js';
 import { drawPipeTables } from './pipe-tables.js';
 import { typesetInfoSheet } from './info-typeset.js';
 import { buildSheetStrip, markRouteStations, dressTrickCard, markListLine } from './info-sheet.js';
+import { makeFigureFullSize } from './figure-viewer.js';
 // -------------------------------------------------------------------
 // Body Text with Clickable Footnotes
 // -------------------------------------------------------------------
@@ -150,6 +151,7 @@ function renderInfoImage(container, image) {
     }
     else {
         figure.appendChild(img);
+        makeFigureFullSize(img, image.caption || image.alt);
     }
     if (image.caption) {
         const caption = document.createElement('figcaption');

@@ -102,7 +102,7 @@ test('info card with a Continue key is reordered but its figure is not capped', 
   assert.ok(await page.locator(SEL).evaluate((c) => c.classList.contains('decision-card--point-first') && !c.classList.contains('decision-card--figure-capped')));
   assert.ok(r.indexOf('figures') < r.indexOf('continue'));
   const m = await page.locator(`${SEL} .wizard-image-figure > .wizard-image`).first().evaluate((i) => ({ role: i.getAttribute('role'), h: i.getBoundingClientRect().height }));
-  assert.equal(m.role, null);
+  assert.equal(m.role, 'button'); // an uncapped figure now opens the full-size figure viewer (figure-viewer.ts)
   assert.ok(m.h > 172, 'full-size figure ' + m.h);
   assert.deepEqual(errs, []);
   await ctx.close();

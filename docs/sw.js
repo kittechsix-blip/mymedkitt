@@ -106,6 +106,7 @@ const CORE_ASSETS = [
   './components/drug-store.js',
   './components/drug-typeset.js',
   './components/drug-used-in.js',
+  './components/figure-viewer.js',
   './components/formula-fraction.js',
   './components/frostbite-calculators.js',
   './components/hearing-fork.js',

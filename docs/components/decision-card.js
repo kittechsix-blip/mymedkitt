@@ -2,6 +2,7 @@
 // Renders a single decision node as a card in the card stack.
 // Active cards show full content + 3D buttons. Answered cards show compact summary.
 import { renderBodyText, showImageLightbox } from './text-renderer.js';
+import { makeFigureFullSize } from './figure-viewer.js';
 import { setAnswerLines } from './answer-lines.js';
 import { markChapters } from './detail-chapters.js';
 import { typesetBlock, typesetInline } from './card-typeset.js';
@@ -636,6 +637,8 @@ function renderNodeImages(container, node, openable = false) {
         figure.appendChild(imgEl);
         if (openable)
             makeFigureOpenable(imgEl, img.caption || img.alt);
+        else
+            makeFigureFullSize(imgEl, img.caption || img.alt);
         if (img.caption) {
             const caption = document.createElement('figcaption');
             caption.className = 'wizard-image-caption';

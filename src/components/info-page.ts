@@ -8,6 +8,7 @@ import { wrapNumericRuns } from './comparison-numbers.js';
 import { drawPipeTables } from './pipe-tables.js';
 import { typesetInfoSheet } from './info-typeset.js';
 import { buildSheetStrip, markRouteStations, dressTrickCard, markListLine } from './info-sheet.js';
+import { makeFigureFullSize } from './figure-viewer.js';
 import type { InfoComparisonTable, InfoPage, InfoPageImage, Pictograph } from '../data/info-pages.js';
 
 // -------------------------------------------------------------------
@@ -153,6 +154,7 @@ function renderInfoImage(container: HTMLElement, image: InfoPageImage): void {
     figure.appendChild(zoom);
   } else {
     figure.appendChild(img);
+    makeFigureFullSize(img, image.caption || image.alt);
   }
 
   if (image.caption) {

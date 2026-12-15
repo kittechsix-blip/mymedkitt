@@ -14,6 +14,7 @@ import { drawDoseSteps } from './drug-steps.js';
 import { drawMonitoring } from './drug-monitoring.js';
 import { drawMixLabels } from './drug-mix.js';
 import { drawKinetics } from './drug-kinetics.js';
+import { makeFigureFullSize } from './figure-viewer.js';
 import { PEDI_ZONES, findZoneByLength, estimateWeightFromAge, type PediZone } from './pedi-resus-engine.js';
 import { addToDosingList, isDoseInList } from '../services/dosing-list.js';
 import { matchIndicationKeys, wideFlags } from './indication-keys.js';
@@ -411,6 +412,7 @@ export function showDrugModal(drugId: string, indicationHint?: string): boolean 
     img.style.width = '100%';
     img.style.borderRadius = '8px';
     figure.appendChild(img);
+    makeFigureFullSize(img, drug.image.caption || drug.image.alt);
     if (drug.image.caption) {
       const cap = document.createElement('figcaption');
       cap.style.fontSize = '0.75rem';
