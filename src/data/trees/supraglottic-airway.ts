@@ -295,7 +295,7 @@ export const SUPRAGLOTTIC_AIRWAY_CITATIONS: Citation[] = [
   { num: 3, text: 'American Heart Association. Part 9: Adult Advanced Life Support. CPR and ECC Guidelines. https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support' },
   { num: 4, text: 'Benger JR, Kirby K, Black S, et al. Effect of a Strategy of a Supraglottic Airway Device vs Tracheal Intubation During Out-of-Hospital Cardiac Arrest on Functional Outcome: The AIRWAYS-2 Randomized Clinical Trial. JAMA. 2018;320(8):779-791. doi:10.1001/jama.2018.11597.' },
   { num: 5, text: 'Wang HE, Schmicker RH, Daya MR, et al. Effect of a Strategy of Initial Laryngeal Tube Insertion vs Endotracheal Intubation on 72-Hour Survival in Adults With Out-of-Hospital Cardiac Arrest: A Randomized Clinical Trial. JAMA. 2018;320(8):769-778. doi:10.1001/jama.2018.7044.' },
-  { num: 6, text: 'Intersurgical. i-gel supraglottic airway size guide. https://ie.intersurgical.com/content/files/135266/222676155' },
+  { num: 6, text: 'Intersurgical. i-gel supraglottic airway: product sizes and weight ranges. https://www.intersurgical.com/products/airway-management/i-gel-supraglottic-airway' },
   { num: 7, text: 'Zhang K, Zhou M, Zou Z, Zhu C, Jiang R. Supraglottic airway devices: a powerful strategy in airway management. Am J Cancer Res. 2024;14(1):16-32. doi:10.62347/KJRU4855.' },
 ];
 
