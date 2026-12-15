@@ -330,7 +330,7 @@ export const HYPOTENSION_WORKUP_NODES: DecisionNode[] = [
     type: 'info',
     module: 3,
     title: 'Non-Hemorrhagic Hypovolemic Shock',
-    body: '**Non-hemorrhagic hypovolemia** — treat underlying cause + volume resuscitation.\n\n**Common causes:**\n• Severe dehydration (vomiting, diarrhea)\n• DKA / HHS\n• Burns (third-spacing)\n• Pancreatitis\n\n**Volume resuscitation:**\n• **Crystalloid:** LR preferred (avoid hyperchloremic acidosis)\n• **Initial bolus:** 20-30 mL/kg over 1-3 hours\n• **Reassess** after each bolus — clinical exam, IVC, UOP\n\n**DKA/HHS:**\n• NS 1-2 L bolus, then 250-500 mL/hr\n• Insulin and electrolyte replacement per protocol\n\n**Burns:**\n• Parkland formula: 4 mL/kg × %TBSA over 24h (half in first 8h)',
+    body: '**Non-hemorrhagic hypovolemia** — treat underlying cause + volume resuscitation.\n\n**Common causes:**\n• Severe dehydration (vomiting, diarrhea)\n• DKA / HHS\n• Burns (third-spacing)\n• Pancreatitis\n\n**Volume resuscitation:**\n• **Crystalloid:** LR preferred (avoid hyperchloremic acidosis)\n• **Initial bolus:** 20-30 mL/kg over 1-3 hours\n• **Reassess** after each bolus — clinical exam, IVC, UOP\n\n**DKA/HHS:**\n• NS 1-2 L bolus, then 250-500 mL/hr\n• Insulin and electrolyte replacement per protocol\n\n**Burns:**\n• Adults ≥20% TBSA: start LR at 2 mL/kg × %TBSA over 24h (half in first 8h from time of burn), then titrate to UOP 0.5 mL/kg/hr (ABA 2023; replaces Parkland 4 mL/kg starting rate)',
     citation: [1],
     treatment: {
       firstLine: {
