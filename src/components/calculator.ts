@@ -1,3 +1,4 @@
+import { MAOI_TOOLS } from '../data/maoi-tyramine-calculators.js';
 import { HPI_MATERIAL, HPI_TETANUS, HPI_TRANSFER } from '../data/high-pressure-injection-calculators.js';
 import { AGS_TIMELINE, AGS_DISCHARGE } from '../data/alpha-gal-calculators.js';
 import { POLYDIPSIA_LABS, POLYDIPSIA_TREND } from '../data/polydipsia-calculators.js';
@@ -47058,6 +47059,10 @@ const CALCULATORS: Record<string, CalculatorDefinition> = {
   'map-calculator': MAP_CALCULATOR,
   'mening-abx': MENING_ABX_CALCULATOR,
   'lp-interp': LP_INTERP_CALCULATOR,
+  'maoi-crisis': MAOI_TOOLS.crisis,
+  'maoi-bp': MAOI_TOOLS.bp,
+  'maoi-clues': MAOI_TOOLS.clues,
+  'maoi-dispo': MAOI_TOOLS.dispo,
   'hpi-material': HPI_MATERIAL,
   'hpi-tetanus': HPI_TETANUS,
   'hpi-transfer': HPI_TRANSFER,

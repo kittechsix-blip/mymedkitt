@@ -131,6 +131,12 @@ export const TOOLBAR_CONFIGS: Record<string, ToolbarItem[]> = {
     { id: 'timeline', label: 'Timeline', icon: '⏱️', action: 'overlay', target: 'hearing-loss-timeline' },
     { id: 'workup', label: 'Workup', icon: '🔎', action: 'overlay', target: 'hearing-loss-workup' },
   ],
+  'maoi-tyramine': [
+    { id: 'crisis', label: 'Crisis', icon: '⚡', action: 'calculator', target: 'maoi-crisis' },
+    { id: 'bp', label: 'BP Rx', icon: '💉', action: 'calculator', target: 'maoi-bp' },
+    { id: 'clues', label: 'Clues', icon: '🔎', action: 'calculator', target: 'maoi-clues' },
+    { id: 'dispo', label: 'Dispo', icon: '✓', action: 'calculator', target: 'maoi-dispo' },
+  ],
   'high-pressure-injection': [
     { id: 'steps', label: 'Steps', icon: '📋', action: 'overlay', target: 'hpi-steps' },
     { id: 'material', label: 'Material', icon: '💧', action: 'calculator', target: 'hpi-material' },

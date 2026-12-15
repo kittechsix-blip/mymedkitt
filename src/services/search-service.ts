@@ -445,7 +445,18 @@ export function buildSearchIndex(): void {
  * prefix match — its synonym "heart attack" was indexed but never queried.
  */
 export function search(query: string): SearchResult[] {
-  const rest = searchUnpinned(query);
+  let rest = searchUnpinned(query);
+  // Keep the host treatment and disposition steps visible ahead of repeated case answers.
+  if (/\b(?:maoi|tyramine)\b/i.test(query) && /\bcrisis\b/i.test(query)
+      && rest[0]?.route.startsWith('/tree/maoi-tyramine')) {
+    const related = ['hypertensive-emergency-adult-exc-pheo', 'hypertensive-emergency-adult-dispo']
+      .map(id => nodeDocs.find(n => n.nodeId === id))
+      .filter((d): d is SearchDoc => !!d)
+      .map(docToResult).filter((r): r is SearchResult => !!r);
+    const consult = indexedDocs.find(d => d.type === 'consult' && d.id === 'maoi-tyramine');
+    const overview = consult && docToResult(consult);
+    rest = dedupe([rest[0], ...(overview ? [overview] : []), ...related, ...rest]);
+  }
   // '10kg RSI': the pediatric weight card for that weight and condition, pinned first. The existing pediatric-numbers
   // card (below) stays as the next row. Null for every other query, so their ranking is untouched.
   const def = calculatorDefinition('peds-dose');

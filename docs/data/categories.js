@@ -4080,6 +4080,15 @@ export const DEFAULT_CATEGORIES = [
         icon: 'toxicology.png',
         decisionTrees: [
             {
+                id: 'maoi-tyramine',
+                title: 'MAOI–Tyramine Hypertensive Crisis',
+                subtitle: 'Phenelzine • Dietary triggers • Phentolamine • Observation',
+                categoryId: 'toxicology',
+                version: '1.0',
+                nodeCount: 17,
+                entryNodeId: 'maoi-tyramine-start',
+            },
+            {
                 id: 'opioid-withdrawal',
                 title: 'Opioid Withdrawal',
                 subtitle: 'Recognition → COWS → Agonist Therapy → Adjuncts → Precipitated WD → Disposition',
