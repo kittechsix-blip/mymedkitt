@@ -242,6 +242,7 @@ let adoption = null;
 const rule = () => (adoption ?? (adoption = createAdoption({ store: factStore, readFacts: dismissedReader })));
 let idsBefore = [];
 let lastBack = false;
+let releasedSlotId = null; // the empty slot last let go; only its own history entry may bring its facts back
 /** A Home row was tapped or Enter was pressed: call BEFORE the field is cleared. `result` is the real SearchResult. */
 export function homeSend(query, result, now = Date.now()) {
     try {
@@ -263,8 +264,10 @@ export async function consultOpened(slotId, treeId, now = Date.now()) {
 export function consultLeft(slotId, treeId, now = Date.now()) {
     try {
         const s = getSlot(slotId, now);
-        if (s && isEmptySlot(s))
+        if (s && isEmptySlot(s)) {
             rule().slotReleased(slotId, treeId, now);
+            releasedSlotId = slotId;
+        }
     }
     catch { /* facts are simply not kept */ }
 }
@@ -284,8 +287,9 @@ export function routeChanged(route, back, now = Date.now()) {
     catch { /* nothing to do */ }
 }
 let wired = false;
-/** Listen for route changes. Back = the history entry now on screen already names a consult slot, the same test the consult screen
- *  uses (consult-history.ts historySlotId). A link or a row makes a new entry with no state; popstate fires for those too, so it is not used. */
+/** Listen for route changes. Back = the history entry now on screen names the very slot that was let go (consult-history.ts historySlotId).
+ *  "Some slot" is not enough: a jump of several entries can land on another patient's visit to the same consult. Read here, at
+ *  hashchange, because the consult screen stamps the entry with its new slot. A link or a row makes a new entry that names none. */
 export function initFactAdoption() {
     if (wired || typeof window === 'undefined')
         return;
@@ -293,6 +297,6 @@ export function initFactAdoption() {
     window.addEventListener('hashchange', (ev) => {
         if (ev['mkOverlayClose'])
             return; // the route itself did not change
-        routeChanged(window.location.hash.replace(/^#/, '') || '/', historySlotId() !== null);
+        routeChanged(window.location.hash.replace(/^#/, '') || '/', releasedSlotId !== null && historySlotId() === releasedSlotId);
     });
 }

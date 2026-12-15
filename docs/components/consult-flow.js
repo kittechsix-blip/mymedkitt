@@ -868,6 +868,7 @@ function renderOpenBar(container, mount = container) {
     const heldId = controller?.getEngine().getSlotId();
     const slot = heldId ? getSlot(heldId, now) : null;
     if (!slot) {
+        stopStripClock(); // no numbers left to age: a status line redrawn every 30 s would be read out again
         if (heldId && isClosed(heldId, now))
             renderClosedBar(container, mount);
         return;
@@ -876,8 +877,10 @@ function renderOpenBar(container, mount = container) {
     const slotEmpty = isEmptySlot(slot);
     // Numbers typed for this consult's patient (null when none, then the bar is exactly as it always was).
     const facts = patientFactsFor(slot.id);
-    if (slotEmpty && others.length === 0 && !facts)
+    if (slotEmpty && others.length === 0 && !facts) {
+        stopStripClock();
         return;
+    }
     const bar = document.createElement('div');
     bar.className = 'open-consult-bar';
     bar.style.setProperty('--slot-tag', colourHex(slot));

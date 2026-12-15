@@ -211,11 +211,12 @@ function blankSlot(id, treeId, colour, now) {
 // ---------------------------------------------------------------------------
 /**
  * Non-empty, unexpired slots: fresh first by touchedAt (newest first), then stale ones. Expired and empty slots are
- * removed from storage, except `keepId`: the slot the calling screen holds (it is empty until the first answer).
+ * removed from storage, except `keepId`: the slot the calling screen holds (it is empty until the first answer), and an empty
+ * slot with typed numbers: another tab may be showing it. That one is never listed or counted, and goes when its screen is left or at 24 h.
  */
 export function listOpen(now, keepId = null) {
     const state = read(now, true);
-    const keep = state.slots.filter(s => !isEmptySlot(s) || s.id === keepId);
+    const keep = state.slots.filter(s => !isEmptySlot(s) || s.id === keepId || (!!s.facts && Object.keys(s.facts).length > 0));
     const live = keep.filter(s => !isEmptySlot(s));
     if (keep.length !== state.slots.length) {
         state.slots = keep;

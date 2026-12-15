@@ -189,6 +189,7 @@ let adoption: ReturnType<typeof createAdoption> | null = null;
 const rule = () => (adoption ??= createAdoption({ store: factStore, readFacts: dismissedReader }));
 let idsBefore: string[] = [];
 let lastBack = false;
+let releasedSlotId: string | null = null; // the empty slot last let go; only its own history entry may bring its facts back
 
 /** A Home row was tapped or Enter was pressed: call BEFORE the field is cleared. `result` is the real SearchResult. */
 export function homeSend(query: string, result: unknown, now: number = Date.now()): void {
@@ -204,7 +205,7 @@ export async function consultOpened(slotId: string, treeId: string, now: number 
 export function consultLeft(slotId: string, treeId: string, now: number = Date.now()): void {
   try {
     const s = getSlot(slotId, now);
-    if (s && isEmptySlot(s)) rule().slotReleased(slotId, treeId, now);
+    if (s && isEmptySlot(s)) { rule().slotReleased(slotId, treeId, now); releasedSlotId = slotId; }
   } catch { /* facts are simply not kept */ }
 }
 
@@ -224,13 +225,14 @@ export function routeChanged(route: string, back: boolean, now: number = Date.no
 }
 
 let wired = false;
-/** Listen for route changes. Back = the history entry now on screen already names a consult slot, the same test the consult screen
- *  uses (consult-history.ts historySlotId). A link or a row makes a new entry with no state; popstate fires for those too, so it is not used. */
+/** Listen for route changes. Back = the history entry now on screen names the very slot that was let go (consult-history.ts historySlotId).
+ *  "Some slot" is not enough: a jump of several entries can land on another patient's visit to the same consult. Read here, at
+ *  hashchange, because the consult screen stamps the entry with its new slot. A link or a row makes a new entry that names none. */
 export function initFactAdoption(): void {
   if (wired || typeof window === 'undefined') return;
   wired = true;
   window.addEventListener('hashchange', (ev) => {
     if ((ev as unknown as Record<string, unknown>)['mkOverlayClose']) return; // the route itself did not change
-    routeChanged(window.location.hash.replace(/^#/, '') || '/', historySlotId() !== null);
+    routeChanged(window.location.hash.replace(/^#/, '') || '/', releasedSlotId !== null && historySlotId() === releasedSlotId);
   });
 }

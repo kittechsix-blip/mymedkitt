@@ -348,3 +348,63 @@ test('the same consult opened fresh, after a calculator or after Home, is anothe
     await ctx.close();
   }
 });
+
+// Two patients, same consult. A jump of several history entries must never put patient 2's waiting numbers on patient 1's entry.
+const P1 = '30yo 55kg k 7.5 hyperkalemia';
+async function sendText(page, q) {
+  await page.fill('.dashboard-hero-search__input', q);
+  await page.waitForTimeout(900);
+  await page.locator('.dashboard-hero-search__result', { hasText: 'Hyperkalemia Severity' }).tap();
+  await page.waitForSelector('.consult-flow-header');
+  await page.waitForTimeout(600);
+}
+for (const [name, first, jump] of [
+  ['with numbers, history.go(-3)', P1, () => history.go(-3)],
+  ['with no numbers, history.go(-3)', 'hyperkalemia severity', () => history.go(-3)],
+  ['with numbers, three Backs at once', P1, () => { history.back(); history.back(); history.back(); }],
+]) {
+  test(`a jump to another patient's visit to the same consult brings no numbers: patient 1 ${name}`, async () => {
+    const { ctx, page, errs } = await home();
+    await sendText(page, first);
+    const entry1 = await page.evaluate(() => navigation.currentEntry.index);
+    await go(page, '#/', '.dashboard-hero-search__input');
+    await sendText(page, '68yo 80kg k 6.8 hyperkalemia');
+    assert.deepEqual(await keys(page), ['68 y', '80 kg', 'K 6.8']);
+    await page.evaluate(() => { location.hash = '#/calculators'; });
+    await page.waitForTimeout(800);
+    await page.evaluate(jump);
+    await page.waitForSelector('.consult-flow-header');
+    await page.waitForTimeout(1000);
+    assert.equal(await page.evaluate(() => navigation.currentEntry.index), entry1, 'on patient 1 entry');
+    assert.deepEqual(await keys(page), []);
+    assert.ok(!(await page.evaluate(() => localStorage.getItem('mymedkitt_open_consults') || '')).includes('6.8'), 'nor saved on its slot');
+    assert.deepEqual(errs, []);
+    await ctx.close();
+  });
+}
+
+test('Home opened in a second tab does not remove the numbers of an unanswered consult in the first', async () => {
+  const { ctx, page, errs } = await home();
+  await sendText(page, '68yo 80kg k 6.8 hyperkalemia');
+  const two = await ctx.newPage();
+  await two.goto(base + 'app.html#/');
+  await two.waitForSelector('.dashboard-hero-search__input');
+  await two.waitForTimeout(1500);
+  assert.equal(await two.locator('.open-consult-row:not(.recent-answer-row)').count(), 0, 'an unanswered consult is still not listed');
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  assert.deepEqual(await keys(page), ['68 y', '80 kg', 'K 6.8']);
+  await page.evaluate(() => { location.hash = '#/'; });
+  await page.waitForTimeout(800);
+  assert.ok(!(await page.evaluate(() => localStorage.getItem('mymedkitt_open_consults') || '')).includes('6.8'), 'leaving it still clears them');
+  assert.deepEqual(errs, []);
+  await ctx.close();
+});
+
+test('once the consult was closed on another screen the bar stops redrawing', async () => {
+  const { ctx, page } = await home(seedDoc(five()));
+  await resume(page);
+  await page.evaluate(() => { const d = JSON.parse(localStorage.getItem('mymedkitt_open_consults')); d.closed.push(d.slots[0].id); d.slots = []; localStorage.setItem('mymedkitt_open_consults', JSON.stringify(d)); document.dispatchEvent(new Event('visibilitychange')); });
+  await page.evaluate(() => { document.querySelector('.open-consult-bar--closed').dataset.before = '1'; document.dispatchEvent(new Event('visibilitychange')); });
+  assert.equal(await page.locator('.open-consult-bar--closed[data-before]').count(), 1);
+  await ctx.close();
+});
