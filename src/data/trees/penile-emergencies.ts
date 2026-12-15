@@ -619,7 +619,7 @@ Silberstein grouped these as low grade (I to III) and high grade (IV and V), the
     type: 'result',
     module: 6,
     title: 'After Removal',
-    body: `**CHECK:** skin for ulceration, sensation of the distal penis, and the urethra: can he void, is there blood at the meatus? If yes, go to [urethral injury](#/node/pen-urethral).
+    body: `**CHECK:** skin for ulceration, sensation of the distal penis, and the urethra. If he cannot void or there is blood at the meatus, go to [urethral injury](#/node/pen-urethral).
 
 **FOLLOW-UP MATTERS.** The review of post-extrication follow-up lists sequelae including circumcision, partial penectomy, urethroplasty and skin graft [6].
 
