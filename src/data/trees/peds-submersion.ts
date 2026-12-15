@@ -87,7 +87,7 @@ export const PEDS_SUBMERSION_NODES: DecisionNode[] = [
     options: [
       { label: 'Normothermic (>35°C)', description: 'Standard resuscitation', next: 'submersion-rosc-or-term' },
       { label: 'Mild hypothermia (32-35°C)', description: 'Active rewarming, standard PALS', next: 'submersion-mild-hypothermia' },
-      { label: 'Moderate/Severe (<32°C)', description: 'Modified resuscitation, consider ECMO', next: 'submersion-severe-hypothermia' },
+      { label: 'Moderate/Severe (<32°C)', description: '30-32°C: epinephrine at longer intervals (about every 8 min). Below 30°C: max 3 shocks, single epinephrine dose unless immediate ECLS, no amiodarone; consider ECMO', next: 'submersion-severe-hypothermia' },
       { label: 'Unknown temperature', description: 'Obtain rectal/esophageal temp', next: 'submersion-rosc-or-term' },
     ],
   },
