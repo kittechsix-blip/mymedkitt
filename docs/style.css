@@ -8264,6 +8264,31 @@ a,
   cursor: pointer;
 }
 
+/* Calculators and the drug window opened from a consult (components/calc-carry-ui.ts): "From this consult" is the carry caption with its
+   label drawn as a small flat plate (read-only, inset: not a key). Same colours as the drug window's carry chip; no new hue.
+   Clear stays the underlined carry-caption key (44 px). */
+.carry-caption--consult > span:first-child {
+  display: inline-block; padding: 4px 8px;
+  font: 600 13px/1.25 var(--font-sans); color: var(--k-edge-dk, #5E2218);
+  background: #F1E4D3; border: 1px solid var(--k-edge, #C9AE90); border-radius: 4px;
+  box-shadow: inset 0 1px 2px rgba(36,16,4,.18);
+}
+
+/* One plate above the answer: what this consult gave the calculator. The calculator's own label left, value and unit in mono right, never split. */
+.calc-carry-plate {
+  display: flex; flex-direction: column; gap: 6px; margin: 0 0 8px; padding: 7px 8px 8px;
+  background: #F3E8DA; border: 1px solid #D5BFA5; border-radius: 4px; box-shadow: inset 0 1px 2px rgba(36,16,4,.12);
+}
+.calc-carry-plate__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.calc-carry-plate__head { font: 700 13px/1.3 var(--font-sans); color: #3B1710; min-width: 0; }
+.calc-carry-plate__cells { display: flex; flex-direction: column; gap: 4px; }
+.calc-carry-plate__cell {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 10px; min-height: 28px; box-sizing: border-box;
+  padding: 3px 8px; border-radius: 3px; background: #FFFFFF; border: 1px solid #C9AE90;
+}
+.calc-carry-plate__k { font: 500 12px/1.3 var(--font-sans); color: #4A3A30; min-width: 0; }
+.calc-carry-plate__v { flex: 0 0 auto; white-space: nowrap; font: 700 13px/1.3 var(--font-mono); color: #2A1208; }
+
 /* Shared calculator views: Framed light look with the result as an instrument band. Band colour comes only from the colour the app's own result carries (data-tone, set in calculator.ts); neutral until an input is touched. Specialized custom tools retain their own layouts. */
 .calculator-container--obsidian {
   --o-band: #F6EBDD; --o-band-ink: #141414; --o-band-edge: #D9C3AC; --o-band-sub: #39434B;

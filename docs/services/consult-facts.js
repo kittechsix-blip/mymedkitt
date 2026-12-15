@@ -155,6 +155,22 @@ export function createConsultFacts(adapter) {
             st.pending = null;
             adapter.write(st);
         } },
+        /** Set (fact) or remove (null) ONE key of the pending map, e.g. a calculator opened from a consult whose empty slot was released.
+         *  Never creates a pending and never renews its time (`at`); pending becomes null when its last key is removed. */
+        editPending(key, fact) {
+            const st = rd();
+            const p = st.pending;
+            if (!p)
+                return;
+            const next = { ...p.facts };
+            if (fact)
+                next[key] = fact;
+            else
+                delete next[key];
+            const facts = sanitizeMap(next);
+            st.pending = isEmptyMap(facts) ? null : { ...p, facts };
+            adapter.write(st);
+        },
         /**
          * Called when a search result opens a consult. Adopts ONLY into a slot created in this navigation and still empty.
          * A resumed slot is never touched: pending stays pending and the chips stay on Home. Returns the slot's facts.

@@ -6,6 +6,7 @@ import { renderProcedureApp } from './components/procedure-app.js';
 import { router } from './services/router.js';
 import { renderDashboard, stopOpenConsultsTimer } from './components/dashboard.js';
 import { renderSpecialtyView } from './components/specialty-view.js';
+import { consultJustLeft } from './services/consult-origin.js';
 import { renderConsultFlow, renderLoadFailed, leaveConsultScreen, forgetLeftConsult } from './components/consult-flow.js';
 import { renderHubsHome } from './components/hubs-home.js';
 import { renderTricksHome, renderTricksSpecialty } from './components/tricks-home.js';
@@ -326,7 +327,8 @@ function handleCalculator(params) {
         showGlobalTabBar('med-calc');
     }
     const main = clearMain();
-    renderCalculator(main, id);
+    // Opened by the route change that left a consult screen: its numbers fill the boxes (null from Med-Calc, a link, anything else).
+    renderCalculator(main, id, { consult: consultJustLeft() });
 }
 function handleShare(params) {
     const treeId = params['treeId'] ?? '';

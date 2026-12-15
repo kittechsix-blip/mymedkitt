@@ -55,6 +55,8 @@ import { markRangeBar } from './result-range-bar.js';
 import { router } from '../services/router.js';
 import { getFreshPatientContext, getContextFieldTime, setPatientContext, clearPatientContext, formatEnteredTime } from '../services/patient-context.js';
 import { trackCalcOpen, trackCalcSubmit } from '../services/kittmd-analytics.js';
+import { createCalcCarry, type CalcCarry } from './calc-carry-ui.js';
+import type { ConsultOrigin } from '../services/consult-origin.js';
 import { renderBodyText, handleInlineLinkClick, showImageLightbox } from './text-renderer.js';
 import { groupForDrawer, drawerCountText } from './calc-drawer.js';
 
@@ -47689,7 +47691,9 @@ function resolveNextStep(kind: 'calculator' | 'tree', id: string): NextStepTarge
   return t && t.title ? { title: t.title, subtitle: t.subtitle || '' } : null;
 }
 
-export function renderCalculator(container: HTMLElement, calculatorId: string): void {
+/** `opts.consult`: the consult this calculator was opened from (route handler), or null/absent for Med-Calc and links: then everything is as before. */
+export function renderCalculator(container: HTMLElement, calculatorId: string, opts?: { consult?: ConsultOrigin | null }): void {
+  const consult = opts?.consult ?? null;
   const calc = CALCULATORS[calculatorId];
   if (!calc) {
     renderCalcNotFound(container, calculatorId);
@@ -47921,13 +47925,19 @@ export function renderCalculator(container: HTMLElement, calculatorId: string): 
     dock?.sync();
   };
 
+  // Opened from a consult: its numbers fill the boxes (services/calc-carry.ts). Inside a consult patient-context is never read or written.
+  const carry: CalcCarry | null = consult
+    ? createCalcCarry({ calcId: calculatorId, fields: calc.fields, origin: consult, values: fieldValues, display: scoreDisplay, onChange: onFieldChange })
+    : null;
+
   // Render fields
   for (const field of calc.fields) {
     const fieldEl = document.createElement('div');
     fieldEl.className = 'calculator-field';
 
     if (field.type === 'number') {
-      renderNumberField(fieldEl, field, fieldValues, onFieldChange);
+      const input = renderNumberField(fieldEl, field, fieldValues, onFieldChange, consult !== null);
+      carry?.attach(field, input, fieldEl);
     } else if (field.type === 'select') {
       renderSelectField(fieldEl, field, fieldValues, onFieldChange);
     } else {
@@ -47963,8 +47973,12 @@ export function renderCalculator(container: HTMLElement, calculatorId: string): 
   citationSection.appendChild(citList);
   container.appendChild(citationSection);
 
-  // Initial score render
-  updateScore(calc, fieldValues, scoreDisplay);
+  // Initial score render. From a consult: a result shows on arrival only when every box was filled from it; otherwise the answer area is
+  // drawn exactly as with empty boxes and the filled values are held, so the first control touched computes with them. Filling is not a use.
+  const fills = carry ? Object.keys(carry.plan.fills).length > 0 : false;
+  if (carry && fills && carry.plan.allCarried) carry.fill();
+  updateScore(calc, fieldValues, scoreDisplay, !fills);
+  if (carry && fills && !carry.plan.allCarried) carry.fill();
   if (criteriaFirst) dock = mountScoreDock(container, scoreDisplay);
 
   // Pediatric Dose Calculator: a weight gives the condition keys and the card for that weight (peds-weight-card.ts).
@@ -47980,7 +47994,8 @@ function renderNumberField(
   field: CalculatorField,
   values: Record<string, number>,
   onChange: () => void,
-): void {
+  inConsult = false,
+): HTMLInputElement {
   const label = document.createElement('label');
   label.className = 'calculator-field-label';
   label.textContent = field.label;
@@ -48018,18 +48033,20 @@ function renderNumberField(
     carryCaption?.remove(); // typed over: no longer "from earlier"
     carryCaption = null;
 
-    // Capture weight/age to patient context
-    if (field.name === 'weight' && val > 0) {
-      setPatientContext({ weight: val });
-    } else if (field.name === 'age' && val >= 0) {
-      setPatientContext({ age: val });
+    // Capture weight/age to patient context (never inside a consult: it holds that consult's own numbers)
+    if (!inConsult) {
+      if (field.name === 'weight' && val > 0) {
+        setPatientContext({ weight: val });
+      } else if (field.name === 'age' && val >= 0) {
+        setPatientContext({ age: val });
+      }
     }
 
     onChange();
   });
 
   // Auto-fill from patient context only when entered recently (<= 30 min), and say so below.
-  const ctx = getFreshPatientContext();
+  const ctx = inConsult ? {} as ReturnType<typeof getFreshPatientContext> : getFreshPatientContext();
   let carryKey: 'weight' | 'age' | null = null;
   if (field.name === 'weight' && ctx.weight && ctx.weight > 0) {
     input.value = String(ctx.weight);
@@ -48094,6 +48111,7 @@ function renderNumberField(
     points.textContent = isAgeScoring ? 'pts = age' : `+${field.points} pts`;
     container.appendChild(points);
   }
+  return input;
 }
 
 function renderToggleField(
@@ -48418,6 +48436,7 @@ function updateScore(
   calc: CalculatorDefinition,
   values: Record<string, number>,
   display: HTMLElement,
+  track = true,
 ): void {
   // Track calculator usage for KittMD analytics (field structure only, no actual values)
   const fieldNames = calc.fields.map(f => f.name);
@@ -48425,7 +48444,7 @@ function updateScore(
   // Formula-based calculator override
   if (calc.computeResult) {
     const result = calc.computeResult(values);
-    trackCalcSubmit(calc.id, fieldNames, result.label);
+    if (track) trackCalcSubmit(calc.id, fieldNames, result.label);
     display.innerHTML = '';
     display.dataset.tone = resultTone(result.colorVar);
 
@@ -48487,7 +48506,7 @@ function updateScore(
 
   if (result) {
     // Track calculator result for KittMD analytics
-    trackCalcSubmit(calc.id, fieldNames, result.label);
+    if (track) trackCalcSubmit(calc.id, fieldNames, result.label);
 
     const badge = document.createElement('div');
     badge.className = 'calculator-risk-badge';

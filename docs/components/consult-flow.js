@@ -3,6 +3,7 @@ import { obPanel } from './ob-patient.js';
 // Renders stacked decision cards on pearl white background.
 // Uses ConsultFlowController for state management.
 import { consultOpened, consultLeft, routeChanged } from '../services/fact-adoption.js';
+import { setConsultOnScreen, setConsultJustLeft } from '../services/consult-origin.js';
 import { ConsultFlowController } from '../services/consult-flow-controller.js';
 import { getTreeConfig } from '../services/tree-service.js';
 import { createDecisionCard } from './decision-card.js';
@@ -197,6 +198,9 @@ export function leaveConsultScreen() {
     leftConsult = id && currentTreeId
         ? { treeId: currentTreeId, slotId: id, nodeId: leftNode?.id ?? null, title: getConsultTitle(currentTreeId), nodeTitle: leftNode?.title ?? null, ret: crossReturn }
         : null;
+    // The same condition says which consult a calculator opened by this very route change comes from (null after any other screen).
+    setConsultJustLeft(id && currentTreeId ? { slotId: id, treeId: currentTreeId } : null);
+    setConsultOnScreen(null);
     crossReturn = null;
     exitReturns = false; // searchDetour is NOT cleared here: this runs before openConsultFlow during the navigation it belongs to
     unwatchSearchState();
@@ -458,6 +462,7 @@ async function openConsultFlow(container, treeId, options) {
     }
     const heldId = controller.getEngine().getSlotId() ?? slotId;
     setConsultSlot(heldId); // the id the engine actually holds (a dropped slot was replaced)
+    setConsultOnScreen({ slotId: heldId, treeId });
     const factsReady = consultOpened(heldId, treeId); // typed facts from a Home search are adopted into a new empty slot (services/fact-adoption.ts)
     // The way back to the consult whose link opened this one. Home, lists and search never set it (forgetLeftConsult).
     if (hop)
@@ -888,6 +893,7 @@ function renderClosedBar(container, mount = container) {
         }
         controller.getEngine().bindSlot(fresh.id);
         setConsultSlot(fresh.id);
+        setConsultOnScreen({ slotId: fresh.id, treeId: currentTreeId });
         forgetOutline();
         controller.startConsult(currentTreeId, currentEntryNodeId);
         renderFlow(container);
@@ -995,6 +1001,7 @@ function renderOpenBar(container, mount = container) {
                 if (emptyId)
                     releaseSlot(emptyId, Date.now());
                 setConsultSlot(other.id);
+                setConsultOnScreen({ slotId: other.id, treeId: currentTreeId });
                 renderFlow(container);
             }
             else if (emptyId) {

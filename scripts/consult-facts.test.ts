@@ -229,6 +229,27 @@ test('no query text and no fact is written to any storage key other than the fac
   }
 });
 
+for (const make of backends) {
+  const label = make().name;
+  test(`[${label}] editPending: sets or removes one key, keeps its time, empties to null, never invents a pending`, () => {
+    const b = make(); b.addSlot('a');
+    const cf = createConsultFacts(b.adapter);
+    cf.editPending('weight', { value: 90, unit: 'kg', at: T0, source: 'field' });
+    assert.deepEqual(cf.pendingFacts(T0), {}, 'no pending: nothing is created');
+    cf.setPending(readFacts('68yo 80kg').facts, T0, 'nac');
+    cf.editPending('weight', { value: 90, unit: 'kg', at: T0 + 5 * MIN, source: 'field' });
+    let m = cf.pendingFacts(T0 + 6 * MIN);
+    assert.equal(m.weight!.value, 90); assert.equal(m.weight!.source, 'field'); assert.equal(m.age!.value, 68);
+    assert.equal(cf.pendingTree(T0 + 6 * MIN), 'nac');
+    assert.deepEqual(cf.pendingFacts(T0 + PENDING_MS + 1), {}, 'the edit did not renew pending.at');
+    cf.editPending('weight', null);
+    m = cf.pendingFacts(T0 + 6 * MIN); assert.equal(m.weight, undefined); assert.equal(m.age!.value, 68);
+    cf.editPending('age', null); cf.editPending('sex', null);
+    assert.deepEqual(cf.pendingFacts(T0 + 6 * MIN), {});
+    assert.equal(cf.pendingTree(T0 + 6 * MIN), null, 'empty pending is gone');
+  });
+}
+
 test('the two files agree on the key list', () => {
   assert.deepEqual([...KNOWN_KEYS].sort(), [...FACT_KEYS].sort());
 });

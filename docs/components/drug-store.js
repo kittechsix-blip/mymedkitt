@@ -19,6 +19,10 @@ import { matchIndicationKeys, wideFlags } from './indication-keys.js';
 import { buildUsedIn, placeUsedIn } from './drug-used-in.js';
 import { trackDrugView } from '../services/kittmd-analytics.js';
 import { getFreshPatientContext, getContextFieldTime, setPatientContext, formatEnteredTime } from '../services/patient-context.js';
+import { consultOnScreen } from '../services/consult-origin.js';
+import { consultFactSource, inRange } from '../services/calc-carry.js';
+import { usableForMark } from '../services/consult-facts.js';
+import { consultCaption } from './calc-carry-ui.js';
 /**
  * Pharmacy search. Name-prefix matches rank first (keeps "apix", "epi" instant);
  * for queries ≥ 2 chars, also substring-match generic name, drug class, and
@@ -724,7 +728,10 @@ export function buildWeightCalcPanel(calcs, drugCtx) {
     // clinician must tap; anything older is not offered at all (could be the previous patient).
     let carriedValue = false; // true while the input holds an accepted carried weight, untouched
     let carryChip = null;
-    const carried = getFreshPatientContext();
+    // With a consult on screen the weight is that consult's: patient-context (possibly another patient) is neither offered nor written here.
+    const consult = consultOnScreen();
+    const source = consult ? consultFactSource(consult, Date.now()) : null;
+    const carried = source ? {} : getFreshPatientContext();
     if (carried.weight !== undefined && carried.weight >= WEIGHT_MIN_KG && carried.weight <= WEIGHT_MAX_KG) {
         const chipWeight = carried.weight;
         const chip = document.createElement('button');
@@ -745,11 +752,35 @@ export function buildWeightCalcPanel(calcs, drugCtx) {
     // Typed weights are shared with calculators (same bounds as the input: 0.1-300 kg).
     const shareWeight = () => {
         const w = parseFloat(knownInput.value);
-        if (Number.isFinite(w) && w >= WEIGHT_MIN_KG && w <= WEIGHT_MAX_KG)
+        if (!(Number.isFinite(w) && w >= WEIGHT_MIN_KG && w <= WEIGHT_MAX_KG))
+            return;
+        if (!source) {
             setPatientContext({ weight: w });
+            return;
+        }
+        // inside a consult: the consult's weight, only when it differs from the stored one (accepting the pre-fill does not renew its time)
+        const cur = source.facts().weight;
+        if (inRange('weight', 'kg', w) && (!cur || cur.value !== w))
+            source.set('weight', { value: w, unit: 'kg', at: Date.now(), source: 'field' });
     };
+    // The consult's weight opens in the box, WITHOUT calculating.
+    let consultCap = null;
+    const stored = source?.facts().weight;
+    if (source && stored && typeof stored.value === 'number' && stored.unit === 'kg' && usableForMark(stored, Date.now())
+        && stored.value >= WEIGHT_MIN_KG && stored.value <= WEIGHT_MAX_KG) {
+        knownInput.value = String(stored.value);
+        consultCap = consultCaption(stored, Date.now(), 'Clear weight from this consult', () => {
+            knownInput.value = '';
+            consultCap?.remove();
+            consultCap = null;
+            source.clear('weight');
+        });
+        knownPanel.appendChild(consultCap);
+    }
     knownInput.addEventListener('input', () => {
         carriedValue = false;
+        consultCap?.remove();
+        consultCap = null; // typed over: no longer "from this consult"
         // A typed weight supersedes the offer: two different weights must never be in play.
         carryChip?.remove();
         carryChip = null;
