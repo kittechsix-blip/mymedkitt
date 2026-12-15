@@ -215,3 +215,35 @@ test('nothing typed is stored', async () => {
     assert.ok(!dump.includes('magnesium loading dose'), 'typed query is stored');
   } finally { await ctx.close(); }
 });
+
+test('a field left open does not open over the next consult', async () => {
+  const { ctx, page } = await open();
+  try {
+    await page.tap('.consult-search__toggle'); await page.waitForTimeout(300);
+    await page.evaluate(() => { location.hash = '#/tree/anaphylaxis'; });
+    await page.waitForFunction(() => document.querySelector('.consult-flow-header__title')?.textContent?.includes('Anaphylaxis'), null, { timeout: 15000 });
+    await page.waitForTimeout(500);
+    assert.equal(await page.$('.consult-search--open'), null, 'the Search field opened by itself');
+    assert.equal(await page.$(`${RESULTS} .consult-search__everywhere`), null, 'the Recent list painted over the card');
+  } finally { await ctx.close(); }
+});
+
+test('after a detour the Recent list leaves out the consult Exit returns to', async () => {
+  const { ctx, page } = await open();
+  try {
+    await page.locator(OPTS).first().click(); await page.waitForTimeout(700);
+    await page.tap('.consult-search__toggle');
+    await type(page, 'magnesium loading dose');
+    await page.locator(`${RESULTS} .consult-search__everywhere-list li`, { hasText: 'Eclampsia' }).first().tap();
+    await page.waitForTimeout(900);
+    assert.ok((await hash(page)).startsWith('#/tree/eclampsia'));
+    await page.tap('.consult-search__toggle'); await page.waitForTimeout(400);
+    const text = await page.$$eval(`${RESULTS} .consult-search__everywhere-list li`, (l) => l.map((e) => e.innerText));
+    assert.ok(text.length > 0, 'no Recent rows');
+    assert.ok(text.every((t) => !t.includes('Diabetic Ketoacidosis')), text.join(' // '));
+    // Escape on a row closes the field
+    await page.focus(`${RESULTS} .consult-search__everywhere-list li`);
+    await page.keyboard.press('Escape'); await page.waitForTimeout(200);
+    assert.equal(await page.$('.consult-search--open'), null, 'Escape on a row did not close the field');
+  } finally { await ctx.close(); }
+});

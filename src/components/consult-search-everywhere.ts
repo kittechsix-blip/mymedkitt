@@ -66,9 +66,10 @@ function buildRow(r: SearchResult, onPick: PickHandler): HTMLElement {
   return li;
 }
 
-function buildList(rows: SearchResult[], onPick: PickHandler): HTMLElement {
+function buildList(rows: SearchResult[], onPick: PickHandler, name: string): HTMLElement {
   const ul = el('ul', 'consult-search__everywhere-list');
   ul.setAttribute('role', 'listbox');
+  ul.setAttribute('aria-label', name);
   for (const r of rows) ul.appendChild(buildRow(r, onPick));
   return ul;
 }
@@ -97,7 +98,7 @@ export function renderEverywhereGroup(results: HTMLElement, query: string, onPic
   if (st === 'loading' || st === 'limited') {
     block.appendChild(el('p', 'consult-search__status', st === 'loading' ? STATUS_LOADING : STATUS_LIMITED));
   }
-  block.appendChild(buildList(rows, onPick));
+  block.appendChild(buildList(rows, onPick, 'Everywhere in myMedKitt'));
   block.appendChild(el('p', 'consult-search__foot', 'Exit or Back brings you back to this step.'));
   results.style.display = 'block';
   results.appendChild(block);
@@ -110,7 +111,7 @@ function readJson(key: string): unknown {
 }
 
 /** Recent and Most used consults for this device. Read-only, tolerant of bad JSON. */
-export function readUsage(currentTreeId: string | null): { recent: { id: string; title: string }[]; used: Used[] } {
+export function readUsage(exclude: readonly (string | null)[]): { recent: { id: string; title: string }[]; used: Used[] } {
   let recent: { id: string; title: string; t: number }[] = [];
   const rec = readJson(RECENTS_KEY);
   if (Array.isArray(rec)) {
@@ -129,22 +130,23 @@ export function readUsage(currentTreeId: string | null): { recent: { id: string;
     }
     used.sort((a, b) => b.n - a.n || b.last - a.last);
   }
-  const recentShown = recent.filter(e => e.id !== currentTreeId).slice(0, LIST_MAX);
+  const recentShown = recent.filter(e => !exclude.includes(e.id)).slice(0, LIST_MAX);
   const seen = new Set(recentShown.map(e => e.id));
-  const usedShown = used.filter(e => e.id !== currentTreeId && !seen.has(e.id)).slice(0, LIST_MAX);
+  const usedShown = used.filter(e => !exclude.includes(e.id) && !seen.has(e.id)).slice(0, LIST_MAX);
   return { recent: recentShown.map(({ id, title }) => ({ id, title })), used: usedShown.map(({ id, title, n }) => ({ id, title, n })) };
 }
 
 /** Field open with fewer than 2 characters: Recent and Most used. Nothing to list: the box stays hidden. */
-export function renderUsageGroups(results: HTMLElement, currentTreeId: string | null, onPick: PickHandler): void {
+/** `exclude`: the consult on screen, and the one its way back goes to (reached by Exit or the Back chip, never a second copy). */
+export function renderUsageGroups(results: HTMLElement, exclude: readonly (string | null)[], onPick: PickHandler): void {
   clearOurs(results);
-  const { recent, used } = readUsage(currentTreeId);
+  const { recent, used } = readUsage(exclude);
   if (!recent.length && !used.length) return;
   const block = el('div', BLOCK);
   const section = (title: string, rows: SearchResult[]): void => {
     if (!rows.length) return;
     block.appendChild(el('p', 'consult-search__group', title));
-    block.appendChild(buildList(rows, onPick));
+    block.appendChild(buildList(rows, onPick, title));
   };
   const asRow = (id: string, title: string, sublabel: string): SearchResult => ({ type: 'consult', label: title, sublabel, route: `/tree/${id}` });
   section('Recent', recent.map(e => asRow(e.id, e.title, '')));

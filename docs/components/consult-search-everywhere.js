@@ -60,9 +60,10 @@ function buildRow(r, onPick) {
     });
     return li;
 }
-function buildList(rows, onPick) {
+function buildList(rows, onPick, name) {
     const ul = el('ul', 'consult-search__everywhere-list');
     ul.setAttribute('role', 'listbox');
+    ul.setAttribute('aria-label', name);
     for (const r of rows)
         ul.appendChild(buildRow(r, onPick));
     return ul;
@@ -92,7 +93,7 @@ export function renderEverywhereGroup(results, query, onPick) {
     if (st === 'loading' || st === 'limited') {
         block.appendChild(el('p', 'consult-search__status', st === 'loading' ? STATUS_LOADING : STATUS_LIMITED));
     }
-    block.appendChild(buildList(rows, onPick));
+    block.appendChild(buildList(rows, onPick, 'Everywhere in myMedKitt'));
     block.appendChild(el('p', 'consult-search__foot', 'Exit or Back brings you back to this step.'));
     results.style.display = 'block';
     results.appendChild(block);
@@ -106,7 +107,7 @@ function readJson(key) {
     }
 }
 /** Recent and Most used consults for this device. Read-only, tolerant of bad JSON. */
-export function readUsage(currentTreeId) {
+export function readUsage(exclude) {
     let recent = [];
     const rec = readJson(RECENTS_KEY);
     if (Array.isArray(rec)) {
@@ -125,15 +126,16 @@ export function readUsage(currentTreeId) {
         }
         used.sort((a, b) => b.n - a.n || b.last - a.last);
     }
-    const recentShown = recent.filter(e => e.id !== currentTreeId).slice(0, LIST_MAX);
+    const recentShown = recent.filter(e => !exclude.includes(e.id)).slice(0, LIST_MAX);
     const seen = new Set(recentShown.map(e => e.id));
-    const usedShown = used.filter(e => e.id !== currentTreeId && !seen.has(e.id)).slice(0, LIST_MAX);
+    const usedShown = used.filter(e => !exclude.includes(e.id) && !seen.has(e.id)).slice(0, LIST_MAX);
     return { recent: recentShown.map(({ id, title }) => ({ id, title })), used: usedShown.map(({ id, title, n }) => ({ id, title, n })) };
 }
 /** Field open with fewer than 2 characters: Recent and Most used. Nothing to list: the box stays hidden. */
-export function renderUsageGroups(results, currentTreeId, onPick) {
+/** `exclude`: the consult on screen, and the one its way back goes to (reached by Exit or the Back chip, never a second copy). */
+export function renderUsageGroups(results, exclude, onPick) {
     clearOurs(results);
-    const { recent, used } = readUsage(currentTreeId);
+    const { recent, used } = readUsage(exclude);
     if (!recent.length && !used.length)
         return;
     const block = el('div', BLOCK);
@@ -141,7 +143,7 @@ export function renderUsageGroups(results, currentTreeId, onPick) {
         if (!rows.length)
             return;
         block.appendChild(el('p', 'consult-search__group', title));
-        block.appendChild(buildList(rows, onPick));
+        block.appendChild(buildList(rows, onPick, title));
     };
     const asRow = (id, title, sublabel) => ({ type: 'consult', label: title, sublabel, route: `/tree/${id}` });
     section('Recent', recent.map(e => asRow(e.id, e.title, '')));

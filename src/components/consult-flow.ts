@@ -184,6 +184,12 @@ let searchDetour: { fromSlotId: string; toTreeId: string; at: number } | null = 
 const DETOUR_MAX_MS = 5000;
 /** This consult was opened from the Search field's second group: Exit returns to crossReturn instead of leaving. */
 let exitReturns = false;
+let exitReturnsAt = 0;
+const EXIT_RETURN_MAX_MS = 60 * 60 * 1000;
+/** Exit returns to the consult the search was made from: once, within the hour, while the way back still exists. */
+function exitReturnsNow(): boolean {
+  return exitReturns && !!crossReturn && Date.now() - exitReturnsAt < EXIT_RETURN_MAX_MS;
+}
 /** One-shot (sessionStorage): the return record being followed, so the consult it lands on resumes its slot and gets its own way back, not a chip pointing at the consult just left. */
 export const RETURN_HOP_KEY = 'medkitt-return-hop';
 
@@ -318,9 +324,11 @@ export async function renderConsultFlow(container: HTMLElement, treeId: string, 
 
 async function openConsultFlow(container: HTMLElement, treeId: string, options?: FlowOptions): Promise<void> {
   const requestedRoute = window.location.hash;
-  const detour = searchDetour; // one-shot: consumed here, whatever happens next
+  // One-shot: consumed here, whatever happens next; timed now, before the config load, so a slow load cannot expire it.
+  const detour = searchDetour && Date.now() - searchDetour.at < DETOUR_MAX_MS ? searchDetour : null;
   searchDetour = null;
   exitReturns = false;
+  searchOpen = false; // a newly opened consult starts with its Search field closed
   forgetOutline(); // a newly opened consult always starts in Cards
   setBackPending(false);
   pendingFocus = null;
@@ -474,7 +482,8 @@ async function openConsultFlow(container: HTMLElement, treeId: string, options?:
   else crossReturn = null;
   setConsultReturn(crossReturn);
   exitReturns = !!(detour && cameFrom && hop === null && freshEntry && crossReturn
-    && Date.now() - detour.at < DETOUR_MAX_MS && cameFrom.slotId === detour.fromSlotId && treeId === detour.toTreeId);
+    && cameFrom.slotId === detour.fromSlotId && treeId === detour.toTreeId);
+  exitReturnsAt = Date.now();
 
   // Opened from an Open consults row: say where the clinician was, until something changes.
   const opened = getSlot(heldId, Date.now());
@@ -1078,7 +1087,7 @@ function renderConsultSearch(container: HTMLElement): void {
     results.style.display = 'none';
   }
   const onPick = (r: SearchResult): void => pickEverywhere(r, container);
-  const showUsage = (): void => renderUsageGroups(results, currentTreeId, onPick);
+  const showUsage = (): void => renderUsageGroups(results, [currentTreeId, crossReturn?.treeId ?? null], onPick);
 
   // Search logic
   let debounceTimer: ReturnType<typeof setTimeout> | null = null;
@@ -1093,16 +1102,19 @@ function renderConsultSearch(container: HTMLElement): void {
     }, 150);
   });
 
-  // Close on escape
-  input.addEventListener('keydown', (e: KeyboardEvent) => {
+  // Close on escape: in the field, or on a result row (focus then goes back to the Search key)
+  const closeOnEscape = (e: KeyboardEvent): void => {
     if (e.key === 'Escape') {
+      const onRow = e.currentTarget === results;
       searchOpen = false;
       wrapper.classList.remove('consult-search--open');
       toggleBtn.setAttribute('aria-pressed', 'false');
       clearResults();
-      input.blur();
+      if (onRow) toggleBtn.focus(); else input.blur();
     }
-  });
+  };
+  input.addEventListener('keydown', closeOnEscape);
+  results.addEventListener('keydown', closeOnEscape);
 
   watchSearchState(results, () => searchOpen, () => input.value, onPick);
   if (searchOpen) showUsage(); // a re-render with the field still open (e.g. a drug window closed over it)
@@ -1361,14 +1373,14 @@ function renderFlowHeader(container: HTMLElement, categoryId: string): void {
   exitLabel.className = 'consult-flow-header__btn-label';
   exitLabel.textContent = 'Exit';
   exitBtn.appendChild(exitLabel);
-  exitBtn.setAttribute('aria-label', exitReturns && crossReturn
+  exitBtn.setAttribute('aria-label', exitReturnsNow() && crossReturn
     ? `Exit, return to ${crossReturn.title || 'your consult'} where you were`
     : returnRoute
     ? 'Exit consult, return to previous page'
     : sourceCategoryId ? `Exit consult to ${exitCat?.name ?? sourceCategoryId}` : 'Exit consult to Home');
   exitBtn.addEventListener('click', () => {
     if (backPending) return; // a step-back is still landing; leaving now would be undone by it
-    if (exitReturns && crossReturn) { exitReturns = false; returnToOrigin(); return; } // once; then Exit works as today
+    if (exitReturnsNow()) { exitReturns = false; returnToOrigin(); return; } // once; then Exit works as today
     removeContextualToolbar();
     if (returnRoute) {
       const back = returnRoute;
