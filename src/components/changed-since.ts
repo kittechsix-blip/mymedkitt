@@ -1,6 +1,6 @@
-import { getTreeConfig } from '../services/tree-service.js';
+import { getBundledNodes } from '../services/tree-service.js';
 import { getConsultTitle } from './consult-flow.js';
-import { changedConsults, hashText, isUnseen, markStepSeen, nodeText } from '../services/changed-steps.js';
+import { beginVisit, changedConsults, markStepSeen, seenRecord } from '../services/changed-steps.js';
 
 const TEXT = 'Changed since you last opened';
 const CAP = 3;
@@ -13,7 +13,7 @@ export function mountChangedSince(hero: HTMLElement): void {
   void (async () => {
     try {
       const rows = await changedConsults(
-        async (id) => { const t = await getTreeConfig(id); return t && Array.isArray(t.nodes) ? t.nodes : null; },
+        (id) => getBundledNodes(id),
         (id) => getConsultTitle(id),
       );
       if (!rows.length || !hero.isConnected || !onHome()) return;
@@ -64,25 +64,45 @@ export function mountChangedSince(hero: HTMLElement): void {
   })();
 }
 
-/** Marks changed step cards inside `root`; a mark that has been on screen ~1.2 s is recorded as seen. */
-export function paintChangedMarks(root: HTMLElement, treeId: string, nodes: Array<Record<string, any>>): void {
+// Current bundle hashes per consult, filled once the bundled module has loaded for this open.
+const ready = new Map<string, Record<string, string>>();
+
+/** Once per consult open: hash the bundled nodes (not the live config), update the record, then call onReady. Never blocks the open. */
+export function beginChangedVisit(treeId: string, onReady: () => void): void {
+  ready.delete(treeId);
+  void (async () => {
+    try {
+      const nodes = await getBundledNodes(treeId);
+      if (!nodes) return;
+      ready.set(treeId, beginVisit(treeId, nodes));
+      onReady();
+    } catch { /* no marks */ }
+  })();
+}
+
+/** Marks the active step card when its text differs from the record; recorded as seen after ~1.2 s on screen. */
+export function paintChangedMarks(root: HTMLElement, treeId: string): void {
   try {
-    const byId = new Map<string, Record<string, any>>();
-    for (const n of nodes) if (n && n.id) byId.set(n.id, n);
-    for (const card of Array.from(root.querySelectorAll<HTMLElement>('.decision-card[data-node-id]'))) {
+    const cur = ready.get(treeId);
+    if (!cur) return;
+    const rec = seenRecord(treeId);
+    if (!rec) return;
+    for (const card of Array.from(root.querySelectorAll<HTMLElement>('.decision-card--active[data-node-id]'))) {
       const id = card.getAttribute('data-node-id') || '';
-      const node = byId.get(id);
-      if (!node) continue;
-      const hash = hashText(nodeText(node));
-      if (!isUnseen(treeId, id, hash)) continue;
+      const hash = cur[id];
+      if (!hash || rec[id] === hash) continue;
       if (!card.querySelector(':scope > .changed-since-mark')) {
         const m = document.createElement('p');
         m.className = 'changed-since-mark';
         m.textContent = TEXT;
         card.prepend(m);
       }
+      if (card.dataset.changedTimer) continue;
+      card.dataset.changedTimer = '1';
       setTimeout(() => {
-        if (card.isConnected && card.getClientRects().length > 0) markStepSeen(treeId, id, hash);
+        if (!card.isConnected) return;
+        const r = card.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) markStepSeen(treeId, id, hash);
       }, SEEN_MS);
     }
   } catch { /* no marks */ }

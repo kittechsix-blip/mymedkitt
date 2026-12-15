@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  SEEN_STEPS_KEY, nodeText, hashText, hashNodes, diffSteps, beginVisit, isUnseen, markStepSeen, changedConsults,
+  SEEN_STEPS_KEY, nodeText, hashText, hashNodes, diffSteps, beginVisit, seenRecord, markStepSeen, changedConsults, mapLimit,
 } from '../src/services/changed-steps.ts';
 
 class Mem {
@@ -11,6 +11,7 @@ class Mem {
 }
 function fresh() { const m = new Mem(); (globalThis as any).localStorage = m; return m; }
 const rec = (m: Mem) => JSON.parse(m.getItem(SEEN_STEPS_KEY) || '{}');
+const isUnseen = (t: string, id: string, h: string) => { const r = seenRecord(t); return !!r && r[id] !== h; };
 const nodes = (): any[] => [
   { id: 'a', title: 'A', body: 'one two', next: 'b', treatment: { drug: 'x', dose: '5 mg', id: 'q' } },
   { id: 'b', title: 'B', options: [{ label: 'Yes', next: 'a' }] },
@@ -89,4 +90,31 @@ test('changedConsults sorts by count then recency; skips null and untitled', asy
   const rows = await changedConsults(load, (id) => id === 'untitled' ? null : id.toUpperCase());
   assert.deepEqual(rows.map((r) => r.treeId), ['two', 'recent', 'one']);
   assert.equal(rows[0].count, 2); assert.equal(rows[0].first, 'a');
+});
+
+test('mapLimit keeps at most 4 loads in flight and returns results in order', async () => {
+  let flight = 0, peak = 0;
+  const out = await mapLimit(Array.from({ length: 12 }, (_, i) => i), 4, async (i) => {
+    flight++; peak = Math.max(peak, flight);
+    await new Promise((r) => setTimeout(r, 2));
+    flight--; return i * 2;
+  });
+  assert.equal(peak, 4);
+  assert.deepEqual(out, Array.from({ length: 12 }, (_, i) => i * 2));
+  let f2 = 0, p2 = 0;
+  const m = fresh();
+  m.setItem(SEEN_STEPS_KEY, JSON.stringify(Object.fromEntries(Array.from({ length: 10 }, (_, i) => ['t' + i, { a: 'old' }]))));
+  await changedConsults(async () => { f2++; p2 = Math.max(p2, f2); await new Promise((r) => setTimeout(r, 2)); f2--; return nodes(); }, () => 'T');
+  assert.ok(p2 <= 4 && p2 > 1);
+});
+
+test('a failed write drops the consult record so the plate cannot stick', () => {
+  const m = fresh(); beginVisit('t', nodes());
+  const n = nodes(); n[0].body = 'changed';
+  const cur = beginVisit('t', n);
+  let first = true;
+  const set = m.setItem.bind(m);
+  m.setItem = (k: string, v: string) => { if (first) { first = false; throw new Error('quota'); } set(k, v); };
+  markStepSeen('t', 'a', cur.a);
+  assert.equal('t' in rec(m), false);
 });

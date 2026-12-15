@@ -87,8 +87,11 @@ function readAll() {
 function writeAll(o) {
     try {
         localStorage.setItem(SEEN_STEPS_KEY, JSON.stringify(o));
+        return true;
     }
-    catch { /* storage full: the plate just does not show */ }
+    catch {
+        return false;
+    }
 }
 /** Call once per consult open. First open writes the record; later opens drop removed steps. Returns current hashes. */
 export function beginVisit(treeId, nodes) {
@@ -109,16 +112,20 @@ export function beginVisit(treeId, nodes) {
     catch { /* no record kept */ }
     return cur;
 }
-/** True when a record exists for the consult and this step's recorded hash differs from the current one. */
-export function isUnseen(treeId, nodeId, curHash) {
+/** The consult's stored record, or null when there is none (read once per paint). */
+export function seenRecord(treeId) {
     const rec = readAll()[treeId];
-    return isObj(rec) && rec[nodeId] !== curHash;
+    return isObj(rec) ? rec : null;
 }
+/** Record a step as seen. If the write fails, drop this consult's record and write again, so a full store cannot leave a plate that never clears. */
 export function markStepSeen(treeId, nodeId, hash) {
     const all = readAll();
     if (!isObj(all[treeId]))
         return;
     all[treeId][nodeId] = hash;
+    if (writeAll(all))
+        return;
+    delete all[treeId];
     writeAll(all);
 }
 function lastOpen(id) {
@@ -133,11 +140,25 @@ function lastOpen(id) {
         return 0;
     }
 }
+export const MAX_LOADS = 4;
+/** Map with at most `limit` calls in flight, results in input order. */
+export async function mapLimit(items, limit, fn) {
+    const out = new Array(items.length);
+    let next = 0;
+    const worker = async () => {
+        while (next < items.length) {
+            const i = next++;
+            out[i] = await fn(items[i]);
+        }
+    };
+    await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+    return out;
+}
 /** One row per recorded consult with changed/new/removed steps, sorted count desc then most recently opened. */
 export async function changedConsults(loadNodes, titleOf) {
     const all = readAll();
     const ids = Object.keys(all).filter((id) => isObj(all[id]));
-    const loaded = await Promise.all(ids.map((id) => loadNodes(id).catch(() => null)));
+    const loaded = await mapLimit(ids, MAX_LOADS, (id) => loadNodes(id).catch(() => null));
     const rows = [];
     ids.forEach((treeId, i) => {
         const nodes = loaded[i];

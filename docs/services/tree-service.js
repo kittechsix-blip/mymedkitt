@@ -141,6 +141,17 @@ async function loadCriticalActionsOnly(treeId) {
     const config = await loadHardcodedFallback(treeId);
     return config?.criticalActions;
 }
+/** Nodes from the bundled (deployed) tree module only: the canonical source for "changed since you last opened". */
+export async function getBundledNodes(treeId) {
+    if (isTreeHidden(treeId))
+        return null;
+    try {
+        return (await loadHardcodedFallback(treeId))?.nodes ?? null;
+    }
+    catch {
+        return null;
+    }
+}
 /** Hardcoded fallback — dynamically import the tree file */
 async function loadHardcodedFallback(treeId) {
     const TREE_IMPORTS = {
