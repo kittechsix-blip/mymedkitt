@@ -136,7 +136,7 @@ export const POST_ROSC_NODES: DecisionNode[] = [
     citation: [2, 3],
     options: [
       {
-        label: 'No — comatose (GCS motor ≤3)',
+        label: 'No — not following commands (GCS motor <6)',
         description: 'Not following commands, no purposeful movement',
         next: 'rosc-ttm-coma',
         urgency: 'critical',
