@@ -468,7 +468,7 @@ export const ACUTE_AGITATION_MODULE_LABELS = [
 ];
 
 export const ACUTE_AGITATION_CITATIONS: Citation[] = [
-  { num: 1, text: 'ACEP Clinical Policy: Critical Issues in the Evaluation and Management of Adult Patients Presenting to the Emergency Department With Severe Agitation. Ann Emerg Med. 2024;83:e1-e30.' },
+  { num: 1, text: 'Thiessen MEW, et al. Clinical Policy: Critical Issues in the Evaluation and Management of Adult Out-of-Hospital or Emergency Department Patients Presenting With Severe Agitation. Ann Emerg Med. 2024;83(1):e1-e30. https://pubmed.ncbi.nlm.nih.gov/38105109/' },
   { num: 2, text: 'Richmond JS, et al. Verbal De-escalation of the Agitated Patient: Consensus Statement of the American Association for Emergency Psychiatry Project BETA De-escalation Workgroup. West J Emerg Med 2012;13:17-25.' },
   { num: 3, text: 'Wilson MP, et al. The Psychopharmacology of Agitation: Consensus Statement of the American Association for Emergency Psychiatry Project BETA. West J Emerg Med 2012;13:26-34.' },
   { num: 4, text: 'Shenvi C, et al. Managing Delirium and Agitation in the Older ED Patient: The ADEPT Tool. Ann Emerg Med 2020;75:136-45.' },
