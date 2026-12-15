@@ -73,7 +73,7 @@ export const PEDS_SUBMERSION_NODES = [
         options: [
             { label: 'Normothermic (>35°C)', description: 'Standard resuscitation', next: 'submersion-rosc-or-term' },
             { label: 'Mild hypothermia (32-35°C)', description: 'Active rewarming, standard PALS', next: 'submersion-mild-hypothermia' },
-            { label: 'Moderate/Severe (<32°C)', description: 'Modified resuscitation, consider ECMO', next: 'submersion-severe-hypothermia' },
+            { label: 'Moderate/Severe (<32°C)', description: '30-32°C: epinephrine at longer intervals (about every 8 min). Below 30°C: max 3 shocks, single epinephrine dose unless immediate ECLS, no amiodarone; consider ECMO', next: 'submersion-severe-hypothermia' },
             { label: 'Unknown temperature', description: 'Obtain rectal/esophageal temp', next: 'submersion-rosc-or-term' },
         ],
     },
@@ -190,7 +190,7 @@ export const PEDS_SUBMERSION_NODES = [
         type: 'info',
         module: 4,
         title: 'Seizure Management',
-        body: '**Post-submersion seizures:**\n\n**First-line:** [Lorazepam](#/drug/lorazepam/seizure)\n• 0.1 mg/kg IV (max 4 mg)\n• May repeat x1 in 5 minutes\n\n**Second-line:** [Levetiracetam](#/drug/levetiracetam/seizure)\n• 60 mg/kg IV (max 4500 mg)\n• OR fosphenytoin 20 mg PE/kg\n\n**Refractory status:**\n• Intubate if not already\n• Midazolam or propofol infusion\n• Neurology consultation\n\n**Important considerations:**\n• Seizures may be due to hypoxic-ischemic injury\n• Also consider: hypoglycemia, hyponatremia, trauma\n• Aggressive treatment — seizures worsen brain injury\n• Continuous EEG monitoring in ICU',
+        body: '**Post-submersion seizures:**\n\n**First-line:** [Lorazepam](#/drug/lorazepam/seizure)\n• 0.1 mg/kg IV (max 4 mg)\n• May repeat x1 in 5 minutes\n\n**Second-line:** [Levetiracetam](#/drug/levetiracetam/status-epilepticus)\n• 60 mg/kg IV (max 4500 mg)\n• OR fosphenytoin 20 mg PE/kg\n\n**Refractory status:**\n• Intubate if not already\n• Midazolam or propofol infusion\n• Neurology consultation\n\n**Important considerations:**\n• Seizures may be due to hypoxic-ischemic injury\n• Also consider: hypoglycemia, hyponatremia, trauma\n• Aggressive treatment — seizures worsen brain injury\n• Continuous EEG monitoring in ICU',
         citation: [7, 11],
         next: 'submersion-post-arrest',
     },
@@ -240,7 +240,7 @@ export const PEDS_SUBMERSION_NODES = [
         type: 'info',
         module: 6,
         title: 'ED Observation Criteria',
-        body: '**ED observation for low-risk patients:**\n\n**Observe for 4-8 hours if:**\n• GCS 15, normal mentation throughout\n• SpO2 ≥95% on room air at 4-6 hours\n• Normal vital signs\n• No respiratory symptoms or symptoms resolving\n• Adequate home observation possible\n\n**Safe discharge criteria at 4-8 hours:**\n• Asymptomatic throughout observation\n• Normal SpO2 on room air\n• Normal respiratory exam\n• Reliable caregiver for home observation\n\n**Return precautions:**\n• Any difficulty breathing\n• Persistent cough\n• Drowsiness or confusion\n• Vomiting\n• Fever',
+        body: '**ED observation for low-risk patients:**\n\n**Observe for 4-8 hours if:**\n• GCS 15, normal mentation throughout\n• SpO2 ≥95% on room air at 4-6 hours\n• Normal vital signs\n• No respiratory symptoms or symptoms resolving\n• Adequate home observation possible\n\n**Safe discharge criteria after at least 6 hours of observation:**\n• Asymptomatic throughout observation\n• Normal SpO2 on room air\n• Normal respiratory exam\n• Reliable caregiver for home observation\n\n**Return precautions:**\n• Any difficulty breathing\n• Persistent cough\n• Drowsiness or confusion\n• Vomiting\n• Fever',
         citation: [9, 10],
         calculatorLinks: [
             { id: 'submersion-observation', label: 'Observation Criteria' },
