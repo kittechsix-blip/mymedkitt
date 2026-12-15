@@ -275,7 +275,7 @@ export const SUPRAGLOTTIC_AIRWAY_NODES: DecisionNode[] = [
     title: 'Disposition / Handoff',
     body: 'Document indication, device, size, attempts, EtCO2/ventilation evidence, complications, and definitive airway plan.\n\nHandoff must explicitly state whether the SGA is a bridge or the current airway plan.',
     citation: [1, 2, 3],
-    recommendation: 'Secure device, monitor continuously, and communicate whether this is bridge oxygenation or definitive short-term airway management.',
+    recommendation: 'Secure device, monitor continuously, and communicate whether this is bridge oxygenation or the planned short-term airway.',
     confidence: 'recommended',
     summary: 'Document device/size/attempts/confirmation and whether the SGA is bridge or endpoint.',
   },
