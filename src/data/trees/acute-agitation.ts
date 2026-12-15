@@ -291,7 +291,7 @@ export const ACUTE_AGITATION_NODES: DecisionNode[] = [
     type: 'info',
     module: 3,
     title: 'Rescue Sedation',
-    body: '**Inadequate response at 15-20 min:**\n\n**If gave antipsychotic alone:**\n→ Add benzodiazepine (midazolam 5 mg or lorazepam 2 mg)\n\n**If gave benzodiazepine alone:**\n→ Consider antipsychotic (olanzapine 10 mg or ziprasidone 20 mg)\n\n**If gave antipsychotic + benzo:**\n→ Reassess for organic cause\n→ Consider ketamine if safety risk escalates\n\n**Refractory agitation (>10 mg lorazepam/hr or >40 mg/4h):**\n→ Consider phenobarbital loading\n→ Consider propofol infusion (requires intubation)\n→ ICU admission',
+    body: '**Inadequate response at 15-20 min:**\n\n**If gave antipsychotic alone:**\n→ Add benzodiazepine (midazolam 5 mg or lorazepam 2 mg)\n\n**If gave benzodiazepine alone:**\n→ Consider antipsychotic (ziprasidone 20 mg IM)\n→ Avoid IM olanzapine after a parenteral benzodiazepine (excessive sedation, cardiorespiratory depression)\n\n**If gave antipsychotic + benzo:**\n→ Reassess for organic cause\n→ Consider ketamine if safety risk escalates\n\n**Refractory agitation (>10 mg lorazepam/hr or >40 mg/4h):**\n→ Consider phenobarbital loading\n→ Consider propofol infusion (requires intubation)\n→ ICU admission',
     citation: [1, 5],
     next: 'agit-reassess',
     summary: 'Add complementary agent. If refractory (>40 mg lorazepam/4h), consider phenobarbital or ICU.',
