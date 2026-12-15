@@ -752,6 +752,10 @@ export function buildWeightCalcPanel(calcs, drugCtx) {
     // Typed weights are shared with calculators (same bounds as the input: 0.1-300 kg).
     const shareWeight = () => {
         const w = parseFloat(knownInput.value);
+        if (source && knownInput.value.trim() === '') {
+            source.clear('weight');
+            return;
+        } // emptied inside a consult: the consult has no weight
         if (!(Number.isFinite(w) && w >= WEIGHT_MIN_KG && w <= WEIGHT_MAX_KG))
             return;
         if (!source) {

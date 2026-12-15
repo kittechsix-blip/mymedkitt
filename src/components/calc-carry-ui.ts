@@ -95,8 +95,12 @@ export function createCalcCarry(args: {
         // typed over: no longer "from this consult"
         const f = plan.fills[field.name];
         if (entry.cap && (!f || input.value !== String(f.value))) { drop(entry); renderPlate(); }
+      });
+      // The consult's number changes only when the entry is committed (change/blur), never per keystroke: "8" on the way to "80" is not a weight.
+      input.addEventListener('change', () => {
+        if (input.value.trim() === '') { source.clear(m.key); if (entry.cap) { drop(entry); renderPlate(); } return; }
         const fact = typedFact(m, input.value, Date.now());
-        if (fact) source.set(m.key, fact);
+        if (fact) source.set(m.key, fact); // invalid or out of range: the stored fact stays as it was
       });
     },
     fill() {

@@ -46237,7 +46237,7 @@ export function renderCalculator(container, calculatorId, opts) {
     };
     // Opened from a consult: its numbers fill the boxes (services/calc-carry.ts). Inside a consult patient-context is never read or written.
     const carry = consult
-        ? createCalcCarry({ calcId: calc.id, fields: calc.fields, origin: consult, values: fieldValues, display: scoreDisplay, onChange: onFieldChange })
+        ? createCalcCarry({ calcId: calculatorId, fields: calc.fields, origin: consult, values: fieldValues, display: scoreDisplay, onChange: onFieldChange })
         : null;
     // Render fields
     for (const field of calc.fields) {

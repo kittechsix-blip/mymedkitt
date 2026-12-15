@@ -125,6 +125,7 @@ test('(a) real path: a Home search, the consult, NAC Dosing: weight 80 from this
   assert.ok(!(await events(page)).includes('calc_submit'), 'filling is not a use');
   // typing 90: the consult's weight changes (source field), patient-context does not
   await page.locator('.calculator-number-input').fill('90');
+  await page.locator('.calculator-number-input').blur();
   assert.equal((await pendingFacts(page)).weight.value, 90); assert.equal((await pendingFacts(page)).weight.source, 'field'); assert.equal((await pendingFacts(page)).weight.unit, 'kg');
   assert.equal(await pcRaw(page), before62);
   s = await calcState(page);
@@ -197,12 +198,15 @@ test('(b2) typing into a mapped box writes the consult fact (valid in-range only
   assert.deepEqual(s.consultCaps, ['From this consult · typed 2 h ago']); assert.equal(s.plateHead, 'From this consult · typed 2 h ago');
   assert.deepEqual(s.inputs, ['118', '']);
   await page.locator('.calculator-number-input').nth(1).fill('90'); // unfilled mapped box
+  await page.locator('.calculator-number-input').nth(1).blur();
   let f = await slotFacts(page);
   assert.equal(f.sbp.value, 90); assert.equal(f.sbp.unit, 'mmHg'); assert.equal(f.sbp.source, 'field'); assert.ok(Date.now() - f.sbp.at < 10000);
   assert.equal(f.hr.value, 118, 'the other fact keeps its time'); assert.ok(Date.now() - f.hr.at > 3600000);
   await page.locator('.calculator-number-input').nth(1).fill('9999'); // out of range: nothing written
+  await page.locator('.calculator-number-input').nth(1).blur();
   assert.equal((await slotFacts(page)).sbp.value, 90);
   await page.locator('.calculator-number-input').first().fill('120'); // typed over the filled box
+  await page.locator('.calculator-number-input').first().blur();
   s = await calcState(page);
   assert.deepEqual(s.consultCaps, []); assert.equal(s.plateCount, 0);
   assert.equal((await slotFacts(page)).hr.value, 120);
@@ -289,6 +293,7 @@ test('(e) the drug window inside a consult: the consult weight opens in the box,
   assert.deepEqual((await slotFacts(page)).weight, w0, 'same value, same time');
   // a different weight is the consult\'s new weight (source field), patient-context still 62
   await panel.locator('input.dose-calc-input').first().fill('90');
+  await panel.locator('input.dose-calc-input').first().blur();
   assert.equal(await panel.locator('.carry-caption--consult').count(), 0, 'typed over');
   await panel.locator('.dose-calc-go-btn').first().tap();
   const w1 = (await slotFacts(page)).weight;
@@ -336,6 +341,59 @@ test('(e3) the drug window with no consult on screen is today: the "Use 62 kg" c
   await panel.locator('input.dose-calc-input').first().fill('75');
   await panel.locator('.dose-calc-go-btn').first().click();
   assert.equal(JSON.parse(await pcRaw(page)).weight, 75);
+  assert.deepEqual(errs, []);
+  await ctx.close();
+});
+
+test('(g) the consult number changes on commit, never per keystroke: 80 -> "8" never stores 8; empty on blur removes the fact', async () => {
+  const { ctx, page, errs } = await home({ doc: seedDoc({ weight: fact(80, 'kg', at5()) }) });
+  await resume(page);
+  await toCalc(page, 'nac-dosing');
+  const box = page.locator('.calculator-number-input');
+  const w0 = (await slotFacts(page)).weight;
+  await box.click();
+  await page.keyboard.press('End'); await page.keyboard.press('Backspace'); // "8", no change event yet
+  assert.equal(await box.inputValue(), '8');
+  assert.deepEqual((await slotFacts(page)).weight, w0, 'the stored weight is still 80, same time');
+  assert.equal((await calcState(page)).consultCaps.length, 0, 'typed over: caption gone at once');
+  // select all, 9, 0, blur: 90 stored; "9" on the way was never stored
+  await page.keyboard.press('Control+A'); await page.keyboard.press('Meta+A');
+  await page.keyboard.type('9');
+  assert.deepEqual((await slotFacts(page)).weight, w0);
+  await page.keyboard.type('0');
+  await box.blur();
+  assert.equal((await slotFacts(page)).weight.value, 90); assert.equal((await slotFacts(page)).weight.source, 'field');
+  // out of range on commit: the stored fact stays
+  await box.fill('9999'); await box.blur();
+  assert.equal((await slotFacts(page)).weight.value, 90);
+  // emptied on commit: the fact is removed
+  await box.click(); await page.keyboard.press('Control+A'); await page.keyboard.press('Meta+A'); await page.keyboard.press('Backspace');
+  assert.equal((await slotFacts(page)).weight.value, 90, 'not before the commit');
+  await box.blur();
+  assert.equal((await slotFacts(page)).weight, undefined);
+  assert.deepEqual(errs, []);
+  await ctx.close();
+});
+
+test('(g2) the drug window weight box: per-keystroke never stores; emptied on change removes the consult weight', async () => {
+  const { ctx, page, errs } = await home({ doc: seedDoc({ weight: fact(80, 'kg', at5()) }) });
+  await resume(page);
+  await page.locator('button:has-text("Search")').first().tap();
+  await page.locator('.consult-search__input').fill('epinephrine');
+  await page.waitForTimeout(900);
+  await page.locator('.dashboard-hero-search__result', { hasText: 'Epinephrine' }).first().tap();
+  await page.waitForSelector('.drug-window .modal-body');
+  await page.locator('.drug-window .dose-calc-link').first().tap();
+  const panel = page.locator('.dose-calc-panel:visible').first();
+  await panel.waitFor();
+  const box = panel.locator('input.dose-calc-input').first();
+  const w0 = (await slotFacts(page)).weight;
+  await box.click(); await page.keyboard.press('End'); await page.keyboard.press('Backspace');
+  assert.equal(await box.inputValue(), '8');
+  assert.deepEqual((await slotFacts(page)).weight, w0);
+  await page.keyboard.press('Control+A'); await page.keyboard.press('Meta+A'); await page.keyboard.press('Backspace');
+  await box.blur();
+  assert.equal((await slotFacts(page)).weight, undefined);
   assert.deepEqual(errs, []);
   await ctx.close();
 });
