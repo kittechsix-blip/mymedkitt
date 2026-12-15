@@ -6878,6 +6878,31 @@ img[data-full-size]:focus-visible { outline: 3px solid var(--color-primary, #8A3
 /* one age line for the whole strip when its numbers were typed together (within 5 minutes); same 13 px as the bar's own text */
 .patient-strip__agoline { flex: 1 1 100%; font: 500 13px/1.25 var(--font-sans); color: #5B4636; }
 
+/* "Your patient" plate (value-mark.ts). Flat read-only material (no shadow, no gradient, not a key): paper-cream plate with an umber rule, the
+   typed number in Plex Mono, a notch pointing at the band it falls in. Umber = where you are. Nothing else on the card changes. */
+.rsi-t03 {
+  --t03-ink: #141414; --t03-umber: var(--color-umber, #8A3324);
+  position: relative; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; row-gap: 0;
+  min-height: 40px; margin: 0 0 4px; padding: 8px 14px 8px 16px;
+  background: #F8F0E4; color: var(--t03-ink); border: 2px solid var(--t03-umber); border-left-width: 8px; border-radius: 4px;
+  box-shadow: none; text-shadow: none;
+}
+.rsi-t03::after { /* notch under the plate, pointing down at the key it belongs to */
+  content: ""; position: absolute; left: 26px; bottom: -9px; width: 14px; height: 14px; box-sizing: border-box;
+  background: #F8F0E4; border-right: 2px solid var(--t03-umber); border-bottom: 2px solid var(--t03-umber); transform: rotate(45deg);
+}
+.rsi-t03__who { font: 700 14px/24px var(--font-sans); color: var(--t03-umber); }
+.rsi-t03__val { font: 600 20px/24px 'IBM Plex Mono', var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -.01em; color: var(--t03-ink); }
+.rsi-t03__ago { font: 500 13px/24px var(--font-sans); color: #5E6A74; }
+/* on a drawn scale the plate sits under the scale and the notch points up at the lit band */
+.rsi-t03--scale { margin: 12px 0 8px; }
+.rsi-t03--scale::after { bottom: auto; top: -9px; transform: rotate(225deg); }
+.rsi-scale .rsi-t03-lit { background: #F0D9CF !important; box-shadow: inset 4px 0 0 var(--color-umber, #8A3324); }
+.rsi-scale--strip .rsi-t03-lit { box-shadow: none; }
+.rsi-scale--strip .rsi-cut.rsi-t03-lit { box-shadow: inset 0 4px 0 var(--color-umber, #8A3324); }
+.rsi-scale--strip .rsi-lab.rsi-t03-lit { box-shadow: none; }
+@media (max-width: 380px) { .rsi-t03__val { font-size: 18px; } }
+
 .open-consult-note--resume {
   margin: 0 0 12px;
   display: block;

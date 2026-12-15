@@ -54,6 +54,7 @@ import { recordRecent } from '../services/recent-answers.js';
 import { showDrugModal } from './drug-store.js';
 import type { SearchResult } from '../services/search-service.js';
 import { buildPatientStrip, patientFactsFor, dropPatientUndo } from './patient-strip.js';
+import { drawValueMarks } from './value-mark.js';
 import { getToolbarConfig } from '../data/toolbar-configs.js';
 import { buildCardNav, showCardNavHint, attachCardSwipe } from './card-nav.js';
 import type { CardNavHandlers } from './card-nav.js';
@@ -836,6 +837,9 @@ function renderFlow(container: HTMLElement): void {
   // Contextual toolbar
   renderContextualToolbar(currentTreeId ?? '', controller, currentEntryNodeId ?? '', currentConfig?.moduleLabels);
 
+  // "Your patient" marks on number-band steps (only when this consult holds a typed number that fits)
+  drawValueMarks(container, controller.getEngine().getSlotId());
+
   // Auto-scroll to active card on session restore
   if (cardStack.length > 0) {
     requestAnimationFrame(() => {
@@ -1035,6 +1039,7 @@ function refreshOpenBar(container: HTMLElement): void {
     const firstKey = inStrip ? buttons.find(b => b.closest('.patient-strip')) : undefined;
     (same ?? firstKey ?? buttons[0])?.focus({ preventScroll: true });
   }
+  drawValueMarks(container, controller.getEngine().getSlotId()); // a number removed or put back: the marks follow
 }
 
 /** Render the consult search bar below the header */
