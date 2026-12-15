@@ -485,7 +485,7 @@ export const HYPOTENSION_WORKUP_NODES: DecisionNode[] = [
     type: 'info',
     module: 6,
     title: 'Source Control',
-    body: '**Source control within 6-12 hours is critical for septic shock.**\n\n**Source control priorities:**\n• **Drainage:** abscess (percutaneous or surgical), empyema, biliary\n• **Debridement:** necrotizing fasciitis, gas gangrene\n• **Device removal:** infected lines, hardware, grafts\n• **Definitive surgery:** perforated viscus, bowel ischemia\n\n**Percutaneous drainage preferred when feasible** — lower morbidity than surgery.\n\n**Imaging for source:**\n• CT abdomen/pelvis for intra-abdominal\n• CT chest for pulmonary/pleural\n• Echo for endocarditis\n• MRI for epidural abscess, osteomyelitis',
+    body: '**Source control as early as possible, ideally within 6 hours of diagnosis, is critical for septic shock.**\n\n**Source control priorities:**\n• **Drainage:** abscess (percutaneous or surgical), empyema, biliary\n• **Debridement:** necrotizing fasciitis, gas gangrene\n• **Device removal:** infected lines, hardware, grafts\n• **Definitive surgery:** perforated viscus, bowel ischemia\n\n**Percutaneous drainage preferred when feasible** — lower morbidity than surgery.\n\n**Imaging for source:**\n• CT abdomen/pelvis for intra-abdominal\n• CT chest for pulmonary/pleural\n• Echo for endocarditis\n• MRI for epidural abscess, osteomyelitis',
     citation: [5, 6],
     next: 'hypotension-disposition',
 
