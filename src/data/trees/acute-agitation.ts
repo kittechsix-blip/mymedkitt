@@ -474,7 +474,7 @@ export const ACUTE_AGITATION_CITATIONS: Citation[] = [
   { num: 4, text: 'Shenvi C, et al. Managing Delirium and Agitation in the Older ED Patient: The ADEPT Tool. Ann Emerg Med 2020;75:136-45.' },
   { num: 5, text: 'ACEP Task Force Report on Hyperactive Delirium with Severe Agitation in Emergency Settings. 2021.' },
   { num: 6, text: 'ASAM Clinical Practice Guideline on Alcohol Withdrawal Management. 2020.' },
-  { num: 7, text: 'Martel M, et al. A Randomized Double-Blind Trial of Intramuscular Midazolam, Olanzapine, Ziprasidone, or Haloperidol for Acute Undifferentiated Agitation in the ED. Ann Emerg Med 2019;74:e57.' },
+  { num: 7, text: 'Klein LR, Driver BE, et al. Intramuscular Midazolam, Olanzapine, Ziprasidone, or Haloperidol for Treating Acute Agitation in the Emergency Department. Ann Emerg Med 2018;72(4):374-385. https://pubmed.ncbi.nlm.nih.gov/29885904/' },
   { num: 8, text: 'Strote J, et al. Rhabdomyolysis and Prehospital Use of Physical Restraint. Prehosp Emerg Care 2013;17:508-13.' },
   { num: 9, text: 'ACEP. ACEP Reaffirms Positions on Hyperactive Delirium. 2023; ACMT. Position Statement: End the Use of the Term "Excited Delirium." J Med Toxicol. 2023;19(3):310-312.' },
 ];
