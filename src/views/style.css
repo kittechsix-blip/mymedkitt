@@ -1843,6 +1843,39 @@ body::before {
   padding: 10px 6px 12px; font-size: 13px; line-height: 1.35; color: var(--color-text-secondary); text-align: center; background: none;
 }
 
+/* Second group in the Search field: "Everywhere in myMedKitt" (or Recent / Most used) in the Home row look */
+.consult-search__group { margin: 6px 2px 8px; font: 700 14px/1.2 var(--font-sans); color: var(--color-umber, #8A3324); white-space: normal; }
+.consult-search__results > .consult-search__group:first-child { margin-top: 2px; }
+.consult-search__everywhere { padding: 0; white-space: normal; }
+.consult-search__everywhere > .consult-search__group:first-child { margin-top: 12px; padding-top: 10px; border-top: 2px solid var(--card-edge, #D5BFA5); }
+.consult-search__results > .consult-search__everywhere:first-child > .consult-search__group:first-child { margin-top: 2px; padding-top: 0; border-top: 0; }
+.consult-search__status { margin: 0 4px 8px; font: 400 13px/1.4 var(--font-sans); color: var(--color-text-secondary); white-space: normal; }
+.consult-search__foot { margin: 2px 2px 8px; font: 400 13px/1.35 var(--font-sans); color: var(--color-text-secondary); white-space: normal; }
+.consult-search__everywhere-list { list-style: none; margin: 0; padding: 0; }
+.consult-search__everywhere-list .dashboard-hero-search__result {
+  position: relative; display: flex; align-items: stretch; gap: 10px;
+  min-height: 64px; margin: 0 0 8px; padding: 0 12px 0 0; overflow: hidden; border-radius: 6px; cursor: pointer;
+  background: linear-gradient(to bottom, #FFFFFF 0%, #FBF5EC 100%);
+  border: 1px solid #D5BFA5; border-bottom-color: #A98B6D;
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 1px 0 rgba(255,255,255,.55), 0 3px 4px -2px rgba(36,16,4,.4);
+  transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+.consult-search__everywhere-list .dashboard-hero-search__result:hover,
+.consult-search__everywhere-list .dashboard-hero-search__result:focus { background: linear-gradient(to bottom, #FFFFFF 0%, #F6EDE2 100%); outline: 0; }
+.consult-search__everywhere-list .dashboard-hero-search__result:focus-visible { outline: 3px solid var(--color-umber); outline-offset: 2px; }
+.consult-search__everywhere-list .dashboard-hero-search__result:active { transform: translateY(1px) scale(.985); box-shadow: inset 0 2px 4px rgba(36,16,4,.28), 0 1px 1px rgba(36,16,4,.2); }
+.consult-search__everywhere-list .dashboard-hero-search__label-wrap { align-self: center; padding: 9px 0; }
+.consult-search__everywhere-list .dashboard-hero-search__badge {
+  flex: 0 0 58px; align-self: stretch; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  padding: 6px 2px; border-radius: 0; background: linear-gradient(to bottom, var(--plate-hi) 0%, var(--plate-mid) 55%, var(--plate-lo) 100%);
+  box-shadow: inset 0 1px 0 rgba(255,233,210,.4), inset -1px 0 0 rgba(30,8,3,.5);
+  font: 600 11px/1.1 var(--font-sans); text-transform: none; letter-spacing: 0; text-align: center; color: var(--plate-cream);
+}
+.consult-search__everywhere-list .dashboard-hero-search__kind-icon { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.consult-search__everywhere-list .dashboard-hero-search__kind-word { display: block; max-width: 100%; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .consult-search__everywhere-list .dashboard-hero-search__result { transition: none; } .consult-search__everywhere-list .dashboard-hero-search__result:active { transform: none; } }
+
 /* -------------------------------------------------------------------
    CRITICAL ACTIONS (Red 3D Glass Button + Modal)
    "Must-know NOW" actions for time-critical ED decisions.

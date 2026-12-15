@@ -49,6 +49,10 @@ import {
 } from '../services/consult-history.js';
 import type { ConsultReturn } from '../services/consult-history.js';
 import { scheduleConsultHeaderFit } from './consult-header-fit.js';
+import { renderEverywhereGroup, renderUsageGroups, watchSearchState, unwatchSearchState } from './consult-search-everywhere.js';
+import { recordRecent } from '../services/recent-answers.js';
+import { showDrugModal } from './drug-store.js';
+import type { SearchResult } from '../services/search-service.js';
 import { buildPatientStrip, patientFactsFor, dropPatientUndo } from './patient-strip.js';
 import { getToolbarConfig } from '../data/toolbar-configs.js';
 import { buildCardNav, showCardNavHint, attachCardSwipe } from './card-nav.js';
@@ -175,6 +179,11 @@ let closeConfirming = false;
 let leftConsult: { treeId: string; slotId: string; nodeId: string | null; title: string; nodeTitle: string | null; ret: ConsultReturn | null } | null = null;
 /** Set when this consult was opened by a link inside another consult: the chip above the card and Back on the first card both go there. */
 let crossReturn: ConsultReturn | null = null;
+/** A result picked from the Search field's "Everywhere" group that opens another consult: lets that consult's Exit return here, once. */
+let searchDetour: { fromSlotId: string; toTreeId: string; at: number } | null = null;
+const DETOUR_MAX_MS = 5000;
+/** This consult was opened from the Search field's second group: Exit returns to crossReturn instead of leaving. */
+let exitReturns = false;
 /** One-shot (sessionStorage): the return record being followed, so the consult it lands on resumes its slot and gets its own way back, not a chip pointing at the consult just left. */
 export const RETURN_HOP_KEY = 'medkitt-return-hop';
 
@@ -204,6 +213,8 @@ export function leaveConsultScreen(): void {
     ? { treeId: currentTreeId, slotId: id, nodeId: leftNode?.id ?? null, title: getConsultTitle(currentTreeId), nodeTitle: leftNode?.title ?? null, ret: crossReturn }
     : null;
   crossReturn = null;
+  exitReturns = false; // searchDetour is NOT cleared here: this runs before openConsultFlow during the navigation it belongs to
+  unwatchSearchState();
   if (id && currentTreeId) consultLeft(id, currentTreeId); // an empty slot's typed numbers wait for Back to this consult
   if (id) releaseSlot(id, Date.now());
   controller?.getEngine().bindSlot(null);
@@ -307,6 +318,9 @@ export async function renderConsultFlow(container: HTMLElement, treeId: string, 
 
 async function openConsultFlow(container: HTMLElement, treeId: string, options?: FlowOptions): Promise<void> {
   const requestedRoute = window.location.hash;
+  const detour = searchDetour; // one-shot: consumed here, whatever happens next
+  searchDetour = null;
+  exitReturns = false;
   forgetOutline(); // a newly opened consult always starts in Cards
   setBackPending(false);
   pendingFocus = null;
@@ -459,6 +473,8 @@ async function openConsultFlow(container: HTMLElement, treeId: string, options?:
   else if (cameFrom) crossReturn = readConsultReturn({ treeId: cameFrom.treeId, slotId: cameFrom.slotId, nodeId: cameFrom.nodeId, title: cameFrom.title, nodeTitle: cameFrom.nodeTitle, prev: cameFrom.ret });
   else crossReturn = null;
   setConsultReturn(crossReturn);
+  exitReturns = !!(detour && cameFrom && hop === null && freshEntry && crossReturn
+    && Date.now() - detour.at < DETOUR_MAX_MS && cameFrom.slotId === detour.fromSlotId && treeId === detour.toTreeId);
 
   // Opened from an Open consults row: say where the clinician was, until something changes.
   const opened = getSlot(heldId, Date.now());
@@ -1038,6 +1054,7 @@ function renderConsultSearch(container: HTMLElement): void {
       const input = wrapper.querySelector('.consult-search__input') as HTMLInputElement;
       if (input) { input.value = ''; input.focus(); }
       clearResults();
+      showUsage();
     } else {
       clearResults();
     }
@@ -1060,6 +1077,8 @@ function renderConsultSearch(container: HTMLElement): void {
     results.innerHTML = '';
     results.style.display = 'none';
   }
+  const onPick = (r: SearchResult): void => pickEverywhere(r, container);
+  const showUsage = (): void => renderUsageGroups(results, currentTreeId, onPick);
 
   // Search logic
   let debounceTimer: ReturnType<typeof setTimeout> | null = null;
@@ -1067,9 +1086,10 @@ function renderConsultSearch(container: HTMLElement): void {
     if (debounceTimer) clearTimeout(debounceTimer);
     debounceTimer = setTimeout(() => {
       const query = input.value.trim().toLowerCase();
-      if (query.length < 2) { clearResults(); return; }
+      if (query.length < 2) { clearResults(); showUsage(); return; }
       const matches = searchNodes(query);
       renderResults(matches, results, container);
+      renderEverywhereGroup(results, query, onPick);
     }, 150);
   });
 
@@ -1083,6 +1103,9 @@ function renderConsultSearch(container: HTMLElement): void {
       input.blur();
     }
   });
+
+  watchSearchState(results, () => searchOpen, () => input.value, onPick);
+  if (searchOpen) showUsage(); // a re-render with the field still open (e.g. a drug window closed over it)
 
   let rapidKey: HTMLElement | null = null;
   let criticalBtn: HTMLElement | null = null;
@@ -1150,6 +1173,36 @@ function rapidOpts(container: HTMLElement): import('./rapid-card.js').RapidCardO
 function openRapid(container: HTMLElement): void {
   if (!currentTreeId || !currentConfig) return;
   openRapidCard(rapidOpts(container));
+}
+
+/** A row picked from the Search field's second group (or the Recent / Most used lists). */
+function pickEverywhere(r: SearchResult, container: HTMLElement): void {
+  try { recordRecent(r, Date.now()); } catch { /* ids and titles only; a failed write must not block the open */ }
+  if (r.type === 'drug' && r.drugId) { showDrugModal(r.drugId, r.indication); return; } // a window over the consult; search stays open under it
+  if (!r.route) return;
+  const m = /^\/tree\/([A-Za-z0-9_-]+)(\/node\/([^/?#]+))?\/?$/.exec(r.route);
+  const sameTree = !!m && m[1] === currentTreeId;
+  if (sameTree && controller) {
+    const nodeId = m![3];
+    searchOpen = false;
+    if (nodeId) {
+      forgetOutline();
+      trackedJump(decodeURIComponent(nodeId));
+    }
+    renderFlow(container);
+    if (nodeId) {
+      requestAnimationFrame(() => {
+        const active = container.querySelector('.decision-card--active');
+        if (active) scrollCardBelowHeader(active);
+      });
+    }
+    return;
+  }
+  const other = /^\/tree\/([A-Za-z0-9_-]+)/.exec(r.route)?.[1] ?? null;
+  const slotId = controller?.getEngine().getSlotId() ?? null;
+  searchDetour = other && other !== currentTreeId && slotId ? { fromSlotId: slotId, toTreeId: other, at: Date.now() } : null;
+  searchOpen = false;
+  router.navigate(r.route);
 }
 
 /** Search all nodes in the current tree for a query */
@@ -1308,11 +1361,14 @@ function renderFlowHeader(container: HTMLElement, categoryId: string): void {
   exitLabel.className = 'consult-flow-header__btn-label';
   exitLabel.textContent = 'Exit';
   exitBtn.appendChild(exitLabel);
-  exitBtn.setAttribute('aria-label', returnRoute
+  exitBtn.setAttribute('aria-label', exitReturns && crossReturn
+    ? `Exit, return to ${crossReturn.title || 'your consult'} where you were`
+    : returnRoute
     ? 'Exit consult, return to previous page'
     : sourceCategoryId ? `Exit consult to ${exitCat?.name ?? sourceCategoryId}` : 'Exit consult to Home');
   exitBtn.addEventListener('click', () => {
     if (backPending) return; // a step-back is still landing; leaving now would be undone by it
+    if (exitReturns && crossReturn) { exitReturns = false; returnToOrigin(); return; } // once; then Exit works as today
     removeContextualToolbar();
     if (returnRoute) {
       const back = returnRoute;
