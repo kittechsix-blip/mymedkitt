@@ -69,7 +69,7 @@ export const PYLORIC_STENOSIS_NODES: DecisionNode[] = [
     type: 'result',
     module: 1,
     title: 'Shock, Lethargy or Severe Dehydration',
-    body: `**RESUSCITATE FIRST.** Resuscitate with 0.9% sodium chloride as required [2]. The bolus differs by source: 10 mL/kg if clinically dehydrated (NHS Greater Glasgow and Clyde) [3]; 20 mL/kg (CHOC, Dalton 2016) [1][8]. Use the [fluid tool](#/calculator/ps-fluids) to see both volumes for the weight. CHOC advises considering PICU transfer for severe derangement (chloride under 85 and/or bicarbonate over 40) [1].
+    body: `**RESUSCITATE FIRST.** Resuscitate with 0.9% sodium chloride as required [2]. **IN SHOCK:** give 10 to 20 mL/kg boluses and reassess after each one. Repeat as needed, up to 40 to 60 mL/kg in the first hour where intensive care is available. Stop if shock resolves or signs of fluid overload develop (Surviving Sepsis Campaign Children 2026; Resuscitation Council UK 2025). **DEHYDRATED WITHOUT SHOCK:** the bolus differs by source: 10 mL/kg if clinically dehydrated (NHS Greater Glasgow and Clyde) [3]; 20 mL/kg (CHOC, Dalton 2016) [1][8]. Use the [fluid tool](#/calculator/ps-fluids) to see both volumes for the weight. CHOC advises considering PICU transfer for severe derangement (chloride under 85 and/or bicarbonate over 40) [1].
 
 **THEN ASK WHY.** Pyloric stenosis typically presents without hypotension or lethargy [6]. A shocked or lethargic infant needs another cause considered: sepsis (the CHOC guideline excludes suspected sepsis) [1], malrotation with volvulus [5], and congenital adrenal hyperplasia, where hyponatremia, hyperkalemia and hypoglycemia is the pattern [6]. Check a glucose and electrolytes now.
 
