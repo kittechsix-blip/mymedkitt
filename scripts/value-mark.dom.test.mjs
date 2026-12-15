@@ -130,6 +130,31 @@ test('Potassium Hyperkalemia Severity never shows a plate, even with K 6.8', asy
   await ctx.close();
 });
 
+// A content edit can turn any step into clean number ranges. Rewrites this step's keys that way, then makes the app redraw its marks.
+const CLEAN = ['K+ ≤ 6.5 mEq/L', 'K+ > 6.5 mEq/L'];
+async function rewriteAsRanges(page, node) {
+  await page.evaluate(({ node, CLEAN }) => {
+    const btns = Array.from(document.querySelectorAll(`.decision-card--active[data-node-id="${node}"] > .decision-card__options > .btn-3d`));
+    btns.forEach((b, i) => {
+      if (i >= CLEAN.length) { b.remove(); return; }
+      b.querySelector('.option-label').textContent = CLEAN[i];
+      const d = b.querySelector('.decision-card__option-desc'); if (d) d.textContent = '';
+    });
+  }, { node, CLEAN });
+  await page.locator('.patient-strip__fact', { hasText: 'K 6.8' }).tap();
+  await page.waitForTimeout(200);
+  await page.locator('.patient-strip__undo').tap();
+  await page.waitForTimeout(200);
+}
+test('a step that is not on the approved list never shows a plate, even when its keys become clean number ranges', async () => {
+  const facts = () => ({ k: fact(6.8, 'mEq/L', NOW(), { shown: '6.8' }), age: fact(68, 'y', NOW()) });
+  // the same rewrite on an approved step does draw: proves the rewrite is readable and the redraw ran
+  const ok = await open(SPECS.dig, facts()); await rewriteAsRanges(ok.page, 'dig-risk-strat');
+  assert.deepEqual((await snap(ok.page, 'dig-risk-strat')).before, [1]); await ok.ctx.close();
+  const no = await open(SPECS.sev, facts()); await rewriteAsRanges(no.page, 'k-hyper-severity');
+  assert.deepEqual((await snap(no.page, 'k-hyper-severity')).plates, []); await no.ctx.close();
+});
+
 test('removing K from the patient strip removes the plate; Undo brings it back; the cards are not rebuilt', async () => {
   const { ctx, page, errs } = await open(SPECS.dig, { k: fact(5.2, 'mEq/L', NOW(), { shown: '5.2' }), age: fact(68, 'y', NOW()) });
   await page.evaluate(() => { document.querySelector('.decision-card--active[data-node-id="dig-risk-strat"]').__mark = 1; });

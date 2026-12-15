@@ -1,6 +1,11 @@
 // myMedKitt — value bands: the pure reader behind "your patient" marks. No DOM, no storage, no imports.
 // Ported from batch-18 idea t03 (rules.js). A band is only ever read from text a clinician already sees; nothing is worked out,
 // filled in or chosen. Erasable TypeScript only (node --test runs this file directly).
+// The only places a mark may be drawn: step id -> the one lab it may show there. Approved by Andy, 2026-12-15. Reading cleanly as
+// number ranges is not enough: a content edit (Supabase included) must never put a mark on a step nobody reviewed. Add one only with
+// Andy's yes.
+export const MARK_STEPS = new Map([['dig-risk-strat', 'k'], ['na-start', 'na'], ['ab-trad-ph', 'ph']]);
+export const MARK_SCALES = new Map([['hop-acidosis-intro', 'ph']]);
 // (a) fixed alias table: a phrase names exactly one FactKey. Anything not listed is not an analyte here.
 export const ALIASES = [
     ['k', /\b(?:K\+?|potassium)(?![A-Za-z])/g],

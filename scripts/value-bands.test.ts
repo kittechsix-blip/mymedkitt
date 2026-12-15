@@ -8,7 +8,7 @@ import { SODIUM_NODES } from '../src/data/trees/sodium.ts';
 import { POTASSIUM_NODES } from '../src/data/trees/potassium.ts';
 import { ACID_BASE_NODES } from '../src/data/trees/acid-base.ts';
 import { HOP_KILLERS_NODES } from '../src/data/trees/hop-killers.ts';
-import { readOptionSet, readScaleText, bandFor, unitEquals } from '../src/services/value-bands.ts';
+import { readOptionSet, readScaleText, bandFor, unitEquals, MARK_STEPS, MARK_SCALES } from '../src/services/value-bands.ts';
 import { usableForMark } from '../src/services/consult-facts.ts';
 
 type Opt = { label?: string; description?: string };
@@ -89,13 +89,14 @@ test('a catch-all, qualified, two-lab or non-numeric option set declines', () =>
 
 test('scan of every compiled consult in docs/data/trees: exactly the 3 fired steps (same as the prototype scan)', async () => {
   const dir = new URL('../docs/data/trees/', import.meta.url);
-  const fired: string[] = []; let steps = 0; let trees = 0;
+  const fired: string[] = []; let steps = 0; let trees = 0; const seen = new Map<string, number>();
   for (const f of readdirSync(dir).filter((x) => x.endsWith('.js')).sort()) {
     let mod: Record<string, unknown>;
     mod = await import(new URL(f, dir).href); // an import failure fails the test: no tree is skipped silently
     const lists = Object.entries(mod).filter(([n, v]) => /_NODES$/.test(n) && Array.isArray(v)) as Array<[string, Node[]]>;
     if (lists.length) trees++;
     for (const [, nodes] of lists) for (const n of nodes) {
+      if (MARK_STEPS.has(n.id) || MARK_SCALES.has(n.id)) seen.set(n.id, (seen.get(n.id) ?? 0) + 1);
       if (!Array.isArray(n.options) || n.options.length < 2) continue;
       steps++;
       if (readOptionSet(n.options, n.title ?? '').ok) fired.push(f.replace(/\.js$/, '') + '/' + n.id);
@@ -103,4 +104,8 @@ test('scan of every compiled consult in docs/data/trees: exactly the 3 fired ste
   }
   console.log(`scan: ${trees} trees, ${steps} option steps, fired ${fired.length}: ${fired.join(', ')}`);
   assert.deepEqual(fired.sort(), ['acid-base/ab-trad-ph', 'digoxin-toxicity/dig-risk-strat', 'sodium/na-start']);
+  // the approved list names exactly those steps, and each approved id exists in exactly one consult
+  assert.deepEqual([...MARK_STEPS], [['dig-risk-strat', 'k'], ['na-start', 'na'], ['ab-trad-ph', 'ph']]);
+  assert.deepEqual([...MARK_SCALES], [['hop-acidosis-intro', 'ph']]);
+  assert.deepEqual([...seen].sort(), [['ab-trad-ph', 1], ['dig-risk-strat', 1], ['hop-acidosis-intro', 1], ['na-start', 1]]);
 });

@@ -1,13 +1,13 @@
 // myMedKitt — "your patient" marks: the number typed for THIS consult, drawn on the decision it belongs to.
 // Ported from batch-18 idea t03 (patch.js, scales.js). Mark, never answer: a flat plate says where the typed number falls;
-// no option is selected, tinted, reordered or pressed, and the option buttons are never modified. It fires only on the few
-// steps and drawn cut scales value-bands.ts can read exactly (every option one plain numeric band of the same lab); every
+// no option is selected, tinted, reordered or pressed, and the option buttons are never modified. It fires only on the
+// approved steps and scale (MARK_STEPS, MARK_SCALES), and there only when value-bands.ts can read them exactly (every option one plain numeric band of the same lab); every
 // other card is left exactly as built. Facts come from the open consult's slot (fact-adoption); nothing is stored here.
 
 import { slotFacts } from '../services/fact-adoption.js';
 import { usableForMark, typedAgo, type StoredFact } from '../services/consult-facts.js';
 import { formatFact, type FactKey } from '../services/typed-facts.js';
-import { readOptionSet, readScaleText, bandFor, unitEquals } from '../services/value-bands.js';
+import { readOptionSet, readScaleText, bandFor, unitEquals, MARK_STEPS, MARK_SCALES } from '../services/value-bands.js';
 
 const PLATE = '[data-rsi-t03]';
 const LIT = 'rsi-t03-lit';
@@ -75,22 +75,25 @@ function usable(facts: ReturnType<typeof slotFacts>, key: string, unit: string, 
 }
 
 function markCard(card: Element, facts: ReturnType<typeof slotFacts>, now: number): void {
+  const nodeId = card.getAttribute('data-node-id') || '';
+  const stepKey = MARK_STEPS.get(nodeId), scaleKey = MARK_SCALES.get(nodeId);
+  if (!stepKey && !scaleKey) return; // not an approved place
   const before = norm(card.textContent);
   const done: Element[] = [];
   const box = card.querySelector(':scope > .decision-card__options');
-  if (box) {
+  if (box && stepKey) {
     const btns = Array.from(box.querySelectorAll(':scope > .btn-3d'));
     const opts = btns.map((b) => ({ label: text(b.querySelector('.option-label')), description: text(b.querySelector('.decision-card__option-desc')) }));
     const r = readOptionSet(opts, text(card.querySelector(':scope > .decision-card__title')));
-    if (r.ok) {
+    if (r.ok && r.key === stepKey) {
       const f = usable(facts, r.key, r.unit, now);
       const i = f ? bandFor(r.bands, f.value as number) : -1;
       if (f && i >= 0) { const p = plate(r.key as FactKey, f, now); btns[i].before(p); done.push(p); }
     }
   }
-  for (const s of readScales(card)) {
+  for (const s of scaleKey ? readScales(card) : []) {
     const r = readScaleText(s);
-    if (!r.ok) continue;
+    if (!r.ok || r.key !== scaleKey) continue;
     const f = usable(facts, r.key, r.unit, now);
     if (!f) continue;
     const i = bandFor(r.bands, f.value as number);

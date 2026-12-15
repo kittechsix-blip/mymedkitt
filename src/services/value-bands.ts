@@ -5,6 +5,12 @@
 export interface Band { lo: number; hi: number; loIncl: boolean; hiIncl: boolean; unit: string; name: string; }
 export interface BandAt { band: Band; optIndex: number; field: number; }
 export interface OptionText { label?: string; description?: string; }
+// The only places a mark may be drawn: step id -> the one lab it may show there. Approved by Andy, 2026-12-15. Reading cleanly as
+// number ranges is not enough: a content edit (Supabase included) must never put a mark on a step nobody reviewed. Add one only with
+// Andy's yes.
+export const MARK_STEPS: ReadonlyMap<string, string> = new Map([['dig-risk-strat', 'k'], ['na-start', 'na'], ['ab-trad-ph', 'ph']]);
+export const MARK_SCALES: ReadonlyMap<string, string> = new Map([['hop-acidosis-intro', 'ph']]);
+
 export type OptionRead = { ok: true; key: string; unit: string; bands: BandAt[] } | { ok: false; why: string };
 
 // (a) fixed alias table: a phrase names exactly one FactKey. Anything not listed is not an analyte here.
