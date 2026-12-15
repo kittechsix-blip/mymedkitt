@@ -101,7 +101,7 @@ export const HD_EMERGENCIES_NODES: DecisionNode[] = [
       { id: 'hd-hyperkalemia', label: 'Hyperkalemia Protocol' },
     ],
     next: 'hd-electrolyte-disposition',
-    summary: 'Calcium gluconate 1g IV first, then insulin/dextrose, albuterol neb — emergent dialysis for definitive tx',
+    summary: 'Calcium gluconate 3 g IV over 10 min first (repeat if ECG changes persist), then insulin/dextrose, albuterol neb; emergent dialysis for definitive tx',
     safetyLevel: 'critical',
   },
   {
