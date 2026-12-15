@@ -113,7 +113,7 @@ export const HYPOTENSION_WORKUP_NODES = [
         type: 'info',
         module: 3,
         title: 'Septic Shock — Hour-1 Bundle',
-        body: '**Sepsis-3 definition:** Suspected infection + qSOFA ≥2 or SOFA ≥2.\n**Septic shock:** Sepsis + vasopressors required for MAP ≥65 + lactate >2 despite fluids.\n\n**Hour-1 Bundle (do ALL within 1 hour):**\n\n1. **Measure lactate** — repeat if >2 mmol/L\n2. **Blood cultures** before antibiotics\n3. **Broad-spectrum antibiotics** — each hour delay increases mortality\n4. **30 mL/kg crystalloid** for hypotension or lactate ≥4\n5. **Vasopressors** if hypotensive during/after fluids → MAP ≥65\n\n**Antibiotic selection by source:**\n• Unknown: [Vancomycin](#/drug/vancomycin/sepsis) + [Piperacillin-tazobactam](#/drug/piperacillin-tazobactam/sepsis)\n• Intra-abdominal: Pip-tazo or meropenem + metronidazole\n• Pneumonia: Ceftriaxone + azithromycin or respiratory FQ\n• Urosepsis: Ceftriaxone or FQ',
+        body: '**Sepsis-3 definition:** Suspected infection + acute rise in SOFA ≥2 points from baseline. qSOFA is a prompt only, not the definition, and should not be the sole screen (SSC 2026: NEWS, NEWS2, MEWS or SIRS over qSOFA).\n**Septic shock:** Sepsis + vasopressors required for MAP ≥65 + lactate >2 despite fluids.\n\n**Hour-1 Bundle (do ALL within 1 hour):**\n\n1. **Measure lactate** — repeat if >2 mmol/L\n2. **Blood cultures** before antibiotics\n3. **Broad-spectrum antibiotics** — each hour delay increases mortality\n4. **30 mL/kg crystalloid** for hypotension or lactate ≥4\n5. **Vasopressors** if hypotensive during/after fluids → MAP ≥65\n\n**Antibiotic selection by source:**\n• Unknown: [Vancomycin](#/drug/vancomycin/sepsis) + [Piperacillin-tazobactam](#/drug/piperacillin-tazobactam/sepsis)\n• Intra-abdominal: Pip-tazo or meropenem (each covers anaerobes; no added metronidazole)\n• Pneumonia: Ceftriaxone + azithromycin or respiratory FQ\n• Urosepsis: Ceftriaxone or FQ',
         citation: [5, 6],
         treatment: {
             firstLine: {
@@ -300,7 +300,7 @@ export const HYPOTENSION_WORKUP_NODES = [
         type: 'info',
         module: 3,
         title: 'Non-Hemorrhagic Hypovolemic Shock',
-        body: '**Non-hemorrhagic hypovolemia** — treat underlying cause + volume resuscitation.\n\n**Common causes:**\n• Severe dehydration (vomiting, diarrhea)\n• DKA / HHS\n• Burns (third-spacing)\n• Pancreatitis\n\n**Volume resuscitation:**\n• **Crystalloid:** LR preferred (avoid hyperchloremic acidosis)\n• **Initial bolus:** 20-30 mL/kg over 1-3 hours\n• **Reassess** after each bolus — clinical exam, IVC, UOP\n\n**DKA/HHS:**\n• NS 1-2 L bolus, then 250-500 mL/hr\n• Insulin and electrolyte replacement per protocol\n\n**Burns:**\n• Parkland formula: 4 mL/kg × %TBSA over 24h (half in first 8h)',
+        body: '**Non-hemorrhagic hypovolemia** — treat underlying cause + volume resuscitation.\n\n**Common causes:**\n• Severe dehydration (vomiting, diarrhea)\n• DKA / HHS\n• Burns (third-spacing)\n• Pancreatitis\n\n**Volume resuscitation:**\n• **Crystalloid:** LR preferred (avoid hyperchloremic acidosis)\n• **Initial bolus:** 20-30 mL/kg over 1-3 hours\n• **Reassess** after each bolus — clinical exam, IVC, UOP\n\n**DKA/HHS:**\n• NS 1-2 L bolus, then 250-500 mL/hr\n• Insulin and electrolyte replacement per protocol\n\n**Burns:**\n• Adults ≥20% TBSA: start LR at 2 mL/kg × %TBSA over 24h (half in first 8h from time of burn), then titrate to UOP 0.5 mL/kg/hr (ABA 2023; replaces Parkland 4 mL/kg starting rate)',
         citation: [1],
         treatment: {
             firstLine: {
@@ -373,7 +373,7 @@ export const HYPOTENSION_WORKUP_NODES = [
         type: 'info',
         module: 3,
         title: 'Massive Pulmonary Embolism',
-        body: '**Massive PE = thrombolysis + anticoagulation.**\n\n**See full [PE Treatment Consult](#/tree/pe-treatment) for complete pathway.**\n\n**Key points for shock from PE:**\n\n**AVOID:**\n• Intubation (positive pressure worsens RV)\n• Aggressive fluid loading (RV already dilated)\n\n**DO:**\n• High-flow O2 (pulmonary vasodilator)\n• [Norepinephrine](#/drug/norepinephrine/pe) for BP support\n• Activate PERT (Class 1 recommendation)\n\n**Thrombolysis:**\n• [Alteplase](#/drug/alteplase/pulmonary) 100 mg IV over 2h (standard)\n• 50 mg bolus for cardiac arrest\n• UFH without bolus if lysis imminent\n\n**If thrombolysis contraindicated:**\n• Mechanical thrombectomy (preferred over CDT per PEERLESS)\n• VA-ECMO as bridge\n• Surgical embolectomy',
+        body: '**Massive PE = thrombolysis + anticoagulation.**\n\n**See full [PE Treatment Consult](#/tree/pe-treatment) for complete pathway.**\n\n**Key points for shock from PE:**\n\n**AVOID:**\n• Intubation (positive pressure worsens RV)\n• Aggressive fluid loading (RV already dilated)\n\n**DO:**\n• High-flow O2 (pulmonary vasodilator)\n• [Norepinephrine](#/drug/norepinephrine/pe) for BP support\n• Activate PERT (Class 1 recommendation)\n\n**Thrombolysis:**\n• [Alteplase](#/drug/alteplase/pulmonary) 100 mg IV over 2h (standard)\n• 50 mg bolus for cardiac arrest\n• UFH without bolus if lysis imminent\n\n**If thrombolysis contraindicated:**\n• Mechanical thrombectomy (catheter option that avoids lytic; PEERLESS compared it with CDT in intermediate-risk PE only, with no mortality difference)\n• VA-ECMO as bridge\n• Surgical embolectomy',
         citation: [1, 11],
         next: 'hypotension-disposition',
         summary: 'AVOID intubation + fluids; norepinephrine + high-flow O2; alteplase 100mg or 50mg if arrest; activate PERT',
@@ -438,7 +438,7 @@ export const HYPOTENSION_WORKUP_NODES = [
         type: 'info',
         module: 6,
         title: 'Source Control',
-        body: '**Source control within 6-12 hours is critical for septic shock.**\n\n**Source control priorities:**\n• **Drainage:** abscess (percutaneous or surgical), empyema, biliary\n• **Debridement:** necrotizing fasciitis, gas gangrene\n• **Device removal:** infected lines, hardware, grafts\n• **Definitive surgery:** perforated viscus, bowel ischemia\n\n**Percutaneous drainage preferred when feasible** — lower morbidity than surgery.\n\n**Imaging for source:**\n• CT abdomen/pelvis for intra-abdominal\n• CT chest for pulmonary/pleural\n• Echo for endocarditis\n• MRI for epidural abscess, osteomyelitis',
+        body: '**Source control as early as possible, ideally within 6 hours of diagnosis, is critical for septic shock.**\n\n**Source control priorities:**\n• **Drainage:** abscess (percutaneous or surgical), empyema, biliary\n• **Debridement:** necrotizing fasciitis, gas gangrene\n• **Device removal:** infected lines, hardware, grafts\n• **Definitive surgery:** perforated viscus, bowel ischemia\n\n**Percutaneous drainage preferred when feasible** — lower morbidity than surgery.\n\n**Imaging for source:**\n• CT abdomen/pelvis for intra-abdominal\n• CT chest for pulmonary/pleural\n• Echo for endocarditis\n• MRI for epidural abscess, osteomyelitis',
         citation: [5, 6],
         next: 'hypotension-disposition',
         summary: 'Source control within 6-12h; drainage, debridement, device removal, surgery; percutaneous preferred when possible',
