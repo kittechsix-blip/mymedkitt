@@ -85,6 +85,16 @@ test('declines when the definition no longer matches the table', () => {
   assert.equal(calcPlate('shock-index', notNumber, [HR, SBP]), null, 'not a number field');
 });
 
+test('declines when a field unit changed, or a temperature was typed in F', () => {
+  const na = (gUnit: string) => ({ id: 'corrected-na', title: 'Corrected Sodium', fields: [field('measured-na', 'Measured Na', 'mEq/L'), field('glucose', 'Glucose', gUnit)], computeResult: (v: Record<string, number>) => ({ value: String(v['measured-na'] + v.glucose * 0 + 2), label: 'x' }) });
+  const facts = [fact('na', 128, 'mEq/L'), fact('glucose', 600, 'mg/dL')];
+  assert.equal(calcPlate('corrected-na', na('mg/dL'), facts)?.state, 'result');
+  assert.equal(calcPlate('corrected-na', na('mmol/L'), facts), null, 'glucose field now mmol/L');
+  const hypo = { id: 'hypo-key-temps', title: 'Hypothermia', fields: [field('temp', 'Temp', '°C')], computeResult: (v: Record<string, number>) => ({ value: String(v.temp - 60), label: 'x' }) };
+  assert.equal(calcPlate('hypo-key-temps', hypo, [fact('temp', 95, '°C')])?.state, 'result');
+  assert.equal(calcPlate('hypo-key-temps', hypo, [fact('temp', 95, '°F')]), null, 'temp typed in F');
+});
+
 test('declines when the calculator throws, gives nothing, or gives no digit', () => {
   assert.equal(calcPlate('shock-index', shockDef(() => { throw new Error('x'); }).def, [HR, SBP]), null);
   assert.equal(calcPlate('shock-index', shockDef(() => null).def, [HR, SBP]), null);

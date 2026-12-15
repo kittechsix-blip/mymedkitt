@@ -609,7 +609,7 @@ export function renderDashboard(container: HTMLElement): void {
       if (c.value != null) chip.append(mk('calc-in-row__chip-val', c.value));
       else {
         if (c.unit) chip.append(mk('calc-in-row__chip-unit', c.unit));
-        chip.setAttribute('aria-label', c.label + ', not supplied');
+        chip.append(mk('calc-in-row__sr', ', not supplied'));
       }
       strip.append(chip);
     }

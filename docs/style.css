@@ -11312,6 +11312,7 @@ body:has(> .contextual-toolbar) footer.legal-footer {
 .dashboard-hero-search .calc-in-row__chip-unit { font: 500 12px/1.3 var(--font-mono); color: #5A4636; }
 .dashboard-hero-search .calc-in-row__ans { display: flex; flex-direction: column; gap: 1px; padding-top: 5px; border-top: 1px solid #D5BFA5; }
 .dashboard-hero-search .calc-in-row__num { font: 700 20px/1.2 var(--font-mono); color: #3B1710; overflow-wrap: anywhere; }
+.dashboard-hero-search .calc-in-row__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 .dashboard-hero-search .calc-in-row__lab { font: 500 13px/1.3 var(--font-sans); color: #2A1208; overflow-wrap: anywhere; }
 /* narrow phones: when label and value cannot share a line, the value drops under the label instead of printing over it */
 @media (max-width: 340px) {

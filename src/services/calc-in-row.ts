@@ -22,6 +22,9 @@ export const CALC_FACT_MAP: Record<string, [string, string, string][]> = {
   'vpa-l-carnitine': [['weight', 'weight', 'kg']],
 };
 
+// The reader writes heart rate as /min; the calculators label it bpm. Anything else is the same spelling on both sides.
+const FIELD_UNIT: Record<string, string> = { '/min': 'bpm' };
+
 // A calculator whose id or title names a dose, or whose result value carries an amount unit (mEq/L and mmol/L are concentrations,
 // not amounts), shows its carried inputs and NO number: a headline amount beside a typed weight misleads at arm's length.
 const DOSE_NAME = /dose|dosing|bolus|infusion|max/i;
@@ -46,7 +49,8 @@ export function calcPlate(calcId: string, def: CalcDefLike | undefined, facts: F
   if (!spec || !def || !Array.isArray(def.fields) || typeof def.computeResult !== 'function') return null;
   // the table must still describe the calculator: same fields in order, each a valueIsPoints number field
   if (def.fields.length !== spec.length) return null;
-  if (!spec.every(([name], i) => def.fields[i].name === name && def.fields[i].type === 'number' && def.fields[i].valueIsPoints === true)) return null;
+  if (!spec.every(([name, , factUnit], i) => def.fields[i].name === name && def.fields[i].type === 'number' && def.fields[i].valueIsPoints === true
+    && def.fields[i].unit === (FIELD_UNIT[factUnit] ?? factUnit))) return null;
 
   const supplied: Record<string, number> = {};
   const chips: CalcChip[] = [];

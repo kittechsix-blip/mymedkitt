@@ -83,8 +83,42 @@ test('a partial shock index shows a dashed empty chip and no number', async () =
   const lead = page.locator('.dashboard-hero-search__result--lead .calc-in-row');
   assert.equal(await lead.getAttribute('data-state'), 'partial');
   assert.deepEqual(await chipsOf(lead), [['Heart Rate', '120 bpm', false], ['Systolic Blood Pressure', null, true]]);
-  assert.equal(await lead.locator('.calc-in-row__chip--empty').getAttribute('aria-label'), 'Systolic Blood Pressure, not supplied');
+  assert.equal(await lead.locator('.calc-in-row__chip--empty').getAttribute('aria-label'), null);
+  assert.equal((await lead.locator('.calc-in-row__chip--empty').textContent()).trim().endsWith(', not supplied'), true);
+  assert.equal(await lead.locator('.calc-in-row__chip--empty .calc-in-row__sr').evaluate((e) => { const b = e.getBoundingClientRect(); return b.width <= 1 && b.height <= 1; }), true);
   assert.equal(await lead.locator('.calc-in-row__num').count(), 0);
+  assert.deepEqual(errs, []);
+  await ctx.close();
+});
+
+test('removing the SBP chip turns the lead plate partial with no number', async () => {
+  const { ctx, page, errs } = await open();
+  await type(page, 'shock index hr 120 sbp 90');
+  await page.locator('.dashboard-hero-search__fact').nth(1).click();
+  await page.waitForTimeout(700);
+  const lead = page.locator('.dashboard-hero-search__result--lead .calc-in-row');
+  assert.equal(await lead.getAttribute('data-state'), 'partial');
+  assert.equal(await lead.locator('.calc-in-row__num').count(), 0);
+  assert.deepEqual(errs, []);
+  await ctx.close();
+});
+
+test('tapping the plate opens the calculator with no input pre-filled', async () => {
+  const { ctx, page, errs } = await open();
+  await type(page, 'shock index hr 120 sbp 90');
+  await page.locator('.dashboard-hero-search__result--lead .calc-in-row').click();
+  await page.waitForTimeout(700);
+  assert.equal(new URL(page.url()).hash, '#/calculator/shock-index');
+  const vals = await page.evaluate(() => [...document.querySelectorAll('input')].filter((i) => i.type === 'number' || i.inputMode === 'decimal' || i.inputMode === 'numeric').map((i) => i.value));
+  assert.deepEqual(vals.filter((v) => v !== ''), []);
+  assert.deepEqual(errs, []);
+  await ctx.close();
+});
+
+test('a temperature typed in F gets no plate', async () => {
+  const { ctx, page, errs } = await open();
+  await type(page, 'hypothermia key temperatures temp 95 F');
+  assert.equal(await plates(page).count(), 0);
   assert.deepEqual(errs, []);
   await ctx.close();
 });
@@ -133,7 +167,8 @@ test('every calculator in the table still matches the real definition', async ()
     for (const [id, spec] of Object.entries(CALC_FACT_MAP)) {
       const d = calc.calculatorDefinition(id);
       const ok = d && typeof d.computeResult === 'function' && d.fields.length === spec.length
-        && spec.every(([name], i) => d.fields[i].name === name && d.fields[i].type === 'number' && d.fields[i].valueIsPoints === true);
+        && spec.every(([name, , factUnit], i) => d.fields[i].name === name && d.fields[i].type === 'number' && d.fields[i].valueIsPoints === true
+          && d.fields[i].unit === ({ '/min': 'bpm' }[factUnit] ?? factUnit));
       if (!ok) out.push(id);
     }
     return out;
