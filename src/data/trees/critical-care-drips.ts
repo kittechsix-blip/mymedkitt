@@ -221,7 +221,7 @@ export const CRITICAL_CARE_DRIPS_NODES: DecisionNode[] = [
     type: 'info',
     module: 4,
     title: 'Aortic Dissection Protocol',
-    body: '**TARGET: SBP <120 mmHg, HR <60 bpm ASAP**\n\nGoal: Reduce dP/dt (aortic shear stress)\n\n**STEP 1: BETA-BLOCKER FIRST**\n\n**Esmolol (preferred - ultra-short acting):**\n- Load: 500-1000 mcg/kg over 1 min\n- Infusion: 50 mcg/kg/min, titrate to 200-300 mcg/kg/min\n- Onset: 60 seconds\n- Duration: 10-20 min (if problems, wears off fast)\n\n**Labetalol (alternative):**\n- 20 mg IV bolus, then 20-80 mg q10min (max 300mg)\n- OR infusion 1-3 mg/min\n\n**STEP 2: ADD VASODILATOR IF BP STILL ELEVATED**\n\n**After HR controlled (<60):**\n- Nicardipine 5-15 mg/hr OR\n- Nitroprusside 0.3-2 mcg/kg/min (with beta-blocker!)\n\n**CRITICAL:** Never give vasodilator alone (reflex tachycardia worsens dissection)',
+    body: '**TARGET: SBP <120 mmHg (or lowest BP that maintains end-organ perfusion), HR 60-80 bpm ASAP**\n\nGoal: Reduce dP/dt (aortic shear stress)\n\n**STEP 1: BETA-BLOCKER FIRST**\n\n**Esmolol (preferred - ultra-short acting):**\n- Load: 500-1000 mcg/kg over 1 min\n- Infusion: 50 mcg/kg/min, titrate to 200-300 mcg/kg/min\n- Onset: 60 seconds\n- Duration: 10-20 min (if problems, wears off fast)\n\n**Labetalol (alternative):**\n- 20 mg IV bolus, then 20-80 mg q10min (max 300mg)\n- OR infusion 1-3 mg/min\n\n**STEP 2: ADD VASODILATOR IF BP STILL ELEVATED**\n\n**After HR controlled (<60):**\n- Nicardipine 5-15 mg/hr OR\n- Nitroprusside 0.3-2 mcg/kg/min (with beta-blocker!)\n\n**CRITICAL:** Never give vasodilator alone (reflex tachycardia worsens dissection)',
     citation: [6, 7],
     options: [
       { label: 'Esmolol Details', next: 'ccd-esmolol' },
