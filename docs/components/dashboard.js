@@ -580,9 +580,9 @@ export function renderDashboard(container) {
             b.addEventListener('click', (ev) => {
                 ev.stopPropagation(); // the chip is redrawn here; a detached target would read as a tap outside and close the results
                 dismissChip(c.keys, facts);
-                searchFacts.dataset.sig = '';
                 refreshFacts();
-                searchFacts.querySelector('.dashboard-hero-search__fact')?.focus({ preventScroll: true });
+                const next = searchFacts.querySelector('.dashboard-hero-search__fact');
+                (next ?? searchInput).focus({ preventScroll: true }); // the last chip gone: back to the field
             });
             searchFacts.appendChild(b);
         }

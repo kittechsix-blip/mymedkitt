@@ -3,7 +3,7 @@ import { obPanel } from './ob-patient.js';
 // Renders stacked decision cards on pearl white background.
 // Uses ConsultFlowController for state management.
 
-import { consultOpened } from '../services/fact-adoption.js';
+import { consultOpened, routeChanged } from '../services/fact-adoption.js';
 import { ConsultFlowController } from '../services/consult-flow-controller.js';
 import { getTreeConfig } from '../services/tree-service.js';
 import type { TreeConfig } from '../services/tree-service.js';
@@ -350,6 +350,7 @@ async function openConsultFlow(container: HTMLElement, treeId: string, options?:
   if (!slot) {
     sessionStorage.removeItem('medkitt-tree-entry');
     sessionStorage.setItem(OPEN_CAP_MESSAGE_KEY, '1');
+    routeChanged('/', false); // a replace fires no hashchange: drop typed facts waiting for this consult
     router.navigate('/', { replace: true });
     return;
   }
@@ -431,6 +432,7 @@ async function openConsultFlow(container: HTMLElement, treeId: string, options?:
       if (!controller.getEngine().getSlotId()) {
         sessionStorage.removeItem('medkitt-tree-entry');
         sessionStorage.setItem(OPEN_CAP_MESSAGE_KEY, '1');
+        routeChanged('/', false); // a replace fires no hashchange: drop typed facts waiting for this consult
         router.navigate('/', { replace: true });
         return;
       }
