@@ -14,6 +14,7 @@ import { clearSearchAsked, noteSearchLanding } from '../services/search-asked.js
 import { createPendingEnter, decideEnter } from '../services/search-ready.js';
 import { chooserKey, findTie, openChooser, warmTie, type ChooserState, type TieChoice } from '../services/search-tie.js';
 import { getConsultTitle } from './consult-flow.js';
+import { mountChangedSince } from './changed-since.js';
 import { OVERLAY_SELECTOR } from '../services/consult-history.js';
 import { showDrugModal } from './drug-store.js';
 import { sinkTrack } from '../services/kittmd-analytics.js';
@@ -545,6 +546,7 @@ export function renderDashboard(container: HTMLElement): void {
   heroSearch.appendChild(searchStatus);
   heroSearch.appendChild(resultsList);
   dashboard.appendChild(heroSearch);
+  mountChangedSince(heroSearch); // async; hero.after() keeps the plate directly under the search
 
   // ---- Open consults (directly under the search, above Pinned / Most used / Recent) ----
   // The live region exists (empty, hidden) before its text is set, so screen readers announce the message.

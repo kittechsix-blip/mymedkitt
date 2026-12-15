@@ -23,6 +23,8 @@ import { addRecentConsult } from './dashboard.js';
 import { trackConsultOpen, trackNodeVisit, sinkTrack } from '../services/kittmd-analytics.js';
 import { isPinned, togglePin } from '../services/pins.js';
 import { recordConsultOpen } from '../services/consult-usage.js';
+import { beginVisit } from '../services/changed-steps.js';
+import { paintChangedMarks } from './changed-since.js';
 import { showToast } from './toast.js';
 import type { ToastHandle } from './toast.js';
 import type { TreeSession, DecisionNode } from '../models/types.js';
@@ -377,6 +379,7 @@ async function openConsultFlow(container: HTMLElement, treeId: string, options?:
     addRecentConsult(treeId, consultTitle, config.categoryId);
     recordConsultOpen(treeId, consultTitle, config.categoryId || 'emergency-medicine');
   }
+  beginVisit(treeId, config.nodes); // changed-since record: first open writes it, later opens drop removed steps
   resetUndoToast?.dismiss();
   resetUndoToast = null;
 
@@ -796,6 +799,7 @@ function renderFlow(container: HTMLElement): void {
   }
 
   container.appendChild(stackContainer);
+  if (currentTreeId) paintChangedMarks(stackContainer, currentTreeId, currentConfig.nodes);
   reattachOutline(container, currentConfig, currentNode?.id ?? null);
 
   // Keep browser history in step with the cards on screen (back gesture support)
