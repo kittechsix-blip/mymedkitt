@@ -102,7 +102,7 @@ export const PYLORIC_STENOSIS_NODES: DecisionNode[] = [
       {
         src: 'images/pyloric-stenosis/pyloric-anatomy.png',
         alt: 'Illustration of the stomach and duodenum in cross-section. Left: a thickened pyloric muscle narrows the outlet, labeled before surgery. Right: the pyloric muscle after surgery',
-        caption: 'Thick pyloric muscle before surgery (left) and after (right). Illustration: BruceBlaus, CC BY-SA 4.0, via Wikimedia Commons.',
+        caption: 'Thick pyloric muscle before surgery (left) and after (right). "Pyloric Stenosis.png" by BruceBlaus, via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Pyloric_Stenosis.png), CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).',
       },
     ],
     citation: [2, 5, 6, 12, 13, 15, 26, 27],
