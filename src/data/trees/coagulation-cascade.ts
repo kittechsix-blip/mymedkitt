@@ -455,7 +455,7 @@ export const COAG_CASCADE_CRITICAL_ACTIONS = [
   { text: 'First branch: bleeding-dominant vs thrombotic-dominant vs mixed (DIC/HIT/APS/TTP) — determines entire workup', nodeId: 'coag-bleeding-vs-clotting' },
   { text: 'Mixing study splits prolonged PT/PTT: corrects = factor deficiency, doesn\'t correct = inhibitor; incubation distinguishes lupus AC (immediate) vs factor inhibitor (time-dependent)', nodeId: 'coag-mixing-study' },
   { text: 'Mucosal bleeding = platelet or vWF problem; deep tissue/joint bleeding = factor problem (hemophilia)', nodeId: 'coag-mucosal-bleeding-pattern' },
-  { text: 'Active warfarin bleed: vitamin K 10 mg IV + 4F-PCC fixed 1000 IU (PROPER-3; not for intracranial bleeding) or INR-tiered 25-50 u/kg; FFP only if PCC unavailable', nodeId: 'coag-vit-k' },
+  { text: 'Active warfarin bleed: vitamin K 10 mg IV + 4F-PCC INR-tiered 25-50 u/kg (ACC 2020 also lists a fixed 1000-unit option for non-intracranial major bleeding; PROPER-3 did not demonstrate noninferiority of the fixed dose); FFP only if PCC unavailable', nodeId: 'coag-vit-k' },
   { text: 'Dabigatran reversal: idarucizumab 5g IV (RE-VERSE AD); FXa-DOAC reversal: 4F-PCC 25-50 units/kg IV bolus (off-label; higher end for life-threatening or intracranial bleeding; per institutional protocol; andexanet no longer marketed in the US)', nodeId: 'coag-doac-reversal' },
   { text: 'Cirrhosis has "rebalanced" hemostasis — PT/INR does NOT predict bleeding risk; do not transfuse FFP for labs alone', nodeId: 'coag-liver-disease' },
   { text: 'Pregnancy fibrinogen baseline is 4-6 g/L — treat <2 g/L (not <1) in obstetric DIC/PPH', nodeId: 'coag-pregnancy' },
