@@ -71,7 +71,7 @@ export const MAOI_TYRAMINE_NODES = [
         id: "maoi-tyramine-start",
         module: 1,
         title: "MAOI–tyramine hypertensive crisis",
-        body: "**Severe occipital headache, sweating and palpitations after aged cheese or draft beer on phenelzine?** Suspect a catecholamine surge. Hold the MAOI. Assess ABCs, repeat BP now, monitor ECG and SpO₂, obtain IV access and evaluate thunderclap headache urgently.\n**Persistent severe crisis** → check coronary contraindications before phentolamine 5 mg slowly IV. Avoid isolated beta blockade. Call US Poison Control 1-800-222-1222.",
+        body: "**Severe occipital headache, sweating and palpitations after aged cheese or tap beer on phenelzine?** Suspect a catecholamine surge. Hold the MAOI. Assess ABCs, repeat BP now, monitor ECG and SpO₂, obtain IV access and evaluate thunderclap headache urgently.\n**Persistent severe crisis** → check coronary contraindications before phentolamine 5 mg slowly IV. Avoid isolated beta blockade. Call US Poison Control 1-800-222-1222.",
         citation: [
             1,
             2,
@@ -255,7 +255,7 @@ export const MAOI_TYRAMINE_NODES = [
         id: "maoi-tyramine-icu",
         module: 5,
         title: "Immediate critical care",
-        body: "Activate critical care now for acute organ injury, ongoing IV BP control, labile hemodynamics, hyperthermia, seizures or altered consciousness. Tailor IV treatment and targets to organ injury and perfusion. Avoid reflex beta blockade. Transfer if monitoring or treatment is unavailable.",
+        body: "Activate critical care now for acute organ injury, ongoing IV BP control, labile hemodynamics, hyperthermia, seizures or altered consciousness. Tailor IV treatment and targets to organ injury and perfusion. Avoid beta blockers, including for reflex tachycardia. Transfer if monitoring or treatment is unavailable.",
         citation: [
             3,
             6,
@@ -410,7 +410,7 @@ export const MAOI_TYRAMINE_NODES = [
         id: "maoi-tyramine-answer-4",
         module: 6,
         title: "C • Phentolamine 5 mg IV",
-        body: "She is oriented. Antipsychotic sedation does not reverse catecholamine-mediated vasoconstriction. Give slowly after checking coronary contraindications. Alpha blockade targets the norepinephrine surge. Continue the headache evaluation. Avoid isolated beta blockade during the surge.",
+        body: "The patient is alert and oriented. Antipsychotic sedation does not reverse catecholamine-mediated vasoconstriction. Give slowly after checking coronary contraindications. Alpha blockade targets the norepinephrine surge. Continue the headache evaluation. Avoid isolated beta blockade during the surge.",
         citation: [
             1,
             4,

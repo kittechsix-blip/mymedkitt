@@ -475,7 +475,7 @@ export const AORTIC_ANEURYSM_CRITICAL_ACTIONS = [
 ];
 export const AORTIC_ANEURYSM_CITATIONS = [
     { num: 1, text: 'Farkas J. Aortic Dissection. Internet Book of Critical Care (IBCC). EMCrit. Updated 2025. https://emcrit.org/ibcc/aortic-dissection/' },
-    { num: 2, text: 'Isselbacher EM, Preventza O, Hamilton Black J, et al. 2022 ACC/AHA Guideline for the Diagnosis and Management of Aortic Disease. Circulation. 2022;146(24):e334-e482.' },
+    { num: 2, text: 'Isselbacher EM, et al. 2022 ACC/AHA Guideline for the Diagnosis and Management of Aortic Disease. Circulation. 2022;146(24):e334-e482. https://pmc.ncbi.nlm.nih.gov/articles/PMC9876736/' },
     { num: 3, text: 'Kent KC. Clinical Practice: Abdominal Aortic Aneurysms. N Engl J Med. 2014;371(22):2101-2108.' },
     { num: 4, text: 'Wittels K. Aortic Emergencies. Emerg Med Clin North Am. 2011;29(4):789-800.' },
     { num: 5, text: 'Vilacosta I, San Roman JA, Aragoncillo P, et al. Penetrating Atherosclerotic Aortic Ulcer: Documentation by Transesophageal Echocardiography. J Am Coll Cardiol. 1998;32(1):83-89.' },

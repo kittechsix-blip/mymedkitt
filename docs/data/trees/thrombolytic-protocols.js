@@ -123,7 +123,7 @@ export const THROMBOLYTIC_PROTOCOLS_NODES = [
         type: 'info',
         module: 3,
         title: 'Intermediate-Risk / Submassive PE',
-        body: 'Normotensive PE with RV strain is not an automatic systemic lytic indication.\n\nConsider escalation when:\n- Clinical deterioration despite anticoagulation\n- Worsening shock index, lactate, oxygenation, RV failure\n- Low bleeding risk and high decompensation risk\n- PERT/specialist consensus favors catheter-directed or reduced-dose strategy\n\nUse [Half-Dose Alteplase Calculator](#/calc/half-dose-alteplase) only when a reduced-dose strategy is intentionally selected by local protocol/specialists.',
+        body: 'Normotensive PE with RV strain is not an automatic systemic lytic indication.\n\nConsider escalation when:\n- Clinical deterioration despite anticoagulation\n- Worsening shock index, lactate, oxygenation, RV failure\n- Low bleeding risk and high decompensation risk\n- PERT/specialist consensus favors catheter-directed or reduced-dose strategy\n\nUse [Half-Dose Alteplase Calculator](#/calculator/half-dose-alteplase) only when a reduced-dose strategy is intentionally selected by local protocol/specialists.',
         citation: [3, 4, 9],
         next: 'lytics-pe-after',
         summary: 'Intermediate-risk PE generally gets anticoagulation unless deteriorating or selected for specialist-directed reperfusion.',
@@ -166,7 +166,7 @@ export const THROMBOLYTIC_PROTOCOLS_NODES = [
 export const THROMBOLYTIC_PROTOCOLS_MODULE_LABELS = ['Screen', 'Stroke/STEMI', 'PE', 'Bleeding'];
 export const THROMBOLYTIC_PROTOCOLS_CITATIONS = [
     { num: 1, text: 'Prabhakaran S, Gonzalez NR, Zachrison KS, et al. 2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke: A Guideline From the American Heart Association/American Stroke Association. Stroke. 2026;57:e[in press]. doi:10.1161/STR.0000000000000513' },
-    { num: 2, text: 'O\'Gara PT, et al. 2013 ACCF/AHA Guideline for STEMI. Circulation. 2013;127:e362-e425.' },
+    { num: 2, text: 'Rao SV, et al. 2025 ACC/AHA/ACEP/NAEMSP/SCAI Guideline for the Management of Patients With Acute Coronary Syndromes. Circulation. 2025;151(13):e771-e862. PMID 40014670.' },
     { num: 3, text: 'Konstantinides SV, et al. 2019 ESC Guidelines for Diagnosis and Management of Acute Pulmonary Embolism. Eur Heart J. 2020;41(4):543-603.' },
     { num: 4, text: 'EMCrit/IBCC. Pulmonary embolism, thrombolysis, and anticoagulant reversal chapters. Accessed 2026.' },
     { num: 5, text: 'Menon BK, et al. Intravenous Tenecteplase Compared With Alteplase for Acute Ischaemic Stroke in Canada (AcT). Lancet. 2022;400:161-169.' },
