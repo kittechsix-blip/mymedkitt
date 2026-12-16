@@ -203,7 +203,8 @@ export function homeSend(query: string, result: unknown, now: number = Date.now(
 export async function consultOpened(slotId: string, treeId: string, now: number = Date.now()): Promise<void> {
   const back = lastBack;
   lastBack = false; // serves this one opening
-  if (back && releasedSlotId && releasedSlotId !== slotId && rule().waitingTree() === treeId) renamedSlots.set(releasedSlotId, slotId);
+  // only a slot this very Back made: with every slot taken the app may resume one that was already open, and that is another patient
+  if (back && releasedSlotId && releasedSlotId !== slotId && !idsBefore.includes(slotId) && rule().waitingTree() === treeId) renamedSlots.set(releasedSlotId, slotId);
   try { await rule().consultOpened({ slotId, treeId, idsBefore, back }, now); } catch { /* facts are simply not carried */ }
 }
 /** The consult screen lets go of its slot: call BEFORE the slot is released. An empty slot is discarded by the app, so its facts wait for Back to the same consult. */

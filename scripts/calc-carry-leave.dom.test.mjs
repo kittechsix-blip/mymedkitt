@@ -366,4 +366,27 @@ for (const engine of ['chromium', 'webkit']) {
     assert.equal(await pc(page), 62); assert.deepEqual(errs, []);
     await ctx.close();
   });
+
+  test(`${engine}: six consults open, so Back resumes ANOTHER patient's: Forward never takes that patient's number, nor writes to them`, async () => {
+    const t = Date.now();
+    const { ctx, page, errs } = await home(engine, { slots: [0, 1, 2, 3, 4].map((c) => slot('cp' + c, c, { weight: fact(50 + c, 'kg') }, t - 60000 * (c + 1))) });
+    await search(page, '80 kg acetaminophen overdose', ['80 kg']);
+    await toCalc(page, 'nac-dosing');
+    await page.evaluate(async () => { // another tab opens the sixth: the same consult, another patient, a step in but nothing answered
+      const KEY = 'mymedkitt_open_consults'; const tree = history.state.mkCalcConsult.treeId;
+      const c = await (await import('./services/tree-service.js')).getTreeConfig(tree);
+      const d = JSON.parse(localStorage.getItem(KEY)); const o = JSON.parse(JSON.stringify(d.slots[0]));
+      Object.assign(o, { id: 'cother0001', colour: 5, startNodeId: c.entryNodeId, facts: { weight: { value: 55, unit: 'kg', at: Date.now(), source: 'typed' } } });
+      Object.assign(o.session, { treeId: tree, currentNodeId: c.nodes.find((n) => n.id !== c.entryNodeId).id, history: [], answers: {} });
+      d.slots.push(o); localStorage.setItem(KEY, JSON.stringify(d));
+    });
+    await back(page);
+    assert.deepEqual(await strip(page), ['55 kg'], 'the app resumed the other patient (the case under test)');
+    await page.evaluate(() => history.forward()); await page.waitForSelector('.calculator-header'); await page.waitForTimeout(400);
+    assert.deepEqual(await boxes(page), ['']); assert.equal(await page.locator('.carry-caption').count(), 0);
+    await retype(page, box(page), '80'); await page.locator('.calculator-header').click();
+    assert.equal((await factsOf(page, 'cother0001')).weight?.value ?? 55, 55);
+    assert.deepEqual(errs, []);
+    await ctx.close();
+  });
 }
