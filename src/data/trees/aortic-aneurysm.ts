@@ -524,7 +524,7 @@ export const AORTIC_ANEURYSM_MODULE_LABELS = [
 ];
 
 export const AORTIC_ANEURYSM_CRITICAL_ACTIONS = [
-  { text: 'Permissive hypotension: target SBP 90-100 mmHg to prevent rupture (avoid aggressive resuscitation)', nodeId: 'aortic-hypotensive' },
+  { text: 'Ruptured AAA: permissive hypotension, target SBP 70-90 mmHg while the patient stays alert (ACC/AHA: typically 60-90); avoid aggressive fluid resuscitation', nodeId: 'aortic-hypotensive' },
   { text: 'Vascular surgery consult stat for ruptured AAA (activate OR immediately)', nodeId: 'aortic-aaa-ruptured' },
   { text: 'Bedside ultrasound to measure AAA diameter (≥5.5 cm or expanding = high rupture risk)', nodeId: 'aortic-aaa-imaging' },
   { text: 'CTA abdomen/pelvis if hemodynamically stable to plan surgical approach', nodeId: 'aortic-imaging' },
