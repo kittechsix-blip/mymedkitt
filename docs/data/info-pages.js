@@ -30772,7 +30772,7 @@ export const INFO_PAGES = {
         citations: packetReferences,
         sections: [
             { heading: 'Do not delay surgery for a scan', body: 'Suspect leakage in a toxic packer even with a soft abdomen. Severe cocaine toxicity requires emergent operative removal during ongoing resuscitation. [1, 2, 3]' },
-            { heading: 'Stop unsafe irrigation', body: 'Hold for suspected leakage, obstruction, perforation, ileus, vomiting, instability or an unprotected airway. Avoid oil-based laxatives and routine endoscopic retrieval. [1, 3, 13, 14, 15]' },
+            { heading: 'Stop unsafe irrigation', body: 'Hold whole-bowel irrigation after gastric bypass or with other surgically altered GI anatomy pending toxicology and surgical review. [1] Hold for suspected leakage, obstruction, perforation, ileus, vomiting, instability or an unprotected airway. Avoid oil-based laxatives and routine endoscopic retrieval. [1, 3, 13, 14, 15]' },
             { heading: 'Custody does not establish consent', body: 'Assess capacity for this decision. Separate emergency medical care from evidence collection. [6, 16, 17]' },
             { heading: 'Do not clear a packer by elapsed time', body: 'Two packet-free stools can miss retained packets. Confirm clearance with radiology and ensure safe monitoring and handoff. [2, 6, 20]' },
         ],
@@ -30783,7 +30783,7 @@ export const INFO_PAGES = {
         sections: [
             { heading: '1 · Suspected leak', body: 'Call surgery and toxicology immediately. Severe cocaine toxicity in a packer requires emergent operative removal. Continue resuscitation in parallel. Do not wait for another scan. [1, 2, 3]' },
             { heading: '2 · Stabilize', body: 'Stimulant toxicity needs IV benzodiazepines and active cooling for hyperthermia. For opioid hypoventilation, ventilate and give naloxone. Monitor for recurrence. [4, 7, 9, 23]' },
-            { heading: '3 · Identify the exposure', body: 'Clarify packaging, substance, timing, route and symptoms privately. Evaluate obstruction or perforation urgently. A negative scan cannot clear a stuffer. Defer irrigation for suspected leakage or instability. [1, 2, 5, 10, 13]' },
+            { heading: '3 · Identify the exposure', body: 'Clarify packaging, substance, timing, route and symptoms privately. Evaluate obstruction or perforation urgently. A negative scan cannot clear a stuffer. Hold whole-bowel irrigation after gastric bypass or with other surgically altered GI anatomy pending toxicology and surgical review. [1] Defer irrigation for suspected leakage or instability. [1, 2, 5, 10, 13]' },
             { heading: '4 · Assess capacity', body: 'Separate clinical care from forensic requests. Document the decision, risks, understanding, appreciation, reasoning and voluntary choice. Custody alone does not confer surrogate authority. [6, 16, 17]' },
             { heading: '5 · Select Dispo', body: 'Admit severe toxicity to ICU. Confirm packet clearance in packers. For entirely asymptomatic stuffers, individualize monitored observation with Poison Control. Check the receiving environment and give a direct medical handoff. [1, 2, 5, 6, 20, 21]' },
         ],

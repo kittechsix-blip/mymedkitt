@@ -578,7 +578,7 @@ export const DRUG_PACKER_STUFFER_NODES = [
         "id": "drug-packer-stuffer-wbi",
         "module": 3,
         "title": "Whole-bowel irrigation • Eligibility",
-        "body": "Hold for suspected leak, obstruction, perforation, ileus, persistent vomiting, instability, inability to cooperate or compromised airway without protection.\n\nNever use mineral oil or oil-based laxatives. They can weaken latex. Avoid induced emesis and blind extraction.\n\nActivated [charcoal](#/drug/activated-charcoal) · Limited role\n\nFor a recent, potentially toxic ingestion by an alert, cooperative adult stuffer with intact airway and no GI contraindication, discuss a single 50 g oral dose with toxicology. Avoid if vomiting, sedated, at risk for seizure or aspiration, or surgery is imminent. Multidose [charcoal](#/drug/activated-charcoal) cannot control ongoing packet leakage.",
+        "body": "**Hold whole-bowel irrigation after gastric bypass or with other surgically altered GI anatomy pending toxicology and surgical review.**\n\nHold for suspected leak, obstruction, perforation, ileus, persistent vomiting, instability, inability to cooperate or compromised airway without protection.\n\nNever use mineral oil or oil-based laxatives. They can weaken latex. Avoid induced emesis and blind extraction.\n\nActivated [charcoal](#/drug/activated-charcoal) · Limited role\n\nFor a recent, potentially toxic ingestion by an alert, cooperative adult stuffer with intact airway and no GI contraindication, discuss a single 50 g oral dose with toxicology. Avoid if vomiting, sedated, at risk for seizure or aspiration, or surgery is imminent. Multidose [charcoal](#/drug/activated-charcoal) cannot control ongoing packet leakage.",
         "citation": [
             1,
             2,
@@ -629,7 +629,7 @@ export const DRUG_PACKER_STUFFER_NODES = [
         "id": "drug-packer-stuffer-wbi1",
         "module": 3,
         "title": "Stable asymptomatic packer",
-        "body": "Consider PEG-electrolyte lavage with toxicology after exclusions. Outcome benefit remains uncertain. Austin Health protocol for adults uses 1–2 L/h via a confirmed NG or OG tube. Elevate head ≥45°, provide 1:1 nursing, serial abdominal exams and check electrolytes every two hours. Stop for vomiting, distention, absent sounds, toxicity or instability. Clear effluent alone cannot confirm packet clearance.",
+        "body": "**Hold whole-bowel irrigation after gastric bypass or with other surgically altered GI anatomy pending toxicology and surgical review.**\n\nConsider PEG-electrolyte lavage with toxicology after exclusions. Outcome benefit remains uncertain. Austin Health protocol for adults uses 1–2 L/h via a confirmed NG or OG tube. Elevate head ≥45°, provide 1:1 nursing, serial abdominal exams and check electrolytes every two hours. Stop for vomiting, distention, absent sounds, toxicity or instability. Clear effluent alone cannot confirm packet clearance.",
         "citation": [
             1,
             2,

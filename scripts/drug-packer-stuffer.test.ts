@@ -1,3 +1,4 @@
+import { INFO_PAGES } from '../docs/data/info-pages.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
@@ -51,4 +52,16 @@ test('Consult ranks first for all requested terms', async () => {
     const hits=index.search(q,8).results.map(r=>r.doc.id);
     assert.equal(hits[0].split('/')[0],id,q+' '+hits);
   }
+});
+
+test('Surgically altered GI anatomy • hold irrigation before PEG instructions', () => {
+  const stop = INFO_PAGES[id+'-stop'].sections.find(s => s.heading === 'Stop unsafe irrigation')!;
+  const steps = INFO_PAGES[id+'-steps'].sections.find(s => s.heading === '3 · Identify the exposure')!;
+  for (const text of [node('wbi').body, node('wbi1').body, stop.body, steps.body]) {
+    assert.match(text, /Hold whole-bowel irrigation .*gastric bypass.*surgically altered GI anatomy.*toxicology and surgical review/i);
+  }
+  for (const key of ['wbi','wbi1']) assert.ok(node(key).citation.includes(1));
+  for (const page of [stop,steps]) assert.match(page.body, /surgical review\. \[1\]/);
+  const stable = node('wbi1').body;
+  assert.ok(stable.indexOf('gastric bypass') < stable.indexOf('Consider PEG'));
 });
