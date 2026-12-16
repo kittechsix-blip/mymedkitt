@@ -167,7 +167,7 @@ export const DRUG_PACKER_STUFFER_NODES = [
         "id": "drug-packer-stuffer-kind",
         "module": 1,
         "title": "Exposure and packaging",
-        "body": "Ask privately about route, timing, substances, quantity, damaged packets, co-ingestions, vomiting, stool passage, pain, prior GI surgery and coercion. Obtain a professional interpreter. Record who supplied each fact.\n\nAbdominal pain or failure to progress\n\nNew pain, vomiting, distention, obstipation, tenderness, GI bleeding or peritonitis warrants immediate surgical assessment. Consider obstruction, ischemia and perforation. Hold irrigation. Obtain contrast CT for complications if stable and it will not delay surgery. Review imaging and removal →",
+        "body": "Ask privately about route, timing, substances, quantity, damaged packets, co-ingestions, vomiting, stool passage, pain, prior GI surgery and coercion. Obtain a professional interpreter. Record who supplied each fact.\n\nAbdominal pain or failure to progress\n\nNew pain, vomiting, distention, obstipation, tenderness, GI bleeding or peritonitis warrants immediate surgical assessment. Consider obstruction, ischemia and perforation. Hold irrigation. Obtain contrast CT for complications if stable and it will not delay surgery.",
         "citation": [
             1,
             2,
