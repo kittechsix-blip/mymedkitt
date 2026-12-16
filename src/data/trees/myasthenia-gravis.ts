@@ -13,7 +13,7 @@ export const MYASTHENIA_GRAVIS_CRITICAL_ACTIONS = [
   { text: 'IVIG or plasmapheresis for crisis - start immediately, do NOT delay', nodeId: 'mg-ivig-plex' },
   { text: 'Steroids can cause initial worsening - give with IVIG/PLEX "cover" in moderate-severe disease', nodeId: 'mg-steroids' },
   { text: 'Rocuronium 0.3-0.5 mg/kg (1/3 to 1/2 normal dose) if NMB needed - MG patients very sensitive; monitor with nerve stimulator, sugammadex ready', nodeId: 'mg-airway' },
-  { text: 'Ice pack test: >2mm improvement in ptosis = 80% sensitive for ocular MG', nodeId: 'mg-diagnostics' },
+  { text: 'Ice pack test: ptosis improvement of 2 mm or more supports ocular MG. Sensitivity varies widely (about 38-100%), so a negative test does NOT exclude MG', nodeId: 'mg-diagnostics' },
   { text: 'Avoid: aminoglycosides, FQs, beta-blockers, magnesium IV - all can precipitate crisis', nodeId: 'mg-triggers' },
 ];
 
