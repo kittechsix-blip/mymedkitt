@@ -385,7 +385,7 @@ export const ICH_NODES = [
             monitoring: 'Serial CT to confirm hemorrhage stability before starting chemical prophylaxis. Monitor for signs of DVT/PE.',
         },
         next: 'ich-disposition',
-        summary: 'Start DVT prophylaxis (pneumatic compression) immediately — pharmacologic prophylaxis after 48h if stable',
+        summary: 'Start DVT prophylaxis (pneumatic compression) immediately; pharmacologic prophylaxis at 24–48h if hematoma stable on repeat imaging',
     },
     // =====================================================================
     // MODULE 6: DISPOSITION & PROGNOSIS

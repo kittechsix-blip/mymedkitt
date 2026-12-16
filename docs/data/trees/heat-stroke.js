@@ -234,7 +234,7 @@ export const HEAT_STROKE_NODES = [
             },
             monitoring: 'MAP >65, UOP >0.5 mL/kg/hr. POCUS for fluid responsiveness.',
         },
-        summary: 'Aggressive IV fluids for dehydration — avoid overcooled fluids through IV (peripheral vasoconstriction)',
+        summary: 'IV isotonic crystalloid 1-2 L (peds 20 mL/kg), POCUS-guided, watch for pulmonary edema. Cold IV fluids are an adjunct only, not a primary cooling method',
         skippable: true,
     },
     {
@@ -352,7 +352,7 @@ export const HEAT_STROKE_NODES = [
         citation: [2, 3],
         options: [
             {
-                label: 'CK <5000 — low rhabdo risk',
+                label: 'CK <5000 — lower AKI risk (CK >1000 is still rhabdo)',
                 next: 'hs-coags',
             },
             {
