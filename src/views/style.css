@@ -7668,6 +7668,55 @@ body:has(.hubs-home) .app-header, body:has(.tricks-home) .app-header { display: 
   font: 400 17px/1.4 var(--font-serif); text-wrap: pretty;
 }
 .hubs-home__grid { padding-bottom: 40px; }
+/* sticky search bar: the header plate's umber, pinned to the top while the list scrolls */
+.hubs-home__search {
+  position: sticky; top: 0; z-index: 20; margin: 8px 0 0; padding: 10px 12px;
+  background: linear-gradient(to bottom, var(--plate-hi) 0%, var(--plate-mid) 48%, var(--plate-lo) 100%);
+  box-shadow: inset 0 1px 0 rgba(255,233,210,.35), inset 0 -1px 0 rgba(30,8,3,.7), 0 8px 14px -8px rgba(36,16,4,.6);
+}
+.hubs-home__search[hidden] { display: none; }
+.hubs-home__search-input {
+  display: block; width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 14px;
+  font: 400 16px/1.3 var(--font-sans); color: var(--color-text-primary);
+  border: 0; border-radius: 4px; background: #FFFFFF;
+  box-shadow: inset 0 2px 5px rgba(30,8,3,.22), 0 0 0 1px var(--card-edge), 0 1px 0 rgba(255,255,255,.8);
+  -webkit-appearance: none; appearance: none;
+}
+.hubs-home__search-input:focus { outline: none; box-shadow: inset 0 2px 5px rgba(30,8,3,.28), 0 0 0 3px rgba(255,233,210,.85); }
+.hubs-home__search-input::placeholder { color: var(--color-text-secondary); }
+.hubs-home__search-input::-webkit-search-cancel-button { filter: grayscale(1) brightness(.35); width: 22px; height: 22px; }
+
+/* letter headers (anchors for the A-Z rail); scroll-margin keeps them clear of the sticky search bar */
+.hubs-home__letter {
+  margin: 6px 4px -4px; padding: 0; scroll-margin-top: 76px;
+  font: 700 20px/1 var(--font-serif); color: var(--color-umber, #8A3324);
+}
+/* room on the right so cards never sit under the rail */
+.hubs-home:not([data-searching]) .hubs-home__grid { padding-right: calc(52px + env(safe-area-inset-right, 0px)); }
+
+/* A-Z rail: fixed on the right edge (iOS Contacts style). Keys are 44px wide hit zones; the glyph hugs the edge. */
+.hubs-rail {
+  position: fixed; z-index: 15; right: env(safe-area-inset-right, 0px); width: 44px;
+  top: 86px; bottom: calc(72px + env(safe-area-inset-bottom, 0px)); /* clears the fixed disclaimer footer */
+  display: flex; flex-direction: column; justify-content: space-between;
+  touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.hubs-rail[hidden] { display: none; }
+/* !important: beats the global button touch floor so 26 letters fit in a phone viewport */
+.hubs-rail__key {
+  flex: 1 1 0; min-height: 0 !important; min-width: 0 !important; width: 100%; margin: 0; padding: 0 8px 0 0; border: 0; background: transparent; box-shadow: none; transform: none;
+  display: flex; align-items: center; justify-content: flex-end;
+  font: 700 12px/1 var(--font-sans); color: var(--color-umber, #8A3324);
+  touch-action: none; -webkit-tap-highlight-color: transparent;
+}
+.hubs-rail__key[aria-disabled="true"] { opacity: .3; cursor: default; }
+.hubs-rail__key:focus-visible { outline: 2px solid var(--color-umber, #8A3324); outline-offset: -2px; }
+.hubs-rail__bubble {
+  position: absolute; right: 52px; width: 56px; height: 56px; display: grid; place-items: center; pointer-events: none;
+  background: #FFFFFF; border-radius: 6px; box-shadow: 0 0 0 1px var(--card-edge, #E7D6C4), 0 6px 14px -4px rgba(36,16,4,.55);
+  font: 700 34px/1 'Playfair Display', Georgia, serif; color: var(--color-umber, #8A3324);
+}
+.hubs-rail__bubble[hidden] { display: none; }
 .hubs-home__empty {
   text-align: center;
   color: var(--color-text-secondary);
