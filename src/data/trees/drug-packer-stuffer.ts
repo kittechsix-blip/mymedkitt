@@ -161,6 +161,7 @@ export const DRUG_PACKER_STUFFER_NODES: DecisionNode[] = [
     ],
     "safetyLevel": "critical",
     "calculatorLinks": [
+      { "kind": "info", "id": "drug-packer-stuffer-steps", "label": "Steps summary" },
       {
         "kind": "tree",
         "id": "unknown-ingestion-hub",
