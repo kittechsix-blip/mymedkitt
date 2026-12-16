@@ -415,7 +415,7 @@ export const MAOI_TYRAMINE_NODES: DecisionNode[] = [
     id: "maoi-tyramine-answer-4",
     module: 6,
     title: "C • Phentolamine 5 mg IV",
-    body: "She is oriented. Antipsychotic sedation does not reverse catecholamine-mediated vasoconstriction. Give slowly after checking coronary contraindications. Alpha blockade targets the norepinephrine surge. Continue the headache evaluation. Avoid isolated beta blockade during the surge.",
+    body: "The patient is alert and oriented. Antipsychotic sedation does not reverse catecholamine-mediated vasoconstriction. Give slowly after checking coronary contraindications. Alpha blockade targets the norepinephrine surge. Continue the headache evaluation. Avoid isolated beta blockade during the surge.",
     citation: [
       1,
       4,
