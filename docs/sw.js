@@ -70,6 +70,7 @@ const CORE_ASSETS = [
   './assets/mymedkitt-bag-transparent.png',
   './assets/og-image.png',
   './assets/qr-install.svg',
+  './boot-guard.js',
   './clear.html',
   './components/adrogue-madias.js',
   './components/age-adjusted-ddimer.js',
@@ -1726,20 +1727,38 @@ function pruneLazyCache() {
 }
 
 // Install: pre-cache CORE assets only (everything needed to open any consult offline).
-// Per-asset cache.add inside Promise.allSettled so one missing file (typo, stale list entry)
-// only logs a warning instead of aborting the entire install, which would silently disable
-// the SW and the deploy-cache-bump strategy for every user.
+// One missing file (typo, stale list entry) only logs a warning instead of aborting the entire
+// install, which would silently disable the SW and the deploy-cache-bump strategy for every user.
+// A few at a time: asking for ~1,000 files at once, while the page is loading its own ~300, can
+// make the host answer 429 and break the very first open.
+var PRECACHE_CONCURRENCY = 8;
+
+/** Adds every asset; resolves with the ones that failed. */
+function precache(cache, assets) {
+  var failed = [];
+  var next = 0;
+  function worker() {
+    if (next >= assets.length) return Promise.resolve();
+    var asset = assets[next++];
+    return cache.add(asset).catch(function() { failed.push(asset); }).then(worker);
+  }
+  var workers = [];
+  for (var i = 0; i < PRECACHE_CONCURRENCY; i++) workers.push(worker());
+  return Promise.all(workers).then(function() { return failed; });
+}
+
 self.addEventListener('install', function(event) {
   event.waitUntil(
     caches.open(CACHE_NAME).then(function(cache) {
-      return Promise.allSettled(
-        CORE_ASSETS.map(function(asset) {
-          return cache.add(asset).catch(function(err) {
-            console.warn('[SW] precache failed for', asset, err && err.message);
-            throw err;
-          });
-        })
-      );
+      return precache(cache, CORE_ASSETS).then(function(failed) {
+        if (!failed.length) return;
+        // One more pass for files the server refused or the network dropped.
+        return new Promise(function(r) { setTimeout(r, 3000); }).then(function() {
+          return precache(cache, failed);
+        }).then(function(still) {
+          still.forEach(function(asset) { console.warn('[SW] precache failed for', asset); });
+        });
+      });
     })
   );
   self.skipWaiting();
@@ -1869,6 +1888,10 @@ self.addEventListener('fetch', function(event) {
     fetch(new Request(event.request, { cache: 'no-cache' })).then(function(networkResponse) {
       if (networkResponse && networkResponse.status === 200) {
         putInCache(event, url, networkResponse);
+      }
+      // Host is rate-limiting or down: a saved copy beats an error page.
+      if (networkResponse && (networkResponse.status === 429 || networkResponse.status >= 500)) {
+        return caches.match(event.request).then(function(saved) { return saved || networkResponse; });
       }
       return networkResponse;
     }).catch(function() {

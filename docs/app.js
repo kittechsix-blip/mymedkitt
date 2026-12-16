@@ -462,11 +462,19 @@ async function init() {
     initFactAdoption();
     // Start routing
     router.start();
+    window.dispatchEvent(new Event('medkitt-booted'));
+}
+/** A startup file that fails to download must never leave "Loading..." up: docs/boot-guard.js retries, then says so. */
+function boot() {
+    init().catch((err) => {
+        console.error('[boot] startup failed', err);
+        window.dispatchEvent(new Event('medkitt-boot-failed'));
+    });
 }
 // Boot when DOM is ready
 if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
+    document.addEventListener('DOMContentLoaded', boot);
 }
 else {
-    init();
+    boot();
 }

@@ -39,8 +39,13 @@ function openDB(): Promise<IDBDatabase> {
     const request = indexedDB.open(DB_NAME, DB_VERSION);
     request.onerror = () => reject(request.error);
     request.onsuccess = async () => {
-      await checkDataVersion(request.result);
-      resolve(request.result);
+      // A throw here (storage blocked or full) must reject, or every caller waits forever.
+      try {
+        await checkDataVersion(request.result);
+        resolve(request.result);
+      } catch (err) {
+        reject(err);
+      }
     };
     request.onupgradeneeded = (event) => {
       const db = (event.target as IDBOpenDBRequest).result;
