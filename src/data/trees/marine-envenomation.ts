@@ -463,7 +463,7 @@ export const MARINE_ENVENOMATION_NODES: DecisionNode[] = [
 
 **Presentation:**
 - Tiny, often painless bite
-- Symptom onset: 1-2 hours
+- Symptom onset: can be within minutes (reported within 10 minutes of contact), with rapid progression to respiratory failure. Prepare airway support immediately
 - **Progressive ascending paralysis**
 - Respiratory failure
 - **Patient remains conscious despite paralysis**
