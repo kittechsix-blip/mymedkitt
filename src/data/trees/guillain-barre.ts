@@ -247,7 +247,7 @@ export const GUILLAIN_BARRE_NODES: DecisionNode[] = [
     },
     calculatorLinks: [{ id: 'gbs-ivig-plex', label: 'IVIG vs PLEX' }],
     next: 'gbs-treatment-response',
-    summary: 'IVIG 0.4 g/kg/day x 5 days — check IgA level first (anaphylaxis risk if IgA deficient)',
+    summary: 'IVIG 0.4 g/kg/day x 5 days. Ask about prior immune globulin reactions and known IgA deficiency; do not delay treatment for a routine IgA level. Contraindicated with a prior severe immune globulin reaction, or IgA deficiency with anti-IgA antibodies and prior hypersensitivity',
     safetyLevel: 'warning',
   },
 
