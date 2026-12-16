@@ -178,7 +178,7 @@ const ACYCLOVIR: DrugEntry = {
     {
       indication: 'Neonatal HSV (0-3 months)',
       regimen: '20 mg/kg IV q8h. Duration: minimum 5 doses or until HSV PCR results negative. If PCR not resulted after 5 doses, contact ID.',
-      weightCalc: { dosePerKg: 20, unit: 'mg', dailyDivided: 3 },
+      weightCalc: { dosePerKg: 20, unit: 'mg', label: 'Each dose, every 8 hours' },
     },
     {
       indication: 'Adult/Adolescent Encephalitis (HSV, VZV)',
@@ -380,27 +380,27 @@ const AMPICILLIN: DrugEntry = {
     {
       indication: 'Non-meningitic (0-7 days)',
       regimen: '50 mg/kg IV q8h.',
-      weightCalc: { dosePerKg: 50, unit: 'mg', dailyDivided: 3 },
+      weightCalc: { dosePerKg: 50, unit: 'mg', label: 'Each dose, every 8 hours' },
     },
     {
       indication: 'Non-meningitic (8-28 days)',
       regimen: '50 mg/kg IV q6h.',
-      weightCalc: { dosePerKg: 50, unit: 'mg', dailyDivided: 4 },
+      weightCalc: { dosePerKg: 50, unit: 'mg', label: 'Each dose, every 6 hours' },
     },
     {
       indication: 'Meningitic (0-7 days)',
       regimen: '100 mg/kg IV q8h.',
-      weightCalc: { dosePerKg: 100, unit: 'mg', dailyDivided: 3 },
+      weightCalc: { dosePerKg: 100, unit: 'mg', label: 'Each dose, every 8 hours' },
     },
     {
       indication: 'Meningitic (8-28 days)',
       regimen: '75 mg/kg IV q6h.',
-      weightCalc: { dosePerKg: 75, unit: 'mg', dailyDivided: 4 },
+      weightCalc: { dosePerKg: 75, unit: 'mg', label: 'Each dose, every 6 hours' },
     },
     {
       indication: 'Meningitic (>28 days, added to Ceftriaxone)',
       regimen: '75 mg/kg IV q6h.',
-      weightCalc: { dosePerKg: 75, unit: 'mg', dailyDivided: 4 },
+      weightCalc: { dosePerKg: 75, unit: 'mg', maxDose: 3000, label: 'Each dose, every 6 hours' },
     },
     {
       indication: 'Adult Meningitis (Listeria coverage)',
@@ -737,7 +737,7 @@ const ERYTHROMYCIN_PROKINETIC: DrugEntry = {
     {
       indication: 'Gastroparesis — prokinetic',
       regimen: '**Acute flare:** 3 mg/kg IV every 8 hours \u2014 the most potent available prokinetic; best for hospitalized acute gastroparesis. **Oral:** 250 mg PO three times daily before meals. **Tachyphylaxis** develops within weeks (motilin receptor downregulation), so it is not suitable for long-term therapy. Check a baseline QTc.',
-      weightCalc: { dosePerKg: 3, unit: 'mg', dailyDivided: 3 },
+      weightCalc: { dosePerKg: 3, unit: 'mg', label: 'Each dose, every 8 hours' },
     },
   ],
   contraindications: [
@@ -1582,12 +1582,12 @@ const CEFEPIME: DrugEntry = {
     {
       indication: 'Sepsis/meningitis (0-28 days)',
       regimen: '50 mg/kg IV q12h.',
-      weightCalc: { dosePerKg: 50, unit: 'mg', dailyDivided: 2 },
+      weightCalc: { dosePerKg: 50, unit: 'mg', label: 'Each dose, every 12 hours' },
     },
     {
       indication: 'Meningitis (>28 days)',
       regimen: '50 mg/kg IV q8h.',
-      weightCalc: { dosePerKg: 50, unit: 'mg', dailyDivided: 3 },
+      weightCalc: { dosePerKg: 50, unit: 'mg', maxDose: 2000, label: 'Each dose, every 8 hours' },
     },
     {
       indication: 'Adult Nosocomial/Healthcare-Associated Meningitis',
@@ -2075,7 +2075,7 @@ const DEXAMETHASONE: DrugEntry = {
     {
       indication: 'Bacterial Meningitis (adjunctive)',
       regimen: '0.15 mg/kg IV q6h × 2-4 days. Give WITH or up to 15-20 min BEFORE first antibiotic dose. Reduces mortality in pneumococcal meningitis (Cochrane 2015). STOP if Listeria or Cryptococcus identified — worsened outcomes.',
-      weightCalc: { dosePerKg: 0.15, unit: 'mg', dailyDivided: 4 },
+      weightCalc: { dosePerKg: 0.15, unit: 'mg', label: 'Each dose, every 6 hours' },
     },
     {
       indication: 'Adrenal crisis (alternative)',
@@ -2398,7 +2398,7 @@ const CLINDAMYCIN: DrugEntry = {
     {
       indication: 'Anaerobic coverage (DKA infection, aspiration)',
       regimen: '600-900 mg IV q6-8h.\n\nExcellent anaerobic coverage including Bacteroides fragilis.\nGood lung penetration — preferred for aspiration pneumonia.\n\nPediatric: 25-40 mg/kg/day IV divided q6-8h (max 4.8 g/day).',
-      weightCalc: { dosePerKg: 10, unit: 'mg', maxDose: 900, dailyDivided: 3, label: 'IV q8h' },
+      weightCalc: { dosePerKg: 10, unit: 'mg', maxDose: 900, label: 'IV q8h' },
     },
     {
       indication: 'Skin/soft tissue infection',
@@ -6020,7 +6020,7 @@ const PIPERACILLIN_TAZOBACTAM: DrugEntry = {
     {
       indication: 'Pediatric sepsis',
       regimen: '100 mg/kg (piperacillin component) IV q6-8h. Max 4.5g/dose.',
-      weightCalc: { dosePerKg: 100, unit: 'mg', maxDose: 4000, dailyDivided: 4, label: 'Piperacillin component q6h' },
+      weightCalc: { dosePerKg: 100, unit: 'mg', maxDose: 4000, label: 'Piperacillin component q6h' },
     },
   ],
   contraindications: [
@@ -7478,12 +7478,12 @@ const VANCOMYCIN: DrugEntry = {
     {
       indication: 'Meningitic (Pediatric)',
       regimen: '15 mg/kg IV q6h.',
-      weightCalc: { dosePerKg: 15, unit: 'mg', dailyDivided: 4 },
+      weightCalc: { dosePerKg: 15, unit: 'mg', label: 'Each dose, every 6 hours' },
     },
     {
       indication: 'Non-meningitic',
       regimen: '15 mg/kg IV q8h.',
-      weightCalc: { dosePerKg: 15, unit: 'mg', dailyDivided: 3 },
+      weightCalc: { dosePerKg: 15, unit: 'mg', label: 'Each dose, every 8 hours' },
     },
     {
       indication: 'C difficile',
@@ -9876,7 +9876,7 @@ const FLUCYTOSINE: DrugEntry = {
     {
       indication: 'Cryptococcal Meningitis (induction)',
       regimen: '25 mg/kg PO q6h × at least 2 weeks (induction phase). Always combine with amphotericin B liposomal. Dose adjust for renal impairment. Initiate ONLY after ID consultation.',
-      weightCalc: { dosePerKg: 25, unit: 'mg', dailyDivided: 4 },
+      weightCalc: { dosePerKg: 25, unit: 'mg', label: 'Each dose, every 6 hours' },
     },
   ],
   contraindications: [
@@ -13981,7 +13981,7 @@ const ASCORBIC_ACID: DrugEntry = {
     {
       indication: 'Methemoglobinemia (pediatric)',
       regimen: '100 mg/kg IV every 6 hours. Same indications as adult — methylene blue contraindicated. Slow onset; not appropriate for severe symptomatic MetHb requiring rapid reversal.',
-      weightCalc: { dosePerKg: 100, unit: 'mg', dailyDivided: 4, label: 'Pediatric MetHb q6h' },
+      weightCalc: { dosePerKg: 100, unit: 'mg', label: 'Pediatric MetHb q6h' },
     },
     {
       indication: 'Scurvy',
