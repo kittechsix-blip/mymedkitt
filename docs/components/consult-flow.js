@@ -3,7 +3,8 @@ import { obPanel } from './ob-patient.js';
 // Renders stacked decision cards on pearl white background.
 // Uses ConsultFlowController for state management.
 import { consultOpened, consultLeft, routeChanged } from '../services/fact-adoption.js';
-import { setConsultOnScreen, setConsultJustLeft } from '../services/consult-origin.js';
+import { setConsultOnScreen, setConsultJustLeft, watchConsultFacts } from '../services/consult-origin.js';
+import { finishEntries } from '../services/open-entry.js';
 import { ConsultFlowController } from '../services/consult-flow-controller.js';
 import { getTreeConfig } from '../services/tree-service.js';
 import { createDecisionCard } from './decision-card.js';
@@ -185,6 +186,10 @@ function sessionSigNow() {
 }
 /** The consult screen is being left (any route change): dismiss its Undo toast, and let go of its slot (an empty one is discarded). */
 export function leaveConsultScreen() {
+    // First, while the numbers are still where the box read them: an edited box on the screen being left (this consult's, or a calculator's
+    // opened from one) is saved now. Back can come with the keyboard still up, and then no change event is promised.
+    finishEntries();
+    watchConsultFacts(null);
     setBackPending(false);
     pendingFocus = null;
     resetUndoToast?.dismiss();

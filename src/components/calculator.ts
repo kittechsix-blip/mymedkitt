@@ -56,7 +56,7 @@ import { router } from '../services/router.js';
 import { getFreshPatientContext, getContextFieldTime, setPatientContext, clearPatientContext, formatEnteredTime } from '../services/patient-context.js';
 import { trackCalcOpen, trackCalcSubmit } from '../services/kittmd-analytics.js';
 import { createCalcCarry, type CalcCarry } from './calc-carry-ui.js';
-import type { ConsultOrigin } from '../services/consult-origin.js';
+import { setConsultOnScreen, watchConsultFacts, type ConsultOrigin } from '../services/consult-origin.js';
 import { renderBodyText, handleInlineLinkClick, showImageLightbox } from './text-renderer.js';
 import { groupForDrawer, drawerCountText } from './calc-drawer.js';
 
@@ -47929,6 +47929,10 @@ export function renderCalculator(container: HTMLElement, calculatorId: string, o
   const carry: CalcCarry | null = consult
     ? createCalcCarry({ calcId: calculatorId, fields: calc.fields, origin: consult, values: fieldValues, display: scoreDisplay, onChange: onFieldChange })
     : null;
+  if (consult && carry) {
+    setConsultOnScreen(consult); // a drug window opened from here belongs to the same consult
+    watchConsultFacts(() => carry.refresh());
+  }
 
   // Render fields
   for (const field of calc.fields) {

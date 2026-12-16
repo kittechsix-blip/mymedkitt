@@ -19,7 +19,8 @@ import { matchIndicationKeys, wideFlags } from './indication-keys.js';
 import { buildUsedIn, placeUsedIn } from './drug-used-in.js';
 import { trackDrugView } from '../services/kittmd-analytics.js';
 import { getFreshPatientContext, getContextFieldTime, setPatientContext, formatEnteredTime } from '../services/patient-context.js';
-import { consultOnScreen } from '../services/consult-origin.js';
+import { consultOnScreen, consultFactsChanged } from '../services/consult-origin.js';
+import { watchEntry } from '../services/open-entry.js';
 import { consultFactSource, inRange } from '../services/calc-carry.js';
 import { usableForMark } from '../services/consult-facts.js';
 import { consultCaption } from './calc-carry-ui.js';
@@ -752,8 +753,11 @@ export function buildWeightCalcPanel(calcs, drugCtx) {
     // Typed weights are shared with calculators (same bounds as the input: 0.1-300 kg).
     const shareWeight = () => {
         const w = parseFloat(knownInput.value);
+        if (source && knownInput.validity.badInput)
+            return; // unreadable text is not an emptied box
         if (source && knownInput.value.trim() === '') {
             source.clear('weight');
+            consultFactsChanged();
             return;
         } // emptied inside a consult: the consult has no weight
         if (!(Number.isFinite(w) && w >= WEIGHT_MIN_KG && w <= WEIGHT_MAX_KG))
@@ -764,8 +768,10 @@ export function buildWeightCalcPanel(calcs, drugCtx) {
         }
         // inside a consult: the consult's weight, only when it differs from the stored one (accepting the pre-fill does not renew its time)
         const cur = source.facts().weight;
-        if (inRange('weight', 'kg', w) && (!cur || cur.value !== w))
+        if (inRange('weight', 'kg', w) && (!cur || cur.value !== w)) {
             source.set('weight', { value: w, unit: 'kg', at: Date.now(), source: 'field' });
+            consultFactsChanged();
+        }
     };
     // The consult's weight opens in the box, WITHOUT calculating.
     let consultCap = null;
@@ -778,6 +784,7 @@ export function buildWeightCalcPanel(calcs, drugCtx) {
             consultCap?.remove();
             consultCap = null;
             source.clear('weight');
+            consultFactsChanged();
         });
         knownPanel.appendChild(consultCap);
     }
@@ -789,10 +796,13 @@ export function buildWeightCalcPanel(calcs, drugCtx) {
         carryChip?.remove();
         carryChip = null;
     });
-    knownInput.addEventListener('change', () => {
-        if (!carriedValue)
-            shareWeight();
-    });
+    if (source)
+        watchEntry(knownInput, shareWeight); // inside a consult: saved when the entry is finished, also without a change event
+    else
+        knownInput.addEventListener('change', () => {
+            if (!carriedValue)
+                shareWeight();
+        });
     knownCalcBtn.addEventListener('click', () => {
         const w = parseFloat(knownInput.value);
         if (!w || w <= 0)

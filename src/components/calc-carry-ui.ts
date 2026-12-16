@@ -1,6 +1,7 @@
 // "Calculators arrive filled": the boxes, captions and plate for a calculator opened from a consult.
 // The rules are pure and live in services/calc-carry.ts; this file only draws them and wires Clear and typing.
 import { carryPlan, carryCaptionText, carryPlateHead, consultFactSource, typedFact, type CarryField, type CarryPlan, type FactSource } from '../services/calc-carry.js';
+import { watchEntry } from '../services/open-entry.js';
 import type { ConsultOrigin } from '../services/consult-origin.js';
 import type { StoredFact } from '../services/consult-facts.js';
 
@@ -30,6 +31,8 @@ export interface CalcCarry {
   attach(field: CarryField, input: HTMLInputElement, fieldEl: HTMLElement): void;
   /** Put the consult's numbers in the boxes, with their captions and the plate. Boxes hold the value as if typed (`values`). */
   fill(): void;
+  /** The consult's numbers changed elsewhere (a drug window over this calculator): a box whose number is no longer the consult's loses its caption. */
+  refresh(): void;
 }
 
 export function createCalcCarry(args: {
@@ -96,12 +99,21 @@ export function createCalcCarry(args: {
         const f = plan.fills[field.name];
         if (entry.cap && (!f || input.value !== String(f.value))) { drop(entry); renderPlate(); }
       });
-      // The consult's number changes only when the entry is committed (change/blur), never per keystroke: "8" on the way to "80" is not a weight.
-      input.addEventListener('change', () => {
+      // The consult's number changes only when the entry is finished (services/open-entry.ts), never per keystroke: "8" on the way to "80" is not a weight.
+      watchEntry(input, () => {
         if (input.value.trim() === '') { source.clear(m.key); if (entry.cap) { drop(entry); renderPlate(); } return; }
         const fact = typedFact(m, input.value, Date.now());
-        if (fact) source.set(m.key, fact); // invalid or out of range: the stored fact stays as it was
+        if (!fact) return; // invalid or out of range: the stored fact stays as it was
+        if (source.facts()[m.key]?.value !== fact.value) source.set(m.key, fact); // the same number typed again does not renew its time
       });
+    },
+    refresh() {
+      let gone = false;
+      for (const e of carried()) {
+        const held = source.facts()[plan.mapped[e.field.name].key];
+        if (held?.value !== plan.fills[e.field.name].value) { drop(e); gone = true; }
+      }
+      if (gone) renderPlate();
     },
     fill() {
       for (const [name, f] of Object.entries(plan.fills)) {
