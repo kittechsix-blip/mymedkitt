@@ -1,0 +1,12 @@
+{
+  "masticator-abscess-ct.jpg": {
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13580885/",
+    "license_tag": "CC BY 4.0",
+    "author": "Elmshiti HG, Hassan A, Prevedello L, et al.",
+    "description": "Axial contrast CT of the jaw with a swollen left masseter and a rim-enhancing collection beside the mandible",
+    "notes": "Unmodified apart from any resize or format change recorded in research/facial-swelling/image-candidates/CANDIDATES.md.",
+    "retrieval_timestamp": "2026-12-16T17:00:00Z",
+    "sha256": "7cf019cb2c4c0173e004466e7ddd41fd4be098f71b783e5238be075242f36e0f",
+    "andy_approval_commit": "Approved by Andy 2026-12-16 in session (numbered review set, all except 1, 8, 14, 16)"
+  }
+}

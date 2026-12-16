@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1000" role="img" aria-label="Schematic of contrast MRI of the nose: a normal enhancing turbinate with a bright rim beside a non-enhancing black turbinate, with the limits of the sign and the CT and MRI numbers">
+  <title>Black turbinate sign on contrast MRI (schematic, not a scan)</title>
+  <rect width="900" height="1000" fill="#FAF4EB"/>
+  <g font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#2b2118">
+    <text x="450" y="34" text-anchor="middle" font-weight="700" font-size="22">Black turbinate sign: contrast MRI</text>
+    <text x="450" y="58" text-anchor="middle">Schematic drawn from the description. Not a scan; do not read real images from it.</text>
+
+    <!-- Panel A: normal enhancing -->
+    <rect x="30" y="80" width="400" height="340" rx="8" fill="#FFFFFF" stroke="#C98B57" stroke-width="2"/>
+    <text x="230" y="108" text-anchor="middle" font-weight="700" font-size="17">Enhancing turbinate (reassuring)</text>
+    <rect x="70" y="124" width="320" height="230" rx="10" fill="#2a2a2e"/>
+    <rect x="215" y="140" width="30" height="200" fill="#3a3a40"/>
+    <!-- right turbinate bright, left turbinate bright -->
+    <ellipse cx="170" cy="240" rx="34" ry="62" fill="#8c8c94" stroke="#f2f2f2" stroke-width="9"/>
+    <ellipse cx="290" cy="240" rx="34" ry="62" fill="#8c8c94" stroke="#f2f2f2" stroke-width="9"/>
+    <text x="230" y="378" text-anchor="middle">Bright rim: mucosa takes up contrast</text>
+    <text x="230" y="402" text-anchor="middle" font-size="15">Thin bright lines inside are normal too</text>
+
+    <!-- Panel B: non-enhancing -->
+    <rect x="470" y="80" width="400" height="340" rx="8" fill="#FFFFFF" stroke="#B22222" stroke-width="2"/>
+    <text x="670" y="108" text-anchor="middle" font-weight="700" font-size="17">Non-enhancing "black" turbinate</text>
+    <rect x="510" y="124" width="320" height="230" rx="10" fill="#2a2a2e"/>
+    <rect x="655" y="140" width="30" height="200" fill="#3a3a40"/>
+    <ellipse cx="610" cy="240" rx="34" ry="62" fill="#8c8c94" stroke="#f2f2f2" stroke-width="9"/>
+    <ellipse cx="730" cy="240" rx="34" ry="62" fill="#0b0b0d" stroke="#B22222" stroke-width="4" stroke-dasharray="8 6"/>
+    <text x="670" y="378" text-anchor="middle">No rim, no uptake: dead tissue</text>
+    <text x="670" y="402" text-anchor="middle" font-size="15">Red dashes mark the lesion for this figure only</text>
+    <text x="450" y="452" text-anchor="middle" font-size="15">Both panels: contrast-enhanced T1, front section; dark box = air and bone</text>
+
+    <!-- Limits -->
+    <rect x="30" y="474" width="840" height="270" rx="8" fill="#FFFFFF" stroke="#C98B57" stroke-width="2"/>
+    <text x="450" y="506" text-anchor="middle" font-weight="700" font-size="19">The limits of the sign</text>
+    <text x="54" y="540">&#8226; Absent enhancement is seen in about 60% of invasive fungal sinusitis.</text>
+    <text x="54" y="568">&#8226; Non-enhancing turbinates occur in up to 30% of patients WITHOUT it.</text>
+    <text x="54" y="596">&#8226; So a thin bright rim or internal lines argue against; a solid black lesion argues for.</text>
+    <text x="54" y="624">&#8226; Restricted diffusion is seen in about 90% of cases (DWI).</text>
+    <text x="54" y="652">&#8226; Numbers come from small retrospective series, mixed mucor and aspergillus.</text>
+    <text x="54" y="690" font-weight="700" fill="#B22222">A normal MRI or CT does not cancel a numb cheek in an at-risk patient.</text>
+    <text x="54" y="718" font-weight="700" fill="#B22222">Do not wait for the scan to start treatment.</text>
+
+    <!-- CT vs MRI -->
+    <rect x="30" y="764" width="840" height="206" rx="8" fill="#FFFFFF" stroke="#C98B57" stroke-width="2"/>
+    <text x="450" y="796" text-anchor="middle" font-weight="700" font-size="19">MRI or CT?</text>
+    <text x="54" y="828">&#8226; MRI with contrast first if eye or brain disease is possible (guideline).</text>
+    <text x="54" y="856">&#8226; Sensitivity in 17 cases: MRI 85 to 86%, CT 57 to 69%.</text>
+    <text x="54" y="884">&#8226; CT shows bone and plans surgery; erosion was present in 0 to 57% across studies.</text>
+    <text x="54" y="912">&#8226; Early CT is often only mucosal thickening or a clouded sinus.</text>
+    <text x="54" y="940" font-size="15">Sources: ECMM/MSG-ERC 2019; Voruz 2025; Groppo 2011; Chen 2024; Kondapavuluri 2021.</text>
+  </g>
+</svg>

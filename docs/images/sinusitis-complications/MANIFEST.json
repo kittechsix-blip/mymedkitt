@@ -1,0 +1,12 @@
+{
+  "pott-ct-frontal-bone-erosion.jpg": {
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6952032/",
+    "license_tag": "CC BY (version not stated by the journal page)",
+    "author": "Joo MJ, Schapira KE",
+    "description": "Axial CT of the forehead with an arrow at eroded frontal bone over an opacified frontal sinus",
+    "notes": "Unmodified apart from any resize or format change recorded in research/facial-swelling/image-candidates/CANDIDATES.md.",
+    "retrieval_timestamp": "2026-12-16T17:00:00Z",
+    "sha256": "6c703b933951e99a2d3980dcfc1cc559f532aa976b65ad1db1abfd8ecdf11acc",
+    "andy_approval_commit": "Approved by Andy 2026-12-16 in session (numbered review set, all except 1, 8, 14, 16)"
+  }
+}

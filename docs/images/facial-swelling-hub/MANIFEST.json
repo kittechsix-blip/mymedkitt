@@ -1,0 +1,22 @@
+{
+  "differential-by-location.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "description": "Front view of a face with each region labeled with the cause that must not be missed",
+    "retrieval_timestamp": "2026-12-16T18:00:00Z",
+    "andy_approval_commit": "Approved by Andy 2026-12-16 in session (numbered review set, all except 1, 8, 14, 16)",
+    "notes": "Schematic drawn from the same region shapes as the Face Map tool.",
+    "sha256": "178adf10f5b980c0738130fcb30ab61bb4622963446385c0779677d7e16120ce"
+  },
+  "facial-erysipelas-cdc-phil2874.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Facial_erysipelas.jpg",
+    "license_tag": "Public domain (CDC)",
+    "author": "CDC / Dr. Thomas F. Sellers, Emory University",
+    "description": "Bright red, shiny, raised swelling with a sharp edge over the cheek and nose",
+    "notes": "Unmodified apart from any resize or format change recorded in research/facial-swelling/image-candidates/CANDIDATES.md.",
+    "retrieval_timestamp": "2026-12-16T17:00:00Z",
+    "sha256": "766cf3186d78d7f7f577d06ccf332958ba602602b9bfd8c4c2bb67828b489283",
+    "andy_approval_commit": "Approved by Andy 2026-12-16 in session (numbered review set, all except 1, 8, 14, 16)"
+  }
+}

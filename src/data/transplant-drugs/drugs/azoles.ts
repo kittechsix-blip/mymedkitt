@@ -203,6 +203,7 @@ const voriconazole: OncDrug = {
 const posaconazole: OncDrug = {
   id: 'posaconazole', generic: 'Posaconazole', brands: ['Noxafil'], aliases: ['posaconazole'], editorAliases: ['posa'],
   classIds: ['tx-azole'], cancers: [], label: P, tier: 'full',
+  pin: false, pharmacyDrugId: 'posaconazole',
   mechanism: c('Blocks fungal ergosterol synthesis by inhibiting the enzyme lanosterol 14-alpha-demethylase.', P),
   interactions: [
     c('Raises the other drug: cyclosporine: trough levels rise (heart transplant recipients); nephrotoxicity, leukoencephalopathy and deaths with high levels; label: reduce the dose, monitor levels often', P),
@@ -255,6 +256,7 @@ const posaconazole: OncDrug = {
 const isavuconazonium: OncDrug = {
   id: 'isavuconazonium', generic: 'Isavuconazonium sulfate', brands: ['Cresemba'], aliases: ['isavuconazonium', 'isavuconazole'], editorAliases: ['isavu'],
   classIds: ['tx-azole'], cancers: [], label: I, tier: 'full',
+  pin: false, pharmacyDrugId: 'isavuconazonium',
   mechanism: c('Prodrug of isavuconazole, which blocks ergosterol synthesis by inhibiting lanosterol 14-alpha-demethylase.', I),
   interactions: [
     c('Raises the other drug: cyclosporine: exposure rises (no figure in text); the label lists use with caution: monitor cyclosporine concentrations and adjust the dose as needed', I),

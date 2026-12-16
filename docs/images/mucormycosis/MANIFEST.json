@@ -1,0 +1,42 @@
+{
+  "imaging.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "description": "Schematic contrast MRI of the nose: enhancing versus non-enhancing (black) turbinate, with the limits of the sign and the CT and MRI figures",
+    "notes": "Figures from Voruz 2025, Groppo 2011, Chen 2024 and Kondapavuluri 2021 as listed in the consult citations; labelled schematic, not a scan. Rendered with qlmanage and checked; text 15 to 22 px at 900 px width.",
+    "retrieval_timestamp": "2026-12-16T12:00:00Z",
+    "andy_approval_commit": "Approved by Andy 2026-12-16 in session (numbered review set, all except 1, 8, 14, 16)",
+    "sha256": "c3ebefef5e68cba97381266ef54a2df3029beebf94a17a6f32ffd0971e8f7a13"
+  },
+  "mucor-periorbital-cdc-phil2831.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Periorbital_fungal_infection_known_as_mucormycosis,_or_phycomycosis_PHIL_2831_lores.jpg",
+    "license_tag": "Public domain (CDC)",
+    "author": "CDC / Dr. Thomas F. Sellers, Emory University",
+    "description": "Swollen, red, drooping upper eyelid in a patient with periorbital mucormycosis; no black tissue is visible",
+    "notes": "Unmodified apart from any resize or format change recorded in research/facial-swelling/image-candidates/CANDIDATES.md.",
+    "retrieval_timestamp": "2026-12-16T17:00:00Z",
+    "sha256": "acbb72bd5357fbccecf70b7e43f6af9a85919f07da57260b610f33e3ec529b10",
+    "andy_approval_commit": "Approved by Andy 2026-12-16 in session (numbered review set, all except 1, 8, 14, 16)"
+  },
+  "rocm-mri-black-turbinate-sign.jpg": {
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10926969/",
+    "license_tag": "CC BY 4.0",
+    "author": "Meena V, Barath S, Singh S, et al.",
+    "description": "Coronal contrast MRI with an arrow at a left turbinate that does not enhance, beside left maxillary sinus disease",
+    "notes": "Unmodified apart from any resize or format change recorded in research/facial-swelling/image-candidates/CANDIDATES.md.",
+    "retrieval_timestamp": "2026-12-16T17:00:00Z",
+    "sha256": "7a7e1175ecba5529cc4a5f96b754774ff50aab57913537e09729b8cbf31a770c",
+    "andy_approval_commit": "Approved by Andy 2026-12-16 in session (numbered review set, all except 1, 8, 14, 16)"
+  },
+  "rocm-histology-aseptate-hyphae-he.jpg": {
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10926969/",
+    "license_tag": "CC BY 4.0",
+    "author": "Meena V, Barath S, Singh S, et al.",
+    "description": "Two H&E microscope fields showing broad ribbon-like fungal hyphae with wide-angle branching",
+    "notes": "Unmodified apart from any resize or format change recorded in research/facial-swelling/image-candidates/CANDIDATES.md.",
+    "retrieval_timestamp": "2026-12-16T17:00:00Z",
+    "sha256": "b3d26b23827d224c096ac45dc7b6311a14afcff62b4a8bb6491f0261677af15a",
+    "andy_approval_commit": "Approved by Andy 2026-12-16 in session (numbered review set, all except 1, 8, 14, 16)"
+  }
+}

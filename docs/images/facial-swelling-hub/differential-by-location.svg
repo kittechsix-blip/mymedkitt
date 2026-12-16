@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 800" font-family="Helvetica, Arial, sans-serif">
+<rect width="900" height="800" fill="#FFFDF9"/>
+<text x="450" y="46" text-anchor="middle" font-size="30" font-weight="700" fill="#141414">The cause you cannot miss at each site</text>
+<text x="450" y="80" text-anchor="middle" font-size="20" fill="#3A3A3A">Both sides of the face are shaded the same. The map does not imply a side.</text>
+<g transform="translate(194.0 104) scale(1.28)">
+<path d="M152 380 L150 440 L250 440 L248 380 Z" fill="#FFFFFF" stroke="#8A3324" stroke-width="1.5"/>
+<path d="M200 24 C118 24 74 84 74 170 C74 214 82 252 92 288 C104 336 150 392 200 392 C250 392 296 336 308 288 C318 252 326 214 326 170 C326 84 282 24 200 24 Z" fill="#FFFFFF" stroke="#8A3324" stroke-width="2"/>
+<g fill="#F3DCC6" stroke="#8A3324" stroke-width="1.3"><path d="M104 118 C116 62 158 42 200 42 C242 42 284 62 296 118 C264 106 136 106 104 118 Z"/></g>
+<g fill="#F3DCC6" stroke="#8A3324" stroke-width="1.3"><ellipse cx="145" cy="164" rx="40" ry="27"/><ellipse cx="255" cy="164" rx="40" ry="27"/></g>
+<g fill="#F3DCC6" stroke="#8A3324" stroke-width="1.3"><path d="M189 150 L211 150 L227 232 C222 250 178 250 173 232 Z"/></g>
+<g fill="#F3DCC6" stroke="#8A3324" stroke-width="1.3"><path d="M110 200 L170 200 L164 248 C158 262 150 268 142 270 C124 262 112 238 110 200 Z"/><path d="M290 200 L230 200 L236 248 C242 262 250 268 258 270 C276 262 288 238 290 200 Z"/></g>
+<g fill="#F3DCC6" stroke="#8A3324" stroke-width="1.3"><ellipse cx="200" cy="288" rx="44" ry="20"/></g>
+<g fill="#F3DCC6" stroke="#8A3324" stroke-width="1.3"><path d="M80 206 L102 206 C104 244 116 270 134 284 L124 320 C100 296 84 256 80 206 Z"/><path d="M320 206 L298 206 C296 244 284 270 266 284 L276 320 C300 296 316 256 320 206 Z"/></g>
+<g fill="#F3DCC6" stroke="#8A3324" stroke-width="1.3"><path d="M134 326 C160 318 240 318 266 326 C250 362 224 384 200 384 C176 384 150 362 134 326 Z"/><path d="M158 396 L242 396 L246 432 L154 432 Z"/></g>
+<g fill="#F3DCC6" stroke="#8A3324" stroke-width="1.3"><path d="M70 158 C48 146 42 178 50 204 C56 224 68 228 74 218 Z"/><path d="M330 158 C352 146 358 178 350 204 C344 224 332 228 326 218 Z"/></g>
+<path d="M122 166 Q145 150 168 166 Q145 180 122 166 Z" fill="none" stroke="#5E2418" stroke-width="2" stroke-linecap="round"/>
+<path d="M232 166 Q255 150 278 166 Q255 180 232 166 Z" fill="none" stroke="#5E2418" stroke-width="2" stroke-linecap="round"/>
+<path d="M112 130 Q142 116 172 130" fill="none" stroke="#5E2418" stroke-width="2" stroke-linecap="round"/>
+<path d="M228 130 Q258 116 288 130" fill="none" stroke="#5E2418" stroke-width="2" stroke-linecap="round"/>
+<path d="M186 236 Q200 246 214 236" fill="none" stroke="#5E2418" stroke-width="2" stroke-linecap="round"/>
+<path d="M166 288 Q200 280 234 288" fill="none" stroke="#5E2418" stroke-width="2" stroke-linecap="round"/>
+<path d="M176 296 Q200 306 224 296" fill="none" stroke="#5E2418" stroke-width="2" stroke-linecap="round"/>
+<circle cx="145" cy="166" r="6" fill="#5E2418"/><circle cx="255" cy="166" r="6" fill="#5E2418"/></g>
+<path d="M236 158 L348 222" stroke="#5E2418" stroke-width="2" fill="none"/><circle cx="348" cy="222" r="5" fill="#5E2418"/>
+<text x="24" y="150" text-anchor="start" font-size="24" font-weight="700" fill="#141414">Forehead</text>
+<text x="24" y="178" text-anchor="start" font-size="21" font-weight="600" fill="#8B1A1A">Pott puffy tumor</text>
+<path d="M236 298 L337 314" stroke="#5E2418" stroke-width="2" fill="none"/><circle cx="337" cy="314" r="5" fill="#5E2418"/>
+<text x="24" y="290" text-anchor="start" font-size="24" font-weight="700" fill="#141414">Around the eye</text>
+<text x="24" y="318" text-anchor="start" font-size="21" font-weight="600" fill="#8B1A1A">Orbital cellulitis</text>
+<path d="M236 438 L355 401" stroke="#5E2418" stroke-width="2" fill="none"/><circle cx="355" cy="401" r="5" fill="#5E2418"/>
+<text x="24" y="430" text-anchor="start" font-size="24" font-weight="700" fill="#141414">Cheek, upper lip</text>
+<text x="24" y="458" text-anchor="start" font-size="21" font-weight="600" fill="#8B1A1A">Mucormycosis</text>
+<text x="24" y="484" text-anchor="start" font-size="21" font-weight="600" fill="#8B1A1A">Necrotizing infection</text>
+<path d="M236 598 L389 546" stroke="#5E2418" stroke-width="2" fill="none"/><circle cx="389" cy="546" r="5" fill="#5E2418"/>
+<text x="24" y="590" text-anchor="start" font-size="24" font-weight="700" fill="#141414">Jaw, under chin</text>
+<text x="24" y="618" text-anchor="start" font-size="21" font-weight="600" fill="#8B1A1A">Ludwig angina</text>
+<path d="M664 148 L454 309" stroke="#5E2418" stroke-width="2" fill="none"/><circle cx="454" cy="309" r="5" fill="#5E2418"/>
+<text x="876" y="140" text-anchor="end" font-size="24" font-weight="700" fill="#141414">Nose</text>
+<text x="876" y="168" text-anchor="end" font-size="21" font-weight="600" fill="#8B1A1A">Mucormycosis</text>
+<text x="876" y="194" text-anchor="end" font-size="21" font-weight="600" fill="#8B1A1A">Septal abscess</text>
+<path d="M664 308 L627 347" stroke="#5E2418" stroke-width="2" fill="none"/><circle cx="627" cy="347" r="5" fill="#5E2418"/>
+<text x="876" y="300" text-anchor="end" font-size="24" font-weight="700" fill="#141414">Ear, behind it</text>
+<text x="876" y="328" text-anchor="end" font-size="21" font-weight="600" fill="#8B1A1A">Mastoiditis</text>
+<path d="M664 438 L573 447" stroke="#5E2418" stroke-width="2" fill="none"/><circle cx="573" cy="447" r="5" fill="#5E2418"/>
+<text x="876" y="430" text-anchor="end" font-size="24" font-weight="700" fill="#141414">Front of ear</text>
+<text x="876" y="458" text-anchor="end" font-size="21" font-weight="600" fill="#8B1A1A">Suppurative parotitis</text>
+<path d="M664 583 L491 475" stroke="#5E2418" stroke-width="2" fill="none"/><circle cx="491" cy="475" r="5" fill="#5E2418"/>
+<text x="876" y="575" text-anchor="end" font-size="24" font-weight="700" fill="#141414">Lips, tongue</text>
+<text x="876" y="603" text-anchor="end" font-size="21" font-weight="600" fill="#8B1A1A">Anaphylaxis</text>
+<text x="876" y="629" text-anchor="end" font-size="21" font-weight="600" fill="#8B1A1A">Angioedema</text>
+<rect x="24" y="706" width="852" height="74" rx="4" fill="#FFF5F5" stroke="#B22222" stroke-width="1.5"/>
+<text x="450" y="736" text-anchor="middle" font-size="22" fill="#141414"><tspan font-weight="700">Any site + diabetes or immunocompromise:</tspan> <tspan fill="#8B1A1A" font-weight="700">mucormycosis</tspan></text>
+<text x="450" y="766" text-anchor="middle" font-size="22" fill="#141414"><tspan font-weight="700">Whole face:</tspan> <tspan fill="#8B1A1A" font-weight="700">anaphylaxis, SVC syndrome, preeclampsia</tspan></text></svg>

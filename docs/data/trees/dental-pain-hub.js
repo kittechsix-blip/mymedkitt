@@ -74,7 +74,7 @@ export const DENTAL_PAIN_HUB_NODES = [
         type: 'result',
         module: 2,
         title: 'Localized Dental Abscess',
-        body: '**Localized swelling without systemic toxicity or airway/deep-space signs.**\n\nPriorities: analgesia, consider drainage if fluctuant and within ED skill/resources, dental source-control referral, and antibiotics only when guideline-supported: systemic involvement, spreading cellulitis, immunocompromise, or when definitive dental care is not immediately available for selected abscess scenarios.\n\nCommon adult options when antibiotics are indicated include amoxicillin or penicillin VK; broaden/adjust for allergy, severe infection, recent antibiotics, or local protocol.',
+        body: '**Localized swelling without systemic toxicity or airway/deep-space signs.**\n\nPriorities: analgesia, consider drainage if fluctuant and within ED skill/resources, dental source-control referral, and antibiotics only when guideline-supported: systemic involvement, spreading cellulitis, immunocompromise, or when definitive dental care is not immediately available for selected abscess scenarios.\n\nCommon adult options when antibiotics are indicated include amoxicillin or penicillin VK; broaden/adjust for allergy, severe infection, recent antibiotics, or local protocol.\n\nDoses and facial spaces: [Odontogenic Infection](#/tree/odontogenic-infection).',
         recommendation: 'Drain/source control and dental follow-up matter more than reflex antibiotics.',
         citation: [1, 2, 3],
         safetyLevel: 'warning',

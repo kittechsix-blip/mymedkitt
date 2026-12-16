@@ -536,6 +536,7 @@ export const DEFAULT_CATEGORIES = [
         name: 'EM',
         icon: 'em.png',
         decisionTrees: [
+            { id: 'facial-swelling-hub', title: 'Facial Swelling Hub', subtitle: 'Sick Check \u2192 Where Is It Swollen? \u2192 Rescue/Reassess \u2192 Imaging \u2192 Dispo', categoryId: 'emergency-medicine', version: '1.0', nodeCount: 50, entryNodeId: 'fs-start', type: 'hub', displayCategoryId: 'ent' },
             { id: 'primary-care-screening', title: 'ED Health Screening', subtitle: 'Acute priorities, selected prevention, CDC vaccines at all ages and a concrete discharge handoff', categoryId: 'emergency-medicine', version: '2.0', nodeCount: 8, entryNodeId: 'pcs-start' },
             { id: 'decompression-sickness', title: 'Decompression Sickness', subtitle: 'Diving injury · Spinal DCS / gas embolism · Oxygen · Definitive recompression · Transfer', categoryId: 'emergency-medicine', version: '1.0', nodeCount: 22, entryNodeId: 'dcs-start' },
             {
@@ -1809,6 +1810,9 @@ export const DEFAULT_CATEGORIES = [
         name: 'Infectious Disease',
         icon: 'infectious-disease.png',
         decisionTrees: [
+            { id: 'mucormycosis', title: 'Mucormycosis (Mucor Sinusitis)', subtitle: 'Suspect \u00b7 Nose, palate, eye \u00b7 Amphotericin now \u00b7 Debridement \u00b7 Fix the ketoacidosis', categoryId: 'infectious-disease', version: '1.0', nodeCount: 23, entryNodeId: 'mucor-start', displayCategoryId: 'ent' },
+            { id: 'odontogenic-infection', title: 'Odontogenic Infection', subtitle: 'Airway first \u00b7 Which space \u00b7 Drain \u00b7 Antibiotics only when needed \u00b7 Dental follow-up', categoryId: 'ent', version: '1.0', nodeCount: 23, entryNodeId: 'odi-start', displayCategoryId: 'infectious-disease' },
+            { id: 'parotitis-mumps', title: 'Parotitis & Mumps', subtitle: 'Is it the parotid? \u00b7 Milk the duct \u00b7 Suppurative parotitis \u00b7 Mumps isolation and testing', categoryId: 'ent', version: '1.0', nodeCount: 24, entryNodeId: 'paro-start', displayCategoryId: 'infectious-disease' },
             { id: 'lyme-disease', title: 'Lyme Disease', subtitle: 'Tick bite · Erythema migrans · Lyme carditis · Neurologic · Arthritis', categoryId: 'infectious-disease', version: '1.0', nodeCount: 19, entryNodeId: 'lyme-start' },
             {
                 id: 'neurosyphilis',
@@ -4323,6 +4327,7 @@ export const DEFAULT_CATEGORIES = [
         name: 'Trauma/Surg',
         icon: 'trauma-surg.png',
         decisionTrees: [
+            { id: 'facial-fractures', title: 'Facial Fractures', subtitle: 'Sight threats \u00b7 Orbit \u00b7 Nose and septum \u00b7 Cheekbone \u00b7 Mandible \u00b7 Frontal sinus \u00b7 NOE', categoryId: 'trauma-surg', version: '1.0', nodeCount: 29, entryNodeId: 'ffx-start', displayCategoryId: 'ent' },
             {
                 id: 'hemorrhoids',
                 title: 'Hemorrhoids',
@@ -4616,6 +4621,12 @@ export const DEFAULT_CATEGORIES = [
         name: 'ENT',
         icon: 'ophthalmology.png',
         decisionTrees: [
+            { id: 'facial-swelling-hub', title: 'Facial Swelling Hub', subtitle: 'Sick Check \u2192 Where Is It Swollen? \u2192 Rescue/Reassess \u2192 Imaging \u2192 Dispo', categoryId: 'emergency-medicine', version: '1.0', nodeCount: 50, entryNodeId: 'fs-start', type: 'hub', displayCategoryId: 'ent' },
+            { id: 'mucormycosis', title: 'Mucormycosis (Mucor Sinusitis)', subtitle: 'Suspect \u00b7 Nose, palate, eye \u00b7 Amphotericin now \u00b7 Debridement \u00b7 Fix the ketoacidosis', categoryId: 'infectious-disease', version: '1.0', nodeCount: 23, entryNodeId: 'mucor-start', displayCategoryId: 'ent' },
+            { id: 'sinusitis-complications', title: 'Sinusitis & Complications', subtitle: 'Bacterial or viral \u00b7 Antibiotics \u00b7 Pott puffy tumor \u00b7 Orbit \u00b7 Intracranial spread', categoryId: 'ent', version: '1.0', nodeCount: 24, entryNodeId: 'sinus-start' },
+            { id: 'facial-fractures', title: 'Facial Fractures', subtitle: 'Sight threats \u00b7 Orbit \u00b7 Nose and septum \u00b7 Cheekbone \u00b7 Mandible \u00b7 Frontal sinus \u00b7 NOE', categoryId: 'trauma-surg', version: '1.0', nodeCount: 29, entryNodeId: 'ffx-start', displayCategoryId: 'ent' },
+            { id: 'odontogenic-infection', title: 'Odontogenic Infection', subtitle: 'Airway first \u00b7 Which space \u00b7 Drain \u00b7 Antibiotics only when needed \u00b7 Dental follow-up', categoryId: 'ent', version: '1.0', nodeCount: 23, entryNodeId: 'odi-start', displayCategoryId: 'infectious-disease' },
+            { id: 'parotitis-mumps', title: 'Parotitis & Mumps', subtitle: 'Is it the parotid? \u00b7 Milk the duct \u00b7 Suppurative parotitis \u00b7 Mumps isolation and testing', categoryId: 'ent', version: '1.0', nodeCount: 24, entryNodeId: 'paro-start', displayCategoryId: 'infectious-disease' },
             { id: 'sudden-hearing-loss', title: 'Sudden Hearing Loss (SSNHL)', subtitle: 'SSNHL · Weber / Rinne · Early steroids · Urgent audiometry and ENT', categoryId: 'ent', version: '1.0', nodeCount: 19, entryNodeId: 'sudden-hearing-loss-start' },
             {
                 id: 'otalgia-hub',

@@ -1,6 +1,12 @@
 import { packetClearance } from '../data/packet-clearance.js';
 import { MAOI_TOOLS } from '../data/maoi-tyramine-calculators.js';
 import { HPI_MATERIAL, HPI_TETANUS, HPI_TRANSFER } from '../data/high-pressure-injection-calculators.js';
+import { FACIAL_SWELLING_HUB_CALCULATORS } from '../data/facial-swelling-hub-calculators.js';
+import { MUCORMYCOSIS_CALCULATORS } from '../data/mucormycosis-calculators.js';
+import { SINUSITIS_COMPLICATIONS_CALCULATORS } from '../data/sinusitis-complications-calculators.js';
+import { FACIAL_FRACTURES_CALCULATORS } from '../data/facial-fractures-calculators.js';
+import { ODONTOGENIC_INFECTION_CALCULATORS } from '../data/odontogenic-infection-calculators.js';
+import { PAROTITIS_MUMPS_CALCULATORS } from '../data/parotitis-mumps-calculators.js';
 import { AGS_TIMELINE, AGS_DISCHARGE } from '../data/alpha-gal-calculators.js';
 import { POLYDIPSIA_LABS, POLYDIPSIA_TREND } from '../data/polydipsia-calculators.js';
 import { FIRST_TRIMESTER_LOSS_ASSESSMENT_CALCULATOR } from '../data/first-trimester-loss-assessment.js';
@@ -47070,6 +47076,19 @@ const CALCULATORS: Record<string, CalculatorDefinition> = {
   'hpi-material': HPI_MATERIAL,
   'hpi-tetanus': HPI_TETANUS,
   'hpi-transfer': HPI_TRANSFER,
+  'fs-face-map': FACIAL_SWELLING_HUB_CALCULATORS['fs-face-map'],
+  'fs-mucor-screen': FACIAL_SWELLING_HUB_CALCULATORS['fs-mucor-screen'],
+  'mucor-danger-screen': MUCORMYCOSIS_CALCULATORS['mucor-danger-screen'],
+  'mucor-amb-dose': MUCORMYCOSIS_CALCULATORS['mucor-amb-dose'],
+  'mucor-call-script': MUCORMYCOSIS_CALCULATORS['mucor-call-script'],
+  'sinus-abrs': SINUSITIS_COMPLICATIONS_CALCULATORS['sinus-abrs'],
+  'sinus-antibiotics': SINUSITIS_COMPLICATIONS_CALCULATORS['sinus-antibiotics'],
+  'ffx-jaw-rule': FACIAL_FRACTURES_CALCULATORS['ffx-jaw-rule'],
+  'ffx-orbit-check': FACIAL_FRACTURES_CALCULATORS['ffx-orbit-check'],
+  'odi-space-finder': ODONTOGENIC_INFECTION_CALCULATORS['odi-space-finder'],
+  'odi-airway-risk': ODONTOGENIC_INFECTION_CALCULATORS['odi-airway-risk'],
+  'paro-mumps-clock': PAROTITIS_MUMPS_CALCULATORS['paro-mumps-clock'],
+  'paro-which-swelling': PAROTITIS_MUMPS_CALCULATORS['paro-which-swelling'],
   'ags-timeline': AGS_TIMELINE,
   'ags-discharge': AGS_DISCHARGE,
   'polydipsia-labs': POLYDIPSIA_LABS,

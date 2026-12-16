@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" width="900" height="700" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+  <title id="t">Septal hematoma: cross-section of the nose</title>
+  <desc id="d">Schematic cross-section of the nose. The septal cartilage is in the middle. Blood collections lie between the cartilage and its lining on both sides and narrow both passages. A dashed incision marks the lowest point of the collection on the patient right side. Original work, Kittech Six.</desc>
+  <rect width="900" height="700" fill="#FFF8F2"/>
+  <text x="450" y="30" font-size="16" text-anchor="middle" fill="#1A1A1A">Looking at the nose from the front, cut across. Patient's right is on the viewer's left. Schematic.</text>
+
+  <!-- outer nose -->
+  <path d="M450 60 C405 60 372 110 340 220 L295 420 C288 458 304 490 340 490 L560 490 C596 490 612 458 605 420 L560 220 C528 110 495 60 450 60 Z" fill="#F7EDE3" stroke="#8A3324" stroke-width="3"/>
+  <!-- airway space -->
+  <path d="M450 104 C420 104 392 154 372 254 L340 420 L340 462 L560 462 L560 420 L528 254 C508 154 480 104 450 104 Z" fill="#FFFFFF" stroke="#8A3324" stroke-width="2"/>
+  <!-- turbinates -->
+  <ellipse cx="362" cy="392" rx="24" ry="16" fill="#D9A79B" stroke="#8A3324" stroke-width="1.5"/>
+  <ellipse cx="538" cy="392" rx="24" ry="16" fill="#D9A79B" stroke="#8A3324" stroke-width="1.5"/>
+  <!-- floor -->
+  <rect x="330" y="462" width="240" height="28" fill="#E3D3BE" stroke="#8A3324" stroke-width="1.5"/>
+  <!-- septal cartilage -->
+  <rect x="436" y="102" width="28" height="362" fill="#EFE0CC" stroke="#8A3324" stroke-width="2.5"/>
+  <!-- hematomas: blood between the cartilage and its lifted lining -->
+  <path d="M436 240 C398 250 386 300 390 352 C392 404 406 442 436 448 Z" fill="#B22222" fill-opacity="0.88"/>
+  <path d="M464 240 C502 250 514 300 510 352 C508 404 494 442 464 448 Z" fill="#B22222" fill-opacity="0.88"/>
+  <!-- lining (mucoperichondrium): flat on the cartilage, lifted over the blood -->
+  <path d="M433 102 V240 C394 250 380 300 384 352 C386 404 402 442 433 448 V464" fill="none" stroke="#D9A79B" stroke-width="6"/>
+  <path d="M467 102 V240 C506 250 520 300 516 352 C514 404 498 442 467 448 V464" fill="none" stroke="#D9A79B" stroke-width="6"/>
+  <!-- incision, L-shaped at the lowest point -->
+  <path d="M398 396 L398 440 L428 440" fill="none" stroke="#1A1A1A" stroke-width="5" stroke-dasharray="9 6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- leaders -->
+  <g stroke="#8A3324" stroke-width="1.8" fill="none">
+    <path d="M624 160 L466 150"/>
+    <path d="M276 162 L431 200"/>
+    <path d="M624 332 L512 332"/>
+    <path d="M276 452 L394 440"/>
+  </g>
+
+  <!-- left labels -->
+  <g fill="#1A1A1A">
+    <text x="24" y="132" font-size="18" font-weight="700">Lining (mucoperichondrium)</text>
+    <text font-size="16"><tspan x="24" y="154">Lifted off the cartilage</tspan><tspan x="24" y="174">by blood. Both sides lift.</tspan></text>
+
+    <text x="24" y="416" font-size="18" font-weight="700">Incision (dashed)</text>
+    <text font-size="16"><tspan x="24" y="438">At the lowest point of the</tspan><tspan x="24" y="458">collection. Horizontal or</tspan><tspan x="24" y="478">L-shaped. Superficial: do</tspan><tspan x="24" y="498">not cut the cartilage.</tspan></text>
+  </g>
+
+  <!-- right labels -->
+  <g fill="#1A1A1A">
+    <text x="626" y="132" font-size="18" font-weight="700">Septal cartilage</text>
+    <text font-size="16"><tspan x="626" y="154">Loses its blood supply</tspan><tspan x="626" y="174">while blood sits under</tspan><tspan x="626" y="194">the lining.</tspan></text>
+
+    <text x="626" y="296" font-size="18" font-weight="700" fill="#B22222">Hematoma, both sides</text>
+    <text font-size="16"><tspan x="626" y="318">Swelling that narrows both</tspan><tspan x="626" y="338">passages. Press the septum:</tspan><tspan x="626" y="358">it may not be bruised.</tspan></text>
+  </g>
+
+  <text font-size="17" font-weight="700" text-anchor="middle" fill="#1A1A1A"><tspan x="450" y="548">Drain within 24 hours with ENT. Then pack,</tspan><tspan x="450" y="572">give an antibiotic, recheck at 24 hours.</tspan></text>
+  <text font-size="15" text-anchor="middle" fill="#1A1A1A"><tspan x="450" y="618">Technique as described in a pediatric emergency medicine teaching text.</tspan><tspan x="450" y="640">Hours to cartilage loss, packing duration and anesthetic: per ENT.</tspan><tspan x="450" y="668">Original work, Kittech Six.</tspan></text>
+</svg>

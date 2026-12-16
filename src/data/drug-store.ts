@@ -8,6 +8,12 @@ import { HTN_DRUGS } from './new-content/hypertension-drugs.js';
 import { DRUGS_HTN_PHEO, ADDITIONS_HTN_PHEO } from './new-content/drugs-htn.js';
 import { DRUGS_ARDS_BCT, ADDITIONS_ARDS_BCT } from './new-content/drugs-ards-bct.js';
 import { DRUGS_SBO_SCAD, ADDITIONS_SBO_SCAD } from './new-content/drugs-sbo-scad.js';
+import { DRUGS_FACIAL_SWELLING, ADDITIONS_FACIAL_SWELLING } from './new-content/facial-swelling-drugs.js';
+import { DRUGS_MUCORMYCOSIS, ADDITIONS_MUCORMYCOSIS } from './new-content/mucormycosis-drugs.js';
+import { DRUGS_SINUSITIS_COMPLICATIONS, ADDITIONS_SINUSITIS_COMPLICATIONS } from './new-content/sinusitis-complications-drugs.js';
+import { DRUGS_FACIAL_FRACTURES, ADDITIONS_FACIAL_FRACTURES } from './new-content/facial-fractures-drugs.js';
+import { DRUGS_ODONTOGENIC_INFECTION, ADDITIONS_ODONTOGENIC_INFECTION } from './new-content/odontogenic-infection-drugs.js';
+import { DRUGS_PAROTITIS_MUMPS, ADDITIONS_PAROTITIS_MUMPS } from './new-content/parotitis-mumps-drugs.js';
 
 export interface WeightCalc {
   dosePerKg: number;       // dose per kg (e.g., 0.6 for 0.6 mg/kg)
@@ -15766,10 +15772,16 @@ export const ALL_DRUGS: DrugEntry[] = [
   ...DRUGS_HTN_PHEO,
   ...DRUGS_ARDS_BCT,
   ...DRUGS_SBO_SCAD,
+  ...DRUGS_FACIAL_SWELLING,
+  ...DRUGS_MUCORMYCOSIS,
+  ...DRUGS_SINUSITIS_COMPLICATIONS,
+  ...DRUGS_FACIAL_FRACTURES,
+  ...DRUGS_ODONTOGENIC_INFECTION,
+  ...DRUGS_PAROTITIS_MUMPS,
 ];
 
 // Additive dosing rows from the new-content modules. Existing doses are never edited or removed.
-for (const add of [...ADDITIONS_HTN_PHEO, ...ADDITIONS_ARDS_BCT, ...ADDITIONS_SBO_SCAD]) {
+for (const add of [...ADDITIONS_HTN_PHEO, ...ADDITIONS_ARDS_BCT, ...ADDITIONS_SBO_SCAD, ...ADDITIONS_FACIAL_SWELLING, ...ADDITIONS_MUCORMYCOSIS, ...ADDITIONS_SINUSITIS_COMPLICATIONS, ...ADDITIONS_FACIAL_FRACTURES, ...ADDITIONS_ODONTOGENIC_INFECTION, ...ADDITIONS_PAROTITIS_MUMPS]) {
   const target = ALL_DRUGS.find(d => d.id === add.drugId);
   if (!target) throw new Error(`new-content dosing addition targets unknown drug id: ${add.drugId}`);
   target.dosing.push(...add.dosing);
@@ -15795,6 +15807,10 @@ export function getAllDrugs(): DrugEntry[] {
 
 /** Lookup table: maps common drug name fragments to drug store IDs */
 const NAME_TO_ID: [RegExp, string][] = [
+  [/ampicillin[\s-]*sulbactam|unasyn/i, 'ampicillin-sulbactam'],
+  [/isavuconazon|cresemba/i, 'isavuconazonium'],
+  [/posaconazole|noxafil/i, 'posaconazole'],
+  [/penicillin\s*v(k|\b)/i, 'penicillin-v-potassium'],
   [/acetaminophen|tylenol|apap/i, 'acetaminophen'],
   [/acetazolamide|diamox/i, 'acetazolamide'],
   [/activated\s*charcoal|charcoal/i, 'activated-charcoal'],
@@ -16187,8 +16203,8 @@ function entryFacts(d: DrugEntry) {
   if (/\bIN\b/.test(own)) routes.add('intranasal');
   const carried = `${own} ${d.dosing.map((x) => `${x.indication} ${x.regimen}`).join(' ')}`;
   const ind = [...d.name.matchAll(/\(([^)]*)\)/g)].map((m) => m[1])
-    .filter((x) => /\b(?:hypertension|ed bridge|asthma|bronchodilation|prokinetic)\b/i.test(x))
-    .flatMap((x) => x.toLowerCase().match(/hypertension|ed bridge|asthma|bronchodilation|prokinetic/g) ?? []);
+    .filter((x) => /\b(?:hypertension|ed bridge|asthma|bronchodilation|prokinetic|dental)\b/i.test(x))
+    .flatMap((x) => x.toLowerCase().match(/hypertension|ed bridge|asthma|bronchodilation|prokinetic|dental/g) ?? []);
   f = { routes, salts: tagsOf(own, SALT_WORDS), named: strengthsOf(`${d.name} ${d.genericName}`), carried, indicationWords: ind };
   ENTRY_FACTS.set(d.id, f);
   return f;

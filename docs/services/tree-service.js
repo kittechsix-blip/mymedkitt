@@ -1055,6 +1055,30 @@ async function loadHardcodedFallback(treeId) {
             const m = await import('../data/trees/penile-emergencies.js');
             return { nodes: m.PENILE_EMERGENCIES_NODES, entryNodeId: 'pen-start', categoryId: 'urology', moduleLabels: m.PENILE_EMERGENCIES_MODULE_LABELS, citations: m.PENILE_EMERGENCIES_CITATIONS, criticalActions: m.PENILE_EMERGENCIES_CRITICAL_ACTIONS };
         },
+        'facial-swelling-hub': async () => {
+            const m = await import('../data/trees/facial-swelling-hub.js');
+            return { nodes: m.FACIAL_SWELLING_HUB_NODES, entryNodeId: 'fs-start', categoryId: 'emergency-medicine', moduleLabels: m.FACIAL_SWELLING_HUB_MODULE_LABELS, citations: m.FACIAL_SWELLING_HUB_CITATIONS, criticalActions: m.FACIAL_SWELLING_HUB_CRITICAL_ACTIONS, type: 'hub' };
+        },
+        'mucormycosis': async () => {
+            const m = await import('../data/trees/mucormycosis.js');
+            return { nodes: m.MUCORMYCOSIS_NODES, entryNodeId: 'mucor-start', categoryId: 'infectious-disease', moduleLabels: m.MUCORMYCOSIS_MODULE_LABELS, citations: m.MUCORMYCOSIS_CITATIONS, criticalActions: m.MUCORMYCOSIS_CRITICAL_ACTIONS };
+        },
+        'sinusitis-complications': async () => {
+            const m = await import('../data/trees/sinusitis-complications.js');
+            return { nodes: m.SINUSITIS_COMPLICATIONS_NODES, entryNodeId: 'sinus-start', categoryId: 'ent', moduleLabels: m.SINUSITIS_COMPLICATIONS_MODULE_LABELS, citations: m.SINUSITIS_COMPLICATIONS_CITATIONS, criticalActions: m.SINUSITIS_COMPLICATIONS_CRITICAL_ACTIONS };
+        },
+        'facial-fractures': async () => {
+            const m = await import('../data/trees/facial-fractures.js');
+            return { nodes: m.FACIAL_FRACTURES_NODES, entryNodeId: 'ffx-start', categoryId: 'trauma-surg', moduleLabels: m.FACIAL_FRACTURES_MODULE_LABELS, citations: m.FACIAL_FRACTURES_CITATIONS, criticalActions: m.FACIAL_FRACTURES_CRITICAL_ACTIONS };
+        },
+        'odontogenic-infection': async () => {
+            const m = await import('../data/trees/odontogenic-infection.js');
+            return { nodes: m.ODONTOGENIC_INFECTION_NODES, entryNodeId: 'odi-start', categoryId: 'ent', moduleLabels: m.ODONTOGENIC_INFECTION_MODULE_LABELS, citations: m.ODONTOGENIC_INFECTION_CITATIONS, criticalActions: m.ODONTOGENIC_INFECTION_CRITICAL_ACTIONS };
+        },
+        'parotitis-mumps': async () => {
+            const m = await import('../data/trees/parotitis-mumps.js');
+            return { nodes: m.PAROTITIS_MUMPS_NODES, entryNodeId: 'paro-start', categoryId: 'ent', moduleLabels: m.PAROTITIS_MUMPS_MODULE_LABELS, citations: m.PAROTITIS_MUMPS_CITATIONS, criticalActions: m.PAROTITIS_MUMPS_CRITICAL_ACTIONS };
+        },
         'compartment-syndrome': async () => {
             const m = await import('../data/trees/compartment-syndrome.js');
             return { nodes: m.COMPARTMENT_SYNDROME_NODES, entryNodeId: 'cs-start', categoryId: 'orthopedics', moduleLabels: m.COMPARTMENT_SYNDROME_MODULE_LABELS, citations: m.COMPARTMENT_SYNDROME_CITATIONS, criticalActions: m.COMPARTMENT_SYNDROME_CRITICAL_ACTIONS };

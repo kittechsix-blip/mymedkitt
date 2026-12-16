@@ -7,6 +7,12 @@ import { LYME_DISEASE_INFO_PAGES } from './new-content/lyme-disease-info.js';
 import { HEARING_LOSS_INFO_PAGES } from './new-content/sudden-hearing-loss-info.js';
 import { MAOI_TYRAMINE_CITATIONS as maoiReferences } from './trees/maoi-tyramine.js';
 import { HPI_INFO_PAGES } from './new-content/high-pressure-injection-info.js';
+import { FACIAL_SWELLING_HUB_INFO_PAGES } from './new-content/facial-swelling-hub-info.js';
+import { MUCORMYCOSIS_INFO_PAGES } from './new-content/mucormycosis-info.js';
+import { SINUSITIS_COMPLICATIONS_INFO_PAGES } from './new-content/sinusitis-complications-info.js';
+import { FACIAL_FRACTURES_INFO_PAGES } from './new-content/facial-fractures-info.js';
+import { ODONTOGENIC_INFECTION_INFO_PAGES } from './new-content/odontogenic-infection-info.js';
+import { PAROTITIS_MUMPS_INFO_PAGES } from './new-content/parotitis-mumps-info.js';
 import { ALPHA_GAL_INFO_PAGES } from './new-content/alpha-gal-syndrome-info.js';
 import { POLYDIPSIA_INFO_PAGES } from './new-content/psychogenic-polydipsia-info.js';
 import { HEMORRHOIDS_INFO_PAGES } from './new-content/hemorrhoids-info.js';
@@ -30799,6 +30805,12 @@ export const INFO_PAGES = {
         ],
     },
     ...HPI_INFO_PAGES,
+    ...FACIAL_SWELLING_HUB_INFO_PAGES,
+    ...MUCORMYCOSIS_INFO_PAGES,
+    ...SINUSITIS_COMPLICATIONS_INFO_PAGES,
+    ...FACIAL_FRACTURES_INFO_PAGES,
+    ...ODONTOGENIC_INFECTION_INFO_PAGES,
+    ...PAROTITIS_MUMPS_INFO_PAGES,
     ...ALPHA_GAL_INFO_PAGES,
     ...POLYDIPSIA_INFO_PAGES,
     ...HEMORRHOIDS_INFO_PAGES,

@@ -21,7 +21,8 @@ test('known wrong links are gone: the old matcher found a drug INSIDE a longer w
     ['Sumatriptan nasal', 'sumatriptan'],                  // was aspirin ("ASA" in nASAl)
     ['Glucagon Intranasal (Baqsimi)', none],              // was aspirin; the glucagon entry is IV/IM only
     ['Valacyclovir', 'valacyclovir'],                      // was acyclovir
-    ['Ampicillin-sulbactam', none],                        // was ampicillin, a different drug
+    ['Ampicillin-sulbactam', 'ampicillin-sulbactam'],      // was ampicillin, a different drug; it now has its own Pharmacy entry
+    ['Penicillin V (strep eradication)', none],            // the entry is adult dental dosing only; the order row is for rheumatic fever in children
     ['Rilonacept', none],                                  // was N-acetylcysteine ("NAC")
     ['North American Coral Snake Antivenin (NACSA)', none],
     ['Enoxaparin (pregnancy) or Warfarin (postpartum)', 'enoxaparin'], // was alteplase

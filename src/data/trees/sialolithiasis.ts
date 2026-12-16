@@ -7,7 +7,7 @@ export const SIALOLITHIASIS_NODES: DecisionNode[] = [
     type: 'question',
     module: 1,
     title: 'Meal-related swelling or a dangerous neck infection?',
-    body: 'Recurrent pain and swelling under the jaw or in the cheek with meals suggests duct obstruction. Check the floor of mouth, tongue position, swallowing and vital signs before examining the duct. [1][2]',
+    body: 'Recurrent pain and swelling under the jaw or in the cheek with meals suggests duct obstruction. Check the floor of mouth, tongue position, swallowing and vital signs before examining the duct. [1][2]\n\nBoth sides, fever, or a mumps exposure: open [Parotitis and Mumps](#/tree/parotitis-mumps).',
     citation: [1, 2],
     options: [
       {

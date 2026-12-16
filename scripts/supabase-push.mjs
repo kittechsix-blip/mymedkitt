@@ -89,6 +89,11 @@ const infoPageIds = getArgList('--info-pages');
 
 
 const CROSS_LISTINGS = {
+  'facial-swelling-hub': [{ categoryId: 'ent', displayTitle: null, displaySubtitle: null, entryNodeId: 'fs-start' }],
+  'mucormycosis': [{ categoryId: 'ent', displayTitle: null, displaySubtitle: null, entryNodeId: 'mucor-start' }],
+  'facial-fractures': [{ categoryId: 'ent', displayTitle: null, displaySubtitle: null, entryNodeId: 'ffx-start' }],
+  'odontogenic-infection': [{ categoryId: 'infectious-disease', displayTitle: null, displaySubtitle: null, entryNodeId: 'odi-start' }],
+  'parotitis-mumps': [{ categoryId: 'infectious-disease', displayTitle: null, displaySubtitle: null, entryNodeId: 'paro-start' }],
   'hyperglycemia-ed': [{ categoryId: 'nephro-rheum-endo' }],
   'hypertension': [{ categoryId: 'cardiology' }],
   'paracentesis': [{ categoryId: 'gastroenterology', displayTitle: null, displaySubtitle: 'Spontaneous bacterial peritonitis (SBP), cirrhosis, ascites, ceftriaxone and albumin', entryNodeId: 'para-start' }],

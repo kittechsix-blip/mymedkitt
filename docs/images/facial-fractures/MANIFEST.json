@@ -1,0 +1,42 @@
+{
+  "face-map.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-16T18:00:00Z",
+    "andy_approval_commit": "Approved by Andy 2026-12-16 in session (numbered review set, all except 1, 8, 14, 16)",
+    "description": "Front view schematic of the facial skeleton with seven numbered parts (frontal, NOE, nasal bones and septum, orbital floor, zygoma and arch, maxilla, mandible), each with its clinical sign",
+    "notes": "Signs from the facial-fractures evidence file (Hsieh 2026, Kuhnel 2015, Rozema 2021 and 2022, Allison 2020, ACR 2022). Patient right on viewer left, labelled. Rendered with qlmanage and checked; text 15 to 18 px at 900 px width.",
+    "sha256": "4f6fd9d412c89b0ccad069dc768bc0ce5a6f0e7af2c6a9cbe94b18883b4b8e3f"
+  },
+  "septum.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-16T18:00:00Z",
+    "andy_approval_commit": "Approved by Andy 2026-12-16 in session (numbered review set, all except 1, 8, 14, 16)",
+    "description": "Schematic cross-section of the nose: septal cartilage, lifted lining, bilateral septal hematoma, and the dependent L-shaped incision",
+    "notes": "Drainage as described in a pediatric emergency medicine teaching text (Waseem et al 2020, doi 10.1007/978-3-030-28372-8_18). Patient right on viewer left, labelled. Rendered with qlmanage and checked; text 15 to 18 px at 900 px width.",
+    "sha256": "b609198c015fb4d65b7126f11703852eda62bb4a6c6dec11cfcae485603c8b68"
+  },
+  "zygomatic-arch-maxillary-wall-fracture-ct.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:CT_brain_bone_window_showing_right_zygomatic_arch_and_anterior_wall_of_right_maxillary_sinus_fracture.jpg",
+    "license_tag": "CC BY-SA 4.0",
+    "author": "Cerevisae",
+    "description": "Axial bone CT labeled with a right zygomatic fracture, a right anterior maxillary sinus wall fracture and blood in the sinus",
+    "notes": "Unmodified apart from any resize or format change recorded in research/facial-swelling/image-candidates/CANDIDATES.md.",
+    "retrieval_timestamp": "2026-12-16T17:00:00Z",
+    "sha256": "088fe92f702cd9cae90b0ca85c91806b4dd3fa1f7023ff8914b965fba8a70550",
+    "andy_approval_commit": "Approved by Andy 2026-12-16 in session (numbered review set, all except 1, 8, 14, 16)"
+  },
+  "mandible-body-fracture-panoramic.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Simple_mandible_fracture.jpg",
+    "license_tag": "CC BY 3.0",
+    "author": "Coronation Dental Specialty Group",
+    "description": "Panoramic jaw film with an arrow at a fracture line through the right mandibular body",
+    "notes": "Unmodified apart from any resize or format change recorded in research/facial-swelling/image-candidates/CANDIDATES.md.",
+    "retrieval_timestamp": "2026-12-16T17:00:00Z",
+    "sha256": "f6604f93b1ca6db0820b19b80207fd124012905c87c0b7fec5e414c20257ab53",
+    "andy_approval_commit": "Approved by Andy 2026-12-16 in session (numbered review set, all except 1, 8, 14, 16)"
+  }
+}

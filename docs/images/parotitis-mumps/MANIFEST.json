@@ -1,0 +1,22 @@
+{
+  "mumps-child-cdc-phil130.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mumps_PHIL_130_lores.jpg",
+    "license_tag": "Public domain (CDC)",
+    "author": "CDC / NIP / Barbara Rice",
+    "description": "Child with diffuse swelling in front of and below the ear that hides the jaw angle",
+    "notes": "Unmodified apart from any resize or format change recorded in research/facial-swelling/image-candidates/CANDIDATES.md.",
+    "retrieval_timestamp": "2026-12-16T17:00:00Z",
+    "sha256": "870e5b6d0bd9f0c207661c3e69c55b6be4cdc9c116e5794fb99a13891f5f1d50",
+    "andy_approval_commit": "Approved by Andy 2026-12-16 in session (numbered review set, all except 1, 8, 14, 16)"
+  },
+  "parotitis-suppurative-ct-contrast.jpg": {
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8860495/",
+    "license_tag": "CC BY (version not stated by the journal page)",
+    "author": "Komagamine J, Osawa H",
+    "description": "Axial contrast CT with red arrows at an enlarged, enhancing left parotid gland",
+    "notes": "Unmodified apart from any resize or format change recorded in research/facial-swelling/image-candidates/CANDIDATES.md.",
+    "retrieval_timestamp": "2026-12-16T17:00:00Z",
+    "sha256": "bc9213f5d19b5b99718e097d1b428409a3126a874ea602e9a7db1b5f0ea982ab",
+    "andy_approval_commit": "Approved by Andy 2026-12-16 in session (numbered review set, all except 1, 8, 14, 16)"
+  }
+}
