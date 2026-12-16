@@ -1,3 +1,4 @@
+import { HCM_CITATIONS as hcmReferences } from './trees/hypertrophic-cardiomyopathy.js';
 import { DRUG_PACKER_STUFFER_CITATIONS as packetReferences } from './trees/drug-packer-stuffer.js';
 import { FIRST_TRIMESTER_LOSS_INFO_PAGES } from './new-content/first-trimester-loss-info.js';
 import { RENAL_COLIC_INFO_PAGES } from './new-content/renal-colic-info.js';
@@ -30773,6 +30774,24 @@ export const INFO_PAGES = {
     ...DRESS_SYNDROME_INFO_PAGES,
     ...LYME_DISEASE_INFO_PAGES,
     ...HEARING_LOSS_INFO_PAGES,
+    'hypertrophic-cardiomyopathy-steps': {
+        id: 'hypertrophic-cardiomyopathy-steps', title: 'HCM • Steps', subtitle: 'Adult', citations: hcmReferences,
+        sections: [
+            { heading: 'Shock', body: 'For persistent hypotension from obstructive HCM after fluids, start IV phenylephrine per protocol and activate critical care and cardiology. [1]' },
+            { heading: 'ECG', body: 'Review voltage, narrow inferolateral Q waves and ST-T changes. Evaluate acute ischemia in parallel. [4, 5]' },
+            { heading: 'Echo', body: 'Assess LV filling, wall thickness, systolic anterior motion and the dynamic outflow gradient. [1, 3]' },
+            { heading: 'Rhythm', body: 'Identify unstable arrhythmias and address AF stroke prevention. [1, 6]' },
+            { heading: 'Disposition', body: 'Shock requires intensive care. Suspected cardiac syncope warrants monitoring and urgent cardiology review. [1, 5]' },
+        ],
+    },
+    'hypertrophic-cardiomyopathy-stop': {
+        id: 'hypertrophic-cardiomyopathy-stop', title: 'HCM • Safety checks', subtitle: 'Adult', citations: hcmReferences,
+        sections: [
+            { heading: 'Obstructive shock', body: 'Stop nitrates. Avoid inotropes, verapamil and diuresis in an underfilled hypotensive patient. Reassess congestion before more fluid. [1]' },
+            { heading: 'Doppler pitfalls', body: 'Do not provoke obstruction in shock. Exclude mitral regurgitation contamination before calculating the LVOT gradient. [1, 3]' },
+            { heading: 'Exertional collapse', body: 'A normal ECG or a single negative troponin cannot establish safe discharge. Withhold intense sport pending specialist review. [1, 2, 5]' },
+        ],
+    },
     'drug-packer-stuffer-stop': {
         id: 'drug-packer-stuffer-stop', title: 'Drug Packer/Stuffer • Safety checks', subtitle: 'Adult • Before proceeding',
         citations: packetReferences,

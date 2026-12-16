@@ -1239,6 +1239,10 @@ async function loadHardcodedFallback(treeId) {
             const m = await import('../data/trees/sudden-hearing-loss.js');
             return { nodes: m.HEARING_LOSS_NODES, entryNodeId: 'sudden-hearing-loss-start', categoryId: 'ent', moduleLabels: m.HEARING_LOSS_MODULE_LABELS, citations: m.HEARING_LOSS_CITATIONS, criticalActions: m.HEARING_LOSS_CRITICAL_ACTIONS };
         },
+        'hypertrophic-cardiomyopathy': async () => {
+            const m = await import('../data/trees/hypertrophic-cardiomyopathy.js');
+            return { nodes: m.HCM_NODES, entryNodeId: 'hcm-start', categoryId: 'cardiology', moduleLabels: m.HCM_MODULE_LABELS, citations: m.HCM_CITATIONS, criticalActions: m.HCM_CRITICAL_ACTIONS };
+        },
         'drug-packer-stuffer': async () => {
             const m = await import('../data/trees/drug-packer-stuffer.js');
             return { nodes: m.DRUG_PACKER_STUFFER_NODES, entryNodeId: 'drug-packer-stuffer-start', categoryId: 'emergency-medicine', moduleLabels: m.DRUG_PACKER_STUFFER_MODULE_LABELS, citations: m.DRUG_PACKER_STUFFER_CITATIONS, criticalActions: m.DRUG_PACKER_STUFFER_CRITICAL_ACTIONS };

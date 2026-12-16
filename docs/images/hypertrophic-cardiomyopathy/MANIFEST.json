@@ -1,0 +1,37 @@
+{
+  "hcm-q.jpg": {
+    "source_url": "https://doi.org/10.4061/2010/697269",
+    "license_tag": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "credit": "© Harris et al. 2010 · Fig. 2 · CC BY 3.0 · Unchanged",
+    "sha256": "7c7b4066327e7f12b7beeaef9476850075c98cde245620b53593a4af25f3267c"
+  },
+  "hcm-v.jpg": {
+    "source_url": "https://doi.org/10.1016/j.ipej.2025.09.005",
+    "license_tag": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "credit": "© Antoun et al. 2025 · Indian Heart Rhythm Society · Fig. 4 · CC BY 4.0 · Unchanged",
+    "sha256": "7afa1ce9b02914864e529bfbb4d04fa1d579d5b7bf9af53c57f4607b84bd5fde"
+  },
+  "hcm-t.jpg": {
+    "source_url": "https://doi.org/10.1002/ccd.70265",
+    "license_tag": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "credit": "© Antoun et al. 2025 · Fig. 1 · CC BY 4.0 · Unchanged",
+    "sha256": "e0159d9832cbb550e19310d5f5dedf92d79904c3b4c009f0233c91c92e8d1878"
+  },
+  "hcm-d.jpg": {
+    "source_url": "https://doi.org/10.3390/jcm14082606",
+    "license_tag": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "credit": "© Dalsania et al. 2025 · Fig. 3 · CC BY 4.0 · Unchanged",
+    "sha256": "b784498166ffb4db8901bc6e9cad3b186c381071beb6f400038aa566f110a5b9"
+  },
+  "hcm-m.jpg": {
+    "source_url": "https://doi.org/10.3390/jcm14082606",
+    "license_tag": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "credit": "© Dalsania et al. 2025 · Fig. 1 · CC BY 4.0 · Unchanged",
+    "sha256": "5cc0e02fb301b47eeaaa994cabedd9d27ef1babe0db1a68ff7869724dbc832fc"
+  }
+}

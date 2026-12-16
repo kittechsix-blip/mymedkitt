@@ -4,6 +4,7 @@
  */
 /** Alternative names that should resolve directly in the Home title lookup. */
 export const CONSULT_TITLE_ALIASES = {
+    'hypertrophic-cardiomyopathy': ['hcm', 'hocm', 'hypertrophic obstructive cardiomyopathy', 'obstructive hcm'],
     'drug-packer-stuffer': ['stuffer', 'packer', 'drug mule', 'body packer', 'body stuffer'],
     'pituitary-emergencies': ['pituitary emergencies', 'pituitary', 'pituitary gland', 'pituitary apoplexy', 'hypopituitarism', 'panhypopituitarism', 'hypophysitis', 'AVP deficiency', 'central diabetes insipidus', 'Sheehan syndrome', 'after pituitary surgery', 'delayed hyponatremia after pituitary surgery', 'checkpoint inhibitor hypophysitis'],
     'penile-emergencies': ['penile emergencies', 'penis emergencies', 'paraphimosis', 'penile fracture', 'broken penis', 'penile strangulation', 'ring stuck on penis', 'hair tourniquet penis', 'balanitis', 'balanoposthitis', 'phimosis', 'penile amputation', 'Mondor disease', 'penile prosthesis infection', 'bleeding after circumcision', 'acute prostatitis'],
@@ -55,6 +56,7 @@ export const CLINICAL_SYNONYMS = {
     'dress-syndrome': ['DRESS', 'DRESS syndrome', 'drug reaction with eosinophilia and systemic symptoms', 'drug reaction with eosinophilia', 'DIHS', 'drug induced hypersensitivity syndrome', 'drug rash with eosinophilia', 'DRESS steroid taper', 'RegiSCAR'],
     'lyme-disease': ['Lyme', 'borrelia', 'borreliosis', 'erythema migrans', 'bull\'s eye rash', 'bullseye rash', 'deer tick', 'blacklegged tick', 'ixodes', 'tick bite', 'tick bite prophylaxis', 'Lyme carditis', 'Lyme facial palsy', 'Lyme arthritis', 'SILC score'],
     'sudden-hearing-loss': ['sudden sensorineural hearing loss', 'SSNHL', 'sudden deafness', 'idiopathic hearing loss', 'sudden hearing loss first line treatment', 'Weber', 'Rinne', 'Rhrine', 'tuning fork', 'conductive versus sensorineural', 'blocked ear normal otoscopy', 'urgent audiometry', 'hearing loss steroids'],
+    'hypertrophic-cardiomyopathy': [...CONSULT_TITLE_ALIASES['hypertrophic-cardiomyopathy'], 'LVOTO', 'LVOT obstruction', 'systolic anterior motion', 'IHSS', 'septal hypertrophy', 'exertional syncope', 'HCM shock', 'HCM ECG'],
     'drug-packer-stuffer': [...CONSULT_TITLE_ALIASES['drug-packer-stuffer'], 'body stuffing', 'body packing', 'packet rupture', 'swallowed drugs', 'body pusher'],
     'maoi-tyramine': ['MAOI crisis', 'MAOI hypertensive crisis drugs to avoid', 'MAO tyramine', 'tyramine reaction', 'cheese reaction', 'phenelzine', 'Nardil', 'aged cheese', 'tap beer', 'draft beer', 'monoamine oxidase inhibitor', 'phentolamine'],
     'high-pressure-injection': ['high pressure injection injury management', 'high pressure injection injury', 'high pressure hand injury', 'injection injury', 'paint gun', 'paint gun injury', 'paint sprayer injury', 'airless sprayer', 'grease gun', 'grease gun injury', 'hydraulic injection', 'hydraulic line injury', 'pressure washer injury', 'paint injection finger'],

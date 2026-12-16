@@ -1,3 +1,4 @@
+import { hcmGradient } from '../data/hcm-gradient.js';
 import { packetClearance } from '../data/packet-clearance.js';
 import { MAOI_TOOLS } from '../data/maoi-tyramine-calculators.js';
 import { HPI_MATERIAL, HPI_TETANUS, HPI_TRANSFER } from '../data/high-pressure-injection-calculators.js';
@@ -47068,6 +47069,7 @@ const CALCULATORS: Record<string, CalculatorDefinition> = {
   'map-calculator': MAP_CALCULATOR,
   'mening-abx': MENING_ABX_CALCULATOR,
   'lp-interp': LP_INTERP_CALCULATOR,
+  'hcm-gradient': hcmGradient,
   'packet-clearance': packetClearance,
   'maoi-crisis': MAOI_TOOLS.crisis,
   'maoi-bp': MAOI_TOOLS.bp,

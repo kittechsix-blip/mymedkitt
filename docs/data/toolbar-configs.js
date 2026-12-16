@@ -100,6 +100,13 @@ export const TOOLBAR_CONFIGS = {
         { id: 'timeline', label: 'Timeline', icon: '⏱️', action: 'overlay', target: 'hearing-loss-timeline' },
         { id: 'workup', label: 'Workup', icon: '🔎', action: 'overlay', target: 'hearing-loss-workup' },
     ],
+    'hypertrophic-cardiomyopathy': [
+        { id: 'shock', label: 'Shock', icon: '⚡', action: 'jump', target: 'hcm-start' },
+        { id: 'ecg', label: 'ECG', icon: '📈', action: 'jump', target: 'hcm-ecg' },
+        { id: 'echo', label: 'Echo', icon: '🫀', action: 'jump', target: 'hcm-echo' },
+        { id: 'rhythm', label: 'Rhythm', icon: '💓', action: 'jump', target: 'hcm-rhythm' },
+        { id: 'dispo', label: 'Dispo', icon: '✓', action: 'jump', target: 'hcm-dispo' },
+    ],
     'drug-packer-stuffer': [
         { id: 'triage', label: 'Triage', icon: '⚡', action: 'jump', target: 'drug-packer-stuffer-start' },
         { id: 'resus', label: 'Resus', icon: '💉', action: 'jump', target: 'drug-packer-stuffer-tox' },

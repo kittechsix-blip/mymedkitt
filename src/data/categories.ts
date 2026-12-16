@@ -163,7 +163,17 @@ export const DEFAULT_CATEGORIES: Category[] = [
         entryNodeId: 'svt-start',
       },
       {
+        id: 'hypertrophic-cardiomyopathy',
+        title: 'Hypertrophic Cardiomyopathy',
+        subtitle: 'HCM · HOCM · LVOT obstruction · Exertional syncope',
+        categoryId: 'cardiology',
+        version: '1.0',
+        nodeCount: 24,
+        entryNodeId: 'hcm-start',
+      },
+      {
         id: 'syncope',
+        type: 'hub',
         title: 'Syncope Evaluation',
         subtitle: 'Life-Threat Screen → Etiology → Risk Stratification → Disposition',
         categoryId: 'cardiology',

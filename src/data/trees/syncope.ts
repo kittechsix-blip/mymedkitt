@@ -100,6 +100,7 @@ export const SYNCOPE_NODES: DecisionNode[] = [
   // =====================================================================
 
   {
+    calculatorLinks: [{ kind: 'tree', id: 'hypertrophic-cardiomyopathy', node: 'hcm-ecg', label: 'HCM • ECG atlas' }],
     id: 'sync-ecg',
     type: 'question',
     module: 2,
@@ -238,6 +239,7 @@ export const SYNCOPE_NODES: DecisionNode[] = [
   },
 
   {
+    calculatorLinks: [{ kind: 'tree', id: 'hypertrophic-cardiomyopathy', node: 'hcm-start', label: 'Hypertrophic cardiomyopathy • Shock' }],
     id: 'sync-cardiac-suspect',
     type: 'question',
     module: 3,
