@@ -260,7 +260,7 @@ export const MAOI_TYRAMINE_NODES: DecisionNode[] = [
     id: "maoi-tyramine-icu",
     module: 5,
     title: "Immediate critical care",
-    body: "Activate critical care now for acute organ injury, ongoing IV BP control, labile hemodynamics, hyperthermia, seizures or altered consciousness. Tailor IV treatment and targets to organ injury and perfusion. Avoid reflex beta blockade. Transfer if monitoring or treatment is unavailable.",
+    body: "Activate critical care now for acute organ injury, ongoing IV BP control, labile hemodynamics, hyperthermia, seizures or altered consciousness. Tailor IV treatment and targets to organ injury and perfusion. Avoid beta blockers, including for reflex tachycardia. Transfer if monitoring or treatment is unavailable.",
     citation: [
       3,
       6,
