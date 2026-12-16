@@ -453,7 +453,7 @@ export const MARINE_ENVENOMATION_NODES = [
 
 **Presentation:**
 - Tiny, often painless bite
-- Symptom onset: 1-2 hours
+- Symptom onset: can be within minutes (reported within 10 minutes of contact), with rapid progression to respiratory failure. Prepare airway support immediately
 - **Progressive ascending paralysis**
 - Respiratory failure
 - **Patient remains conscious despite paralysis**
@@ -586,7 +586,7 @@ export const MARINE_ENVENOMATION_NODES = [
         body: `**If antivenom reaction occurs:**
 1. Stop infusion immediately
 2. Maintain airway
-3. **Epinephrine 0.3-0.5mg IM** (anterolateral thigh)
+3. **Epinephrine 0.01 mg/kg IM, max 0.5 mg per dose** (usual adult dose 0.3-0.5 mg; child 10 kg = 0.1 mg, 20 kg = 0.2 mg) (anterolateral thigh)
 4. IV fluids NS bolus
 5. H1 blocker: Diphenhydramine 50mg IV
 6. H2 blocker: Famotidine 20mg IV

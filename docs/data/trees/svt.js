@@ -8,7 +8,7 @@ export const SVT_CRITICAL_ACTIONS = [
     { text: 'Modified Valsalva (REVERT): 43% conversion vs 17% standard (NNT 3.8)', nodeId: 'svt-valsalva' },
     { text: 'Adenosine: 6mg rapid IV push → 12mg if no response; NOT for WPW with pre-excited AF', nodeId: 'svt-adenosine' },
     { text: 'WPW with AF: AVOID adenosine, diltiazem, beta-blockers → use procainamide or cardiovert', nodeId: 'svt-wpw-af' },
-    { text: 'Diltiazem 15-20mg IV over 2 min preferred for rate control (98% success)', nodeId: 'svt-diltiazem' },
+    { text: 'Diltiazem 15-20mg IV over 2 min preferred for rate control', nodeId: 'svt-diltiazem' },
 ];
 export const SVT_MODULE_LABELS = [
     'Initial Assessment',
@@ -140,7 +140,7 @@ export const SVT_NODES = [
                 next: 'svt-flutter',
             },
             {
-                label: 'No Response — Rate Control',
+                label: 'No Response: Rate Control ONLY if QRS is narrow (<0.12 s). If QRS is wide, manage as possible VT and do NOT give diltiazem',
                 next: 'svt-rate-control',
             },
             {
@@ -168,7 +168,7 @@ export const SVT_NODES = [
         type: 'question',
         module: 4,
         title: 'Rate Control Options',
-        body: '**If adenosine fails or SVT recurs, rate control agents are next.**\n\n**Diltiazem (Preferred):**\n• 15-20mg (0.25 mg/kg) IV over 2 minutes\n• Repeat 20-25mg (0.35 mg/kg) in 15 min if needed\n• Infusion: 5-15 mg/hr\n• **98% reach target HR; 50% at 5 min**\n• Caution: more hypotension than metoprolol (39% vs 24%)\n\n**Metoprolol:**\n• 5mg IV every 5 minutes × 3 doses (max 15mg)\n• Slower onset but less hypotension\n\n**Amiodarone (if above fail):**\n• 150mg IV over 10-15 minutes\n• Infusion: 1 mg/min × 6h, then 0.5 mg/min\n\n**Which agent?**',
+        body: '**If adenosine fails or SVT recurs, rate control agents are next.**\n\n**Diltiazem (Preferred):**\n• 15-20mg (0.25 mg/kg) IV over 2 minutes\n• Repeat 20-25mg (0.35 mg/kg) in 15 min if needed\n• Infusion: 5-15 mg/hr\n• **In ED AF/flutter (not SVT), 50% reached HR <100 at 5 min and 95.8% at 30 min**\n• Caution: can cause hypotension. In AF (not SVT), one retrospective ED cohort found more with diltiazem than metoprolol (39% vs 24%, mostly diastolic BP <60; McGrath 2021), but a randomized trial found no difference\n\n**Metoprolol:**\n• 5mg IV every 5 minutes × 3 doses (max 15mg)\n• Slower onset but less hypotension\n\n**Amiodarone (if above fail):**\n• 150mg IV over 10-15 minutes\n• Infusion: 1 mg/min × 6h, then 0.5 mg/min\n\n**Which agent?**',
         citation: [1, 6],
         options: [
             {
@@ -191,7 +191,7 @@ export const SVT_NODES = [
         type: 'result',
         module: 4,
         title: 'Diltiazem for SVT',
-        body: '**Initial Bolus:**\n• 15-20mg (0.25 mg/kg) IV over 2 minutes\n• Flush with saline\n\n**Repeat Bolus (if needed):**\n• 20-25mg (0.35 mg/kg) IV in 15 minutes\n\n**Maintenance Infusion:**\n• 5-15 mg/hr (titrate to HR <100)\n• Start at 5 mg/hr, increase as needed\n\n**Response:**\n• 50% reach HR <100 by 5 minutes\n• 95% reach target by 30 minutes\n• 98% overall success\n\n**Monitor For:**\n• Hypotension (39% experience drop)\n• Bradycardia\n• AV block\n\n**Contraindications:**\n• WPW with pre-excited AF\n• Hypotension (SBP <90)\n• Severe LV dysfunction\n• Sick sinus syndrome\n\n**If converted → disposition. If rate controlled → consider admission vs discharge based on context.**',
+        body: '**Initial Bolus:**\n• 15-20mg (0.25 mg/kg) IV over 2 minutes\n• Flush with saline\n\n**Repeat Bolus (if needed):**\n• 20-25mg (0.35 mg/kg) IV in 15 minutes\n\n**Maintenance Infusion:**\n• 5-15 mg/hr (titrate to HR <100)\n• Start at 5 mg/hr, increase as needed\n\n**Response:**\n• 50% reach HR <100 by 5 minutes\n• 95% reach target by 30 minutes\n• These rates come from ED patients with AF/flutter, not SVT\n\n**Monitor For:**\n• Hypotension (39% experience drop)\n• Bradycardia\n• AV block\n\n**Contraindications:**\n• WPW with pre-excited AF\n• Hypotension (SBP <90)\n• Severe LV dysfunction\n• Sick sinus syndrome\n\n**If converted → disposition. If rate controlled → consider admission vs discharge based on context.**',
         citation: [6],
         recommendation: 'Diltiazem 15-20mg IV over 2 min, repeat 20-25mg if needed. Infusion 5-15 mg/hr. 98% success.',
         confidence: 'recommended',

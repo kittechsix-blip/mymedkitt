@@ -220,7 +220,7 @@ export const LACERATION_REPAIR_NODES = [
         type: 'info',
         module: 3,
         title: 'Pediatric Anesthesia',
-        body: '**Stepwise:**\n1. Topical [LET gel](#/drug/let-gel/topical-anesthesia) × 20-30 min — sufficient for many small face/scalp lacs.\n2. Add small-volume infiltration if needed — use 30-gauge through wound edge, inject slowly, buffered lido.\n3. Consider [intranasal midazolam](#/drug/midazolam/anxiolysis-peds) 0.2 mg/kg or [PO midazolam](#/drug/midazolam/anxiolysis-peds) 0.5 mg/kg for anxiolysis.\n4. Procedural sedation ([ketamine](#/drug/ketamine/procedural-sedation) IM/IV) if needed — see [Pediatric Procedural Sedation](#/tree/procedural-sedation).\n\n**Restraint:** papoose or parent-hold for short procedures only; high stress alternative to sedation.',
+        body: '**Stepwise:**\n1. Topical [LET gel](#/drug/let-gel/topical-anesthesia) × 20-30 min — sufficient for many small face/scalp lacs.\n2. Add small-volume infiltration if needed — use 30-gauge through wound edge, inject slowly, buffered lido.\n3. Consider [intranasal midazolam](#/drug/midazolam/anxiolysis-peds) 0.4-0.5 mg/kg (max 10 mg total, split between nostrils) or [PO midazolam](#/drug/midazolam/anxiolysis-peds) 0.5 mg/kg (max 20 mg) for anxiolysis, with continuous respiratory and cardiac monitoring.\n4. Procedural sedation ([ketamine](#/drug/ketamine/procedural-sedation) IM/IV) if needed — see [Pediatric Procedural Sedation](#/tree/procedural-sedation).\n\n**Restraint:** papoose or parent-hold for short procedures only; high stress alternative to sedation.',
         citation: [1, 8],
         next: 'lac-closure-decision',
         summary: 'LET first; add infiltration; intranasal midaz for anxiolysis; PSA if complex',

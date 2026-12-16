@@ -197,7 +197,7 @@ export const ACUTE_AGITATION_NODES = [
         type: 'info',
         module: 3,
         title: 'Droperidol Protocol',
-        body: '**ACEP Level B — Fastest single-agent sedation**\n\n**Dosing:**\n• [Droperidol](#/drug/droperidol/agitation) 5-10 mg IM/IV\n• IV onset: 3-5 min | IM onset: 10-15 min\n• Duration: 4-6 hours\n\n**Add midazolam for faster control:**\n• Midazolam 5 mg IM/IV\n\n**Reassess at 15 min:**\n• Adequate? → Monitor\n• Inadequate? → Repeat dose OR add benzo\n\n**Side effects:** QTc prolongation (rare at these doses), EPS, hypotension',
+        body: '**ACEP Level B — Fastest single-agent sedation**\n\n**Dosing:**\n• [Droperidol](#/drug/droperidol/agitation) 5-10 mg IM/IV\n• IV onset: 3-5 min | IM onset: 10-15 min\n• Duration: 4-6 hours\n\n**Add midazolam for faster control:**\n• Midazolam 5 mg IM/IV\n\n**Reassess at 15 min:**\n• Adequate? → Monitor\n• Inadequate? → Repeat dose OR add benzo\n\n**Side effects:** QTc prolongation, EPS, hypotension\n• **FDA boxed warning:** QT prolongation and torsades reported at or below recommended doses, some fatal. In a 16,546-patient ED cohort torsades was rare (1 case)\n• **ECG before dosing;** if agitation makes that impossible, get one as soon as the patient is calm. Label: continue ECG monitoring for 2-3 h after\n• **Do not give** with known or suspected QT prolongation (QTc >440 ms male, >450 ms female) or congenital long QT',
         citation: [1, 7],
         next: 'agit-reassess',
         summary: 'Droperidol 5-10 mg IM/IV — fastest single agent. Add midazolam for faster control.',

@@ -194,7 +194,7 @@ export const BOTULISM_NODES = [
         type: 'info',
         module: 4,
         title: 'Antitoxin Administration',
-        body: '**Administration protocol:**\n\n1. Call CDC Emergency Operations: **770-488-7100**\n2. State health department facilitates release\n3. Antitoxin shipped emergently from nearest depot\n4. Pre-medicate with diphenhydramine + corticosteroid (optional)\n5. Have epinephrine at bedside\n6. Infuse HBAT per package insert (slow initial rate, increase as tolerated)\n\n**Reactions (10% incidence):**\n- Urticaria, pruritus (most common)\n- Anaphylaxis (rare but serious)\n- Serum sickness (delayed, 5-14 days post-infusion)\n\n**Management of reactions:**\n- Mild: slow/stop infusion, diphenhydramine, resume when resolved\n- Anaphylaxis: stop infusion, epinephrine, supportive care\n- Serum sickness: corticosteroids\n\n**When to give:**\n- As soon as botulism is clinically suspected\n- Before laboratory confirmation\n- Effective up to several days after symptom onset (but earlier = better)\n- No benefit once patient is fully paralyzed and stabilized (toxin already bound)',
+        body: '**Administration protocol:**\n\n1. Call CDC Emergency Operations: **770-488-7100**\n2. State health department facilitates release\n3. Antitoxin shipped emergently from nearest depot\n4. Pre-medicate with diphenhydramine + corticosteroid (optional)\n5. Have epinephrine at bedside\n6. Infuse HBAT per package insert (slow initial rate, increase as tolerated)\n\n**Reactions (10% incidence):**\n- Urticaria, pruritus (most common)\n- Anaphylaxis (rare but serious)\n- Serum sickness (delayed, 5-14 days post-infusion)\n\n**Management of reactions:**\n- Mild: slow/stop infusion, diphenhydramine, resume when resolved\n- Anaphylaxis: stop infusion, epinephrine, supportive care\n- Serum sickness: corticosteroids\n\n**When to give:**\n- As soon as botulism is clinically suspected\n- Before laboratory confirmation\n- Effective up to several days after symptom onset (but earlier = better)\n- No time point is proven to be too late. If symptoms are still progressing, give antitoxin regardless of time since onset\n- Benefit is less likely if symptoms are not progressing and no voluntary muscle function remains, especially >7 days after onset',
         citation: [2, 3, 5],
         treatment: {
             firstLine: {
@@ -221,7 +221,7 @@ export const BOTULISM_NODES = [
         treatment: {
             firstLine: {
                 drug: 'BabyBIG (Botulism Immune Globulin)',
-                dose: '50 mg/kg (0.5 mL/kg)',
+                dose: 'Lot 8 (current): 20 mg/kg (0.4 mL/kg). Earlier lots: 50 mg/kg (1 mL/kg). Confirm lot and dose with the program at 510-231-7600',
                 route: 'IV infusion',
                 frequency: 'Single dose',
                 duration: 'Infuse over 1-2 hours',

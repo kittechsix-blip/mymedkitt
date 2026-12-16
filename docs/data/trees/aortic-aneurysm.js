@@ -206,7 +206,7 @@ export const AORTIC_ANEURYSM_NODES = [
         type: 'info',
         module: 3,
         title: 'Vasodilator Therapy',
-        body: '**Add vasodilator AFTER beta-blocker if SBP remains >120 mmHg.** [1][9]\n\n**Vasodilator options:**\n\n**[Nicardipine](#/drug/nicardipine/aortic dissection)** - Excellent first choice\n- Start 5 mg/hr, titrate by 2.5 mg/hr q5-15 min\n- Max 15 mg/hr\n- No reflex tachycardia when beta-blocked\n\n**[Clevidipine](#/drug/clevidipine/aortic dissection)** - Preferred if available\n- Ultra-short half-life (1-2 min)\n- Start 1-2 mg/hr, titrate by doubling q90 sec\n- Max 32 mg/hr\n\n**Sodium Nitroprusside** - Historical agent, less preferred\n- 0.25-10 mcg/kg/min\n- Risk of cyanide toxicity with prolonged use\n- Requires arterial line\n\n**CCB alternative if beta-blocker contraindicated:**\n- [Diltiazem](#/drug/diltiazem/aortic dissection) 0.25 mg/kg IV over 2 min, then 5-20 mg/hr infusion\n- Use if asthma/COPD precludes beta-blocker',
+        body: '**Add vasodilator AFTER beta-blocker if SBP remains >120 mmHg.** [1][9]\n\n**Vasodilator options:**\n\n**[Nicardipine](#/drug/nicardipine/aortic dissection)** - Excellent first choice\n- Start 5 mg/hr, titrate by 2.5 mg/hr q5-15 min\n- Max 15 mg/hr\n- No reflex tachycardia when beta-blocked\n\n**[Clevidipine](#/drug/clevidipine/aortic dissection)** - Preferred if available\n- Ultra-short half-life (1-2 min)\n- Start 1-2 mg/hr, titrate by doubling q90 sec\n- Max 32 mg/hr\n\n**Sodium Nitroprusside** - Historical agent, less preferred\n- 0.25-10 mcg/kg/min\n- Risk of cyanide toxicity with prolonged use\n- Requires arterial line\n\n**CCB alternative if beta-blocker contraindicated:**\n- [Diltiazem](#/drug/diltiazem/aortic dissection) 0.25 mg/kg IV over 2 min, then 5-15 mg/hr infusion (max 15 mg/hr)\n- Use if asthma/COPD precludes beta-blocker',
         citation: [1, 9],
         treatment: {
             firstLine: {
@@ -466,7 +466,7 @@ export const AORTIC_ANEURYSM_MODULE_LABELS = [
     'Surgical Consultation & Disposition',
 ];
 export const AORTIC_ANEURYSM_CRITICAL_ACTIONS = [
-    { text: 'Permissive hypotension: target SBP 90-100 mmHg to prevent rupture (avoid aggressive resuscitation)', nodeId: 'aortic-hypotensive' },
+    { text: 'Ruptured AAA: permissive hypotension, target SBP 70-90 mmHg while the patient stays alert (ACC/AHA: typically 60-90); avoid aggressive fluid resuscitation', nodeId: 'aortic-hypotensive' },
     { text: 'Vascular surgery consult stat for ruptured AAA (activate OR immediately)', nodeId: 'aortic-aaa-ruptured' },
     { text: 'Bedside ultrasound to measure AAA diameter (≥5.5 cm or expanding = high rupture risk)', nodeId: 'aortic-aaa-imaging' },
     { text: 'CTA abdomen/pelvis if hemodynamically stable to plan surgical approach', nodeId: 'aortic-imaging' },
