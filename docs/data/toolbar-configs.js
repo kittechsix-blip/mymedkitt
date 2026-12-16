@@ -94,6 +94,13 @@ export const TOOLBAR_CONFIGS = {
         { id: 'timeline', label: 'Timeline', icon: '⏱️', action: 'overlay', target: 'hearing-loss-timeline' },
         { id: 'workup', label: 'Workup', icon: '🔎', action: 'overlay', target: 'hearing-loss-workup' },
     ],
+    'drug-packer-stuffer': [
+        { id: 'triage', label: 'Triage', icon: '⚡', action: 'jump', target: 'drug-packer-stuffer-start' },
+        { id: 'resus', label: 'Resus', icon: '💉', action: 'jump', target: 'drug-packer-stuffer-tox' },
+        { id: 'imaging', label: 'Imaging', icon: '🩻', action: 'jump', target: 'drug-packer-stuffer-imaging' },
+        { id: 'consent', label: 'Consent', icon: '📋', action: 'jump', target: 'drug-packer-stuffer-capacity' },
+        { id: 'dispo', label: 'Dispo', icon: '✓', action: 'jump', target: 'drug-packer-stuffer-setting' },
+    ],
     'maoi-tyramine': [
         { id: 'crisis', label: 'Crisis', icon: '⚡', action: 'calculator', target: 'maoi-crisis' },
         { id: 'bp', label: 'BP Rx', icon: '💉', action: 'calculator', target: 'maoi-bp' },

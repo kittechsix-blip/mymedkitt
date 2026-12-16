@@ -1281,6 +1281,10 @@ async function loadHardcodedFallback(treeId: string): Promise<TreeConfig | null>
       const m = await import('../data/trees/sudden-hearing-loss.js');
       return { nodes: m.HEARING_LOSS_NODES, entryNodeId: 'sudden-hearing-loss-start', categoryId: 'ent', moduleLabels: m.HEARING_LOSS_MODULE_LABELS, citations: m.HEARING_LOSS_CITATIONS, criticalActions: m.HEARING_LOSS_CRITICAL_ACTIONS };
     },
+    'drug-packer-stuffer': async () => {
+      const m = await import('../data/trees/drug-packer-stuffer.js');
+      return { nodes: m.DRUG_PACKER_STUFFER_NODES, entryNodeId: 'drug-packer-stuffer-start', categoryId: 'emergency-medicine', moduleLabels: m.DRUG_PACKER_STUFFER_MODULE_LABELS, citations: m.DRUG_PACKER_STUFFER_CITATIONS, criticalActions: m.DRUG_PACKER_STUFFER_CRITICAL_ACTIONS };
+    },
     'maoi-tyramine': async () => {
       const m = await import('../data/trees/maoi-tyramine.js');
       return { nodes: m.MAOI_TYRAMINE_NODES, entryNodeId: 'maoi-tyramine-start', categoryId: 'toxicology', moduleLabels: m.MAOI_TYRAMINE_MODULE_LABELS, citations: m.MAOI_TYRAMINE_CITATIONS, criticalActions: m.MAOI_TYRAMINE_CRITICAL_ACTIONS };

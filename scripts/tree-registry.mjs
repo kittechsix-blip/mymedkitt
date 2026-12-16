@@ -8,6 +8,7 @@ export const TREE_REGISTRY = {
   'dress-syndrome': { prefix: 'DRESS_SYNDROME', entryNodeId: 'dress-start', categoryId: 'dermatology' },
   'lyme-disease': { prefix: 'LYME_DISEASE', entryNodeId: 'lyme-start', categoryId: 'infectious-disease' },
   'sudden-hearing-loss': { prefix: 'HEARING_LOSS', entryNodeId: 'sudden-hearing-loss-start', categoryId: 'ent' },
+  'drug-packer-stuffer': { prefix: 'DRUG_PACKER_STUFFER', entryNodeId: 'drug-packer-stuffer-start', categoryId: 'emergency-medicine' },
   'maoi-tyramine': { prefix: 'MAOI_TYRAMINE', entryNodeId: 'maoi-tyramine-start', categoryId: 'toxicology' },
   'high-pressure-injection': { prefix: 'HIGH_PRESSURE_INJECTION', entryNodeId: 'high-pressure-injection-start', categoryId: 'orthopedics' },
   'alpha-gal-syndrome': { prefix: 'ALPHA_GAL_SYNDROME', entryNodeId: 'alpha-gal-syndrome-start', categoryId: 'emergency-medicine' },

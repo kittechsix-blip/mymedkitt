@@ -1,3 +1,4 @@
+import { packetClearance } from '../data/packet-clearance.js';
 import { MAOI_TOOLS } from '../data/maoi-tyramine-calculators.js';
 import { HPI_MATERIAL, HPI_TETANUS, HPI_TRANSFER } from '../data/high-pressure-injection-calculators.js';
 import { AGS_TIMELINE, AGS_DISCHARGE } from '../data/alpha-gal-calculators.js';
@@ -45444,6 +45445,7 @@ const CALCULATORS = {
     'map-calculator': MAP_CALCULATOR,
     'mening-abx': MENING_ABX_CALCULATOR,
     'lp-interp': LP_INTERP_CALCULATOR,
+    'packet-clearance': packetClearance,
     'maoi-crisis': MAOI_TOOLS.crisis,
     'maoi-bp': MAOI_TOOLS.bp,
     'maoi-clues': MAOI_TOOLS.clues,

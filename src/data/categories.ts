@@ -578,6 +578,15 @@ export const DEFAULT_CATEGORIES: Category[] = [
   "entryNodeId": "asystole-start"
 },
       {
+        id: 'drug-packer-stuffer',
+        title: 'Drug Packer/Stuffer',
+        subtitle: 'Drug mule · Body packing and stuffing · Packet rupture',
+        categoryId: 'emergency-medicine',
+        version: '1.0',
+        nodeCount: 40,
+        entryNodeId: 'drug-packer-stuffer-start',
+      },
+      {
         id: 'alpha-gal-syndrome',
         title: 'Alpha-gal Syndrome',
         subtitle: 'Delayed anaphylaxis · Red meat allergy · Lone star tick',
