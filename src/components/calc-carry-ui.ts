@@ -114,11 +114,12 @@ export function createCalcCarry(args: {
         if (input.value.trim() === '') { drop(entry); renderPlate(); source.clear(m.key); return; }
         const fact = typedFact(m, input.value, Date.now());
         if (!fact) return; // invalid or out of range: the stored fact stays as it was
-        if (source.facts()[m.key]?.value !== fact.value) source.set(m.key, fact); // the same number typed again does not renew its time
-        entry.linked = source.kind !== 'none';
+        // the same number typed again does not renew its time; a number that could not be stored stays the clinician's own
+        entry.linked = source.facts()[m.key]?.value === fact.value || source.set(m.key, fact);
       });
     },
     refresh() {
+      if (!source.alive()) return; // the consult is gone: that says nothing about the numbers in these boxes
       const nowMs = Date.now();
       const facts = source.facts();
       const fresh = carryPlan(calcId, fields, facts, nowMs).fills;

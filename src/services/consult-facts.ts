@@ -151,9 +151,10 @@ export function createConsultFacts(adapter: FactsAdapter) {
     },
     clearPending(): void { const st = rd(); if (st.pending) { st.pending = null; adapter.write(st); } },
     /** Set (fact) or remove (null) ONE key of the pending map, e.g. a calculator opened from a consult whose empty slot was released.
-     *  Never creates a pending and never renews its time (`at`); pending becomes null when its last key is removed. */
-    editPending(key: FactKey, fact: StoredFact | null): void {
-      const st = rd(); const p = st.pending;
+     *  Never renews its time (`at`); pending becomes null when its last key is removed. With `base` (the released slot this edit belongs to,
+     *  still waiting for Back) a number typed after that makes it again, with the original time; without it none is ever created. */
+    editPending(key: FactKey, fact: StoredFact | null, base?: { treeId: string; at: number }): void {
+      const st = rd(); const p = st.pending ?? (base && fact ? { facts: {}, at: base.at, treeId: base.treeId } : null);
       if (!p) return;
       const next: FactMap = { ...p.facts };
       if (fact) next[key] = fact; else delete next[key];

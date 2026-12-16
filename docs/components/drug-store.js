@@ -775,6 +775,13 @@ export function buildWeightCalcPanel(calcs, drugCtx) {
     };
     // The consult's weight opens in the box, WITHOUT calculating.
     let consultCap = null;
+    const dropKnownResult = () => {
+        if (resultsEl.dataset.known) {
+            resultsEl.innerHTML = '';
+            resultsEl.style.display = 'none';
+            delete resultsEl.dataset.known;
+        }
+    };
     const showConsultWeight = () => {
         const stored = source?.facts().weight;
         consultCap?.remove();
@@ -785,7 +792,13 @@ export function buildWeightCalcPanel(calcs, drugCtx) {
             return;
         }
         knownInput.value = String(stored.value);
-        consultCap = consultCaption(stored, Date.now(), 'Clear weight from this consult', () => source.clear('weight')); // the watcher empties the box
+        consultCap = consultCaption(stored, Date.now(), 'Clear weight from this consult', () => {
+            knownInput.value = '';
+            consultCap?.remove();
+            consultCap = null;
+            dropKnownResult();
+            source.clear('weight');
+        });
         knownRow.after(consultCap);
     };
     if (source) {
@@ -793,7 +806,7 @@ export function buildWeightCalcPanel(calcs, drugCtx) {
         // One patient, one weight: a window has a panel for every dose. When the weight changes in any of them (or on the strip), this box
         // follows and a dose worked out from the old weight goes away.
         watchConsultFacts(() => {
-            if (isUnsaved(knownInput))
+            if (isUnsaved(knownInput) || !source.alive())
                 return;
             const held = source.facts().weight;
             if (held && parseFloat(knownInput.value) === held.value)
@@ -801,11 +814,7 @@ export function buildWeightCalcPanel(calcs, drugCtx) {
             if (!held && knownInput.value === '')
                 return;
             showConsultWeight();
-            if (resultsEl.dataset.known) {
-                resultsEl.innerHTML = '';
-                resultsEl.style.display = 'none';
-                delete resultsEl.dataset.known;
-            }
+            dropKnownResult();
         });
     }
     knownInput.addEventListener('input', () => {

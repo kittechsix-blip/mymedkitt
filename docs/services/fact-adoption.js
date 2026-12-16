@@ -4,7 +4,7 @@
 // that same navigation and still empty. Facts live in a `facts` field on the open-consults slot, so Close and the 24 h
 // expiry clear them. The typed text is never stored; a stored fact is value, unit, time, source.
 import { readFacts as readAll } from './typed-facts.js';
-import { createConsultFacts, slotFieldAdapter } from './consult-facts.js';
+import { createConsultFacts, slotFieldAdapter, PENDING_MS } from './consult-facts.js';
 import { getSlot, isEmptySlot, readSlotFacts, saveSlotFacts } from './open-consults.js';
 import { historySlotId } from './consult-history.js';
 import { consultFactsChanged } from './consult-origin.js';
@@ -146,6 +146,8 @@ export function createAdoption({ store, readFacts, isNewEmptySlot: isNew = isNew
                 return;
             drop();
         },
+        /** The consult whose empty slot was let go and waits for Back, or null. */
+        waitingTree() { return released; },
         /** The app discarded an empty slot that held facts: they return to pending for Back to the same consult. */
         slotReleased(slotId, treeId, now) {
             if (!treeId || !Object.keys(store.getFacts(slotId)).length)
@@ -243,6 +245,7 @@ let adoption = null;
 const rule = () => (adoption ?? (adoption = createAdoption({ store: factStore, readFacts: dismissedReader })));
 let idsBefore = [];
 let lastBack = false;
+let releasedAt = 0;
 let releasedSlotId = null; // the empty slot last let go; only its own history entry may bring its facts back
 /** A Home row was tapped or Enter was pressed: call BEFORE the field is cleared. `result` is the real SearchResult. */
 export function homeSend(query, result, now = Date.now()) {
@@ -256,6 +259,8 @@ export function homeSend(query, result, now = Date.now()) {
 export async function consultOpened(slotId, treeId, now = Date.now()) {
     const back = lastBack;
     lastBack = false; // serves this one opening
+    if (back && releasedSlotId && releasedSlotId !== slotId && rule().waitingTree() === treeId)
+        renamedSlots.set(releasedSlotId, slotId);
     try {
         await rule().consultOpened({ slotId, treeId, idsBefore, back }, now);
     }
@@ -268,6 +273,7 @@ export function consultLeft(slotId, treeId, now = Date.now()) {
         if (s && isEmptySlot(s)) {
             rule().slotReleased(slotId, treeId, now);
             releasedSlotId = slotId;
+            releasedAt = now;
         }
     }
     catch { /* facts are simply not kept */ }
@@ -277,8 +283,21 @@ export const slotFacts = (slotId) => factStore.getFacts(slotId);
 export const slotFactsList = (map) => factStore.list(map);
 export const removeSlotFact = (slotId, key) => { factStore.clearFact(slotId, key); consultFactsChanged(); };
 export const restoreSlotFacts = (slotId, map) => { factStore.setFacts(slotId, map, Date.now()); consultFactsChanged(); };
-/** The empty slot last let go: what is pending belongs to it and to no other visit of the same consult. */
-export const lastReleasedSlot = () => releasedSlotId;
+/** The empty slot that was let go and still waits for Back: what is pending belongs to it and to no other visit of the same consult.
+ *  Null once its numbers were adopted or dropped (Home, another consult) and after the 10 minutes they are kept. */
+export function waitingSlot(now) {
+    const treeId = rule().waitingTree();
+    return treeId && releasedSlotId && now - releasedAt <= PENDING_MS ? { slotId: releasedSlotId, treeId, at: releasedAt } : null;
+}
+// Back to a consult whose empty slot was let go gives it a new slot: the same patient's visit under a new id.
+const renamedSlots = new Map();
+/** The id this visit's slot has now. */
+export function currentSlotId(slotId) {
+    let id = slotId;
+    for (let i = 0; i < 50 && renamedSlots.has(id); i++)
+        id = renamedSlots.get(id);
+    return id;
+}
 /** Every route change goes through here. */
 export function routeChanged(route, back, now = Date.now()) {
     lastBack = back;

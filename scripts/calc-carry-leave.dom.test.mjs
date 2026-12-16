@@ -274,4 +274,96 @@ for (const engine of ['chromium', 'webkit']) {
     assert.deepEqual(errs, []);
     await ctx.close();
   });
+
+  const search = async (page, q, want) => { // Home search into a consult with no answer yet: its numbers will wait for Back
+    await page.fill('.dashboard-hero-search__input', q); await page.waitForTimeout(900);
+    await page.locator('.dashboard-hero-search__result').first().tap();
+    await page.waitForSelector('.consult-flow-header'); await page.waitForTimeout(800);
+    assert.deepEqual(await strip(page), want);
+  };
+  const boxes = (page) => page.locator('.calculator-number-input').evaluateAll((a) => a.map((i) => i.value));
+
+  test(`${engine}: an unanswered consult, its last number cleared: what is typed next stays in the box and reaches the consult`, async () => {
+    const { ctx, page, errs } = await home(engine);
+    await search(page, 'hr 118 sbp 86 potassium', ['HR 118', 'SBP 86']);
+    await toCalc(page, 'shock-index');
+    assert.deepEqual(await boxes(page), ['118', '86']);
+    await page.locator('.calc-carry-plate__clear').click();
+    assert.deepEqual(await boxes(page), ['', '']);
+    const n = page.locator('.calculator-number-input');
+    await retype(page, n.nth(0), '120'); await n.nth(1).click(); await retype(page, n.nth(1), '90');
+    await page.locator('.calculator-header').click();
+    assert.deepEqual(await boxes(page), ['120', '90']);
+    assert.equal((await page.locator('#calc-score-display .calculator-score-number').innerText()).trim(), '1.33');
+    await back(page);
+    assert.deepEqual(await strip(page), ['HR 120', 'SBP 90']);
+    assert.deepEqual(errs, []);
+    await ctx.close();
+  });
+
+  test(`${engine}: the same in a drug window over a calculator: Clear, type 20, Calculate doses on 20`, async () => {
+    const { ctx, page, errs } = await home(engine);
+    await search(page, '80 kg acetaminophen overdose', ['80 kg']);
+    await toCalc(page, 'lmwh-dosing');
+    await page.locator('select.calculator-select-input').first().selectOption({ index: 1 });
+    await page.locator('#calc-score-display').getByText('Enoxaparin', { exact: true }).first().click();
+    await page.waitForSelector('.drug-window .modal-body');
+    await page.locator('.drug-window .dose-calc-link').first().click();
+    const panel = page.locator('.drug-window .dose-calc-panel:visible').first(); const w = panel.locator('input.dose-calc-input').first(); await w.waitFor();
+    await panel.locator('.carry-caption__clear').first().click();
+    assert.equal(await w.inputValue(), ''); assert.deepEqual(await boxes(page), ['']);
+    await retype(page, w, '20'); await panel.locator('.dose-calc-go-btn').first().click();
+    assert.equal(await w.inputValue(), '20'); assert.match(await panel.locator('.dose-calc-results').innerText(), /weight: 20 kg/);
+    assert.deepEqual(await boxes(page), ['20'], 'the calculator underneath follows');
+    assert.equal(await pc(page), 62); assert.deepEqual(errs, []);
+    await ctx.close();
+  });
+
+  test(`${engine}: the consult closed in another tab: boxes keep what they hold, nothing is stored for anyone`, async () => {
+    const { ctx, page, errs } = await home(engine, { slots: [slot('cseed00t07', 0, { hr: fact(118, '/min'), sbp: fact(86, 'mmHg') }, Date.now())] });
+    await resume(page); await toCalc(page, 'shock-index');
+    await page.evaluate(() => localStorage.setItem('mymedkitt_open_consults', JSON.stringify({ v: 1, slots: [], closed: [] })));
+    const n = page.locator('.calculator-number-input');
+    await retype(page, n.nth(0), '120'); await page.locator('.calculator-header').click();
+    await retype(page, n.nth(1), '90'); await page.locator('.calculator-header').click();
+    assert.deepEqual(await boxes(page), ['120', '90']);
+    assert.equal((await page.locator('#calc-score-display .calculator-score-number').innerText()).trim(), '1.33');
+    assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('mymedkitt_open_consults')).slots.length), 0);
+    assert.equal(await page.evaluate(() => sessionStorage.getItem('mymedkitt_facts_pending')), null);
+    assert.equal(await pc(page), 62); assert.deepEqual(errs, []);
+    await ctx.close();
+  });
+
+  test(`${engine}: the dose sheet opened from a card's text keeps a typed weight when the back gesture closes it`, async () => {
+    const { ctx, page, errs } = await home(engine, { slots: [slot('cseed00t07', 0, { weight: fact(80, 'kg') }, Date.now())] });
+    await resume(page);
+    await page.evaluate(async () => { // a dose link drawn by the app's own renderer
+      const m = await import('./components/text-renderer.js'); const d = document.createElement('div'); d.id = 'dose-line';
+      document.querySelector('.card-stack-container').prepend(d); m.renderBodyText(d, 'Give 0.5 mg/kg IV now');
+    });
+    await page.locator('#dose-line button').first().click();
+    const w = page.locator('.dose-popup-panel input.dose-calc-input').first(); await w.waitFor(); await page.waitForTimeout(600);
+    assert.equal(await w.inputValue(), '80');
+    await retype(page, w, '20');
+    await page.evaluate(() => history.back()); await page.waitForSelector('.dose-popup-panel', { state: 'detached' });
+    assert.equal((await factsOf(page, 'cseed00t07')).weight.value, 20); assert.deepEqual(await strip(page), ['20 kg']);
+    assert.deepEqual(errs, []);
+    await ctx.close();
+  });
+
+  test(`${engine}: Back to an unanswered consult and Forward to its calculator: still its numbers, and a correction still reaches it`, async () => {
+    const { ctx, page, errs } = await home(engine);
+    await search(page, '80 kg acetaminophen overdose', ['80 kg']);
+    await toCalc(page, 'nac-dosing');
+    for (const kg of ['90', '91']) { // twice: the visit gets a new id each time
+      await back(page);
+      await page.evaluate(() => history.forward()); await page.waitForSelector('.calculator-header'); await page.waitForTimeout(400);
+      assert.equal(await box(page).inputValue(), kg === '90' ? '80' : '90');
+      await retype(page, box(page), kg);
+    }
+    await back(page);
+    assert.deepEqual(await strip(page), ['91 kg']);
+    assert.equal(await pc(page), 62); assert.deepEqual(errs, []);
+    await ctx.close();
+  });
 }

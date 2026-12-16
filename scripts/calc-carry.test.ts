@@ -135,7 +135,12 @@ function world(slots: string[]) {
   const storage = { getItem: (k: string) => (data.has(k) ? data.get(k)! : null), setItem: (k: string, v: string) => { data.set(k, v); } };
   const store = createConsultFacts(localStorageAdapter('k', storage));
   const alive = new Set(slots);
-  return { store, alive, deps: { slotExists: (id: string) => alive.has(id), store } };
+  const w = { store, alive, let: null as { slotId: string; treeId: string; at: number } | null,
+    /** The app lets an empty slot go: its facts wait for Back. */
+    release(slotId: string, treeId: string) { store.releaseSlot(slotId, T0, treeId); alive.delete(slotId); w.let = { slotId, treeId, at: T0 }; },
+    deps: { slotExists: (id: string) => alive.has(id), store, waiting: (now: number) => (w.let && now - w.let.at <= 10 * MIN ? w.let : null), currentSlot: (id: string) => w.renamed[id] ?? id },
+    renamed: {} as Record<string, string> };
+  return w;
 }
 const W = (v: number) => ({ weight: fact(v, 'kg') });
 
@@ -154,7 +159,7 @@ test('source: a slot that still exists is read, written and cleared through the 
 test('source: a released slot reads pending, but only for the same consult and only while it holds facts', () => {
   const w = world(['s1']);
   w.store.setFacts('s1', { ...W(80), age: fact(68, 'y') }, T0);
-  w.store.releaseSlot('s1', T0, 'nac'); w.alive.delete('s1');
+  w.release('s1', 'nac');
   const origin = { slotId: 's1', treeId: 'nac' };
   const src = consultFactSource(origin, T0 + MIN, w.deps);
   assert.equal(src.kind, 'pending'); assert.equal(src.facts().weight!.value, 80);
@@ -176,15 +181,41 @@ test('source: nothing to read means nothing is written (no pending is invented)'
   src.set('weight', { value: 90, unit: 'kg', at: T0, source: 'field' }); src.clear('weight');
   assert.deepEqual(w.store.pendingFacts(T0), {}); assert.deepEqual(w.store.getFacts('gone'), {});
   // pending with no facts left is not a source either
+  // numbers waiting with no let-go slot behind them (a Home search on its way to a consult) are nobody's here
   w.store.setPending(readFacts('80kg').facts, T0, 'nac');
-  w.store.editPending('weight', null);
   assert.equal(consultFactSource({ slotId: 'gone', treeId: 'nac' }, T0, w.deps).kind, 'none');
 });
 
 test('source: pending belongs to the slot that was let go, not to every visit of the same consult', () => {
-  const w = world([]);
-  w.store.setFacts('s2', W(55), T0); w.store.releaseSlot('s2', T0, 'nac'); // patient 2, same consult as patient 1 (s1)
-  const deps = { ...w.deps, releasedSlot: () => 's2' };
-  assert.equal(consultFactSource({ slotId: 's1', treeId: 'nac' }, T0 + MIN, deps).kind, 'none');
-  assert.equal(consultFactSource({ slotId: 's2', treeId: 'nac' }, T0 + MIN, deps).facts().weight!.value, 55);
+  const w = world(['s2']);
+  w.store.setFacts('s2', W(55), T0); w.release('s2', 'nac'); // patient 2, same consult as patient 1 (s1)
+  assert.equal(consultFactSource({ slotId: 's1', treeId: 'nac' }, T0 + MIN, w.deps).kind, 'none');
+  assert.equal(consultFactSource({ slotId: 's2', treeId: 'nac' }, T0 + MIN, w.deps).facts().weight!.value, 55);
+  w.renamed['s0'] = 's2'; // an earlier id of the same visit
+  assert.equal(consultFactSource({ slotId: 's0', treeId: 'nac' }, T0 + MIN, w.deps).facts().weight!.value, 55);
+});
+
+test('source: the last waiting number cleared, then another typed: it is stored, with the original waiting time', () => {
+  const w = world(['s1']);
+  w.store.setFacts('s1', W(80), T0); w.release('s1', 'nac');
+  const src = consultFactSource({ slotId: 's1', treeId: 'nac' }, T0, w.deps);
+  src.clear('weight');
+  assert.deepEqual(src.facts(), {}); assert.equal(src.alive(), true, 'empty, but still this consult');
+  assert.equal(src.set('weight', { value: 20, unit: 'kg', at: T0, source: 'field' }), true);
+  assert.equal(src.facts().weight!.value, 20); assert.equal(w.store.pendingTree(T0), 'nac');
+  assert.deepEqual(w.store.pendingFacts(T0 + 11 * MIN), {}, 'the wait was not extended');
+});
+
+test('source: a consult that is gone stores nothing, says so, and is not "no number"', () => {
+  const w = world(['s1']);
+  w.store.setFacts('s1', W(80), T0);
+  const src = consultFactSource({ slotId: 's1', treeId: 'nac' }, T0, w.deps);
+  w.alive.delete('s1'); // closed in another tab
+  assert.equal(src.alive(), false);
+  assert.equal(src.set('weight', { value: 20, unit: 'kg', at: T0, source: 'field' }), false);
+  w.let = { slotId: 's9', treeId: 'nac', at: T0 };
+  const other = consultFactSource({ slotId: 's9', treeId: 'nac' }, T0, w.deps);
+  w.let = null; // dropped: Home
+  assert.equal(other.alive(), false); assert.equal(other.set('weight', { value: 20, unit: 'kg', at: T0, source: 'field' }), false);
+  assert.equal(w.store.pendingTree(T0), null, 'no pending is invented');
 });

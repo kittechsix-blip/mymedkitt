@@ -5,6 +5,7 @@ import { showInfoModal } from './info-page.js';
 import { showDrugModal, buildWeightCalcPanel } from './drug-store.js';
 import type { WeightCalc } from '../data/drug-store.js';
 import { router } from '../services/router.js';
+import { finishEntries } from '../services/open-entry.js';
 import { markStepRuns } from './step-rail.js';
 import { drawPipeTables } from './pipe-tables.js';
 import { lightCitation } from './reference-table.js';
@@ -408,6 +409,7 @@ function showInlineDoseCalc(
   }
 
   const cleanup = (): void => {
+    finishEntries(); // a weight typed here is saved however the sheet closes (the back gesture fires no change)
     resultsObserver?.disconnect();
     if (vv) {
       vv.removeEventListener('resize', fit);

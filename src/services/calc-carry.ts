@@ -5,7 +5,7 @@
 import { CALC_FACT_MAP } from './calc-in-row.js';
 import { RANGES, type FactKey } from './typed-facts.js';
 import { typedAgo, usableForMark, type FactMap, type StoredFact } from './consult-facts.js';
-import { factStore, lastReleasedSlot } from './fact-adoption.js';
+import { factStore, waitingSlot, currentSlotId } from './fact-adoption.js';
 import { getSlot } from './open-consults.js';
 import { consultFactsChanged, type ConsultOrigin } from './consult-origin.js';
 
@@ -90,38 +90,51 @@ export function carryPlateHead(facts: StoredFact[], now: number): string {
 
 // ---- where a consult's facts live ----
 export interface FactSource {
-  /** 'slot' (the consult is still open), 'pending' (its empty slot was released), 'none' (nothing to read or write). */
+  /** 'slot' (the consult is still open), 'pending' (its empty slot was let go and waits for Back), 'none' (nothing to read or write). */
   kind: 'slot' | 'pending' | 'none';
+  /** The consult's numbers can still be read and saved. False once it was closed (maybe in another tab) or its wait ended: "no number"
+   *  then means nothing, and must never empty a box. */
+  alive(): boolean;
   facts(): FactMap;
-  set(key: FactKey, fact: StoredFact): void;
+  /** True when the number is really stored (read back). Only then is anyone told. */
+  set(key: FactKey, fact: StoredFact): boolean;
   clear(key: FactKey): void;
 }
 export interface FactSourceDeps {
   slotExists(slotId: string): boolean;
-  /** The slot whose facts are pending. Two patients can have the same consult: the consult id alone is not enough. */
-  releasedSlot?(): string | null;
-  store: Pick<typeof factStore, 'getFacts' | 'setFacts' | 'clearFact' | 'pendingFacts' | 'pendingTree' | 'editPending'>;
+  /** The let-go slot whose facts are pending, or null. Two patients can have the same consult: the consult id alone is not enough. */
+  waiting(now: number): { slotId: string; treeId: string; at: number } | null;
+  /** The id a visit's slot has now: Back to an unanswered consult gives it a new one. */
+  currentSlot?(slotId: string): string;
+  store: Pick<typeof factStore, 'getFacts' | 'setFacts' | 'clearFact' | 'pendingFacts' | 'editPending'>;
 }
-const realDeps: FactSourceDeps = { slotExists: (id) => !!getSlot(id, Date.now()), releasedSlot: lastReleasedSlot, store: factStore };
+const realDeps: FactSourceDeps = { slotExists: (id) => !!getSlot(id, Date.now()), waiting: waitingSlot, currentSlot: currentSlotId, store: factStore };
 
-/** The consult's facts: its open slot when it still exists, else the store's pending map when that is for the same consult. */
+/** The consult's facts: its open slot when it still exists, else the store's pending map while that waits for this very slot. */
 export function consultFactSource(origin: ConsultOrigin, now: number, deps: FactSourceDeps = realDeps): FactSource {
   const { store } = deps;
-  if (deps.slotExists(origin.slotId)) {
-    return {
-      kind: 'slot',
-      facts: () => store.getFacts(origin.slotId),
-      set: (key, fact) => { store.setFacts(origin.slotId, { [key]: fact }, fact.at); consultFactsChanged(); },
-      clear: (key) => { store.clearFact(origin.slotId, key); consultFactsChanged(); },
-    };
+  const slotId = deps.currentSlot ? deps.currentSlot(origin.slotId) : origin.slotId;
+  const make = (kind: 'slot' | 'pending', alive: () => boolean, facts: () => FactMap, write: (key: FactKey, fact: StoredFact | null) => void): FactSource => ({
+    kind, alive, facts,
+    set(key, fact) {
+      if (!alive()) return false;
+      write(key, fact);
+      if (facts()[key]?.value !== fact.value) return false;
+      consultFactsChanged();
+      return true;
+    },
+    clear(key) { if (!alive()) return; write(key, null); consultFactsChanged(); },
+  });
+  if (deps.slotExists(slotId)) {
+    return make('slot', () => deps.slotExists(slotId), () => store.getFacts(slotId),
+      (key, fact) => { if (fact) store.setFacts(slotId, { [key]: fact }, fact.at); else store.clearFact(slotId, key); });
   }
-  if ((!deps.releasedSlot || deps.releasedSlot() === origin.slotId) && store.pendingTree(now) === origin.treeId && Object.keys(store.pendingFacts(now)).length > 0) {
-    return {
-      kind: 'pending',
-      facts: () => store.pendingFacts(now),
-      set: (key, fact) => { store.editPending(key, fact); consultFactsChanged(); },
-      clear: (key) => { store.editPending(key, null); consultFactsChanged(); },
-    };
+  const mine = (at: number): ReturnType<FactSourceDeps['waiting']> => { const w = deps.waiting(at); return w && w.slotId === slotId && w.treeId === origin.treeId ? w : null; };
+  if (mine(now)) {
+    // `now` at creation is the clock of this screen; later reads use the real one
+    const clock = (): number => Math.max(now, deps === realDeps ? Date.now() : now);
+    return make('pending', () => !!mine(clock()), () => store.pendingFacts(clock()),
+      (key, fact) => { const w = mine(clock()); if (w) store.editPending(key, fact, w); });
   }
-  return { kind: 'none', facts: () => ({}), set: () => {}, clear: () => {} };
+  return { kind: 'none', alive: () => false, facts: () => ({}), set: () => false, clear: () => {} };
 }

@@ -156,10 +156,11 @@ export function createConsultFacts(adapter) {
             adapter.write(st);
         } },
         /** Set (fact) or remove (null) ONE key of the pending map, e.g. a calculator opened from a consult whose empty slot was released.
-         *  Never creates a pending and never renews its time (`at`); pending becomes null when its last key is removed. */
-        editPending(key, fact) {
+         *  Never renews its time (`at`); pending becomes null when its last key is removed. With `base` (the released slot this edit belongs to,
+         *  still waiting for Back) a number typed after that makes it again, with the original time; without it none is ever created. */
+        editPending(key, fact, base) {
             const st = rd();
-            const p = st.pending;
+            const p = st.pending ?? (base && fact ? { facts: {}, at: base.at, treeId: base.treeId } : null);
             if (!p)
                 return;
             const next = { ...p.facts };
