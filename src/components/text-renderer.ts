@@ -4,6 +4,7 @@
 import { showInfoModal } from './info-page.js';
 import { showDrugModal, buildWeightCalcPanel } from './drug-store.js';
 import type { WeightCalc } from '../data/drug-store.js';
+import { IU_DOSE_SOURCE, iuDoseCalcs } from '../data/iu-dose-keys.js';
 import { router } from '../services/router.js';
 import { finishEntries } from '../services/open-entry.js';
 import { markStepRuns } from './step-rail.js';
@@ -37,6 +38,13 @@ export const WEIGHT_DOSE_SOURCE = '(\\d+\\.?\\d*(?:\\s*[-\u2013]\\s*\\d+\\.?\\d*
 
 /** The tap-to-calculate weight-dose button (class dose-calc-link). `doseText` is the visible text, e.g. "0.1 U/kg/hr". */
 export function makeDoseCalcButton(doseText: string, dosePerKg: number, unit: string, timeSuffix?: string): HTMLButtonElement {
+  const u = unit === 'U' ? 'units' : unit;
+  const label = timeSuffix ? `${dosePerKg} ${u}/kg/${timeSuffix}` : `${dosePerKg} ${u}/kg`;
+  return makeCalcsButton(doseText, label, [{ dosePerKg, unit: u, label }]);
+}
+
+/** The same button for calculator rows chosen in advance (iu-dose-keys.ts), with their own labels and maximums. */
+export function makeCalcsButton(doseText: string, title: string, calcs: WeightCalc[]): HTMLButtonElement {
   const btn = document.createElement('button');
   btn.className = 'dose-calc-link';
   btn.textContent = doseText;
@@ -44,16 +52,17 @@ export function makeDoseCalcButton(doseText: string, dosePerKg: number, unit: st
   btn.addEventListener('click', (e) => {
     e.preventDefault();
     e.stopPropagation();
-    showInlineDoseCalc(btn, dosePerKg, unit === 'U' ? 'units' : unit, timeSuffix);
+    showInlineDoseCalc(title, calcs);
   });
   return btn;
 }
 
 /** Render body text with line breaks preserved. Supports [text](#/info/id), [text](#/drug/id),
  *  [text](#/calculator/id), [text](#/tree/id), [text](https://url) links, and [N] citation refs. */
-export function renderBodyText(container: HTMLElement, text: string, opts: { noDoseCalc?: boolean } = {}): void {
+export function renderBodyText(container: HTMLElement, text: string, opts: { noDoseCalc?: boolean; nodeId?: string } = {}): void {
   // noDoseCalc (src/data/dose-calc-optout.ts): leave "<n> mg/kg" as plain text instead of the weight-calculator button
   const prev = suppressDoseCalc;
+  const prevIu = iuContext;
   suppressDoseCalc = !!opts.noDoseCalc;
   try {
     const lines = text.split('\n');
@@ -62,6 +71,7 @@ export function renderBodyText(container: HTMLElement, text: string, opts: { noD
       const trimmed = line.trim();
       if (!trimmed) continue;
       const p = document.createElement('p');
+      iuContext = { nodeId: opts.nodeId, line: trimmed };
       renderLineWithLinksAndCitations(p, trimmed);
       container.appendChild(p);
       made.push(p);
@@ -70,10 +80,13 @@ export function renderBodyText(container: HTMLElement, text: string, opts: { noD
     drawPipeTables(container);
   } finally {
     suppressDoseCalc = prev;
+    iuContext = prevIu;
   }
 }
 
 let suppressDoseCalc = false;
+/** The card and whole line being rendered: an IU dose becomes a key only if iu-dose-keys.ts lists it for that card. */
+let iuContext: { nodeId?: string; line: string } = { line: '' };
 
 /** Parse a single line for markdown links [text](url), citation refs [N], and weight-dose patterns (e.g. 0.5 mg/kg/hr). */
 function renderLineWithLinksAndCitations(container: HTMLElement, line: string): void {
@@ -82,10 +95,11 @@ function renderLineWithLinksAndCitations(container: HTMLElement, line: string): 
   //   2) Markdown links:   [text](url)                              → groups 2,3
   //   3) Citation refs:    [N] or [N,N,N]                           → groups 4,5
   //   4) Weight-dose:      optional ** + number unit/kg/time + **   → groups 6,7,8,9,10
+  //   5) IU weight-dose:   number IU/kg                             → group 11 (a key only when listed for the card)
   // Bold span comes first so **[Drug](#/drug/x)** is captured as a single bold token,
   // then its inner content is recursively rendered (preserving inline links/citations).
   const combinedPattern = new RegExp(
-    '\\*\\*([\\s\\S]+?)\\*\\*|\\[([^\\]]+)\\]\\(([^)]+)\\)|(\\[(\\d+(?:\\s*,\\s*\\d+)*)\\])|(\\*\\*)?' + WEIGHT_DOSE_SOURCE + '(\\*\\*)?', 'g');
+    '\\*\\*([\\s\\S]+?)\\*\\*|\\[([^\\]]+)\\]\\(([^)]+)\\)|(\\[(\\d+(?:\\s*,\\s*\\d+)*)\\])|(\\*\\*)?' + WEIGHT_DOSE_SOURCE + '(\\*\\*)?|' + IU_DOSE_SOURCE, 'g');
   let lastIndex = 0;
   let match: RegExpExecArray | null;
   while ((match = combinedPattern.exec(line)) !== null) {
@@ -166,6 +180,9 @@ function renderLineWithLinksAndCitations(container: HTMLElement, line: string): 
       } else {
         container.appendChild(btn);
       }
+    } else if (match[11] !== undefined) {
+      const calcs = suppressDoseCalc ? null : iuDoseCalcs(iuContext.nodeId, match[11], iuContext.line);
+      container.appendChild(calcs ? makeCalcsButton(match[0], match[0], calcs) : document.createTextNode(match[0]));
     }
 
     lastIndex = match.index + match[0].length;
@@ -286,12 +303,7 @@ let activeDosePopupCleanup: (() => void) | null = null;
 /** Show a floating dose calculator popup near the tapped dose link.
  *  Pre-fills the dose/unit from the matched pattern — user only enters weight
  *  (via direct kg, Broselow tape, or age estimation). */
-function showInlineDoseCalc(
-  _anchor: HTMLElement,
-  dosePerKg: number,
-  unit: string,
-  timeSuffix?: string,
-): void {
+function showInlineDoseCalc(doseTitle: string, calcs: WeightCalc[]): void {
   // Dismiss any existing popup
   if (activeDosePopup) {
     activeDosePopupCleanup?.();
@@ -299,14 +311,8 @@ function showInlineDoseCalc(
     activeDosePopup = null;
   }
 
-  // Build WeightCalc from parsed pattern
-  const label = timeSuffix
-    ? `${dosePerKg} ${unit}/kg/${timeSuffix}`
-    : `${dosePerKg} ${unit}/kg`;
-  const wc: WeightCalc = { dosePerKg, unit, label };
-
   // Build the 3-tab calculator panel (reuse Pharmacy's buildWeightCalcPanel)
-  const calcPanel = buildWeightCalcPanel([wc]);
+  const calcPanel = buildWeightCalcPanel(calcs);
 
   // Wrap in a dismissible overlay
   const overlay = document.createElement('div');
@@ -327,7 +333,7 @@ function showInlineDoseCalc(
   titleKick.textContent = 'Dose:';
   const titleDose = document.createElement('span');
   titleDose.className = 'dose-popup-dose';
-  titleDose.textContent = label;
+  titleDose.textContent = doseTitle;
   title.append(titleKick, ' ', titleDose);
 
   const closeBtn = document.createElement('button');

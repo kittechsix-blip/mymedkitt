@@ -168,7 +168,7 @@ function renderAnsweredCard(card: HTMLElement, node: DecisionNode, opts: CardOpt
   if (node.body) {
     const body = document.createElement('div');
     body.className = 'decision-card__body';
-    renderBodyText(body, node.body, { noDoseCalc: isDoseCalcOptedOut(node.id) });
+    renderBodyText(body, node.body, { noDoseCalc: isDoseCalcOptedOut(node.id), nodeId: node.id });
     typesetBlock(body);
     expandedContent.appendChild(body);
   }
@@ -342,7 +342,7 @@ function renderActiveInput(card: HTMLElement, node: DecisionNode, opts: CardOpti
   if (node.body) {
     const body = document.createElement('div');
     body.className = 'decision-card__body';
-    renderBodyText(body, node.body, { noDoseCalc: isDoseCalcOptedOut(node.id) });
+    renderBodyText(body, node.body, { noDoseCalc: isDoseCalcOptedOut(node.id), nodeId: node.id });
     typesetBlock(body);
     card.appendChild(body);
   }
@@ -496,7 +496,7 @@ function renderActiveResult(card: HTMLElement, node: DecisionNode, opts: CardOpt
     recLabel.className = 'result-recommendation__label';
     recLabel.textContent = 'Recommendation';
     rec.appendChild(recLabel);
-    renderBodyText(rec, node.recommendation, { noDoseCalc: isDoseCalcOptedOut(node.id) });
+    renderBodyText(rec, node.recommendation, { noDoseCalc: isDoseCalcOptedOut(node.id), nodeId: node.id });
     typesetBlock(rec);
     if ((rec.textContent || '').length > 420) rec.dataset.recLong = '';
     card.appendChild(rec);
@@ -507,7 +507,7 @@ function renderActiveResult(card: HTMLElement, node: DecisionNode, opts: CardOpt
   if (node.body) {
     const body = document.createElement('div');
     body.className = 'decision-card__body';
-    renderBodyText(body, node.body, { noDoseCalc: isDoseCalcOptedOut(node.id) });
+    renderBodyText(body, node.body, { noDoseCalc: isDoseCalcOptedOut(node.id), nodeId: node.id });
     markResultBody(body);
     card.appendChild(body);
     typesetBlock(body); // after append: it reads .decision-card--result from the card
@@ -616,7 +616,7 @@ function renderMainPoint(container: HTMLElement, node: DecisionNode): void {
     summaryEl.className = 'card-summary';
     summaryEl.textContent = node.summary;
     markAnswerLine(summaryEl);
-    setAnswerLines(summaryEl, { noDoseCalc: isDoseCalcOptedOut(node.id) });
+    setAnswerLines(summaryEl, { noDoseCalc: isDoseCalcOptedOut(node.id), nodeId: node.id });
     typesetInline(summaryEl);
     container.appendChild(summaryEl);
     container.classList.add('decision-card--answer-first');
@@ -624,9 +624,9 @@ function renderMainPoint(container: HTMLElement, node: DecisionNode): void {
     // No summary — render body as normal (backward compatible)
     const body = document.createElement('div');
     body.className = 'decision-card__body';
-    renderBodyText(body, node.body, { noDoseCalc: isDoseCalcOptedOut(node.id) });
+    renderBodyText(body, node.body, { noDoseCalc: isDoseCalcOptedOut(node.id), nodeId: node.id });
     markAnswerLine(body);
-    setAnswerLines(body, { noDoseCalc: isDoseCalcOptedOut(node.id) });
+    setAnswerLines(body, { noDoseCalc: isDoseCalcOptedOut(node.id), nodeId: node.id });
     container.appendChild(body);
     typesetBlock(body); // after append: it reads .decision-card--result from the card
     container.classList.add('decision-card--answer-first');
@@ -645,7 +645,7 @@ function buildMoreDetails(node: DecisionNode): HTMLElement | null {
 
   const content = document.createElement('div');
   content.className = 'card-accordion__content';
-  renderBodyText(content, node.body, { noDoseCalc: isDoseCalcOptedOut(node.id) });
+  renderBodyText(content, node.body, { noDoseCalc: isDoseCalcOptedOut(node.id), nodeId: node.id });
   markChapters(content);
 
   // Pearls callout inside accordion

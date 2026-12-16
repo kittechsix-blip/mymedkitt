@@ -2,7 +2,8 @@
 // Runs once at render time. It only WRAPS existing text in spans: textContent is byte-identical before and after
 // (checked here; the original children are restored if it ever differs). Anything doubtful stays today's paragraph.
 // Weight-based doses (0.1 U/kg/hr) become the same tap-to-calculate button as in More Details, unless the node opted out.
-import { WEIGHT_DOSE_SOURCE, makeDoseCalcButton } from './text-renderer.js';
+import { WEIGHT_DOSE_SOURCE, makeDoseCalcButton, makeCalcsButton } from './text-renderer.js';
+import { IU_DOSE_SOURCE, iuDoseCalcs } from '../data/iu-dose-keys.js';
 const ABBR = new Set(['i.e', 'e.g', 'vs', 'approx', 'dr', 'no', 'nos', 'min', 'max', 'hr', 'hrs', 'sec', 'wk', 'wks', 'mo', 'yr', 'yrs',
     'etc', 'mr', 'mrs', 'ms', 'st', 'fig', 'figs', 'ref', 'refs', 'incl', 'inc', 'pt', 'pts', 'cf', 'ca', 'al', 'est', 'avg', 'dx', 'rx', 'tx', 'hx', 'sx',
     'mg', 'mcg', 'kg', 'ml', 'dl', 'mm', 'cm', 'am', 'pm', 'vol', 'conc', 'temp', 'resp', 'abd', 'prn', 'qd', 'bid', 'tid', 'qid']);
@@ -116,10 +117,15 @@ function textNodesOf(root) {
         out.push(w.currentNode);
     return out;
 }
-function plateTextNode(node, allowOther, noDoseCalc) {
+function plateTextNode(node, allowOther, opts, full) {
     const T = node.nodeValue ?? '';
     const { weight, other } = spansOf(T);
-    const spans = [...weight, ...(allowOther ? other : [])].sort((x, y) => x.a - y.a);
+    // IU doses: only the ones iu-dose-keys.ts lists for this card
+    const iu = opts.noDoseCalc ? [] : allMatches(new RegExp(IU_DOSE_SOURCE, 'g'), T).flatMap((m) => {
+        const calcs = iuDoseCalcs(opts.nodeId, m[1], full);
+        return calcs ? [{ a: m.index, b: m.index + m[0].length, weight: false, m: null, calcs }] : [];
+    });
+    const spans = [...weight, ...iu, ...(allowOther ? other : [])].sort((x, y) => x.a - y.a);
     if (!spans.length)
         return;
     const frag = document.createDocumentFragment();
@@ -129,7 +135,11 @@ function plateTextNode(node, allowOther, noDoseCalc) {
             frag.append(T.slice(at, s.a));
         const text = T.slice(s.a, s.b);
         let el;
-        if (s.weight && s.m && !s.threshold && !noDoseCalc) {
+        if (s.calcs) {
+            el = makeCalcsButton(text, text, s.calcs);
+            el.className += ' answer-plate answer-plate--calc';
+        }
+        else if (s.weight && s.m && !s.threshold && !opts.noDoseCalc) {
             const unit = s.m[2] === 'U' ? 'units' : s.m[2];
             el = makeDoseCalcButton(text, parseFloat(s.m[1]), unit, s.m[3]);
             // the calculator keeps the parsed weight dose; the visible text is the whole span
@@ -246,7 +256,7 @@ export function setAnswerLines(answerEl, opts) {
     const allowOther = other.length >= 1 && other.length <= MAX_PLATES;
     if (cuts.length && !applyCuts(unit, cuts))
         cuts = [];
-    textNodesOf(unit).filter((n) => !n.parentElement?.closest(LINK_SEL)).forEach((n) => plateTextNode(n, allowOther, opts.noDoseCalc));
+    textNodesOf(unit).filter((n) => !n.parentElement?.closest(LINK_SEL)).forEach((n) => plateTextNode(n, allowOther, opts, T));
     // existing weight-dose buttons (body rendered by renderBodyText) wear the plate too
     if (!opts.noDoseCalc)
         unit.querySelectorAll('.dose-calc-link:not(.answer-plate)').forEach(plateExistingButton);

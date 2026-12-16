@@ -463,6 +463,19 @@ export function showDrugModal(drugId, indicationHint) {
 // -------------------------------------------------------------------
 /** Regex matching weight-based dosing patterns like 0.6 mg/kg, 50 mg/kg/day, 1.75 mg/kg/hr, mcg/kg/min */
 const WEIGHT_DOSE_RE = /(\d+\.?\d*(?:\s*-\s*\d+\.?\d*)?)\s*(mg|mcg|units?)\/kg(?:\/(day|hr|min))?/g;
+/** IU doses that open this card's own calculator: the first mention of each dose it has a row for, tiers included
+ *  (the panel shows every tier with its label and maximum). A range, an escalation dose or a "do not exceed" line stays text. */
+function iuCalcMatches(text, weightCalc) {
+    const rows = (weightCalc ? [weightCalc].flat() : []).filter((w) => w.unit === 'IU').map((w) => w.dosePerKg);
+    const seen = new Set();
+    return [...text.matchAll(/(?<![\d.,\u2013-])(\d+(?:\.\d+)?) IU\/kg(?![\w/])/g)].filter((m) => {
+        const n = Number(m[1]);
+        if (!rows.includes(n) || seen.has(n) || /exceed\s*$/i.test(text.slice(0, m.index)))
+            return false;
+        seen.add(n);
+        return true;
+    });
+}
 /** Parse regimen text — weight-based patterns become tappable links that toggle the calc panel */
 function renderRegimenWithCalcLinks(container, text, calcPanel, weightCalc) {
     if (!calcPanel) {
@@ -472,14 +485,16 @@ function renderRegimenWithCalcLinks(container, text, calcPanel, weightCalc) {
     }
     let lastIndex = 0;
     // Extend only a leading, single IV dose that exactly matches this card's own calculator.
-    // A range, infusion rate, tiered regimen or prose mention cannot select a dose.
-    const leading = /^(\d+(?:\.\d+)?) (IU|mL|g)\/kg(?= IV\b)/.exec(text);
+    // A range, infusion rate or prose mention cannot select a dose.
+    const leading = /^(\d+(?:\.\d+)?) (mL|g)\/kg(?= IV\b)/.exec(text);
     const matchedLeading = leading && weightCalc && !Array.isArray(weightCalc) &&
         !weightCalc.dailyDivided && !weightCalc.localAnestheticPercents &&
         weightCalc.dosePerKg === Number(leading[1]) && weightCalc.unit === leading[2];
     const matches = [...text.matchAll(WEIGHT_DOSE_RE)];
     if (matchedLeading)
         matches.unshift(leading);
+    matches.push(...iuCalcMatches(text, weightCalc));
+    matches.sort((a, b) => a.index - b.index);
     for (const match of matches) {
         // Text before the match
         if (match.index > lastIndex) {

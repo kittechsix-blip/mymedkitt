@@ -109,7 +109,7 @@ test('dose calculator result row and + Add to Doses key', async () => {
 });
 
 
-test('single PCC IV key uses the indication-specific cap and declines tiered and range regimens', async () => {
+test('single PCC IV key uses the indication-specific cap ; tiered doses open the labelled tier panel; a range declines', async () => {
   const { page, ctx, errs } = await open('pcc-4factor');
   try {
     const cards = page.locator('.drug-window .info-page-drug-card');
@@ -120,7 +120,7 @@ test('single PCC IV key uses the indication-specific cap and declines tiered and
     await panel.locator('.dose-calc-input').first().fill('120');
     await panel.locator('.dose-calc-go-btn').first().click();
     assert.match(await panel.locator('.dose-calc-result-value').first().innerText(), /5,?000 IU/);
-    assert.equal(await cards.filter({ hasText: 'institutional weight-based protocol (INR-tiered)' }).locator('.dose-calc-link').count(), 0);
+    assert.equal(await cards.filter({ hasText: 'institutional weight-based protocol (INR-tiered)' }).locator('.dose-calc-link').count(), 3);
     assert.equal(await cards.filter({ hasText: 'viscoelastic-guided factor support' }).locator('.dose-calc-link').count(), 0);
     assert.deepEqual(errs, []);
   } finally {
