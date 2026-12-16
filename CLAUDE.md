@@ -1,7 +1,17 @@
 # myMedKitt — Project Instructions
 
 > Read this file at the start of every session working on this project.
-> The PRD (`myMedKitt-PRD.md`) is the **single source of truth** for all UI/UX decisions.
+> UI/UX decisions come from the **mymedkitt-ux skill** below. The PRD (`myMedKitt-PRD.md`) is history.
+
+## FIRST: read the mymedkitt-ux skill (MANDATORY for every agent)
+
+Before you build or change any consult, hub, card, drug entry, calculator, info page or screen feature, **open and read `~/Desktop/claude-brain/skills/mymedkitt-ux/SKILL.md`**, then the reference file it names for your job. Put this instruction in the prompt of every subagent you give such work.
+
+The import below saves you the first step, but it loads only in workspaces where external imports are approved. Headless runs and new worktrees usually skip it without a warning. If you do not see the heading "myMedKitt UI/UX: read before you build" in your context, open the file yourself. If you cannot reach it, say so and stop before any UI or consult work.
+
+@~/Desktop/claude-brain/skills/mymedkitt-ux/SKILL.md
+
+Where an older section of this file describes a different look or layout, the skill wins. Clinical, safety, data and deploy rules in this file still apply in full.
 
 @~/Desktop/claude-brain/agent-instructions/wingman.md
 
@@ -163,7 +173,8 @@ export const <HUB>_CITATIONS: Citation[] = [{ num, text }, ...];  // EBM primary
 
 | File | Purpose |
 |------|---------|
-| `myMedKitt-PRD.md` | **Source of truth** — full UX spec, color system, component architecture, deploy checklist |
+| `~/Desktop/claude-brain/skills/mymedkitt-ux/` | **UI/UX source of truth**: what to build, how to write text so the app draws it, how to prove it |
+| `myMedKitt-PRD.md` | Original UX spec, kept as history |
 | `src/` | TypeScript source code |
 | `docs/` | GitHub Pages deployment directory (compiled app) |
 | `src/views/style.css` | Design system CSS (custom properties, 3D buttons, layout) |
@@ -172,68 +183,15 @@ export const <HUB>_CITATIONS: Citation[] = [{ num, text }, ...];  // EBM primary
 
 ---
 
-## Design System — Pearl White + 3D Metallic
+## Design System
 
-### Color Tokens (CSS Custom Properties)
-
-#### Backgrounds & Surfaces
-| Token | Value | Usage |
-|-------|-------|-------|
-| `--color-bg` | `#FAFAF5` | Pearl white — ALL content backgrounds |
-| `--color-surface-card` | `#FFFFFF` | Decision cards (raised, with shadow) |
-| `--color-text-primary` | `#1A1A1A` | Crisp black — all body text on white |
-| `--color-text-secondary` | `#5A5A5A` | Secondary labels and captions |
-
-#### Accents
-| Token | Value | Usage |
-|-------|-------|-------|
-| `--color-umber` | `#B87333` | Copper/bronze — splash screen, premium accents |
-| `--color-decision-active` | `#3CB371` | Green — active decision, bottom tab highlight |
-| `--color-danger` | `#ff4757` | Red — urgent/critical alerts |
-| `--color-warning` | `#ffa502` | Orange — caution states |
-
-#### Specialty Colors (for dashboard buttons AND consult headers)
-| Specialty | Hex |
-|-----------|-----|
-| Anesthesia/Airway | `#3D4F5F` |
-| Cardiology | `#C62828` |
-| Critical Care | `#37474F` |
-| Emergency Medicine | `#1565C0` |
-| Gastroenterology | `#6D4C41` |
-| Heme/Onc | `#AD1457` |
-| Infectious Disease | `#2E7D32` |
-| Nephro/Rheum/Endo | `#4E342E` |
-| Neurology | `#00695C` |
-| OB/GYN | `#880E4F` |
-| Ophthalmology | `#00838F` |
-| Orthopedics | `#455A64` |
-| Pediatrics | `#1B5E20` |
-| Procedures | `#283593` |
-| Toxicology | `#9E9D24` |
-| Trauma/Surg | `#E65100` |
-| U/S-Rads | `#1A237E` |
-| Urology | `#F57F17` |
-
-### Typography
-| Element | Font | Size | Weight | Color |
-|---------|------|------|--------|-------|
-| Body text | System sans-serif | 16px | 400 | `--color-text-primary` |
-| Card question text | System sans-serif | 18px | 600 | `--color-text-primary` |
-| Button text | System sans-serif | 16px | 600 | White (on colored buttons) |
-| Dose highlights | SF Mono, Monaco, monospace | 14px | 400 | `--color-decision-active` |
-| Expanded info text | System sans-serif | 15px | 400 | `--color-text-primary` |
-
-### 3D Button Aesthetic (MANDATORY — Pure CSS, No Image Assets)
-- **Premium, skeuomorphic** — glossy metallic buttons, raised cards, tactile feel
-- **NOT flat/material design** — intentionally premium and physical-feeling
-- **Techniques:** Linear gradients (metallic sheen), box-shadow (depth), border-radius (pill shape), text-shadow (embossed), `:active` press-down effect
-- **States:** Charcoal grey (default/unchosen), Green (yes/affirmative), Black (no/negative), Muted grey flat (disabled)
-- **Specialty buttons:** Each uses its specialty color as the gradient base
-- Full CSS specs in PRD Section 7
+The look is the Framed brand (v4), as refined by the RSI batches. Rules: the mymedkitt-ux skill. Exact values: `src/views/style.css`. The earlier "Pearl White + 3D Metallic" spec was removed on 2026-12-16 because the app no longer looks like it.
 
 ---
 
 ## App Flow & Screen Architecture
+
+> Written for the first redesign. Use it for how screens connect. For how they look and are laid out, the mymedkitt-ux skill and the live app win.
 
 ### Splash Screen
 - Fade in (0.5s) → Hold (1.5s) → Fade out (0.5s) → Dashboard
@@ -348,7 +306,7 @@ export const <HUB>_CITATIONS: Citation[] = [{ num, text }, ...];  // EBM primary
 
 ### New Rules for myMedKitt
 - **Portrait-only orientation** (enforced via manifest + CSS)
-- **Pearl white content backgrounds** — never dark backgrounds in content areas
+- **Light content backgrounds** — never dark backgrounds in content areas
 - **3D button aesthetic via CSS only** — no image assets for buttons
 - **All overlays must have explicit dismiss** (X button) — no auto-close
 - **Search indexed for instant results**
@@ -838,14 +796,12 @@ A consult is RAPID iff it has a strip in `src/data/rapid/index.ts` (`RAPID_STRIP
 
 @~/Desktop/claude-brain/agent-instructions/brand.md
 
-Every surface of this app follows the company design system. The short version:
-**burnt umber `#BF5700` = where you are in the workflow** (nav, active stage, selected
+Every surface of this app follows the company design system, v4 "Framed". The short version:
+**burnt umber `#8A3324` = where you are in the workflow** (nav, active stage, selected
 tool, links, neutral actions); **forest green `#228B22` = clinically safe**;
-**brick red `#B22222` = clinically dangerous**. Wayfinding never borrows a signal color —
-places are told apart by label and icon. There is no fourth color.
-
-Canvas `#FFF8F2`. Geist. Glass cards, `.btn-3d` actions, three-band shell, entrance-only motion.
-Reference implementation: `~/Desktop/my-vertigo-app/apps/web/`.
+**brick red `#B22222` = clinically dangerous**. Wayfinding never borrows a signal color:
+places are told apart by label and icon. In this app the orange urgent buttons and amber
+Safety Consideration plates also stay.
 
 **Tier C** (vanilla TS/JS or static HTML): use `assets/brand.css` (plain CSS, no Tailwind) + the `.kt-*` class contract. Self-host Geist woff2; never `<link>` Google Fonts (CSP).
 

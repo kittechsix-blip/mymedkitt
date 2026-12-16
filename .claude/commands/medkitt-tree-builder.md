@@ -2,6 +2,10 @@
 
 You are building a new clinical consult decision tree for myMedKitt. Follow these instructions exactly.
 
+## Read First (MANDATORY)
+
+Read `~/Desktop/claude-brain/skills/mymedkitt-ux/SKILL.md` and its `references/write-for-the-renderers.md` before writing any node. The app draws tables, scales, order lists and lanes only from text written in the shapes listed there. After compiling, run `node ~/Desktop/claude-brain/skills/mymedkitt-ux/check.mjs . <tree-id>`.
+
 ## Project Location
 
 `~/Desktop/myMedKitt/` (repo: `kittechsix-blip/mymedkitt`)

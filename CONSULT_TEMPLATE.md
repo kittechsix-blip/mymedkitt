@@ -3,6 +3,8 @@
 > Use this template when building a new clinical consult (decision tree) for MedKitt.
 > Each consult follows the same pattern as the neurosyphilis workup.
 
+> **Read first:** `~/Desktop/claude-brain/skills/mymedkitt-ux/SKILL.md` and its `references/write-for-the-renderers.md`.
+
 ---
 
 ## Step 1: Clinical Content (Andy provides)
