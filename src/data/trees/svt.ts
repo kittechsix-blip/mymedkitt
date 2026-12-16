@@ -12,7 +12,7 @@ export const SVT_CRITICAL_ACTIONS: CriticalAction[] = [
   { text: 'Modified Valsalva (REVERT): 43% conversion vs 17% standard (NNT 3.8)', nodeId: 'svt-valsalva' },
   { text: 'Adenosine: 6mg rapid IV push → 12mg if no response; NOT for WPW with pre-excited AF', nodeId: 'svt-adenosine' },
   { text: 'WPW with AF: AVOID adenosine, diltiazem, beta-blockers → use procainamide or cardiovert', nodeId: 'svt-wpw-af' },
-  { text: 'Diltiazem 15-20mg IV over 2 min preferred for rate control (98% success)', nodeId: 'svt-diltiazem' },
+  { text: 'Diltiazem 15-20mg IV over 2 min preferred for rate control', nodeId: 'svt-diltiazem' },
 ];
 
 export const SVT_MODULE_LABELS: string[] = [
