@@ -243,7 +243,7 @@ export const CARDIOGENIC_SHOCK_NODES: DecisionNode[] = [
     type: 'info',
     module: 4,
     title: 'Vasopressors and Inotropes',
-    body: '**EMCrit Pressor Selection:**\n\n**First-Line: Norepinephrine**\n• Vasopressor + mild inotrope\n• Maintains coronary perfusion pressure\n• Start 5-10 mcg/min, titrate to MAP >65\n\n**Add Inotrope if CI remains low:**\n• **Dobutamine:** 2.5-20 mcg/kg/min (may drop BP — watch for hypotension)\n• **Milrinone:** 0.375-0.75 mcg/kg/min (potent vasodilator — only if adequate BP)\n• **Epinephrine:** If need both pressor + inotrope (0.01-0.1 mcg/kg/min)\n\n**Avoid pure vasoconstrictors** (phenylephrine, vasopressin) as monotherapy — increase afterload without helping contractility. [1][2][6]',
+    body: '**EMCrit Pressor Selection:**\n\n**First-Line: Norepinephrine**\n• Vasopressor + mild inotrope\n• Maintains coronary perfusion pressure\n• Start 5-10 mcg/min, titrate to MAP >65\n\n**Add Inotrope if CI remains low:**\n• **Dobutamine:** 2.5-20 mcg/kg/min (may drop BP — watch for hypotension)\n• **Milrinone:** 0.375-0.75 mcg/kg/min (potent vasodilator — only if adequate BP)\n• **Epinephrine:** Not an equal alternative to norepinephrine. In post-MI shock, OptimaCC (n=57) stopped early: refractory shock in 37% on epinephrine vs 7% on norepinephrine, with more tachycardia and lactic acidosis. If used, 0.01-0.5 mcg/kg/min (ACC 2025) at the lowest effective dose\n\n**Avoid pure vasoconstrictors** (phenylephrine, vasopressin) as monotherapy — increase afterload without helping contractility. [1][2][6]',
     citation: [1, 2, 6],
     treatment: {
       firstLine: {
