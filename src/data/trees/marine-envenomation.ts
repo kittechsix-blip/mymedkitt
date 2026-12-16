@@ -316,7 +316,7 @@ export const MARINE_ENVENOMATION_NODES: DecisionNode[] = [
 
 **Management:**
 1. **Hot water immersion** — most effective for pain
-2. **Imaging:** X-ray (barbs are radioopaque)
+2. **Imaging:** X-ray (barbs are radiopaque)
    - MRI/US for radiolucent cartilage fragments
 3. **Wound exploration:** Remove visible barb fragments
 4. Irrigate thoroughly
