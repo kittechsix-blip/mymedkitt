@@ -49,11 +49,12 @@ for (const [name, text, reason] of DECLINES) {
 // corpus: every node summary in every compiled tree. The passing set is exactly these 17 (the 12 that fire on a card + 5 result cards).
 const EXPECTED = [
   'bradycardic-arrest/brady-rosc', 'brain-herniation/hern-emergency', 'chd-peds/chd-resus', 'delayed-sequence-intubation/dsi-setup',
+  'drug-packer-stuffer/dps-heat', 'drug-packer-stuffer/dps-mixed', 'drug-packer-stuffer/dps-stimulant', 'drug-packer-stuffer/dps-workup', 'drug-packer-stuffer/drug-packer-stuffer-tox',
   'ecmo/ecmo-dispo-initiate', 'hop-killers/hop-icp-post', 'hypotension-workup/shock-septic', 'hypothermia/hypo-transport-details',
   'laryngeal-trauma/larynx-observation', 'medical-clearance-psych/mcp-full-workup', 'misfits-peds/misfits-resus', 'nat-screening/nat-comprehensive',
   'ocular-trauma/oct-discharge-instructions', 'parkinson-ed/pd-dispo-icu', 'rv-assessment/rv-rsi-technique', 'sepsis/sepsis-labs', 'suicidal-patient/sui-discharge',
 ];
-test('corpus: the passing set over all tree summaries is exactly the 17 known ids', async () => {
+test('corpus: the passing set over all tree summaries is exactly the 22 known ids', async () => {
   const dir = new URL('../docs/data/trees/', import.meta.url);
   const pass: string[] = []; let seen = 0;
   for (const f of readdirSync(dir).filter((x) => x.endsWith('.js')).sort()) {

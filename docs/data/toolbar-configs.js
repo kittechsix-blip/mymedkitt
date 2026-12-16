@@ -108,11 +108,11 @@ export const TOOLBAR_CONFIGS = {
         { id: 'dispo', label: 'Dispo', icon: '✓', action: 'jump', target: 'hcm-dispo' },
     ],
     'drug-packer-stuffer': [
-        { id: 'triage', label: 'Triage', icon: '⚡', action: 'jump', target: 'drug-packer-stuffer-start' },
-        { id: 'resus', label: 'Resus', icon: '💉', action: 'jump', target: 'drug-packer-stuffer-tox' },
-        { id: 'imaging', label: 'Imaging', icon: '🩻', action: 'jump', target: 'drug-packer-stuffer-imaging' },
-        { id: 'consent', label: 'Consent', icon: '📋', action: 'jump', target: 'drug-packer-stuffer-capacity' },
-        { id: 'dispo', label: 'Dispo', icon: '✓', action: 'jump', target: 'drug-packer-stuffer-setting' },
+        { id: 'dps-steps', label: 'Steps', icon: '📋', action: 'overlay', target: 'drug-packer-stuffer-steps', pinned: true },
+        { id: 'stop', label: 'Stop', icon: '🛑', action: 'overlay', target: 'drug-packer-stuffer-stop', pinned: true },
+        { id: 'dps-imaging', label: 'Imaging', icon: '🩻', action: 'overlay', target: 'drug-packer-stuffer-imaging', pinned: true },
+        { id: 'dps-checklist', label: 'Pre-transfer', icon: '✅', action: 'calculator', target: 'packet-clearance', pinned: true },
+        { id: 'dps-case', label: 'Teaching Case', icon: '🎓', action: 'overlay', target: 'drug-packer-stuffer-case' },
     ],
     'maoi-tyramine': [
         { id: 'crisis', label: 'Crisis', icon: '⚡', action: 'calculator', target: 'maoi-crisis' },

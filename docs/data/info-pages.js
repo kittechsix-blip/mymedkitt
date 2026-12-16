@@ -30802,6 +30802,31 @@ export const INFO_PAGES = {
             { heading: 'Do not clear a packer by elapsed time', body: 'Two packet-free stools can miss retained packets. Confirm clearance with radiology and ensure safe monitoring and handoff. [2, 6, 20]' },
         ],
     },
+    'drug-packer-stuffer-imaging': {
+        id: 'drug-packer-stuffer-imaging', title: 'Drug Packer/Stuffer • Imaging atlas', subtitle: 'Adult • Published cases',
+        citations: packetReferences,
+        sections: [
+            { body: 'These examples are from separate cases. A negative study cannot exclude stuffing. Tap to enlarge. [10, 11]' },
+            { image: { src: 'images/drug-packer-stuffer/fig5.jpg', alt: 'Radiograph and axial CT', caption: 'Compare the repeated oval shadows on radiograph A with the sharply outlined packets on axial CT images B and C. Shape and distribution suggest packing. The images alone cannot establish wrapper integrity. Fig. 5 · Shahnazi, Sanei Taheri & Pourghorban, Iran J Radiol 2011. © 2011 Tehran University of Medical Sciences and Iranian Society of Radiology. CC BY 4.0 · Unmodified.' }, heading: 'Radiograph and axial CT', body: 'Repeated oval shadows on radiograph and sharply outlined packets on CT suggest packing. The images alone cannot establish wrapper integrity. [11]' },
+            { image: { src: 'images/drug-packer-stuffer/fig2.jpg', alt: 'Abdominal radiograph · Packet burden', caption: 'Multiple similar rounded opacities extend through the abdomen. This conspicuous example illustrates a positive film. A normal film cannot exclude retained packets. Fig. 2 · Shahnazi, Sanei Taheri & Pourghorban, Iran J Radiol 2011. © 2011 Tehran University of Medical Sciences and Iranian Society of Radiology. CC BY 4.0 · Unmodified.' }, heading: 'Abdominal radiograph', body: 'Multiple similar rounded opacities extend through the abdomen. A normal film cannot exclude retained packets. [11]' },
+            { image: { src: 'images/drug-packer-stuffer/fig7.jpg', alt: 'CT · Suspected packet opening', caption: 'The authors describe irregular dense material mixed with bowel contents from opened opium packets. This appearance is nonspecific. Treat a clinical leak even without visible disruption. Fig. 7 · Shahnazi, Sanei Taheri & Pourghorban, Iran J Radiol 2011. © 2011 Tehran University of Medical Sciences and Iranian Society of Radiology. CC BY 4.0 · Unmodified.' }, heading: 'CT: suspected packet opening', body: 'Irregular dense material mixed with bowel contents from opened opium packets. This appearance is nonspecific. Treat a clinical leak even without visible disruption. [11]' },
+            { heading: 'Image Credits', body: '\u2022 **Fig. 5, Fig. 2 and Fig. 7:** Shahnazi M, Sanei Taheri M, Pourghorban R. Body Packing and Its Radiologic Manifestations. Iran J Radiol 2011. \u00A9 2011 Tehran University of Medical Sciences and Iranian Society of Radiology. CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Unmodified. Original figures: https://pmc.ncbi.nlm.nih.gov/articles/PMC3522363/' },
+        ],
+    },
+    'drug-packer-stuffer-case': {
+        id: 'drug-packer-stuffer-case', title: 'Drug Packer/Stuffer • Teaching case', subtitle: 'Airport case • Choose the next step',
+        citations: packetReferences,
+        sections: [
+            { heading: 'The case', body: '**39.1 \u00B0C** \u00B7 **196/112** \u00B7 **HR 148**\n\nA 29-year-old in customs custody has approximately 70 uniform packets on CT throughout the small and large bowel. After 30 minutes of agitation and sweating, he has a 40-second generalized seizure that stops after lorazepam 4 mg IV. Pupils 7 mm, RR 24, SpO\u2082 97% on room air. Abdomen soft with normal bowel sounds.\n\nSinus tachycardia, QRS 96 ms, glucose 112 mg/dL. Urine cocaine metabolites detected. More benzodiazepines, active cooling and IV fluids are underway. What comes next? [1, 2, 3, 4, 13, 15]' },
+            { heading: 'A \u00B7 NG whole-bowel irrigation', body: 'Too slow for a toxic packer. Seizure and agitation also create aspiration risk. [13, 15]' },
+            { heading: 'B \u00B7 Charcoal every four hours', body: 'Repeated charcoal cannot stop a continuing leak and could be aspirated. [13, 15]' },
+            { heading: 'C \u00B7 Observation and serial films', body: 'A benign abdominal exam cannot exclude catastrophic systemic poisoning. [1, 2, 3, 4]' },
+            { heading: 'D \u00B7 Emergent surgical removal', body: '**Correct.** [1, 2, 3, 4]' },
+            { heading: 'E \u00B7 Oral mineral oil', body: 'Oil can weaken latex wrapping and increase leakage. [13, 15]' },
+            { heading: 'Why D', body: 'Activate emergency surgery now. CT establishes packet burden. Seizure, hyperthermia and adrenergic toxicity justify presuming a leak. The urine result alone cannot confirm rupture. Continue benzodiazepines and cooling through transfer to the OR. [1, 2, 3, 4]' },
+            { heading: 'OR handoff', body: '\u201CKnown packer with approximately 70 bowel packets, new sympathomimetic toxicity and seizure. Suspect active cocaine leak. Benzodiazepines and cooling underway. Request emergency exploration and removal now.\u201D Include current airway status, response, core temperature, ECG, labs, last oral intake, CT images and capacity assessment. [1, 2, 4]' },
+        ],
+    },
     'drug-packer-stuffer-steps': {
         id: 'drug-packer-stuffer-steps', title: 'Drug Packer/Stuffer • Steps', subtitle: 'Adult • ED priorities',
         citations: packetReferences,

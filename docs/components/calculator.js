@@ -1,5 +1,5 @@
 import { hcmGradient } from '../data/hcm-gradient.js';
-import { packetClearance } from '../data/packet-clearance.js';
+import { packetClearance as PACKET_CLEARANCE_CALCULATOR } from '../data/packet-clearance.js';
 import { MAOI_TOOLS } from '../data/maoi-tyramine-calculators.js';
 import { HPI_MATERIAL, HPI_TETANUS, HPI_TRANSFER } from '../data/high-pressure-injection-calculators.js';
 import { FACIAL_SWELLING_HUB_CALCULATORS } from '../data/facial-swelling-hub-calculators.js';
@@ -45464,7 +45464,7 @@ const CALCULATORS = {
     'mening-abx': MENING_ABX_CALCULATOR,
     'lp-interp': LP_INTERP_CALCULATOR,
     'hcm-gradient': hcmGradient,
-    'packet-clearance': packetClearance,
+    'packet-clearance': PACKET_CLEARANCE_CALCULATOR,
     'maoi-crisis': MAOI_TOOLS.crisis,
     'maoi-bp': MAOI_TOOLS.bp,
     'maoi-clues': MAOI_TOOLS.clues,

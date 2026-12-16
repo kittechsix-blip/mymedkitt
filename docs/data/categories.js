@@ -591,7 +591,7 @@ export const DEFAULT_CATEGORIES = [
                 subtitle: 'Drug mule · Body packing and stuffing · Packet rupture',
                 categoryId: 'emergency-medicine',
                 version: '1.0',
-                nodeCount: 40,
+                nodeCount: 27,
                 entryNodeId: 'drug-packer-stuffer-start',
             },
             {
