@@ -1,7 +1,7 @@
 // "Calculators arrive filled": the boxes, captions and plate for a calculator opened from a consult.
 // The rules are pure and live in services/calc-carry.ts; this file only draws them and wires Clear and typing.
 import { carryPlan, carryCaptionText, carryPlateHead, consultFactSource, typedFact } from '../services/calc-carry.js';
-import { watchEntry } from '../services/open-entry.js';
+import { watchEntry, isUnsaved } from '../services/open-entry.js';
 const el = (tag, cls, text) => {
     const e = document.createElement(tag);
     if (cls)
@@ -29,7 +29,16 @@ export function createCalcCarry(args) {
     const entries = new Map();
     let plate = null;
     const carried = () => [...entries.values()].filter((e) => e.cap);
-    const drop = (e) => { e.cap?.remove(); e.cap = null; };
+    const drop = (e) => { e.cap?.remove(); e.cap = null; e.linked = false; };
+    /** Put a consult number in the box, with its caption. */
+    const show = (e, f) => {
+        plan.fills[e.field.name] = f;
+        e.input.value = String(f.value);
+        values[e.field.name] = f.value;
+        e.linked = true;
+        e.cap = consultCaption(f.fact, Date.now(), `Clear ${e.field.label} from this consult`, () => { empty(e); renderPlate(); onChange(); });
+        e.row.after(e.cap);
+    };
     const empty = (e) => {
         const m = plan.mapped[e.field.name];
         e.input.value = '';
@@ -81,7 +90,7 @@ export function createCalcCarry(args) {
             const m = plan.mapped[field.name];
             if (!m)
                 return;
-            const entry = { field, input, row: fieldEl.querySelector('.calculator-number-row') || input, cap: null };
+            const entry = { field, input, row: fieldEl.querySelector('.calculator-number-row') || input, cap: null, linked: false };
             entries.set(field.name, entry);
             input.addEventListener('input', () => {
                 // typed over: no longer "from this consult"
@@ -90,15 +99,14 @@ export function createCalcCarry(args) {
                     drop(entry);
                     renderPlate();
                 }
+                entry.linked = false; // until it is saved
             });
             // The consult's number changes only when the entry is finished (services/open-entry.ts), never per keystroke: "8" on the way to "80" is not a weight.
             watchEntry(input, () => {
                 if (input.value.trim() === '') {
+                    drop(entry);
+                    renderPlate();
                     source.clear(m.key);
-                    if (entry.cap) {
-                        drop(entry);
-                        renderPlate();
-                    }
                     return;
                 }
                 const fact = typedFact(m, input.value, Date.now());
@@ -106,29 +114,46 @@ export function createCalcCarry(args) {
                     return; // invalid or out of range: the stored fact stays as it was
                 if (source.facts()[m.key]?.value !== fact.value)
                     source.set(m.key, fact); // the same number typed again does not renew its time
+                entry.linked = source.kind !== 'none';
             });
         },
         refresh() {
-            let gone = false;
-            for (const e of carried()) {
-                const held = source.facts()[plan.mapped[e.field.name].key];
-                if (held?.value !== plan.fills[e.field.name].value) {
-                    drop(e);
-                    gone = true;
-                }
+            const nowMs = Date.now();
+            const facts = source.facts();
+            const fresh = carryPlan(calcId, fields, facts, nowMs).fills;
+            let changed = false;
+            for (const e of entries.values()) {
+                const name = e.field.name;
+                // being edited, unreadable, or a number the consult never took: the box is the clinician's
+                if (isUnsaved(e.input) || e.input.validity.badInput || (e.input.value !== '' && !e.linked))
+                    continue;
+                const held = facts[plan.mapped[name].key];
+                const next = fresh[name];
+                if (held && (next ? parseFloat(e.input.value) === next.value : e.input.value === ''))
+                    continue;
+                if (!held && !e.linked)
+                    continue;
+                drop(e);
+                if (next)
+                    show(e, next);
+                else {
+                    e.input.value = '';
+                    values[name] = 0;
+                } // removed from the consult, or not one that may fill this box
+                changed = true;
             }
-            if (gone)
-                renderPlate();
+            if (!changed)
+                return;
+            renderPlate();
+            if (plan.allCarried || display.dataset.touched)
+                onChange(); // an answer on screen never stays behind its number
         },
         fill() {
             for (const [name, f] of Object.entries(plan.fills)) {
                 const e = entries.get(name);
                 if (!e || e.cap)
                     continue;
-                e.input.value = String(f.value);
-                values[name] = f.value;
-                e.cap = consultCaption(f.fact, now, `Clear ${e.field.label} from this consult`, () => { empty(e); renderPlate(); onChange(); });
-                e.row.after(e.cap);
+                show(e, f);
             }
             renderPlate();
         },

@@ -3,7 +3,7 @@ import { obPanel } from './ob-patient.js';
 // Renders stacked decision cards on pearl white background.
 // Uses ConsultFlowController for state management.
 import { consultOpened, consultLeft, routeChanged } from '../services/fact-adoption.js';
-import { setConsultOnScreen, setConsultJustLeft, watchConsultFacts } from '../services/consult-origin.js';
+import { setConsultOnScreen, setConsultJustLeft, watchConsultFacts, unwatchConsultFacts } from '../services/consult-origin.js';
 import { finishEntries } from '../services/open-entry.js';
 import { ConsultFlowController } from '../services/consult-flow-controller.js';
 import { getTreeConfig } from '../services/tree-service.js';
@@ -189,7 +189,7 @@ export function leaveConsultScreen() {
     // First, while the numbers are still where the box read them: an edited box on the screen being left (this consult's, or a calculator's
     // opened from one) is saved now. Back can come with the keyboard still up, and then no change event is promised.
     finishEntries();
-    watchConsultFacts(null);
+    unwatchConsultFacts();
     setBackPending(false);
     pendingFocus = null;
     resetUndoToast?.dismiss();
@@ -468,6 +468,7 @@ async function openConsultFlow(container, treeId, options) {
     const heldId = controller.getEngine().getSlotId() ?? slotId;
     setConsultSlot(heldId); // the id the engine actually holds (a dropped slot was replaced)
     setConsultOnScreen({ slotId: heldId, treeId });
+    watchConsultFacts(() => refreshOpenBar(container)); // a number changed in a dose panel: the strip and the marks follow at once
     const factsReady = consultOpened(heldId, treeId); // typed facts from a Home search are adopted into a new empty slot (services/fact-adoption.ts)
     // The way back to the consult whose link opened this one. Home, lists and search never set it (forgetLeftConsult).
     if (hop)

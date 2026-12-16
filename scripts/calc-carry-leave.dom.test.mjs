@@ -168,18 +168,109 @@ for (const engine of ['chromium', 'webkit']) {
     let panel = await openWindow();
     assert.equal(await panel.locator('input.dose-calc-input').first().inputValue(), '80');
     assert.equal(await page.locator('.weight-carry-chip').count(), 0, 'no "Use 62 kg"');
-    // changed in the window: the calculator no longer says 80 is from this consult
+    // changed in the window: the calculator underneath, and its answer, follow
     await retype(page, panel.locator('input.dose-calc-input').first(), '95');
-    await page.locator('.drug-window .modal-close, .drug-window [aria-label^="Close"]').first().click();
+    await page.locator('.drug-window [aria-label="Close"]').first().click();
     await page.waitForSelector('.drug-window', { state: 'detached' });
     assert.equal((await factsOf(page, 'cseed00t07')).weight.value, 95);
-    assert.equal(await box(page).inputValue(), '80');
-    assert.equal(await page.locator('.carry-caption--consult').count(), 0); assert.equal(await page.locator('.calc-carry-plate').count(), 0);
+    assert.equal(await box(page).inputValue(), '95');
+    assert.equal(await page.locator('.calculator-field .carry-caption--consult').count(), 1);
+    assert.match(await page.locator('.calc-carry-plate__v').innerText(), /95 kg/);
+    assert.match(await page.locator('#calc-score-display').innerText(), /95 kg/); assert.doesNotMatch(await page.locator('#calc-score-display').innerText(), /80 kg/);
     // typed in the calculator and the link tapped straight away: the window has the new number
     await retype(page, box(page), '90');
     panel = await openWindow();
     assert.equal(await panel.locator('input.dose-calc-input').first().inputValue(), '90');
     assert.equal(await pc(page), 62, 'the remembered weight of another patient is neither offered nor changed');
+    assert.deepEqual(errs, []);
+    await ctx.close();
+  });
+
+  const epi = async (page) => { // a drug window over the consult, its first two dose panels open
+    await page.locator('button:has-text("Search")').first().tap();
+    await page.locator('.consult-search__input').fill('epinephrine');
+    await page.waitForTimeout(900);
+    await page.locator('.dashboard-hero-search__result', { hasText: 'Epinephrine' }).first().tap();
+    await page.waitForSelector('.drug-window .modal-body');
+    const cards = page.locator('.drug-window .info-page-drug-card').filter({ has: page.locator('.dose-calc-panel') });
+    const panels = [];
+    for (const n of [0, 1]) { await cards.nth(n).locator('.dose-calc-link').first().click(); panels.push(cards.nth(n).locator('.dose-calc-panel')); await panels[n].locator('input.dose-calc-input').first().waitFor(); }
+    return panels.map((p) => ({ p, box: p.locator('input.dose-calc-input').first(), go: p.locator('.dose-calc-go-btn').first(), out: p.locator('.dose-calc-results'), cap: p.locator('.carry-caption--consult') }));
+  };
+
+  test(`${engine}: two dose panels never hold two weights: a correction in one reaches the other, old doses go, an untouched Calculate writes nothing`, async () => {
+    const { ctx, page, errs } = await home(engine, { slots: [slot('cseed00t07', 0, { weight: fact(80, 'kg') }, Date.now())] });
+    await resume(page);
+    const [a, b] = await epi(page);
+    await b.go.click(); assert.match(await b.out.innerText(), /80 kg/);
+    await retype(page, a.box, '20'); await a.go.click();
+    assert.match(await a.out.innerText(), /weight: 20 kg/);
+    assert.equal(await b.box.inputValue(), '20'); assert.equal(await b.cap.count(), 1);
+    assert.equal(await b.out.evaluate((e) => getComputedStyle(e).display), 'none', 'the dose for 80 kg is gone');
+    const w = (await factsOf(page, 'cseed00t07')).weight; assert.equal(w.value, 20);
+    await b.go.click(); assert.match(await b.out.innerText(), /weight: 20 kg/);
+    assert.deepEqual((await factsOf(page, 'cseed00t07')).weight, w, 'calculating did not write');
+    // Clear in one empties both, and Calculate there brings nothing back
+    await b.cap.locator('button').click();
+    assert.deepEqual([await a.box.inputValue(), await b.box.inputValue()], ['', '']);
+    for (const x of [a, b]) { assert.equal(await x.out.evaluate((e) => getComputedStyle(e).display), 'none'); await x.go.click(); }
+    assert.equal((await factsOf(page, 'cseed00t07')).weight, undefined);
+    assert.equal(await pc(page), 62); assert.deepEqual(errs, []);
+    await ctx.close();
+  });
+
+  for (const how of ['the back gesture', 'Escape', 'its own key']) {
+    test(`${engine}: a weight typed in a drug window is kept when ${how} closes it; the strip follows at once; remove and Undo keep the new one`, async () => {
+      const { ctx, page, errs } = await home(engine, { slots: [slot('cseed00t07', 0, { weight: fact(80, 'kg') }, Date.now())] });
+      await resume(page);
+      const [a] = await epi(page);
+      await page.waitForTimeout(300);
+      await retype(page, a.box, '20');
+      if (how === 'the back gesture') await page.evaluate(() => history.back());
+      else if (how === 'Escape') await page.keyboard.press('Escape');
+      else await page.locator('.drug-window [aria-label="Close"]').first().click();
+      if (how === 'Escape' && await page.locator('.drug-window').count()) await page.evaluate(() => history.back()); // the window has no Escape of its own
+      await page.waitForSelector('.drug-window', { state: 'detached' });
+      assert.equal((await factsOf(page, 'cseed00t07')).weight.value, 20);
+      assert.deepEqual(await strip(page), ['20 kg']);
+      await page.waitForTimeout(400);
+      await page.locator('.patient-strip__fact').first().click();
+      assert.equal((await factsOf(page, 'cseed00t07')).weight, undefined);
+      await page.locator('.patient-strip__undo').click();
+      assert.equal((await factsOf(page, 'cseed00t07')).weight.value, 20);
+      assert.deepEqual(await strip(page), ['20 kg']);
+      assert.deepEqual(errs, []);
+      await ctx.close();
+    });
+  }
+
+  test(`${engine}: Back to a calculator that came from the consult finds the consult again, not another patient's weight`, async () => {
+    const t = Date.now();
+    const { ctx, page, errs } = await home(engine, { slots: [slot('cpatient01', 0, { weight: fact(80, 'kg') }, t), slot('cpatient02', 1, { weight: fact(55, 'kg') }, t - 60000)] });
+    await resume(page, 0); await toCalc(page, 'nac-dosing');
+    const [me, other] = (await box(page).inputValue()) === '80' ? ['cpatient01', 'cpatient02'] : ['cpatient02', 'cpatient01'];
+    const theirs = (await factsOf(page, other)).weight.value;
+    await retype(page, box(page), '90');
+    const goBack = async (n) => { await page.evaluate((n) => history.go(n), n); await page.waitForFunction(() => location.hash === '#/calculator/nac-dosing'); await page.waitForTimeout(500); };
+    await toCalc(page, 'shock-index');
+    await goBack(-1);
+    assert.equal(await box(page).inputValue(), '90'); assert.equal(await page.locator('.carry-caption--consult').count(), 1);
+    assert.equal(await page.getByText('From earlier entry').count(), 0);
+    await retype(page, box(page), '91'); // typed here: the consult's, not the remembered weight
+    // and straight back from the OTHER patient's consult
+    await page.evaluate(() => { location.hash = '#/'; }); await page.waitForSelector('.open-consult-row'); await page.waitForTimeout(300);
+    assert.equal((await factsOf(page, me)).weight.value, 91); assert.equal(await pc(page), 62);
+    const rows = page.locator('.open-consult-row');
+    for (const n of [0, 1]) { await rows.nth(n).click(); await page.waitForSelector('.consult-flow-header'); await page.waitForTimeout(400); if ((await strip(page))[0] === theirs + ' kg') break; await page.evaluate(() => { location.hash = '#/'; }); await page.waitForSelector('.open-consult-row'); await page.waitForTimeout(300); }
+    assert.deepEqual(await strip(page), [theirs + ' kg']);
+    for (let i = 0; i < 12 && !(await page.evaluate(() => location.hash === '#/calculator/nac-dosing')); i++) { await page.evaluate(() => history.back()); await page.waitForTimeout(500); }
+    assert.equal(await page.evaluate(() => location.hash), '#/calculator/nac-dosing');
+    assert.equal(await box(page).inputValue(), '91', 'this entry is the first patient\'s');
+    assert.equal((await factsOf(page, other)).weight.value, theirs);
+    // Med-Calc, with no consult behind it, is still today's screen
+    await page.evaluate(() => { location.hash = '#/'; }); await page.waitForSelector('.open-consult-row');
+    await toCalc(page, 'nac-dosing');
+    assert.equal(await box(page).inputValue(), '62');
     assert.deepEqual(errs, []);
     await ctx.close();
   });

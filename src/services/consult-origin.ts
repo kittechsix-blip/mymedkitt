@@ -14,10 +14,11 @@ export const consultOnScreen = (): ConsultOrigin | null => copy(onScreen);
 export const consultJustLeft = (): ConsultOrigin | null => copy(justLeft);
 export const setConsultOnScreen = (o: ConsultOrigin | null): void => { onScreen = copy(o); };
 
-// The calculator on screen that shows this consult's numbers: told when a drug window over it changes one, so it never says
-// "From this consult" under a number the consult no longer holds. Set by renderCalculator, dropped when the screen is left.
-let factsWatcher: (() => void) | null = null;
-export const watchConsultFacts = (fn: (() => void) | null): void => { factsWatcher = fn; };
-export const consultFactsChanged = (): void => { factsWatcher?.(); };
+// Everything on screen that shows this consult's numbers (the bar, a calculator's boxes, every dose panel) is told when one changes, so
+// no two of them can ever show, or dose from, different numbers for one patient. All are dropped when the screen is left.
+const factsWatchers = new Set<() => void>();
+export const watchConsultFacts = (fn: () => void): void => { factsWatchers.add(fn); };
+export const unwatchConsultFacts = (): void => { factsWatchers.clear(); };
+export const consultFactsChanged = (): void => { for (const fn of [...factsWatchers]) fn(); };
 
 export const setConsultJustLeft = (o: ConsultOrigin | null): void => { justLeft = copy(o); };

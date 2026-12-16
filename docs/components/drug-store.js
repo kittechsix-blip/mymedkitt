@@ -19,8 +19,8 @@ import { matchIndicationKeys, wideFlags } from './indication-keys.js';
 import { buildUsedIn, placeUsedIn } from './drug-used-in.js';
 import { trackDrugView } from '../services/kittmd-analytics.js';
 import { getFreshPatientContext, getContextFieldTime, setPatientContext, formatEnteredTime } from '../services/patient-context.js';
-import { consultOnScreen, consultFactsChanged } from '../services/consult-origin.js';
-import { watchEntry } from '../services/open-entry.js';
+import { consultOnScreen, watchConsultFacts } from '../services/consult-origin.js';
+import { watchEntry, finishEntries, isUnsaved } from '../services/open-entry.js';
 import { consultFactSource, inRange } from '../services/calc-carry.js';
 import { usableForMark } from '../services/consult-facts.js';
 import { consultCaption } from './calc-carry-ui.js';
@@ -164,6 +164,7 @@ export function renderDrugList(container) {
 let overlayEl = null;
 function destroyOverlay() {
     if (overlayEl) {
+        finishEntries(); // a weight typed in the window is saved however it closes (the back gesture fires no change)
         const navHandler = overlayEl._navHandler;
         if (navHandler) {
             window.removeEventListener('hashchange', navHandler);
@@ -546,6 +547,7 @@ function setDoseValue(el, prefix, num, suffix) {
 /** Build the dose result display for all WeightCalc entries */
 function renderDoseResults(resultsEl, calcs, weightKg, weightSource, drugCtx) {
     resultsEl.innerHTML = '';
+    delete resultsEl.dataset.known;
     resultsEl.style.display = 'block';
     const header = document.createElement('div');
     header.className = 'dose-calc-weight-summary';
@@ -757,7 +759,6 @@ export function buildWeightCalcPanel(calcs, drugCtx) {
             return; // unreadable text is not an emptied box
         if (source && knownInput.value.trim() === '') {
             source.clear('weight');
-            consultFactsChanged();
             return;
         } // emptied inside a consult: the consult has no weight
         if (!(Number.isFinite(w) && w >= WEIGHT_MIN_KG && w <= WEIGHT_MAX_KG))
@@ -770,23 +771,42 @@ export function buildWeightCalcPanel(calcs, drugCtx) {
         const cur = source.facts().weight;
         if (inRange('weight', 'kg', w) && (!cur || cur.value !== w)) {
             source.set('weight', { value: w, unit: 'kg', at: Date.now(), source: 'field' });
-            consultFactsChanged();
         }
     };
     // The consult's weight opens in the box, WITHOUT calculating.
     let consultCap = null;
-    const stored = source?.facts().weight;
-    if (source && stored && typeof stored.value === 'number' && stored.unit === 'kg' && usableForMark(stored, Date.now())
-        && stored.value >= WEIGHT_MIN_KG && stored.value <= WEIGHT_MAX_KG) {
-        knownInput.value = String(stored.value);
-        consultCap = consultCaption(stored, Date.now(), 'Clear weight from this consult', () => {
+    const showConsultWeight = () => {
+        const stored = source?.facts().weight;
+        consultCap?.remove();
+        consultCap = null;
+        if (!source || !stored || typeof stored.value !== 'number' || stored.unit !== 'kg' || !usableForMark(stored, Date.now())
+            || stored.value < WEIGHT_MIN_KG || stored.value > WEIGHT_MAX_KG) {
             knownInput.value = '';
-            consultCap?.remove();
-            consultCap = null;
-            source.clear('weight');
-            consultFactsChanged();
+            return;
+        }
+        knownInput.value = String(stored.value);
+        consultCap = consultCaption(stored, Date.now(), 'Clear weight from this consult', () => source.clear('weight')); // the watcher empties the box
+        knownRow.after(consultCap);
+    };
+    if (source) {
+        showConsultWeight();
+        // One patient, one weight: a window has a panel for every dose. When the weight changes in any of them (or on the strip), this box
+        // follows and a dose worked out from the old weight goes away.
+        watchConsultFacts(() => {
+            if (isUnsaved(knownInput))
+                return;
+            const held = source.facts().weight;
+            if (held && parseFloat(knownInput.value) === held.value)
+                return;
+            if (!held && knownInput.value === '')
+                return;
+            showConsultWeight();
+            if (resultsEl.dataset.known) {
+                resultsEl.innerHTML = '';
+                resultsEl.style.display = 'none';
+                delete resultsEl.dataset.known;
+            }
         });
-        knownPanel.appendChild(consultCap);
     }
     knownInput.addEventListener('input', () => {
         carriedValue = false;
@@ -807,9 +827,13 @@ export function buildWeightCalcPanel(calcs, drugCtx) {
         const w = parseFloat(knownInput.value);
         if (!w || w <= 0)
             return;
-        if (!carriedValue)
+        // inside a consult only an edited box is saved (the tap that got here did it): this never writes back a number nobody typed
+        if (source)
+            finishEntries();
+        else if (!carriedValue)
             shareWeight();
         renderDoseResults(resultsEl, calcs, w, '', drugCtx);
+        resultsEl.dataset.known = '1'; // from this box, not from a tape colour or an age
     });
     knownInput.addEventListener('keydown', (e) => {
         if (e.key === 'Enter')

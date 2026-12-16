@@ -5,9 +5,9 @@
 import { CALC_FACT_MAP } from './calc-in-row.js';
 import { RANGES, type FactKey } from './typed-facts.js';
 import { typedAgo, usableForMark, type FactMap, type StoredFact } from './consult-facts.js';
-import { factStore } from './fact-adoption.js';
+import { factStore, lastReleasedSlot } from './fact-adoption.js';
 import { getSlot } from './open-consults.js';
-import type { ConsultOrigin } from './consult-origin.js';
+import { consultFactsChanged, type ConsultOrigin } from './consult-origin.js';
 
 export interface CarryField { name: string; label: string; type: string; unit?: string; description?: string; valueIsPoints?: boolean; }
 export interface MappedField { key: FactKey; unit: string; }
@@ -98,9 +98,11 @@ export interface FactSource {
 }
 export interface FactSourceDeps {
   slotExists(slotId: string): boolean;
+  /** The slot whose facts are pending. Two patients can have the same consult: the consult id alone is not enough. */
+  releasedSlot?(): string | null;
   store: Pick<typeof factStore, 'getFacts' | 'setFacts' | 'clearFact' | 'pendingFacts' | 'pendingTree' | 'editPending'>;
 }
-const realDeps: FactSourceDeps = { slotExists: (id) => !!getSlot(id, Date.now()), store: factStore };
+const realDeps: FactSourceDeps = { slotExists: (id) => !!getSlot(id, Date.now()), releasedSlot: lastReleasedSlot, store: factStore };
 
 /** The consult's facts: its open slot when it still exists, else the store's pending map when that is for the same consult. */
 export function consultFactSource(origin: ConsultOrigin, now: number, deps: FactSourceDeps = realDeps): FactSource {
@@ -109,16 +111,16 @@ export function consultFactSource(origin: ConsultOrigin, now: number, deps: Fact
     return {
       kind: 'slot',
       facts: () => store.getFacts(origin.slotId),
-      set: (key, fact) => { store.setFacts(origin.slotId, { [key]: fact }, fact.at); },
-      clear: (key) => { store.clearFact(origin.slotId, key); },
+      set: (key, fact) => { store.setFacts(origin.slotId, { [key]: fact }, fact.at); consultFactsChanged(); },
+      clear: (key) => { store.clearFact(origin.slotId, key); consultFactsChanged(); },
     };
   }
-  if (store.pendingTree(now) === origin.treeId && Object.keys(store.pendingFacts(now)).length > 0) {
+  if ((!deps.releasedSlot || deps.releasedSlot() === origin.slotId) && store.pendingTree(now) === origin.treeId && Object.keys(store.pendingFacts(now)).length > 0) {
     return {
       kind: 'pending',
       facts: () => store.pendingFacts(now),
-      set: (key, fact) => { store.editPending(key, fact); },
-      clear: (key) => { store.editPending(key, null); },
+      set: (key, fact) => { store.editPending(key, fact); consultFactsChanged(); },
+      clear: (key) => { store.editPending(key, null); consultFactsChanged(); },
     };
   }
   return { kind: 'none', facts: () => ({}), set: () => {}, clear: () => {} };

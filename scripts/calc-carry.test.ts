@@ -180,3 +180,11 @@ test('source: nothing to read means nothing is written (no pending is invented)'
   w.store.editPending('weight', null);
   assert.equal(consultFactSource({ slotId: 'gone', treeId: 'nac' }, T0, w.deps).kind, 'none');
 });
+
+test('source: pending belongs to the slot that was let go, not to every visit of the same consult', () => {
+  const w = world([]);
+  w.store.setFacts('s2', W(55), T0); w.store.releaseSlot('s2', T0, 'nac'); // patient 2, same consult as patient 1 (s1)
+  const deps = { ...w.deps, releasedSlot: () => 's2' };
+  assert.equal(consultFactSource({ slotId: 's1', treeId: 'nac' }, T0 + MIN, deps).kind, 'none');
+  assert.equal(consultFactSource({ slotId: 's2', treeId: 'nac' }, T0 + MIN, deps).facts().weight!.value, 55);
+});

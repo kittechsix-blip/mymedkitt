@@ -8,6 +8,7 @@ import { readFacts as readAll, type Fact, type ReadResult } from './typed-facts.
 import { createConsultFacts, slotFieldAdapter, type FactMap, type Pending, type SlotDoc } from './consult-facts.js';
 import { getSlot, isEmptySlot, readSlotFacts, saveSlotFacts } from './open-consults.js';
 import { historySlotId } from './consult-history.js';
+import { consultFactsChanged } from './consult-origin.js';
 
 type KnownNames = ReadonlySet<string>;
 type Reader = (query: string, opts?: { knownNames?: KnownNames }) => ReadResult;
@@ -212,8 +213,10 @@ export function consultLeft(slotId: string, treeId: string, now: number = Date.n
 // The patient strip reads and edits the facts of one slot; a removed fact is put back exactly as it was (value and original time).
 export const slotFacts = (slotId: string): FactMap => factStore.getFacts(slotId);
 export const slotFactsList = (map: FactMap) => factStore.list(map);
-export const removeSlotFact = (slotId: string, key: Parameters<typeof factStore.clearFact>[1]): void => factStore.clearFact(slotId, key);
-export const restoreSlotFacts = (slotId: string, map: FactMap): void => { factStore.setFacts(slotId, map, Date.now()); };
+export const removeSlotFact = (slotId: string, key: Parameters<typeof factStore.clearFact>[1]): void => { factStore.clearFact(slotId, key); consultFactsChanged(); };
+export const restoreSlotFacts = (slotId: string, map: FactMap): void => { factStore.setFacts(slotId, map, Date.now()); consultFactsChanged(); };
+/** The empty slot last let go: what is pending belongs to it and to no other visit of the same consult. */
+export const lastReleasedSlot = (): string | null => releasedSlotId;
 
 /** Every route change goes through here. */
 export function routeChanged(route: string, back: boolean, now: number = Date.now()): void {

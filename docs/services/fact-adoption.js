@@ -7,6 +7,7 @@ import { readFacts as readAll } from './typed-facts.js';
 import { createConsultFacts, slotFieldAdapter } from './consult-facts.js';
 import { getSlot, isEmptySlot, readSlotFacts, saveSlotFacts } from './open-consults.js';
 import { historySlotId } from './consult-history.js';
+import { consultFactsChanged } from './consult-origin.js';
 /** The consult id a result row or route opens, or null. Accepts a search result ({route}) or a route string like "/tree/dka" or "#/tree/dka/node/x". */
 export function treeIdOf(x) {
     const route = typeof x === 'string' ? x : x && typeof x.route === 'string' ? x.route : '';
@@ -274,8 +275,10 @@ export function consultLeft(slotId, treeId, now = Date.now()) {
 // The patient strip reads and edits the facts of one slot; a removed fact is put back exactly as it was (value and original time).
 export const slotFacts = (slotId) => factStore.getFacts(slotId);
 export const slotFactsList = (map) => factStore.list(map);
-export const removeSlotFact = (slotId, key) => factStore.clearFact(slotId, key);
-export const restoreSlotFacts = (slotId, map) => { factStore.setFacts(slotId, map, Date.now()); };
+export const removeSlotFact = (slotId, key) => { factStore.clearFact(slotId, key); consultFactsChanged(); };
+export const restoreSlotFacts = (slotId, map) => { factStore.setFacts(slotId, map, Date.now()); consultFactsChanged(); };
+/** The empty slot last let go: what is pending belongs to it and to no other visit of the same consult. */
+export const lastReleasedSlot = () => releasedSlotId;
 /** Every route change goes through here. */
 export function routeChanged(route, back, now = Date.now()) {
     lastBack = back;

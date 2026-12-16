@@ -75,11 +75,15 @@ export function buildPatientStrip(slotId: string, map: FactMap, now: number, rer
     b.append(mark);
     if (tooOld) b.classList.add('patient-strip__fact--stale');
     b.addEventListener('click', () => {
+      // What is stored at this moment, not what was drawn: Undo must never bring back a number that was corrected since.
+      const held = slotFacts(slotId);
       const taken: FactMap = {};
-      for (const k of c.keys) if (map[k]) taken[k] = map[k];
+      for (const k of c.keys) if (held[k]) taken[k] = held[k];
+      if (!Object.keys(taken).length) { rerender(); return; }
+      const label = formatChips(slotFactsList(taken))[0]?.label ?? c.label;
+      if (undo && undo.slotId === slotId) { window.clearTimeout(undo.timer); Object.assign(undo.map, taken); undo.labels.push(label); }
+      else { clearUndo(); undo = { slotId, map: taken, labels: [label], timer: 0 }; }
       for (const k of c.keys) removeSlotFact(slotId, k);
-      if (undo && undo.slotId === slotId) { window.clearTimeout(undo.timer); Object.assign(undo.map, taken); undo.labels.push(c.label); }
-      else { clearUndo(); undo = { slotId, map: taken, labels: [c.label], timer: 0 }; }
       undo.timer = window.setTimeout(() => { undo = null; rerender(); }, UNDO_MS);
       rerender();
       focusIn('.patient-strip__undo'); // its label announces what was removed

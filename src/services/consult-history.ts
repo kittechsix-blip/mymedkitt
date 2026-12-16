@@ -46,6 +46,20 @@ export function setConsultSlot(id: string | null): void {
   }
 }
 
+/** The consult the calculator in this history entry was opened from, if any. Back to a calculator must find that consult again, not whatever was left last. */
+export function historyCalcConsult(): { slotId: string; treeId: string } | null {
+  const c = (window.history.state as { mkCalcConsult?: { slotId?: unknown; treeId?: unknown } } | null)?.mkCalcConsult;
+  return c && typeof c.slotId === 'string' && typeof c.treeId === 'string' ? { slotId: c.slotId, treeId: c.treeId } : null;
+}
+export function stampCalcConsult(c: { slotId: string; treeId: string }): void {
+  try {
+    const base = (window.history.state && typeof window.history.state === 'object') ? window.history.state : {};
+    window.history.replaceState({ ...base, mkCalcConsult: { slotId: c.slotId, treeId: c.treeId } }, '');
+  } catch {
+    // Browser refused: a return to this entry is then a calculator with no consult.
+  }
+}
+
 /** Where a consult opened from another consult's link goes back to. `prev` is that consult's own way back, so chained jumps unwind one at a time. */
 export interface ConsultReturn {
   treeId: string;

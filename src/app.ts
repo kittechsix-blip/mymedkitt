@@ -9,6 +9,7 @@ import type { RouteParams } from './services/router.js';
 import { renderDashboard, stopOpenConsultsTimer } from './components/dashboard.js';
 import { renderSpecialtyView } from './components/specialty-view.js';
 import { consultJustLeft } from './services/consult-origin.js';
+import { historyCalcConsult, stampCalcConsult } from './services/consult-history.js';
 import { renderConsultFlow, renderLoadFailed, leaveConsultScreen, forgetLeftConsult } from './components/consult-flow.js';
 import { renderHubsHome } from './components/hubs-home.js';
 import { renderTricksHome, renderTricksSpecialty } from './components/tricks-home.js';
@@ -336,7 +337,10 @@ function handleCalculator(params: RouteParams): void {
 
   const main = clearMain();
   // Opened by the route change that left a consult screen: its numbers fill the boxes (null from Med-Calc, a link, anything else).
-  renderCalculator(main, id, { consult: consultJustLeft() });
+  // An entry that was opened from a consult before (Back, Forward, reload) keeps that consult, whatever was on screen last.
+  const consult = historyCalcConsult() ?? consultJustLeft();
+  if (consult) stampCalcConsult(consult);
+  renderCalculator(main, id, { consult });
 }
 
 function handleShare(params: RouteParams): void {

@@ -39,6 +39,20 @@ export function setConsultSlot(id) {
         // Browser refused: this entry falls back to a fresh slot when returned to.
     }
 }
+/** The consult the calculator in this history entry was opened from, if any. Back to a calculator must find that consult again, not whatever was left last. */
+export function historyCalcConsult() {
+    const c = window.history.state?.mkCalcConsult;
+    return c && typeof c.slotId === 'string' && typeof c.treeId === 'string' ? { slotId: c.slotId, treeId: c.treeId } : null;
+}
+export function stampCalcConsult(c) {
+    try {
+        const base = (window.history.state && typeof window.history.state === 'object') ? window.history.state : {};
+        window.history.replaceState({ ...base, mkCalcConsult: { slotId: c.slotId, treeId: c.treeId } }, '');
+    }
+    catch {
+        // Browser refused: a return to this entry is then a calculator with no consult.
+    }
+}
 const RETURN_DEPTH = 5;
 function parseReturn(v, depth) {
     if (!v || typeof v !== 'object' || depth >= RETURN_DEPTH)

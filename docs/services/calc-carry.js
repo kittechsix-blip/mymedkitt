@@ -5,8 +5,9 @@
 import { CALC_FACT_MAP } from './calc-in-row.js';
 import { RANGES } from './typed-facts.js';
 import { typedAgo, usableForMark } from './consult-facts.js';
-import { factStore } from './fact-adoption.js';
+import { factStore, lastReleasedSlot } from './fact-adoption.js';
 import { getSlot } from './open-consults.js';
+import { consultFactsChanged } from './consult-origin.js';
 // A weight box that is not the patient's actual weight is never filled with it.
 export const OTHER_WEIGHT = /\b(ideal|adjusted|lean|dry|predicted|ibw|pbw)\b/i;
 // The app's own rule for a box named weight (kg) or age (years): same two names, now answered from the consult.
@@ -78,7 +79,7 @@ export function carryPlateHead(facts, now) {
         return '';
     return carryCaptionText(facts.reduce((a, f) => (f.at < a.at ? f : a), facts[0]), now);
 }
-const realDeps = { slotExists: (id) => !!getSlot(id, Date.now()), store: factStore };
+const realDeps = { slotExists: (id) => !!getSlot(id, Date.now()), releasedSlot: lastReleasedSlot, store: factStore };
 /** The consult's facts: its open slot when it still exists, else the store's pending map when that is for the same consult. */
 export function consultFactSource(origin, now, deps = realDeps) {
     const { store } = deps;
@@ -86,16 +87,16 @@ export function consultFactSource(origin, now, deps = realDeps) {
         return {
             kind: 'slot',
             facts: () => store.getFacts(origin.slotId),
-            set: (key, fact) => { store.setFacts(origin.slotId, { [key]: fact }, fact.at); },
-            clear: (key) => { store.clearFact(origin.slotId, key); },
+            set: (key, fact) => { store.setFacts(origin.slotId, { [key]: fact }, fact.at); consultFactsChanged(); },
+            clear: (key) => { store.clearFact(origin.slotId, key); consultFactsChanged(); },
         };
     }
-    if (store.pendingTree(now) === origin.treeId && Object.keys(store.pendingFacts(now)).length > 0) {
+    if ((!deps.releasedSlot || deps.releasedSlot() === origin.slotId) && store.pendingTree(now) === origin.treeId && Object.keys(store.pendingFacts(now)).length > 0) {
         return {
             kind: 'pending',
             facts: () => store.pendingFacts(now),
-            set: (key, fact) => { store.editPending(key, fact); },
-            clear: (key) => { store.editPending(key, null); },
+            set: (key, fact) => { store.editPending(key, fact); consultFactsChanged(); },
+            clear: (key) => { store.editPending(key, null); consultFactsChanged(); },
         };
     }
     return { kind: 'none', facts: () => ({}), set: () => { }, clear: () => { } };
