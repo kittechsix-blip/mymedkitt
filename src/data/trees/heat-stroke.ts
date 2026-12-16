@@ -377,7 +377,7 @@ export const HEAT_STROKE_NODES: DecisionNode[] = [
     citation: [2, 3],
     options: [
       {
-        label: 'CK <5000 — low rhabdo risk',
+        label: 'CK <5000 — lower AKI risk (CK >1000 is still rhabdo)',
         next: 'hs-coags',
       },
       {
