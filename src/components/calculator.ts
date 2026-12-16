@@ -30436,22 +30436,31 @@ const HYPO_HOPE_SCORE_CALCULATOR: CalculatorDefinition = {
   results: [],
   thresholdNote: 'HOPE score ≥10% suggests ECLS rewarming is indicated. <10% has NPV 97% for poor outcome.',
   citations: [
+    'HOPE calculator · Core temperature at admission https://www.hypothermiascore.org/',
+    'ERC 2025 · Accidental hypothermia https://www.erc.edu/media/wwufbysp/gl2025-06-spec-circ-e.pdf',
     'Pasquier M, et al. Hypothermia outcome prediction after extracorporeal life support for hypothermic cardiac arrest (HOPE). Resuscitation. 2018;126:58-64.',
   ],
   computeResult: (values: Record<string, number>) => {
     const sex = values['sex'] || 0; // 0 = female, 1 = male
     const age = values['age'] || 0;
     const mechanism = values['mechanism'] || 0; // 0 = non-asphyxia, 1 = asphyxia
-    const temp = values['temp'] || 0;
+    const temp = values['temp'];
     const potassium = values['potassium'] || 0;
     const cprDuration = values['cpr-duration'] || 0;
 
-    // Validate inputs
-    if (age <= 0 || temp <= 0 || potassium <= 0 || cprDuration <= 0) {
+    if (Number.isFinite(temp) && (temp <= 0 || temp >= 35)) {
+      return {
+        value: '—',
+        label: 'Verify core temperature',
+        description: 'Check the admission core temperature and units. HOPE requires a hypothermic patient in cardiac arrest. Do not enter ambient temperature.',
+        colorVar: '--color-warning',
+      };
+    }
+    if (age <= 0 || !Number.isFinite(temp) || potassium <= 0 || cprDuration <= 0) {
       return {
         value: '—',
         label: 'Enter All Values',
-        description: '**HOPE Score Calculator**\n\nEnter all required values:\n- Age\n- Core temperature (°C)\n- Serum potassium (mEq/L)\n- CPR duration (minutes)\n\n**Interpretation:**\n- HOPE ≥10%: ECLS rewarming indicated\n- HOPE <10%: ECLS unlikely to benefit (NPV 97%)\n\n**Online calculator:** hypothermiascore.org',
+        description: '**HOPE Score Calculator**\n\nEnter all required values:\n- Age\n- Core temperature (°C or °F)\n- Serum potassium (mEq/L)\n- CPR duration (minutes)\n\n**Interpretation:**\n- HOPE ≥10%: ECLS rewarming indicated\n- HOPE <10%: ECLS unlikely to benefit (NPV 97%)\n\n**Online calculator:** hypothermiascore.org',
         colorVar: '--color-muted',
       };
     }
@@ -30486,12 +30495,12 @@ const HYPO_HOPE_SCORE_CALCULATOR: CalculatorDefinition = {
       colorVar = '--color-warning';
     }
 
-    const fahrenheit = Math.round((temp * 9/5 + 32) * 10) / 10;
+    const fahrenheit = Number((temp * 9/5 + 32).toFixed(4));
 
     return {
       value: `${survivalPercent}%`,
       label: survivalPercent >= 10 ? 'ECLS Indicated' : 'ECLS Unlikely to Benefit',
-      description: `**HOPE Score: ${survivalPercent}% Survival Probability**\n\n**Input Summary:**\n- Sex: ${sex === 0 ? 'Female' : 'Male'}\n- Age: ${age} years\n- Mechanism: ${mechanism === 0 ? 'Non-asphyxia' : 'Asphyxia'}\n- Core temp: ${temp}°C (${fahrenheit}°F)\n- Potassium: ${potassium} mEq/L\n- CPR duration: ${cprDuration} minutes\n\n---\n\n${recommendation}\n\n---\n\n**Prognostic Factors (worst → best):**\n- Asphyxia mechanism = worst\n- K+ >10 = very poor\n- Male sex\n- Longer CPR\n- Older age`,
+      description: `**HOPE Score: ${survivalPercent}% Survival Probability**\n\n**Input Summary:**\n- Sex: ${sex === 0 ? 'Female' : 'Male'}\n- Age: ${age} years\n- Mechanism: ${mechanism === 0 ? 'Non-asphyxia' : 'Asphyxia'}\n- Core temp: ${Number(temp.toFixed(4))}°C (${fahrenheit}°F)\n- Potassium: ${potassium} mEq/L\n- CPR duration: ${cprDuration} minutes\n\n---\n\n${recommendation}\n\n---\n\n**Prognostic Factors (worst → best):**\n- Asphyxia mechanism = worst\n- K+ >10 = very poor\n- Male sex\n- Longer CPR\n- Older age`,
       colorVar,
     };
   },
@@ -47960,7 +47969,9 @@ export function renderCalculator(container: HTMLElement, calculatorId: string, o
     const fieldEl = document.createElement('div');
     fieldEl.className = 'calculator-field';
 
-    if (field.type === 'number') {
+    if (calculatorId === 'hypo-hope-score' && field.name === 'temp') {
+      renderHopeTemperature(fieldEl, fieldValues, onFieldChange);
+    } else if (field.type === 'number') {
       const input = renderNumberField(fieldEl, field, fieldValues, onFieldChange, consult !== null);
       carry?.attach(field, input, fieldEl);
     } else if (field.type === 'select') {
@@ -48013,6 +48024,89 @@ export function renderCalculator(container: HTMLElement, calculatorId: string, o
 // -------------------------------------------------------------------
 // Field Renderers
 // -------------------------------------------------------------------
+
+// HOPE always receives Celsius. Keep the measurement separate from the rounded display.
+function renderHopeTemperature(container: HTMLElement, values: Record<string, number>, onChange: () => void): void {
+  const label = document.createElement('label');
+  label.className = 'calculator-field-label';
+  const row = document.createElement('div');
+  row.className = 'calculator-number-row';
+  row.style.columnGap = '6px';
+  const input = document.createElement('input');
+  input.type = 'text';
+  input.inputMode = 'decimal';
+  input.autocomplete = 'off';
+  input.className = 'calculator-number-input';
+  input.id = 'hope-core-temp';
+  label.htmlFor = input.id;
+  const hint = document.createElement('div');
+  hint.className = 'calculator-field-desc';
+  hint.id = 'hope-temp-hint';
+  hint.setAttribute('aria-live', 'polite');
+  input.setAttribute('aria-describedby', hint.id);
+  let unit: '°C' | '°F' = '°C';
+  let celsius: number | undefined;
+  let original = '';
+  let enteredIn: '°C' | '°F' = '°C';
+  delete values.temp;
+
+  function button(text: string, action: () => void) {
+    const el = document.createElement('button');
+    el.type = 'button';
+    el.textContent = text;
+    el.style.cssText = 'flex:0 0 46px;min-height:46px;border:1px solid #8a3324;border-radius:6px;font:bold 18px system-ui;padding:0';
+    el.addEventListener('click', action);
+    return el;
+  }
+  const sign = button('±', () => {
+    input.value = input.value.startsWith('-') ? input.value.slice(1) : '-' + input.value;
+    input.focus();
+    input.setSelectionRange(input.value.length, input.value.length);
+    read();
+  });
+  sign.setAttribute('aria-label', 'Toggle negative temperature');
+  const metric = button('°C', () => switchUnit('°C'));
+  const imperial = button('°F', () => switchUnit('°F'));
+  row.append(sign, input, metric, imperial);
+  container.append(label, row, hint);
+
+  function display(scale: string) {
+    if (celsius === undefined) return '';
+    const value = scale === '°C' ? celsius : celsius * 1.8 + 32;
+    return String(Number(value.toFixed(4)));
+  }
+  function refresh() {
+    label.textContent = 'Core temperature at admission (' + unit + ')';
+    for (const [el, active] of [[metric, unit === '°C'], [imperial, unit === '°F'], [sign, input.value.startsWith('-')]] as const) {
+      el.setAttribute('aria-pressed', String(active));
+      el.style.backgroundColor = active ? '#8a3324' : '#fff';
+      el.style.color = active ? '#fff' : '#70271b';
+    }
+    const other = unit === '°C' ? '°F' : '°C';
+    hint.textContent = celsius === undefined
+      ? (input.value && input.value !== '-' ? 'Enter a decimal temperature.' : 'Use ± to change the sign.')
+      : display(other) + other + (celsius <= 0 || celsius >= 35 ? ' · Check core temperature and units.' : '');
+  }
+  function switchUnit(next: typeof unit) {
+    if (next === unit) return;
+    unit = next;
+    if (celsius !== undefined) input.value = unit === enteredIn ? original : display(unit);
+    refresh();
+  }
+  function read() {
+    input.value = input.value.replace(/−/g, '-').replace(',', '.');
+    original = input.value;
+    enteredIn = unit;
+    const valid = /^-?(?:\d{1,3}(?:\.\d{0,4})?|\.\d{1,4})$/.test(original);
+    celsius = valid ? (unit === '°C' ? Number(original) : (Number(original) - 32) / 1.8) : undefined;
+    if (celsius === undefined) delete values.temp;
+    else values.temp = celsius;
+    refresh();
+    onChange();
+  }
+  input.addEventListener('input', read);
+  refresh();
+}
 
 function renderNumberField(
   container: HTMLElement,
