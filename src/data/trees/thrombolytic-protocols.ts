@@ -127,7 +127,7 @@ export const THROMBOLYTIC_PROTOCOLS_NODES: DecisionNode[] = [
     type: 'info',
     module: 3,
     title: 'Intermediate-Risk / Submassive PE',
-    body: 'Normotensive PE with RV strain is not an automatic systemic lytic indication.\n\nConsider escalation when:\n- Clinical deterioration despite anticoagulation\n- Worsening shock index, lactate, oxygenation, RV failure\n- Low bleeding risk and high decompensation risk\n- PERT/specialist consensus favors catheter-directed or reduced-dose strategy\n\nUse [Half-Dose Alteplase Calculator](#/calc/half-dose-alteplase) only when a reduced-dose strategy is intentionally selected by local protocol/specialists.',
+    body: 'Normotensive PE with RV strain is not an automatic systemic lytic indication.\n\nConsider escalation when:\n- Clinical deterioration despite anticoagulation\n- Worsening shock index, lactate, oxygenation, RV failure\n- Low bleeding risk and high decompensation risk\n- PERT/specialist consensus favors catheter-directed or reduced-dose strategy\n\nUse [Half-Dose Alteplase Calculator](#/calculator/half-dose-alteplase) only when a reduced-dose strategy is intentionally selected by local protocol/specialists.',
     citation: [3, 4, 9],
     next: 'lytics-pe-after',
     summary: 'Intermediate-risk PE generally gets anticoagulation unless deteriorating or selected for specialist-directed reperfusion.',
