@@ -252,7 +252,7 @@ export const HEAT_STROKE_NODES: DecisionNode[] = [
       },
       monitoring: 'MAP >65, UOP >0.5 mL/kg/hr. POCUS for fluid responsiveness.',
     },
-    summary: 'Aggressive IV fluids for dehydration — avoid overcooled fluids through IV (peripheral vasoconstriction)',
+    summary: 'IV isotonic crystalloid 1-2 L (peds 20 mL/kg), POCUS-guided, watch for pulmonary edema. Cold IV fluids are an adjunct only, not a primary cooling method',
     skippable: true,
   },
 
