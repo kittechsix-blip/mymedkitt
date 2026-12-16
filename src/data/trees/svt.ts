@@ -155,7 +155,7 @@ export const SVT_NODES: DecisionNode[] = [
         next: 'svt-flutter',
       },
       {
-        label: 'No Response — Rate Control',
+        label: 'No Response: Rate Control ONLY if QRS is narrow (<0.12 s). If QRS is wide, manage as possible VT and do NOT give diltiazem',
         next: 'svt-rate-control',
       },
       {
