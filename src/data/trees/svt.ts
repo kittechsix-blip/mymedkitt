@@ -386,7 +386,7 @@ export const SVT_CITATIONS: Citation[] = [
   { num: 1, text: 'Page RL, et al. 2015 ACC/AHA/HRS Guideline for the Management of Adult Patients With Supraventricular Tachycardia. Circulation. 2016;133(14):e506-e574.' },
   { num: 2, text: 'Brugada J, et al. 2019 ESC Guidelines for the management of patients with supraventricular tachycardia. Eur Heart J. 2020;41(5):655-720.' },
   { num: 3, text: 'Appelboam A, et al. Postural modification to the standard Valsalva manoeuvre for emergency treatment of supraventricular tachycardias (REVERT): a randomised controlled trial. Lancet. 2015;386(10005):1747-1753.' },
-  { num: 4, text: 'Smith G, et al. The use of the Valsalva manoeuvre in the management of supraventricular tachycardia. Emerg Med J. 2012;29(9):707-709.' },
+  { num: 4, text: 'Smith G. Management of supraventricular tachycardia using the Valsalva manoeuvre: a historical review and summary of published evidence. Eur J Emerg Med. 2012;19(6):346-52.' },
   { num: 5, text: 'DiMarco JP, et al. Adenosine for paroxysmal supraventricular tachycardia: dose ranging and comparison with verapamil. Ann Intern Med. 1990;113(2):104-110.' },
   { num: 6, text: 'Fromm C, et al. Diltiazem vs. metoprolol in the management of atrial fibrillation or flutter with rapid ventricular rate in the emergency department. J Emerg Med. 2015;49(2):175-182.' },
   { num: 7, text: 'Goldschlager N, et al. A practical guide for clinicians who treat patients with amiodarone. Heart Rhythm. 2007;4(9):1250-1259.' },
