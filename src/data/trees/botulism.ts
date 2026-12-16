@@ -254,7 +254,7 @@ export const BOTULISM_NODES: DecisionNode[] = [
     treatment: {
       firstLine: {
         drug: 'BabyBIG (Botulism Immune Globulin)',
-        dose: '50 mg/kg (0.5 mL/kg)',
+        dose: 'Lot 8 (current): 20 mg/kg (0.4 mL/kg). Earlier lots: 50 mg/kg (1 mL/kg). Confirm lot and dose with the program at 510-231-7600',
         route: 'IV infusion',
         frequency: 'Single dose',
         duration: 'Infuse over 1-2 hours',
