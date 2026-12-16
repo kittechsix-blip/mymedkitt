@@ -76,7 +76,7 @@ export const MAOI_TYRAMINE_NODES: DecisionNode[] = [
     id: "maoi-tyramine-start",
     module: 1,
     title: "MAOI–tyramine hypertensive crisis",
-    body: "**Severe occipital headache, sweating and palpitations after aged cheese or draft beer on phenelzine?** Suspect a catecholamine surge. Hold the MAOI. Assess ABCs, repeat BP now, monitor ECG and SpO₂, obtain IV access and evaluate thunderclap headache urgently.\n**Persistent severe crisis** → check coronary contraindications before phentolamine 5 mg slowly IV. Avoid isolated beta blockade. Call US Poison Control 1-800-222-1222.",
+    body: "**Severe occipital headache, sweating and palpitations after aged cheese or tap beer on phenelzine?** Suspect a catecholamine surge. Hold the MAOI. Assess ABCs, repeat BP now, monitor ECG and SpO₂, obtain IV access and evaluate thunderclap headache urgently.\n**Persistent severe crisis** → check coronary contraindications before phentolamine 5 mg slowly IV. Avoid isolated beta blockade. Call US Poison Control 1-800-222-1222.",
     citation: [
       1,
       2,
