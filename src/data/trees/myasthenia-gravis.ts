@@ -364,7 +364,7 @@ export const MYASTHENIA_GRAVIS_NODES: DecisionNode[] = [
         route: 'IV',
         frequency: 'Daily × 3-5 days',
         duration: 'Then transition to oral prednisone',
-        notes: 'Pulse dosing for severe exacerbation or crisis.',
+        notes: 'Pulse dosing for severe exacerbation or crisis, given with IVIG or PLEX, not alone. WARNING: can cause early worsening. It may be appropriate to wait several days for IVIG or PLEX to take effect first. Start in hospital with respiratory monitoring.',
       },
       monitoring: 'Monitor for initial worsening × 2 weeks. Blood glucose. Consider PPI and calcium/vitamin D supplementation.',
     },
