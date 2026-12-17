@@ -242,7 +242,7 @@ export const REFRACTORY_VFVT_NODES: DecisionNode[] = [
     type: 'question',
     module: 4,
     title: 'Antiarrhythmic Selection',
-    body: '**First-line antiarrhythmics (either is acceptable per AHA):**\n\n**[Amiodarone](#/drug/amiodarone/acls):**\n• First bolus: 300 mg IV/IO\n• Second bolus: 150 mg IV/IO\n\n**[Lidocaine](#/drug/lidocaine/acls):**\n• First bolus: 1-1.5 mg/kg IV/IO\n• Second bolus: 0.5-0.75 mg/kg\n\n**2025 update:** Target trial emulation suggests lidocaine may have higher prehospital ROSC rates [2]\n\nWhich antiarrhythmic has been given?',
+    body: '**First-line antiarrhythmics (either is acceptable per AHA):**\n\n**[Amiodarone](#/drug/amiodarone/acls):**\n• First bolus: 300 mg IV/IO\n• Second bolus: 150 mg IV/IO\n\n**[Lidocaine](#/drug/lidocaine/acls):**\n• First bolus: 1-1.5 mg/kg IV/IO\n• Second bolus: 0.5-0.75 mg/kg\n\n**2025 AHA:** Either drug may be considered (Class 2b); data are insufficient to distinguish lidocaine from amiodarone [2]\n\nWhich antiarrhythmic has been given?',
     citation: [2],
     options: [
       {
