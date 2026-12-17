@@ -10,7 +10,7 @@ import type { CriticalAction, Citation } from '../../services/tree-service.js';
 export const BLOOD_TRANSFUSIONS_CRITICAL_ACTIONS: CriticalAction[] = [
   { text: 'Massive Transfusion Protocol (MTP): ABC score ≥2 or Shock Index ≥1.0; 1:1:1 ratio (PRBC:FFP:platelets)', nodeId: 'bt-mtp-protocol' },
   { text: 'TXA (Tranexamic Acid) within 3 hours of injury: 1g bolus over 10 min, then 1g over 8h (max benefit <1h)', nodeId: 'bt-txa' },
-  { text: 'Calcium replacement: 1g calcium every 4 units PRBCs; target ionized Ca >1.1 mmol/L', nodeId: 'bt-calcium' },
+  { text: 'Calcium replacement: 1 g calcium during or right after the first unit of blood product, then after every 4 units; give calcium if ionized Ca <1.2 mmol/L', nodeId: 'bt-calcium' },
   { text: 'Acute hemolytic reaction: STOP transfusion, verify ID, fluids + bicarb for renal protection', nodeId: 'bt-ahtr' },
   { text: 'TACO (Circulatory Overload) vs TRALI (Lung Injury): BNP elevated = TACO (diuretics work); BNP normal = TRALI (supportive only)', nodeId: 'bt-taco-trali' },
   { text: 'Hypocalcemia impairs coagulation cascade - must be repleted during massive transfusion', nodeId: 'bt-calcium' },
