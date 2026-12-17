@@ -524,7 +524,7 @@ export const VIRAL_MYOSITIS_CITATIONS: Citation[] = [
   { num: 5, text: 'Mackay MT, Kornberg AJ, Shield LK, Dennett X. Benign acute childhood myositis: laboratory and clinical features. Neurology. 1999;53(9):2127-2131. PMID: 10599793' },
   { num: 6, text: 'Agyeman P, Duppenthaler A, Heininger U, Aebi C. Influenza-associated myositis in children. Infection. 2004;32(4):199-203. PMID: 15293074' },
   { num: 7, text: 'Fadila MF, Wool KJ. Rhabdomyolysis secondary to influenza a infection: a case report and review of the literature. N Am J Med Sci. 2015;7(3):122-124. PMID: 25839007' },
-  { num: 8, text: 'Magee CC, Parkash V, Bhave G, et al. Benign acute childhood myositis: a retrospective cohort study from a large tertiary care children\'s hospital. Front Pediatr. 2025;13:1653651.' },
+  { num: 8, text: 'Alghamdi NA, Ajeebi AA, Alajlan AK, et al. Benign acute childhood myositis: a retrospective cohort study from a large tertiary care children\'s hospital. Front Pediatr. 2025;13:1653651. doi:10.3389/fped.2025.1653651' },
   { num: 9, text: 'Chavez LO, Leon M, Einav S, Varon J. Beyond muscle destruction: a systematic review of rhabdomyolysis for clinical practice. Crit Care. 2016;20:135. PMID: 27301374' },
   { num: 10, text: 'Bagley WH, Yang H, Shah KH. Rhabdomyolysis. Intern Emerg Med. 2007;2(3):210-218. PMID: 17909702' },
 ];
