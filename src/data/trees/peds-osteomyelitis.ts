@@ -186,7 +186,7 @@ export const PEDS_OSTEOMYELITIS_NODES: DecisionNode[] = [
     type: 'info',
     module: 2,
     title: 'MRI Findings in Osteomyelitis',
-    body: '**Characteristic MRI findings:** [1,8,13]\n\n**T1-weighted:**\n- Decreased signal in affected bone marrow\n- Loss of normal fatty marrow signal\n\n**T2-weighted / STIR:**\n- Increased signal (edema)\n- Best for detecting extent of involvement\n\n**Contrast-enhanced:**\n- Rim-enhancing abscess\n- Non-enhancing areas suggest necrosis\n- Subperiosteal collections\n\n**Features requiring surgical intervention:**\n- Subperiosteal abscess\n- Intraosseous abscess >1 cm\n- Soft tissue abscess\n- Sequestrum formation [1,14]\n\n**Pitfall:** MRI may overestimate extent due to reactive edema. Clinical correlation essential.',
+    body: '**Characteristic MRI findings:** [1,8,13]\n\n**T1-weighted:**\n- Decreased signal in affected bone marrow\n- Loss of normal fatty marrow signal\n\n**T2-weighted / STIR:**\n- Increased signal (edema)\n- Best for detecting extent of involvement\n\n**Contrast-enhanced:**\n- Rim-enhancing abscess\n- Non-enhancing areas suggest necrosis\n- Subperiosteal collections\n\n**Features requiring surgical intervention:**\n- Subperiosteal abscess\n- Intraosseous abscess >2 cm (debridement suggested even if clinically stable; decide case by case for smaller abscesses)\n- Soft tissue abscess\n- Sequestrum formation [1,14]\n\n**Pitfall:** MRI may overestimate extent due to reactive edema. Clinical correlation essential.',
     citation: [1, 8, 13, 14],
     next: 'osteo-pathogens',
   },
