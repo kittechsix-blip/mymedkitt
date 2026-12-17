@@ -204,7 +204,7 @@ export const REFRACTORY_VFVT_NODES: DecisionNode[] = [
     type: 'question',
     module: 3,
     title: 'Double Sequential Defibrillation (DSD)',
-    body: '**DOSE-VF Trial:** DSD showed 30.4% survival to discharge (vs 13.3% standard) [3]\n\n**Setup requires:**\n• Two defibrillators\n• Four defibrillation pads\n• Two operators (for near-simultaneous shock)\n\nIs a second defibrillator available?',
+    body: '**DOSE-VF Trial:** DSD showed 30.4% survival to discharge (vs 13.3% standard) [3]\n\n**2025 AHA: Class 2b.** The usefulness of DSD and of vector change after ≥3 consecutive shocks has not been established. Consider them; do not delay CPR, standard shocks or drugs [2]\n\n**Setup requires:**\n• Two defibrillators\n• Four defibrillation pads\n• Two operators (for near-simultaneous shock)\n\nIs a second defibrillator available?',
     citation: [3],
     options: [
       {
