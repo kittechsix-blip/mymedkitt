@@ -68,7 +68,7 @@ export const VIRAL_MYOSITIS_NODES: DecisionNode[] = [
     treatment: {
       firstLine: {
         drug: 'Normal Saline',
-        dose: '10-20 mL/kg bolus, then 200-300 mL/hr',
+        dose: '10-20 mL/kg bolus, then adults 200-300 mL/hr; children 2x maintenance (max 200 mL/hr)',
         route: 'IV',
         frequency: 'continuous',
         duration: 'Until urine output 200-300 mL/hr',
