@@ -97,7 +97,7 @@ export const AFE_NODES: DecisionNode[] = [
     type: 'info',
     module: 2,
     title: 'Airway & Oxygenation',
-    body: '**Immediate intubation** — all Amniotic Fluid Embolism patients need a definitive airway. [1][2]\n\n• **100% FiO₂** — maximize oxygenation\n• **Smaller ETT (6.0–7.0)** — airway mucosal edema in pregnancy\n• **Rapid sequence** — etomidate 0.3 mg/kg or ketamine 1–2 mg/kg; avoid propofol (hypotension)\n• **PEEP 5–10 cm H₂O** initially, titrate up for hypoxemia\n• **Waveform capnography** immediately after intubation — ETCO₂ >20 mmHg = adequate CPR\n• **Aspiration risk is high** — apply cricoid pressure during bagging if not yet intubated\n\n**Difficult airway expected** — full-term pregnancy, airway edema, breast tissue, laryngeal edema from resuscitation.',
+    body: '**Immediate intubation** — all Amniotic Fluid Embolism patients need a definitive airway. [1][2]\n\n• **100% FiO₂** — maximize oxygenation\n• **Smaller ETT (6.0–7.0)** — airway mucosal edema in pregnancy\n• **Rapid sequence** — etomidate 0.3 mg/kg or ketamine 1–2 mg/kg; avoid propofol (hypotension)\n• **PEEP 5–10 cm H₂O** initially, titrate up for hypoxemia\n• **Waveform capnography** immediately after intubation — ETCO₂ >20 mmHg = adequate CPR\n• **Aspiration risk is high** — keep suction ready. Cricoid pressure is not routinely recommended (AHA 2015, Class III): it can impede ventilation and laryngoscopy. If used, adjust or release it when ventilation is difficult or the view is poor\n\n**Difficult airway expected** — full-term pregnancy, airway edema, breast tissue, laryngeal edema from resuscitation.',
     citation: [1, 2],
     next: 'afe-access',
     summary: 'Intubate immediately, 100% FiO2, ETT 6.0-7.0, ETCO2 >20 = good CPR — expect difficult airway',
