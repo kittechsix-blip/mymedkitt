@@ -198,7 +198,7 @@ export const MASSIVE_HEMOPTYSIS_NODES: DecisionNode[] = [
     type: 'info',
     module: 3,
     title: 'Cold Saline Lavage',
-    body: '**Technique (bronchoscopic):**\n• 50 mL aliquots of saline at 4°C\n• Average total: ~500 mL until bleeding stops\n• Mechanism: vasoconstriction\n\n**Adverse effect:** Transient sinus bradycardia [2]\n\n**Topical Vasoconstrictors:**\n| Agent | Dose |\n|-------|------|\n| [Epinephrine](#/drug/epinephrine/hemoptysis topi) | 2 mL of 1:10,000 (0.1 mg/mL) |\n| [Phenylephrine](#/drug/phenylephrine/hemoptysis) | 5 mL of 80-100 mcg/mL |\n\n**Caution with epinephrine:** Risk of fatal arrhythmia reported [2]',
+    body: '**Technique (bronchoscopic):**\n• 50 mL aliquots of saline at 4°C\n• Average total: ~500 mL until bleeding stops\n• Mechanism: vasoconstriction\n\n**Adverse effect:** Transient sinus bradycardia [2]\n\n**Topical Vasoconstrictors:**\n| Agent | Dose |\n|-------|------|\n| [Epinephrine](#/drug/epinephrine/hemoptysis) | 2 mL of 1:10,000 (0.1 mg/mL) |\n| [Phenylephrine](#/drug/phenylephrine/hemoptysis) | 5 mL of 80-100 mcg/mL |\n\n**Caution with epinephrine:** Risk of fatal arrhythmia reported [2]',
     citation: [2],
     next: 'hemo-coag-reversal',
 
