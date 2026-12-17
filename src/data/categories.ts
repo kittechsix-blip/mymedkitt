@@ -2797,7 +2797,7 @@ export const DEFAULT_CATEGORIES: Category[] = [
         subtitle: 'Stimulation, retrieval, transfer, early pregnancy, medication effects',
         categoryId: 'ob-gyn',
         version: '1.0',
-        nodeCount: 27,
+        nodeCount: 29,
         entryNodeId: 'ivf-start',
       },
       {

@@ -147,6 +147,7 @@ export const TOOLBAR_CONFIGS: Record<string, ToolbarItem[]> = {
     { id: 'ivf-ohss-vte', label: 'OHSS Clots', icon: '🩸', action: 'calculator', target: 'ohss-vte' },
     { id: 'ivf-wells-pe', label: 'Wells PE', icon: '🫁', action: 'calculator', target: 'wells-pe' },
     { id: 'ivf-meds', label: 'Meds', icon: '💊', action: 'overlay', target: 'ivf-meds' },
+    { id: 'ivf-hcg', label: 'hCG Trend', icon: '📈', action: 'overlay', target: 'ft-loss-hcg' },
     { id: 'ivf-rei-call', label: 'REI Call', icon: '📞', action: 'overlay', target: 'ivf-rei-call' },
     { id: 'ivf-ohss-consult', label: 'OHSS Consult', icon: '🌡️', action: 'route', target: 'ohss' },
   ],

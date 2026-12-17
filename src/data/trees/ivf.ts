@@ -64,6 +64,15 @@ export const IVF_CITATIONS = [
   { num: 64, text: 'Vermey BG et al. · ART singleton pregnancies and placental anomalies. BJOG 2019;126(2):209-218 https://pubmed.ncbi.nlm.nih.gov/29740927/' },
   { num: 65, text: 'ACOG · Committee Opinion No. 660: Family Building Through Gestational Surrogacy. Obstet Gynecol 2016 https://doi.org/10.1097/AOG.0000000000001352' },
   { num: 68, text: 'Gullo G et al. · Ovarian Hyperstimulation Syndrome: Narrative Review and Legal Implications. J Pers Med 2024 https://pmc.ncbi.nlm.nih.gov/articles/PMC11433561/' },
+  { num: 69, text: 'van Bentem K et al. · The risk for the development of hypertensive complications in oocyte donation pregnancy: systematic review and individual participant data meta-analysis (DONOR IPD). Hum Reprod Update 2026;32(4):488-508 https://pmc.ncbi.nlm.nih.gov/articles/PMC13319335/' },
+  { num: 70, text: 'Zaat TR et al. · Obstetric and neonatal outcomes after natural versus artificial cycle frozen embryo transfer and the role of luteal phase support: systematic review and meta-analysis. Hum Reprod Update 2023;29(5):634-654 https://pmc.ncbi.nlm.nih.gov/articles/PMC10477943/' },
+  { num: 71, text: 'US Preventive Services Task Force · Aspirin Use to Prevent Preeclampsia and Related Morbidity and Mortality: Preventive Medication. Final recommendation statement, 28 Sep 2021 https://www.uspreventiveservicestaskforce.org/uspstf/document/RecommendationStatementFinal/low-dose-aspirin-use-for-the-prevention-of-morbidity-and-mortality-from-preeclampsia-preventive-medication' },
+  { num: 72, text: 'ACOG with SMFM · Practice Advisory: Low-Dose Aspirin Use for the Prevention of Preeclampsia and Related Morbidity and Mortality, Dec 2021 https://www.acog.org/clinical/clinical-guidance/practice-advisory/articles/2021/12/low-dose-aspirin-use-for-the-prevention-of-preeclampsia-and-related-morbidity-and-mortality' },
+  { num: 73, text: 'Sarmon KG et al. · Assisted reproductive technologies and the risk of stillbirth in singleton pregnancies: systematic review and meta-analysis. Fertil Steril 2021;116(3):784-792 https://pubmed.ncbi.nlm.nih.gov/34023069/' },
+  { num: 74, text: 'Theisen ACW et al. · In Vitro Fertilization and Placenta Accreta (spectrum): A Systematic Review. JBRA Assist Reprod 2026;30(2):364-370 https://pmc.ncbi.nlm.nih.gov/articles/PMC13318279/' },
+  { num: 75, text: 'Pandey S et al. · Obstetric and perinatal outcomes in singleton pregnancies resulting from IVF/ICSI: systematic review and meta-analysis. Hum Reprod Update 2012;18(5):485-503 https://pubmed.ncbi.nlm.nih.gov/22611174/' },
+  { num: 76, text: 'Matsuzaki S et al. · Obstetric Characteristics and Outcomes of Gestational Carrier Pregnancies: systematic review and meta-analysis. JAMA Netw Open 2024;7(7):e2422634 https://pmc.ncbi.nlm.nih.gov/articles/PMC11267414/' },
+  { num: 77, text: 'ASRM Ethics Committee · Consideration of the gestational carrier: an Ethics Committee opinion. Fertil Steril 2023;119(4):583-588 https://pubmed.ncbi.nlm.nih.gov/36863967/' },
 ];
 
 export const IVF_MODULE_LABELS = [
@@ -113,6 +122,7 @@ Jargon: [Questions and decoder](#/info/ivf-history).
       { label: 'Fever or pelvic pain days after retrieval', description: 'Infection, organ injury, bleeding', next: 'ivf-retrieval-fever', urgency: 'urgent' },
       { label: 'Not sure where she is in the cycle', description: 'Which emergency fits which stage', next: 'ivf-stage' },
       { label: 'Medication side effects, or what is she taking', description: 'Hormones and fertility drugs', next: 'ivf-meds-start' },
+      { label: 'Gestational carrier or donor eggs', description: 'She is the patient: who decides, who is told', next: 'ivf-carrier' },
       { label: 'Ready to hand off', description: 'Call the fertility clinic, return precautions, imaging safety', next: 'ivf-dispo' },
     ],
     citation: [1, 2, 16, 44],
@@ -333,7 +343,7 @@ Enlarged OHSS ovaries are friable and vascular. RCOG says paracentesis should av
 |---|---|
 | Mild | Bloating or discomfort, mild nausea or vomiting, mild dyspnea, diarrhea, enlarged ovaries [1] |
 | Moderate | Mild features plus ascites on ultrasound; Hct above 41%; WBC above 15,000 [1] |
-| Severe | Clinical ascites, hydrothorax, severe dyspnea, oliguria or anuria, intractable vomiting, low blood or central venous pressure, weight gain over 1 kg in 24 hours, syncope, severe abdominal pain, venous thrombosis [1] |
+| Severe | Clinical ascites, hydrothorax, severe dyspnea, oliguria or anuria, intractable vomiting, low blood or central venous pressure, weight gain over 1 kg in 24 hours, syncope, severe abdominal pain, venous thrombosis; Hct above 45%, WBC above 25,000, CrCl below 50 mL/min, creatinine above 1.6 mg/dL, sodium below 135, potassium above 5, raised liver enzymes [1] |
 | Critical | Anuria or acute renal failure, arrhythmia, thromboembolism, pericardial effusion, ARDS, sepsis [1] |
 
 **Early or late: the two societies disagree**
@@ -346,6 +356,9 @@ Enlarged OHSS ovaries are friable and vascular. RCOG says paracentesis should av
 Day 8 to 9 sits between the labels. Go by days since the trigger. Late OHSS follows the rising hCG of pregnancy and is more severe. [1, 2, 44]
 
 The two societies also use different severity cut-offs. Name the scheme you used when you call the fertility clinic. [1, 2]
+
+**Not everything is OHSS**
+The differential for abdominal pain in OHSS patients still includes ectopic pregnancy, cyst rupture, pelvic abscess, nephrolithiasis, pulmonary embolism, mesenteric ischemia, bowel obstruction, cholecystitis and appendicitis. [58]
 
 **This consult gives no fluid plan.** RCOG 2026 favors oral fluids guided by thirst and warns vigorous IV crystalloid may worsen ascites; ASRM 2016 calls fluid resuscitation the mainstay. The OHSS consult follows the latter. [2, 4] Treatment steps are in the [OHSS consult](#/tree/ohss).
 
@@ -367,10 +380,11 @@ Image credits: [Timeline page](#/info/ivf-timeline).`,
       { label: 'Mild or moderate features', description: 'Bloated, nauseated, enlarged ovaries', next: 'ivf-ohss-mild', urgency: 'urgent' },
       { label: 'Sudden severe one-sided pain', description: 'Do not stop at OHSS: torsion', next: 'ivf-torsion', urgency: 'critical' },
     ],
-    citation: [1, 2, 44],
+    citation: [1, 2, 44, 58],
     summary: 'Count days since the trigger, stage by features, then open the OHSS consult. This consult gives no fluid plan.',
     safetyLevel: 'warning',
     calculatorLinks: [
+      { kind: 'tree', id: 'pelvic-pain-female-hub', label: 'Pelvic pain hub' },
       { id: 'ohss-severity', label: 'OHSS severity' },
       { id: 'ivf-cycle-day', label: 'Cycle day' },
       { kind: 'tree', id: 'ohss', node: 'ohss-start', label: 'OHSS consult' },
@@ -384,6 +398,8 @@ Image credits: [Timeline page](#/info/ivf-timeline).`,
     body: `**Care setting: the sources differ**
 • RCOG: outpatient care is appropriate for mild or moderate OHSS and in selected cases of severe OHSS. [2]
 • Ovidrel label: if severe OHSS occurs, the patient should be hospitalized. [44]
+• RCOG, on admission: outpatient care needs "clear criteria with patient selection and access to hospital admission", and admission is "crucial in the care of those with critical OHSS, and those who may be at imminent risk of complications". [2]
+• The app's OHSS consult admits all severe cases. The ED reading is to treat severe OHSS as an admission unless the fertility unit takes over outpatient care. That reading is an app prompt, not RCOG text.
 
 **Labs that stage it**
 CBC (Hct, WBC), BMP (sodium, potassium, creatinine), liver tests, albumin and urine output. RCOG: under 300 mL in 24 hours suggests severe OHSS. [1, 2]
@@ -448,13 +464,14 @@ Treatment steps are in the [OHSS consult](#/tree/ohss).`,
 
 **Progesterone supplementation changes the work-up.** Serum progesterone is unreliable on supplementation, and different diagnostic algorithms should be used. [20, 23]
 
-See [First Trimester Emergencies](#/tree/first-trimester) and [Early Pregnancy RhoGAM Guidelines](#/tree/rhogam-early-pregnancy).`,
+See [First Trimester Emergencies](#/tree/first-trimester) and [Early Pregnancy RhoGAM Guidelines](#/tree/rhogam-early-pregnancy). Serial hCG: [how to read the trend](#/info/ft-loss-hcg).`,
     options: [
       { label: 'Shock, rigid belly or free fluid', description: 'Ruptured ectopic or heterotopic pregnancy', next: 'ivf-ectopic', urgency: 'critical' },
       { label: 'Intrauterine pregnancy seen', description: 'Is the search over?', next: 'ivf-iup-seen', urgency: 'urgent' },
       { label: 'No pregnancy seen yet', description: 'Pregnancy of unknown location', next: 'ivf-pul', urgency: 'urgent' },
       { label: 'Bleeding with a subchorionic hematoma on ultrasound', description: 'Hematoma after ART', next: 'ivf-sch' },
       { label: 'Twins or more', description: 'Multiple gestation', next: 'ivf-multiple' },
+      { label: 'Established pregnancy: what runs higher after ART', description: 'Previa, abruption, preeclampsia, stillbirth, aspirin', next: 'ivf-preg-risks' },
     ],
     citation: [20, 21, 23],
     summary: 'Bleeding with pain after transfer is ectopic or heterotopic until proven otherwise; an intrauterine pregnancy does not exclude it.',
@@ -546,7 +563,7 @@ Give return precautions for pain, heavy bleeding or fainting, and arrange follow
 
 Serum progesterone is unreliable on supplementation. [20, 23]
 
-Management steps and follow-up rules: [First Trimester Emergencies, pregnancy of unknown location](#/tree/first-trimester/node/ft-pul).`,
+Management steps and follow-up rules: [First Trimester Emergencies, pregnancy of unknown location](#/tree/first-trimester/node/ft-pul). Serial hCG: [how to read the trend](#/info/ft-loss-hcg).`,
     recommendation: 'After IVF, no pregnancy seen yet is a pregnancy of unknown location: 14.0% needed surgery in one study. Arrange gynecology or fertility clinic follow-up.',
     confidence: 'recommended',
     citation: [20, 23],
@@ -599,11 +616,62 @@ CDC 2023: 93.1% of ART infants were singletons and 88.8% of transfers were singl
 
 Part of the excess is infertility itself: previa OR 2.51 against subfertile women who conceived without ART. [60, 63, 64]
 
-In 40 OHSS pregnancies versus 80 IVF controls, preeclampsia was 21.2% versus 9.2% and preterm birth 36% versus 10.7%. [2, 68]`,
+In 40 OHSS pregnancies versus 80 IVF controls, preeclampsia was 21.2% versus 9.2% and preterm birth 36% versus 10.7%. [2, 68]
+
+More risks that run higher after ART, and aspirin: [What runs higher after ART](#/node/ivf-preg-risks). Hypertension pathway: [Hypertension in Pregnancy](#/tree/htn-pregnancy).`,
     recommendation: 'Multiple gestation is the strongest predictor of adverse outcomes after ART. Tell OB and the fertility clinic.',
     confidence: 'consider',
     citation: [2, 59, 60, 61, 62, 63, 64, 68],
     summary: 'Twins or more are the strongest predictor of adverse outcomes after ART; tell OB and the fertility clinic.',
+  },
+  {
+    id: 'ivf-preg-risks',
+    type: 'result',
+    module: 5,
+    title: 'Pregnancy after fertility treatment: what runs higher',
+    body: `ACOG CO 671 (2016, reaffirmed 2024) says "it remains unclear to what extent these associations might be related to the underlying cause(s) of infertility". Its numbers, ART versus pregnancies without ART, from older studies: [60]
+
+| Risk | ACOG CO 671 |
+|---|---|
+| Placenta previa | OR 6.0 |
+| Abruption | OR 2.4 |
+| Preeclampsia | OR 2.7 |
+| Cesarean | OR 2.3 |
+| Vasa previa | 1 in 250 with IVF vs 1 in 2,500 without |
+| Stillbirth | 16.2 vs 2.3 per 1,000 (IVF/ICSI vs naturally occurring) |
+
+**Pooled analyses give smaller ratios (ART vs spontaneous singletons; abstracts)**
+
+| Outcome | Pooled estimate |
+|---|---|
+| Stillbirth | OR 1.82 (1.37 to 2.42) [73] |
+| Morbidly adherent placenta (accreta spectrum) | OR 2.27 (1.79 to 2.87) [64] |
+| Antepartum hemorrhage (IVF/ICSI singletons) | RR 2.49 (2.30 to 2.69) [75] |
+| Hypertensive disorders | RR 1.49 (1.39 to 1.59) [75] |
+| Preterm delivery | RR 1.54 (1.47 to 1.62) [75] |
+| Gestational diabetes | RR 1.48 (1.33 to 1.66) [75] |
+| Perinatal mortality | RR 1.87 (1.48 to 2.37) [75] |
+
+Accreta in single studies varies widely (RR 2.12 to 13.2), and some find frozen transfer above fresh (RR 3.89 vs 1.46 in one). [74]
+
+Part of the excess is infertility itself. ART against subfertile women who conceived without ART: previa OR 2.51 (2.12 to 2.98), abruption OR 1.61 (1.33 to 1.95). [64]
+
+**What changes the risk**
+
+| Factor | Finding |
+|---|---|
+| Donor eggs | Preeclampsia, oocyte donation vs autologous pregnancies: aOR 2.28 (1.88 to 2.78) one-stage and 2.39 (1.94 to 2.94) two-stage. Two estimates of the same comparison; high certainty [69] |
+| Natural vs artificial cycle frozen transfer | Preeclampsia OR 0.50 (0.42 to 0.60), hypertensive disorders OR 0.60, preterm birth OR 0.80, placenta previa OR 0.84, postpartum hemorrhage OR 0.43. Programmed (artificial) cycles carried more of each. Quality of evidence very low to moderate [70] |
+
+SOGC: donor oocytes "can increase the risks of low birth weight and preeclampsia". [59]
+
+**Aspirin**
+The ACOG/SMFM Practice Advisory (Dec 2021) lists "In vitro fertilization" among the moderate-risk factors; low-dose aspirin (81 mg/d) is recommended for pregnant individuals with more than one of several moderate-risk factors. [72] USPSTF lists "In vitro conception" as a moderate-risk factor and says those with 2 or more "may also benefit from low-dose aspirin", with less certain evidence. [71] Use clinical judgment and OB input. See [Hypertension in Pregnancy](#/tree/htn-pregnancy/node/htnp-asa-prophylaxis).`,
+    recommendation: 'Tell OB and the fertility clinic this is an ART pregnancy. Previa, abruption, preeclampsia, stillbirth and accreta run higher, and part of that is infertility itself.',
+    confidence: 'consider',
+    citation: [59, 60, 64, 69, 70, 71, 72, 73, 74, 75],
+    summary: 'Tell OB this is an ART pregnancy: previa, abruption, preeclampsia, stillbirth and accreta run higher; IVF is a moderate aspirin factor.',
+    calculatorLinks: [{ kind: 'tree', id: 'htn-pregnancy', label: 'Hypertension in pregnancy' }],
   },
 
   // ------------------------------------------------------------------ Module 6: Clots, drugs, hand-off
@@ -696,13 +764,17 @@ Brain imaging first; open [Stroke](#/tree/stroke) or [CVST](#/tree/cvst). Our so
     title: 'What is she taking, and what does it do?',
     body: `Stimulation and luteal-support drugs share a few ED problems: OHSS, torsion, clots and injection reactions. The [medication table](#/info/ivf-meds) lists each drug, its class and its label effects.
 
+**Ask what she is taking, and what dose she names:** progesterone (vaginal, injection or oral), estradiol, low-dose aspirin, LMWH.
+
+**App prompt, not a study finding:** do not change or stop luteal support (progesterone, estradiol) without speaking to her fertility clinic. The ASRM patient fact sheet says that if a pregnancy takes place, progesterone "may continue throughout the first trimester". [46] Aspirin and LMWH: continue or stop per the fertility clinic and OB. If she bleeds on LMWH or aspirin, tell both which drug and when it was last taken.
+
 Pick the symptom.`,
     options: [
       { label: 'Headache or visual symptoms', description: 'Clomiphene, pituitary apoplexy, OHSS clots', next: 'ivf-meds-visual', urgency: 'urgent' },
       { label: 'Positive pregnancy test soon after the trigger', description: 'hCG can cause it', next: 'ivf-hcg-false' },
       { label: 'Mood, hot flashes, injection reactions or allergy', description: 'Label effects by drug', next: 'ivf-meds-effects' },
     ],
-    citation: [44, 47, 48, 51],
+    citation: [44, 46, 47, 48, 51],
     summary: 'Gonadotropins, antagonists, trigger, estradiol, progesterone: pick the symptom; the table lists each drug and its label effects.',
   },
   {
@@ -714,7 +786,7 @@ Pick the symptom.`,
 
 ACOG: exogenous hCG levels should decrease within 24 to 48 hours after administration, provided no later doses were taken. [45]
 
-**Not in our sources:** how many days until a home test is reliably negative, and which day to test beta-hCG after transfer. Ask the fertility clinic for the trigger date, dose and timing.
+**Not in our sources:** how many days until a home test is reliably negative, and which day to test beta-hCG after transfer. Ask the fertility clinic for the trigger date, dose and timing. Serial hCG: [how to read the trend](#/info/ft-loss-hcg).
 
 A positive test can be a real pregnancy (transfer, IUI or intercourse after the trigger). With pain or bleeding, work up for ectopic: [bleeding or pain after transfer](#/node/ivf-early-preg).`,
     recommendation: 'A positive test can be a real pregnancy (transfer, IUI or intercourse after the trigger). With pain or bleeding, work up for ectopic: [bleeding or pain after transfer](#/node/ivf-early-preg). No source gives a number of days, so ask the fertility clinic for the trigger date and timing.',
@@ -774,6 +846,36 @@ All drugs side by side: [Medication table](#/info/ivf-meds).`,
     summary: 'Most label effects are local or mild; flag anaphylaxis with GnRH antagonists, OHSS and clots, and call the fertility clinic.',
   },
   {
+    id: 'ivf-carrier',
+    type: 'result',
+    module: 6,
+    title: 'Gestational carrier or donor eggs: she is the patient',
+    body: `**The carrier is your patient.** ACOG CO 660: clinicians caring for a pregnant gestational carrier "should communicate clearly to the patient the primacy of her right to autonomous decision making related to her health and her pregnancy, which includes the right to choose what information she does and does not wish to receive or share." [65]
+• **Medical decisions are hers:** "The obstetrician should not look for input from the intended parent(s) when medical decisions are being made during pregnancy, labor, or delivery." [65]
+• **Sharing information:** only "with the express consent of the pregnant patient". The contract often holds that consent; "In the absence of such a provision, the treating physician must obtain the pregnant patient's informed consent before any disclosure regarding the health of the patient or fetus is made to the intended parent(s)." [65]
+• **ASRM Ethics Committee (2023):** carriers "have autonomy in making their own decisions regarding medical care and should be free from undue influences by the stakeholders involved". [77]
+
+**App prompt, not a quote:** confirm who she wants involved before you share with intended parents, an agency or a clinic.
+
+**Outcomes in carrier pregnancies (6 studies)**
+
+| Compared with | Hypertensive disorders |
+|---|---|
+| General pregnancies (non-carrier ART and non-ART) | aOR 1.44 (1.13 to 1.84) |
+| Non-carrier ART pregnancies | aOR 0.86 (0.45 to 1.64) |
+
+Cesarean risk was comparable with general pregnancies (aOR 1.06, 0.90 to 1.25). Severe maternal morbidity and mortality were rare. [76]
+
+**Donor-egg pregnancies have higher preeclampsia risk.** SOGC: donor oocytes "can increase the risks of low birth weight and preeclampsia". [59] The 2026 DONOR analysis found aORs for preeclampsia of 2.28 (one-stage) and 2.39 (two-stage), two estimates of the same comparison, versus autologous pregnancies. [69] That evidence is for donor-oocyte pregnancies; it does not say every carrier pregnancy is affected.
+
+**Ask:** the clinic and agency contact, and who holds the medical record for the pregnancy.`,
+    recommendation: 'The carrier is the patient. Confirm who she wants involved before you share anything with the intended parents, an agency or a clinic.',
+    confidence: 'recommended',
+    citation: [59, 65, 69, 76, 77],
+    summary: 'She is the patient: confirm who she wants involved before you share anything with intended parents, an agency or a clinic.',
+    calculatorLinks: [{ kind: 'tree', id: 'htn-pregnancy', label: 'Hypertension in pregnancy' }],
+  },
+  {
     id: 'ivf-dispo',
     type: 'result',
     module: 6,
@@ -788,11 +890,20 @@ Shortness of breath; very little urine (RCOG: under 300 mL in 24 hours suggests 
 
 If she is not yet pregnant (stimulation, after retrieval), that opinion does not apply directly. Bedside ultrasound first for blood, torsion, ectopic or ascites is the app's inference.
 
+**Tell her, in plain words**
+• Why you are worried and what you found.
+• A positive test soon after a trigger shot can be the injection. [44]
+• A pregnancy in the uterus does not rule out one outside it. [21]
+• OHSS can last longer if she is pregnant. [44]
+• Who to call, and when to come back.
+
+**A loss or a complication after months or years of treatment is heavy.** Say so plainly. If the pregnancy ends: [First Trimester Emergencies](#/tree/first-trimester).
+
 **Gestational carrier or donor eggs**
-ACOG: the carrier has primacy of autonomy. Share information with the intended parents only with her consent. [65]`,
+ACOG: the carrier has primacy of autonomy. Share information with the intended parents only with her consent. [65] More: [Gestational carrier or donor eggs](#/node/ivf-carrier).`,
     recommendation: 'Call the fertility clinic before disposition, give return precautions, and do not withhold needed imaging in a pregnant patient.',
     confidence: 'recommended',
-    citation: [1, 2, 3, 12, 42, 65],
+    citation: [1, 2, 3, 12, 21, 42, 44, 65],
     summary: 'Call the fertility clinic before disposition, give return precautions, and do not withhold needed imaging in pregnancy.',
   },
 ];

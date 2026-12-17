@@ -75,7 +75,7 @@ export const IVF_INFO_PAGES = {
         id: 'ivf-history',
         title: 'IVF Complications: Questions and decoder',
         subtitle: 'What to ask, and what the clinic words mean',
-        citations: pick(1, 2, 5, 6, 8, 16, 36, 44, 48, 65),
+        citations: pick(1, 2, 5, 6, 8, 16, 36, 44, 47, 48, 55, 65),
         sections: [
             {
                 heading: 'Ask these 5 questions',
@@ -83,11 +83,11 @@ export const IVF_INFO_PAGES = {
             },
             {
                 heading: 'Also ask',
-                body: 'Prior OHSS, polycystic ovaries, antral follicle count above 24, AMH above 3.4 ng/mL (ASRM risk list). [1]\n\nWhether she is a gestational carrier or used donor eggs. The carrier has primacy of autonomy; share information with intended parents only with her consent. [65]',
+                body: 'Prior OHSS, polycystic ovaries, antral follicle count above 24, AMH above 3.4 ng/mL (ASRM risk list). [1]\n\nWhether she is a gestational carrier or used donor eggs. The carrier has primacy of autonomy; share information with intended parents only with her consent. [65] [Gestational carrier](#/node/ivf-carrier)\n\nMedicines now: progesterone, estradiol, aspirin, LMWH. The clinic name and a 24-hour number.',
             },
             {
                 heading: 'Jargon decoder',
-                body: 'The app\'s own plain wording, anchored to the cited sources.\n\nTrigger: The final injection, hCG or a GnRH agonist, that gives the ovulatory dose. [1][5]\nStimulation: Gonadotropin injections that grow many follicles and enlarge the ovaries. [48]\nRetrieval: Needle aspiration of eggs by transvaginal ultrasound, usually under sedation. [6][8]\nFresh transfer: Embryo transfer soon after retrieval.\nFrozen transfer (FET): Transfer in a later cycle, with natural or programmed endometrial preparation.\nFreeze-all: All embryos frozen for later transfer. ESHRE recommends a GnRH agonist trigger with freeze-all for women at risk of OHSS. [5]\nLuteal support: Progesterone (vaginal, IM or oral), sometimes estradiol, hCG or a GnRH agonist. [36]\nREI: The reproductive endocrinologist, the fertility specialist.',
+                body: 'The app\'s own plain wording, anchored to the cited sources.\n\nOvulation induction: Pills (clomiphene, letrozole) or injections to make her ovulate. [47][55]\nIUI: Sperm placed in the uterus. No egg retrieval.\nTrigger: The final injection, hCG or a GnRH agonist, that gives the ovulatory dose. [1][5]\nStimulation: Gonadotropin injections that grow many follicles and enlarge the ovaries. [48]\nRetrieval: Needle aspiration of eggs by transvaginal ultrasound, usually under sedation. [6][8]\nFresh transfer: Embryo transfer soon after retrieval.\nFrozen transfer (FET): Transfer in a later cycle, with natural or programmed endometrial preparation.\nFreeze-all: All embryos frozen for later transfer. ESHRE recommends a GnRH agonist trigger with freeze-all for women at risk of OHSS. [5]\nLuteal support: Progesterone (vaginal, IM or oral), sometimes estradiol, hCG or a GnRH agonist. [36]\nDonor oocytes: Eggs from another woman.\nGestational carrier: She carries an embryo for intended parents.\nREI: The reproductive endocrinologist, the fertility specialist.',
             },
         ],
     },

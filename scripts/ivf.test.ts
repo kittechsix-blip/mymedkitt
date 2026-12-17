@@ -71,9 +71,9 @@ test('IVF: critical actions resolve and the registered shape matches', () => {
   assert.equal(meta.title, 'IVF Complications');
 });
 
-test('IVF: toolbar has 8 to 10 tools and every one resolves', () => {
+test('IVF: toolbar has 8 to 11 tools and every one resolves', () => {
   const tools = TOOLBAR_CONFIGS[id];
-  assert.ok(tools.length >= 8 && tools.length <= 10, String(tools.length));
+  assert.ok(tools.length >= 8 && tools.length <= 11, String(tools.length));
   assert.ok(TOOLBAR_OVERFLOW.has(id));
   assert.ok(tools.filter(t => t.pinned).length <= 5);
   const calcSrc = readFileSync('src/components/calculator.ts', 'utf8');
