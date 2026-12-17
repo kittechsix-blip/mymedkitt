@@ -451,7 +451,7 @@ export const AFIB_RVR_NODES: DecisionNode[] = [
     type: 'info',
     module: 4,
     title: 'Add IV Magnesium',
-    body: 'IV [Magnesium Sulfate](#/drug/magnesium-sulfate)\n\n\u2022 2\u20134 grams IV bolus, may follow with continuous infusion\n\u2022 Blocks slow calcium channels in SA and AV nodes\n\u2022 Minimal toxicity \u2014 one meta-analysis detected no adverse events\n\u2022 Even if cardioversion doesn\u2019t occur, magnesium reduces heart rate and augments efficacy of other antiarrhythmics\n\u2022 Contraindicated if GFR <30 mL/min or oliguria \u2014 use intermittent boluses instead\n\u2022 Target serum level ~3\u20134 mg/dL for optimal antiarrhythmic effect',
+    body: 'IV [Magnesium Sulfate](#/drug/magnesium-sulfate)\n\n\u2022 2\u20134 grams IV bolus, may follow with continuous infusion\n\u2022 Blocks slow calcium channels in SA and AV nodes\n\u2022 Minimal toxicity \u2014 one meta-analysis detected no adverse events\n\u2022 Even if cardioversion doesn\u2019t occur, magnesium reduces heart rate and augments efficacy of other antiarrhythmics\n\u2022 GFR <30 mL/min or oliguria: risk of magnesium intoxication. Avoid continuous infusion. If a bolus is judged necessary, use caution: monitor serum magnesium, check knee reflexes and urine output (at least 100 mL over the prior 4 h) before each dose, and have IV calcium ready. Label maximum in severe renal insufficiency: 20 g/48 h\n\u2022 Target serum level ~3\u20134 mg/dL for optimal antiarrhythmic effect',
     citation: [1, 6],
     treatment: {
       firstLine: {
