@@ -1,4 +1,4 @@
-// Pure classification of docs/ files into the service worker's two precache tiers.
+// Pure classification of docs/ files into the service worker's precache tiers.
 // Imported by scripts/deploy-cache-sync.mjs (generator) and scripts/sw-precache.test.mjs.
 //
 //   CORE  - precached at SW install; everything needed to open any consult, drug,
@@ -6,7 +6,9 @@
 //   LAZY  - warmed in the background after the app is idle (see 'warm-cache' in docs/sw.js)
 //           or cached on first open: infographics, procedure media, skill bundle, and any
 //           non-JS/JSON asset over LAZY_SIZE_BYTES.
-//   null  - never precached (images/, assets/icons/source, visual-review, sw.js, other types).
+//   BUNDLE- docs/bundle/*-<hash>.js: the app itself. Cached at install in a cache that outlives deploys.
+//   null  - never precached (images/, assets/icons/source, visual-review, sw.js, other types), and the separate
+//           compiled modules: production runs the bundle built from them (scripts/build-bundle.mjs).
 
 import { readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -23,6 +25,21 @@ const CORE_DIRS = ['procedures/'];
 // paint them on every cold start, so they must work offline from install.
 const FORCE_CORE = new Set(['assets/mymedkitt-bag-transparent.png']);
 
+// WAY BACK to the separate files: set this to false, put <script src="app.js" type="module"></script> in place of
+// bundle/start.js in docs/app.html, and deploy. No database step.
+export const SHIP_BUNDLE = true;
+
+// Folders of compiled app modules. They stay in docs/ for scripts, tests and previews, and as the way back.
+const MODULE_DIRS = /^(components|config|data|models|services|types)\//;
+// Loaded by their own page with a script tag, not by the app bundle.
+const PAGE_SCRIPTS = new Set(['config/components.js', 'components/pwa-install-hero.js']);
+
+/** True for a compiled module of the app: part of the bundle's source. */
+export function isAppModule(rel) {
+  const r = rel.replace(/\\/g, '/').replace(/^\.\//, '');
+  return r === 'app.js' || (r.endsWith('.js') && MODULE_DIRS.test(r) && !PAGE_SCRIPTS.has(r));
+}
+
 /** True when the relative docs path must never be precached. */
 export function isExcluded(rel) {
   const r = rel.replace(/\\/g, '/');
@@ -33,12 +50,14 @@ export function isExcluded(rel) {
   return false;
 }
 
-/** @returns {'core'|'lazy'|null} rel is relative to docs/, no leading './' */
+/** @returns {'core'|'lazy'|'bundle'|null} rel is relative to docs/, no leading './' */
 export function classifyAsset(rel, size = 0) {
   const r = rel.replace(/\\/g, '/').replace(/^\.\//, '');
   if (isExcluded(r)) return null;
   const name = r.split('/').pop();
   if (name === '.DS_Store' || !CACHEABLE.test(name)) return null;
+  if ((SHIP_BUNDLE && isAppModule(r)) || r === 'bundle/releases.json') return null;
+  if (r.startsWith('bundle/') && r !== 'bundle/start.js') return 'bundle';
   if (LAZY_DIRS.some((d) => r.startsWith(d))) return 'lazy';
   if (CORE_DIRS.some((d) => r.startsWith(d))) return 'core';
   if (FORCE_CORE.has(r)) return 'core';
@@ -46,10 +65,11 @@ export function classifyAsset(rel, size = 0) {
   return 'core';
 }
 
-/** Walk docs/ and return { core: [{path,size}], lazy: [{path,size}] }, sorted, paths as './rel'. */
+/** Walk docs/ and return { core, lazy, bundle }, each [{path,size}], sorted, paths as './rel'. */
 export function collectAssets(docsDir) {
   const core = [];
   const lazy = [];
+  const bundle = [];
   (function walk(dir) {
     for (const entry of readdirSync(dir)) {
       const full = join(dir, entry);
@@ -60,8 +80,9 @@ export function collectAssets(docsDir) {
       const tier = classifyAsset(rel, st.size);
       if (tier === 'core') core.push({ path: './' + rel, size: st.size });
       else if (tier === 'lazy') lazy.push({ path: './' + rel, size: st.size });
+      else if (tier === 'bundle') bundle.push({ path: './' + rel, size: st.size });
     }
   })(docsDir);
   const byPath = (a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0);
-  return { core: core.sort(byPath), lazy: lazy.sort(byPath) };
+  return { core: core.sort(byPath), lazy: lazy.sort(byPath), bundle: bundle.sort(byPath) };
 }

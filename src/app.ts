@@ -375,6 +375,12 @@ function handleTricksSpecialty(params: RouteParams): void {
   renderTricksSpecialty(main, params['specialtyId'] ?? '', params['anchorId']);
 }
 
+/** True until a first screen is drawn: app.html's own "Loading..." placeholder does not count as one. */
+function nothingOpenYet(): boolean {
+  const main = document.getElementById('main-content');
+  return !main || main.children.length === 0 || !!main.querySelector('#boot-loading');
+}
+
 function handleNotFound(): void {
   removeContextualToolbar();
   showGlobalTabBar('');
@@ -448,11 +454,7 @@ async function init(): Promise<void> {
   // view is the splash / nothing (direct URL hit or share-link), render the
   // dashboard first so the close-x has somewhere meaningful to dismiss back to.
   router.on('/info/:id', (params) => {
-    const main = document.getElementById('main-content');
-    const isEmpty = !main || main.children.length === 0;
-    if (isEmpty) {
-      handleHome({} as RouteParams);
-    }
+    if (nothingOpenYet()) handleHome({} as RouteParams);
     const ok = showInfoModal(params.id);
     if (!ok) {
       handleNotFound();
@@ -460,8 +462,7 @@ async function init(): Promise<void> {
   });
   // Search-result deep link: same overlay, scrolled to and flashed on one section of the page.
   router.on('/info/:id/at/:anchor', (params) => {
-    const main = document.getElementById('main-content');
-    if (!main || main.children.length === 0) handleHome({} as RouteParams);
+    if (nothingOpenYet()) handleHome({} as RouteParams);
     if (!showInfoModal(params.id, params.anchor)) handleNotFound();
   });
   router.on('/hubs', handleHubsHome);

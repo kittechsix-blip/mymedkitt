@@ -1,5 +1,5 @@
-// myMedKitt — Boot Guard (plain script, loaded before app.js; CSP-safe, no inline handlers)
-// Startup loads about 300 module files. If any ONE fails (dropped packet, server 429), the module graph
+// myMedKitt — Boot Guard (plain script, loaded before the app; CSP-safe, no inline handlers)
+// Startup loads many module files. If any ONE fails (dropped packet, server 429), the module graph
 // never runs and the page used to sit on "Loading..." forever. This script notices, reloads by itself up
 // to twice (files that did arrive come from cache), then shows a message with Try again.
 (function () {
@@ -62,10 +62,10 @@
   ['pointerdown', 'keydown'].forEach(function (ev) {
     window.addEventListener(ev, function () { touched = true; }, { capture: true, passive: true });
   });
-  // app.js, or any file it imports, failed to download: the error lands on the script tag and does not bubble.
+  // bundle/start.js, the app file, or any file it imports, failed to download: the error lands on the script tag and does not bubble.
   window.addEventListener('error', function (ev) {
     var t = ev.target;
-    if (t && t.tagName === 'SCRIPT' && t.type === 'module') onBootFailed();
+    if (t && t.tagName === 'SCRIPT' && (t.type === 'module' || /\/bundle\/start\.js$/.test(t.src))) onBootFailed();
     // A saved older file mixed with a newer one fails at link time: that error lands on window.
     else if (/does not provide an export named/i.test(ev.message || '')) onBootFailed();
   }, true);

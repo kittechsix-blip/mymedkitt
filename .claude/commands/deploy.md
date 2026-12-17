@@ -138,6 +138,7 @@ Compile TypeScript, sync caches, push to GitHub Pages, and sync Supabase.
    - **Generates** `supabase-hotfix-update.sql` with UPDATE statements for changed nodes
    - **Bumps** `DATA_VERSION` in both `src/services/cache-db.ts` and `docs/services/cache-db.js` → forces IndexedDB wipe
    - **Bumps** `CACHE_NAME` version in `docs/sw.js` → triggers service worker update
+   - **Builds the app bundle** into `docs/bundle/` (`scripts/build-bundle.mjs`). **This is what production runs.** The separate compiled files in `docs/` are its source; changing them without rebuilding changes nothing for users.
 
    Optional flags:
    - `--dry-run` — preview changes without writing anything
@@ -148,6 +149,16 @@ Compile TypeScript, sync caches, push to GitHub Pages, and sync Supabase.
    ```bash
    bunx tsc --skipLibCheck --noUnusedLocals false
    ```
+
+3b. **MANDATORY — Bundle freshness gate.** Run it here, and again after ANY rebase, recompile or `docs/` edit, right before the push:
+   ```bash
+   bun scripts/build-bundle.mjs --check
+   ```
+   **If it fails**, rerun step 3 with `--skip-data-version --skip-sw` (rebuilds the bundle and the saved-file list), then stage `docs/bundle/` and `docs/sw.js`.
+
+   **Rebase conflict in `docs/bundle/` or `docs/sw.js`:** never hand-merge. `git checkout origin/main -- docs/bundle docs/sw.js`, finish the rebase, recompile, rerun step 3.
+
+   `docs/bundle/` keeps the files of the last 12 releases, so a page left open through a deploy keeps working. The builder adds and removes them; never delete any by hand.
 
 4. **MANDATORY — Supabase sync for changed tree/node data:**
    **The app loads from Supabase FIRST. If Supabase has stale data, users see stale content regardless of hardcoded fixes or cache bumps.** This step is NOT optional when any tree node content changes.
@@ -256,6 +267,7 @@ Compile TypeScript, sync caches, push to GitHub Pages, and sync Supabase.
    # sessions and the auto-bumped DATA_VERSION/SW cache files can collide.
    git add <files-you-touched-in-src> <files-you-touched-in-docs>
    git add docs/sw.js src/services/cache-db.ts docs/services/cache-db.js 2>/dev/null || true
+   git add -A docs/bundle   # generated folder: added, changed and removed files all belong to the release
 
    # Commit + push (with auto-fallback to /tmp on EDEADLK):
    ~/Desktop/claude-brain/bin/git-via-tmp.sh myMedKitt "<commit message>"
@@ -274,7 +286,7 @@ Compile TypeScript, sync caches, push to GitHub Pages, and sync Supabase.
 - The three-tier fallback is Supabase → IndexedDB → hardcoded. Supabase WINS. If Supabase is stale, users see stale content.
 - NEVER push without checking `git status docs/` first — forgotten compiled files are silent production bugs
 - ALWAYS sync Supabase when tree/node data changes — this is the #1 cause of "my changes aren't showing" bugs
-- The SW uses network-first for JS/HTML/CSS. On upgrade it posts `sw-activated` and the page reloads itself at a safe moment (immediately on Home, after the case otherwise) — see `src/services/app-update.ts`. It never calls `client.navigate()`.
+- The SW uses network-first for HTML/CSS/JSON and `bundle/start.js`; the hashed files in `bundle/` come from the saved copy. On upgrade it posts `sw-activated` and the page reloads itself at a safe moment (immediately on Home, after the case otherwise) — see `src/services/app-update.ts`. It never calls `client.navigate()`.
 - If a user reports stale content despite proper deploy, send them to: `https://kittechsix-blip.github.io/mymedkitt/clear.html`
 - This is the **project-level** deploy skill — it takes priority over the global `/deploy` skill
 - myMedKitt and MedKitt share the same Supabase instance — SQL updates affect both apps

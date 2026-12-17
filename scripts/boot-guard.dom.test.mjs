@@ -63,6 +63,19 @@ for (const [name, path] of [['a file app.js imports', '/components/rapid-card.js
   });
 }
 
+for (const path of ['/bundle/start.js', '/bundle/(entry)', '/bundle/(info pages)']) {
+  test(`bundle: one lost file recovers by itself: ${path}`, async () => {
+    const rel = JSON.parse(/__MK_RELEASE = (\{.*\});/.exec(await readFile(join(DOCS, 'bundle/start.js'), 'utf8'))[1]);
+    const p = path.replace('(entry)', rel.entry).replace('(info pages)', rel.chunks['data/info-pages.js']);
+    const { ctx, page } = await open();
+    shouldFail = failTimes(p, 1);
+    await page.goto(base + LINK.replace('#', '?bundle=1#'));
+    await page.waitForSelector(CARD, { timeout: 15000 });
+    assert.equal(failed, 1, 'the file really was refused');
+    await ctx.close();
+  });
+}
+
 test('a file that never arrives ends on a message, not a loop; Try again works once it is back', async () => {
   const { ctx, page } = await open();
   let loads = 0; page.on('load', () => loads++);
@@ -100,26 +113,27 @@ test('first visit: never reloads while the legal boxes are being ticked', async 
 test('service worker: saves files a few at a time, and opens from saved copies when the host answers 429', async () => {
   swOn = true;
   const { ctx, page } = await open({ sw: 'allow' });
-  await page.goto(base + 'app.html');
+  await page.goto(base + 'app.html?bundle=1');
   await page.waitForSelector('.dashboard', { timeout: 20000 });
   await page.waitForFunction(() => navigator.serviceWorker.controller !== null, null, { timeout: 60000 });
   const saved = await page.evaluate(async () => { let n = 0; for (const k of await caches.keys()) if (!/lazy/.test(k)) n += (await (await caches.open(k)).keys()).length; return n; });
-  assert.ok(saved > 900, `saved=${saved}`);
+  assert.ok(saved > 600, `saved=${saved}`);
+  await page.reload(); await page.waitForSelector('.dashboard'); // a visit the worker saw, so this address is saved
   shouldFail = () => true;
   await page.goto('about:blank');
-  await page.goto(base + LINK);
+  await page.goto(base + LINK.replace('#', '?bundle=1#'));
   await page.waitForSelector(CARD, { timeout: 15000 });
-  assert.ok(failed > 200, `host refused ${failed}`);
+  assert.ok(failed > 5, `host refused ${failed}`);
   await ctx.close();
 });
 
 test('service worker installs through a pool, not all at once', async () => {
   const sw = await readFile(join(DOCS, 'sw.js'), 'utf8');
   const listeners = {}; let running = 0, top = 0, calls = 0; const flaky = new Set(), asked = new Set();
-  const cache = { add: async (a) => { calls++; asked.add(a); running++; top = Math.max(top, running); await new Promise((r) => setImmediate(r)); running--; if (a === './app.js' && !flaky.has(a)) { flaky.add(a); throw new Error('429'); } } };
+  const cache = { keys: async () => [], add: async (r) => { const a = r.url || r; calls++; asked.add(a); running++; top = Math.max(top, running); await new Promise((r) => setImmediate(r)); running--; if (a === './boot-guard.js' && !flaky.has(a)) { flaky.add(a); throw new Error('429'); } } };
   const self = { registration: { scope: 'http://x/' }, location: { origin: 'http://x' }, addEventListener: (n, f) => { listeners[n] = f; }, skipWaiting() {} };
-  new Function('self', 'caches', 'fetch', 'setTimeout', sw)(self, { open: async () => cache }, null, (f) => setImmediate(f));
+  new Function('self', 'caches', 'fetch', 'Request', 'setTimeout', sw)(self, { open: async () => cache }, null, function (url) { this.url = url; }, (f) => setImmediate(f));
   let done; listeners.install({ waitUntil: (p) => { done = p; } }); await done;
-  assert.ok(calls > 900, `calls=${calls}`); assert.ok(top <= 8, `top=${top}`);
+  assert.ok(calls > 600, `calls=${calls}`); assert.ok(top <= 8, `top=${top}`);
   assert.equal(calls, asked.size + 1, 'the one refused file was asked for again');
 });

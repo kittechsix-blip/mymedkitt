@@ -8,21 +8,30 @@ import { classifyAsset, collectAssets } from './sw-precache-classify.mjs';
 import { writeStableJson } from './lib/write-stable-json.mjs';
 
 const docs = join(dirname(fileURLToPath(import.meta.url)), '..', 'docs');
-const { core, lazy } = collectAssets(docs);
+const { core, lazy, bundle } = collectAssets(docs);
 const coreSet = new Set(core.map((f) => f.path));
 const lazySet = new Set(lazy.map((f) => f.path));
 
 test('docs has a meaningful number of files (the walk really looked)', () => {
-  assert.ok(core.length > 300, `core=${core.length}`);
+  assert.ok(core.length > 150, `core=${core.length}`);
   assert.ok(lazy.length > 100, `lazy=${lazy.length}`);
 });
 
-test('every data/trees, services and components js file is CORE', () => {
+test('the separate compiled modules are not saved; the bundle built from them is', () => {
   for (const dir of ['data/trees', 'services', 'components']) {
-    const files = readdirSync(join(docs, dir)).filter((f) => f.endsWith('.js'));
+    const files = readdirSync(join(docs, dir)).filter((f) => f.endsWith('.js') && f !== 'pwa-install-hero.js');
     assert.ok(files.length > 0, dir);
-    for (const f of files) assert.ok(coreSet.has(`./${dir}/${f}`), `${dir}/${f} must be CORE`);
+    for (const f of files) assert.ok(!coreSet.has(`./${dir}/${f}`) && !lazySet.has(`./${dir}/${f}`), `${dir}/${f}`);
   }
+  assert.ok(bundle.length > 400, `bundle=${bundle.length}`);
+  assert.ok(coreSet.has('./bundle/start.js'), 'the file that opens the app');
+  assert.ok(coreSet.has('./data/node-tree-map.json'), 'data files the app fetches stay saved');
+});
+
+test('docs/sw.js lists exactly the bundle files on disk', () => {
+  const sw = readFileSync(join(docs, 'sw.js'), 'utf8');
+  const list = (n) => [...new RegExp(`const ${n} = \\[([^\\]]*)\\]`).exec(sw)[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
+  assert.deepEqual([...list('BUNDLE_ASSETS'), ...list('BUNDLE_KEEP')].sort(), bundle.map((f) => f.path).sort());
 });
 
 test('infographics and skill are LAZY; procedure apps are CORE (offline from install)', () => {
@@ -54,7 +63,9 @@ test('classifier rules on synthetic paths', () => {
   assert.equal(classifyAsset('assets/big.png', 5_000_000), 'lazy');
   assert.equal(classifyAsset('assets/small.png', 1000), 'core');
   assert.equal(classifyAsset('data/huge.json', 9_000_000), 'core');
-  assert.equal(classifyAsset('data/trees/x.js', 9_000_000), 'core');
+  assert.equal(classifyAsset('data/trees/x.js', 9_000_000), null);
+  assert.equal(classifyAsset('bundle/dka-abcd1234.js', 9_000_000), 'bundle');
+  assert.equal(classifyAsset('bundle/start.js', 10), 'core');
   assert.equal(classifyAsset('assets/mymedkitt-bag-transparent.png', 515246), 'core');
 });
 

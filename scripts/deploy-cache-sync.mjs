@@ -375,6 +375,15 @@ if (!dryRun) {
 }
 
 // ---------------------------------------------------------------------------
+// 4.6. Rebuild the app bundle (docs/bundle/): what production runs. After the version bump and
+//      before Step 5, which lists its files. A failure stops the deploy: shipping without it
+//      would leave every phone on the previous app while the deploy looks done.
+// ---------------------------------------------------------------------------
+console.log('\n=== Step 4.6: Building the app bundle ===\n');
+if (!dryRun) execSync('bun scripts/build-bundle.mjs', { cwd: projectRoot, stdio: 'inherit' });
+else console.log('📝 Would run: bun scripts/build-bundle.mjs');
+
+// ---------------------------------------------------------------------------
 // 5. Regenerate SW precache asset list from docs/ contents
 //    Eliminates hand-maintained drift (the cause of the 2026-04 SW install
 //    failure where listed files breadcrumb-nav.js, lab-parser.js, etc. didn't
@@ -390,7 +399,12 @@ console.log('\n=== Step 5: Regenerating SW precache asset list ===\n');
 
   // Two-tier classification lives in scripts/sw-precache-classify.mjs (unit-tested).
   // CORE = install-time precache; LAZY = background-warmed (infographics, procedures, big media).
-  const { core, lazy } = collectAssets(docsDir);
+  const { core, lazy, bundle } = collectAssets(docsDir);
+  const releases = JSON.parse(readFileSync(resolve(docsDir, 'bundle/releases.json'), 'utf-8')).releases;
+  const current = new Set(releases[0].files.map(f => './bundle/' + f));
+  const bundleAssets = bundle.map(f => f.path).filter(p => current.has(p));
+  const bundleKeep = bundle.map(f => f.path).filter(p => !current.has(p));
+  if (bundleAssets.length !== current.size) throw new Error('docs/bundle/ is missing files of the current release');
   const coreAssets = ['./', ...core.map(f => f.path)];
   const lazyAssets = lazy.map(f => f.path);
   const assets = [...coreAssets, ...lazyAssets];
@@ -405,6 +419,14 @@ console.log('\n=== Step 5: Regenerating SW precache asset list ===\n');
     '];',
     'const LAZY_ASSETS = [',
     ...lazyAssets.map(a => `  '${a}',`),
+    '];',
+    '// The app itself: file names carry a content hash, so a saved copy is never stale.',
+    'const BUNDLE_ASSETS = [',
+    ...bundleAssets.map(a => `  '${a}',`),
+    '];',
+    '// Files of earlier releases that a page left open through a deploy may still ask for.',
+    'const BUNDLE_KEEP = [',
+    ...bundleKeep.map(a => `  '${a}',`),
     '];',
     '// Content hash per lazy asset. The lazy cache outlives deploys, so a file replaced in place',
     '// (e.g. a corrected procedure image) is evicted and refetched when its hash changes.',
@@ -424,7 +446,7 @@ console.log('\n=== Step 5: Regenerating SW precache asset list ===\n');
     const newSw = swContent.replace(re, block);
     if (!dryRun) {
       writeFileSync(swFile, newSw, 'utf-8');
-      console.log(`✅ SW asset list regenerated: ${coreAssets.length} core (${(sum(core)/1048576).toFixed(1)} MB) + ${lazyAssets.length} lazy (${(sum(lazy)/1048576).toFixed(1)} MB)`);
+      console.log(`✅ SW asset list regenerated: ${coreAssets.length} core (${(sum(core)/1048576).toFixed(1)} MB) + ${bundleAssets.length} bundle (+${bundleKeep.length} kept) + ${lazyAssets.length} lazy (${(sum(lazy)/1048576).toFixed(1)} MB)`);
     } else {
       console.log(`📝 Would write ${coreAssets.length} core (${sum(core)} bytes) + ${lazyAssets.length} lazy (${sum(lazy)} bytes) entries to docs/sw.js`);
     }
