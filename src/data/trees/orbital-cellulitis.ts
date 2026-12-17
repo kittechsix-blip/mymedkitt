@@ -229,7 +229,7 @@ export const ORBITAL_CELLULITIS_NODES: DecisionNode[] = [
     module: 2,
     title: 'Preseptal: Admission Criteria',
     summary: 'Admit preseptal if <1yr, can\'t exclude orbital, failed outpatient, immunocompromised, toxic — ampicillin-sulbactam or ceftriaxone ± vancomycin IV',
-    body: '**Admit for IV Antibiotics:**\n\n**Absolute Indications:**\n- Age <1 year\n- Unable to exclude orbital involvement\n- Failed outpatient therapy (24-48h)\n- Immunocompromised\n- Toxic-appearing\n\n**Relative Indications:**\n- Age 1-5 with significant findings\n- Unable to tolerate PO\n- Unreliable follow-up\n- Extensive periorbital cellulitis\n\n**IV Antibiotics:**\n- Ampicillin-sulbactam 50 mg/kg IV q6h (peds)\n- Ampicillin-sulbactam 3g IV q6h (adults)\n\n**OR:**\n- Ceftriaxone 50-100 mg/kg IV q24h\n- + Vancomycin 15 mg/kg IV q6-8h (if MRSA concern)\n\n**Get CT if unable to adequately examine eye.** [1][2][3]',
+    body: '**Admit for IV Antibiotics:**\n\n**Absolute Indications:**\n- Age <1 year\n- Unable to exclude orbital involvement\n- Failed outpatient therapy (24-48h)\n- Immunocompromised\n- Toxic-appearing\n\n**Relative Indications:**\n- Age 1-5 with significant findings\n- Unable to tolerate PO\n- Unreliable follow-up\n- Extensive periorbital cellulitis\n\n**IV Antibiotics:**\n- Ampicillin-sulbactam 75 mg/kg/dose IV q6h (peds ≥1 year; combined product = 50 mg/kg ampicillin + 25 mg/kg sulbactam; 300 mg/kg/day; max 3 g/dose)\n- Ampicillin-sulbactam 3g IV q6h (adults)\n\n**OR:**\n- Ceftriaxone 50-100 mg/kg IV q24h\n- + Vancomycin 15 mg/kg IV q6-8h (if MRSA concern)\n\n**Get CT if unable to adequately examine eye.** [1][2][3]',
     citation: [1, 2, 3],
     treatment: {
       firstLine: {
