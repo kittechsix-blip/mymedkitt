@@ -329,7 +329,7 @@ export const VIRAL_MYOSITIS_NODES: DecisionNode[] = [
         route: 'PO',
         frequency: 'q4-6h PRN',
         duration: '3-5 days as needed',
-        notes: 'Max 1g/dose or 4g/day',
+        notes: 'Max 15 mg/kg/dose and 75 mg/kg/day, counting all acetaminophen products (never above 1 g/dose or 4 g/day). No more than 5 doses in 24 hours',
       },
       monitoring: 'Clinical follow-up only. Return if dark urine, decreased UOP, or worsening symptoms.',
     },
