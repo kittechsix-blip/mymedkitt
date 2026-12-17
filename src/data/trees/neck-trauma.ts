@@ -329,6 +329,6 @@ export const NECK_TRAUMA_CITATIONS: Citation[] = [
   { num: 4, text: 'Inaba K, Branco BC, Menaker J, et al. Evaluation of multidetector computed tomography for penetrating neck injury: a prospective multicenter study. J Trauma Acute Care Surg. 2012;72(3):576-584.' },
   { num: 5, text: 'EAST Practice Management Guidelines: Penetrating Neck Trauma. 2020.' },
   { num: 6, text: 'Verschueren DS, et al. Role of angiography in penetrating neck trauma. J Trauma. 1992;32(4):396-403.' },
-  { num: 7, text: 'Geddes AE, et al. Blunt Cerebrovascular Injury: A Review of Current Screening Criteria. J Neurotrauma. 2021;38(3):301-309.' },
+  { num: 7, text: 'Kim DY, Biffl W, Bokhari F, et al. Evaluation and management of blunt cerebrovascular injury: a practice management guideline from EAST. J Trauma Acute Care Surg. 2020;88(6):875-887. Geddes AE, Burlew CC, Wagenaar AE, et al. Expanded screening criteria for blunt cerebrovascular injury: a bigger impact than anticipated. Am J Surg. 2016;212(6):1167-1174.' },
   { num: 8, text: 'Mandavia DP, et al. Emergency airway management in penetrating neck injury. Ann Emerg Med. 2000;35(3):221-225.' },
 ];
