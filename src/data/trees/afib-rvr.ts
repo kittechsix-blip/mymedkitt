@@ -497,7 +497,7 @@ export const AFIB_RVR_NODES: DecisionNode[] = [
     type: 'info',
     module: 4,
     title: 'Switch to Amiodarone',
-    body: '[Amiodarone](#/drug/amiodarone/a-fib rate control)\n\n\u2022 Load with 150 mg IV bolus over 10 min, then 1 mg/min infusion\n\u2022 May need to re-bolus 150 mg x2\u20133 (total 150\u2013450 mg in boluses)\n\u2022 More hemodynamically stable than beta-blockers or CCBs\n\u2022 May achieve chemical cardioversion \u2014 beneficial if rhythm control desired\n\u2022 74% rate control achieved in clinical trials\n\u2022 \u26a0\ufe0f Do not conclude amiodarone has failed without adequate re-bolusing\n\u2022 If cardioversion occurs, continue infusion until critical illness resolves',
+    body: '[Amiodarone](#/drug/amiodarone/a-fib rate control)\n\n\u2022 Load with 150 mg IV bolus over 10 min, then 1 mg/min infusion\n\u2022 May need to re-bolus 150 mg x2\u20133 (total 150\u2013450 mg in boluses)\n\u2022 More hemodynamically stable than beta-blockers or CCBs\n\u2022 May cause chemical cardioversion, with a risk of stroke if not anticoagulated. If AF has lasted ≥48 h or duration is unknown, weigh this risk before using it for rate control; do not use it for elective conversion without 3 weeks of uninterrupted therapeutic anticoagulation or imaging to exclude intracardiac thrombus\n\u2022 74% rate control achieved in clinical trials\n\u2022 \u26a0\ufe0f Do not conclude amiodarone has failed without adequate re-bolusing\n\u2022 If cardioversion occurs, continue infusion until critical illness resolves',
     citation: [1, 2, 5],
     treatment: {
       firstLine: {
