@@ -2792,6 +2792,15 @@ export const DEFAULT_CATEGORIES: Category[] = [
         entryNodeId: 'pph-start',
       },
       {
+        id: 'ivf',
+        title: 'IVF Complications',
+        subtitle: 'Stimulation, retrieval, transfer, early pregnancy, medication effects',
+        categoryId: 'ob-gyn',
+        version: '1.0',
+        nodeCount: 27,
+        entryNodeId: 'ivf-start',
+      },
+      {
         id: 'ohss',
         title: 'Ovarian Hyperstimulation Syndrome',
         subtitle: 'Recognition → Classification → Pathophysiology → ED Management → Complications → Disposition',

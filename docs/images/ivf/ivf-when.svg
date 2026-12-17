@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 620" role="img" aria-labelledby="t d">
+<title id="t">Which emergency when, during IVF</title>
+<desc id="d">Five stage cards. Stimulation: OHSS, torsion, clots, drug reactions. Retrieval, first 12 hours: bleeding into the belly; also infection, organ injury, torsion. Days after the trigger: early OHSS 4 to 7 days (ASRM) or within 7 days (RCOG); late OHSS 9 or more days (ASRM) or 10 or more days (RCOG). After transfer or a positive test: ectopic or heterotopic pregnancy; an intrauterine pregnancy does not exclude it. Any time, even weeks later: clots in the leg, arm, neck, brain or eye; torsion and infection have no day window in our sources.</desc>
+<rect width="300" height="620" rx="12" fill="#f6f1e9"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#3a2a1c">
+<text x="12" y="28" font-size="16" font-weight="bold">Which emergency when</text>
+<rect x="10" y="44" width="280" height="104" rx="10" fill="#fffaf2" stroke="#d8c7b0" stroke-width="2"/>
+<rect x="10" y="44" width="8" height="104" rx="4" fill="#8A3324"/>
+<text x="28" y="70" font-size="14" font-weight="bold">Stimulation</text>
+<text x="28" y="94" font-size="13">OHSS, torsion, clots</text>
+<text x="28" y="113" font-size="13">Drug reactions: allergy, injection site</text>
+<rect x="10" y="158" width="280" height="104" rx="10" fill="#fffaf2" stroke="#d8c7b0" stroke-width="2"/>
+<rect x="10" y="158" width="8" height="104" rx="4" fill="#B22222"/>
+<text x="28" y="184" font-size="14" font-weight="bold">Retrieval, first 12 hours</text>
+<text x="28" y="208" font-size="13">Bleeding into the belly</text>
+<text x="28" y="227" font-size="13">Also: infection, organ injury, torsion</text>
+<rect x="10" y="272" width="280" height="104" rx="10" fill="#fffaf2" stroke="#d8c7b0" stroke-width="2"/>
+<rect x="10" y="272" width="8" height="104" rx="4" fill="#8A3324"/>
+<text x="28" y="298" font-size="14" font-weight="bold">Days after the trigger</text>
+<text x="28" y="322" font-size="13">Early: 4 to 7 d ASRM, within 7 d RCOG</text>
+<text x="28" y="341" font-size="13">Late: 9+ d ASRM, 10+ d RCOG</text>
+<rect x="10" y="386" width="280" height="104" rx="10" fill="#fffaf2" stroke="#d8c7b0" stroke-width="2"/>
+<rect x="10" y="386" width="8" height="104" rx="4" fill="#B22222"/>
+<text x="28" y="412" font-size="14" font-weight="bold">After transfer or a positive test</text>
+<text x="28" y="436" font-size="13">Ectopic or heterotopic pregnancy</text>
+<text x="28" y="455" font-size="13">An IUP seen does not exclude it</text>
+<rect x="10" y="500" width="280" height="104" rx="10" fill="#fffaf2" stroke="#d8c7b0" stroke-width="2"/>
+<rect x="10" y="500" width="8" height="104" rx="4" fill="#8A3324"/>
+<text x="28" y="526" font-size="14" font-weight="bold">Any time, even weeks later</text>
+<text x="28" y="550" font-size="13">Clots: leg, arm, neck, brain, eye</text>
+<text x="28" y="569" font-size="13">Torsion, infection: no day window</text>
+<text x="28" y="588" font-size="13">in our sources</text>
+</g></svg>

@@ -1,0 +1,65 @@
+{
+  "ivf-timeline.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-17T13:00:00Z",
+    "andy_approval_commit": "PENDING: Andy approval of this image required before deploy (consult/ivf worktree, 2026-12-17)",
+    "notes": "Original SVG: IVF cycle steps and OHSS windows (ASRM 2024 and RCOG 2026 side by side) and the 12-hour retrieval bleeding window. No retrieval-hour count after trigger is drawn (not sourced). Labels 13px or larger; drawn 300 units wide so they read at about 13px on a 390 px phone.",
+    "sha256": "1b5703688540c76531c45689d4e13736fc56c0b5d694d0564653e0e33c444e85"
+  },
+  "ivf-when.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-17T13:00:00Z",
+    "andy_approval_commit": "PENDING: Andy approval of this image required before deploy (consult/ivf worktree, 2026-12-17)",
+    "notes": "Original SVG: which emergency when, five stage cards built from the IVF consult sources. Labels 13px or larger; drawn 300 units wide so they read at about 13px on a 390 px phone.",
+    "sha256": "880309913c7d1dd8a7ed2e536e96e48a33daa47bc3d5feeead970a8a2507070c"
+  },
+  "ivf-heterotopic.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-17T13:00:00Z",
+    "andy_approval_commit": "PENDING: Andy approval of this image required before deploy (consult/ivf worktree, 2026-12-17)",
+    "notes": "Original schematic (not a scan): intrauterine sac, tubal ring, corpus luteum. Labels 13px or larger; drawn 300 units wide so they read at about 13px on a 390 px phone.",
+    "sha256": "50414e00c49a9537b7eb98d4fdaa70e209733da338150a3b68da90e90e1f46fd"
+  },
+  "ohss-us-sagittal.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Vaginal_ultrasonography_in_mild_ovarian_hyperstimulation_syndrome_-_sagittal.jpg",
+    "license_tag": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "license_evidence_url": "https://commons.wikimedia.org/wiki/File:Vaginal_ultrasonography_in_mild_ovarian_hyperstimulation_syndrome_-_sagittal.jpg",
+    "author": "Mikael Häggström",
+    "credit": "Mikael Häggström, Wikimedia Commons, CC0 · Unmodified",
+    "retrieval_timestamp": "2026-12-17T13:00:00Z",
+    "andy_approval_commit": "PENDING: Andy approval of this image required before deploy (consult/ivf worktree, 2026-12-17)",
+    "notes": "Mild OHSS only (35-year-old, Wikiversity case); shows 33 mm fluid in the recto-uterine pouch. Licence read from the Commons API 2026-12-17; direct URL returned HTTP 200 image/jpeg.",
+    "sha256": "03aae054f46991c6cff5d2bc53364e5ff507b87a50248de6121ce7bd7be84e0a"
+  },
+  "ohss-diagram-coronal.png": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Vaginal_ultrasonography_in_OHSS_-_coronal.png",
+    "license_tag": "CC-BY-3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "license_evidence_url": "https://commons.wikimedia.org/wiki/File:Vaginal_ultrasonography_in_OHSS_-_coronal.png",
+    "author": "BruceBlaus",
+    "credit": "BruceBlaus (derived from Blausen 0602 Laparoscopy 02), Wikimedia Commons, CC BY 3.0 · Resized from 3057 x 2500 to 1200 x 981",
+    "retrieval_timestamp": "2026-12-17T13:00:00Z",
+    "andy_approval_commit": "PENDING: Andy approval of this image required before deploy (consult/ivf worktree, 2026-12-17)",
+    "notes": "Schematic, not a scan. Resized with sips -Z 1200. Licence read from the Commons API 2026-12-17; direct URL returned HTTP 200 image/png.",
+    "sha256": "eeb0b3bdbb89397ead16da6beb8090e9473de1fa039eeef8eb470eb60e8d78fc"
+  },
+  "ivf-steps-diagram.png": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:A_diagram_of_the_steps_involved_in_IVF.png",
+    "license_tag": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "license_evidence_url": "https://commons.wikimedia.org/wiki/File:A_diagram_of_the_steps_involved_in_IVF.png",
+    "author": "Dusdn5959",
+    "credit": "Dusdn5959, Wikimedia Commons, CC BY-SA 4.0 · Unmodified",
+    "retrieval_timestamp": "2026-12-17T13:00:00Z",
+    "andy_approval_commit": "PENDING: Andy approval of this image required before deploy (consult/ivf worktree, 2026-12-17)",
+    "notes": "Hand-drawn six-panel overview. ShareAlike applies to this image and any edit of it, not to app code. Licence read from the Commons API 2026-12-17; direct URL returned HTTP 200 image/png.",
+    "sha256": "1578ecdb846f770e1c72320283b4a440ab0393c4e46fec01d780d8c39a17ae05"
+  }
+}

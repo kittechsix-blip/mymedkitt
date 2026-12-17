@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 412" role="img" aria-labelledby="t d">
+<title id="t">Heterotopic pregnancy schematic</title>
+<desc id="d">Schematic, not a scan. A uterus with a gestational sac inside it (1), a fallopian tube on the right with a ring-shaped tubal pregnancy (2), and the right ovary with a corpus luteum (3). Caption: an intrauterine pregnancy seen does not exclude an ectopic after ART.</desc>
+<rect width="300" height="412" rx="12" fill="#f6f1e9"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#3a2a1c">
+<text x="12" y="28" font-size="16" font-weight="bold">Heterotopic pregnancy</text>
+<g transform="translate(0,6) scale(0.83)">
+<g fill="none" stroke-linecap="round">
+<path d="M122 112C90 100 58 100 40 116C30 126 30 140 34 150" stroke="#d98a7d" stroke-width="9"/>
+<path d="M200 112C232 100 262 98 286 110" stroke="#d98a7d" stroke-width="9"/>
+</g>
+<ellipse cx="38" cy="176" rx="28" ry="22" fill="#e9d9a8" stroke="#a89258" stroke-width="3"/>
+<ellipse cx="300" cy="150" rx="30" ry="24" fill="#e9d9a8" stroke="#a89258" stroke-width="3"/>
+<circle cx="300" cy="150" r="10" fill="#d9b865" stroke="#a89258" stroke-width="2"/>
+<path d="M118 100Q160 70 204 100L216 206Q220 252 186 266H136Q102 252 106 206Z" fill="#f0c9bf" stroke="#9a5a4e" stroke-width="3"/>
+<rect x="150" y="262" width="22" height="60" rx="6" fill="#f0c9bf" stroke="#9a5a4e" stroke-width="3"/>
+<circle cx="161" cy="170" r="30" fill="#fffaf2" stroke="#8A3324" stroke-width="3"/>
+<circle cx="161" cy="170" r="7" fill="#8A3324"/>
+<circle cx="254" cy="102" r="15" fill="none" stroke="#B22222" stroke-width="6"/>
+</g>
+<circle cx="170" cy="188" r="13" fill="#8A3324"/>
+<circle cx="214" cy="66" r="13" fill="#B22222"/>
+<circle cx="250" cy="170" r="13" fill="#7a6a5a"/>
+<g font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">
+<text x="170" y="193">1</text>
+<text x="214" y="71">2</text>
+<text x="250" y="175">3</text>
+</g>
+<g font-size="14">
+<text x="12" y="320"><tspan font-weight="bold">1</tspan> Gestational sac (IUP)</text>
+<text x="12" y="342"><tspan font-weight="bold">2</tspan> Tubal ring: the ectopic pregnancy</text>
+<text x="12" y="364"><tspan font-weight="bold">3</tspan> Corpus luteum on the ovary</text>
+</g>
+<rect x="10" y="374" width="280" height="30" rx="8" fill="#B22222"/>
+<text x="150" y="394" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">An IUP seen does not exclude an ectopic</text>
+</g>
+</svg>

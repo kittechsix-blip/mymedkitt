@@ -1,3 +1,4 @@
+import { IVF_CYCLE_DAY } from '../data/ivf-cycle-day.js';
 import { hcmGradient } from '../data/hcm-gradient.js';
 import { packetClearance as PACKET_CLEARANCE_CALCULATOR } from '../data/packet-clearance.js';
 import { MAOI_TOOLS } from '../data/maoi-tyramine-calculators.js';
@@ -47078,6 +47079,7 @@ const CALCULATORS: Record<string, CalculatorDefinition> = {
   'map-calculator': MAP_CALCULATOR,
   'mening-abx': MENING_ABX_CALCULATOR,
   'lp-interp': LP_INTERP_CALCULATOR,
+  'ivf-cycle-day': IVF_CYCLE_DAY,
   'hcm-gradient': hcmGradient,
   'packet-clearance': PACKET_CLEARANCE_CALCULATOR,
   'maoi-crisis': MAOI_TOOLS.crisis,

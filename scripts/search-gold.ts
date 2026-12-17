@@ -11,6 +11,13 @@
 import type { GoldQuestion } from './search-heldout.ts';
 
 export const GOLD: GoldQuestion[] = [
+  // IVF complications
+  { q: 'ivf', expect: ['tree:ivf'] },
+  { q: 'egg retrieval bleeding', expect: ['tree:ivf', 'node:ivf/ivf-hemoperitoneum', 'node:ivf/ivf-bleed'] },
+  { q: 'embryo transfer pain', expect: ['tree:ivf', 'node:ivf/ivf-early-preg'] },
+  { q: 'heterotopic pregnancy', expect: ['info:ivf-heterotopic', 'node:ivf/ivf-heterotopic', 'tree:ivf'] },
+  { q: 'progesterone in oil', expect: ['tree:ivf', 'info:ivf-meds', 'node:ivf/ivf-meds-effects'] },
+  { q: 'hcg trigger', expect: ['node:ivf/ivf-hcg-false', 'tree:ivf', 'info:ivf-meds'] },
   // Toxicology
   { q: 'what is the antidote for acetaminophen overdose', expect: ['tree:acetaminophen', 'drug:n-acetylcysteine'] },
   { q: 'NAC dose for tylenol overdose', expect: ['drug:n-acetylcysteine', 'tree:acetaminophen'] },

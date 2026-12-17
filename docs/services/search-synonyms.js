@@ -4,6 +4,7 @@
  */
 /** Alternative names that should resolve directly in the Home title lookup. */
 export const CONSULT_TITLE_ALIASES = {
+    'ivf': ['IVF', 'IVF complications', 'in vitro fertilization', 'in vitro fertilisation', 'fertility treatment', 'fertility treatment complications', 'egg retrieval', 'oocyte retrieval', 'embryo transfer', 'ART', 'assisted reproduction', 'assisted reproductive technology', 'IUI', 'ovarian stimulation', 'hCG trigger', 'progesterone in oil', 'heterotopic', 'heterotopic pregnancy'],
     'hypertrophic-cardiomyopathy': ['hcm', 'hocm', 'hypertrophic obstructive cardiomyopathy', 'obstructive hcm'],
     'drug-packer-stuffer': ['stuffer', 'packer', 'drug mule', 'body packer', 'body stuffer'],
     'pituitary-emergencies': ['pituitary emergencies', 'pituitary', 'pituitary gland', 'pituitary apoplexy', 'hypopituitarism', 'panhypopituitarism', 'hypophysitis', 'AVP deficiency', 'central diabetes insipidus', 'Sheehan syndrome', 'after pituitary surgery', 'delayed hyponatremia after pituitary surgery', 'checkpoint inhibitor hypophysitis'],
@@ -56,6 +57,7 @@ export const CLINICAL_SYNONYMS = {
     'dress-syndrome': ['DRESS', 'DRESS syndrome', 'drug reaction with eosinophilia and systemic symptoms', 'drug reaction with eosinophilia', 'DIHS', 'drug induced hypersensitivity syndrome', 'drug rash with eosinophilia', 'DRESS steroid taper', 'RegiSCAR'],
     'lyme-disease': ['Lyme', 'borrelia', 'borreliosis', 'erythema migrans', 'bull\'s eye rash', 'bullseye rash', 'deer tick', 'blacklegged tick', 'ixodes', 'tick bite', 'tick bite prophylaxis', 'Lyme carditis', 'Lyme facial palsy', 'Lyme arthritis', 'SILC score'],
     'sudden-hearing-loss': ['sudden sensorineural hearing loss', 'SSNHL', 'sudden deafness', 'idiopathic hearing loss', 'sudden hearing loss first line treatment', 'Weber', 'Rinne', 'Rhrine', 'tuning fork', 'conductive versus sensorineural', 'blocked ear normal otoscopy', 'urgent audiometry', 'hearing loss steroids'],
+    'ivf': [...CONSULT_TITLE_ALIASES['ivf'], 'egg retrieval bleeding', 'bleeding after egg retrieval', 'pain after embryo transfer', 'embryo transfer pain', 'IVF pregnancy bleeding', 'IVF ectopic', 'fertility drugs side effects', 'progesterone injection', 'PIO', 'frozen embryo transfer', 'FET', 'fresh transfer', 'luteal support', 'trigger shot', 'false positive pregnancy test hCG trigger', 'clomiphene', 'letrozole fertility', 'gonadotropins', 'Menopur', 'ganirelix', 'cetrorelix', 'ovarian torsion IVF', 'OHSS timing', 'IVF clot', 'IVF stroke'],
     'hypertrophic-cardiomyopathy': [...CONSULT_TITLE_ALIASES['hypertrophic-cardiomyopathy'], 'LVOTO', 'LVOT obstruction', 'systolic anterior motion', 'IHSS', 'septal hypertrophy', 'exertional syncope', 'HCM shock', 'HCM ECG'],
     'drug-packer-stuffer': [...CONSULT_TITLE_ALIASES['drug-packer-stuffer'], 'body stuffing', 'body packing', 'packet rupture', 'swallowed drugs', 'body pusher'],
     'maoi-tyramine': ['MAOI crisis', 'MAOI hypertensive crisis drugs to avoid', 'MAO tyramine', 'tyramine reaction', 'cheese reaction', 'phenelzine', 'Nardil', 'aged cheese', 'tap beer', 'draft beer', 'monoamine oxidase inhibitor', 'phentolamine'],

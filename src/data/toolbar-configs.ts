@@ -49,6 +49,7 @@ export interface ToolbarConfig {
  * existing inline-all behavior, no regression. See PLAN.md R2 + Phase 1.2.
  */
 export const TOOLBAR_OVERFLOW: ReadonlySet<string> = new Set<string>([
+  'ivf',
   'facial-swelling-hub',
   'mucormycosis',
   'sinusitis-complications',
@@ -136,6 +137,18 @@ export const TOOLBAR_CONFIGS: Record<string, ToolbarItem[]> = {
     { id: 'steroids', label: 'Steroids', icon: '💊', action: 'overlay', target: 'hearing-loss-steroids', pinned: true },
     { id: 'timeline', label: 'Timeline', icon: '⏱️', action: 'overlay', target: 'hearing-loss-timeline' },
     { id: 'workup', label: 'Workup', icon: '🔎', action: 'overlay', target: 'hearing-loss-workup' },
+  ],
+  'ivf': [
+    { id: 'ivf-cycle-day', label: 'Cycle Day', icon: '📅', action: 'calculator', target: 'ivf-cycle-day', pinned: true },
+    { id: 'ivf-timeline', label: 'Timeline', icon: '⏱️', action: 'overlay', target: 'ivf-timeline', pinned: true },
+    { id: 'ivf-heterotopic', label: 'Heterotopic', icon: '🔎', action: 'overlay', target: 'ivf-heterotopic', pinned: true },
+    { id: 'ivf-ohss-severity', label: 'OHSS Stage', icon: '📊', action: 'calculator', target: 'ohss-severity', pinned: true },
+    { id: 'ivf-stop', label: 'Stop', icon: '🛑', action: 'overlay', target: 'ivf-stop', pinned: true },
+    { id: 'ivf-ohss-vte', label: 'OHSS Clots', icon: '🩸', action: 'calculator', target: 'ohss-vte' },
+    { id: 'ivf-wells-pe', label: 'Wells PE', icon: '🫁', action: 'calculator', target: 'wells-pe' },
+    { id: 'ivf-meds', label: 'Meds', icon: '💊', action: 'overlay', target: 'ivf-meds' },
+    { id: 'ivf-rei-call', label: 'REI Call', icon: '📞', action: 'overlay', target: 'ivf-rei-call' },
+    { id: 'ivf-ohss-consult', label: 'OHSS Consult', icon: '🌡️', action: 'route', target: 'ohss' },
   ],
   'hypertrophic-cardiomyopathy': [
     { id: 'shock', label: 'Shock', icon: '⚡', action: 'jump', target: 'hcm-start' },

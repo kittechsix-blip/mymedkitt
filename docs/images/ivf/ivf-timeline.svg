@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 736" role="img" aria-labelledby="t d">
+<title id="t">IVF cycle and the OHSS windows</title>
+<desc id="d">Top: the IVF steps in order: stimulation, trigger (day 0), retrieval, transfer (fresh soon after retrieval, frozen in a later cycle), luteal support, pregnancy test on the day the clinic sets. Bottom: bars on a days-after-trigger axis. Bleeding after retrieval: first 12 hours after retrieval. Early OHSS: 4 to 7 days (ASRM) or within 7 days (RCOG). Late OHSS: 9 or more days (ASRM) or 10 or more days (RCOG). Day 8 to 9 sits between the labels.</desc>
+<rect width="300" height="736" rx="12" fill="#f6f1e9"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#3a2a1c">
+<text x="12" y="28" font-size="16" font-weight="bold">IVF cycle, in order</text>
+<line x1="24" y1="62" x2="24" y2="312" stroke="#8A3324" stroke-width="3"/>
+<g fill="#8A3324">
+<circle cx="24" cy="62" r="11"/><circle cx="24" cy="112" r="11"/><circle cx="24" cy="162" r="11"/><circle cx="24" cy="212" r="11"/><circle cx="24" cy="262" r="11"/><circle cx="24" cy="312" r="11"/>
+</g>
+<g font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">
+<text x="24" y="67">1</text><text x="24" y="117">2</text><text x="24" y="167">3</text><text x="24" y="217">4</text><text x="24" y="267">5</text><text x="24" y="317">6</text>
+</g>
+<g font-size="14" font-weight="bold">
+<text x="46" y="60">Stimulation</text>
+<text x="46" y="110">Trigger = day 0</text>
+<text x="46" y="160">Retrieval</text>
+<text x="46" y="210">Transfer</text>
+<text x="46" y="260">Luteal support</text>
+<text x="46" y="310">Pregnancy test</text>
+</g>
+<g font-size="13" fill="#5c4a3a">
+<text x="46" y="77">gonadotropin injections</text>
+<text x="46" y="127">hCG or a GnRH agonist</text>
+<text x="46" y="177">needle aspiration, sedated</text>
+<text x="46" y="227">fresh: soon after; frozen: later</text>
+<text x="46" y="277">progesterone, maybe estradiol</text>
+<text x="46" y="327">day set by the fertility clinic</text>
+</g>
+<text x="12" y="376" font-size="16" font-weight="bold">Days after the trigger</text>
+<line x1="26" y1="408" x2="288" y2="408" stroke="#3a2a1c" stroke-width="2"/>
+<g stroke="#3a2a1c" stroke-width="2">
+<line x1="26" y1="402" x2="26" y2="414"/><line x1="98" y1="402" x2="98" y2="414"/><line x1="152" y1="402" x2="152" y2="414"/><line x1="188" y1="402" x2="188" y2="414"/><line x1="206" y1="402" x2="206" y2="414"/><line x1="278" y1="402" x2="278" y2="414"/>
+</g>
+<g font-size="13" text-anchor="middle">
+<text x="26" y="396">0</text><text x="98" y="396">4</text><text x="152" y="396">7</text><text x="188" y="396">9</text><text x="209" y="396">10</text><text x="278" y="396">14</text>
+</g>
+<rect x="170" y="418" width="36" height="276" fill="#d8c7b0" opacity="0.55"/>
+<g font-size="13" font-weight="bold">
+<text x="12" y="444">Bleeding: first 12 h after retrieval</text>
+<text x="12" y="498">Early OHSS, ASRM: days 4 to 7</text>
+<text x="12" y="552">Early OHSS, RCOG: within 7 days</text>
+<text x="12" y="606">Late OHSS, ASRM: 9 or more days</text>
+<text x="12" y="660">Late OHSS, RCOG: 10 or more days</text>
+</g>
+<rect x="26" y="452" width="10" height="20" rx="3" fill="#B22222"/>
+<rect x="98" y="506" width="54" height="20" rx="3" fill="#8A3324"/>
+<rect x="27" y="560" width="124" height="20" rx="3" fill="none" stroke="#8A3324" stroke-width="3"/>
+<polygon points="188,614 270,614 286,624 270,634 188,634" fill="#B22222"/>
+<polygon points="207,669 270,669 286,679 270,689 207,689" fill="none" stroke="#B22222" stroke-width="3"/>
+<text x="12" y="712" font-size="13" fill="#5c4a3a">Day 8 to 9 sits between the labels.</text>
+<text x="12" y="729" font-size="13" fill="#5c4a3a">Go by days since the trigger.</text>
+</g>
+</svg>

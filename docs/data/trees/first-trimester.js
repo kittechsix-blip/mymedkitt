@@ -98,7 +98,7 @@ export const FIRST_TRIMESTER_NODES = [
         type: 'question',
         module: 2,
         title: 'Ultrasound & Beta-hCG',
-        body: '**Bedside or formal transvaginal ultrasound** + quantitative beta-hCG.\n\nEmergency physicians have **99.96% negative predictive value** for ectopic when IUP identified on bedside US. [5]\n\n[Ectopic Pregnancy Sites & Risk Factors](#/info/ft-ectopic-risk)\n\n[High-Risk Ultrasound Findings for Ectopic](#/info/ft-us-ectopic-signs) — diagnostic clues when no IUP seen.\n\n**Risk factors:** prior ectopic, PID/STI history, salpingitis, IUD in situ, smoking (>1 pack/day OR 4), assisted reproductive technology.\n\nNearly **half of patients** with ectopic will have NO risk factors. [1]',
+        body: '**Bedside or formal transvaginal ultrasound** + quantitative beta-hCG.\n\nEmergency physicians have **99.96% negative predictive value** for ectopic when IUP identified on bedside US. [5]\n\n[Ectopic Pregnancy Sites & Risk Factors](#/info/ft-ectopic-risk)\n\n[High-Risk Ultrasound Findings for Ectopic](#/info/ft-us-ectopic-signs) — diagnostic clues when no IUP seen.\n\n**Risk factors:** prior ectopic, PID/STI history, salpingitis, IUD in situ, smoking (>1 pack/day OR 4), assisted reproductive technology.\n\nNearly **half of patients** with ectopic will have NO risk factors. [1]\n\nRelated: [IVF Complications](#/tree/ivf).',
         citation: [1, 5, 6],
         images: [
             {

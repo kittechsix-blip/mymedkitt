@@ -1,3 +1,4 @@
+import { IVF_INFO_PAGES } from './new-content/ivf-info.js';
 import { HCM_CITATIONS as hcmReferences } from './trees/hypertrophic-cardiomyopathy.js';
 import { DRUG_PACKER_STUFFER_CITATIONS as packetReferences } from './trees/drug-packer-stuffer.js';
 import { FIRST_TRIMESTER_LOSS_INFO_PAGES } from './new-content/first-trimester-loss-info.js';
@@ -32056,6 +32057,7 @@ export const INFO_PAGES: Record<string, InfoPage> = {
   ...DRESS_SYNDROME_INFO_PAGES,
   ...LYME_DISEASE_INFO_PAGES,
   ...HEARING_LOSS_INFO_PAGES,
+  ...IVF_INFO_PAGES,
   'hypertrophic-cardiomyopathy-steps': {
     id: 'hypertrophic-cardiomyopathy-steps', title: 'HCM • Steps', subtitle: 'Adult', citations: hcmReferences,
     sections: [
