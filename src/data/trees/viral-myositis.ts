@@ -517,7 +517,7 @@ export const VIRAL_MYOSITIS_MODULE_LABELS = [
 // -------------------------------------------------------------------
 
 export const VIRAL_MYOSITIS_CITATIONS: Citation[] = [
-  { num: 1, text: 'Rosenberg T, Heitner S, Scolnik D, et al. Management and outcome of benign acute childhood myositis in pediatric emergency department. Ital J Pediatr. 2021;47:54. PMID: 33685498' },
+  { num: 1, text: 'Brisca G, Mariani M, Pirlo D, et al. Management and outcome of benign acute childhood myositis in pediatric emergency department. Ital J Pediatr. 2021;47:57. PMID: 33750449. https://pmc.ncbi.nlm.nih.gov/articles/PMC7945053/' },
   { num: 2, text: 'Karapiperis D, et al. Influenza-Associated Benign Acute Childhood Myositis During the 2024-2025 Season: A Retrospective Multicenter Study. Children. 2025;12(10):1333.' },
   { num: 3, text: 'Crum-Cianflone NF. Bacterial, fungal, parasitic, and viral myositis. Clin Microbiol Rev. 2008;21(3):473-494. PMID: 18625683' },
   { num: 4, text: 'Bosch X, Poch E, Grau JM. Rhabdomyolysis and acute kidney injury. N Engl J Med. 2009;361(1):62-72. PMID: 19571284' },
