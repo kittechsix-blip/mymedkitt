@@ -148,7 +148,7 @@ export const PEDS_OSTEOMYELITIS_NODES: DecisionNode[] = [
     type: 'info',
     module: 2,
     title: 'Laboratory Workup',
-    body: '**Recommended labs:** [1,3,4]\n\n**Inflammatory markers:**\n- **CRP:** Most useful for monitoring response. May be normal early or in walled-off *S. aureus* infections. Peaks at 2-4 days, normalizes in 9-12 days with appropriate treatment. [3,4]\n- **ESR:** Less dynamic; remains elevated longer. Useful baseline.\n- **Procalcitonin:** >2.0 ng/mL highly specific for invasive bacterial infection. [3]\n\n**WBC count:** Often normal (mean ~10,000). Poor sensitivity for osteomyelitis. [3,4]\n\n**Blood cultures:** Obtain in ALL patients before antibiotics.\n- Positive in ~40-66% of AHO cases [4]\n- May be the only positive culture if bone biopsy not performed\n\n**Serum glucose:** For comparison with bone/joint fluid if aspirated.',
+    body: '**Recommended labs:** [1,3,4]\n\n**Inflammatory markers:**\n- **CRP:** Most useful for monitoring response. May be normal early or in walled-off *S. aureus* infections. Peaks at 2-4 days, normalizes in 9-12 days with appropriate treatment. [3,4]\n- **ESR:** Less dynamic; remains elevated longer. Useful baseline.\n- **Procalcitonin:** Not recommended. PIDS/IDSA suggests against its use in suspected AHO (sensitivity 13-43% at 0.5 ng/mL; no advantage over CRP). [1]\n\n**WBC count:** Often normal (mean ~10,000). Poor sensitivity for osteomyelitis. [3,4]\n\n**Blood cultures:** Obtain in ALL patients before antibiotics.\n- Positive in ~40-66% of AHO cases [4]\n- May be the only positive culture if bone biopsy not performed\n\n**Serum glucose:** For comparison with bone/joint fluid if aspirated.',
     citation: [1, 3, 4],
     next: 'osteo-imaging',
 
