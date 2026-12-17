@@ -129,8 +129,9 @@ test('service worker: saves files a few at a time, and opens from saved copies w
 
 test('service worker installs through a pool, not all at once', async () => {
   const sw = await readFile(join(DOCS, 'sw.js'), 'utf8');
+  const start = await readFile(join(DOCS, 'bundle/start.js'), 'utf8');
   const listeners = {}; let running = 0, top = 0, calls = 0; const flaky = new Set(), asked = new Set();
-  const cache = { keys: async () => [], add: async (r) => { const a = r.url || r; calls++; asked.add(a); running++; top = Math.max(top, running); await new Promise((r) => setImmediate(r)); running--; if (a === './boot-guard.js' && !flaky.has(a)) { flaky.add(a); throw new Error('429'); } } };
+  const cache = { keys: async () => [], match: async () => ({ text: async () => start }), add: async (r) => { const a = r.url || r; calls++; asked.add(a); running++; top = Math.max(top, running); await new Promise((r) => setImmediate(r)); running--; if (a === './boot-guard.js' && !flaky.has(a)) { flaky.add(a); throw new Error('429'); } } };
   const self = { registration: { scope: 'http://x/' }, location: { origin: 'http://x' }, addEventListener: (n, f) => { listeners[n] = f; }, skipWaiting() {} };
   new Function('self', 'caches', 'fetch', 'Request', 'setTimeout', sw)(self, { open: async () => cache }, null, function (url) { this.url = url; }, (f) => setImmediate(f));
   let done; listeners.install({ waitUntil: (p) => { done = p; } }); await done;

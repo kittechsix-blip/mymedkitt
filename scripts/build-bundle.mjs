@@ -41,12 +41,35 @@ export function sourceHash() {
   return h.digest('hex').slice(0, 16);
 }
 
+const contentHash = (files) => { const h = createHash('sha256'); for (const f of [...files].sort()) { const p = join(OUT, f); h.update(f + '\0').update(existsSync(p) ? readFileSync(p) : '').update('\0'); } return h.digest('hex').slice(0, 16); };
+const git = (...a) => { try { return execFileSync('git', a, { cwd: ROOT, maxBuffer: 64e6, stdio: ['ignore', 'pipe', 'ignore'] }); } catch { return null; } };
+
+/** A release whose app differs from origin/main must carry higher version numbers than it, or phones keep old data. */
+export function checkVersions() {
+  const bad = [];
+  const num = (re, b) => Number(re.exec(String(b ?? ''))?.[1] ?? 0);
+  const pairs = [['docs/sw.js', /medkitt-v(\d+)/, 'CACHE_NAME'], ['docs/services/cache-db.js', /DATA_VERSION = (\d+)/, 'DATA_VERSION']];
+  const same = (f) => { const b = git('show', `origin/main:${f}`); return b && Buffer.compare(b, readFileSync(join(ROOT, f))) === 0; };
+  if (same('docs/bundle/start.js')) return bad;
+  for (const [f, re, name] of pairs) {
+    const mine = num(re, readFileSync(join(ROOT, f))), live = num(re, git('show', `origin/main:${f}`));
+    if (!mine || !live) bad.push(`cannot read ${name} here or on origin/main`);
+    else if (mine <= live) bad.push(`${name} is ${mine}, and origin/main already has ${live}`);
+  }
+  return bad;
+}
+
 /** Problems with docs/bundle/ as it stands; [] = built from the current docs/ and complete. */
 export function checkBundle() {
   const bad = [];
   let rel;
   try { rel = JSON.parse(readFileSync(join(OUT, 'releases.json'), 'utf8')).releases; } catch { return ['docs/bundle/releases.json is missing or unreadable']; }
   if (rel[0].source !== sourceHash()) bad.push('docs/bundle/ was not built from the current docs/ files');
+  if (contentHash(rel[0].files) !== rel[0].content) bad.push('a file in docs/bundle/ is not what the builder wrote');
+  const sw = readFileSync(join(DOCS, 'sw.js'), 'utf8');
+  const list = (n) => [...(new RegExp(`const ${n} = \\[([^\\]]*)\\]`).exec(sw)?.[1] ?? '').matchAll(/'\.\/bundle\/([^']+)'/g)].map((m) => m[1]).sort().join();
+  const older = new Set(rel.slice(1).flatMap((r) => r.files)); for (const f of rel[0].files) older.delete(f);
+  if (list('BUNDLE_ASSETS') !== [...rel[0].files].sort().join() || list('BUNDLE_KEEP') !== [...older].sort().join()) bad.push('docs/sw.js does not list the files of this bundle, so phones would not save them');
   if (sha(readFileSync(join(OUT, 'start.js'))) !== rel[0].start) bad.push('docs/bundle/start.js is not the one this release recorded');
   const want = new Set(rel.flatMap((r) => r.files));
   for (const f of want) if (!existsSync(join(OUT, f))) bad.push(`missing docs/bundle/${f}`);
@@ -122,12 +145,11 @@ async function build() {
     for (const m of files.get(f).text.matchAll(/(?:\bfrom|\bimport)\s*["']\.\/([^"']+)["']/g)) queue.push(m[1]);
   }
 
-  const git = (...a) => { try { return execFileSync('git', a, { cwd: ROOT, maxBuffer: 64e6, stdio: ['ignore', 'pipe', 'ignore'] }); } catch { return null; } };
   const live = git('show', 'origin/main:docs/bundle/releases.json');
   const earlier = live ? JSON.parse(live.toString()).releases : [];
   const release = { dataVersion: version, entry, preload, chunks };
   const start = START(release);
-  const now = { dataVersion: version, source: sourceHash(), start: sha(start), files: [...files.keys()].sort() };
+  const now = { dataVersion: version, source: sourceHash(), start: sha(start), content: '', files: [...files.keys()].sort() };
   const releases = [now, ...earlier.filter((r) => r.start !== now.start)].slice(0, KEEP_RELEASES);
 
   mkdirSync(OUT, { recursive: true });
@@ -137,6 +159,7 @@ async function build() {
     if (old != null && old !== f.text) throw new Error(`${name} would change content under the same name: phones would keep the old copy`);
     writeFileSync(p, f.text);
   }
+  now.content = contentHash(now.files);
   const want = new Set(releases.flatMap((r) => r.files));
   for (const f of want) if (!existsSync(join(OUT, f))) {
     const b = git('show', `origin/main:docs/bundle/${f}`);
@@ -159,8 +182,13 @@ function exportNames(src) {
 
 if (import.meta.main ?? process.argv[1] === fileURLToPath(import.meta.url)) {
   if (process.argv.includes('--check')) {
-    const bad = checkBundle();
-    if (bad.length) { console.error(`❌ ${bad.slice(0, 5).join('\n❌ ')}\nRun: bun scripts/build-bundle.mjs (after tsc and deploy-cache-sync), then stage docs/bundle/.`); process.exit(1); }
+    const bad = checkBundle(), versions = checkVersions();
+    if (bad.length || versions.length) {
+      console.error([...bad.slice(0, 5), ...versions].map((b) => `❌ ${b}`).join('\n'));
+      console.error(versions.length ? 'Run the whole sync: node scripts/deploy-cache-sync.mjs' : 'Run: node scripts/deploy-cache-sync.mjs --skip-data-version --skip-sw');
+      console.error('Then: git add -A docs/bundle docs/sw.js docs/services/cache-db.js src/services/cache-db.ts');
+      process.exit(1);
+    }
     console.log('✅ docs/bundle/ matches the current build');
   } else await build();
 }

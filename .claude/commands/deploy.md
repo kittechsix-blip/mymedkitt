@@ -152,9 +152,10 @@ Compile TypeScript, sync caches, push to GitHub Pages, and sync Supabase.
 
 3b. **MANDATORY — Bundle freshness gate.** Run it here, and again after ANY rebase, recompile or `docs/` edit, right before the push:
    ```bash
+   git fetch origin
    bun scripts/build-bundle.mjs --check
    ```
-   **If it fails**, rerun step 3 with `--skip-data-version --skip-sw` (rebuilds the bundle and the saved-file list), then stage `docs/bundle/` and `docs/sw.js`.
+   **If it fails**, run exactly the command it prints, stage what it names, and run it again until it passes. It checks that the bundle matches the compiled files, that `docs/sw.js` lists its files, and that both version numbers are higher than the live ones. Never run `build-bundle.mjs` alone to clear it.
 
    **Rebase conflict in `docs/bundle/` or `docs/sw.js`:** never hand-merge. `git checkout origin/main -- docs/bundle docs/sw.js`, finish the rebase, recompile, rerun step 3.
 

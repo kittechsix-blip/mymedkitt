@@ -173,3 +173,36 @@ test('a page left open through a deploy can still open a consult it has not open
   await page.waitForFunction(() => /ketoacidosis/i.test(document.querySelector('.decision-card--active')?.innerText || ''), null, { timeout: 15000 });
   await ctx.close();
 });
+
+// A phone with a complete release; the next release arrives while some files cannot be downloaded.
+async function nextRelease({ lose }) {
+  const { ctx, page } = await open('allow');
+  await page.goto(base + B + 'hip-pain-hub'); await page.waitForSelector(CARD);
+  assert.ok(await ready(page)); await page.reload(); await page.waitForSelector(CARD);
+  const cur = /medkitt-v\d+/.exec(readFileSync(join(DOCS, 'sw.js'), 'utf8'))[0];
+  const old = release.chunks['data/trees/dka.js'], next = old.replace(/-[a-z0-9]+\.js$/, '-zzzzzzzz.js');
+  const sw2 = readFileSync(join(DOCS, 'sw.js'), 'utf8').replace(cur, 'medkitt-v999999').replace(`  './bundle/${old}',`, `  './bundle/${next}',`);
+  const start2 = readFileSync(join(DOCS, 'bundle/start.js'), 'utf8').replaceAll(old, next), body = readFileSync(join(DOCS, 'bundle', old));
+  const files = { '/sw.js': sw2, '/bundle/start.js': start2, [`/bundle/${next}`]: body };
+  let lost = 0;
+  override = (p) => { if (lose(p, next)) { lost++; return null; } return files[p]; };
+  const state = await page.evaluate(async () => {
+    const r = await navigator.serviceWorker.getRegistration(); await r.update().catch(() => {});
+    const w = r.installing; if (w) await new Promise((res) => { w.onstatechange = () => { if (/activated|redundant/.test(w.state)) res(); }; if (/activated|redundant/.test(w.state)) res(); });
+    return { state: w?.state, caches: await caches.keys() };
+  }).catch(() => null);
+  return { ctx, page, state, cur, lost: () => lost, files };
+}
+for (const [name, lose] of [['an app file', (p, next) => p === `/bundle/${next}`], ['start.js', (p) => p === '/bundle/start.js']]) {
+  test(`an update that cannot save ${name} leaves the working offline copy in charge, and a later try succeeds`, SW, async () => {
+    const r = await nextRelease({ lose });
+    assert.ok(r.lost() >= 2, 'it was refused, twice');
+    assert.equal(r.state.state, 'redundant'); assert.ok(r.state.caches.includes(r.cur));
+    override = () => null; await r.ctx.setOffline(true);
+    const p2 = await r.ctx.newPage(); await p2.goto(base + B + 'dka'); await p2.waitForSelector(CARD, { timeout: 20000 }); await p2.close();
+    await r.ctx.setOffline(false); override = (p) => r.files[p];
+    await r.page.locator(CARD).click({ position: { x: 4, y: 4 } });
+    assert.ok(await r.page.evaluate(async () => { (await navigator.serviceWorker.getRegistration()).update(); for (let i = 0; i < 200; i++) { const k = await caches.keys(); if (k.includes('medkitt-v999999') && k.filter((n) => /^medkitt-v\d/.test(n)).length === 1) return true; await new Promise((s) => setTimeout(s, 200)); } return false; }));
+    await r.ctx.close();
+  });
+}

@@ -1422,7 +1422,7 @@ function fillBundle() {
   return caches.open(BUNDLE_CACHE).then(function(cache) {
     return cache.keys().then(function(keys) {
       var have = new Set(keys.map(function(r) { return r.url; }));
-      return precache(cache, BUNDLE_ASSETS.filter(function(a) { return !have.has(new URL(a, SCOPE).href); }));
+      return precacheTwice(cache, BUNDLE_ASSETS.filter(function(a) { return !have.has(new URL(a, SCOPE).href); }));
     });
   });
 }
@@ -1436,8 +1436,6 @@ function pruneBundle() {
 }
 
 // Install: pre-cache CORE assets and the app bundle (everything needed to open any consult offline).
-// One missing file (typo, stale list entry) only logs a warning instead of aborting the entire
-// install, which would silently disable the SW and the deploy-cache-bump strategy for every user.
 // A few at a time: asking for ~1,000 files at once, while the page is loading its own ~300, can
 // make the host answer 429 and break the very first open.
 var PRECACHE_CONCURRENCY = 8;
@@ -1458,22 +1456,42 @@ function precache(cache, assets) {
   return Promise.all(workers).then(function() { return failed; });
 }
 
+// The app cannot open offline without these. If one, or any app file, cannot be saved, the install FAILS on purpose:
+// the worker already in charge keeps its complete offline copy, files saved so far stay saved, and the next launch
+// tries again. Anything else missing only logs a warning.
+var REQUIRED = ['./app.html', './style.css', './boot-guard.js', './legal-banner.js', './lib/fuse.min.js', './bundle/start.js'];
+
+/** Adds assets with one more pass, 3 s later, for files the server refused or the network dropped. */
+function precacheTwice(cache, assets) {
+  return precache(cache, assets).then(function(failed) {
+    if (!failed.length) return failed;
+    return new Promise(function(r) { setTimeout(r, 3000); }).then(function() { return precache(cache, failed); });
+  });
+}
+
+/** start.js must name only files of THIS release: a deploy landing mid-install can hand over the next one. */
+function checkStart(cache) {
+  return cache.match('./bundle/start.js').then(function(res) { return res.text(); }).then(function(text) {
+    var known = new Set(BUNDLE_ASSETS.map(function(a) { return a.slice('./bundle/'.length); }));
+    var r = JSON.parse(/__MK_RELEASE = (\{.*\});/.exec(text)[1]);
+    var names = [r.entry].concat(r.preload, Object.keys(r.chunks).map(function(k) { return r.chunks[k]; }));
+    if (!names.every(function(n) { return known.has(n); })) throw new Error('[SW] start.js is from another release');
+  });
+}
+
 self.addEventListener('install', function(event) {
+  // App files first: they are what a phone moving to a new release needs soonest.
   event.waitUntil(
     caches.open(CACHE_NAME).then(function(cache) {
-      return precache(cache, CORE_ASSETS).then(function(failed) {
-        if (!failed.length) return;
-        // One more pass for files the server refused or the network dropped.
-        return new Promise(function(r) { setTimeout(r, 3000); }).then(function() {
-          return precache(cache, failed);
-        }).then(function(still) {
-          still.forEach(function(asset) { console.warn('[SW] precache failed for', asset); });
-        });
+      return precacheTwice(cache, REQUIRED).then(function(failed) {
+        if (failed.length) throw new Error('[SW] not installed, could not save ' + failed.join(', '));
+        return checkStart(cache);
+      }).then(fillBundle).then(function(failed) {
+        if (failed.length) throw new Error('[SW] not installed, app files missing: ' + failed.length);
+        return precacheTwice(cache, CORE_ASSETS.filter(function(a) { return REQUIRED.indexOf(a) === -1; }));
+      }).then(function(still) {
+        still.forEach(function(asset) { console.warn('[SW] precache failed for', asset); });
       });
-    }).then(function() {
-      return fillBundle().then(function(failed) { return failed.length ? fillBundle() : failed; });
-    }).then(function(still) {
-      if (still.length) console.warn('[SW] app files not saved yet:', still.length);
     })
   );
   self.skipWaiting();
