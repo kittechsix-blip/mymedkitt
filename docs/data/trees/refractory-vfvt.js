@@ -179,7 +179,7 @@ export const REFRACTORY_VFVT_NODES = [
         type: 'question',
         module: 3,
         title: 'Double Sequential Defibrillation (DSD)',
-        body: '**DOSE-VF Trial:** DSD showed 30.4% survival to discharge (vs 13.3% standard) [3]\n\n**Setup requires:**\n• Two defibrillators\n• Four defibrillation pads\n• Two operators (for near-simultaneous shock)\n\nIs a second defibrillator available?',
+        body: '**DOSE-VF Trial:** DSD showed 30.4% survival to discharge (vs 13.3% standard) [3]\n\n**2025 AHA: Class 2b.** The usefulness of DSD and of vector change after ≥3 consecutive shocks has not been established. Consider them; do not delay CPR, standard shocks or drugs [2]\n\n**Setup requires:**\n• Two defibrillators\n• Four defibrillation pads\n• Two operators (for near-simultaneous shock)\n\nIs a second defibrillator available?',
         citation: [3],
         options: [
             {
@@ -212,7 +212,7 @@ export const REFRACTORY_VFVT_NODES = [
         type: 'question',
         module: 4,
         title: 'Antiarrhythmic Selection',
-        body: '**First-line antiarrhythmics (either is acceptable per AHA):**\n\n**[Amiodarone](#/drug/amiodarone/acls):**\n• First bolus: 300 mg IV/IO\n• Second bolus: 150 mg IV/IO\n\n**[Lidocaine](#/drug/lidocaine/acls):**\n• First bolus: 1-1.5 mg/kg IV/IO\n• Second bolus: 0.5-0.75 mg/kg\n\n**2025 update:** Target trial emulation suggests lidocaine may have higher prehospital ROSC rates [2]\n\nWhich antiarrhythmic has been given?',
+        body: '**First-line antiarrhythmics (either is acceptable per AHA):**\n\n**[Amiodarone](#/drug/amiodarone/acls):**\n• First bolus: 300 mg IV/IO\n• Second bolus: 150 mg IV/IO\n\n**[Lidocaine](#/drug/lidocaine/acls):**\n• First bolus: 1-1.5 mg/kg IV/IO\n• Second bolus: 0.5-0.75 mg/kg\n\n**2025 AHA:** Either drug may be considered (Class 2b); data are insufficient to distinguish lidocaine from amiodarone [2]\n\nWhich antiarrhythmic has been given?',
         citation: [2],
         options: [
             {
@@ -284,7 +284,7 @@ export const REFRACTORY_VFVT_NODES = [
         type: 'info',
         module: 4,
         title: 'Esmolol Protocol',
-        body: '**[Esmolol](#/drug/esmolol/vfvt) dosing:**\n\n**Bolus:** 500 mcg/kg IV (~40 mg for 80 kg patient)\n**Infusion:** Start 50 mcg/kg/min, titrate to 100 mcg/kg/min\n\n**Practical tips:**\n• Can give as fixed 40 mg bolus if weight unknown\n• Very short half-life (~9 min) — effect wears off quickly if ROSC\n• Continue CPR during administration\n\n**Evidence:** Observational data suggests improved ROSC rates [4]',
+        body: '**[Esmolol](#/drug/esmolol/vfvt) dosing:**\n\n**Bolus:** 500 mcg/kg IV (~40 mg for 80 kg patient)\n**Infusion:** Start 50 mcg/kg/min, titrate to 100 mcg/kg/min\n\n**Practical tips:**\n• Can give as fixed 40 mg bolus if weight unknown\n• Very short half-life (~9 min) — effect wears off quickly if ROSC\n• Continue CPR during administration\n\n**Evidence:** Very limited. Two small retrospective studies (22 esmolol patients in total) reported more sustained ROSC but no significant survival benefit. 2025 AHA: β-blockers for VF/pVT unresponsive to defibrillation are of uncertain benefit (Class 2b) [2]',
         citation: [4],
         next: 'rvf-ecpr-assess',
         treatment: {
@@ -375,7 +375,7 @@ export const REFRACTORY_VFVT_NODES = [
         type: 'info',
         module: 6,
         title: 'Stellate Ganglion Block (SGB)',
-        body: '**Mechanism:** Interrupts sympathetic outflow to myocardium\n\n**STAR Study (2024):** 131 patients, 19 centers [6]\n• 92% arrhythmia suppression\n• Complication rate: 1%\n• Periprocedural mortality: <1%\n\n**Technique:**\n1. Ultrasound-guided at C6 (Chassaignac\'s tubercle)\n2. **Left-sided** block preferred (more cardiac autonomic regulation)\n3. Inject 10 mL of 1% lidocaine\n4. Success marker: Ipsilateral Horner\'s syndrome (not required)\n\n**Consider when:** Refractory to intubation, sedation, antiarrhythmics; no VA-ECMO available',
+        body: '**Mechanism:** Interrupts sympathetic outflow to myocardium\n\n**STAR Study (2024):** 131 patients, 19 centers [6]\n• 92% arrhythmia suppression\n• Major complications: 0.5% (1 of 184 procedures)\n• Population: refractory electrical storm; only 8.4% were in cardiac arrest at enrolment\n• Periprocedural mortality: <1%\n\n**Technique:**\n1. Ultrasound-guided at C6 (Chassaignac\'s tubercle)\n2. **Left-sided** block preferred (more cardiac autonomic regulation)\n3. Inject 10 mL of 1% lidocaine\n4. Success marker: Ipsilateral Horner\'s syndrome (not required)\n\n**Consider when:** Refractory to intubation, sedation, antiarrhythmics; no VA-ECMO available',
         citation: [6],
         next: 'rvf-termination',
         summary: 'US-guided left C6 block with 10mL 1% lidocaine — STAR study: 92% arrhythmia suppression, 1% complications',
@@ -385,7 +385,7 @@ export const REFRACTORY_VFVT_NODES = [
         type: 'info',
         module: 6,
         title: 'Overdrive Pacing',
-        body: '**Mechanism:** Pacing 40% above baseline rate suppresses PVCs and shortens vulnerable period\n\n**Indications:**\n• Brady-dependent R-on-T phenomenon\n• Pause-dependent polymorphic VT\n• Drug-refractory electrical storm\n\n**Protocol:**\n1. Temporary transvenous pacing\n2. Start at 110-120 bpm\n3. Continue 24-48 hours as bridge to definitive therapy\n4. Titrate rate until PVCs/VT disappear\n\n**Evidence:** French multicenter study showed immediate arrhythmia control in majority of post-MI VF storms [7]',
+        body: '**NOT a treatment for ongoing VF arrest.** Use only after an organized rhythm returns, to prevent recurrent VF/polymorphic VT (electrical storm).\n\n**Mechanism:** Pacing started about 40% above the baseline rate, then increased until it suppresses the triggering PVCs\n\n**Indications:**\n• Brady-dependent R-on-T phenomenon\n• Pause-dependent polymorphic VT\n• Drug-refractory electrical storm\n\n**Protocol:**\n1. Temporary transvenous pacing\n2. Start at 110-120 bpm\n3. Continue 24-48 hours as bridge to definitive therapy\n4. Titrate rate until PVCs/VT disappear\n\n**Evidence:** French multicenter study showed immediate arrhythmia control in majority of post-MI VF storms [7]',
         citation: [7],
         next: 'rvf-termination',
         summary: 'Pace 40% above baseline rate to suppress PVCs — transvenous at 110-120bpm for 24-48h bridge',

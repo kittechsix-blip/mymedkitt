@@ -397,7 +397,7 @@ export const IRON_OD_NODES = [
         recommendation: 'Discharge after 6-hour asymptomatic observation. Provide return precautions and safety counseling.',
         confidence: 'recommended',
         citation: [1, 4],
-        summary: 'Observe 6h minimum for all >20 mg/kg ingestions — discharge if asymptomatic with normal labs',
+        summary: 'Low-risk only (<20 mg/kg elemental iron, asymptomatic, any iron level drawn <350 mcg/dL): observe 6h, discharge if still asymptomatic. Does NOT apply to >60 mg/kg ingestions',
     },
     {
         id: 'iron-dispo-admit',
