@@ -255,7 +255,7 @@ export const PEDS_OSTEOMYELITIS_NODES: DecisionNode[] = [
     type: 'info',
     module: 3,
     title: 'Empiric Antibiotics - MRSA Coverage',
-    body: '**First-line MRSA regimen:** [1,3]\n\n[Vancomycin](#/drug/vancomycin/peds osteomyelitis) 15 mg/kg IV q6h (max 60 mg/kg/day)\n- Trough goal: 15-20 mcg/mL for serious MRSA infections\n- Excellent bone penetration\n- Monitor renal function\n\n**Alternative:**\n[Clindamycin](#/drug/clindamycin/peds osteomyelitis) 10-13 mg/kg IV q8h (max 40 mg/kg/day)\n- Good oral bioavailability for step-down\n- Check local D-test resistance rates\n- Avoid if D-test positive (inducible resistance)\n\n**Add gram-negative coverage if:**\n- Neonates\n- Sickle cell disease (Salmonella coverage)\n- Puncture wound (Pseudomonas coverage)\n- Immunocompromised [1,10,12]',
+    body: '**First-line MRSA regimen:** [1,3]\n\n[Vancomycin](#/drug/vancomycin/peds osteomyelitis) 15 mg/kg IV q6h (max 60 mg/kg/day)\n- Use AUC-guided dosing: target AUC 400-600 mg·h/L (assumes MIC 1 mg/L or less); trough targets of 15-20 mcg/mL are no longer recommended because of nephrotoxicity\n- Excellent bone penetration\n- Monitor renal function\n\n**Alternative:**\n[Clindamycin](#/drug/clindamycin/peds osteomyelitis) 10-13 mg/kg IV q8h (max 40 mg/kg/day)\n- Good oral bioavailability for step-down\n- Check local D-test resistance rates\n- Avoid if D-test positive (inducible resistance)\n\n**Add gram-negative coverage if:**\n- Neonates\n- Sickle cell disease (Salmonella coverage)\n- Puncture wound (Pseudomonas coverage)\n- Immunocompromised [1,10,12]',
     citation: [1, 3, 10, 12],
     treatment: {
       firstLine: {
