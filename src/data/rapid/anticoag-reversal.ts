@@ -12,18 +12,6 @@ export const RAPID_ANTICOAG_REVERSAL: RapidStrip = {
       label: 'Warfarin (Coumadin)',
       tiles: [
         {
-          id: 'warfarin-pcc-fixed',
-          layout: 'drug',
-          action: 'Kcentra fixed dose',
-          figure: '1000 IU',
-          condition: 'Not for intracranial bleeding',
-          nodeIds: ['acr-warfarin-critical'],
-          drug: { id: 'pcc-4factor', indication: 'Warfarin reversal — ICH (goal INR <1.4), fixed dose 1000 IU (PROPER-3) or per institutional protocol' },
-          lines: [
-            { nodeId: 'acr-warfarin-critical', text: 'PROPER-3 excluded intracranial bleeding. For ICH, use the institutional weight-based protocol below.' },
-          ],
-        },
-        {
           id: 'warfarin-pcc-weight',
           layout: 'drug',
           action: 'Kcentra by INR',
@@ -44,6 +32,18 @@ export const RAPID_ANTICOAG_REVERSAL: RapidStrip = {
             { nodeId: 'acr-warfarin-critical', text: 'INR 2-4: 25 units/kg (max 2,500 units)' },
             { nodeId: 'acr-warfarin-critical', text: 'INR 4-6: 35 units/kg (max 3,500 units)' },
             { nodeId: 'acr-warfarin-critical', text: 'INR >6: 50 units/kg (max 5,000 units)' },
+          ],
+        },
+        {
+          id: 'warfarin-pcc-fixed',
+          layout: 'drug',
+          action: 'Kcentra fixed dose',
+          figure: '1000 IU',
+          condition: 'Not for intracranial bleeding',
+          nodeIds: ['acr-warfarin-critical'],
+          drug: { id: 'pcc-4factor', indication: 'Warfarin reversal — ICH (goal INR <1.4), fixed dose 1000 IU (PROPER-3) or per institutional protocol' },
+          lines: [
+            { nodeId: 'acr-warfarin-critical', text: 'PROPER-3 excluded intracranial bleeding. For ICH, use the institutional weight-based protocol below.' },
           ],
         },
         {
