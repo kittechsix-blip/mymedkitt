@@ -423,7 +423,7 @@ export const REFRACTORY_VFVT_NODES: DecisionNode[] = [
     type: 'info',
     module: 6,
     title: 'Stellate Ganglion Block (SGB)',
-    body: '**Mechanism:** Interrupts sympathetic outflow to myocardium\n\n**STAR Study (2024):** 131 patients, 19 centers [6]\n• 92% arrhythmia suppression\n• Complication rate: 1%\n• Periprocedural mortality: <1%\n\n**Technique:**\n1. Ultrasound-guided at C6 (Chassaignac\'s tubercle)\n2. **Left-sided** block preferred (more cardiac autonomic regulation)\n3. Inject 10 mL of 1% lidocaine\n4. Success marker: Ipsilateral Horner\'s syndrome (not required)\n\n**Consider when:** Refractory to intubation, sedation, antiarrhythmics; no VA-ECMO available',
+    body: '**Mechanism:** Interrupts sympathetic outflow to myocardium\n\n**STAR Study (2024):** 131 patients, 19 centers [6]\n• 92% arrhythmia suppression\n• Major complications: 0.5% (1 of 184 procedures)\n• Population: refractory electrical storm; only 8.4% were in cardiac arrest at enrolment\n• Periprocedural mortality: <1%\n\n**Technique:**\n1. Ultrasound-guided at C6 (Chassaignac\'s tubercle)\n2. **Left-sided** block preferred (more cardiac autonomic regulation)\n3. Inject 10 mL of 1% lidocaine\n4. Success marker: Ipsilateral Horner\'s syndrome (not required)\n\n**Consider when:** Refractory to intubation, sedation, antiarrhythmics; no VA-ECMO available',
     citation: [6],
     next: 'rvf-termination',
 
