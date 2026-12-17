@@ -253,7 +253,7 @@ export const NECK_TRAUMA_NODES: DecisionNode[] = [
     type: 'info',
     module: 6,
     title: 'Airway Management — Neck Trauma',
-    body: '**Principles:**\n• Anticipate difficult airway\n• Awake technique preferred if time allows\n• Prepare for surgical airway\n• Avoid paralysis if possible\n\n**Options (in order of preference):**\n1. Awake fiberoptic intubation\n2. Video laryngoscopy (awake or sedated)\n3. DSI then intubation\n4. Surgical airway (cricothyrotomy)\n\n**Avoid:**\n• Blind nasotracheal (risk false passage)\n• Multiple attempts (worsens edema)\n• Paralysis without backup plan\n\n**Surgical airway indications:**\n• Failed oral attempts\n• Expanding hematoma\n• Complete obstruction\n• Laryngeal fracture with instability\n\n**Tracheostomy preferred over cric if:**\n• Laryngeal injury below cricoid\n• Time and expertise available [1][8]',
+    body: '**Principles:**\n• Anticipate difficult airway\n• Awake technique preferred if time allows\n• Prepare for surgical airway\n• Avoid paralysis if possible\n\n**Options (in order of preference):**\n1. Awake fiberoptic intubation\n2. Video laryngoscopy (awake or sedated)\n3. DSI then intubation\n4. Surgical airway (cricothyrotomy)\n\n**Avoid:**\n• Blind nasotracheal (risk false passage)\n• Multiple attempts (worsens edema)\n• Paralysis without backup plan\n\n**Surgical airway indications:**\n• Failed oral attempts\n• Expanding hematoma\n• Complete obstruction\n• Laryngeal fracture with instability\n\n**Tracheostomy preferred over cric if:**\n• Laryngeal fracture or laryngotracheal disruption (airway placed below the injury)\n• Time and expertise available [1][8]',
     next: 'nt-disposition',
     citation: [1, 8],
     safetyLevel: 'critical',
