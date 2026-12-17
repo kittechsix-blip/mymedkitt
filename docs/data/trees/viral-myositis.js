@@ -460,14 +460,14 @@ export const VIRAL_MYOSITIS_MODULE_LABELS = [
 // Evidence Citations
 // -------------------------------------------------------------------
 export const VIRAL_MYOSITIS_CITATIONS = [
-    { num: 1, text: 'Rosenberg T, Heitner S, Scolnik D, et al. Management and outcome of benign acute childhood myositis in pediatric emergency department. Ital J Pediatr. 2021;47:54. PMID: 33685498' },
-    { num: 2, text: 'Karapiperis D, et al. Influenza-Associated Benign Acute Childhood Myositis During the 2024-2025 Season: A Retrospective Multicenter Study. Children. 2025;12(10):1333.' },
+    { num: 1, text: 'Brisca G, Mariani M, Pirlo D, et al. Management and outcome of benign acute childhood myositis in pediatric emergency department. Ital J Pediatr. 2021;47:57. PMID: 33750449. https://pmc.ncbi.nlm.nih.gov/articles/PMC7945053/' },
+    { num: 2, text: 'Kosmeri C, Papasavva ME, Kyrkou A, et al. Influenza-Associated Benign Acute Childhood Myositis During the 2024-2025 Season: A Retrospective Multicenter Study. Children. 2025;12(10):1333. doi:10.3390/children12101333' },
     { num: 3, text: 'Crum-Cianflone NF. Bacterial, fungal, parasitic, and viral myositis. Clin Microbiol Rev. 2008;21(3):473-494. PMID: 18625683' },
     { num: 4, text: 'Bosch X, Poch E, Grau JM. Rhabdomyolysis and acute kidney injury. N Engl J Med. 2009;361(1):62-72. PMID: 19571284' },
     { num: 5, text: 'Mackay MT, Kornberg AJ, Shield LK, Dennett X. Benign acute childhood myositis: laboratory and clinical features. Neurology. 1999;53(9):2127-2131. PMID: 10599793' },
     { num: 6, text: 'Agyeman P, Duppenthaler A, Heininger U, Aebi C. Influenza-associated myositis in children. Infection. 2004;32(4):199-203. PMID: 15293074' },
     { num: 7, text: 'Fadila MF, Wool KJ. Rhabdomyolysis secondary to influenza a infection: a case report and review of the literature. N Am J Med Sci. 2015;7(3):122-124. PMID: 25839007' },
-    { num: 8, text: 'Magee CC, Parkash V, Bhave G, et al. Benign acute childhood myositis: a retrospective cohort study from a large tertiary care children\'s hospital. Front Pediatr. 2025;13:1653651.' },
+    { num: 8, text: 'Alghamdi NA, Ajeebi AA, Alajlan AK, et al. Benign acute childhood myositis: a retrospective cohort study from a large tertiary care children\'s hospital. Front Pediatr. 2025;13:1653651. doi:10.3389/fped.2025.1653651' },
     { num: 9, text: 'Chavez LO, Leon M, Einav S, Varon J. Beyond muscle destruction: a systematic review of rhabdomyolysis for clinical practice. Crit Care. 2016;20:135. PMID: 27301374' },
     { num: 10, text: 'Bagley WH, Yang H, Shah KH. Rhabdomyolysis. Intern Emerg Med. 2007;2(3):210-218. PMID: 17909702' },
 ];
