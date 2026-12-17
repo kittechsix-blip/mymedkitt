@@ -323,7 +323,7 @@ export const NECK_TRAUMA_MODULE_LABELS = [
 // =====================================================================
 
 export const NECK_TRAUMA_CITATIONS: Citation[] = [
-  { num: 1, text: 'Inaba K, et al. Western Trauma Association Critical Decisions in Trauma: Penetrating Neck Trauma. J Trauma Acute Care Surg. 2019;87(5):1183-1189.' },
+  { num: 1, text: 'Sperry JL, Moore EE, Coimbra R, et al. Western Trauma Association Critical Decisions in Trauma: Penetrating neck trauma. J Trauma Acute Care Surg. 2013;75(6):936-940.' },
   { num: 2, text: 'Tisherman SA, et al. Clinical Practice Guideline: Penetrating Neck Trauma. J Trauma. 2008;64(5):1392-1405.' },
   { num: 3, text: 'Roon AJ, Christensen N. Evaluation and treatment of penetrating cervical injuries. J Trauma. 1979;19(6):391-397.' },
   { num: 4, text: 'Inaba K, et al. Prospective evaluation of multidetector computed tomography for extremity vascular trauma. J Trauma. 2011;70(4):808-815.' },
