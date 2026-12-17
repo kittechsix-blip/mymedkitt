@@ -107,7 +107,7 @@ export const RHF_NODES: DecisionNode[] = [
     type: 'question',
     module: 3,
     title: 'Acute PE — Severity Stratification',
-    body: 'Risk-stratify before choosing therapy. Use [sPESI](#/calculator/spesi) + [BOVA](#/calculator/bova) + RV imaging + biomarkers (troponin, BNP).\n\n**Massive (high-risk):** sustained SBP <90 ≥15 min, vasopressors required, or arrest\n**Submassive intermediate-high:** RV strain on imaging + positive biomarkers + normotensive\n**Submassive intermediate-low:** RV strain OR positive biomarker (not both)\n**Low-risk:** sPESI 0, no RV strain, normal biomarkers',
+    body: 'Risk-stratify before choosing therapy. Use [sPESI](#/calculator/spesi) + [BOVA](#/calculator/bova) + RV imaging + biomarkers (troponin, BNP).\n\n**Massive (high-risk):** sustained SBP <90 ≥15 min, vasopressors required, or arrest\n**Submassive intermediate-high:** RV strain on imaging + positive biomarkers + normotensive\n**Submassive intermediate-low:** normotensive with sPESI ≥1 (or PESI III–V) and RV strain OR positive troponin OR neither (not both). sPESI 0 with RV strain or a positive biomarker is also at least intermediate-low\n**Low-risk:** sPESI 0, no RV strain, normal biomarkers',
     options: [
       { label: 'Massive (hemodynamic compromise)', next: 'rhf-pe-massive', urgency: 'critical' },
       { label: 'Submassive intermediate-high', next: 'rhf-pe-intermediate-high', urgency: 'urgent' },
