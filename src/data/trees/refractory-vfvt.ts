@@ -435,7 +435,7 @@ export const REFRACTORY_VFVT_NODES: DecisionNode[] = [
     type: 'info',
     module: 6,
     title: 'Overdrive Pacing',
-    body: '**Mechanism:** Pacing 40% above baseline rate suppresses PVCs and shortens vulnerable period\n\n**Indications:**\n• Brady-dependent R-on-T phenomenon\n• Pause-dependent polymorphic VT\n• Drug-refractory electrical storm\n\n**Protocol:**\n1. Temporary transvenous pacing\n2. Start at 110-120 bpm\n3. Continue 24-48 hours as bridge to definitive therapy\n4. Titrate rate until PVCs/VT disappear\n\n**Evidence:** French multicenter study showed immediate arrhythmia control in majority of post-MI VF storms [7]',
+    body: '**NOT a treatment for ongoing VF arrest.** Use only after an organized rhythm returns, to prevent recurrent VF/polymorphic VT (electrical storm).\n\n**Mechanism:** Pacing started about 40% above the baseline rate, then increased until it suppresses the triggering PVCs\n\n**Indications:**\n• Brady-dependent R-on-T phenomenon\n• Pause-dependent polymorphic VT\n• Drug-refractory electrical storm\n\n**Protocol:**\n1. Temporary transvenous pacing\n2. Start at 110-120 bpm\n3. Continue 24-48 hours as bridge to definitive therapy\n4. Titrate rate until PVCs/VT disappear\n\n**Evidence:** French multicenter study showed immediate arrhythmia control in majority of post-MI VF storms [7]',
     citation: [7],
     next: 'rvf-termination',
 
