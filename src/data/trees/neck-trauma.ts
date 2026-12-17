@@ -326,7 +326,7 @@ export const NECK_TRAUMA_CITATIONS: Citation[] = [
   { num: 1, text: 'Sperry JL, Moore EE, Coimbra R, et al. Western Trauma Association Critical Decisions in Trauma: Penetrating neck trauma. J Trauma Acute Care Surg. 2013;75(6):936-940.' },
   { num: 2, text: 'Tisherman SA, et al. Clinical Practice Guideline: Penetrating Neck Trauma. J Trauma. 2008;64(5):1392-1405.' },
   { num: 3, text: 'Roon AJ, Christensen N. Evaluation and treatment of penetrating cervical injuries. J Trauma. 1979;19(6):391-397.' },
-  { num: 4, text: 'Inaba K, et al. Prospective evaluation of multidetector computed tomography for extremity vascular trauma. J Trauma. 2011;70(4):808-815.' },
+  { num: 4, text: 'Inaba K, Branco BC, Menaker J, et al. Evaluation of multidetector computed tomography for penetrating neck injury: a prospective multicenter study. J Trauma Acute Care Surg. 2012;72(3):576-584.' },
   { num: 5, text: 'EAST Practice Management Guidelines: Penetrating Neck Trauma. 2020.' },
   { num: 6, text: 'Verschueren DS, et al. Role of angiography in penetrating neck trauma. J Trauma. 1992;32(4):396-403.' },
   { num: 7, text: 'Geddes AE, et al. Blunt Cerebrovascular Injury: A Review of Current Screening Criteria. J Neurotrauma. 2021;38(3):301-309.' },
