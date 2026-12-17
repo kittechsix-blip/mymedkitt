@@ -46,7 +46,7 @@ export const AFIB_RVR_NODES: DecisionNode[] = [
     options: [
       {
         label: 'Hemodynamically stable',
-        description: 'Adequate BP, perfusion, no acute HF or ischemia',
+        description: 'Adequate BP, perfusion, no acute HF or ischemia. STOP if pre-excitation is suspected (irregular wide-complex rhythm, delta waves, rate >200): do NOT give diltiazem, verapamil, beta-blockers, digoxin, adenosine or amiodarone (risk of VF). If stable, use IV procainamide or IV ibutilide, or elective cardioversion',
         next: 'afib-ef-screen',
       },
       {
