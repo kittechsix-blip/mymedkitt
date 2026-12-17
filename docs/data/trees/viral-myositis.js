@@ -55,7 +55,7 @@ export const VIRAL_MYOSITIS_NODES = [
         treatment: {
             firstLine: {
                 drug: 'Normal Saline',
-                dose: '10-20 mL/kg bolus, then 200-300 mL/hr',
+                dose: '10-20 mL/kg bolus, then adults 200-300 mL/hr; children 2x maintenance (max 200 mL/hr)',
                 route: 'IV',
                 frequency: 'continuous',
                 duration: 'Until urine output 200-300 mL/hr',
@@ -290,7 +290,7 @@ export const VIRAL_MYOSITIS_NODES = [
                 route: 'PO',
                 frequency: 'q4-6h PRN',
                 duration: '3-5 days as needed',
-                notes: 'Max 1g/dose or 4g/day',
+                notes: 'Max 15 mg/kg/dose and 75 mg/kg/day, counting all acetaminophen products (never above 1 g/dose or 4 g/day). No more than 5 doses in 24 hours',
             },
             monitoring: 'Clinical follow-up only. Return if dark urine, decreased UOP, or worsening symptoms.',
         },

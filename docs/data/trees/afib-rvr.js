@@ -37,7 +37,7 @@ export const AFIB_RVR_NODES = [
         options: [
             {
                 label: 'Hemodynamically stable',
-                description: 'Adequate BP, perfusion, no acute HF or ischemia',
+                description: 'Adequate BP, perfusion, no acute HF or ischemia. STOP if pre-excitation is suspected (irregular wide-complex rhythm, delta waves, rate >200): do NOT give diltiazem, verapamil, beta-blockers, digoxin, adenosine or amiodarone (risk of VF). If stable, use IV procainamide or IV ibutilide, or elective cardioversion',
                 next: 'afib-ef-screen',
             },
             {
@@ -413,7 +413,7 @@ export const AFIB_RVR_NODES = [
         type: 'info',
         module: 4,
         title: 'Add IV Magnesium',
-        body: 'IV [Magnesium Sulfate](#/drug/magnesium-sulfate)\n\n\u2022 2\u20134 grams IV bolus, may follow with continuous infusion\n\u2022 Blocks slow calcium channels in SA and AV nodes\n\u2022 Minimal toxicity \u2014 one meta-analysis detected no adverse events\n\u2022 Even if cardioversion doesn\u2019t occur, magnesium reduces heart rate and augments efficacy of other antiarrhythmics\n\u2022 Contraindicated if GFR <30 mL/min or oliguria \u2014 use intermittent boluses instead\n\u2022 Target serum level ~3\u20134 mg/dL for optimal antiarrhythmic effect',
+        body: 'IV [Magnesium Sulfate](#/drug/magnesium-sulfate)\n\n\u2022 2\u20134 grams IV bolus, may follow with continuous infusion\n\u2022 Blocks slow calcium channels in SA and AV nodes\n\u2022 Minimal toxicity \u2014 one meta-analysis detected no adverse events\n\u2022 Even if cardioversion doesn\u2019t occur, magnesium reduces heart rate and augments efficacy of other antiarrhythmics\n\u2022 GFR <30 mL/min or oliguria: risk of magnesium intoxication. Avoid continuous infusion. If a bolus is judged necessary, use caution: monitor serum magnesium, check knee reflexes and urine output (at least 100 mL over the prior 4 h) before each dose, and have IV calcium ready. Label maximum in severe renal insufficiency: 20 g/48 h\n\u2022 Target serum level ~3\u20134 mg/dL for optimal antiarrhythmic effect',
         citation: [1, 6],
         treatment: {
             firstLine: {
@@ -455,7 +455,7 @@ export const AFIB_RVR_NODES = [
         type: 'info',
         module: 4,
         title: 'Switch to Amiodarone',
-        body: '[Amiodarone](#/drug/amiodarone/a-fib rate control)\n\n\u2022 Load with 150 mg IV bolus over 10 min, then 1 mg/min infusion\n\u2022 May need to re-bolus 150 mg x2\u20133 (total 150\u2013450 mg in boluses)\n\u2022 More hemodynamically stable than beta-blockers or CCBs\n\u2022 May achieve chemical cardioversion \u2014 beneficial if rhythm control desired\n\u2022 74% rate control achieved in clinical trials\n\u2022 \u26a0\ufe0f Do not conclude amiodarone has failed without adequate re-bolusing\n\u2022 If cardioversion occurs, continue infusion until critical illness resolves',
+        body: '[Amiodarone](#/drug/amiodarone/a-fib rate control)\n\n\u2022 Load with 150 mg IV bolus over 10 min, then 1 mg/min infusion\n\u2022 May need to re-bolus 150 mg x2\u20133 (total 150\u2013450 mg in boluses)\n\u2022 More hemodynamically stable than beta-blockers or CCBs\n\u2022 May cause chemical cardioversion, with a risk of stroke if not anticoagulated. If AF has lasted ≥48 h or duration is unknown, weigh this risk before using it for rate control; do not use it for elective conversion without 3 weeks of uninterrupted therapeutic anticoagulation or imaging to exclude intracardiac thrombus\n\u2022 74% rate control achieved in clinical trials\n\u2022 \u26a0\ufe0f Do not conclude amiodarone has failed without adequate re-bolusing\n\u2022 If cardioversion occurs, continue infusion until critical illness resolves',
         citation: [1, 2, 5],
         treatment: {
             firstLine: {
