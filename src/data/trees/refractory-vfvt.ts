@@ -320,7 +320,7 @@ export const REFRACTORY_VFVT_NODES: DecisionNode[] = [
     type: 'info',
     module: 4,
     title: 'Esmolol Protocol',
-    body: '**[Esmolol](#/drug/esmolol/vfvt) dosing:**\n\n**Bolus:** 500 mcg/kg IV (~40 mg for 80 kg patient)\n**Infusion:** Start 50 mcg/kg/min, titrate to 100 mcg/kg/min\n\n**Practical tips:**\n• Can give as fixed 40 mg bolus if weight unknown\n• Very short half-life (~9 min) — effect wears off quickly if ROSC\n• Continue CPR during administration\n\n**Evidence:** Observational data suggests improved ROSC rates [4]',
+    body: '**[Esmolol](#/drug/esmolol/vfvt) dosing:**\n\n**Bolus:** 500 mcg/kg IV (~40 mg for 80 kg patient)\n**Infusion:** Start 50 mcg/kg/min, titrate to 100 mcg/kg/min\n\n**Practical tips:**\n• Can give as fixed 40 mg bolus if weight unknown\n• Very short half-life (~9 min) — effect wears off quickly if ROSC\n• Continue CPR during administration\n\n**Evidence:** Very limited. Two small retrospective studies (22 esmolol patients in total) reported more sustained ROSC but no significant survival benefit. 2025 AHA: β-blockers for VF/pVT unresponsive to defibrillation are of uncertain benefit (Class 2b) [2]',
     citation: [4],
     next: 'rvf-ecpr-assess',
     treatment: {
