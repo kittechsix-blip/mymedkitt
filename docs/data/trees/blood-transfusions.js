@@ -6,7 +6,7 @@
 export const BLOOD_TRANSFUSIONS_CRITICAL_ACTIONS = [
     { text: 'Massive Transfusion Protocol (MTP): ABC score ≥2 or Shock Index ≥1.0; 1:1:1 ratio (PRBC:FFP:platelets)', nodeId: 'bt-mtp-protocol' },
     { text: 'TXA (Tranexamic Acid) within 3 hours of injury: 1g bolus over 10 min, then 1g over 8h (max benefit <1h)', nodeId: 'bt-txa' },
-    { text: 'Calcium replacement: 1g calcium every 4 units PRBCs; target ionized Ca >1.1 mmol/L', nodeId: 'bt-calcium' },
+    { text: 'Calcium replacement: 1 g calcium during or right after the first unit of blood product, then after every 4 units; give calcium if ionized Ca <1.2 mmol/L', nodeId: 'bt-calcium' },
     { text: 'Acute hemolytic reaction: STOP transfusion, verify ID, fluids + bicarb for renal protection', nodeId: 'bt-ahtr' },
     { text: 'TACO (Circulatory Overload) vs TRALI (Lung Injury): BNP elevated = TACO (diuretics work); BNP normal = TRALI (supportive only)', nodeId: 'bt-taco-trali' },
     { text: 'Hypocalcemia impairs coagulation cascade - must be repleted during massive transfusion', nodeId: 'bt-calcium' },
@@ -126,7 +126,7 @@ export const BLOOD_TRANSFUSIONS_NODES = [
         type: 'info',
         module: 3,
         title: 'PRBCs (Packed Red Blood Cells)',
-        body: '**PACKED RED BLOOD CELLS**\n\n**Indications:**\n- Acute hemorrhage requiring O2-carrying capacity\n- Symptomatic anemia\n\n**Hemoglobin Thresholds:**\n\n**Restrictive (Stable Patients):**\n- Transfuse if Hgb <7 g/dL\n- Outcomes equivalent or better than liberal\n- Use in most ICU, surgical, GI bleed patients\n\n**Liberal (Specific Indications):**\n- Hgb <9-10 g/dL\n- Active hemorrhagic shock\n- Acute coronary syndrome\n- Symptomatic cardiac disease\n- Elderly with cardiac risk\n\n**Dosing:**\n- 1 unit PRBC = ~450-500 mL\n- 1 unit increases Hgb ~1 g/dL (or Hct 3%)\n- **Pediatric:** 10-20 mL/kg (5-10 mL/kg ↑Hgb 10 g/L)\n\n**Administration:**\n- Use blood warmer for rapid transfusion\n- Standard rate: 2-4 hours per unit\n- Emergency: wide open (minutes)\n- Never add medications to blood',
+        body: '**PACKED RED BLOOD CELLS**\n\n**Indications:**\n- Acute hemorrhage requiring O2-carrying capacity\n- Symptomatic anemia\n\n**Hemoglobin Thresholds:**\n\n**Restrictive (Stable Patients):**\n- Transfuse if Hgb <7 g/dL\n- Outcomes equivalent or better than liberal\n- Use in most ICU, surgical, GI bleed patients\n\n**Liberal (Specific Indications):**\n- Hgb <9-10 g/dL\n- Active hemorrhagic shock\n- Acute coronary syndrome\n- Symptomatic cardiac disease\n- Elderly with cardiac risk\n\n**Dosing:**\n- 1 unit PRBC = ~300-400 mL (additive-solution units, the most common type; 225-350 mL without additive solution)\n- 1 unit increases Hgb ~1 g/dL (or Hct 3%)\n- **Pediatric:** 10-20 mL/kg (5-10 mL/kg ↑Hgb 10 g/L)\n\n**Administration:**\n- Use blood warmer for rapid transfusion\n- Standard rate: 2-4 hours per unit\n- Emergency: wide open (minutes)\n- Never add medications to blood',
         citation: [4, 5],
         options: [
             { label: 'Back to Component Overview', next: 'bt-component-overview' },
