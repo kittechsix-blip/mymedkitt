@@ -163,7 +163,7 @@ export const MASSIVE_HEMOPTYSIS_NODES: DecisionNode[] = [
     type: 'info',
     module: 3,
     title: 'Medical Management — "Cause a Clot"',
-    body: '**Hemostatic therapies:**\n1. [Tranexamic Acid (TXA)](#/drug/tranexamic-acid/hemoptysis) — first-line\n2. Cold saline lavage\n3. Topical vasoconstrictors (bronchoscopic)\n4. Coagulopathy reversal\n\n**Pneumonic: The 5 C\'s** [2]\n• **C**ompression (wedge, balloon)\n• **C**old (ice saline lavage)\n• **C**oagulants (TXA, thrombin)\n• **C**austeries (APC, electrocautery)\n• **C**onstriction (vasoconstrictors)',
+    body: '**Hemostatic therapies:**\n1. [Tranexamic Acid (TXA)](#/drug/tranexamic-acid/hemoptysis) — first-line\n2. Cold saline lavage\n3. Topical vasoconstrictors (bronchoscopic)\n4. Coagulopathy reversal\n\n**Mnemonic: The 5 C\'s**\n• **C**ompression (wedge, balloon)\n• **C**old (ice saline lavage)\n• **C**oagulants (TXA, thrombin)\n• **C**austeries (APC, electrocautery)\n• **C**onstriction (vasoconstrictors)',
     citation: [1, 2],
     next: 'hemo-txa',
 
