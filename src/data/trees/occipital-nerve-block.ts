@@ -9,16 +9,6 @@
 //   - Hemicrania continua (indomethacin-responsive)
 //   - Status migrainosus refractory to parenteral cocktail
 //
-// IMAGES: per project CLAUDE.md commercial-license rule (CC0 / PD / US-Gov-Work
-// ONLY) and Andy's 2026-05-22 image-strategy decision, the only licensable
-// candidate is Gray's Anatomy plate 800 (Henry Vandyke Carter, 1858 — PD-old-100
-// via Wikimedia Commons https://commons.wikimedia.org/wiki/File:Gray800.png).
-// Image hooks are intentionally OMITTED from this initial build pending Andy's
-// explicit approval per project rule. When approved, drop a `NodeImage` array
-// onto `onb-anatomy` referencing `images/occipital-nerve-block/gray800.png` and
-// add the file + `docs/images/occipital-nerve-block/MANIFEST.json` (R23 format)
-// in the same commit.
-
 import type { DecisionNode } from '../../models/types.js';
 import type { Citation } from './neurosyphilis.js';
 
@@ -114,7 +104,19 @@ export const OCCIPITAL_NERVE_BLOCK_NODES: DecisionNode[] = [
     type: 'info',
     module: 2,
     title: 'Anatomy — GON, LON, Occipital Artery',
-    body: 'Greater Occipital Nerve (GON):\n- Origin: medial branch of C2 dorsal ramus\n- Emerges through trapezius/semispinalis capitis ~2-3 cm lateral to midline at the level of the superior nuchal line\n- Landmark: ~1/3 of the distance from external occipital protuberance (inion) to the mastoid process\n- Lies MEDIAL to the occipital artery (palpate the artery to avoid intra-arterial injection)\n\nLesser Occipital Nerve (LON):\n- Origin: C2-C3 (cervical plexus, sensory)\n- Located lateral to GON, approximately 2/3 of the way from inion to mastoid along the superior nuchal line\n\nClinical pearl: when targeting cluster headache, blocking GON alone is often sufficient (78% acute response). For occipital neuralgia or post-traumatic HA, consider a combined GON + LON block on the symptomatic side.\n\n**[IMAGE PENDING ANDY APPROVAL]** Gray\'s Anatomy plate 800 (PD-old-100) is the planned anatomical reference; will land in a follow-up commit once approved per project image rule.',
+    body: 'Greater Occipital Nerve (GON):\n- Origin: medial branch of C2 dorsal ramus\n- Emerges through trapezius/semispinalis capitis ~2-3 cm lateral to midline at the level of the superior nuchal line\n- Landmark: ~1/3 of the distance from external occipital protuberance (inion) to the mastoid process\n- Lies MEDIAL to the occipital artery (palpate the artery to avoid intra-arterial injection)\n\nLesser Occipital Nerve (LON):\n- Origin: C2-C3 (cervical plexus, sensory)\n- Located lateral to GON, approximately 2/3 of the way from inion to mastoid along the superior nuchal line\n\nClinical pearl: when targeting cluster headache, blocking GON alone is often sufficient (78% acute response). For occipital neuralgia or post-traumatic HA, consider a combined GON + LON block on the symptomatic side.',
+    images: [
+      {
+        "src": "images/occipital-nerve-block/gray790.png",
+        "alt": "Lateral scalp showing greater and lesser occipital nerves behind the ear",
+        "caption": "Scalp view. Trace the lesser occipital nerve just behind the ear and the greater occipital nerve farther posteriorly. Henry Vandyke Carter · Gray’s Anatomy, plate 790 · Public domain"
+      },
+      {
+        "src": "images/occipital-nerve-block/gray800.png",
+        "alt": "Posterior dissection showing the greater occipital nerve and upper cervical nerves",
+        "caption": "Deep posterior view. Follow the greater occipital nerve upward from C2. This dissection does not depict needle placement. Testut · Gray’s Anatomy, plate 800 · Public domain"
+      }
+    ],
     citation: [6, 7],
     next: 'onb-setup',
     summary: 'GON medial to occipital artery, 1/3 inion-mastoid; LON lateral, 2/3 distance.',
