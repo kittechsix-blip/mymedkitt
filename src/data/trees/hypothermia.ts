@@ -291,7 +291,7 @@ export const HYPOTHERMIA_NODES: DecisionNode[] = [
     body: '**Procedure:**\n\n1. **Bilateral chest tube insertion**\n   - Anterior tube (2nd-3rd ICS MCL) for INSTILLATION\n   - Posterolateral tube (5th ICS MAL) for DRAINAGE\n\n2. **Fluid preparation**\n   - Warm crystalloid to 42°C (use fluid warmer or microwave)\n   - LR or NS acceptable\n\n3. **Instillation**\n   - Infuse 300-500 mL via anterior tube\n   - Clamp for 15 minutes\n   - Unclamp and drain via posterior tube\n   - Repeat cycle\n\n4. **Alternative: continuous flow**\n   - Requires two-tube system per hemithorax\n   - Higher flow rates possible\n\n**Monitor:** Core temp, chest tube output, lung sounds [1][2][3]',
     citation: [1, 2, 3],
     next: 'hypo-arrest-terminate',
-    summary: 'Thoracic lavage: bilateral chest tubes, warm saline in one side, drain from other — 3°C/h rewarming',
+    summary: 'Thoracic lavage: 2 chest tubes in the SAME hemithorax (anterior in, posterolateral out), 42°C crystalloid — rewarming rate variable (about 3°C/h)',
     skippable: true,
   },
 
