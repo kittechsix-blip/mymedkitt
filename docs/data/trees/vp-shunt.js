@@ -166,7 +166,7 @@ export const VP_SHUNT_NODES = [
                 route: 'IV',
                 frequency: 'Vancomycin q8-12h (per levels), Cefepime q8h',
                 duration: '10-14 days (requires shunt removal)',
-                notes: 'Target vancomycin trough 15-20. Hardware removal essential for cure.',
+                notes: 'Vancomycin: AUC-guided dosing preferred (AUC/MIC 400-600 mg·h/L, 2020 ASHP/IDSA consensus); if only trough monitoring is available, IDSA 2017 trough 15-20 mcg/mL. Hardware removal essential for cure.',
             },
             monitoring: 'Vancomycin trough levels. Daily CSF cell counts if EVD in place. Serial CRP. Repeat cultures until negative.',
         },
@@ -204,7 +204,7 @@ export const VP_SHUNT_NODES = [
         type: 'info',
         module: 4,
         title: 'ICP Management Overview',
-        body: '**ICP targets:**\n- Normal ICP: 5-15 mmHg\n- Treatment threshold: ICP >20-22 mmHg sustained >10-15 min\n- CPP goal: 60-70 mmHg (CPP = MAP - ICP)\n\n**Tiered approach to ICP management:**\n\n**Tier 1 (Foundation):**\n- HOB elevation 30 degrees, head midline\n- Adequate sedation, avoid coughing/straining\n- Treat fever, seizures, pain\n- Avoid hypotension (MAP >80 mmHg)\n- Normocapnia (pCO2 35-40 mmHg)\n\n**Tier 2 (Escalation):**\n- Hyperosmolar therapy (hypertonic saline preferred)\n- Mild hyperventilation (pCO2 32-35 mmHg) - bridge only\n- Deeper sedation (propofol for metabolic suppression)\n\n**Tier 3 (Refractory):**\n- Aggressive hyperventilation (pCO2 25-30) - bridge only\n- Barbiturate coma (pentobarbital)\n- Decompressive craniectomy\n- Therapeutic hypothermia (select cases)\n\n**For VP shunt malfunction:**\nDefinitive treatment is shunt revision/repair by neurosurgery. ICP management is a BRIDGE to surgery.',
+        body: '**ICP targets:**\n- Normal ICP: 5-15 mmHg\n- Treatment threshold: ICP >20-22 mmHg sustained >10-15 min\n- CPP goal: 60-70 mmHg (CPP = MAP - ICP)\n\n**Tiered approach to ICP management:**\n\n**Tier 1 (Foundation):**\n- HOB elevation 30 degrees, head midline\n- Adequate sedation, avoid coughing/straining\n- Treat fever, seizures, pain\n- Avoid hypotension (MAP >80 mmHg)\n- Normocapnia (pCO2 35-40 mmHg)\n\n**Tier 2 (Escalation):**\n- Hyperosmolar therapy (hypertonic saline preferred)\n- Mild hyperventilation (pCO2 32-35 mmHg) - bridge only\n- Deeper sedation (propofol for metabolic suppression)\n\n**Tier 3 (Refractory):**\n- Brief hyperventilation only for active herniation (pCO2 30-35; do not target <30) - bridge to surgery only\n- Barbiturate coma (pentobarbital)\n- Decompressive craniectomy\n- Therapeutic hypothermia (select cases)\n\n**For VP shunt malfunction:**\nDefinitive treatment is shunt revision/repair by neurosurgery. ICP management is a BRIDGE to surgery.',
         citation: [10, 11],
         next: 'vps-icp-medications',
         summary: 'Tiered ICP management: foundation (HOB, sedation), escalation (HTS, mild hyperventilation), refractory (barbiturate coma)',
@@ -214,7 +214,7 @@ export const VP_SHUNT_NODES = [
         type: 'info',
         module: 4,
         title: 'ICP Medications',
-        body: '**HYPEROSMOLAR THERAPY:**\n\n**Hypertonic Saline (PREFERRED over mannitol):**\n\n[3% Hypertonic Saline](#/drug/hypertonic-saline/icp):\n- Dose: 5 mL/kg (peds) or 250-500 mL (adult)\n- Can give via peripheral IV\n- May repeat every 4-6 hours\n- Target sodium: <=155 mEq/L\n\n[23.4% Hypertonic Saline](#/drug/hypertonic-saline/icp):\n- Dose: 30 mL over 15-20 minutes\n- Preferably via central line\n- For severe/refractory ICP elevation\n\n**[Mannitol](#/drug/mannitol/icp) (alternative):**\n- 0.25-1 g/kg IV bolus\n- Typically 50g (250 mL of 20%)\n- Causes diuresis - ensure euvolemia\n- Risk of rebound ICP elevation\n- Monitor osmolarity (<320 mOsm)\n- Check osmolal gap (<20 mOsm preferred)\n\n**[Acetazolamide](#/drug/acetazolamide/icp) (adjunct only):**\n- Reduces CSF production by 40-50%\n- 250-500 mg IV/PO BID (adult)\n- 25 mg/kg/day (peds, max 100 mg/kg/day)\n- NOT for acute emergencies\n- May be used as bridge or adjunct\n- Causes metabolic acidosis\n\n**Sedation for intubated patients:**\n- Propofol: reduces cerebral metabolic rate\n- Avoid ketamine (controversial - may increase ICP)',
+        body: '**HYPEROSMOLAR THERAPY:**\n\n**Hypertonic Saline (PREFERRED over mannitol):**\n\n[3% Hypertonic Saline](#/drug/hypertonic-saline/icp):\n- Dose: 5 mL/kg (peds) or 250-500 mL (adult)\n- Can give via peripheral IV\n- May repeat every 4-6 hours\n- Target sodium: <=155 mEq/L\n\n[23.4% Hypertonic Saline](#/drug/hypertonic-saline/icp):\n- Dose: 30 mL over 15-20 minutes\n- Preferably via central line\n- For severe/refractory ICP elevation\n\n**[Mannitol](#/drug/mannitol/icp) (alternative):**\n- 0.25-1 g/kg IV bolus\n- Typically 50g (250 mL of 20%)\n- Causes diuresis - ensure euvolemia\n- Risk of rebound ICP elevation\n- Monitor osmolarity (<320 mOsm)\n- Check osmolal gap (<20 mOsm preferred)\n\n**[Acetazolamide](#/drug/acetazolamide/icp) (adjunct only):**\n- Reduces CSF production by 40-50%\n- 250-500 mg IV/PO BID (adult)\n- Pediatric: no established dose for shunt malfunction (FDA label: pediatric safety and effectiveness not established; 100 mg/kg/day with furosemide was ineffective and increased neurologic morbidity in preterm infants with PHVD); use only at neurosurgery direction\n- NOT for acute emergencies\n- May be used as bridge or adjunct\n- Causes metabolic acidosis\n\n**Sedation for intubated patients:**\n- Propofol: reduces cerebral metabolic rate\n- Ketamine: not contraindicated (prospective data in intubated patients show no clinically significant ICP rise or worse outcomes; reasonable when hypotension is a concern)',
         citation: [10, 11],
         treatment: {
             firstLine: {
@@ -261,7 +261,7 @@ export const VP_SHUNT_NODES = [
                 next: 'vps-nsgy-consult',
             },
             {
-                label: 'Concern for infection - need CSF',
+                label: 'Concern for infection - CSF needed (neurosurgery to tap)',
                 description: 'Fever, meningismus, recent surgery',
                 next: 'vps-shunt-tap-technique',
                 urgency: 'urgent',
