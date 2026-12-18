@@ -735,7 +735,7 @@ export const FACIAL_SWELLING_HUB_CITATIONS: Citation[] = [
   { num: 7, text: 'Voruz F, Neofytos D, Van Delden C, et al. The importance of MRI in the early diagnosis of acute invasive fungal rhinosinusitis. Diagnostics (Basel). 2025;15(3):311. doi:10.3390/diagnostics15030311' },
   { num: 8, text: 'Groppo ER, El-Sayed IH, Aiken AH, Glastonbury CM. Computed tomography and magnetic resonance imaging characteristics of acute invasive fungal sinusitis. Arch Otolaryngol Head Neck Surg. 2011;137(10):1005-1010. doi:10.1001/archoto.2011.170' },
   { num: 9, text: 'Neal TW, Schlieve T. Complications of severe odontogenic infections: a review. Biology (Basel). 2022;11(12):1784. doi:10.3390/biology11121784' },
-  { num: 10, text: 'Thatai D, Chandy L, Dhar KL. Septic cavernous sinus thrombophlebitis: a review of 35 cases. 1992. PMID 1287096.' },
+  { num: 10, text: 'Thatai D, Chandy L, Dhar KL. Septic cavernous sinus thrombophlebitis: a review of 35 cases. J Indian Med Assoc. 1992;90(11):290-292. PMID 1287096.' },
   { num: 11, text: 'Chow AW, Benninger MS, Brook I, et al. IDSA clinical practice guideline for acute bacterial rhinosinusitis in children and adults. Clin Infect Dis. 2012;54(8):e72-e112. doi:10.1093/cid/cir1043' },
   { num: 12, text: 'Expert Panel on Neurological Imaging; Hagiwara M, Policeni B, Juliano AF, et al. ACR Appropriateness Criteria Sinonasal Disease: 2021 Update. J Am Coll Radiol. 2022;19(5S):S175-S193. doi:10.1016/j.jacr.2022.02.011' },
   { num: 13, text: 'van der Poel NA, Mourits MP, de Win MML, Coutinho JM, Dikkers FG. Prognosis of septic cavernous sinus thrombosis remarkably improved: a case series of 12 patients and literature review. Eur Arch Otorhinolaryngol. 2018. doi:10.1007/s00405-018-5062-9' },
