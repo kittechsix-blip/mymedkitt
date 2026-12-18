@@ -14,24 +14,19 @@ import { clearSearchAsked, noteSearchLanding } from '../services/search-asked.js
 import { createPendingEnter, decideEnter } from '../services/search-ready.js';
 import { chooserKey, findTie, openChooser, warmTie, type ChooserState, type TieChoice } from '../services/search-tie.js';
 import { getConsultTitle } from './consult-flow.js';
-import { mountChangedSince } from './changed-since.js';
 import { OVERLAY_SELECTOR } from '../services/consult-history.js';
 import { showDrugModal } from './drug-store.js';
 import { sinkTrack } from '../services/kittmd-analytics.js';
 import { rankBucket, resultBucket } from '../services/telemetry.js';
-import { getPins } from '../services/pins.js';
-import { buildShelves, parseRecents, consultKeys, CONSULT_KEYS_SHOWN, type ConsultKey } from '../services/home-shelves.js';
+import { parseRecents } from '../services/home-shelves.js';
 import { createRapidSearchKey } from './rapid-card.js';
 import { getRapidStrip, primeRapid, rapidShown } from '../services/rapid-service.js';
-import { getMostUsed } from '../services/consult-usage.js';
 import {
   listOpen, closeSlot, isStale, formatAge, colourName, colourHex,
   OPEN_FROM_HOME_KEY, OPEN_CAP_MESSAGE_KEY, OPEN_CAP_MESSAGE, STALE_MS,
 } from '../services/open-consults.js';
 import type { OpenConsult } from '../services/open-consults.js';
-import { getRecent, recordRecent, saveRecent, clearRecent, routeFor as recentRoute, entryKey } from '../services/recent-answers.js';
-import type { RecentAnswer } from '../services/recent-answers.js';
-import { nodeBelongsToTree } from '../services/node-resolver.js';
+import { recordRecent } from '../services/recent-answers.js';
 import { mountHomeBrowse } from './home-browse.js';
 import { formatChips } from '../services/typed-facts.js';
 import { calcPlate, type CalcPlate } from '../services/calc-in-row.js';
@@ -74,66 +69,6 @@ export function addRecentConsult(id: string, title: string, categoryId: string =
   recents.unshift({ id, title, categoryId, timestamp: Date.now() });
   if (recents.length > MAX_RECENTS) recents.length = MAX_RECENTS;
   localStorage.setItem(RECENTS_KEY, JSON.stringify(recents));
-}
-
-const CONSULT_PIN = 'M9 4h6l-1 5 3 3v1.5h-4.5V20l-1 1-1-1v-6.5H6.5V12l3-3z';
-/** Show-all state for the Home consult keys: memory only, never stored. */
-let consultKeysExpanded = false;
-
-/** "Your consults": up to six raised paper keys in two columns, pinned first; "Show all N" expands in place. */
-function buildConsultKeys(keys: ConsultKey[]): HTMLElement {
-  const block = document.createElement('section');
-  block.className = 'dashboard-consult-keys';
-  const render = (): void => {
-    block.textContent = '';
-    const head = document.createElement('div');
-    head.className = 'dashboard-consult-keys__head';
-    const label = document.createElement('h2');
-    label.className = 'dashboard-consult-keys__label';
-    label.textContent = 'Your consults';
-    head.append(label);
-    const grid = document.createElement('div');
-    grid.className = 'dashboard-consult-keys__grid';
-    for (const key of consultKeysExpanded ? keys : keys.slice(0, CONSULT_KEYS_SHOWN)) {
-      const a = document.createElement('a');
-      a.className = 'dashboard-consult-keys__key';
-      a.href = '#/tree/' + encodeURIComponent(key.id);
-      a.setAttribute('aria-label', key.title + (key.pinned ? ', pinned' : ''));
-      const title = document.createElement('span');
-      title.className = 'dashboard-consult-keys__title';
-      title.textContent = key.title;
-      a.append(title);
-      if (key.pinned) {
-        a.dataset.pinned = '';
-        const NS = 'http://www.w3.org/2000/svg';
-        const svg = document.createElementNS(NS, 'svg');
-        svg.setAttribute('viewBox', '0 0 24 24');
-        svg.setAttribute('class', 'dashboard-consult-keys__pin');
-        svg.setAttribute('aria-hidden', 'true');
-        const path = document.createElementNS(NS, 'path');
-        path.setAttribute('d', CONSULT_PIN);
-        svg.append(path);
-        a.append(svg);
-      }
-      grid.append(a);
-    }
-    if (keys.length > CONSULT_KEYS_SHOWN) {
-      const more = document.createElement('button');
-      more.type = 'button';
-      more.className = 'dashboard-consult-keys__more';
-      more.setAttribute('aria-expanded', String(consultKeysExpanded));
-      more.textContent = consultKeysExpanded ? 'Show fewer' : 'Show all ' + keys.length;
-      more.addEventListener('click', () => {
-        consultKeysExpanded = !consultKeysExpanded;
-        render();
-        block.querySelector<HTMLElement>('.dashboard-consult-keys__more')?.focus();
-      });
-      head.append(more);
-    }
-    block.append(head, grid);
-  };
-  render();
-  return block;
 }
 
 // ===================================================================
@@ -246,7 +181,6 @@ function buildOpenConsults(now: number): HTMLElement | null {
       closeSlot(slot.id, Date.now());
       item.remove();
       if (!list.children.length) { stopOpenConsultsTimer(); section.remove(); }
-      refreshRecentAnswers(); // that consult's cards may now show under Recent answers
     });
 
     const top = document.createElement('div');
@@ -270,7 +204,6 @@ function buildOpenConsults(now: number): HTMLElement | null {
       else item.remove(); // expired, or closed on another screen, since Home was drawn
     });
     if (!list.children.length) { stopOpenConsultsTimer(); section.remove(); }
-    refreshRecentAnswers();
   }, 30_000);
   return section;
 }
@@ -287,149 +220,6 @@ function fillOpenRow(row: HTMLElement, slot: OpenConsult, now: number): void {
   row.classList.toggle('open-consult-row--stale', isStale(slot, now));
 }
 
-
-// ===================================================================
-// Recent answers (cards reached from Home search; see services/recent-answers.ts)
-// ===================================================================
-
-/** The consult exists in the catalogue, the drug / calculator exists in its registry. Nodes are checked afterwards (async). */
-function recentTargetExists(e: RecentAnswer): boolean {
-  switch (e.k) {
-    case 'drug': return getAllDrugs().some(d => d.id === e.id);
-    case 'calc': return getAllCalculators().some(c => c.id === e.id);
-    default: return getAllCategories().some(c => c.decisionTrees.some(t => t.id === e.id));
-  }
-}
-
-function recentConsultTitle(e: RecentAnswer): string {
-  for (const cat of getAllCategories()) {
-    const tree = cat.decisionTrees.find(t => t.id === e.id);
-    if (tree) return tree.title;
-  }
-  return '';
-}
-
-function recentSubline(e: RecentAnswer): string {
-  switch (e.k) {
-    case 'node': return `In: ${recentConsultTitle(e)}`;
-    case 'tree': return 'Consult';
-    case 'calc': return 'Calculator';
-    default: return e.ind ? `Drug \u00B7 ${e.ind}` : 'Drug';
-  }
-}
-
-/** Most rows shown at once (the stored list may hold more). */
-const RECENT_SHOWN = 3;
-
-/** The Home currently drawn, so a change on Home (a consult closed, a drug opened) can redraw the section in place. */
-let recentHost: { dashboard: HTMLElement; cap: HTMLElement } | null = null;
-
-function legalAckUp(): boolean {
-  const legal = document.getElementById('legal-splash');
-  return !!legal && !legal.classList.contains('legal-splash-hidden');
-}
-
-/** The Recent answers section, or null when there is nothing to show. Rows reopen exactly that card. */
-function buildRecentAnswers(now: number): HTMLElement | null {
-  const stored = getRecent(now);
-  const alive = stored.filter(recentTargetExists);
-  if (alive.length !== stored.length) saveRecent(alive, now);
-  // A consult listed under Open consults is not listed here too.
-  const openTrees = new Set(listOpen(now).map(s => s.session.treeId));
-  const shown = alive.filter(e => e.k === 'drug' || e.k === 'calc' || !openTrees.has(e.id)).slice(0, RECENT_SHOWN);
-  if (shown.length === 0) return null;
-
-  const section = document.createElement('section');
-  section.className = 'dashboard-recent-answers';
-  section.setAttribute('aria-label', 'Recent answers');
-
-  const head = document.createElement('div');
-  head.className = 'dashboard-recent-answers__head';
-  const heading = document.createElement('h2');
-  heading.className = 'dashboard-section-title';
-  heading.textContent = 'Recent answers';
-  const clear = document.createElement('button');
-  clear.type = 'button';
-  clear.className = 'dashboard-recent-answers__clear';
-  clear.textContent = 'Clear';
-  clear.setAttribute('aria-label', 'Clear recent answers');
-  clear.addEventListener('click', () => {
-    clearRecent();
-    section.remove();
-    // Focus moves to the search block (never the input: no keyboard), not to the page body.
-    const hero = recentHost?.dashboard.querySelector<HTMLElement>('.dashboard-hero-search');
-    if (hero) { hero.tabIndex = -1; hero.style.outline = 'none'; hero.focus({ preventScroll: true }); }
-  });
-  head.append(heading, clear);
-
-  const list = document.createElement('div');
-  list.className = 'dashboard-recent-answers__list';
-  for (const e of shown) {
-    const row = document.createElement('button');
-    row.type = 'button';
-    row.className = 'open-consult-row recent-answer-row';
-    row.dataset['recentKey'] = entryKey(e);
-    const body = document.createElement('span');
-    body.className = 'open-consult-row__body';
-    const t = document.createElement('span');
-    t.className = 'open-consult-row__line open-consult-row__title';
-    t.textContent = e.title;
-    const sub = document.createElement('span');
-    sub.className = 'open-consult-row__line';
-    sub.textContent = recentSubline(e);
-    body.append(t, sub);
-    row.appendChild(body);
-    row.addEventListener('click', () => {
-      if (e.k === 'drug') { showDrugModal(e.id, e.ind); return; }
-      const route = recentRoute(e);
-      if (route) router.navigate(route);
-    });
-    list.appendChild(row);
-  }
-  section.append(head, list);
-
-  // Card ids are checked against the baked node list a moment later; a card that was removed drops out silently
-  // (and the next newest card takes its place).
-  const nodes = shown.filter(e => e.k === 'node');
-  if (nodes.length > 0) {
-    void Promise.all(nodes.map(e => nodeBelongsToTree(e.id, e.node ?? '').catch(() => null))).then(oks => {
-      const gone = new Set(nodes.filter((_, i) => oks[i] === false).map(entryKey));
-      if (gone.size === 0) return;
-      saveRecent(getRecent(Date.now()).filter(e => !gone.has(entryKey(e))), Date.now());
-      if (section.isConnected) refreshRecentAnswers();
-    });
-  }
-  return section;
-}
-
-/** Draws the section directly under Open consults (or under the search field when none is open). Nothing is added behind the legal acknowledgement. */
-function placeRecentAnswers(host: { dashboard: HTMLElement; cap: HTMLElement }): void {
-  host.dashboard.querySelector('.dashboard-recent-answers')?.remove();
-  if (legalAckUp()) return;
-  const section = buildRecentAnswers(Date.now());
-  if (!section) return;
-  const anchor = host.dashboard.querySelector('.dashboard-open-consults') ?? host.cap;
-  anchor.after(section);
-}
-
-/** Redraws the section in place after something on Home changed (an Open consults row closed, a drug opened). */
-export function refreshRecentAnswers(): void {
-  if (recentHost && recentHost.dashboard.isConnected) placeRecentAnswers(recentHost);
-}
-
-function mountRecentAnswers(dashboard: HTMLElement, cap: HTMLElement): void {
-  const host = { dashboard, cap };
-  recentHost = host;
-  const legal = document.getElementById('legal-splash');
-  if (legal && legalAckUp()) {
-    const mo = new MutationObserver(() => {
-      if (!legalAckUp()) { mo.disconnect(); if (dashboard.isConnected) placeRecentAnswers(host); }
-    });
-    mo.observe(legal, { attributes: true, attributeFilter: ['class'] });
-    return;
-  }
-  placeRecentAnswers(host);
-}
 
 // ===================================================================
 // Dashboard Render
@@ -547,9 +337,8 @@ export function renderDashboard(container: HTMLElement): void {
   heroSearch.appendChild(searchStatus);
   heroSearch.appendChild(resultsList);
   dashboard.appendChild(heroSearch);
-  mountChangedSince(heroSearch); // async; hero.after() keeps the plate directly under the search
 
-  // ---- Open consults (directly under the search, above Pinned / Most used / Recent) ----
+  // ---- Open consults (directly under the search) ----
   // The live region exists (empty, hidden) before its text is set, so screen readers announce the message.
   const cap = document.createElement('p');
   cap.className = 'open-consult-cap-message';
@@ -562,9 +351,6 @@ export function renderDashboard(container: HTMLElement): void {
   }
   const openSection = buildOpenConsults(Date.now());
   if (openSection) dashboard.appendChild(openSection);
-
-  // ---- Recent answers (directly under Open consults; nothing at all when empty) ----
-  mountRecentAnswers(dashboard, cap);
 
   // Data Dog: result-count bucket after typing settles, and the rank picked. Never the query.
   let lastResults: SearchResult[] = [];
@@ -858,7 +644,6 @@ export function renderDashboard(container: HTMLElement): void {
     updateStatus();
     recordRecent(r, Date.now()); // the result's own ids and titles only, never the typed text
     if (r.type === 'drug' && r.drugId) {
-      refreshRecentAnswers(); // Home stays under the drug modal: show the drug in the list now
       showDrugModal(r.drugId, r.indication);
       return;
     }
@@ -1043,17 +828,6 @@ export function renderDashboard(container: HTMLElement): void {
   };
   document.addEventListener('click', dashboardOutsideClick);
 
-  // ---- Your consults (Recent + Most used / Pinned as one block of keys) ----
-  const shelves = buildShelves(
-    getRecents(),
-    getPins(),
-    getMostUsed(),
-  );
-  const consultKeyList = consultKeys(shelves);
-  if (consultKeyList.length > 0) {
-    dashboard.appendChild(buildConsultKeys(consultKeyList));
-  }
-
   // ---- Categories ----
   const categoriesSection = document.createElement('div');
   categoriesSection.className = 'dashboard-categories';
@@ -1110,10 +884,16 @@ export function renderDashboard(container: HTMLElement): void {
     hubsIcon.appendChild(createIcon('compass', 'dashboard-key-icon__svg'));
     hubsCard.appendChild(hubsIcon);
 
+    const hubsText = document.createElement('span');
+    hubsText.className = 'dashboard-hubs-card__text';
     const hubsTitle = document.createElement('div');
     hubsTitle.className = 'dashboard-hubs-card__title';
     hubsTitle.textContent = 'Chief Complaint Hubs';
-    hubsCard.appendChild(hubsTitle);
+    const hubsSub = document.createElement('div');
+    hubsSub.className = 'dashboard-hubs-card__sub';
+    hubsSub.textContent = 'Start from the complaint, land on the consult';
+    hubsText.append(hubsTitle, hubsSub);
+    hubsCard.appendChild(hubsText);
 
     hubsCard.addEventListener('click', () => router.navigate('/hubs'));
     front.appendChild(hubsCard);

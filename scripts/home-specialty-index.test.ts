@@ -62,7 +62,8 @@ test('sheet: head, then Hubs and Tricks, then the index with every category in a
       kids,
       title: sheet.querySelector('.dashboard-categories__head h2.dashboard-categories__title')?.textContent,
       note: sheet.querySelector('.dashboard-categories__head .dashboard-categories__note')?.textContent,
-      front: [...front.children].map(c => c.className + '|' + c.textContent),
+      front: [...front.children].map(c => c.className + '|' + (c.querySelector('.dashboard-hubs-card__title') ?? c).textContent),
+      hubsSub: front.querySelector('.dashboard-hubs-card__sub')?.textContent,
       names, sorted: [...names].sort((a, b) => a.localeCompare(b)),
       stray: sheet.querySelectorAll(':scope > .category-card-v2').length,
       rows: (index as HTMLElement).style.getPropertyValue('--index-rows'),
@@ -74,6 +75,7 @@ test('sheet: head, then Hubs and Tricks, then the index with every category in a
   assert.equal(r.title, 'Specialties');
   assert.equal(r.note, 'Consults in each');
   assert.deepEqual(r.front, ['dashboard-hubs-card|Chief Complaint Hubs', 'dashboard-tricks-card|Tricks of the Trade']);
+  assert.equal(r.hubsSub, 'Start from the complaint, land on the consult');
   assert.ok(r.hubsAria!.startsWith('Open Chief Complaint Hubs — ') && r.tricksAria!.startsWith('Open Tricks of the Trade — '));
   assert.ok(r.n >= 10);
   assert.equal(r.stray, 0);

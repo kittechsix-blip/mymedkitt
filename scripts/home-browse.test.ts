@@ -227,6 +227,13 @@ test('rail: tapping a letter scrolls its head to the top, instantly; dragging wo
   const { page, ctx, errs } = await home({ mode: 'az' });
   await page.waitForSelector('.home-browse-rail__key');
   await settle(page);
+  // The Hubs key is now a tall key, so the sheet starts lower and the rail shows its first letters until the page scrolls (by design); scroll as a thumb would.
+  await page.evaluate(() => {
+    let s: HTMLElement | null = document.querySelector('.home-browse-sheet');
+    while (s && !(s.scrollHeight > s.clientHeight + 2 && /(auto|scroll)/.test(getComputedStyle(s).overflowY))) s = s.parentElement;
+    (s || document.scrollingElement!).scrollTo(0, 300);
+  });
+  await page.waitForTimeout(300);
   const pos = async (L: string) => page.evaluate((L: string) => {
     const h = [...document.querySelectorAll('.home-browse-head')].find(x => x.textContent === L)!;
     return Math.round(h.getBoundingClientRect().top);
