@@ -295,7 +295,7 @@ export const VP_SHUNT_NODES: DecisionNode[] = [
         next: 'vps-nsgy-consult',
       },
       {
-        label: 'Concern for infection - need CSF',
+        label: 'Concern for infection - CSF needed (neurosurgery to tap)',
         description: 'Fever, meningismus, recent surgery',
         next: 'vps-shunt-tap-technique',
         urgency: 'urgent',
