@@ -12,7 +12,7 @@ import type { Citation } from './neurosyphilis.js';
 export const OCULAR_TRAUMA_CRITICAL_ACTIONS = [
     { text: 'Suspected open globe → rigid Fox shield, NPO, IV abx (vanc + ceftaz), NO pressure on globe (no tonometry, no lid retraction, no manipulation)', nodeId: 'oct-open-globe-mgmt' },
     { text: 'Chemical burn → IRRIGATE AT TRIAGE before any other exam — minimum 1-2 L LR/NS until pH 7.0-7.4 sustained x5 min off irrigation', nodeId: 'oct-chemical-irrigate' },
-    { text: 'Orbital compartment syndrome (proptosis + IOP >40 + vision loss) → lateral canthotomy + cantholysis NOW — do NOT wait for CT, ophthalmology, or transfer (90-120 min vision-loss window)', nodeId: 'oct-ocs-cantholysis' },
+    { text: 'Orbital compartment syndrome (tense proptotic orbit plus vision loss/RAPD or IOP >40; do NOT require all three, and a lower IOP with RAPD or a tense orbit still counts) → lateral canthotomy + cantholysis NOW — do NOT wait for CT, ophthalmology, or transfer (irreversible vision loss may occur within 90-120 min; the exact window is uncertain and no delay is safe)', nodeId: 'oct-ocs-cantholysis' },
     { text: 'Hyphema → screen Black/Mediterranean/Middle Eastern patients for sickle trait/disease — sickle hyphema = AVOID CAIs (acetazolamide, methazolamide) and mannitol (worsen sickling in AC)', nodeId: 'oct-hyphema-sickle' },
     { text: 'Pediatric blunt orbital trauma + N/V or limited up-gaze → rule out white-eyed blowout fracture (WEBOF) with entrapment — surgical emergency, often minimal external findings', nodeId: 'oct-peds-webof' },
     { text: 'Document visual acuity (best corrected if possible) on every patient, every visit — medicolegal and clinical anchor', nodeId: 'oct-va-document' },
