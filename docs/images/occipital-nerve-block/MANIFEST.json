@@ -12,5 +12,15 @@
     "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
     "credit": "Testut · Gray’s Anatomy, plate 800 · Public domain",
     "sha256": "d168b0d310f8d2314a77a39fd931a849c8b1ed39790a197811862622832aecb1"
+  },
+  "surface-gon.jpg": {
+    "author": "myMedKitt",
+    "credit": "Original AI-generated surface anatomy illustration with measured landmark overlay",
+    "license_tag": "Original",
+    "references": [
+      "ASRA. Overview of Occipital Neuralgia and Greater Occipital Nerve Blocks. https://asra.com/news-publications/asra-newsletter/newsletter-item/asra-news/2019/08/07/overview-of-occipital-neuralgia-and-greater-occipital-nerve-blocks",
+      "Peripheral nerve blocks for headache disorders. Practical Neurology. https://pn.bmj.com/content/21/1/30"
+    ],
+    "sha256": "af8f8d655b45157ad5cd68a92e07aec26037236bbce6920397d514d47c488016"
   }
 }

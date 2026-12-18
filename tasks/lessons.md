@@ -63,3 +63,6 @@ myMedKitt DVT is for clinicians across practice settings. Do not include Dell Se
 - Resolve the user's wording against the category list and verify the consult title in the rendered card. Abnormal Uterine Bleeding is `aub`. The separate `vaginal-bleeding-hub` cannot substitute for it. Scope changes to the named app.
 - Check per-dose limits and infusion rate limits separately across Rapid, the source node, the treatment table and the drug store. Test a weight above the cap.
 - Test the first-screen RAPID key by opening the named consult without a deep link. Check production registration and approval separately from the local preview.
+
+### 2026-12-18 • Landmark-guided procedures
+For a bedside block, show palpable external landmarks, orientation, the estimated target and nearby hazards in a surface view at the marking step. Check the diagram against the steps, summary and documentation template. A deep dissection alone cannot guide skin marking.

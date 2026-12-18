@@ -88,23 +88,16 @@ export const OCCIPITAL_NERVE_BLOCK_NODES = [
         id: 'onb-anatomy-ref',
         type: 'info',
         module: 2,
-        title: 'Anatomy — GON, LON, Occipital Artery',
-        body: 'Greater Occipital Nerve (GON):\n- Origin: medial branch of C2 dorsal ramus\n- Emerges through trapezius/semispinalis capitis ~2-3 cm lateral to midline at the level of the superior nuchal line\n- Landmark: ~1/3 of the distance from external occipital protuberance (inion) to the mastoid process\n- Lies MEDIAL to the occipital artery (palpate the artery to avoid intra-arterial injection)\n\nLesser Occipital Nerve (LON):\n- Origin: C2-C3 (cervical plexus, sensory)\n- Located lateral to GON, approximately 2/3 of the way from inion to mastoid along the superior nuchal line\n\nClinical pearl: when targeting cluster headache, blocking GON alone is often sufficient (78% acute response). For occipital neuralgia or post-traumatic HA, consider a combined GON + LON block on the symptomatic side.',
-        images: [
-            {
-                "src": "images/occipital-nerve-block/gray790.png",
-                "alt": "Lateral scalp showing greater and lesser occipital nerves behind the ear",
-                "caption": "Scalp view. Trace the lesser occipital nerve just behind the ear and the greater occipital nerve farther posteriorly. Henry Vandyke Carter · Gray’s Anatomy, plate 790 · Public domain"
-            },
-            {
-                "src": "images/occipital-nerve-block/gray800.png",
-                "alt": "Posterior dissection showing the greater occipital nerve and upper cervical nerves",
-                "caption": "Deep posterior view. Follow the greater occipital nerve upward from C2. This dissection does not depict needle placement. Testut · Gray’s Anatomy, plate 800 · Public domain"
-            }
-        ],
-        citation: [6, 7],
+        title: 'Greater occipital nerve • Surface landmarks',
+        body: 'Greater Occipital Nerve (GON):\n- Origin: medial branch of C2 dorsal ramus\n- Emerges through trapezius/semispinalis capitis ~2-3 cm lateral to midline at the level of the superior nuchal line\n- Landmark: ~1/3 of the distance from external occipital protuberance (inion) to the mastoid process\n- Usually lies just medial to the occipital artery (palpate the artery to avoid intra-arterial injection)\n\nLesser Occipital Nerve (LON):\n- Origin: C2-C3 (cervical plexus, sensory)\n- Located lateral to GON, approximately 2/3 of the way from inion to mastoid along the superior nuchal line\n\nClinical pearl: when targeting cluster headache, blocking GON alone is often sufficient (78% acute response). For occipital neuralgia or post-traumatic HA, consider a combined GON + LON block on the symptomatic side.',
+        images: [{
+                src: 'images/occipital-nerve-block/surface-gon.jpg',
+                alt: 'Posterior scalp, patient right. The greater occipital nerve target is about one-third from the midline occipital prominence toward the mastoid behind the ear. The pulse marker lies just lateral in this example.',
+                caption: 'Teal ring = approximate greater occipital nerve (GON) target. Red diamond = example pulse location. Palpate each patient and avoid the artery. Mirror for the left side. AI illustration · myMedKitt.',
+            }],
+        citation: [6, 7, 17, 18, 19],
         next: 'onb-setup',
-        summary: 'GON medial to occipital artery, 1/3 inion-mastoid; LON lateral, 2/3 distance.',
+        summary: 'Start at the midline occipital prominence (inion). Mark about one-third toward the mastoid behind the ear.',
     },
     // ============================================================
     // Module 3 — Setup + Technique
@@ -123,11 +116,16 @@ export const OCCIPITAL_NERVE_BLOCK_NODES = [
         id: 'onb-mark',
         type: 'info',
         module: 3,
-        title: 'Step 1 — Identify + Mark Landmarks',
-        body: '1. Palpate the external occipital protuberance (inion) — bony midline prominence at the back of the head.\n2. Palpate the mastoid process — bony prominence behind the ear.\n3. Draw an imaginary line between them along the superior nuchal line.\n4. Mark a point ~1/3 of the distance from inion to mastoid — this is the GON target.\n5. Palpate for the occipital artery pulse at this point. **The GON lies MEDIAL to the artery.** Mark the GON injection point 1-2 cm medial to the pulse.\n6. If blocking LON: mark a second point ~2/3 of the inion-to-mastoid distance.\n7. Prep skin with chlorhexidine or alcohol; let dry.',
-        citation: [6, 7, 8],
+        title: 'Step 1 • Mark the injection site',
+        body: '1. Palpate the **inion**, the midline bony prominence on the back of the skull.\n2. Find the **mastoid process** just behind the ear on the side to be blocked.\n3. Trace the line from the inion to the mastoid. Mark the **first third** for the greater occipital nerve (GON).\n4. Palpate for the occipital artery near the mark. The GON usually lies just medial to the pulse, toward the midline. Anatomy varies. Avoid the artery. If landmarks are uncertain, pause and obtain ultrasound guidance or assistance.\n5. For a separate lesser occipital nerve (LON) block, the approximate target is **two-thirds** from the inion toward the mastoid.\n6. Prep skin with chlorhexidine or alcohol and let dry.',
+        images: [{
+                src: 'images/occipital-nerve-block/surface-gon.jpg',
+                alt: 'Posterior scalp, patient right. The greater occipital nerve target is about one-third from the midline occipital prominence toward the mastoid behind the ear. The pulse marker lies just lateral in this example.',
+                caption: 'Teal ring = approximate greater occipital nerve (GON) target. Red diamond = example pulse location. Palpate each patient and avoid the artery. Mirror for the left side. AI illustration · myMedKitt.',
+            }],
+        citation: [6, 7, 8, 17, 18, 19],
         next: 'onb-inject',
-        summary: '1/3 inion-mastoid for GON; medial to occipital artery pulse; 2/3 distance for LON.',
+        summary: 'GON ≈ ⅓ from inion toward mastoid. Palpate the artery and avoid its pulse.',
     },
     {
         id: 'onb-inject',
@@ -149,7 +147,7 @@ export const OCCIPITAL_NERVE_BLOCK_NODES = [
         options: [
             {
                 label: 'Withdraw and redirect medially 1-2 mm',
-                description: 'GON lies medial to the artery. Re-aspirate. Inject only if dry.',
+                description: 'GON usually lies just medial to the artery. Re-aspirate. Inject only if dry.',
                 next: 'onb-post-procedure',
                 urgency: 'urgent',
             },
@@ -171,7 +169,7 @@ export const OCCIPITAL_NERVE_BLOCK_NODES = [
         module: 4,
         title: 'Post-procedure Care',
         body: 'Immediate:\n- Observe for 15 min for vasovagal syncope (1-3% incidence)\n- Document baseline + post-procedure neuro exam (especially the GON sensory distribution — occiput, vertex, posterior scalp)\n- Onset of relief: 5-15 minutes for cluster\n- LA-only duration: 4-6 hours (bupivacaine) or 1-2 hours (lidocaine)\n- LA + steroid duration: weeks to months (for cervicogenic / hemicrania continua)\n\nDischarge instructions:\n- Numbness in occipital distribution is expected for 4-6 h (or longer with steroid)\n- Mild local soreness for 1-2 days is normal\n- Return precautions: severe new headache, fever, expanding hematoma, neurologic deficit beyond expected numbness, signs of infection at injection site\n- Follow-up with neurology / headache specialist within 1-2 weeks for outpatient prophylaxis planning\n- If this was a CLUSTER acute block: also discharge with verapamil-bridge plan (see [Cluster Headache](#/tree/cluster-headache))',
-        citation: [12, 13],
+        citation: [12, 13, 19],
         next: 'onb-complications',
         summary: 'Observe 15 min, document neuro exam, onset 5-15 min, LA 4-6h, return for fever/deficit/expanding hematoma.',
     },
@@ -191,17 +189,17 @@ export const OCCIPITAL_NERVE_BLOCK_NODES = [
         type: 'result',
         module: 4,
         title: 'Procedure Note Template',
-        body: '**Procedure:** Greater occipital nerve block, [right/left/bilateral]\n**Indication:** [Cluster headache acute attack / Cluster bridge / Occipital neuralgia / Cervicogenic HA / Post-traumatic HA / Status migrainosus refractory]\n**Consent:** Verbal informed consent obtained; risks of vasovagal, transient numbness, intra-arterial injection, infection, alopecia (if steroid) discussed; patient agrees to proceed.\n**Landmarks:** Inion and mastoid palpated; injection point marked 1/3 distance from inion to mastoid along superior nuchal line; occipital artery pulse identified and avoided (injection 1-2 cm medial).\n**Prep:** Chlorhexidine prep × 1; sterile technique.\n**Agent:** [Bupivacaine 0.5% 2-3 mL plain / Lidocaine 1-2% 2-3 mL plain] [± Methylprednisolone 40 mg / Dexamethasone 4 mg].\n**Technique:** 25-gauge needle advanced perpendicular to bone, withdrawn 1-2 mm, negative aspiration, slow injection over 30 sec.\n**Tolerance:** Patient tolerated well; no complications.\n**Post-procedure:** Onset of numbness at [X] min; pain relief at [X] min (cluster); observed 15 min; no vasovagal symptoms; discharged with return precautions and [follow-up plan].',
+        body: '**Procedure:** Greater occipital nerve block, [right/left/bilateral]\n**Indication:** [Cluster headache acute attack / Cluster bridge / Occipital neuralgia / Cervicogenic HA / Post-traumatic HA / Status migrainosus refractory]\n**Consent:** Verbal informed consent obtained; risks of vasovagal, transient numbness, intra-arterial injection, infection, alopecia (if steroid) discussed; patient agrees to proceed.\n**Landmarks:** Inion and mastoid palpated; injection point marked 1/3 distance from inion to mastoid along superior nuchal line; artery assessment and final injection site: [document findings].\n**Prep:** Chlorhexidine prep × 1; sterile technique.\n**Agent:** [Bupivacaine 0.5% 2-3 mL plain / Lidocaine 1-2% 2-3 mL plain] [± Methylprednisolone 40 mg / Dexamethasone 4 mg].\n**Technique:** 25-gauge needle advanced perpendicular to bone, withdrawn 1-2 mm, negative aspiration, slow injection over 30 sec.\n**Tolerance:** Patient tolerated well; no complications.\n**Post-procedure:** Onset of numbness at [X] min; pain relief at [X] min (cluster); observed 15 min; no vasovagal symptoms; discharged with return precautions and [follow-up plan].',
         recommendation: 'Document indication, landmarks, agent, aspiration, response, and disposition.',
         confidence: 'definitive',
-        citation: [12, 13],
+        citation: [12, 13, 19],
         summary: 'Procedure note must capture: indication, consent, landmarks, agent, aspiration, response, observation, dispo.',
     },
 ];
 export const OCCIPITAL_NERVE_BLOCK_CRITICAL_ACTIONS = [
     { text: 'Exclude SAH, dissection, CVST, AACG, meningitis before performing ONB for any headache complaint.', nodeId: 'onb-indication' },
     { text: 'No skin infection, no LA allergy; document anticoagulation risk/benefit.', nodeId: 'onb-contra' },
-    { text: 'GON lies MEDIAL to the occipital artery — palpate the pulse and aim medial.', nodeId: 'onb-mark' },
+    { text: 'The GON usually lies just medial to the occipital artery. Palpate and avoid the artery.', nodeId: 'onb-mark' },
     { text: 'ASPIRATE before every injection — intra-arterial → vertebral collateral → seizure risk.', nodeId: 'onb-inject' },
     { text: 'Observe for 15 min post-procedure for vasovagal syncope.', nodeId: 'onb-post-procedure' },
     { text: 'Avoid steroid adjunct in pregnancy — use LA-only.', nodeId: 'onb-contra' },
@@ -224,6 +222,9 @@ export const OCCIPITAL_NERVE_BLOCK_CITATIONS = [
     { num: 14, text: 'Kopp SL, Vandermeulen E, McBane RD, Perlas A, Leffert L, Horlocker T. Regional anesthesia in the patient receiving antithrombotic or thrombolytic therapy: American Society of Regional Anesthesia and Pain Medicine Evidence-Based Guidelines (fifth edition). Reg Anesth Pain Med. 2025 Oct 17 [Epub ahead of print]. doi:10.1136/rapm-2024-105766. PMID 39880411. (Supersedes the fourth edition, reference 4.)' },
     { num: 15, text: 'Stern JI, Chiang CC, Kissoon NR, Robertson CE. Narrative review of peripheral nerve blocks for the management of headache. Headache. 2022;62(9):1077-1092. PMID 36286600.' },
     { num: 16, text: 'Birnbaumer DM, ed. Roberts and Hedges\u2019 Clinical Procedures in Emergency Medicine and Acute Care. 8th ed. Philadelphia: Elsevier; 2025. Ch. 29, Local and Topical Anesthesia (maximum recommended local anesthetic doses). ISBN 9780323779227.' },
+    { num: 17, text: 'ASRA. Overview of Occipital Neuralgia and Greater Occipital Nerve Blocks. https://asra.com/news-publications/asra-newsletter/newsletter-item/asra-news/2019/08/07/overview-of-occipital-neuralgia-and-greater-occipital-nerve-blocks' },
+    { num: 18, text: 'Peripheral nerve blocks for headache disorders. Practical Neurology. https://pn.bmj.com/content/21/1/30' },
+    { num: 19, text: 'Cohen SP et al. Occipital nerve interventions. Pain. 2015. Section 2.4, landmark technique. https://pmc.ncbi.nlm.nih.gov/articles/PMC4697830/' },
 ];
 export const OCCIPITAL_NERVE_BLOCK_NODE_COUNT = OCCIPITAL_NERVE_BLOCK_NODES.length;
 export const OCCIPITAL_NERVE_BLOCK_MODULE_LABELS = ['Indication', 'Pre-procedure', 'Technique', 'Post-procedure'];
