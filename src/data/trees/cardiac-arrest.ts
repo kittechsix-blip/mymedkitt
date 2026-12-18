@@ -11,7 +11,7 @@ export const CARDIAC_ARREST_CRITICAL_ACTIONS = [
   { text: 'IO access if no IV within 60 seconds', nodeId: 'ca-access' },
   { text: 'Identify and treat reversible cause at every pulse check with POCUS', nodeId: 'ca-hs-ts' },
   { text: 'Rhythm check every 2 minutes — minimize interruptions <10 sec', nodeId: 'ca-rhythm-check' },
-  { text: 'Epi 1mg IV/IO: non-shockable after 1st cycle; shockable after 2nd shock', nodeId: 'ca-epi' },
+  { text: 'Epi 1mg IV/IO: non-shockable ASAP (as soon as IV/IO access, do not wait for a CPR cycle); shockable after 2nd shock', nodeId: 'ca-epi' },
   { text: 'POCUS only during pulse checks — do not interrupt CPR', nodeId: 'ca-pocus-arrest' },
   { text: 'TOR: ETCO2 <10 after 20 min + adequate CPR + no reversible cause', nodeId: 'ca-tor-criteria' },
 ];
