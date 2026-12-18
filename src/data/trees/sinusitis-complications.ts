@@ -350,7 +350,7 @@ Look for **brain signs**: confusion, seizure, vomiting, photophobia, focal defic
     title: 'Brain: Epidural, Subdural, Abscess',
     body: `**Very ill, or meningitis or cavernous sinus thrombosis possible: cultures and [IV antibiotics](#/node/sinus-ivabx) before the scan.**
 
-**SIGNS:** vomiting, photophobia, altered mental status, seizure, focal deficit, meningeal signs [8][9]. A frontal abscess can be silent: 78% lacked focal deficits in one review [9].
+**SIGNS:** vomiting, photophobia, altered mental status, seizure, focal deficit, meningeal signs [8][9]. A frontal abscess can be silent: an older review quoted by Sideris found 78% without focal neurologic findings [9].
 
 **WHAT IT IS:** epidural abscess is the most common (adults 55%, children 43%), then subdural empyema; also sagittal sinus thrombosis, brain abscess, meningitis [7][9].
 
