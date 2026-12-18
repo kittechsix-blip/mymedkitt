@@ -263,7 +263,7 @@ export const HYPOTHERMIA_NODES: DecisionNode[] = [
     body: '**VA-ECMO rewarming protocol:**\n\n**Rewarming rate:** target ≤5°C/hour (slower rewarming, about 2°C/hour, may improve neurologic survival)\n\n**Target:** Core temp 32-34°C initially, then slow to 36-37°C\n\n**During ECMO rewarming:**\n- Monitor K+ frequently (shifts out of cells during rewarming)\n- Watch for reperfusion injury\n- Anticipate coagulopathy correction as temp normalizes\n- Gradual weaning as cardiac function recovers\n\n**Post-ECMO:**\n- Targeted temperature management per post-arrest protocols\n- Neuro-prognostication delayed ≥72 hours\n- Many patients recover excellent neurological function [1][4][5]',
     citation: [1, 4, 5],
     next: 'hypo-disposition',
-    summary: 'ECMO is gold standard for hypothermic arrest — rewarms at 1-2°C per 3-5 min with circulatory support',
+    summary: 'ECMO is gold standard for hypothermic arrest — rewarm at ≤5°C/hour with circulatory support',
     safetyLevel: 'critical',
   },
 
