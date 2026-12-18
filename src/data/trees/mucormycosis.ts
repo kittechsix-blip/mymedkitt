@@ -305,7 +305,7 @@ Still do ENT, the driver and [transfer](#/node/mucor-transfer) if L-AmB is not a
     type: 'info',
     module: 4,
     title: 'ENT and Debridement Tonight',
-    body: `**CALL ENT NOW.** Early complete surgery plus systemic antifungal is strongly supported; repeat resection as needed [1]. Debride to healthy, viable tissue [8].
+    body: `**CALL ENT NOW.** Early complete surgery plus systemic antifungal is strongly supported; repeat resection as needed [1]. Debridement of the sinuses is needed in every case [8].
 
 **WHY:** in 929 reported cases survival was 70% with antifungal plus surgery, 61% with amphotericin deoxycholate alone and 57% with surgery alone (observational) [3].
 
