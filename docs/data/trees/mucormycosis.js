@@ -42,7 +42,7 @@ export const MUCORMYCOSIS_NODES = [
         type: 'info',
         module: 1,
         title: 'Swollen Eye or Face: What Else',
-        body: `**ORBITAL CELLULITIS (bacterial):** in an 11 versus 11 MRI comparison, fungal patients were older (65 versus 42 years), more often immunocompromised, with loss of contrast enhancement and skull-base extension; white count and CRP were higher in bacterial cellulitis. Small study: not a rule-out [13]. Open [Orbital Cellulitis](#/tree/orbital-cellulitis).
+        body: `**ORBITAL CELLULITIS (bacterial):** in an 11 versus 11 MRI comparison, fungal patients were older (65 versus 42 years), more often immunocompromised, with loss of contrast enhancement and skull-base extension; white count was higher in bacterial cellulitis. Small study: not a rule-out [13]. Open [Orbital Cellulitis](#/tree/orbital-cellulitis).
 
 **CAVERNOUS SINUS or ORBITAL APEX:** can be the first picture of mucormycosis in DKA (case reports) [29]. Open [cavernous sinus diplopia](#/tree/diplopia/node/diplopia-cavernous).
 
@@ -300,7 +300,7 @@ Still do ENT, the driver and [transfer](#/node/mucor-transfer) if L-AmB is not a
         type: 'info',
         module: 4,
         title: 'ENT and Debridement Tonight',
-        body: `**CALL ENT NOW.** Early complete surgery plus systemic antifungal is strongly supported; repeat resection as needed [1]. Debride to healthy, viable tissue [8].
+        body: `**CALL ENT NOW.** Early complete surgery plus systemic antifungal is strongly supported; repeat resection as needed [1]. Debridement of the sinuses is needed in every case [8].
 
 **WHY:** in 929 reported cases survival was 70% with antifungal plus surgery, 61% with amphotericin deoxycholate alone and 57% with surgery alone (observational) [3].
 
@@ -354,7 +354,7 @@ Still do ENT, the driver and [transfer](#/node/mucor-transfer) if L-AmB is not a
 
 **CALL** skull-base or neurosurgical help through the surgical team, infectious diseases and ICU [1].
 
-**CAVERNOUS SINUS THROMBOSIS** can be the presenting picture [29]. See [cerebral venous thrombosis](#/tree/cvst) for the vein workup.
+**ORBITAL APEX SYNDROME** can be the presenting picture (single case report) [29]. See [cerebral venous thrombosis](#/tree/cvst) for the vein workup.
 
 Dose for this patient: [AmB Dose tool](#/calculator/mucor-amb-dose).`,
         next: 'mucor-team',
