@@ -47,7 +47,7 @@ export const MUCORMYCOSIS_NODES: DecisionNode[] = [
     type: 'info',
     module: 1,
     title: 'Swollen Eye or Face: What Else',
-    body: `**ORBITAL CELLULITIS (bacterial):** in an 11 versus 11 MRI comparison, fungal patients were older (65 versus 42 years), more often immunocompromised, with loss of contrast enhancement and skull-base extension; white count and CRP were higher in bacterial cellulitis. Small study: not a rule-out [13]. Open [Orbital Cellulitis](#/tree/orbital-cellulitis).
+    body: `**ORBITAL CELLULITIS (bacterial):** in an 11 versus 11 MRI comparison, fungal patients were older (65 versus 42 years), more often immunocompromised, with loss of contrast enhancement and skull-base extension; white count was higher in bacterial cellulitis. Small study: not a rule-out [13]. Open [Orbital Cellulitis](#/tree/orbital-cellulitis).
 
 **CAVERNOUS SINUS or ORBITAL APEX:** can be the first picture of mucormycosis in DKA (case reports) [29]. Open [cavernous sinus diplopia](#/tree/diplopia/node/diplopia-cavernous).
 
