@@ -113,7 +113,7 @@ export const HYPOTHERMIA_NODES = [
             },
             {
                 label: 'Hard contraindication present',
-                description: 'Frozen chest, K+ >12, or asphyxia-first scenario',
+                description: 'Frozen chest, lethal injury, K+ >12, or avalanche >60 min with snow-packed airway and asystole',
                 next: 'hypo-futile',
             },
         ],
@@ -125,7 +125,7 @@ export const HYPOTHERMIA_NODES = [
         type: 'result',
         module: 2,
         title: 'Resuscitation Not Indicated',
-        body: '**Hard contraindication to resuscitation identified.**\n\n**Criteria met for termination/non-initiation:**\n- Chest wall frozen and incompressible, OR\n- Obvious lethal injury, OR\n- Signs of prolonged death (decomposition), OR\n- Avalanche >35 min + snow-packed airway + asystole, OR\n- K+ >12 mEq/L (confirmed, non-hemolyzed)\n\n**Documentation:** Document specific contraindication and clinical reasoning.\n\n**Family communication:** Despite remarkable survival stories in hypothermia, specific criteria indicate resuscitation would not be successful in this case.',
+        body: '**Hard contraindication to resuscitation identified.**\n\n**Criteria met for termination/non-initiation:**\n- Chest wall frozen and incompressible, OR\n- Obvious lethal injury, OR\n- Signs of prolonged death (decomposition), OR\n- Avalanche >60 min + snow-packed airway + asystole, OR\n- K+ >12 mEq/L (confirmed, non-hemolyzed)\n\n**Documentation:** Document specific contraindication and clinical reasoning.\n\n**Family communication:** Despite remarkable survival stories in hypothermia, specific criteria indicate resuscitation would not be successful in this case.',
         recommendation: 'Resuscitation not indicated due to confirmed futility criteria.',
         confidence: 'definitive',
         citation: [1, 2, 4],
@@ -154,7 +154,7 @@ export const HYPOTHERMIA_NODES = [
         body: '**VF/VT detected → Attempt defibrillation**\n\n**Temperature-based approach:**\n\n| Core Temp | Defibrillation Strategy |\n|-----------|------------------------|\n| **<30°C** | Attempt 1-3 shocks max, then DEFER until rewarmed |\n| **30-35°C** | Resume standard defibrillation attempts |\n| **>35°C** | Standard ACLS |\n\n**Why limit shocks below 30°C:**\n- Severely hypothermic myocardium is refractory to defibrillation\n- Repeated shocks unlikely to convert and may cause myocardial damage\n- Energy better spent on rewarming\n\n**European approach:** Maximum 3 shocks below 30°C, then wait for rewarming\n**AHA approach:** May be reasonable to continue if no response [1][2][4]',
         citation: [1, 2, 4],
         next: 'hypo-arrest-drugs',
-        summary: 'One defibrillation attempt for VF if temp >30°C — if unsuccessful, defer until core temp >30°C',
+        summary: 'VF/pVT below 30°C: up to 3 shocks, then delay further shocks until core temp >30°C — standard defibrillation above 30°C',
         safetyLevel: 'critical',
     },
     {
@@ -232,10 +232,10 @@ export const HYPOTHERMIA_NODES = [
         type: 'info',
         module: 4,
         title: 'ECMO Rewarming',
-        body: '**VA-ECMO rewarming protocol:**\n\n**Rewarming rate:** 6-10°C/hour (fastest available method)\n\n**Target:** Core temp 32-34°C initially, then slow to 36-37°C\n\n**During ECMO rewarming:**\n- Monitor K+ frequently (shifts out of cells during rewarming)\n- Watch for reperfusion injury\n- Anticipate coagulopathy correction as temp normalizes\n- Gradual weaning as cardiac function recovers\n\n**Post-ECMO:**\n- Targeted temperature management per post-arrest protocols\n- Neuro-prognostication delayed ≥72 hours\n- Many patients recover excellent neurological function [1][4][5]',
+        body: '**VA-ECMO rewarming protocol:**\n\n**Rewarming rate:** target ≤5°C/hour (slower rewarming, about 2°C/hour, may improve neurologic survival)\n\n**Target:** Core temp 32-34°C initially, then slow to 36-37°C\n\n**During ECMO rewarming:**\n- Monitor K+ frequently (shifts out of cells during rewarming)\n- Watch for reperfusion injury\n- Anticipate coagulopathy correction as temp normalizes\n- Gradual weaning as cardiac function recovers\n\n**Post-ECMO:**\n- Targeted temperature management per post-arrest protocols\n- Neuro-prognostication delayed ≥72 hours\n- Many patients recover excellent neurological function [1][4][5]',
         citation: [1, 4, 5],
         next: 'hypo-disposition',
-        summary: 'ECMO is gold standard for hypothermic arrest — rewarms at 1-2°C per 3-5 min with circulatory support',
+        summary: 'ECMO is gold standard for hypothermic arrest — rewarm at ≤5°C/hour with circulatory support',
         safetyLevel: 'critical',
     },
     // =====================================================================
@@ -260,7 +260,7 @@ export const HYPOTHERMIA_NODES = [
         body: '**Procedure:**\n\n1. **Bilateral chest tube insertion**\n   - Anterior tube (2nd-3rd ICS MCL) for INSTILLATION\n   - Posterolateral tube (5th ICS MAL) for DRAINAGE\n\n2. **Fluid preparation**\n   - Warm crystalloid to 42°C (use fluid warmer or microwave)\n   - LR or NS acceptable\n\n3. **Instillation**\n   - Infuse 300-500 mL via anterior tube\n   - Clamp for 15 minutes\n   - Unclamp and drain via posterior tube\n   - Repeat cycle\n\n4. **Alternative: continuous flow**\n   - Requires two-tube system per hemithorax\n   - Higher flow rates possible\n\n**Monitor:** Core temp, chest tube output, lung sounds [1][2][3]',
         citation: [1, 2, 3],
         next: 'hypo-arrest-terminate',
-        summary: 'Thoracic lavage: bilateral chest tubes, warm saline in one side, drain from other — 3°C/h rewarming',
+        summary: 'Thoracic lavage: 2 chest tubes in the SAME hemithorax (anterior in, posterolateral out), 42°C crystalloid — rewarming rate variable (about 3°C/h)',
         skippable: true,
     },
     {
