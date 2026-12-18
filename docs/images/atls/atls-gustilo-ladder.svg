@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 582" role="img" aria-labelledby="t d">
+<title id="t">Gustilo-Anderson ladder for open fractures</title>
+<desc id="d">Five rungs. Type I: wound under 1 cm, low energy, minimal contamination. Type II: wound over 1 cm and under 10 cm, no extensive soft-tissue damage. Type IIIA: adequate soft-tissue coverage of the bone despite an extensive laceration, or high energy whatever the wound size; sepsis 4% and amputation 0% in 87 type III fractures. Type IIIB: extensive soft-tissue loss with periosteal stripping and bone exposure, usually massive contamination; sepsis 52%, amputation 16%. Type IIIC: arterial injury that needs repair; sepsis 42%, amputation 42%.</desc>
+<rect width="300" height="582" rx="12" fill="#f6f1e9"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#3a2a1c">
+<text x="12" y="28" font-size="16" font-weight="bold">Gustilo-Anderson open fractures</text>
+<rect x="10" y="42" width="280" height="82" rx="10" fill="#fffaf2" stroke="#d8c7b0" stroke-width="2"/>
+<rect x="10" y="42" width="8" height="82" rx="4" fill="#228B22"/>
+<text x="28" y="66" font-size="14" font-weight="bold">Type I</text>
+<text x="28" y="86" font-size="13">Wound under 1 cm, low energy</text>
+<text x="28" y="105" font-size="13">Minimal contamination</text>
+<rect x="10" y="134" width="280" height="82" rx="10" fill="#fffaf2" stroke="#d8c7b0" stroke-width="2"/>
+<rect x="10" y="134" width="8" height="82" rx="4" fill="#8A3324"/>
+<text x="28" y="158" font-size="14" font-weight="bold">Type II</text>
+<text x="28" y="178" font-size="13">Wound over 1 cm, under 10 cm</text>
+<text x="28" y="197" font-size="13">No extensive soft-tissue damage</text>
+<rect x="10" y="226" width="280" height="108" rx="10" fill="#fffaf2" stroke="#d8c7b0" stroke-width="2"/>
+<rect x="10" y="226" width="8" height="108" rx="4" fill="#B22222"/>
+<text x="28" y="250" font-size="14" font-weight="bold">Type IIIA</text>
+<text x="28" y="270" font-size="13">Soft tissue still covers the bone,</text>
+<text x="28" y="289" font-size="13">or high energy, any wound size</text>
+<text x="28" y="314" font-size="13" font-weight="bold">Sepsis 4%   Amputation 0%</text>
+<rect x="10" y="344" width="280" height="108" rx="10" fill="#fffaf2" stroke="#d8c7b0" stroke-width="2"/>
+<rect x="10" y="344" width="8" height="108" rx="4" fill="#B22222"/>
+<text x="28" y="368" font-size="14" font-weight="bold">Type IIIB</text>
+<text x="28" y="388" font-size="13">Extensive soft-tissue loss,</text>
+<text x="28" y="407" font-size="13">periosteum stripped, bone exposed</text>
+<text x="28" y="432" font-size="13" font-weight="bold">Sepsis 52%   Amputation 16%</text>
+<rect x="10" y="462" width="280" height="90" rx="10" fill="#fffaf2" stroke="#d8c7b0" stroke-width="2"/>
+<rect x="10" y="462" width="8" height="90" rx="4" fill="#B22222"/>
+<text x="28" y="486" font-size="14" font-weight="bold">Type IIIC</text>
+<text x="28" y="506" font-size="13">Arterial injury that needs repair</text>
+<text x="28" y="531" font-size="13" font-weight="bold">Sepsis 42%   Amputation 42%</text>
+<text x="12" y="574" font-size="13">Type III rates: 87 fractures, 1976 to 1979</text>
+</g></svg>

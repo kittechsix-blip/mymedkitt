@@ -1,0 +1,122 @@
+{
+  "atls-chest-sites.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-18T16:00:00Z",
+    "andy_approval_commit": "PENDING: Andy approval of this image required before deploy (consult/atls worktree, 2026-12-18)",
+    "notes": "Original schematic, not to scale: triangle of safety (Barkovic 2026 definition) and the two needle sites named in Ahmad 2025. Only definitions and numbers stated in /tmp/atls/sources2.md rows marked VERIFIED or FROM-APP are drawn. Labels 13px or larger; drawn 300 units wide so they read at about 13px on a 390 px phone.",
+    "sha256": "ed08e42a4157012b9fb59e33c187da538f8a849386a69d1918cfa0cb48c9cf35"
+  },
+  "atls-gcs-grid.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-18T16:00:00Z",
+    "andy_approval_commit": "PENDING: Andy approval of this image required before deploy (consult/atls worktree, 2026-12-18)",
+    "notes": "Original SVG: GCS grid E4 V5 M6 with the severity bands and the GCS-P rule (StatPearls GCS, Brennan 2018). Only definitions and numbers stated in /tmp/atls/sources2.md rows marked VERIFIED or FROM-APP are drawn. Labels 13px or larger; drawn 300 units wide so they read at about 13px on a 390 px phone.",
+    "sha256": "1da66890c937fb1fcf3c10850da1abce34faea51359e5cce2d5db9fa25b960db"
+  },
+  "atls-gustilo-ladder.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-18T16:00:00Z",
+    "andy_approval_commit": "PENDING: Andy approval of this image required before deploy (consult/atls worktree, 2026-12-18)",
+    "notes": "Original SVG: Gustilo-Anderson types I to IIIC (Gustilo 1984; wound sizes Roberts 2025) with sepsis and amputation rates of 87 type III fractures. Only definitions and numbers stated in /tmp/atls/sources2.md rows marked VERIFIED or FROM-APP are drawn. Labels 13px or larger; drawn 300 units wide so they read at about 13px on a 390 px phone.",
+    "sha256": "22d728c994ee9bf79a12c69b8a50662e2b6360d0183ad101507be5f3407469ff"
+  },
+  "atls-hemorrhage-class.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-18T16:00:00Z",
+    "andy_approval_commit": "PENDING: Andy approval of this image required before deploy (consult/atls worktree, 2026-12-18)",
+    "notes": "Original SVG: the ACS blood-loss classes I to IV as a ladder (blood loss, direction of heart rate and pressure, base deficit, blood product plan from the Rossaint 2023 Table 2 reprint). The 9.3% figure is Mutschler 2014. Only definitions and numbers stated in /tmp/atls/sources2.md rows marked VERIFIED or FROM-APP are drawn. Labels 13px or larger; drawn 300 units wide so they read at about 13px on a 390 px phone.",
+    "sha256": "3353569678d07402c4d55375bad3c565b8c1e74527cba61d369ee825721571de"
+  },
+  "atls-neck-zones.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-18T16:00:00Z",
+    "andy_approval_commit": "PENDING: Andy approval of this image required before deploy (consult/atls worktree, 2026-12-18)",
+    "notes": "Original schematic, not to scale: neck zones I to III (Cali 2026 definitions) and the platysma depth (Chandrananth 2024). Only definitions and numbers stated in /tmp/atls/sources2.md rows marked VERIFIED or FROM-APP are drawn. Labels 13px or larger; drawn 300 units wide so they read at about 13px on a 390 px phone.",
+    "sha256": "09395af6ab5f2b2968e7f45ebc5ac86a9d943333c354586ace6ab6bd6729cf69"
+  },
+  "atls-neurogenic-vs-spinal.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-18T16:00:00Z",
+    "andy_approval_commit": "PENDING: Andy approval of this image required before deploy (consult/atls worktree, 2026-12-18)",
+    "notes": "Original SVG: neurogenic shock against spinal shock, rows from the myMedKitt Neurogenic Shock consult. Only definitions and numbers stated in /tmp/atls/sources2.md rows marked VERIFIED or FROM-APP are drawn. Labels 13px or larger; drawn 300 units wide so they read at about 13px on a 390 px phone.",
+    "sha256": "580027164d2401a57ad129994a54bc5a8e70674fc511428b028238d5a4e56c75"
+  },
+  "atls-rail.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-18T16:00:00Z",
+    "andy_approval_commit": "PENDING: Andy approval of this image required before deploy (consult/atls worktree, 2026-12-18)",
+    "notes": "Original SVG: the xABCDE survey rail with the secondary survey and special groups. Only definitions and numbers stated in /tmp/atls/sources2.md rows marked VERIFIED or FROM-APP are drawn. Labels 13px or larger; drawn 300 units wide so they read at about 13px on a 390 px phone.",
+    "sha256": "f85b8a820c84711a659a3c60ce52a91118731f3207e95afb3f5ac73c949eff13"
+  },
+  "atls-thoracotomy-flow.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-18T16:00:00Z",
+    "andy_approval_commit": "PENDING: Andy approval of this image required before deploy (consult/atls worktree, 2026-12-18)",
+    "notes": "Original SVG: resuscitative thoracotomy by mechanism, EAST 2015 recommendations and survival, WTA 2012 CPR limits, and the WTA post-thoracotomy rules. Only definitions and numbers stated in /tmp/atls/sources2.md rows marked VERIFIED or FROM-APP are drawn. Labels 13px or larger; drawn 300 units wide so they read at about 13px on a 390 px phone.",
+    "sha256": "0ce55dbfd4cd5ee61b999692e77322743dbb939436f1bf99612725faa58d504b"
+  },
+  "chest-drainage-system-labelled.png": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Labelled_chest_tube_drainage_system.png",
+    "license_tag": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "license_evidence_url": "https://commons.wikimedia.org/wiki/File:Labelled_chest_tube_drainage_system.png",
+    "author": "British Columbia Institute of Technology (BCIT)",
+    "credit": "BCIT, Wikimedia Commons (source opentextbc.ca/clinicalskills chapter 10.7), CC BY-SA 4.0 · Unmodified",
+    "retrieval_timestamp": "2026-12-18T16:00:00Z",
+    "andy_approval_commit": "PENDING: Andy approval of this image required before deploy (consult/atls worktree, 2026-12-18)",
+    "notes": "Viewed 2026-12-18: a labelled chest drainage box (suction port, water seal chamber, collection chamber, patient connector and others). ShareAlike applies to this image and any edit of it. Licence read from the Commons API 2026-12-18; HTTP 200 image/png.",
+    "sha256": "82974dbb7020bc750cdbe01854ab040330e172f68bd7029629ec7d0499066ec2"
+  },
+  "chest-tube-in-place.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:ChestTube.jpg",
+    "license_tag": "CC-BY-2.5",
+    "license_url": "https://creativecommons.org/licenses/by/2.5/",
+    "license_evidence_url": "https://commons.wikimedia.org/wiki/File:ChestTube.jpg",
+    "author": "C. H. Chen, S. Y. Lee et al.",
+    "credit": "C. H. Chen, S. Y. Lee et al., Wikimedia Commons (source StatPearls NBK459199), CC BY 2.5 · Unmodified",
+    "retrieval_timestamp": "2026-12-18T16:00:00Z",
+    "andy_approval_commit": "PENDING: Andy approval of this image required before deploy (consult/atls worktree, 2026-12-18)",
+    "notes": "Viewed 2026-12-18: a chest tube secured with skin sutures and a paper ruler for scale. Licence read from the Commons API 2026-12-18; HTTP 200 image/jpeg.",
+    "sha256": "772d97c0c253c6790b1e7d15726d79192ca6daa6737818cb675b6c9650e83a1e"
+  },
+  "efast-view.png": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:EFAST_View.png",
+    "license_tag": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "license_evidence_url": "https://commons.wikimedia.org/wiki/File:EFAST_View.png",
+    "author": "Valerie M Armstrong",
+    "credit": "Valerie M Armstrong, Wikimedia Commons, CC BY-SA 4.0 · Unmodified",
+    "retrieval_timestamp": "2026-12-18T16:00:00Z",
+    "andy_approval_commit": "PENDING: Andy approval of this image required before deploy (consult/atls worktree, 2026-12-18)",
+    "notes": "Viewed 2026-12-18: five numbered probe positions on a torso; the picture carries no legend, so the caption describes positions only. ShareAlike applies to this image and any edit of it, not to app code. Licence read from the Commons API 2026-12-18; HTTP 200 image/png.",
+    "sha256": "57c1f1298499a519dafd6ba676eb6178a8293538373141eedf404185d3fed4b1"
+  },
+  "kabir-spinal-cord-syndromes.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Kabir_Spinal_Cord_Lesions_and_Syndromes.jpg",
+    "license_tag": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "license_evidence_url": "https://commons.wikimedia.org/wiki/File:Kabir_Spinal_Cord_Lesions_and_Syndromes.jpg",
+    "author": "Rian Kabir",
+    "credit": "Rian Kabir, Wikimedia Commons (source StatPearls NBK559117), CC BY 4.0 · Unmodified",
+    "retrieval_timestamp": "2026-12-18T16:00:00Z",
+    "andy_approval_commit": "PENDING: Andy approval of this image required before deploy (consult/atls worktree, 2026-12-18)",
+    "notes": "Viewed 2026-12-18: six cord cross-sections with body maps and a legend (proprioception, motor, pain and temperature). Licence read from the Commons API 2026-12-18; direct URL returned HTTP 200 image/jpeg. 800 x 1176, under 500 KB, not recompressed.",
+    "sha256": "282fa37c29c3740c8f2ec42cb8665b2405c9d252edc60ba1e936fbc7ac05fc54"
+  }
+}

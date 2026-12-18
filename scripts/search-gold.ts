@@ -11,6 +11,18 @@
 import type { GoldQuestion } from './search-heldout.ts';
 
 export const GOLD: GoldQuestion[] = [
+  // ATLS: Trauma Survey. A one-word query takes the alphabetical title-prefix path in index.search, so the
+  // Gustilo row is the two-word form; the one-word form is proved against the full Home path (index.find) in scripts/atls.test.ts.
+  // 'neurogenic shock vs spinal shock' and 'thoracotomy indications' are owned by existing consults whose titles say exactly that
+  // (the home-consult rule ranks their cards first), so those pins also name the existing pages that answer the query.
+  { q: 'atls', expect: ['tree:atls'] },
+  { q: 'gustilo classification', expect: ['tree:atls', 'node:atls/atls-gustilo', 'info:atls-gustilo'] },
+  { q: 'neurogenic shock vs spinal shock', expect: ['node:atls/atls-ns-vs-ss', 'info:atls-spinal-shock', 'tree:neurogenic-shock'] },
+  { q: 'thoracotomy indications', expect: ['node:atls/atls-thoracotomy', 'calc:atls-thoracotomy', 'node:thoracotomy-procedure/thorac-indications-check'] },
+  { q: 'chest tube size', expect: ['node:atls/atls-tube-size', 'info:atls-chest'] },
+  { q: 'hemorrhage class', expect: ['node:atls/atls-class', 'calc:atls-shock-class', 'info:atls-numbers'] },
+  { q: 'neck zones', expect: ['info:atls-neck-vascular', 'node:atls/atls-neck'] },
+  { q: 'revised trauma score', expect: ['calc:revised-trauma-score', 'node:atls/atls-scores'] },
   // IVF complications
   { q: 'ivf', expect: ['tree:ivf'] },
   { q: 'egg retrieval bleeding', expect: ['tree:ivf', 'node:ivf/ivf-hemoperitoneum', 'node:ivf/ivf-bleed'] },

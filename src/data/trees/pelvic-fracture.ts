@@ -32,7 +32,7 @@ export const PELVIC_FRACTURE_NODES: DecisionNode[] = [
     type: 'info',
     module: 1,
     title: 'Pelvic Fracture Management',
-    body: '[Pelvic Fracture Steps Summary](#/info/pelvic-summary) — quick reference for trauma resuscitation.\n\n**High-energy pelvic fractures are potentially life-threatening injuries** with mortality rates of 5-16% (up to 50% in hemodynamically unstable patients). [1][2]\n\n**Immediate priorities:**\n• Primary survey (ATLS)\n• Establish two large-bore IVs\n• Type and crossmatch\n• Activate massive transfusion protocol if unstable\n• **Do NOT rock the pelvis** — may dislodge clots and worsen bleeding\n\n**Key mechanism patterns:**\n• MVC with lateral impact → lateral compression (LC)\n• MVC with frontal impact → anterior-posterior compression (APC)\n• Fall from height → vertical shear (VS)\n• Motorcycle/pedestrian → combined mechanism',
+    body: '[Pelvic Fracture Steps Summary](#/info/pelvic-summary) — quick reference for trauma resuscitation.\n\n**High-energy pelvic fractures are potentially life-threatening injuries** with mortality rates of 5-16% (up to 50% in hemodynamically unstable patients). [1][2]\n\n**Immediate priorities:**\n• Primary survey (ATLS)\n• Establish two large-bore IVs\n• Type and crossmatch\n• Activate massive transfusion protocol if unstable\n• **Do NOT rock the pelvis** — may dislodge clots and worsen bleeding\n\n**Key mechanism patterns:**\n• MVC with lateral impact → lateral compression (LC)\n• MVC with frontal impact → anterior-posterior compression (APC)\n• Fall from height → vertical shear (VS)\n• Motorcycle/pedestrian → combined mechanism\n\nRelated: [ATLS: binder position and Young-Burgess classes](#/tree/atls/node/atls-pelvis).',
     citation: [1, 2, 3],
     next: 'pelvic-exam',
 

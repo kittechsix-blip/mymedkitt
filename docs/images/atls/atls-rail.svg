@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 520" role="img" aria-labelledby="t d">
+<title id="t">The xABCDE survey rail</title>
+<desc id="d">A vertical rail of six stations in order. x: stop severe external bleeding. A: airway, with the cervical spine. B: breathing. C: circulation, bleeding and shock. D: disability, GCS, pupils and the spinal cord. E: exposure and environment. After the rail: the secondary survey, then special groups and triage.</desc>
+<rect width="300" height="520" rx="12" fill="#f6f1e9"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#3a2a1c">
+<text x="12" y="28" font-size="16" font-weight="bold">The survey order</text>
+<line x1="38" y1="62" x2="38" y2="372" stroke="#8A3324" stroke-width="4"/>
+<circle cx="38" cy="62" r="19" fill="#B22222"/>
+<text x="38" y="68" font-size="18" font-weight="bold" text-anchor="middle" fill="#fff">x</text>
+<text x="70" y="58" font-size="14" font-weight="bold">Severe external bleeding</text>
+<text x="70" y="77" font-size="13">Stop it first</text>
+<circle cx="38" cy="124" r="19" fill="#8A3324"/>
+<text x="38" y="130" font-size="18" font-weight="bold" text-anchor="middle" fill="#fff">A</text>
+<text x="70" y="120" font-size="14" font-weight="bold">Airway</text>
+<text x="70" y="139" font-size="13">With the cervical spine</text>
+<circle cx="38" cy="186" r="19" fill="#8A3324"/>
+<text x="38" y="192" font-size="18" font-weight="bold" text-anchor="middle" fill="#fff">B</text>
+<text x="70" y="182" font-size="14" font-weight="bold">Breathing</text>
+<text x="70" y="201" font-size="13">Tension, chest tube, hemothorax</text>
+<circle cx="38" cy="248" r="19" fill="#8A3324"/>
+<text x="38" y="254" font-size="18" font-weight="bold" text-anchor="middle" fill="#fff">C</text>
+<text x="70" y="244" font-size="14" font-weight="bold">Circulation</text>
+<text x="70" y="263" font-size="13">Bleeding, shock, pelvis, thoracotomy</text>
+<circle cx="38" cy="310" r="19" fill="#8A3324"/>
+<text x="38" y="316" font-size="18" font-weight="bold" text-anchor="middle" fill="#fff">D</text>
+<text x="70" y="306" font-size="14" font-weight="bold">Disability</text>
+<text x="70" y="325" font-size="13">GCS, pupils, spinal cord</text>
+<circle cx="38" cy="372" r="19" fill="#8A3324"/>
+<text x="38" y="378" font-size="18" font-weight="bold" text-anchor="middle" fill="#fff">E</text>
+<text x="70" y="368" font-size="14" font-weight="bold">Exposure and environment</text>
+<text x="70" y="387" font-size="13">Keep the patient warm</text>
+<rect x="14" y="420" width="272" height="38" rx="9" fill="#fffaf2" stroke="#d8c7b0" stroke-width="2"/>
+<text x="26" y="444" font-size="14" font-weight="bold">Then: the secondary survey</text>
+<rect x="14" y="468" width="272" height="38" rx="9" fill="#fffaf2" stroke="#d8c7b0" stroke-width="2"/>
+<text x="26" y="492" font-size="14" font-weight="bold">Special groups and triage</text>
+</g></svg>

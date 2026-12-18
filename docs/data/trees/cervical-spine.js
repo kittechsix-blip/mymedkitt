@@ -20,7 +20,7 @@ export const CERVICAL_SPINE_NODES = [
         type: 'question',
         module: 1,
         title: 'Cervical Spine Injury Assessment',
-        body: '**ATLS Principle:**\nAssume cervical spine injury until cleared in ALL trauma patients.\n\n**High-Risk Mechanisms:**\n• Falls ≥3 ft or 5 stairs\n• Axial load (diving, falling object)\n• MVC >100 km/hr, rollover, ejection\n• Motorized recreation collision\n• Bicycle vs vehicle or ejection\n\n**Red Flags:**\n• Midline cervical tenderness\n• Neurologic deficit\n• Altered mental status\n• Intoxication\n• Painful distracting injury\n\n⚠️ **Secondary injury from hypotension/hypoxemia may exceed primary injury** — prioritize ABCs [1][2]',
+        body: '**ATLS Principle:**\nAssume cervical spine injury until cleared in ALL trauma patients.\n\n**High-Risk Mechanisms:**\n• Falls ≥3 ft or 5 stairs\n• Axial load (diving, falling object)\n• MVC >100 km/hr, rollover, ejection\n• Motorized recreation collision\n• Bicycle vs vehicle or ejection\n\n**Red Flags:**\n• Midline cervical tenderness\n• Neurologic deficit\n• Altered mental status\n• Intoxication\n• Painful distracting injury\n\n⚠️ **Secondary injury from hypotension/hypoxemia may exceed primary injury** — prioritize ABCs [1][2]\n\nRelated: [ATLS: NEXUS and the Canadian rule side by side](#/tree/atls/node/atls-cspine).',
         options: [
             { label: 'Alert, cooperative patient', description: 'Apply clinical decision rules', next: 'cspine-cdr-choice', urgency: 'routine' },
             { label: 'Obtunded or unreliable patient', description: 'Cannot apply clinical rules', next: 'cspine-obtunded', urgency: 'urgent' },

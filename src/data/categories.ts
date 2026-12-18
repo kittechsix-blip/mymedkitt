@@ -4349,6 +4349,15 @@ export const DEFAULT_CATEGORIES: Category[] = [
     name: 'Trauma/Surg',
     icon: 'trauma-surg.png',
     decisionTrees: [
+      {
+        id: 'atls',
+        title: 'ATLS: Trauma Survey',
+        subtitle: 'xABCDE, the numbers, who gets what',
+        categoryId: 'trauma-surg',
+        version: '1.0',
+        nodeCount: 42,
+        entryNodeId: 'atls-start',
+      },
       { id: 'facial-fractures', title: 'Facial Fractures', subtitle: 'Sight threats \u00b7 Orbit \u00b7 Nose and septum \u00b7 Cheekbone \u00b7 Mandible \u00b7 Frontal sinus \u00b7 NOE', categoryId: 'trauma-surg', version: '1.0', nodeCount: 29, entryNodeId: 'ffx-start', displayCategoryId: 'ent' },
       {
         id: 'hemorrhoids',

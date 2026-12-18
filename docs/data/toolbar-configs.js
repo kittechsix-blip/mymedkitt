@@ -13,6 +13,7 @@ import { TOOLBAR_SCADV } from './new-content/scad-vasospasm-toolbar.js';
  * existing inline-all behavior, no regression. See PLAN.md R2 + Phase 1.2.
  */
 export const TOOLBAR_OVERFLOW = new Set([
+    'atls',
     'ivf',
     'facial-swelling-hub',
     'mucormycosis',
@@ -100,6 +101,26 @@ export const TOOLBAR_CONFIGS = {
         { id: 'steroids', label: 'Steroids', icon: '💊', action: 'overlay', target: 'hearing-loss-steroids', pinned: true },
         { id: 'timeline', label: 'Timeline', icon: '⏱️', action: 'overlay', target: 'hearing-loss-timeline' },
         { id: 'workup', label: 'Workup', icon: '🔎', action: 'overlay', target: 'hearing-loss-workup' },
+    ],
+    'atls': [
+        { id: 'atls-numbers', label: 'Numbers', icon: '\u{1F4CB}', action: 'overlay', target: 'atls-numbers', pinned: true },
+        { id: 'atls-shock-class', label: 'Shock Class', icon: '\u{1FA78}', action: 'calculator', target: 'atls-shock-class', pinned: true },
+        { id: 'atls-gcs', label: 'GCS', icon: '\u{1F9E0}', action: 'calculator', target: 'ht-gcs', pinned: true },
+        { id: 'atls-thoracotomy', label: 'Thoracotomy', icon: '\u{1FAC1}', action: 'calculator', target: 'atls-thoracotomy', pinned: true },
+        { id: 'atls-shock-index', label: 'Shock Index', icon: '\u{1F4CA}', action: 'calculator', target: 'shock-index', pinned: true },
+        { id: 'atls-rts', label: 'RTS', icon: '\u{1F9EE}', action: 'calculator', target: 'revised-trauma-score' },
+        { id: 'atls-abc', label: 'ABC Score', icon: '\u{1F9EE}', action: 'calculator', target: 'abc-score' },
+        { id: 'atls-nexus', label: 'NEXUS', icon: '\u{1F50E}', action: 'calculator', target: 'cspine-nexus' },
+        { id: 'atls-ccr', label: 'C-spine Rule', icon: '\u{1F4CF}', action: 'calculator', target: 'cspine-ccr' },
+        { id: 'atls-tetanus', label: 'Tetanus', icon: '\u{1F489}', action: 'calculator', target: 'tet-prophylaxis' },
+        { id: 'atls-pelvic-grade', label: 'Pelvic Grade', icon: '\u{1F9B4}', action: 'calculator', target: 'wses-pelvic' },
+        { id: 'atls-child-weight', label: 'Child Weight', icon: '\u{1F476}', action: 'calculator', target: 'broselow-weight' },
+        { id: 'atls-rail', label: 'Survey Rail', icon: '\u{1F9ED}', action: 'overlay', target: 'atls-rail' },
+        { id: 'atls-gustilo', label: 'Gustilo', icon: '\u{1FA79}', action: 'overlay', target: 'atls-gustilo' },
+        { id: 'atls-spinal-shock', label: 'Cord, Shock', icon: '\u{1F9EC}', action: 'overlay', target: 'atls-spinal-shock' },
+        { id: 'atls-neck-vascular', label: 'Neck, Limb', icon: '\u{1F4CD}', action: 'overlay', target: 'atls-neck-vascular' },
+        { id: 'atls-chest', label: 'Chest Sites', icon: '\u{1F4A8}', action: 'overlay', target: 'atls-chest' },
+        { id: 'atls-stop', label: 'Stop', icon: '\u{1F6D1}', action: 'overlay', target: 'atls-stop' },
     ],
     'ivf': [
         { id: 'ivf-cycle-day', label: 'Cycle Day', icon: '📅', action: 'calculator', target: 'ivf-cycle-day', pinned: true },

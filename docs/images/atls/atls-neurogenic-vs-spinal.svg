@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 470" role="img" aria-labelledby="t d">
+<title id="t">Neurogenic shock and spinal shock side by side</title>
+<desc id="d">Two cards. Neurogenic shock is circulatory: loss of sympathetic outflow, injury at or above T6, slow heart rate, low blood pressure, warm dry pink skin. Spinal shock is neurologic: transient loss of all spinal cord function below the injury, flaccid paralysis, no reflexes, not a circulatory state, four phases over up to 12 months. A band at the bottom: neurogenic shock is a diagnosis of exclusion, so rule out bleeding first.</desc>
+<rect width="300" height="470" rx="12" fill="#f6f1e9"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#3a2a1c">
+<text x="12" y="28" font-size="16" font-weight="bold">Two shocks, two problems</text>
+<rect x="10" y="42" width="280" height="168" rx="10" fill="#fffaf2" stroke="#d8c7b0" stroke-width="2"/>
+<rect x="10" y="42" width="8" height="168" rx="4" fill="#8A3324"/>
+<text x="28" y="66" font-size="14" font-weight="bold">Neurogenic shock</text>
+<text x="28" y="88" font-size="13" font-weight="bold">Circulatory</text>
+<text x="28" y="108" font-size="13">Sympathetic outflow lost</text>
+<text x="28" y="127" font-size="13">Injury at or above T6</text>
+<text x="28" y="146" font-size="13">Slow heart rate, low pressure</text>
+<text x="28" y="165" font-size="13">Warm, dry, pink skin</text>
+<text x="28" y="184" font-size="13">Capillary refill normal or brisk</text>
+<rect x="10" y="222" width="280" height="168" rx="10" fill="#fffaf2" stroke="#d8c7b0" stroke-width="2"/>
+<rect x="10" y="222" width="8" height="168" rx="4" fill="#8A3324"/>
+<text x="28" y="246" font-size="14" font-weight="bold">Spinal shock</text>
+<text x="28" y="268" font-size="13" font-weight="bold">Neurologic, not circulatory</text>
+<text x="28" y="288" font-size="13">Transient loss of all cord function</text>
+<text x="28" y="307" font-size="13">below the injury</text>
+<text x="28" y="326" font-size="13">Flaccid paralysis, no reflexes</text>
+<text x="28" y="345" font-size="13">Four phases, up to 12 months</text>
+<text x="28" y="364" font-size="13">Bulbocavernosus reflex return has no</text>
+<text x="28" y="379" font-size="13">prognostic value for recovery</text>
+<rect x="10" y="402" width="280" height="56" rx="10" fill="#fffaf2" stroke="#B22222" stroke-width="2"/>
+<text x="24" y="426" font-size="14" font-weight="bold" fill="#B22222">Rule out bleeding first</text>
+<text x="24" y="445" font-size="13">Neurogenic shock is a diagnosis of exclusion</text>
+</g></svg>

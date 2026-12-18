@@ -1,3 +1,6 @@
+import { ATLS_SHOCK_CLASS } from '../data/atls-shock-class.js';
+import { REVISED_TRAUMA_SCORE } from '../data/revised-trauma-score.js';
+import { ATLS_THORACOTOMY } from '../data/atls-thoracotomy.js';
 import { IVF_CYCLE_DAY } from '../data/ivf-cycle-day.js';
 import { hcmGradient } from '../data/hcm-gradient.js';
 import { packetClearance as PACKET_CLEARANCE_CALCULATOR } from '../data/packet-clearance.js';
@@ -45465,6 +45468,9 @@ const CALCULATORS = {
     'mening-abx': MENING_ABX_CALCULATOR,
     'lp-interp': LP_INTERP_CALCULATOR,
     'ivf-cycle-day': IVF_CYCLE_DAY,
+    'atls-shock-class': ATLS_SHOCK_CLASS,
+    'revised-trauma-score': REVISED_TRAUMA_SCORE,
+    'atls-thoracotomy': ATLS_THORACOTOMY,
     'hcm-gradient': hcmGradient,
     'packet-clearance': PACKET_CLEARANCE_CALCULATOR,
     'maoi-crisis': MAOI_TOOLS.crisis,

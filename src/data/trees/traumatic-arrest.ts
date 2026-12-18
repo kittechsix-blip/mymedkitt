@@ -10,7 +10,7 @@ export const TRAUMATIC_ARREST_NODES: DecisionNode[] = [
     type: 'info',
     module: 1,
     title: 'Traumatic Arrest',
-    body: 'Traumatic arrest is managed by rapidly correcting reversible trauma physiology rather than defaulting to a medical arrest algorithm.\n\nImmediate priorities:\n- Announce traumatic arrest and assign task leads\n- Treat HOTT causes: hypovolemia, oxygenation, tension pneumothorax, tamponade\n- Activate trauma surgery, MTP, airway, ultrasound, and OR/IR pathways\n- Decide early whether resuscitative thoracotomy is indicated\n\n[Traumatic Arrest Steps](#/info/ta-steps)\n[Thoracotomy Procedure](#/tree/thoracotomy-procedure)',
+    body: 'Traumatic arrest is managed by rapidly correcting reversible trauma physiology rather than defaulting to a medical arrest algorithm.\n\nImmediate priorities:\n- Announce traumatic arrest and assign task leads\n- Treat HOTT causes: hypovolemia, oxygenation, tension pneumothorax, tamponade\n- Activate trauma surgery, MTP, airway, ultrasound, and OR/IR pathways\n- Decide early whether resuscitative thoracotomy is indicated\n\n[Traumatic Arrest Steps](#/info/ta-steps)\n[Thoracotomy Procedure](#/tree/thoracotomy-procedure)\n\nRelated: [ATLS: who gets a thoracotomy](#/tree/atls/node/atls-thoracotomy).',
     citation: [1, 2],
     images: [
       {

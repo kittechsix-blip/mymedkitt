@@ -33,7 +33,9 @@ export const HEAD_TRAUMA_NODES: DecisionNode[] = [
 
 **ACT BEFORE THE CT** if there is a unilateral dilated fixed pupil, posturing, a Cushing response (systolic hypertension with a wide pulse pressure, irregular respirations, bradycardia) or a falling GCS [9][18].
 
-**TOOLS:** [New Orleans Criteria](#/calculator/ht-new-orleans), [Canadian CT Head Rule](#/calculator/canadian-ct-head), [Herniation syndromes](#/info/ht-herniation-syndromes), [Skull fracture signs](#/info/ht-skull-fracture-signs), [Reversal quick reference](#/info/ht-reversal-quickref), [BTF targets](#/info/ht-btf-targets).`,
+**TOOLS:** [New Orleans Criteria](#/calculator/ht-new-orleans), [Canadian CT Head Rule](#/calculator/canadian-ct-head), [Herniation syndromes](#/info/ht-herniation-syndromes), [Skull fracture signs](#/info/ht-skull-fracture-signs), [Reversal quick reference](#/info/ht-reversal-quickref), [BTF targets](#/info/ht-btf-targets).
+
+Related: [ATLS: GCS grid, bands and GCS-P](#/tree/atls/node/atls-gcs).`,
     options: [
       { label: 'Herniation signs now', description: 'Blown pupil, posturing, Cushing response, falling GCS', next: 'ht-herniation-now', urgency: 'critical' },
       { label: 'GCS 12 or lower', description: 'Moderate or severe TBI', next: 'ht-severe', urgency: 'urgent' },

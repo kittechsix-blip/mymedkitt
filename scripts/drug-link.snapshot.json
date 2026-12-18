@@ -792,6 +792,8 @@
  "Tranexamic Acid [route: PO]": "tranexamic-acid",
  "Tranexamic acid (TXA) [route: IV over 10 min]": "tranexamic-acid",
  "Tranexamic acid (TXA) [route: IV]": "tranexamic-acid",
+ "Tranexamic acid [route: IV]": "tranexamic-acid",
+ "Tranexamic acid, single bolus [route: IV]": "tranexamic-acid",
  "Triamcinolone Acetonide [route: Intra-articular]": null,
  "Triamcinolone [route: IM]": null,
  "UFH (low-dose) [route: IV]": "ufh",
