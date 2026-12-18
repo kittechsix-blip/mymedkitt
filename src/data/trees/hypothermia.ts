@@ -143,7 +143,7 @@ export const HYPOTHERMIA_NODES: DecisionNode[] = [
     type: 'result',
     module: 2,
     title: 'Resuscitation Not Indicated',
-    body: '**Hard contraindication to resuscitation identified.**\n\n**Criteria met for termination/non-initiation:**\n- Chest wall frozen and incompressible, OR\n- Obvious lethal injury, OR\n- Signs of prolonged death (decomposition), OR\n- Avalanche >35 min + snow-packed airway + asystole, OR\n- K+ >12 mEq/L (confirmed, non-hemolyzed)\n\n**Documentation:** Document specific contraindication and clinical reasoning.\n\n**Family communication:** Despite remarkable survival stories in hypothermia, specific criteria indicate resuscitation would not be successful in this case.',
+    body: '**Hard contraindication to resuscitation identified.**\n\n**Criteria met for termination/non-initiation:**\n- Chest wall frozen and incompressible, OR\n- Obvious lethal injury, OR\n- Signs of prolonged death (decomposition), OR\n- Avalanche >60 min + snow-packed airway + asystole, OR\n- K+ >12 mEq/L (confirmed, non-hemolyzed)\n\n**Documentation:** Document specific contraindication and clinical reasoning.\n\n**Family communication:** Despite remarkable survival stories in hypothermia, specific criteria indicate resuscitation would not be successful in this case.',
     recommendation: 'Resuscitation not indicated due to confirmed futility criteria.',
     confidence: 'definitive',
     citation: [1, 2, 4],
