@@ -191,7 +191,7 @@ export const VP_SHUNT_NODES: DecisionNode[] = [
         route: 'IV',
         frequency: 'Vancomycin q8-12h (per levels), Cefepime q8h',
         duration: '10-14 days (requires shunt removal)',
-        notes: 'Target vancomycin trough 15-20. Hardware removal essential for cure.',
+        notes: 'Vancomycin: AUC-guided dosing preferred (AUC/MIC 400-600 mg·h/L, 2020 ASHP/IDSA consensus); if only trough monitoring is available, IDSA 2017 trough 15-20 mcg/mL. Hardware removal essential for cure.',
       },
       monitoring: 'Vancomycin trough levels. Daily CSF cell counts if EVD in place. Serial CRP. Repeat cultures until negative.',
     },
