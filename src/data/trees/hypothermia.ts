@@ -175,7 +175,7 @@ export const HYPOTHERMIA_NODES: DecisionNode[] = [
     body: '**VF/VT detected → Attempt defibrillation**\n\n**Temperature-based approach:**\n\n| Core Temp | Defibrillation Strategy |\n|-----------|------------------------|\n| **<30°C** | Attempt 1-3 shocks max, then DEFER until rewarmed |\n| **30-35°C** | Resume standard defibrillation attempts |\n| **>35°C** | Standard ACLS |\n\n**Why limit shocks below 30°C:**\n- Severely hypothermic myocardium is refractory to defibrillation\n- Repeated shocks unlikely to convert and may cause myocardial damage\n- Energy better spent on rewarming\n\n**European approach:** Maximum 3 shocks below 30°C, then wait for rewarming\n**AHA approach:** May be reasonable to continue if no response [1][2][4]',
     citation: [1, 2, 4],
     next: 'hypo-arrest-drugs',
-    summary: 'One defibrillation attempt for VF if temp >30°C — if unsuccessful, defer until core temp >30°C',
+    summary: 'VF/pVT below 30°C: up to 3 shocks, then delay further shocks until core temp >30°C — standard defibrillation above 30°C',
     safetyLevel: 'critical',
   },
 
