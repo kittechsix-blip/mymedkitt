@@ -432,7 +432,7 @@ export const THYROID_NODES: DecisionNode[] = [
     type: 'info',
     module: 4,
     title: 'Step 5 — Cholestyramine (Block Recirculation)',
-    body: '**[Cholestyramine](#/drug/cholestyramine/thyroid storm) 4 g PO q6h**\n\nBinds thyroid hormone in the gut, preventing enterohepatic recirculation. Effective even in endogenous thyrotoxicosis (Graves, toxic adenoma) — not just exogenous overdose. Can reduce T4 levels by an additional 20-30%. [2][16]\n\nIBCC considers this an important adjunct that is often overlooked. Extremely safe (available OTC for diarrhea). [2]\n\n**Drug interaction warning:** Cholestyramine binds many oral medications, reducing their absorption. Separate ALL oral drugs by ≥1 hour before or 2 hours after cholestyramine. This includes the thionamide — coordinate timing carefully. [14]',
+    body: '**[Cholestyramine](#/drug/cholestyramine/thyroid storm) 4 g PO q6h**\n\nBinds thyroid hormone in the gut, preventing enterohepatic recirculation. Effective even in endogenous thyrotoxicosis (Graves, toxic adenoma) — not just exogenous overdose. Can reduce T4 levels by an additional 20-30%. [2][16]\n\nIBCC considers this an important adjunct that is often overlooked. Extremely safe (available OTC for diarrhea). [2]\n\n**Drug interaction warning:** Cholestyramine binds many oral medications, reducing their absorption. Give ALL other oral drugs at least 1 hour before or 4-6 hours after cholestyramine (with q6h dosing, in practice give them 1 hour before each cholestyramine dose). This includes the thionamide — coordinate timing carefully. [14]',
     citation: [2, 14, 16],
     next: 'thyroid-storm-hyperthermia',
 
