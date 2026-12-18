@@ -574,7 +574,7 @@ The imaging and clinical thresholds (midline shift, hematoma thickness, decompre
     title: 'Moderate or Severe TBI (GCS 12 or Lower)',
     body: `**AIRWAY AND OXYGEN:** intubate for GCS 8 or lower and avoid hypoxia [18].
 
-**BLOOD PRESSURE:** avoid hypotension. BTF suggests keeping systolic BP at least 100 mm Hg for ages 50 to 69, and at least 110 mm Hg for ages 15 to 49 or over 70 (Level III: may be considered) [6].
+**BLOOD PRESSURE:** avoid hypotension. BTF suggests keeping systolic BP at least 100 mm Hg for ages 50 to 69, and at least 110 mm Hg for ages 15 to 49 or over 70 (Level III: may be considered) [6]. Other guidance: ACS TQIP 2026 recommends SBP 110 mm Hg in TBI; the 2023 European guideline recommends MAP 80 mm Hg or more in severe TBI (GCS 8 or lower) [22][23].
 
 **IMAGING:** a GCS under 13 means CT regardless of any rule [19]. Think of the cervical spine: [Cervical Spine consult](#/tree/cervical-spine).
 
@@ -590,7 +590,7 @@ The imaging and clinical thresholds (midline shift, hematoma thickness, decompre
       { label: 'Seizure prophylaxis', description: 'First 7 days', next: 'ht-seizure' },
       { label: 'Anticoagulated', description: 'Reversal by agent', next: 'ht-special', urgency: 'urgent' },
     ],
-    citation: [6, 18, 19],
+    citation: [6, 18, 19, 22, 23],
     summary: 'Airway, avoid hypotension and hypoxia, CT, check for herniation signs; steroids are not recommended.',
     safetyLevel: 'critical',
     calculatorLinks: [{ id: 'ht-gcs', label: 'Glasgow Coma Scale' }],
@@ -878,6 +878,8 @@ export const HEAD_TRAUMA_CITATIONS: Citation[] = [
   { num: 19, text: 'myMedKitt CT Decision Support consult (ct-decision-support): Canadian CT Head Rule population and exclusions, anticoagulation and GCS under 13. Cites Stiell 2001; the exclusion list was not verified against the paper.' },
   { num: 20, text: 'myMedKitt Concussion Sideline Checklist (sports-concussion-checklist), discharge counseling. Based on Patricios JS, et al. Br J Sports Med. 2023;57(11):695-711 (Amsterdam 2022 consensus).' },
   { num: 21, text: 'myMedKitt Pediatric Trauma consult (peds-trauma): PECARN high-risk predictors by age group and pediatric head trauma pathway.' },
+  { num: 22, text: 'American College of Surgeons Committee on Trauma. TQIP Best Practices Guidelines: Transfusion in Trauma. November 2026. https://www.facs.org/best-practices-guidelines/transfusion-in-trauma' },
+  { num: 23, text: 'Rossaint R, Afshari A, Bouillon B, et al. The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition. Crit Care. 2023;27(1):80. doi:10.1186/s13054-023-04327-7. PMID 36859355' },
 ];
 
 export const HEAD_TRAUMA_NODE_COUNT = HEAD_TRAUMA_NODES.length;

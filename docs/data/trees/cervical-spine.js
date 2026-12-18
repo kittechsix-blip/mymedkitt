@@ -5,7 +5,7 @@
 // ~40 nodes
 export const CERVICAL_SPINE_CRITICAL_ACTIONS = [
     { text: 'Assume C-spine injury until cleared in all trauma patients — immobilize early', nodeId: 'cspine-start' },
-    { text: 'CCR > NEXUS for clinical clearance — sensitivity 99% vs 94%', nodeId: 'cspine-ccr' },
+    { text: 'CCR > NEXUS for clinical clearance — head-to-head sensitivity 99.4% vs 90.7%', nodeId: 'cspine-ccr' },
     { text: 'MAP 75-95 mmHg for 3-7 days (2024 AO Spine) — vasopressor choice is consensus, not evidence', nodeId: 'cspine-sci-resuscitation' },
     { text: 'NO STEROIDS — methylprednisolone is STRONGLY discouraged for acute SCI', nodeId: 'cspine-steroids' },
     { text: 'Hangman\'s Type IIa: NO TRACTION — flexion injury worsens with distraction', nodeId: 'cspine-hangman' },
@@ -42,13 +42,13 @@ export const CERVICAL_SPINE_NODES = [
         type: 'question',
         module: 2,
         title: 'Clinical Decision Rules',
-        body: '**Which Rule to Use?**\n\n**Canadian C-Spine Rule (CCR)**\n• Sensitivity: **99-100%**\n• Includes mechanism assessment\n• Works in intoxicated if alert\n• Age ≥65 mandates imaging\n\n**NEXUS Criteria**\n• Sensitivity: **94%**\n• Simpler, 5 criteria\n• No age cutoffs\n• Less sensitive in elderly\n\n**Bottom Line:**\n✅ **CCR is preferred over NEXUS** — higher sensitivity, fewer missed injuries [3][4]',
+        body: '**Which Rule to Use?**\n\n**Canadian C-Spine Rule (CCR)**\n• Sensitivity: **99-100%**\n• Includes mechanism assessment\n• Works in intoxicated if alert\n• Age ≥65 mandates imaging\n\n**NEXUS Criteria**\n• Sensitivity: **90.7%** vs 99.4% for CCR in the head-to-head study (99.0% in the original NEXUS validation)\n• Simpler, 5 criteria\n• No age cutoffs\n• Less sensitive in elderly\n\n**Bottom Line:**\n✅ **CCR is preferred over NEXUS** — higher sensitivity, fewer missed injuries [3][4][5]',
         options: [
             { label: 'Apply Canadian C-Spine Rule', description: 'Preferred — higher sensitivity', next: 'cspine-ccr' },
             { label: 'Apply NEXUS Criteria', description: 'Alternative — simpler', next: 'cspine-nexus' },
         ],
-        citation: [3, 4],
-        summary: 'CCR preferred over NEXUS — sensitivity 99-100% vs 94%, fewer missed injuries',
+        citation: [3, 4, 5],
+        summary: 'CCR preferred over NEXUS — sensitivity 99.4% vs 90.7% head-to-head, fewer missed injuries',
     },
     {
         id: 'cspine-ccr',
@@ -96,12 +96,12 @@ export const CERVICAL_SPINE_NODES = [
         type: 'question',
         module: 2,
         title: 'NEXUS Criteria',
-        body: '**NEXUS Criteria for C-Spine Clearance**\n\n**ALL 5 criteria must be met to clear clinically:**\n\n| Criterion | Present? |\n|-----------|----------|\n| No midline cervical tenderness | □ |\n| No focal neurologic deficit | □ |\n| Normal alertness | □ |\n| No intoxication | □ |\n| No painful distracting injury | □ |\n\n**If ALL 5 met:** Clinical clearance possible\n**If ANY not met:** Imaging required\n\n⚠️ **NEXUS is less sensitive than CCR (94% vs 99%)** — may miss injuries, especially in elderly [4]',
+        body: '**NEXUS Criteria for C-Spine Clearance**\n\n**ALL 5 criteria must be met to clear clinically:**\n\n| Criterion | Present? |\n|-----------|----------|\n| No midline cervical tenderness | □ |\n| No focal neurologic deficit | □ |\n| Normal alertness | □ |\n| No intoxication | □ |\n| No painful distracting injury | □ |\n\n**If ALL 5 met:** Clinical clearance possible\n**If ANY not met:** Imaging required\n\n⚠️ **NEXUS was less sensitive than CCR head-to-head (90.7% vs 99.4%)** [5]; NEXUS alone reported 99.0% sensitivity [4] — may miss injuries, especially in elderly',
         options: [
             { label: 'All 5 criteria met', description: 'Clinical clearance', next: 'cspine-cleared' },
             { label: 'Any criterion NOT met', description: 'Imaging required', next: 'cspine-imaging', urgency: 'urgent' },
         ],
-        citation: [4],
+        citation: [4, 5],
         calculatorLinks: [
             { id: 'cspine-nexus', label: 'NEXUS Calculator' },
         ],
@@ -320,7 +320,7 @@ export const CERVICAL_SPINE_NODES = [
         type: 'info',
         module: 7,
         title: 'SCI Resuscitation',
-        body: '**Spinal Cord Injury Resuscitation**\n\n**Blood Pressure Targets:**\n\n| Parameter | Target | Duration |\n|-----------|--------|----------|\n| **MAP** | **75-95 mmHg** | 3-7 days |\n| SBP | 90-100 mmHg minimum | Continuous |\n\n**Evidence:** 2024 AO Spine/Praxis CPG *suggests* 75-95 mmHg for 3-7 days — a deliberately WIDER window than the 2013 AANS/CNS 85-90 mmHg figure, which was Level III and practically unmaintainable. Evidence is observational only; both MAP <75 and MAP >95 associate with worse outcomes. Treat a MAP of 82 as on target, not a failure. Evidence was insufficient for any SCPP target. See MAP Goals for the full 2013-vs-2024 comparison [20].\n\n**Vasopressor:**\n⚠️ **Norepinephrine is the consensus choice** (α + β activity) — but NO study in the 2024 guideline evaluated norepinephrine for safety or effectiveness in SCI. This is expert practice, not guideline-supported evidence.\n\n**Neurogenic Shock:**\n• Hypotension + bradycardia (distinguish from hypovolemic)\n• Initial: IV fluids (often sufficient)\n• ❌ **Avoid phenylephrine alone** (pure α1 → reflex bradycardia worsens)\n• For bradycardia: Atropine or glycopyrrolate\n\n**Airway:**\n• C2-C4 injuries: High risk for respiratory failure\n• Monitor for delayed deterioration (edema peaks days 3-6)\n• Consider early tracheostomy [1][15]',
+        body: '**Spinal Cord Injury Resuscitation**\n\n**Blood Pressure Targets:**\n\n| Parameter | Target | Duration |\n|-----------|--------|----------|\n| **MAP lower limit** | **at least 75-80 mmHg** | 3-7 days |\n| MAP upper limit | do not actively augment above 90-95 mmHg | 3-7 days |\n\n**Evidence:** 2024 AO Spine/Praxis CPG *suggests* 75-95 mmHg for 3-7 days — a deliberately WIDER window than the 2013 AANS/CNS 85-90 mmHg figure, which was Level III and practically unmaintainable. Evidence is observational only; both MAP <75 and MAP >95 associate with worse outcomes. Treat a MAP of 82 as on target, not a failure. Evidence was insufficient for any SCPP target. See MAP Goals for the full 2013-vs-2024 comparison [20].\n\n**Vasopressor:**\n⚠️ **Norepinephrine is the consensus choice** (α + β activity) — but NO study in the 2024 guideline evaluated norepinephrine for safety or effectiveness in SCI. This is expert practice, not guideline-supported evidence.\n\n**Neurogenic Shock:**\n• Hypotension + bradycardia (distinguish from hypovolemic)\n• Initial: IV fluids (often sufficient)\n• ❌ **Avoid phenylephrine alone** (pure α1 → reflex bradycardia worsens)\n• For bradycardia: Atropine or glycopyrrolate\n\n**Airway:**\n• C2-C4 injuries: High risk for respiratory failure\n• Monitor for delayed deterioration (edema peaks days 3-6)\n• Consider early tracheostomy [1][15]',
         citation: [1, 15, 20],
         calculatorLinks: [
             { id: 'sci-map-goals', label: 'MAP Goals', kind: 'info' },

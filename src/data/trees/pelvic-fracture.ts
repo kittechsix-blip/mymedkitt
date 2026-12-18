@@ -387,8 +387,8 @@ export const PELVIC_FRACTURE_NODES: DecisionNode[] = [
     type: 'info',
     module: 3,
     title: 'Anterior-Posterior Compression (APC) Injuries',
-    body: '**Mechanism:** Frontal impact (head-on MVC, crush injury)\n\n**APC-I:**\n• Pubic symphysis diastasis <2.5 cm\n• Anterior SI ligaments intact\n• Stable — often non-operative\n\n**APC-II:**\n• Symphysis diastasis >2.5 cm\n• Anterior SI ligaments torn, posterior intact\n• "Open book" — rotationally unstable\n• Requires fixation\n\n**APC-III:**\n• Complete SI disruption (anterior + posterior)\n• Rotationally and vertically unstable\n• High bleeding risk — operative emergency\n\n**Bleeding risk:** HIGH — pelvic volume increases, venous plexus disrupted\n\n**Pelvic binder:** HIGHLY EFFECTIVE — reduces pelvic volume, tamponades bleeding.',
-    citation: [1, 3, 5],
+    body: '**Mechanism:** Frontal impact (head-on MVC, crush injury)\n\n**APC-I:**\n• Pubic symphysis diastasis <2.5 cm\n• Anterior SI ligaments intact\n• Stable — often non-operative\n\n**APC-II:**\n• Symphysis diastasis >2.5 cm\n• Anterior SI ligaments torn, posterior intact\n• "Open book" — rotationally unstable\n• Requires fixation\n• 2.5 cm is a traditional, approximate cut-off: a 2025 review found no exact value separates stable from unstable lesions [11]\n\n**APC-III:**\n• Complete SI disruption (anterior + posterior)\n• Rotationally and vertically unstable\n• High bleeding risk — operative emergency\n\n**Bleeding risk:** HIGH — pelvic volume increases, venous plexus disrupted\n\n**Pelvic binder:** HIGHLY EFFECTIVE — reduces pelvic volume, tamponades bleeding.',
+    citation: [1, 3, 5, 11],
     next: 'pelvic-classification-management',
 
     summary: 'APC: frontal impact, open book; HIGH bleeding risk; pelvic binder HIGHLY effective; APC-III = complete SI disruption',
@@ -878,6 +878,7 @@ export const PELVIC_FRACTURE_CITATIONS: Citation[] = [
   { num: 8, text: 'Kitrey ND, et al. EAU Guidelines on Urological Trauma. Eur Urol. 2020;78(5):725-734.' },
   { num: 9, text: 'Farrell JJ, et al. IBCC Chapter: Pelvic Trauma. Internet Book of Critical Care. 2023.' },
   { num: 10, text: 'American College of Surgeons. ATLS Student Course Manual. 10th ed. 2018.' },
+  { num: 11, text: 'Gänsslen A, Lindahl J, Krappinger D, Lindtner RA, Staresinic M. The myth of 2.5 cm symphyseal diastasis. Arch Orthop Trauma Surg. 2025;145(1):306. doi:10.1007/s00402-025-05904-x. PMID 40397156' },
 ];
 
 // -------------------------------------------------------------------

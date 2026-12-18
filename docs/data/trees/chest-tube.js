@@ -87,8 +87,8 @@ export const CHEST_TUBE_NODES = [
         type: 'info',
         module: 1,
         title: 'Tension Pneumothorax \u2014 Emergent Decompression',
-        body: "Suspected tension pneumothorax with hemodynamic instability, severe respiratory compromise or arrest requires immediate decompression.\nDo NOT wait for CXR or CT. Do not delay decompression for intubation; manage airway and circulation in parallel.\nAbsent lung sliding alone is not diagnostic of tension pneumothorax; interpret POCUS with the clinical findings.\n\nFINGER THORACOSTOMY\nA trained clinician with immediately available equipment should perform finger thoracostomy.\nSite: 4th or 5th intercostal space, mid-axillary line, within the triangle of safety.\nEnter over the superior rib edge, bluntly open the pleura and confirm entry with a finger sweep.\nFollow promptly with a chest drain, especially in a spontaneously breathing patient; do not leave an open thoracostomy as definitive treatment.\n\nNEEDLE: FALLBACK IF FINGER THORACOSTOMY WOULD BE DELAYED\nDo not delay decompression while waiting for expertise or equipment. Use an appropriate large-bore decompression catheter at the lateral 4th or 5th intercostal space per local protocol, then proceed to thoracostomy and chest drain.\nReassess immediately; persistent tension requires prompt open decompression by a trained clinician.\n\n[Chest Tube procedure](#/tree/chest-tube)",
-        citation: [21, 22, 23],
+        body: "Suspected tension pneumothorax with hemodynamic instability, severe respiratory compromise or arrest requires immediate decompression.\nDo NOT wait for CXR or CT. Do not delay decompression for intubation; manage airway and circulation in parallel.\nAbsent lung sliding alone is not diagnostic of tension pneumothorax; interpret POCUS with the clinical findings.\n\nFINGER THORACOSTOMY\nA trained clinician with immediately available equipment should perform finger thoracostomy.\nSite: 4th or 5th intercostal space, mid-axillary line, within the triangle of safety.\nEnter over the superior rib edge, bluntly open the pleura and confirm entry with a finger sweep.\nFollow promptly with a chest drain, especially in a spontaneously breathing patient; do not leave an open thoracostomy as definitive treatment.\n\nNEEDLE: FALLBACK IF FINGER THORACOSTOMY WOULD BE DELAYED\nDo not delay decompression while waiting for expertise or equipment. Use an appropriate large-bore decompression catheter, at the 4th or 5th intercostal space in the anterior mid-axillary line (ATLS; 5 cm, or 8 cm in larger adults) or at the 2nd intercostal space in the midclavicular line (ETC; 14-16 G extra-long) [24]. A 2025 meta-analysis found a 7 cm needle may suit either site on the right, and the 2nd space is safer on the left (cardiac injury risk) [24]. Then proceed to thoracostomy and chest drain.\nReassess immediately; persistent tension requires prompt open decompression by a trained clinician.\n\n[Chest Tube procedure](#/tree/chest-tube)",
+        citation: [21, 22, 23, 24],
         next: 'ctube-anatomy',
         summary: "Tension pneumothorax: finger thoracostomy by trained clinician, lateral 4th/5th ICS, then chest drain; needle fallback if delayed",
         safetyLevel: 'critical',
@@ -348,7 +348,7 @@ export const CHEST_TUBE_NODES = [
                 next: 'ctube-pigtail',
             },
             {
-                label: 'Standard (20-28 Fr)',
+                label: 'Standard (20-24 Fr)',
                 description: 'Pneumothorax with uncertain hemothorax or provider preference',
                 next: 'ctube-equipment',
             },
@@ -683,7 +683,7 @@ export const CHEST_TUBE_MODULE_LABELS = [
 // -------------------------------------------------------------------
 export const CHEST_TUBE_CITATIONS = [
     { num: 1, text: 'Brown SGA, Ball EL, Perrin K, et al. Conservative Versus Interventional Treatment for Spontaneous Pneumothorax. N Engl J Med. 2020;382(5):405-415. PMID: 31995686.' },
-    { num: 2, text: 'Inaba K, Lustenberger T, Recinos G, et al. Does Size Matter? A Prospective Analysis of 28-32 Versus 36-40 French Chest Tube Size in Trauma. J Trauma. 2012;72(2):422-427. doi: 10.1016/j.chest.2017.10.015.' },
+    { num: 2, text: 'Inaba K, Lustenberger T, Recinos G, et al. Does Size Matter? A Prospective Analysis of 28-32 Versus 36-40 French Chest Tube Size in Trauma. J Trauma Acute Care Surg. 2012;72(2):422-427. doi:10.1097/TA.0b013e3182452444. PMID 22327984.' },
     { num: 3, text: 'Skarda DE, Chipman JG, Goss SL, et al. Observation of Traumatic Pneumothorax <35 mm on CT Scan. PMID: 35125448.' },
     { num: 4, text: 'Kirkpatrick AW, Rizoli S, Ouellet JF, et al. OPTICC: Occult Pneumothoraces in Critical Care. Ann Surg. 2013. PMID: 33641940.' },
     { num: 5, text: 'PCAT Trial. Prospective Comparison of Pigtail Catheter Versus Large-Bore Chest Tube for Traumatic Hemothorax. Injury 2015;46:1743.' },
@@ -705,6 +705,7 @@ export const CHEST_TUBE_CITATIONS = [
     { num: 21, text: 'Coccolini F, Cremonini C, Moore EE, et al. Thoracic Trauma WSES-AAST Guidelines. World J Emerg Surg. 2025;20(1):78.' },
     { num: 22, text: 'Anderson D, Chen SA, Godoy LA, Brown LM, Cooke DT. Comprehensive Review of Chest Tube Management. JAMA Surg. 2022;157(3):269-274.' },
     { num: 23, text: "NICE NG39. Major trauma: assessment and initial management. Recommendations 1.3.4–1.3.6 and 1.4.1–1.4.2. https://www.nice.org.uk/guidance/ng39/chapter/recommendations ; Merck Manual Professional. Tension Pneumothorax. Updated October 2026. https://www.merckmanuals.com/professional/injuries-poisoning/thoracic-trauma/tension-pneumothorax" },
+    { num: 24, text: 'Ahmad SJS, Degiannis JR, Head M, et al. Meta-analysis of the optimal needle length and decompression site for tension pneumothorax and consensus recommendations on current ATLS and ETC guidelines. World J Emerg Surg. 2025;20(1):39. doi:10.1186/s13017-025-00613-7. PMID 40383767' },
 ];
 // -------------------------------------------------------------------
 // Clinical Notes (for reference page)

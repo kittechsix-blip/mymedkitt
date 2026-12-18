@@ -282,7 +282,7 @@ export const NECK_TRAUMA_MODULE_LABELS = [
 // =====================================================================
 export const NECK_TRAUMA_CITATIONS = [
     { num: 1, text: 'Sperry JL, Moore EE, Coimbra R, et al. Western Trauma Association Critical Decisions in Trauma: Penetrating neck trauma. J Trauma Acute Care Surg. 2013;75(6):936-940.' },
-    { num: 2, text: 'Tisherman SA, et al. Clinical Practice Guideline: Penetrating Neck Trauma. J Trauma. 2008;64(5):1392-1405.' },
+    { num: 2, text: 'Tisherman SA, Bokhari F, Collier B, et al. Clinical Practice Guideline: Penetrating Zone II Neck Trauma. J Trauma. 2008;64(5):1392-1405. doi:10.1097/TA.0b013e3181692116. PMID 18469667.' },
     { num: 3, text: 'Roon AJ, Christensen N. Evaluation and treatment of penetrating cervical injuries. J Trauma. 1979;19(6):391-397.' },
     { num: 4, text: 'Inaba K, Branco BC, Menaker J, et al. Evaluation of multidetector computed tomography for penetrating neck injury: a prospective multicenter study. J Trauma Acute Care Surg. 2012;72(3):576-584.' },
     { num: 5, text: 'EAST Practice Management Guidelines: Penetrating Neck Trauma. 2020.' },

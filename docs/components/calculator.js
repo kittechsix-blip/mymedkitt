@@ -21766,7 +21766,7 @@ const CSPINE_NEXUS_CALCULATOR = {
     id: 'cspine-nexus',
     title: 'NEXUS Criteria',
     subtitle: 'C-spine clinical clearance',
-    description: 'NEXUS Low-Risk Criteria for cervical spine clearance. ALL 5 criteria must be met to clear clinically. Sensitivity 94% — lower than CCR.',
+    description: 'NEXUS Low-Risk Criteria for cervical spine clearance. ALL 5 criteria must be met to clear clinically. Sensitivity 90.7% vs 99.4% for CCR in the head-to-head study (Stiell 2003).',
     fields: [
         {
             name: 'tenderness',
@@ -21820,9 +21820,10 @@ const CSPINE_NEXUS_CALCULATOR = {
         },
     ],
     results: [],
-    thresholdNote: 'All 5 criteria must be met (score = 0) to clear clinically. NEXUS sensitivity 94% — consider CCR for higher sensitivity.',
+    thresholdNote: 'All 5 criteria must be met (score = 0) to clear clinically. NEXUS sensitivity 90.7% vs 99.4% for CCR in the head-to-head study (Stiell 2003) — consider CCR for higher sensitivity.',
     citations: [
         'Hoffman JR, et al. NEJM. 2000;343(2):94-9.',
+        'Stiell IG, et al. The Canadian C-spine rule versus the NEXUS low-risk criteria in patients with trauma. N Engl J Med. 2003;349(26):2510-8.',
     ],
     computeResult: (values) => {
         const score = Object.values(values).reduce((sum, v) => sum + (v || 0), 0);

@@ -181,7 +181,7 @@ test('ATLS: the TXA timing numbers are the CRASH-2 subgroup, not the whole-trial
   assert.ok(txa.treatment!.monitoring.length > 10);
 });
 
-test('ATLS: images exist, are credited, drawn labels are 13px or larger, and the manifest covers each one', () => {
+test('ATLS: images exist, are credited, none is a drawn SVG, and the manifest covers each one', () => {
   const manifest = JSON.parse(readFileSync('docs/images/atls/MANIFEST.json', 'utf8'));
   const srcs = [
     ...nodes.flatMap(n => n.images ?? []),
@@ -193,18 +193,11 @@ test('ATLS: images exist, are credited, drawn labels are 13px or larger, and the
     assert.ok(existsSync('docs/' + img.src), img.src);
     assert.ok(manifest[img.src.split('/').pop()!], 'manifest ' + img.src);
     assert.ok(img.alt.length > 40 && img.caption, img.src);
-    if (/\.svg$/.test(img.src)) assert.match(img.caption!, /Original work, Kittech Six/);
-    else assert.match(img.caption!, /Image: .+(CC BY|CC BY-SA) \d\.\d/);
+    assert.doesNotMatch(img.src, /\.svg$/, 'no drawn SVGs in ATLS: ' + img.src);
+    assert.match(img.caption!, /Image: .+(CC BY(-SA)? \d\.\d|CC0|public domain)/);
   }
   assert.deepEqual([...files].sort(), Object.keys(manifest).sort());
-  for (const f of Object.keys(manifest).filter(k => k.endsWith('.svg'))) {
-    const svg = readFileSync('docs/images/atls/' + f, 'utf8');
-    const sizes = [...svg.matchAll(/font-size="(\d+(?:\.\d+)?)"/g)].map(m => Number(m[1]));
-    assert.ok(sizes.length >= 5 && Math.min(...sizes) >= 13, f + ' ' + Math.min(...sizes));
-    assert.match(svg, /viewBox="0 0 300 /);
-    assert.match(svg, /<desc id="d">/);
-  }
-  for (const k of ['atls-spinal-shock', 'atls-chest', 'atls-gustilo', 'atls-neck-vascular', 'atls-rail']) assert.match(ATLS_INFO_PAGES[k].sections.at(-1)!.heading!, /Image Credits/);
+  for (const k of ['atls-spinal-shock', 'atls-chest', 'atls-gustilo', 'atls-rail']) assert.match(ATLS_INFO_PAGES[k].sections.at(-1)!.heading!, /Image Credits/);
   assert.match(ATLS_INFO_PAGES['atls-spinal-shock'].sections.at(-1)!.body, /Rian Kabir[\s\S]*creativecommons\.org\/licenses\/by\/4\.0/);
 });
 

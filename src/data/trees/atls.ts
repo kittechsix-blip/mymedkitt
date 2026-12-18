@@ -192,6 +192,13 @@ Bleeding that is not external, or that continues, is a transfusion and source-co
     citation: [1, 63],
     summary: 'Control severe external bleeding before anything else; if it continues, go to transfusion triggers and TXA.',
     safetyLevel: 'critical',
+    images: [
+      {
+        src: 'images/atls/tourniquet-application-training.jpg',
+        alt: 'Photograph of a simulated casualty sitting on grass with a bloodied pant leg at the knee. A medic tightens a windlass rod on a strap around the thigh while a second person watches.',
+        caption: 'A windlass tourniquet being tightened on the thigh of a simulated casualty in a training exercise. Image: U.S. Navy photo by MC2 Barry Hirayama, Wikimedia Commons, public domain, resized.',
+      },
+    ],
   },
   {
     id: 'atls-mtp',
@@ -433,7 +440,7 @@ In 24 radiologic studies (8,046 patients) a needle failed to reach the pleural c
 **The position statement**
 NAEMSP: EMS should not decompress simple pneumothoraces; needle thoracostomy is the primary strategy for tension in most cases; individualize by chest wall thickness; simple or tube thoracostomy for highly trained clinicians. [23]
 
-Drawing: [the sites and the triangle of safety](#/info/atls-chest).`,
+Photos and sizes: [needle sites, triangle of safety and chest tubes](#/info/atls-chest).`,
     recommendation: 'Tension signs → decompress now → finger thoracostomy → chest drain\nDo not wait for imaging. A trained clinician does the finger thoracostomy. If open decompression would be delayed, use a large-bore needle; the sources disagree on the needle site.',
     confidence: 'definitive',
     citation: [22, 23, 73, 74],
@@ -441,9 +448,14 @@ Drawing: [the sites and the triangle of safety](#/info/atls-chest).`,
     safetyLevel: 'critical',
     images: [
       {
-        src: 'images/atls/atls-chest-sites.svg',
-        alt: 'Drawing of the right chest from the front and side. The triangle of safety is outlined: lateral border of pectoralis major in front, anterior border of latissimus dorsi behind, the line of the 5th intercostal space below and the base of the axilla above. Two needle sites are marked: the 2nd intercostal space on the midclavicular line, and the 4th or 5th intercostal space on the midaxillary line.',
-        caption: 'Triangle of safety and the two needle sites. Original work, Kittech Six.',
+        src: 'images/atls/tension-pneumothorax-cxr.jpg',
+        alt: 'Chest film of the left chest with a large dark area where there is no lung marking, the collapsed left lung pulled in toward the hilum, and the heart and mediastinum shifted to the right.',
+        caption: 'Left tension pneumothorax: no lung markings in the large dark left hemithorax and the mediastinum pushed to the right. Image: Hellerhoff, Wikimedia Commons, CC BY-SA 4.0, cropped.',
+      },
+      {
+        src: 'images/atls/needle-decompression-and-chest-drain.jpg',
+        alt: 'Photograph of the left chest of a patient with two stab wounds. An intravenous catheter with a clear hub sits in the anterior chest wall, and a chest drain tube leaves the lateral chest wall near the armpit.',
+        caption: 'Left chest stab wounds in a patient with tension pneumothorax: a decompression catheter (hub at the front of the chest) and a chest drain (tube at the side). Image: Emergency doc, Wikimedia Commons, CC BY-SA 3.0, unmodified.',
       },
     ],
     calculatorLinks: [
@@ -493,7 +505,7 @@ Prophylaxis was tied to less empyema (OR 0.47, 0.25 to 0.86), and more so in pen
 
 **Not in our sources:** the ATLS manual's own size in French for hemothorax.
 
-**Drawing and photos:** [chest tube, drainage system and triangle of safety](#/info/atls-chest).`,
+**Photos:** [chest tube and drainage system](#/info/atls-chest).`,
     recommendation: 'The Chest Tube consult sizes by the problem: a 10 to 14 Fr pigtail for air, 28 to 36 Fr for blood. EAST 2021 conditionally recommends a pigtail even for hemothorax in stable patients, on very low quality evidence.',
     confidence: 'consider',
     citation: [25, 26, 27, 73],
@@ -526,6 +538,13 @@ Support ventilation, control pain, and get a surgical opinion early. A randomize
     citation: [63, 73, 75],
     summary: 'Over 1,500 mL at first or 200 mL/hr for 2 to 4 hours: thoracotomy, massive transfusion, thoracic surgeon.',
     safetyLevel: 'critical',
+    images: [
+      {
+        src: 'images/atls/hemothorax-cxr.jpg',
+        alt: 'Supine chest film in which the left side of the chest is uniformly white, with the heart and mediastinum shifted to the right and the right lung clearer.',
+        caption: 'Left hemothorax on a supine chest film: the whole left hemithorax is opaque and the mediastinum is shifted to the right. Image: Hellerhoff, Wikimedia Commons, CC BY-SA 4.0, unmodified.',
+      },
+    ],
     calculatorLinks: [
       { id: 'massive-transfusion', label: 'Massive Transfusion consult', kind: 'tree' },
       { id: 'blunt-chest-trauma', label: 'Blunt Chest Trauma consult', kind: 'tree' },
@@ -608,13 +627,6 @@ Only 9.3% of trauma patients could be assigned an ATLS class using heart rate, s
     citation: [2, 3, 4, 5, 6, 80],
     summary: 'Class II bleeding can look normal; registry data fit the table poorly, so add base deficit and shock index.',
     safetyLevel: 'warning',
-    images: [
-      {
-        src: 'images/atls/atls-hemorrhage-class.svg',
-        alt: 'Four rungs, class I to IV, each with blood loss, the direction of heart rate and blood pressure, base deficit, and the blood product plan from the ACS table: class I under 15%, base deficit 0 to -2, monitor; class II 15 to 30%, -2 to -6, possible; class III 31 to 40%, -6 to -10, yes; class IV over 40%, -10 or worse, massive transfusion protocol.',
-        caption: 'The ACS blood-loss table as a ladder. Original work, Kittech Six.',
-      },
-    ],
     calculatorLinks: [
       { id: 'atls-shock-class', label: 'Shock class tool' },
       { id: 'shock-index', label: 'Shock index' },
@@ -775,10 +787,9 @@ Pick the mechanism for the survival numbers. [Thoracotomy tool](#/calculator/atl
     safetyLevel: 'critical',
     images: [
       {
-        src: 'images/atls/atls-thoracotomy-flow.svg',
-        alt: 'Decision drawing in three lanes. Blunt: WTA under 10 minutes of prehospital CPR; EAST conditionally for with signs of life, conditionally against without. Penetrating torso: WTA under 15 minutes; EAST strongly for thoracic with signs of life, conditionally for otherwise. Penetrating neck or extremity: WTA under 5 minutes; EAST conditionally for with or without signs of life. All lanes end at: after thoracotomy, asystole without tamponade means declare death; salvageable if systolic pressure above 70 mmHg can be generated.',
-        caption: 'Thoracotomy: EAST 2015 and WTA 2012 side by side. Original work, Kittech Six.',
-        uncapped: true,
+        src: 'images/atls/emergency-thoracotomy.jpg',
+        alt: 'Photograph of an open left chest during an emergency thoracotomy. Two metal rib retractors hold the ribs apart, and the heart and the lung are visible.',
+        caption: 'Resuscitative thoracotomy: left anterolateral incision held open with rib retractors, the heart and the left lung in view. Image: Cothren and Moore, BioMed Central, Wikimedia Commons, CC BY 2.0, converted to JPEG.',
       },
     ],
     calculatorLinks: [
@@ -934,13 +945,6 @@ GCS-P is the GCS minus that score, so it runs from 1 to 15. In 15,900 patients (
     citation: [33, 35, 71],
     summary: 'Report E, V and M, not only the total; GCS-P subtracts 1 for each nonreacting pupil.',
     safetyLevel: 'warning',
-    images: [
-      {
-        src: 'images/atls/atls-gcs-grid.svg',
-        alt: 'Grid with three columns, Eye, Verbal and Motor, and rows 6 down to 1, listing each response. Below it the bands: mild 13 to 15, moderate 9 to 12, severe 3 to 8, and the GCS-P rule: GCS minus 0, 1 or 2 for nonreacting pupils.',
-        caption: 'GCS grid, bands and GCS-P. Original work, Kittech Six.',
-      },
-    ],
     calculatorLinks: [
       { id: 'ht-gcs', label: 'Glasgow Coma Scale' },
       { id: 'head-trauma', label: 'Head Trauma consult', kind: 'tree' },
@@ -1020,20 +1024,12 @@ Rows from the Neurogenic Shock consult. [72] Onset and duration of neurogenic sh
 
 Timings from the Neurogenic Shock consult; Ditunno 2004 describes the four-phase model. [72, 84] The first reflex back is the delayed plantar response, and the bulbocavernosus reflex typically returns in 1 to 3 days. It has no prognostic value for recovery (2023 NACTN data, as the consult cites it). [72]
 
-Drawing, cord syndromes and ASIA grades: [neurogenic and spinal shock, drawn](#/info/atls-spinal-shock).`,
+Cord syndromes and ASIA grades: [neurogenic and spinal shock, side by side](#/info/atls-spinal-shock).`,
     recommendation: 'Low blood pressure with a cord injury is bleeding until shown otherwise: check eFAST, pelvic film, chest film, exam and labs before calling it neurogenic shock. Spinal shock is lost reflexes, not low pressure.',
     confidence: 'recommended',
     citation: [72, 84],
     summary: 'Neurogenic shock: low pressure, slow heart rate, warm skin. Spinal shock: flaccid areflexia, not a circulatory state.',
     safetyLevel: 'critical',
-    images: [
-      {
-        src: 'images/atls/atls-neurogenic-vs-spinal.svg',
-        alt: 'Two columns. Neurogenic shock: circulatory, injury at or above T6, slow heart rate, low blood pressure, warm dry skin, rule out hemorrhage first. Spinal shock: neurologic, transient loss of all cord function below the injury, flaccid paralysis, no reflexes, not a circulatory state, four phases over up to 12 months.',
-        caption: 'Neurogenic shock and spinal shock side by side. Original work, Kittech Six.',
-        uncapped: true,
-      },
-    ],
     calculatorLinks: [
       { id: 'neurogenic-shock', label: 'Neurogenic Shock consult', kind: 'tree' },
     ],
@@ -1066,7 +1062,7 @@ Drawing, cord syndromes and ASIA grades: [neurogenic and spinal shock, drawn](#/
 
 **Not in our sources:** recovery percentages for each syndrome.
 
-The drawing and the grades on one page: [neurogenic and spinal shock, drawn](#/info/atls-spinal-shock).`,
+The cord pictures and the grades on one page: [neurogenic and spinal shock, side by side](#/info/atls-spinal-shock).`,
     recommendation: 'Grade A: complete. Grade B: sensory incomplete. Grade C: motor incomplete, more than half of key muscles under grade 3. Grade D: motor incomplete, at least half at grade 3 or more. Grade E: normal.\nThen name the pattern: central (arms worse than legs), anterior, Brown-Sequard or posterior.',
     confidence: 'recommended',
     citation: [37, 38, 39],
@@ -1192,9 +1188,9 @@ Type III covers severe soft-tissue injury, segmental fracture and traumatic ampu
     safetyLevel: 'warning',
     images: [
       {
-        src: 'images/atls/atls-gustilo-ladder.svg',
-        alt: 'Ladder of five rungs. Type I: wound under 1 cm, low energy. Type II: wound 1 to 10 cm, no extensive soft-tissue damage. Type IIIA: adequate soft-tissue coverage, or high energy whatever the wound size. Type IIIB: extensive soft-tissue loss with bone exposure. Type IIIC: arterial injury needing repair. Sepsis in type III fractures: IIIA 4%, IIIB 52%, IIIC 42%.',
-        caption: 'Gustilo-Anderson ladder. Original work, Kittech Six.',
+        src: 'images/atls/open-fracture-lower-leg.jpg',
+        alt: 'Photograph of a lower leg with a large open wound along the shin. Muscle and bone are exposed and blood-stained gauze lies beneath the leg.',
+        caption: 'An open fracture of the lower leg with a large soft-tissue wound and exposed bone (the source gives no Gustilo grade). Image: Saltanat, Wikimedia Commons, CC0, resized.',
       },
     ],
     calculatorLinks: [
@@ -1263,13 +1259,6 @@ Zones, hard signs and the limb pressure index on one page: [neck and limb vascul
     citation: [56, 57, 58, 59, 78],
     summary: 'Hard signs go to the operating room; soft signs go to CT angiography; zones I to III describe where the wound is.',
     safetyLevel: 'critical',
-    images: [
-      {
-        src: 'images/atls/atls-neck-zones.svg',
-        alt: 'Side view of the neck with three bands. Zone I from the clavicle and sternal notch up to the cricoid cartilage. Zone II from the cricoid up to the angle of the mandible. Zone III from the angle of the mandible up to the skull base. The platysma is marked as the depth that defines a penetrating neck injury.',
-        caption: 'Neck zones I to III. Original work, Kittech Six.',
-      },
-    ],
     calculatorLinks: [
       { id: 'neck-trauma', label: 'Neck Trauma consult', kind: 'tree' },
     ],

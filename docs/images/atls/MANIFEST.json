@@ -1,76 +1,4 @@
 {
-  "atls-chest-sites.svg": {
-    "source_url": "original",
-    "license_tag": "Original work, Kittech Six",
-    "author": "myMedKitt",
-    "retrieval_timestamp": "2026-12-18T16:00:00Z",
-    "andy_approval_commit": "PENDING: Andy approval of this image required before deploy (consult/atls worktree, 2026-12-18)",
-    "notes": "Original schematic, not to scale: triangle of safety (Barkovic 2026 definition) and the two needle sites named in Ahmad 2025. Only definitions and numbers stated in /tmp/atls/sources2.md rows marked VERIFIED or FROM-APP are drawn. Labels 13px or larger; drawn 300 units wide so they read at about 13px on a 390 px phone.",
-    "sha256": "ed08e42a4157012b9fb59e33c187da538f8a849386a69d1918cfa0cb48c9cf35"
-  },
-  "atls-gcs-grid.svg": {
-    "source_url": "original",
-    "license_tag": "Original work, Kittech Six",
-    "author": "myMedKitt",
-    "retrieval_timestamp": "2026-12-18T16:00:00Z",
-    "andy_approval_commit": "PENDING: Andy approval of this image required before deploy (consult/atls worktree, 2026-12-18)",
-    "notes": "Original SVG: GCS grid E4 V5 M6 with the severity bands and the GCS-P rule (StatPearls GCS, Brennan 2018). Only definitions and numbers stated in /tmp/atls/sources2.md rows marked VERIFIED or FROM-APP are drawn. Labels 13px or larger; drawn 300 units wide so they read at about 13px on a 390 px phone.",
-    "sha256": "1da66890c937fb1fcf3c10850da1abce34faea51359e5cce2d5db9fa25b960db"
-  },
-  "atls-gustilo-ladder.svg": {
-    "source_url": "original",
-    "license_tag": "Original work, Kittech Six",
-    "author": "myMedKitt",
-    "retrieval_timestamp": "2026-12-18T16:00:00Z",
-    "andy_approval_commit": "PENDING: Andy approval of this image required before deploy (consult/atls worktree, 2026-12-18)",
-    "notes": "Original SVG: Gustilo-Anderson types I to IIIC (Gustilo 1984; wound sizes Roberts 2025) with sepsis and amputation rates of 87 type III fractures. Only definitions and numbers stated in /tmp/atls/sources2.md rows marked VERIFIED or FROM-APP are drawn. Labels 13px or larger; drawn 300 units wide so they read at about 13px on a 390 px phone.",
-    "sha256": "22d728c994ee9bf79a12c69b8a50662e2b6360d0183ad101507be5f3407469ff"
-  },
-  "atls-hemorrhage-class.svg": {
-    "source_url": "original",
-    "license_tag": "Original work, Kittech Six",
-    "author": "myMedKitt",
-    "retrieval_timestamp": "2026-12-18T16:00:00Z",
-    "andy_approval_commit": "PENDING: Andy approval of this image required before deploy (consult/atls worktree, 2026-12-18)",
-    "notes": "Original SVG: the ACS blood-loss classes I to IV as a ladder (blood loss, direction of heart rate and pressure, base deficit, blood product plan from the Rossaint 2023 Table 2 reprint). The 9.3% figure is Mutschler 2014. Only definitions and numbers stated in /tmp/atls/sources2.md rows marked VERIFIED or FROM-APP are drawn. Labels 13px or larger; drawn 300 units wide so they read at about 13px on a 390 px phone.",
-    "sha256": "3353569678d07402c4d55375bad3c565b8c1e74527cba61d369ee825721571de"
-  },
-  "atls-neck-zones.svg": {
-    "source_url": "original",
-    "license_tag": "Original work, Kittech Six",
-    "author": "myMedKitt",
-    "retrieval_timestamp": "2026-12-18T16:00:00Z",
-    "andy_approval_commit": "PENDING: Andy approval of this image required before deploy (consult/atls worktree, 2026-12-18)",
-    "notes": "Original schematic, not to scale: neck zones I to III (Cali 2026 definitions) and the platysma depth (Chandrananth 2024). Only definitions and numbers stated in /tmp/atls/sources2.md rows marked VERIFIED or FROM-APP are drawn. Labels 13px or larger; drawn 300 units wide so they read at about 13px on a 390 px phone.",
-    "sha256": "09395af6ab5f2b2968e7f45ebc5ac86a9d943333c354586ace6ab6bd6729cf69"
-  },
-  "atls-neurogenic-vs-spinal.svg": {
-    "source_url": "original",
-    "license_tag": "Original work, Kittech Six",
-    "author": "myMedKitt",
-    "retrieval_timestamp": "2026-12-18T16:00:00Z",
-    "andy_approval_commit": "PENDING: Andy approval of this image required before deploy (consult/atls worktree, 2026-12-18)",
-    "notes": "Original SVG: neurogenic shock against spinal shock, rows from the myMedKitt Neurogenic Shock consult. Only definitions and numbers stated in /tmp/atls/sources2.md rows marked VERIFIED or FROM-APP are drawn. Labels 13px or larger; drawn 300 units wide so they read at about 13px on a 390 px phone.",
-    "sha256": "580027164d2401a57ad129994a54bc5a8e70674fc511428b028238d5a4e56c75"
-  },
-  "atls-rail.svg": {
-    "source_url": "original",
-    "license_tag": "Original work, Kittech Six",
-    "author": "myMedKitt",
-    "retrieval_timestamp": "2026-12-18T16:00:00Z",
-    "andy_approval_commit": "PENDING: Andy approval of this image required before deploy (consult/atls worktree, 2026-12-18)",
-    "notes": "Original SVG: the xABCDE survey rail with the secondary survey and special groups. Only definitions and numbers stated in /tmp/atls/sources2.md rows marked VERIFIED or FROM-APP are drawn. Labels 13px or larger; drawn 300 units wide so they read at about 13px on a 390 px phone.",
-    "sha256": "f85b8a820c84711a659a3c60ce52a91118731f3207e95afb3f5ac73c949eff13"
-  },
-  "atls-thoracotomy-flow.svg": {
-    "source_url": "original",
-    "license_tag": "Original work, Kittech Six",
-    "author": "myMedKitt",
-    "retrieval_timestamp": "2026-12-18T16:00:00Z",
-    "andy_approval_commit": "PENDING: Andy approval of this image required before deploy (consult/atls worktree, 2026-12-18)",
-    "notes": "Original SVG: resuscitative thoracotomy by mechanism, EAST 2015 recommendations and survival, WTA 2012 CPR limits, and the WTA post-thoracotomy rules. Only definitions and numbers stated in /tmp/atls/sources2.md rows marked VERIFIED or FROM-APP are drawn. Labels 13px or larger; drawn 300 units wide so they read at about 13px on a 390 px phone.",
-    "sha256": "0ce55dbfd4cd5ee61b999692e77322743dbb939436f1bf99612725faa58d504b"
-  },
   "chest-drainage-system-labelled.png": {
     "source_url": "https://commons.wikimedia.org/wiki/File:Labelled_chest_tube_drainage_system.png",
     "license_tag": "CC-BY-SA-4.0",
@@ -118,5 +46,77 @@
     "andy_approval_commit": "PENDING: Andy approval of this image required before deploy (consult/atls worktree, 2026-12-18)",
     "notes": "Viewed 2026-12-18: six cord cross-sections with body maps and a legend (proprioception, motor, pain and temperature). Licence read from the Commons API 2026-12-18; direct URL returned HTTP 200 image/jpeg. 800 x 1176, under 500 KB, not recompressed.",
     "sha256": "282fa37c29c3740c8f2ec42cb8665b2405c9d252edc60ba1e936fbc7ac05fc54"
+  },
+  "tension-pneumothorax-cxr.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Spannungspneumothorax_links_76W_-_CR_ap_-_001.jpg",
+    "license_tag": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "license_evidence_url": "https://commons.wikimedia.org/wiki/File:Spannungspneumothorax_links_76W_-_CR_ap_-_001.jpg",
+    "author": "Hellerhoff",
+    "credit": "Hellerhoff, Wikimedia Commons, CC BY-SA 4.0 · Cropped to the left half (the before picture)",
+    "retrieval_timestamp": "2026-12-18T18:00:00Z",
+    "andy_approval_commit": "PENDING: Andy approval of this image required before deploy (consult/atls worktree, 2026-12-18)",
+    "notes": "Viewed 2026-12-18: AP chest film, left tension pneumothorax with the mediastinum shifted to the right. The Commons picture is a before and after pair; only the before half (left) is used, the half with the German drain label is cropped out. ShareAlike applies to this image and any edit of it. Licence read from the Commons API 2026-12-18.",
+    "sha256": "5bb3510e1db720a890198863e4a30a40701de27ad766c6a8858df7d512b4acc1"
+  },
+  "needle-decompression-and-chest-drain.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Thorax-Messerstichwunden.jpg",
+    "license_tag": "CC-BY-SA-3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "license_evidence_url": "https://commons.wikimedia.org/wiki/File:Thorax-Messerstichwunden.jpg",
+    "author": "Emergency doc",
+    "credit": "Emergency doc, Wikimedia Commons, CC BY-SA 3.0 · Unmodified",
+    "retrieval_timestamp": "2026-12-18T18:00:00Z",
+    "andy_approval_commit": "PENDING: Andy approval of this image required before deploy (consult/atls worktree, 2026-12-18)",
+    "notes": "Viewed 2026-12-18: left chest stab wounds; a needle decompression catheter (hub visible) on the anterior chest and a chest drain at the lateral chest, per the Commons description (tension pneumothorax relieved by needle puncture, then a chest drain). Real patient photo published by the author with the licence. ShareAlike applies to this image and any edit of it. Licence read from the Commons API 2026-12-18.",
+    "sha256": "6526cc3e8b9ba31895eb76a1ceb7517d9ffba2848ef06dc2524ffad989dfa52b"
+  },
+  "hemothorax-cxr.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Haematothorax_links_59M_-_CR_ap_-_001.jpg",
+    "license_tag": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "license_evidence_url": "https://commons.wikimedia.org/wiki/File:Haematothorax_links_59M_-_CR_ap_-_001.jpg",
+    "author": "Hellerhoff",
+    "credit": "Hellerhoff, Wikimedia Commons, CC BY-SA 4.0 · Unmodified",
+    "retrieval_timestamp": "2026-12-18T18:00:00Z",
+    "andy_approval_commit": "PENDING: Andy approval of this image required before deploy (consult/atls worktree, 2026-12-18)",
+    "notes": "Viewed 2026-12-18: AP supine chest film, left hemothorax (opaque left hemithorax) with the mediastinum shifted to the right, per the Commons description. ShareAlike applies to this image and any edit of it. Licence read from the Commons API 2026-12-18.",
+    "sha256": "584c036731bb7906a6a40aa1caec5d377fea927c838e5eddef2a1f6d07b23ce3"
+  },
+  "emergency-thoracotomy.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Emergency_Thoracotomy.png",
+    "license_tag": "CC-BY-2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "license_evidence_url": "https://commons.wikimedia.org/wiki/File:Emergency_Thoracotomy.png",
+    "author": "Cothren and Moore (BioMed Central Ltd.)",
+    "credit": "Cothren and Moore, BioMed Central, Wikimedia Commons, CC BY 2.0 · Converted from PNG to JPEG, not otherwise changed",
+    "retrieval_timestamp": "2026-12-18T18:00:00Z",
+    "andy_approval_commit": "PENDING: Andy approval of this image required before deploy (consult/atls worktree, 2026-12-18)",
+    "notes": "Viewed 2026-12-18: an open left anterolateral thoracotomy with Finochietto rib retractors, the heart and left lung in view. Resized to 1000 px wide and saved as JPEG to keep the file small. Licence read from the Commons API 2026-12-18.",
+    "sha256": "ae9a3975c94eb246d1ce1339f6e4a6542a6f6c1c4175481d860be24748276c37"
+  },
+  "open-fracture-lower-leg.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Open_fracture_01.JPG",
+    "license_tag": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "license_evidence_url": "https://commons.wikimedia.org/wiki/File:Open_fracture_01.JPG",
+    "author": "Saltanat",
+    "credit": "Saltanat, Wikimedia Commons, CC0 · Resized, not otherwise changed",
+    "retrieval_timestamp": "2026-12-18T18:00:00Z",
+    "andy_approval_commit": "PENDING: Andy approval of this image required before deploy (consult/atls worktree, 2026-12-18)",
+    "notes": "Viewed 2026-12-18: lower leg with a large open wound, exposed muscle and bone. The source gives no Gustilo grade, so the caption does not name one. Resized to 900 px wide. Licence read from the Commons API 2026-12-18.",
+    "sha256": "9d1ad466f3e359d26d3e7f860570f1ff74f32c4dee51ce2e72e1b64769b74940"
+  },
+  "tourniquet-application-training.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Tourniquet_application.jpg",
+    "license_tag": "US-Federal-Work",
+    "license_url": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#US_Government",
+    "license_evidence_url": "https://commons.wikimedia.org/wiki/File:Tourniquet_application.jpg",
+    "author": "U.S. Navy photo by Mass Communication Specialist 2nd Class Barry Hirayama",
+    "credit": "U.S. Navy photo by MC2 Barry Hirayama (2007), Wikimedia Commons, public domain (US Government work) · Resized",
+    "retrieval_timestamp": "2026-12-18T18:00:00Z",
+    "andy_approval_commit": "PENDING: Andy approval of this image required before deploy (consult/atls worktree, 2026-12-18)",
+    "notes": "Viewed 2026-12-18: a simulated casualty in a tactical combat casualty care training exercise; the windlass tourniquet is being tightened around the thigh above the bleeding knee wound. Resized to 700 px wide. Licence (public domain, US Navy) read from the Commons API 2026-12-18.",
+    "sha256": "d821bee4fdcbb3bfcc518d22a3bae61a3b9bdf61c9d1c090bffb05d37999eaf2"
   }
 }

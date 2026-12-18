@@ -54,12 +54,7 @@ const RAW_PAGES: Record<string, InfoPage> = {
     citations: [],
     sections: [
       {
-        heading: 'The order, drawn',
-        image: {
-          src: 'images/atls/atls-rail.svg',
-          alt: 'Vertical rail of six stations: x stop severe external bleeding; A airway with the cervical spine; B breathing; C circulation; D disability; E exposure and environment. Below the rail, a station for the secondary survey and one for special groups and triage.',
-          caption: 'The xABCDE survey order. Original work, Kittech Six.',
-        },
+        heading: 'The order',
         body: 'The 11th edition of ATLS added the "x" in front of the mnemonic: rapid control of severe external bleeding. [1] Each station opens its card: [x](#/node/atls-x), [A](#/node/atls-a), [B](#/node/atls-b), [C](#/node/atls-c), [D](#/node/atls-d), [E](#/node/atls-e), then the [secondary survey](#/node/atls-secondary) and [special groups](#/node/atls-special).',
       },
       {
@@ -68,7 +63,7 @@ const RAW_PAGES: Record<string, InfoPage> = {
       },
       {
         heading: 'Image Credits',
-        body: 'Survey rail: Original work, Kittech Six.',
+        body: 'Tourniquet (x card): U.S. Navy photo by Mass Communication Specialist 2nd Class Barry Hirayama, "Tourniquet application.jpg", Wikimedia Commons, public domain (US Government work), https://commons.wikimedia.org/wiki/File:Tourniquet_application.jpg. Resized.\nResuscitative thoracotomy (thoracotomy card): Cothren and Moore, BioMed Central, "Emergency Thoracotomy.png", Wikimedia Commons, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/), https://commons.wikimedia.org/wiki/File:Emergency_Thoracotomy.png. Converted from PNG to JPEG.\neFAST probe positions (FAST and eFAST card): Valerie M Armstrong, "EFAST View.png", Wikimedia Commons, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), https://commons.wikimedia.org/wiki/File:EFAST_View.png. Unmodified. ShareAlike covers the image and any edit of it.',
       },
     ],
   },
@@ -117,15 +112,15 @@ const RAW_PAGES: Record<string, InfoPage> = {
   'atls-gustilo': {
     id: 'atls-gustilo',
     title: 'ATLS: Gustilo-Anderson open fractures',
-    subtitle: 'The ladder and what the antibiotic-timing evidence shows',
+    subtitle: 'The grades and what the antibiotic-timing evidence shows',
     citations: [],
     sections: [
       {
-        heading: 'The ladder',
+        heading: 'The grades',
         image: {
-          src: 'images/atls/atls-gustilo-ladder.svg',
-          alt: 'Ladder of five rungs. Type I: wound under 1 cm, low energy. Type II: wound 1 to 10 cm, no extensive soft-tissue damage. Type IIIA: adequate soft-tissue coverage, or high energy whatever the wound size. Type IIIB: extensive soft-tissue loss with bone exposure. Type IIIC: arterial injury needing repair. Sepsis in type III fractures: IIIA 4%, IIIB 52%, IIIC 42%.',
-          caption: 'Gustilo-Anderson ladder. Original work, Kittech Six.',
+          src: 'images/atls/open-fracture-lower-leg.jpg',
+          alt: 'Photograph of a lower leg with a large open wound along the shin. Muscle and bone are exposed and blood-stained gauze lies beneath the leg.',
+          caption: 'An open fracture of the lower leg with a large soft-tissue wound and exposed bone (the source gives no Gustilo grade). Image: Saltanat, Wikimedia Commons, CC0, resized.',
         },
         body: 'Wound sizes are from a 2025 review (secondary source); the type III subdivision is from the 1984 paper. [45][46] Grading before debridement can underestimate. [46]',
       },
@@ -135,7 +130,7 @@ const RAW_PAGES: Record<string, InfoPage> = {
       },
       {
         heading: 'Image Credits',
-        body: 'Gustilo ladder: Original work, Kittech Six.',
+        body: 'Open fracture of the lower leg: Saltanat, "Open fracture 01.JPG", Wikimedia Commons, CC0 (https://creativecommons.org/publicdomain/zero/1.0/), https://commons.wikimedia.org/wiki/File:Open_fracture_01.JPG. Resized.',
       },
     ],
   },
@@ -143,16 +138,11 @@ const RAW_PAGES: Record<string, InfoPage> = {
   'atls-spinal-shock': {
     id: 'atls-spinal-shock',
     title: 'ATLS: Neurogenic shock vs spinal shock, cord syndromes, ASIA',
-    subtitle: 'The comparison, the drawing, the syndromes and the grades',
+    subtitle: 'The comparison, the syndromes and the grades',
     citations: [],
     sections: [
       {
         heading: 'Neurogenic shock vs spinal shock',
-        image: {
-          src: 'images/atls/atls-neurogenic-vs-spinal.svg',
-          alt: 'Two columns. Neurogenic shock: circulatory, injury at or above T6, slow heart rate, low blood pressure, warm dry skin, rule out hemorrhage first. Spinal shock: neurologic, transient loss of all cord function below the injury, flaccid paralysis, no reflexes, not a circulatory state, four phases over up to 12 months.',
-          caption: 'Neurogenic shock and spinal shock side by side. Original work, Kittech Six.',
-        },
         body: 'Rows are from the Neurogenic Shock consult. Neurogenic shock is a diagnosis of exclusion. [72] Open the [comparison card](#/node/atls-ns-vs-ss).',
       },
       {
@@ -175,7 +165,7 @@ const RAW_PAGES: Record<string, InfoPage> = {
       },
       {
         heading: 'Image Credits',
-        body: 'Neurogenic and spinal shock comparison: Original work, Kittech Six.\nSpinal cord lesions and syndromes: Rian Kabir, "Kabir Spinal Cord Lesions and Syndromes", Wikimedia Commons (source: StatPearls NBK559117), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), https://commons.wikimedia.org/wiki/File:Kabir_Spinal_Cord_Lesions_and_Syndromes.jpg. Unmodified.',
+        body: 'Spinal cord lesions and syndromes: Rian Kabir, "Kabir Spinal Cord Lesions and Syndromes", Wikimedia Commons (source: StatPearls NBK559117), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), https://commons.wikimedia.org/wiki/File:Kabir_Spinal_Cord_Lesions_and_Syndromes.jpg. Unmodified.',
       },
     ],
   },
@@ -188,11 +178,6 @@ const RAW_PAGES: Record<string, InfoPage> = {
     sections: [
       {
         heading: 'Neck zones',
-        image: {
-          src: 'images/atls/atls-neck-zones.svg',
-          alt: 'Side view of the neck with three bands. Zone I from the clavicle and sternal notch up to the cricoid cartilage. Zone II from the cricoid up to the angle of the mandible. Zone III from the angle of the mandible up to the skull base. The platysma is marked as the depth that defines a penetrating neck injury.',
-          caption: 'Neck zones I to III. Original work, Kittech Six.',
-        },
         body: 'Zone I: clavicles and sternal notch to the cricoid. Zone II: cricoid to the angle of the mandible. Zone III: angle of the mandible to the skull base. [56] The current approach evaluates the neck as a unit, by signs and CT angiography. [58] Open the [neck card](#/node/atls-neck).',
       },
       {
@@ -203,26 +188,17 @@ const RAW_PAGES: Record<string, InfoPage> = {
         heading: 'Limb: hard signs and the arterial pressure index',
         body: 'Hard signs: pulsatile bleeding, an expanding or pulsatile hematoma, absent distal pulses, bruit or thrill. They indicate immediate surgical intervention. [60]\n\nArterial pressure index: Doppler pressure distal to the injury divided by the pressure in the uninjured arm. Under 0.90: sensitivity 87%, specificity 97% against arteriography. [61] Over 0.90: no major injury found in the second study. [62] Open the [limb card](#/node/atls-limb).',
       },
-      {
-        heading: 'Image Credits',
-        body: 'Neck zones: Original work, Kittech Six.',
-      },
     ],
   },
 
   'atls-chest': {
     id: 'atls-chest',
     title: 'ATLS: Needle sites, triangle of safety and chest tubes',
-    subtitle: 'The two needle sites, the safe triangle, tube sizes, drainage system',
+    subtitle: 'The two needle sites, the safe triangle, tube sizes, pictures',
     citations: [],
     sections: [
       {
         heading: 'Needle sites and the triangle of safety',
-        image: {
-          src: 'images/atls/atls-chest-sites.svg',
-          alt: 'Drawing of the right chest from the front and side. The triangle of safety is outlined: lateral border of pectoralis major in front, anterior border of latissimus dorsi behind, the line of the 5th intercostal space below and the base of the axilla above. Two needle sites are marked: the 2nd intercostal space on the midclavicular line, and the 4th or 5th intercostal space on the midaxillary line.',
-          caption: 'Triangle of safety and the two needle sites. Original work, Kittech Six.',
-        },
         body: 'Triangle of safety: lateral border of pectoralis major in front, anterior border of latissimus dorsi behind, base of the axilla above, and the 5th intercostal space or the nipple-level line below. [24] The sources disagree on the needle site: ATLS 4th or 5th space, anterior midaxillary line (5 or 8 cm needle); ETC 2nd space, midclavicular line (14 or 16 gauge extra-long); the 2025 meta-analysis found a 7 cm needle suitable at either site on the right, and the 2nd space safer on the left. [22] See [Tension pneumothorax](#/node/atls-tension).',
       },
       {
@@ -249,7 +225,7 @@ const RAW_PAGES: Record<string, InfoPage> = {
       },
       {
         heading: 'Image Credits',
-        body: 'Needle sites and triangle of safety: Original work, Kittech Six.\nChest tube in place: C. H. Chen, S. Y. Lee et al., "ChestTube.jpg", Wikimedia Commons (source: StatPearls NBK459199), CC BY 2.5 (https://creativecommons.org/licenses/by/2.5/), https://commons.wikimedia.org/wiki/File:ChestTube.jpg. Unmodified.\nChest drainage system: British Columbia Institute of Technology (BCIT), "Labelled chest tube drainage system", Wikimedia Commons (source: opentextbc.ca/clinicalskills), CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), https://commons.wikimedia.org/wiki/File:Labelled_chest_tube_drainage_system.png. Unmodified. ShareAlike covers the image and any edit of it.\nEFAST probe positions (in the eFAST card): Valerie M Armstrong, "EFAST View", Wikimedia Commons, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), https://commons.wikimedia.org/wiki/File:EFAST_View.png. Unmodified.',
+        body: 'Left tension pneumothorax (tension card): Hellerhoff, "Spannungspneumothorax links 76W - CR ap - 001.jpg", Wikimedia Commons, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), https://commons.wikimedia.org/wiki/File:Spannungspneumothorax_links_76W_-_CR_ap_-_001.jpg. Cropped to the left half. ShareAlike covers the image and any edit of it.\nNeedle decompression catheter and chest drain (tension card): Emergency doc, "Thorax-Messerstichwunden.jpg", Wikimedia Commons, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/), https://commons.wikimedia.org/wiki/File:Thorax-Messerstichwunden.jpg. Unmodified. ShareAlike covers the image and any edit of it.\nLeft hemothorax (massive hemothorax card): Hellerhoff, "Haematothorax links 59M - CR ap - 001.jpg", Wikimedia Commons, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), https://commons.wikimedia.org/wiki/File:Haematothorax_links_59M_-_CR_ap_-_001.jpg. Unmodified. ShareAlike covers the image and any edit of it.\nChest tube in place: C. H. Chen, S. Y. Lee et al., "ChestTube.jpg", Wikimedia Commons (source: StatPearls NBK459199), CC BY 2.5 (https://creativecommons.org/licenses/by/2.5/), https://commons.wikimedia.org/wiki/File:ChestTube.jpg. Unmodified.\nChest drainage system: British Columbia Institute of Technology (BCIT), "Labelled chest tube drainage system", Wikimedia Commons (source: opentextbc.ca/clinicalskills), CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), https://commons.wikimedia.org/wiki/File:Labelled_chest_tube_drainage_system.png. Unmodified. ShareAlike covers the image and any edit of it.\nEFAST probe positions (in the eFAST card): Valerie M Armstrong, "EFAST View", Wikimedia Commons, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), https://commons.wikimedia.org/wiki/File:EFAST_View.png. Unmodified.',
       },
     ],
   },

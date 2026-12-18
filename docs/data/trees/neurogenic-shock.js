@@ -78,13 +78,13 @@ export const NEUROGENIC_SHOCK_NODES = [
         type: 'info',
         module: 3,
         title: 'Vasopressor Selection',
-        body: '**FIRST LINE: NOREPINEPHRINE** ✅\n\n**Why preferred:**\n• Combined **α₁** (vasoconstriction) + **β₁** (chronotropic)\n• Addresses BOTH hypotension AND bradycardia\n• Best evidence for improved spinal cord perfusion\n\n**Dosing:**\n| Parameter | Value |\n|-----------|-------|\n| Start | 0.05-0.1 mcg/kg/min |\n| Titrate | Every 5-15 min |\n| Range | 0.05-2 mcg/kg/min |\n| Target | MAP ≥85 mmHg |\n\n**SECOND LINE OPTIONS:**\n\n[Epinephrine](#/drug/epinephrine/symptomatic bradycardia) — if prominent bradycardia\n• Better chronotropic effect\n• Push-dose: 10-20 mcg IV for profound hypotension\n\n[Dopamine](#/drug/dopamine/cardiogenic shock) — if NE unavailable\n• 5-20 mcg/kg/min\n• Less effective, higher complication rate\n\n[Vasopressin](#/drug/vasopressin/refractory shock) — adjunct for refractory cases\n• 0.03-0.04 units/min\n• Pure vasoconstrictor (no chronotropic effect) [1][4][5]',
-        citation: [1, 4, 5],
+        body: '**FIRST LINE: NOREPINEPHRINE** ✅\n\n**Why preferred:**\n• Combined **α₁** (vasoconstriction) + **β₁** (chronotropic)\n• Addresses BOTH hypotension AND bradycardia\n• Best evidence for improved spinal cord perfusion\n\n**Dosing:**\n| Parameter | Value |\n|-----------|-------|\n| Start | 0.05-0.1 mcg/kg/min |\n| Titrate | Every 5-15 min |\n| Range | 0.05-2 mcg/kg/min |\n| Target | MAP at least 75-80 mmHg, not above 90-95 [6] |\n\n**SECOND LINE OPTIONS:**\n\n[Epinephrine](#/drug/epinephrine/symptomatic bradycardia) — if prominent bradycardia\n• Better chronotropic effect\n• Push-dose: 10-20 mcg IV for profound hypotension\n\n[Dopamine](#/drug/dopamine/cardiogenic shock) — if NE unavailable\n• 5-20 mcg/kg/min\n• Less effective, higher complication rate\n\n[Vasopressin](#/drug/vasopressin/refractory shock) — adjunct for refractory cases\n• 0.03-0.04 units/min\n• Pure vasoconstrictor (no chronotropic effect) [1][4][5]',
+        citation: [1, 4, 5, 6],
         calculatorLinks: [
             { id: 'neuro-shock-pressor-calc', label: 'Pressor Dosing' },
         ],
         next: 'neuro-shock-avoid-phenyl',
-        summary: 'Norepinephrine first-line (alpha + beta for BP and HR) — start 0.05-0.1 mcg/kg/min, target MAP ≥85',
+        summary: 'Norepinephrine first-line (alpha + beta for BP and HR) — start 0.05-0.1 mcg/kg/min, MAP at least 75-80 (2024)',
     },
     {
         id: 'neuro-shock-avoid-phenyl',
@@ -106,12 +106,12 @@ export const NEUROGENIC_SHOCK_NODES = [
         module: 4,
         title: 'Bradycardia Management',
         body: '**Target HR:** >60 bpm with adequate perfusion\n\n**FIRST LINE: Anticholinergics**\n\n**Atropine:**\n• **Dose:** 1 mg IV bolus, repeat q3-5 min for symptomatic bradycardia\n• **Max:** 3 mg total\n• Often inadequate in neurogenic shock\n\n**Glycopyrrolate:**\n• Alternative to atropine\n• 0.1-0.2 mg IV\n• Less CNS penetration\n\n**SECOND LINE (Refractory):**\n\n**Methylxanthines:**\n• Aminophylline IV for acute management\n• Theophylline PO for ongoing\n• For atropine-refractory bradycardia\n\n**Isoproterenol:**\n• Pure β-agonist\n• Targeted chronotropic effect\n• 2-10 mcg/min IV infusion\n\n**Pacing:**\n• Transcutaneous for immediate stabilization\n• Transvenous for sustained symptomatic bradycardia [1][5]',
-        citation: [1, 5],
+        citation: [1, 5, 10],
         calculatorLinks: [
             { id: 'neuro-shock-brady-protocol', label: 'Brady Protocol' },
         ],
         next: 'neuro-shock-map-targets',
-        summary: 'Atropine 0.4-0.6mg IV first-line for bradycardia — aminophylline or isoproterenol if refractory, pacing for sustained',
+        summary: 'Atropine 1 mg IV q3-5 min (max 3 mg) first-line for bradycardia — aminophylline or isoproterenol if refractory, pacing for sustained',
     },
     // =====================================================================
     // MODULE 5: MAP TARGETS & MONITORING
@@ -196,10 +196,10 @@ export const NEUROGENIC_SHOCK_NODES = [
         type: 'info',
         module: 7,
         title: 'ICU Admission Checklist',
-        body: '**Orders for Neurogenic Shock ICU Admission:**\n\n**Monitoring:**\n□ Continuous arterial line (MAP monitoring)\n□ Continuous telemetry\n□ Temperature probe Foley\n□ Q1h neuro checks\n□ Strict I/Os\n\n**Hemodynamics:**\n□ MAP goal 85-90 mmHg\n□ Norepinephrine infusion (first-line)\n□ Atropine 0.4-0.6 mg IV PRN for HR <60\n□ Push-dose epi at bedside\n\n**General:**\n□ Foley catheter (neurogenic bladder)\n□ NG tube (paralytic ileus common)\n□ DVT prophylaxis within 72h\n□ Bowel regimen\n□ Log-roll precautions\n□ Pressure injury prevention (turn Q2h)\n\n**Avoid:**\n❌ Phenylephrine monotherapy\n❌ Steroids\n❌ Excessive fluid resuscitation\n\n**Consults:**\n□ Neurosurgery/Spine — STAT\n□ PM&R',
-        citation: [1],
+        body: '**Orders for Neurogenic Shock ICU Admission:**\n\n**Monitoring:**\n□ Continuous arterial line (MAP monitoring)\n□ Continuous telemetry\n□ Temperature probe Foley\n□ Q1h neuro checks\n□ Strict I/Os\n\n**Hemodynamics:**\n□ MAP goal at least 75-80 mmHg, no higher than 90-95 mmHg (2024 guideline) [6]\n□ Norepinephrine infusion (first-line)\n□ Atropine 1 mg IV q3-5 min PRN for symptomatic bradycardia, max 3 mg [10]\n□ Push-dose epi at bedside\n\n**General:**\n□ Foley catheter (neurogenic bladder)\n□ NG tube (paralytic ileus common)\n□ DVT prophylaxis within 72h\n□ Bowel regimen\n□ Log-roll precautions\n□ Pressure injury prevention (turn Q2h)\n\n**Avoid:**\n❌ Phenylephrine monotherapy\n❌ Steroids\n❌ Excessive fluid resuscitation\n\n**Consults:**\n□ Neurosurgery/Spine — STAT\n□ PM&R',
+        citation: [1, 6, 10],
         next: undefined,
-        summary: 'ICU orders: arterial line MAP 85-90, NE infusion, atropine PRN, DVT prophylaxis, Foley, NG tube, avoid phenylephrine/steroids',
+        summary: 'ICU orders: arterial line MAP 75-80 to 90-95, NE infusion, atropine PRN, DVT prophylaxis, Foley, NG tube, avoid phenylephrine/steroids',
     },
     {
         id: 'neuro-shock-cspine-link',
@@ -220,8 +220,8 @@ export const NEUROGENIC_SHOCK_NODES = [
         type: 'info',
         module: 7,
         title: 'Critical Pitfalls',
-        body: '**Pitfall #1: MISSING HEMORRHAGE**\n• Neurogenic shock is diagnosis of EXCLUSION\n• Always complete FAST, pelvic XR, long bone assessment\n• Bradycardia masks usual tachycardic response to bleeding\n\n**Pitfall #2: FLUID OVERLOADING**\n• Patients are vasodilated, NOT hypovolemic\n• Max 1-2L crystalloid before vasopressors\n• Aggressive fluids → pulmonary edema, spinal cord edema\n\n**Pitfall #3: PHENYLEPHRINE MONOTHERAPY**\n• Pure α causes reflex bradycardia\n• WORSENS existing bradycardia\n• Always use norepinephrine first-line\n\n**Pitfall #4: INADEQUATE MAP TARGETS**\n• Small differences (2-3 mmHg) affect outcomes\n• Target 85-90 mmHg for 3-7 days\n• Use arterial line for accurate monitoring\n\n**Pitfall #5: ATTRIBUTING ALL HYPOTENSION TO NEUROGENIC**\n• Not all hypotension in spinal injury is neurogenic\n• Consider: hemorrhage, tension PTX, tamponade, medications\n• Usually requires lesion at T6 or above [1][3]',
-        citation: [1, 3],
+        body: '**Pitfall #1: MISSING HEMORRHAGE**\n• Neurogenic shock is diagnosis of EXCLUSION\n• Always complete FAST, pelvic XR, long bone assessment\n• Bradycardia masks usual tachycardic response to bleeding\n\n**Pitfall #2: FLUID OVERLOADING**\n• Patients are vasodilated, NOT hypovolemic\n• Max 1-2L crystalloid before vasopressors\n• Aggressive fluids → pulmonary edema, spinal cord edema\n\n**Pitfall #3: PHENYLEPHRINE MONOTHERAPY**\n• Pure α causes reflex bradycardia\n• WORSENS existing bradycardia\n• Always use norepinephrine first-line\n\n**Pitfall #4: INADEQUATE MAP TARGETS**\n• Small differences (2-3 mmHg) affect outcomes\n• Target at least 75-80 mmHg, no higher than 90-95 mmHg, for 3-7 days [6]\n• Use arterial line for accurate monitoring\n\n**Pitfall #5: ATTRIBUTING ALL HYPOTENSION TO NEUROGENIC**\n• Not all hypotension in spinal injury is neurogenic\n• Consider: hemorrhage, tension PTX, tamponade, medications\n• Usually requires lesion at T6 or above [1][3]',
+        citation: [1, 3, 6],
         next: 'neuro-shock-start',
         summary: 'Five pitfalls: missing hemorrhage, fluid overload, phenylephrine monotherapy, inadequate MAP targets, assuming all hypotension is neurogenic',
         safetyLevel: 'critical',
@@ -246,4 +246,5 @@ export const NEUROGENIC_SHOCK_CITATIONS = [
     { num: 7, text: 'Hurlbert RJ, et al. Pharmacological Therapy for Acute SCI. Neurosurgery. 2013;72 Suppl 2:93-105.' },
     { num: 8, text: 'Ditunno JF, et al. Spinal Shock Revisited. Spinal Cord. 2004;42(7):383-95.' },
     { num: 9, text: 'Ali M, et al. Bulbocavernosus Reflex Has No Prognostic Features During the Acute Evaluation of Spinal Cord Injuries. J Neurotrauma. 2023;40(17-18):1970-1975. doi:10.1089/neu.2022.0412.' },
+    { num: 10, text: 'Panchal AR, Bartos JA, Cabanas JG, et al. Part 3: Adult Basic and Advanced Life Support: 2020 American Heart Association Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care. Circulation. 2020;142(16_suppl_2):S366-S468. doi:10.1161/CIR.0000000000000916. PMID 33081529 (Adult Bradycardia With a Pulse Algorithm: atropine first dose 1 mg, repeat every 3-5 min, maximum 3 mg)' },
 ];
