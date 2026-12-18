@@ -130,7 +130,7 @@ export const HYPOTHERMIA_NODES: DecisionNode[] = [
       },
       {
         label: 'Hard contraindication present',
-        description: 'Frozen chest, K+ >12, or asphyxia-first scenario',
+        description: 'Frozen chest, lethal injury, K+ >12, or avalanche >60 min with snow-packed airway and asystole',
         next: 'hypo-futile',
       },
     ],
