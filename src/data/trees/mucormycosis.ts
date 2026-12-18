@@ -359,7 +359,7 @@ Still do ENT, the driver and [transfer](#/node/mucor-transfer) if L-AmB is not a
 
 **CALL** skull-base or neurosurgical help through the surgical team, infectious diseases and ICU [1].
 
-**CAVERNOUS SINUS THROMBOSIS** can be the presenting picture [29]. See [cerebral venous thrombosis](#/tree/cvst) for the vein workup.
+**ORBITAL APEX SYNDROME** can be the presenting picture (single case report) [29]. See [cerebral venous thrombosis](#/tree/cvst) for the vein workup.
 
 Dose for this patient: [AmB Dose tool](#/calculator/mucor-amb-dose).`,
     next: 'mucor-team',
