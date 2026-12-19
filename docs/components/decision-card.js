@@ -1,3 +1,4 @@
+import { diagnosisButton } from './rheum-diagnosis.js';
 // myMedKitt — Decision Card Component
 // Renders a single decision node as a card in the card stack.
 // Active cards show full content + 3D buttons. Answered cards show compact summary.
@@ -45,6 +46,9 @@ export function createDecisionCard(node, opts) {
                 renderActiveInput(card, node, opts);
                 break;
         }
+        const diagnosis = diagnosisButton(opts.treeId ?? '', node.id);
+        if (diagnosis)
+            card.querySelector(':scope > .card-answer')?.after(diagnosis);
         // Trigger custom summary modals after the card is built.
         if (node.summaryHook === 'mse-dictation' && opts.answers) {
             const answers = opts.answers;

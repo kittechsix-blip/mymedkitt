@@ -12986,3 +12986,25 @@ body:has(> .contextual-toolbar) footer.legal-footer {
 .ddx-sep { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media print { details.ddx-row > .ddx-row__body { display: block; } }
 .ddx-row .cite-link { vertical-align: baseline; top: -0.5em; line-height: 0; margin-block: -22px; }  /* 44px floor kept; the box no longer inflates the line (same as More Details) */
+
+/* First presentation in Rheumatology. Keep the emergency summary first. */
+.rheum-diagnosis {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  margin: 8px 0;
+  padding: 8px 13px;
+  border: 1px solid #aa8262;
+  border-radius: 6px;
+  background: #fff8ed;
+  color: #702e1c;
+  font: 600 16px/1.25 system-ui, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+.rheum-diagnosis::after { content: '›'; font-size: 22px; line-height: 1; }
+.rheum-diagnosis:active { background: #f4e2ca; }
+.specialty-view > .rheum-diagnosis { margin: 12px 16px 0; width: calc(100% - 32px); }
