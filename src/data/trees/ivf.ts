@@ -380,7 +380,7 @@ Image credits: [Timeline page](#/info/ivf-timeline).`,
       { label: 'Mild or moderate features', description: 'Bloated, nauseated, enlarged ovaries', next: 'ivf-ohss-mild', urgency: 'urgent' },
       { label: 'Sudden severe one-sided pain', description: 'Do not stop at OHSS: torsion', next: 'ivf-torsion', urgency: 'critical' },
     ],
-    citation: [1, 2, 44, 58],
+    citation: [1, 2, 4, 44, 58],
     summary: 'Count days since the trigger, stage by features, then open the OHSS consult. This consult gives no fluid plan.',
     safetyLevel: 'warning',
     calculatorLinks: [
