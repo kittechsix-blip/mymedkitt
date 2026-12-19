@@ -638,7 +638,7 @@ More risks that run higher after ART, and aspirin: [What runs higher after ART](
 | Preeclampsia | OR 2.7 |
 | Cesarean | OR 2.3 |
 | Vasa previa | 1 in 250 with IVF vs 1 in 2,500 without |
-| Stillbirth | 16.2 vs 2.3 per 1,000 (IVF/ICSI vs naturally occurring) |
+| Stillbirth | 16.2 per 1,000 after IVF/ICSI vs 3.7 per 1,000 in fertile women (source cohort, Wisborg 2010: OR 4.44, 2.38 to 8.28; the 2.3 per 1,000 figure is its non-IVF fertility treatment group) |
 
 **Pooled analyses give smaller ratios (ART vs spontaneous singletons; abstracts)**
 
