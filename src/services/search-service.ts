@@ -591,7 +591,9 @@ function questionToResult(r: QResult, previewFor_: Parameters<typeof previewFor>
     const text = d.kind === 'drug' && r.indication ? d.text?.split(' \u2022 ').find(t => t.startsWith(r.indication + ':')) : d.text;
     // a whole page opens at its top: only show a sentence that really mentions the question, else its own subtitle
     const wholePage = d.kind === 'info' && !d.anchor;
-    const p = previewFor(text, previewFor_, 170, wholePage) || (wholePage && d.subtitle && d.subtitle !== d.title ? d.subtitle : '');
+    // Keep the dose alternatives and exclusions together on reversal protocols.
+    const protocol = previewFor_.intents.includes('dose') && /\breversal\b/i.test(d.title) && d.kind === 'node';
+    const p = previewFor(text, previewFor_, protocol ? 630 : previewFor_.intents.includes('timing') ? 320 : 170, wholePage) || (wholePage && d.subtitle && d.subtitle !== d.title ? d.subtitle : '');
     if (p) out.preview = p;
   }
   return out;

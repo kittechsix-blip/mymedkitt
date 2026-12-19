@@ -6500,10 +6500,8 @@ img[data-full-size]:focus-visible { outline: 3px solid var(--color-primary, #8A3
   font-size: 12px;
   line-height: 1.35;
   color: var(--color-text-secondary);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  display: block;
+  overflow-wrap: anywhere;
   white-space: normal;
 }
 

@@ -128,3 +128,35 @@ test('septic shock escalation searches open the next vasopressor step', () => {
   }
   assert.equal(index.search('when start steroids septic shock', 1).results[0]?.doc.id, 'sepsis/sepsis-steroids');
 });
+
+test('bedside timing and quantity questions retrieve the passage and its qualifiers', () => {
+  const cases: [string[], string, string[]][] = [
+    [['when to cath after lytics stemi', 'when to cath after lytic STEMI'], 'stemi-reperfusion-pathway#trick-step-4-after-fibrinolysis',
+      ['Angiography within 3-24 hours', 'NOT within first 2-3 hours after fibrinolytic']],
+    [['how many prbc before platelets drop', 'how many rbc before platelet drop'], 'coag-plt-jump#trick-sequestration-dilutional',
+      ['dilutional thrombocytopenia after 10-15 RBC units']],
+    [['mag dose bad asthma how fast', 'how fast magnesium dose severe asthma'], 'asthma-exacerbation-stop#trick-do-not-omit-magnesium-sulfate-in-severe-asthma',
+      ['magnesium sulfate 2 g over 20 minutes']],
+    [['cauda equina still peeing how soon OR', 'how soon cauda equina still voiding'], 'cauda-equina/ces-incomplete',
+      ['CES-Incomplete (CES-I)', 'Surgery timing: <24 hours strongly recommended']],
+    [['warfarin major bleed how much kcentra'], 'ich/ich-warfarin-rev',
+      ['Fixed dose 1000 IU IV (PROPER-3)', 'PROPER-3 excluded intracranial hemorrhage', 'IU/kg IV based on INR and weight', '10 mg IV slow push']],
+  ];
+  for (const [queries, id, quotes] of cases) for (const query of queries) {
+    const { parsed, results } = index.search(query, 40);
+    const doc = results[0].doc;
+    assert.equal(doc.id, id, query);
+    const excerpt = previewFor(doc.text, parsed, /reversal/i.test(doc.title) ? 630 : parsed.intents.includes('timing') ? 320 : 170);
+    if (id.endsWith('ces-incomplete')) assert.doesNotMatch(excerpt, /CES-Retention/);
+    for (const quote of quotes) assert.ok(excerpt.includes(quote) && doc.text?.includes(quote), query + ': ' + quote);
+  }
+  assert.equal(index.search('urinary cath after surgery', 1).results[0].doc.id, 'urinary-retention');
+});
+
+test('count questions do not inherit unrelated time intervals', () => {
+  for (const [q, id] of [
+    ['how many units insulin for dka', 'insulin-regular'],
+    ['how many doses epinephrine anaphylaxis', 'anaphylaxis/anaph-epi-infusion'],
+    ['how many shocks vf arrest', 'cardiac-arrest/ca-vf-link'],
+  ]) assert.equal(index.search(q, 1).results[0].doc.id, id);
+});
