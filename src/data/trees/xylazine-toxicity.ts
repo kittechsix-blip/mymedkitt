@@ -480,7 +480,7 @@ export const XYLAZINE_TOXICITY_NODES: DecisionNode[] = [
     type: 'result',
     module: 6,
     title: 'ICU Admission',
-    body: '**ICU criteria:**\n• Intubated for airway protection\n• Vasopressor requirement\n• Dexmedetomidine infusion for severe withdrawal\n• Stage 3 wounds with sepsis/bacteremia\n• End-organ dysfunction\n\n**Emerging concern — Medetomidine:**\n• 100-200x more potent than xylazine\n• Being detected in some drug supplies\n• 77.5% of medetomidine withdrawal cases require ICU [5]\n• Higher sedation, longer recovery, more severe withdrawal\n\n**ICU management:**\n• Ventilator management if intubated\n• Hemodynamic optimization\n• IV antibiotics for severe wounds\n• Plan for prolonged stay\n• Early tracheostomy discussion if appropriate',
+    body: '**ICU criteria:**\n• Intubated for airway protection\n• Vasopressor requirement\n• Dexmedetomidine infusion for severe withdrawal\n• Stage 3 wounds with sepsis/bacteremia\n• End-organ dysfunction\n\n**Emerging concern — Medetomidine:**\n• 100-200x more potent than xylazine\n• Being detected in some drug supplies\n• 91% (150/165) of suspected medetomidine withdrawal patients in the CDC Philadelphia series needed ICU care; 24% were intubated [8]\n• Higher sedation, longer recovery, more severe withdrawal\n\n**ICU management:**\n• Ventilator management if intubated\n• Hemodynamic optimization\n• IV antibiotics for severe wounds\n• Plan for prolonged stay\n• Early tracheostomy discussion if appropriate',
     recommendation: 'ICU admission for ongoing hemodynamic support, airway management, or severe xylazine/medetomidine withdrawal.',
     confidence: 'recommended',
     citation: [1, 5],
