@@ -1,4 +1,5 @@
-import { diagnosisButton } from './rheum-diagnosis.js';
+import { linkRheumTerms } from './rheum-terms.js';
+import { diagnosisButton, RHEUM_DIAGNOSIS } from './rheum-diagnosis.js';
 // myMedKitt — Decision Card Component
 // Renders a single decision node as a card in the card stack.
 // Active cards show full content + 3D buttons. Answered cards show compact summary.
@@ -95,6 +96,7 @@ export function createDecisionCard(node: DecisionNode, opts: CardOptions): HTMLE
   // Order sets as an order list (r02): after the ladders; same rule, never allowed to break a card.
   try { drawOrderSets(card); } catch { /* leave the card as built */ }
 
+  if (opts.state !== 'answered' && opts.treeId && Object.prototype.hasOwnProperty.call(RHEUM_DIAGNOSIS, opts.treeId)) linkRheumTerms(card,opts.treeId);
   return card;
 }
 

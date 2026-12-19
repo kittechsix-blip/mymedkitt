@@ -1,3 +1,4 @@
+import { linkRheumTerms } from './rheum-terms.js';
 // MedKitt — Clinical Info Modal Renderer
 // Slide-up modal overlays for detailed clinical reference content.
 // Data loaded via info-service (Supabase → IndexedDB → hardcoded fallback).
@@ -689,6 +690,7 @@ export function showInfoModal(pageId: string, anchorId?: string): boolean {
   disclaimer.textContent = 'Clinical decision support only. Verify against current guidelines and institutional protocols.';
   body.appendChild(disclaimer);
 
+  if (/^(rheumatoid-arthritis|giant-cell-arteritis-pmr|systemic-lupus-erythematosus|systemic-vasculitis|systemic-sclerosis|inflammatory-myopathies|acute-monoarthritis-hub|septic-arthritis|gout)-stop$/.test(pageId) || /^(rheum-dx|ra-|gca-|sle-|vasc-|ssc-|iim-|gout-|mono-|sa-)/.test(pageId)) linkRheumTerms(body,pageId);
   panel.appendChild(body);
   overlayEl.appendChild(panel);
   document.body.appendChild(overlayEl);

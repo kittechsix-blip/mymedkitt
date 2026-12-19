@@ -378,3 +378,55 @@ test('Inflammatory myopathies mobile · specialty, emergency shortcuts and searc
   assert.deepEqual(page.errs, []);
   await ctx.close();
 });
+
+test('Rheumatology definitions preserve the card and nested sheet', async () => {
+  const {ctx,page} = await open();
+  page.setDefaultTimeout(6200);
+  const route = vascUrl() + '/node/vasc-pattern';
+  await page.goto(route,{waitUntil:'domcontentloaded'});
+  const active = page.locator('.decision-card--active[data-node-id="vasc-pattern"]');
+  await active.waitFor();
+  const canonical = page.url();
+  for (const term of ['GPA','EGPA']) {
+    const key = page.getByRole('button',{name:'Define '+term,exact:true}).first();
+    await key.click();
+    const dialog = page.getByRole('dialog',{name:'Clinical definitions'});
+    await dialog.waitFor();
+    assert.match(await dialog.innerText(), term === 'GPA' ? /Granulomatosis with polyangiitis/ : /Eosinophilic granulomatosis/);
+    await page.keyboard.press('Escape');
+    await dialog.waitFor({state:'detached'});
+    assert.equal(page.url(),canonical);
+    await active.waitFor();
+    assert.equal(await key.evaluate(el=>document.activeElement===el),true);
+  }
+  assert.equal(await page.locator('button .rheum-term,a .rheum-term').count(),0);
+  const workup = page.locator('.contextual-toolbar__item').filter({hasText:'Workup'});
+  if (await workup.count()) await workup.first().click();
+  else {
+    await page.locator('.toolbar-tools-btn').click();
+    await page.locator('.toolbar-tools-item').filter({hasText:'Workup'}).first().click();
+  }
+  const sheet = page.locator('[data-info-page-id="vasc-steps"]');
+  await sheet.locator('.rheum-term').filter({hasText:/^GPA$/}).first().click();
+  await page.keyboard.press('Escape');
+  await sheet.waitFor();
+  await sheet.getByText(/^Abbreviations \(/).click();
+  await page.locator('dialog[open] button').click();
+  await sheet.waitFor();
+  assert.deepEqual(page.errs,[]);
+  await ctx.close();
+});
+
+test('Lupus biopsy class IV is distinct from IV pulses', async () => {
+  const {ctx,page} = await open();
+  page.setDefaultTimeout(7000);
+  await page.goto(base+'?bundle=1#/info/sle-kidney',{waitUntil:'domcontentloaded'});
+  const sheet=page.locator('[data-info-page-id="sle-kidney"]');
+  await sheet.waitFor();
+  const biopsy=sheet.locator('.info-page-section').filter({hasText:'Classes III–IV'});
+  assert.equal(await biopsy.count(),1);
+  assert.equal(await biopsy.locator('[aria-label="Define IV"]').count(),0);
+  await sheet.locator('.info-page-section-heading').filter({hasText:'After IV pulses'}).locator('[aria-label="Define IV"]').click();
+  assert.match(await page.locator('dialog[open]').innerText(),/Intravenous/);
+  await ctx.close();
+});
