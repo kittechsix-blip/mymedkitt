@@ -1,7 +1,7 @@
 import { obPanel } from './ob-patient.js';
 // myMedKitt — Specialty View (replaces category-view.ts)
 // Header in specialty color, 3D consult buttons, specialty-aware order.
-import { getAllCategories } from '../services/category-service.js';
+import { getSpecialtyCategories } from '../services/category-service.js';
 import { isSharedMode, getSharedTreeIds } from '../services/shared-mode.js';
 import { create3DButton, createPlateIcon } from './button-3d.js';
 import { drawListRoute } from './list-route.js';
@@ -11,6 +11,7 @@ import { railLetters } from './specialty-rail-letters.js';
 let railAbort = null;
 let dragging = false;
 const PINNED_TREE_ORDER = {
+    rheumatology: ['rheumatoid-arthritis', 'giant-cell-arteritis-pmr', 'systemic-lupus-erythematosus', 'acute-monoarthritis-hub', 'septic-arthritis'],
     psychiatry: [
         'psych-triage',
         'medical-clearance-psych',
@@ -30,11 +31,7 @@ export function renderSpecialtyView(container, categoryId) {
     }
     dragging = false;
     container.innerHTML = '';
-    // Alias: old 'rheumatology' category merged into 'nephro-rheum-endo' (2026-05-16)
-    if (categoryId === 'rheumatology') {
-        categoryId = 'nephro-rheum-endo';
-    }
-    const categories = getAllCategories();
+    const categories = getSpecialtyCategories();
     const category = categories.find(c => c.id === categoryId);
     if (!category) {
         renderNotFound(container, categoryId);

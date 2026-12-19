@@ -1,3 +1,6 @@
+import { GCA_PAGES } from './new-content/gca-info.js';
+import { SLE_PAGES } from './new-content/sle-info.js';
+import { RA_PAGES } from './new-content/ra-info.js';
 import { ATLS_INFO_PAGES } from './new-content/atls-info.js';
 import { IVF_INFO_PAGES } from './new-content/ivf-info.js';
 import { HCM_CITATIONS as hcmReferences } from './trees/hypertrophic-cardiomyopathy.js';
@@ -30913,6 +30916,9 @@ export const INFO_PAGES = {
     ...INFO_PAGES_ARDS,
     ...INFO_PAGES_BCT,
     ...INFO_PAGES_SBOV,
+    ...GCA_PAGES,
+    ...SLE_PAGES,
+    ...RA_PAGES,
     ...INFO_PAGES_SCADV,
     ...INFO_PAGES_BT_REACTION,
     ...INFO_PAGES_VIR,

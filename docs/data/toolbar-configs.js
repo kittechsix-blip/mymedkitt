@@ -23,6 +23,9 @@ export const TOOLBAR_OVERFLOW = new Set([
     'parotitis-mumps',
     'dvt',
     'hemorrhoids',
+    'giant-cell-arteritis-pmr',
+    'systemic-lupus-erythematosus',
+    'rheumatoid-arthritis',
     'decompression-sickness',
     'burns',
     'mri-for-dummies',
@@ -2668,6 +2671,38 @@ export const TOOLBAR_CONFIGS = {
     // ---------------------------------------------------------------
     // Cervical Spine — Non-Traumatic (Radiculopathy / Myelopathy)
     // ---------------------------------------------------------------
+    'giant-cell-arteritis-pmr': [
+        { id: 'vision', label: 'Vision', icon: '👁', action: 'jump', target: 'gca-eye', pinned: true },
+        { id: 'steroids', label: 'Steroids', icon: '💊', action: 'overlay', target: 'gca-doses', pinned: true },
+        { id: 'steps', label: 'Workup', icon: '📋', action: 'overlay', target: 'gca-steps' },
+        { id: 'confirm', label: 'US / Biopsy', icon: '🔬', action: 'overlay', target: 'gca-confirm' },
+        { id: 'pmr', label: 'PMR', icon: '🩺', action: 'jump', target: 'gca-pmr' },
+        { id: 'mimics', label: 'Mimics', icon: '🔎', action: 'overlay', target: 'gca-mimics' },
+        { id: 'relapse', label: 'Relapse', icon: '🔁', action: 'jump', target: 'gca-relapse' },
+        { id: 'risks', label: 'Complications', icon: '⚠️', action: 'overlay', target: 'gca-risks' },
+    ],
+    'systemic-lupus-erythematosus': [
+        { id: 'infection', label: 'Infection', icon: '🦠', action: 'jump', target: 'sle-fever', pinned: true },
+        { id: 'steps', label: 'Workup', icon: '📋', action: 'overlay', target: 'sle-steps', pinned: true },
+        { id: 'renal', label: 'Nephritis', icon: '🔬', action: 'jump', target: 'sle-renal' },
+        { id: 'chest', label: 'Chest', icon: '🫀', action: 'jump', target: 'sle-chest' },
+        { id: 'meds', label: 'Drugs', icon: '💊', action: 'overlay', target: 'sle-drugs' },
+        { id: 'neuro', label: 'Neuro', icon: '🧠', action: 'jump', target: 'sle-neuro' },
+        { id: 'blood', label: 'Cytopenias', icon: '🩸', action: 'jump', target: 'sle-blood' },
+        { id: 'aps', label: 'APS / Pregnancy', icon: '🤰', action: 'overlay', target: 'sle-aps' },
+        { id: 'dispo', label: 'Disposition', icon: '🏠', action: 'jump', target: 'sle-dispo' },
+    ],
+    'rheumatoid-arthritis': [
+        { id: 'steps', label: 'Red flags', icon: '🚩', action: 'overlay', target: 'ra-steps', pinned: true },
+        { id: 'hot', label: 'Hot joint', icon: '🦠', action: 'jump', target: 'ra-hot', pinned: true },
+        { id: 'flare', label: 'Flare', icon: '💊', action: 'jump', target: 'ra-flare' },
+        { id: 'tox', label: 'Toxicity', icon: '⚠️', action: 'jump', target: 'ra-tox' },
+        { id: 'dmard', label: 'DMARDs', icon: '📖', action: 'overlay', target: 'ra-dmards' },
+        { id: 'advanced', label: 'Biologics / JAK', icon: '💉', action: 'overlay', target: 'ra-advanced' },
+        { id: 'workup', label: 'Workup', icon: '🔬', action: 'overlay', target: 'ra-workup' },
+        { id: 'patterns', label: 'Variants', icon: '🧩', action: 'overlay', target: 'ra-patterns' },
+        { id: 'dispo', label: 'Disposition', icon: '🏠', action: 'jump', target: 'ra-dispo' },
+    ],
     'radiculopathies': [
         { id: 'nerve-root', label: 'Nerve Root', icon: '🌿', action: 'infographic', target: 'nerve-root', pinned: true },
         { id: 'reflex', label: 'Reflex exam', icon: '🔨', action: 'overlay', target: 'rad-reflex' },

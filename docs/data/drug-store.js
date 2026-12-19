@@ -1,3 +1,6 @@
+import { GCA_DRUGS } from './new-content/gca-drugs.js';
+import { SLE_DRUGS } from './new-content/sle-drugs.js';
+import { RA_DRUGS } from './new-content/ra-drugs.js';
 import { HG_DRUGS } from './new-content/hyperglycemia-drugs.js';
 import { HTN_DRUGS } from './new-content/hypertension-drugs.js';
 // MedKitt — Drug Reference Store
@@ -15350,6 +15353,9 @@ export const ALL_DRUGS = [
     DICLOFENAC,
     GADOBUTROL,
     GADOTERATE,
+    ...GCA_DRUGS,
+    ...SLE_DRUGS,
+    ...RA_DRUGS,
     ...DRUGS_HTN_PHEO,
     ...DRUGS_ARDS_BCT,
     ...DRUGS_SBO_SCAD,

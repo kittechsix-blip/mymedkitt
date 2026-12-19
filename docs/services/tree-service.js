@@ -1692,6 +1692,18 @@ async function loadHardcodedFallback(treeId) {
             const m = await import('../data/trees/cauda-equina.js');
             return { nodes: m.CAUDA_EQUINA_NODES, entryNodeId: 'ces-start', categoryId: 'trauma-surg', moduleLabels: m.CAUDA_EQUINA_MODULE_LABELS, citations: m.CAUDA_EQUINA_CITATIONS, criticalActions: m.CAUDA_EQUINA_CRITICAL_ACTIONS };
         },
+        'giant-cell-arteritis-pmr': async () => {
+            const m = await import('../data/trees/giant-cell-arteritis-pmr.js');
+            return { nodes: m.GIANT_CELL_ARTERITIS_PMR_NODES, entryNodeId: 'gca-start', categoryId: 'rheumatology', moduleLabels: m.GIANT_CELL_ARTERITIS_PMR_MODULE_LABELS, citations: m.GIANT_CELL_ARTERITIS_PMR_CITATIONS };
+        },
+        'systemic-lupus-erythematosus': async () => {
+            const m = await import('../data/trees/systemic-lupus-erythematosus.js');
+            return { nodes: m.SYSTEMIC_LUPUS_ERYTHEMATOSUS_NODES, entryNodeId: 'sle-start', categoryId: 'rheumatology', moduleLabels: m.SYSTEMIC_LUPUS_ERYTHEMATOSUS_MODULE_LABELS, citations: m.SYSTEMIC_LUPUS_ERYTHEMATOSUS_CITATIONS };
+        },
+        'rheumatoid-arthritis': async () => {
+            const m = await import('../data/trees/rheumatoid-arthritis.js');
+            return { nodes: m.RHEUMATOID_ARTHRITIS_NODES, entryNodeId: 'ra-start', categoryId: 'rheumatology', moduleLabels: m.RHEUMATOID_ARTHRITIS_MODULE_LABELS, citations: m.RHEUMATOID_ARTHRITIS_CITATIONS };
+        },
         'radiculopathies': async () => {
             const m = await import('../data/trees/radiculopathies.js');
             return { nodes: m.RADICULOPATHIES_NODES, entryNodeId: 'rad-start', categoryId: 'neurology', moduleLabels: m.RADICULOPATHIES_MODULE_LABELS, citations: m.RADICULOPATHIES_CITATIONS };
