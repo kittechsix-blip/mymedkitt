@@ -419,7 +419,7 @@ export const COPD_EXACERBATION_NODES: DecisionNode[] = [
         route: 'IV infusion',
         frequency: 'Continuous',
         duration: 'While on BiPAP',
-        notes: 'For BiPAP intolerance. No respiratory depression. Very titratable. BiPAPidex = powerful combination.',
+        notes: 'For BiPAP intolerance. Minimal respiratory depression at sedative doses, but keep monitoring ventilation. Causes bradycardia and hypotension (some fatal per label): continuous HR/BP monitoring, reduce or stop the infusion if they occur. Label limits infusion to 24 hours.',
       },
       monitoring: 'Continuous SpO2, RR, TV/MV on device. ABG/VBG at 2 hours. If pH not improving, escalate care.',
     },
