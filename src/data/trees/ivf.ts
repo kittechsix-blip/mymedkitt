@@ -193,7 +193,7 @@ With a positive pregnancy test or a transfer, a ruptured ectopic or heterotopic 
       { label: 'Positive pregnancy test, or an embryo was transferred', description: 'Ruptured ectopic or heterotopic pregnancy', next: 'ivf-ectopic', urgency: 'critical' },
       { label: 'Not pregnant: bleeding after retrieval', description: 'Intra-abdominal hemorrhage', next: 'ivf-bleed', urgency: 'critical' },
     ],
-    citation: [7, 8, 9, 11, 12, 13, 20, 21],
+    citation: [6, 7, 8, 9, 11, 12, 13, 20, 21],
     summary: 'Shock or a rigid belly after retrieval is bleeding until proven otherwise; with a positive test, add ruptured ectopic.',
     safetyLevel: 'critical',
   },
