@@ -140,7 +140,7 @@ export const XYLAZINE_TOXICITY_NODES: DecisionNode[] = [
         duration: '6 weeks if osteomyelitis',
         notes: 'Covers MRSA, GAS, gram-negatives, anaerobes',
       },
-      monitoring: 'Vancomycin troughs, renal function, serial wound exams',
+      monitoring: 'Vancomycin AUC-guided monitoring (target AUC 400-600 mg·h/L; trough-only monitoring no longer recommended), renal function, serial wound exams',
     },
     next: 'xyl-dispo-wound',
 
