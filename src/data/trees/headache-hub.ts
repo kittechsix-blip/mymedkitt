@@ -325,7 +325,7 @@ export const HEADACHE_HUB_NODES: DecisionNode[] = [
     type: 'question',
     module: 2,
     title: 'Carbon Monoxide \u2014 Confirm with Co-oximetry',
-    body: '\ud83d\uded1 **Standard pulse oximetry reads CO-Hgb as oxyhemoglobin \u2014 FALSELY NORMAL.** You cannot rule CO in or out with SpO\u2082. Use **co-oximetry** (arterial OR venous blood gas with co-ox, or a SpCO probe).\n\nWhile the level is pending, place the patient on **100% O\u2082 via non-rebreather** \u2014 do not wait for the number.',
+    body: '\ud83d\uded1 **Standard pulse oximetry reads CO-Hgb as oxyhemoglobin \u2014 FALSELY NORMAL.** You cannot rule CO in or out with SpO\u2082. Use **co-oximetry** on an arterial OR venous blood gas. A fingertip SpCO probe (pulse CO-oximetry) may screen but must NOT be used to diagnose or exclude CO toxicity: a low SpCO reading does not rule it out.\n\nWhile the level is pending, place the patient on **100% O\u2082 via non-rebreather** \u2014 do not wait for the number.',
     options: [
       {
         label: 'CO-Hgb elevated (>3-5% non-smoker, >10% smoker) OR symptomatic with exposure',
