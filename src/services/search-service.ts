@@ -10,7 +10,7 @@ import { calculatorDefinition, getAllCalculators } from '../components/calculato
 import { sanitizeSearchInput } from './sanitize.js';
 import { pediSearchAnswer } from '../components/pedi-resus-engine.js';
 import { pedsCardPin } from './peds-card-pin.js';
-import { CLINICAL_SYNONYMS, CONSULT_TITLE_ALIASES, DRUG_SYNONYMS } from './search-synonyms.js';
+import { withSearchVocabulary, CLINICAL_SYNONYMS, CONSULT_TITLE_ALIASES, DRUG_SYNONYMS } from './search-synonyms.js';
 import { oncPin, oncPrefix, setOncEntries, type OncIndexEntry } from './onc-search-pin.js';
 import { buildQuestionDocs, createQuestionIndex, drugInput, previewFor, routeFor, type BuildInput, type QDoc, type QResult, type QuestionIndex } from './question-search.js';
 import { createSearchReadiness, type SearchState } from './search-ready.js';
@@ -308,7 +308,7 @@ function ensureQuestionIndex(): QuestionIndex {
       consults.push({ id: tree.id, title: tree.title, subtitle: tree.subtitle, synonyms: CLINICAL_SYNONYMS[tree.id] ?? [] });
     }
   }
-  const docs = buildQuestionDocs({
+  const docs = buildQuestionDocs(withSearchVocabulary({
     consults,
     nodes: [...rawNodes, ...(answerIndex?.extraNodes ?? [])],
     tricks: rawTricks,
@@ -316,7 +316,7 @@ function ensureQuestionIndex(): QuestionIndex {
     pages: answerIndex?.pages ?? [],
     drugs: getAllDrugs().map(d => drugInput(d, DRUG_SYNONYMS[d.name.toLowerCase()] ?? [])),
     calcs: getAllCalculators().map(c => ({ id: c.id, title: c.title, subtitle: c.subtitle })),
-  });
+  }));
   // Reviewed pairs baked into the answer index (engine >= 1.7); separate from CLINICAL_SYNONYMS above.
   questionIndex = createQuestionIndex(docs, { synonyms: answerIndex?.synonyms ?? [] });
   questionIndexStale = false;

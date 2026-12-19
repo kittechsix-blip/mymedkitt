@@ -160,3 +160,45 @@ test('count questions do not inherit unrelated time intervals', () => {
     ['how many shocks vf arrest', 'cardiac-arrest/ca-vf-link'],
   ]) assert.equal(index.search(q, 1).results[0].doc.id, id);
 });
+function expectFirst(query: string, id: string) {
+  assert.equal(index.rank(query, 40).results[0]?.doc.id, id, query);
+  assert.equal(index.search(query, 40).results[0]?.doc.id, id, query);
+}
+
+test('nonfatal drowning finds survivor care while explicit arrest still finds resuscitation', () => {
+  for (const suffix of ['next step in management', 'first line treatment', 'initial management']) {
+    expectFirst('nonfatal drowning ' + suffix, 'peds-submersion/submersion-resp-treatment');
+  }
+  expectFirst('nonfatal drowning complications', 'peds-submersion/submersion-icu-monitoring');
+  expectFirst('non-fatal drowning observation', 'peds-submersion/submersion-observation-ed');
+  expectFirst('drowning cardiac arrest', 'peds-submersion/submersion-arrest');
+  for (const [suffix, related] of [
+    ['criteria for hospital admission', 'submersion-observation-ed'],
+    ['ICU admission criteria', 'submersion-icu-monitoring'],
+  ]) {
+    const q = 'nonfatal drowning ' + suffix;
+    expectFirst(q, 'peds-submersion/submersion-observation-admit');
+    assert.ok(index.search(q, 3).results.some(r => r.doc.nodeId === related), q);
+  }
+});
+
+test('meningococcemia finds the exposure guide across prophylaxis questions', () => {
+  for (const suffix of ['prophylaxis first line dose', 'prophylaxis first line drug',
+    'prophylaxis dose for adults', 'prophylaxis dose in pregnancy', 'prophylaxis contraindications',
+    'prophylaxis criteria for hospital staff']) {
+    expectFirst('meningococcemia ' + suffix, 'page:mening-pep-guide');
+  }
+  // The guide covers contacts. The existing adrenal hemorrhage card covers a specific complication.
+  expectFirst('meningococcemia complications', 'adrenal-insufficiency/ai-adrenal-hemorrhage');
+  expectFirst('meningococcemia initial antibiotics', 'ceftriaxone');
+  expectFirst('meningococcemia sepsis', 'sepsis');
+  expectFirst('rabies prophylaxis', 'page:rabies-summary');
+});
+
+test('BP and blood pressure keep the named condition ahead of generic treatment matches', () => {
+  for (const suffix of ['blood pressure management', 'blood pressure treatment', 'blood pressure medication dose',
+    'high blood pressure first line treatment', 'BP treatment']) {
+    expectFirst('pheochromocytoma crisis ' + suffix, 'hypertensive-emergency-adult/hypertensive-emergency-adult-exc-pheo');
+  }
+  expectFirst('blood pressure management in aortic dissection', 'aortic-dissection/dissect-vasodilator');
+});
