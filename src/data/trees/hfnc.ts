@@ -205,7 +205,7 @@ export const HFNC_NODES: DecisionNode[] = [
         urgency: 'urgent',
       },
     ],
-    summary: 'ROX ≥4.88 at 12h = low intubation risk. ROX <3.85 at any time = high failure risk, escalate',
+    summary: 'ROX ≥4.88 at 2, 6 or 12h = low intubation risk. Failure cut-offs are time-specific: <2.85 at 2h, <3.47 at 6h, <3.85 at 12h',
     safetyLevel: 'warning',
   },
 
