@@ -125,7 +125,7 @@ export const EATING_DISORDERS_NODES: DecisionNode[] = [
     treatment: {
       firstLine: {
         drug: 'Potassium Chloride',
-        dose: 'IV: 10-20 mEq/hr (max 40 mEq/hr via central line) | PO: 40-80 mEq/day divided',
+        dose: 'IV: 10 mEq/hr when K+ >2.5 mEq/L (max 200 mEq/24 h); up to 20 mEq/hr via central line on telemetry if K+ <2.5. Up to 40 mEq/hr ONLY if K+ <2.0 mEq/L with ECG changes or muscle paralysis, under continuous ECG monitoring with frequent K+ checks (max 400 mEq/24 h) | PO: 40-80 mEq/day divided',
         route: 'IV (if K+ <3.0 or symptomatic) or PO',
         frequency: 'Recheck q4-6h until stable',
         duration: 'Until K+ >3.5 mEq/L',
