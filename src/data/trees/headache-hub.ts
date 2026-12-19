@@ -208,7 +208,7 @@ export const HEADACHE_HUB_NODES: DecisionNode[] = [
     module: 2,
     title: 'RULE IN \u2014 Image First, Open the Deep-Dive',
     body: 'Non-contrast CT for hemorrhage / mass effect; add contrast or MRI if infection or tumor suspected.\n\n**Open the consult that fits:**\n- [SAH](#/tree/sah) if thunderclap onset is also present\n- [ICH](#/tree/ich) for any spontaneous intracranial bleed\n- Acute ischemic stroke pathway for the tPA / EVT decision and NIHSS\n- [Meningitis / Encephalitis](#/tree/meningitis) if fever + neuro signs OR isolated AMS in immunocompromised\n- [Status Epilepticus](#/tree/status-epilepticus) if active or recent seizure\n\n**Next 5 minutes:** IV access, monitor, fingerstick glucose, assess airway (consider RSI if GCS \u22648), reverse anticoagulation as soon as ICH is confirmed on CT in a patient on an anticoagulant (do not wait for INR or drug levels; do not reverse on suspicion alone).',
-    recommendation: 'Image first. Open the deep-dive consult that fits. Reverse anticoagulation early if ICH suspected.',
+    recommendation: 'Image first. Open the deep-dive consult that fits. If CT confirms ICH in a patient on an anticoagulant, stop the anticoagulant and reverse immediately; do not wait for the INR.',
     confidence: 'definitive',
     citation: [7],
     safetyLevel: 'critical',
