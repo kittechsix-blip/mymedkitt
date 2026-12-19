@@ -621,7 +621,7 @@ export const COPD_EXACERBATION_CITATIONS: Citation[] = [
   { num: 2, text: 'Farkas J. EMCrit IBCC: Acute Exacerbation of COPD (AECOPD). emcrit.org/ibcc/aecopd. Accessed 2024.' },
   { num: 3, text: 'Celli BR, et al. An Updated Definition and Severity Classification of COPD Exacerbations: The Rome Proposal. Am J Respir Crit Care Med. 2021;204(11):1251-1258.' },
   { num: 4, text: 'Anthonisen NR, et al. Antibiotic Therapy in Exacerbations of Chronic Obstructive Pulmonary Disease. Ann Intern Med. 1987;106(2):196-204.' },
-  { num: 5, text: 'Leuppi JD, et al. Short-term vs Conventional Glucocorticoid Therapy in Acute Exacerbations of COPD: The REDUCE Randomized Clinical Trial. JAMA. 2013;309(21):2223-2231.' },
+  { num: 5, text: 'Leuppi JD, et al. Short-term vs Conventional Glucocorticoid Therapy in Acute Exacerbations of COPD: The REDUCE Randomized Clinical Trial. JAMA. 2013;309(21):2223-2231. https://pubmed.ncbi.nlm.nih.gov/23695200/' },
   { num: 6, text: 'Osadnik CR, et al. Non-invasive Ventilation for the Management of Acute Hypercapnic Respiratory Failure Due to Exacerbation of COPD. Cochrane Database Syst Rev. 2017;7:CD004104.' },
   { num: 7, text: 'Appleton S, et al. Ipratropium Bromide versus Short-Acting Beta-2 Agonists for Stable COPD. Cochrane Database Syst Rev. 2006;(2):CD001387.' },
   { num: 8, text: 'Walters JA, et al. Systemic Corticosteroids for Acute Exacerbations of COPD. Cochrane Database Syst Rev. 2014;(9):CD001288.' },
