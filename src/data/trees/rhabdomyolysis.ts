@@ -429,7 +429,7 @@ export const RHABDOMYOLYSIS_NODES: DecisionNode[] = [
     type: 'info',
     module: 5,
     title: 'Monitoring Protocol',
-    body: '**Serial monitoring is essential:**\n\n**Labs:**\n• CK: q6-12h until clearly trending down\n• BMP (K, Cr, bicarb): q6-12h initially\n• Calcium, phosphorus, magnesium: q12-24h\n• Urine output: q1-2h (Foley catheter)\n\n**CK trending:**\n• Peak typically 24-72 hours\n• Should decline by 50% every 48-72 hours\n• Persistent or rising CK suggests ongoing injury\n\n**Volume status:**\n• Daily weights\n• Lung exam, JVD assessment\n• I/O balance\n\n**Compartment syndrome surveillance:**\n• In trauma/crush injury: serial exams q4-6h\n• Pain assessment, compartment palpation\n• Low threshold for pressure measurement\n\n**ECG:**\n• Repeat if K abnormal or changing',
+    body: '**Serial monitoring is essential:**\n\n**Labs:**\n• CK: q6-12h until clearly trending down\n• BMP (K, Cr, bicarb): q6-12h initially\n• Calcium, phosphorus, magnesium: q12-24h\n• Urine output: q1-2h (Foley catheter)\n\n**CK trending:**\n• Peak typically 24-72 hours\n• Should decline by 50% every 48-72 hours\n• Persistent or rising CK suggests ongoing injury\n\n**Volume status:**\n• Daily weights\n• Lung exam, JVD assessment\n• I/O balance\n\n**Compartment syndrome surveillance:**\n• In trauma/crush injury: documented exams every hour while at risk\n• Pain assessment, compartment palpation\n• Low threshold for pressure measurement\n\n**ECG:**\n• Repeat if K abnormal or changing',
     citation: [1, 2],
     next: 'rhabdo-complications',
 
