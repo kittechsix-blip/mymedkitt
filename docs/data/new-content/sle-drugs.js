@@ -60,7 +60,7 @@ export const SLE_DRUGS = [
         citations: [SLE_SOURCES[0], SLE_SOURCES[1], SLE_SOURCES[15]],
     },
     {
-        id: 'mycophenolate-sle', name: 'Mycophenolate mofetil (CellCept · lupus nephritis)', genericName: 'Mycophenolate mofetil',
+        id: 'mycophenolate-sle', name: 'Mycophenolate mofetil (CellCept · lupus nephritis)', genericName: 'Mycophenolate mofetil (lupus nephritis)',
         drugClass: 'Antimetabolite', route: 'PO', indications: ['Lupus nephritis induction'],
         dosing: [{ indication: 'Lupus nephritis induction · adult',
                 regimen: 'Specialist regimen for proliferative disease, commonly 1–1.5 g PO twice daily with other therapy. Verify the actual regimen. Enteric-coated mycophenolate sodium is not interchangeable mg for mg.' }],
@@ -69,7 +69,7 @@ export const SLE_DRUGS = [
         citations: [SLE_SOURCES[3], SLE_SOURCES[10], SLE_SOURCES[16]],
     },
     {
-        id: 'cyclophosphamide-sle', name: 'Cyclophosphamide (Euro-Lupus)', genericName: 'Cyclophosphamide',
+        id: 'cyclophosphamide-sle', name: 'Cyclophosphamide (Euro-Lupus)', genericName: 'Cyclophosphamide (lupus nephritis)',
         drugClass: 'Alkylating agent', route: 'IV', indications: ['Lupus nephritis induction'],
         dosing: [{ indication: 'Lupus nephritis induction · adult',
                 regimen: 'Euro-Lupus regimen for proliferative nephritis, 500 mg IV every 2 weeks for 6 doses with companion therapy. Confirm infusion date. Other organ manifestations use different protocols.' }],

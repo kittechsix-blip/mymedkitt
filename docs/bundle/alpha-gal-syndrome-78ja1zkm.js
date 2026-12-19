@@ -1,1 +1,0 @@
-import{Se as a,Te as b,Ue as c,Ve as d}from"./shared-fvkcfv0y.js";import"./shared-r8sky361.js";export{d as ALPHA_GAL_SYNDROME_NODES,a as ALPHA_GAL_SYNDROME_MODULE_LABELS,c as ALPHA_GAL_SYNDROME_CRITICAL_ACTIONS,b as ALPHA_GAL_SYNDROME_CITATIONS};

@@ -32,6 +32,7 @@ export const CONSULT_TITLE_ALIASES = {
     'sudden-hearing-loss': ['SSNHL', 'sudden sensorineural hearing loss', 'sudden deafness'],
     'giant-cell-arteritis-pmr': ['gca', 'pmr', 'temporal arteritis', 'giant cell arteritis', 'polymyalgia rheumatica', 'polymyalgia'],
     'systemic-lupus-erythematosus': ['lupus', 'sle', 'lupus flare', 'sle flare', 'lupus nephritis', 'lupus cerebritis', 'lupus serositis'],
+    'systemic-vasculitis': ['vasculitis', 'anca vasculitis', 'gpa', 'mpa', 'egpa', 'granulomatosis with polyangiitis', 'microscopic polyangiitis', 'eosinophilic granulomatosis with polyangiitis', 'iga vasculitis', 'polyarteritis nodosa', 'pulmonary renal syndrome'],
     'rheumatoid-arthritis': ['ra', 'ra flare', 'rheumatoid', 'felty syndrome', 'seronegative ra', 'rheumatoid vasculitis', 'palindromic rheumatism'],
     'radiculopathies': [
         'radiculoapthies', 'radiculopathy', 'cervical radiculopathy', 'thoracic radiculopathy',
@@ -74,6 +75,7 @@ export const CLINICAL_SYNONYMS = {
     'acute-keratitis': ['keratitis', 'corneal ulcer', 'contact lens infection', 'dendritic ulcer', 'HSV keratitis', 'pseudodendrite', 'herpes zoster ophthalmicus', 'photokeratitis', 'welding flash', 'Acanthamoeba keratitis', 'fungal keratitis', 'fluorescein uptake patterns'],
     'giant-cell-arteritis-pmr': [...CONSULT_TITLE_ALIASES['giant-cell-arteritis-pmr'], 'jaw claudication', 'temporal artery biopsy', 'scalp tenderness', 'girdle stiffness', 'arteritic optic neuropathy'],
     'systemic-lupus-erythematosus': [...CONSULT_TITLE_ALIASES['systemic-lupus-erythematosus'], 'flare vs infection', 'anti dsdna', 'malar rash', 'lupus pleuritis', 'lupus pericarditis', 'catastrophic antiphospholipid syndrome'],
+    'systemic-vasculitis': [...CONSULT_TITLE_ALIASES['systemic-vasculitis'], 'wegener', 'churg strauss', 'henoch schonlein', 'palpable purpura', 'mononeuritis multiplex', 'cryoglobulinemia', 'takayasu', 'diffuse alveolar hemorrhage', 'anti gbm', 'rpgn'],
     'rheumatoid-arthritis': [...CONSULT_TITLE_ALIASES['rheumatoid-arthritis'], 'methotrexate toxicity', 'dmard', 'atlantoaxial instability', 'cricoarytenoid arthritis', 'anti ccp'],
     'radiculopathies': [...CONSULT_TITLE_ALIASES['radiculopathies'], 'pinched nerve', 'nerve root localization'],
     'primary-care-screening': ['health screening', 'ED health screening', 'primary care screening', 'vaccine', 'vaccines', 'CDC vaccines all ages', 'childhood immunization', 'vaccine calculator', 'catch up vaccines', 'preventive care', 'health maintenance', 'screening guidelines', 'USPSTF', 'what is my patient due for', 'vaccines due', 'adult immunization schedule', 'cancer screening', 'colonoscopy age', 'mammogram age', 'pap smear interval', 'lung cancer screening', 'PSA screening', 'no primary care', 'safety net', 'wellness visit'],

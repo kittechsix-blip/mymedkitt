@@ -1700,6 +1700,10 @@ async function loadHardcodedFallback(treeId) {
             const m = await import('../data/trees/systemic-lupus-erythematosus.js');
             return { nodes: m.SYSTEMIC_LUPUS_ERYTHEMATOSUS_NODES, entryNodeId: 'sle-start', categoryId: 'rheumatology', moduleLabels: m.SYSTEMIC_LUPUS_ERYTHEMATOSUS_MODULE_LABELS, citations: m.SYSTEMIC_LUPUS_ERYTHEMATOSUS_CITATIONS };
         },
+        'systemic-vasculitis': async () => {
+            const m = await import('../data/trees/systemic-vasculitis.js');
+            return { nodes: m.SYSTEMIC_VASCULITIS_NODES, entryNodeId: 'vasc-start', categoryId: 'rheumatology', moduleLabels: m.SYSTEMIC_VASCULITIS_MODULE_LABELS, citations: m.SYSTEMIC_VASCULITIS_CITATIONS };
+        },
         'rheumatoid-arthritis': async () => {
             const m = await import('../data/trees/rheumatoid-arthritis.js');
             return { nodes: m.RHEUMATOID_ARTHRITIS_NODES, entryNodeId: 'ra-start', categoryId: 'rheumatology', moduleLabels: m.RHEUMATOID_ARTHRITIS_MODULE_LABELS, citations: m.RHEUMATOID_ARTHRITIS_CITATIONS };
