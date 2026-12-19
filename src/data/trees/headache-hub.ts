@@ -396,7 +396,7 @@ export const HEADACHE_HUB_NODES: DecisionNode[] = [
     module: 2,
     title: 'RULE IN \u2014 GCA (Treat Before Biopsy)',
     body: 'Work up and treat **IN PARALLEL \u2014 do NOT wait for biopsy to start steroid.**\n\n1. **ESR + CRP stat** (ESR usually >50; up to ~5% have normal ESR \u2014 CRP is more sensitive; check both).\n2. **Empiric high-dose corticosteroid NOW:**\n   - No visual symptoms: **prednisone 60 mg PO daily**.\n   - Visual symptoms or jaw claudication: **methylprednisolone 1 g IV daily \u00d7 3 days**, then prednisone 60 mg PO.\n3. **Ophthalmology** (visual symptoms) + **rheumatology** (biopsy + long-term management) consults.\n4. **Temporal artery biopsy within 1-2 weeks** \u2014 steroid does NOT obscure yield in that window. ACR/VF 2021 conditionally recommends an initial **UNILATERAL** biopsy over bilateral, and a **long-segment specimen (>1 cm)** over a short one (GCA is focal and segmental, so a short segment can miss it). Go to the contralateral side only if the first biopsy is negative and suspicion persists, or if symptoms are not clearly lateralized.\n\n**Why the urgency:** untreated GCA causes irreversible vision loss in ~20%; once one eye is hit, the other can follow within days.',
-    recommendation: 'ESR + CRP + empiric high-dose steroid NOW (IV pulse if visual/jaw). Biopsy within 1-2 weeks. Ophtho for visual symptoms.',
+    recommendation: 'ESR + CRP + empiric high-dose steroid NOW (IV pulse if threatened vision loss). Biopsy within 1-2 weeks. Ophtho for visual symptoms.',
     confidence: 'definitive',
     citation: [7, 13],
     safetyLevel: 'critical',
