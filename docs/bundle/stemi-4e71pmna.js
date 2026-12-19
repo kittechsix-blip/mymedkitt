@@ -1,0 +1,256 @@
+import"./shared-qbsgwmgy.js";var a=[{id:"stemi-start",type:"info",module:1,title:"Suspect STEMI",body:`[STEMI Steps Summary](#/info/stemi-summary)
+
+**Obtain 12-lead ECG within 10 minutes of first medical contact.**
+
+Classic presentation: chest pain/pressure ± radiation to arms, jaw, or back, with diaphoresis, nausea/vomiting, or dyspnea.
+
+**High-risk features:**
+• Chest pain + diaphoresis = highest likelihood ratio for STEMI [1]
+• Radiation to both arms — 96% specific (but only 11% sensitive) [2]
+• 8.4% of ACS presents WITHOUT chest pain — dyspnea, diaphoresis, nausea, syncope most common [3]
+
+**STEMI is an ECG diagnosis.** Do NOT delay for troponin. A negative troponin does NOT rule out STEMI.`,citation:[1,2,3,4],images:[{src:"images/stemi/vascular-territories.svg",alt:"The 12 ECG leads in the standard 4 by 3 layout, colored by coronary territory. Anterior V1 to V4: left anterior descending artery. Inferior II, III and aVF: right coronary artery in about 85 percent, otherwise left circumflex. Lateral I, aVL, V5 and V6: left circumflex. aVR has no territory. Posterior infarction shows as ST depression in V1 to V3.",caption:"12-lead ECG territories and the coronary artery usually responsible (original diagram)",uncapped:!0}],next:"stemi-ecg-pattern",summary:"12-lead ECG within 10 min — STEMI is an ECG diagnosis, do NOT wait for troponin; 8.4% ACS without chest pain",skippable:!0},{id:"stemi-ecg-pattern",type:"question",module:1,title:"ECG Pattern Assessment",body:`**STEMI criteria:** New J-point elevation in ≥2 contiguous leads:
+• ≥1 mm in all leads EXCEPT V2-V3
+• V2-V3: ≥2 mm in men ≥40y, ≥2.5 mm in men <40y, ≥1.5 mm in women
+
+Also look for reciprocal changes — [PAILS Mnemonic](#/info/stemi-reciprocal)
+
+What does the 12-lead ECG show?`,citation:[4,5],options:[{label:"Clear ST elevation meeting criteria",description:"STE in ≥2 contiguous leads with reciprocal changes",next:"stemi-confirmed",urgency:"critical"},{label:"ST depression V1-V3 (suspect posterior MI)",description:"Anterior ST depression with upright T waves",next:"stemi-posterior",urgency:"urgent"},{label:"LBBB or ventricular paced rhythm",description:"Apply Sgarbossa criteria",next:"stemi-lbbb"},{label:"aVR elevation + diffuse ST depression",description:"Concern for left main or triple vessel disease",next:"stemi-avr",urgency:"urgent"}],summary:"Apply STEMI criteria to 12-lead — STE in ≥2 contiguous leads, check V2-V3 sex/age thresholds, look for reciprocal changes"},{id:"stemi-confirmed",type:"info",module:2,title:"STEMI Confirmed — Activate Cath Lab",body:`**Immediately activate cardiac catheterization laboratory.**
+
+**Identify territory by STE distribution:**
+• **Anterior:** V1-V4 — LAD occlusion
+• **Inferior:** II, III, aVF — RCA (85%) or LCx (15%)
+• **Lateral:** I, aVL, V5, V6 — LCx occlusion
+• **Posterior:** V7-V9 STE (± V1-V3 ST depression) — LCx
+
+**If inferior STEMI:** Get right-sided leads to assess for RV involvement (→ avoid nitrates, volume-dependent)
+
+See [Vascular Territories](#/info/stemi-vascular-territories) | [Pericarditis vs STEMI](#/info/stemi-pericarditis-diff)
+
+Start initial therapies immediately while preparing for reperfusion.`,citation:[4,5,6],images:[{src:"images/stemi/inferior-stemi-commons.jpg",alt:"Fifteen-lead ECG with ST elevation in leads II, III and aVF and reciprocal ST depression in aVL (and I), plus right-sided lead V4R and posterior leads V8 and V9 in the right column, consistent with inferior STEMI with right ventricular involvement",caption:"Inferior STEMI: ST elevation in II, III, aVF with reciprocal ST depression in aVL (and I). Right column shows V4R, V8, V9; V4R is also elevated (RV involvement). Image: James Heilman, MD, Wikimedia Commons, CC BY-SA 3.0."},{src:"images/stemi/anterolateral-stemi-commons.jpg",alt:"Twelve-lead ECG with marked ST elevation in leads V2 through V6, consistent with anterolateral STEMI",caption:"Anterolateral STEMI: ST elevation V2–V6 (V5–V6 are the lateral leads). Image: James Heilman, MD, Wikimedia Commons, CC BY-SA 3.0."}],next:"stemi-initial-tx",summary:"Activate cath lab immediately — identify territory by STE distribution; inferior STEMI needs right-sided leads",safetyLevel:"critical"},{id:"stemi-posterior",type:"question",module:2,title:"Evaluate for Posterior STEMI",body:`ST depression in V1-V3 with upright T waves and prominent R wave suggests posterior (inferobasal) STEMI.
+
+**Obtain posterior leads V7, V8, V9:**
+• V7 — posterior axillary line at level of V6
+• V8 — tip of scapula
+• V9 — halfway between V8 and left paraspinal muscles
+
+**Diagnostic criteria:** STE ≥0.5 mm in any posterior lead (≥1 mm in men <40y has higher specificity)
+
+Posterior STEMI accounts for ~3% of acute MIs and is frequently missed. Per ESC guidelines, manage as STEMI. [7][8]`,citation:[4,7,8],images:[{src:"images/stemi/posterior-leads.svg",alt:"Cross-section of the chest seen from below at the level of V6. V7 is at the left posterior axillary line, V8 at the tip of the left scapula and V9 near the left paraspinal border, on the same horizontal level as V4 to V6.",caption:"Posterior lead placement: V7, V8, V9 on the left back at the level of V6 (original diagram)",uncapped:!0},{src:"images/stemi/inferior-rv-stemi-v4r-commons.jpg",alt:"Fifteen-lead ECG with ST elevation in II, III and aVF, ST depression in V2 and ST elevation in posterior leads V7 and V8, consistent with posterior extension of inferior STEMI",caption:"Posterior extension of inferior STEMI: ST depression V2 with ST elevation in V7 and V8. Image: Andrewmeyerson, Wikimedia Commons, CC BY-SA 4.0."}],options:[{label:"Yes — posterior leads show STE",description:"Posterior STEMI confirmed",next:"stemi-confirmed",urgency:"critical"},{label:"No STE on posterior leads",description:"Continue workup with serial ECGs",next:"stemi-serial"}],summary:"V1-V3 depression with upright T waves — obtain posterior leads V7-V9, STE ≥0.5 mm confirms posterior STEMI"},{id:"stemi-lbbb",type:"question",module:2,title:"LBBB / Paced Rhythm — Sgarbossa Criteria",body:`In LBBB or ventricular pacing, standard STEMI criteria cannot be applied. Use [Sgarbossa Criteria](#/calculator/sgarbossa) to evaluate.
+
+**Sgarbossa Criteria (any ONE positive = STEMI):**
+• Concordant STE ≥1 mm in leads with positive QRS (5 pts)
+• Concordant ST depression ≥1 mm in V1-V3 (3 pts)
+• Discordant STE ≥5 mm in leads with negative QRS (2 pts)
+
+**Modified Sgarbossa (Smith criteria):**
+• Replace 3rd criterion with ST/S ratio < −0.25
+• Significantly more accurate than original 3rd criterion [9]
+
+Score ≥3 = 98% specificity for STEMI. [10]
+
+Per 2017 ESC guidelines: LBBB + ongoing ischemic symptoms → manage as STEMI regardless of whether LBBB is old or new. [8]`,citation:[4,8,9,10],calculatorLinks:[{id:"sgarbossa",label:"Sgarbossa Criteria"}],images:[{src:"images/stemi/sgarbossa-criteria-diagram.svg",alt:"Three idealized LBBB beats on an ECG grid. Concordant ST elevation of 1 mm or more scores 5 points. Concordant ST depression of 1 mm or more in V1 to V3 scores 3 points. Excessively discordant ST elevation of 5 mm or more scores 2 points. A score of 3 or more is highly specific for acute MI in LBBB.",caption:"Sgarbossa criteria in LBBB (original diagram)",uncapped:!0},{src:"images/stemi/lbbb-discordant-ste-commons.jpg",alt:"Twelve-lead ECG with left bundle branch block and about 8 mm of excessively discordant ST elevation in lead V2",caption:"Real LBBB ECG: excessively discordant ST elevation in V2 (criterion 3). Image: Doc James, Wikimedia Commons, CC BY-SA 4.0. (ST/S about −0.4, Smith-positive)"}],options:[{label:"Sgarbossa positive — STEMI",next:"stemi-confirmed",urgency:"critical"},{label:"Sgarbossa negative, high suspicion",description:"Ongoing ischemic symptoms",next:"stemi-serial",urgency:"urgent"},{label:"Sgarbossa negative, low suspicion",description:"Consider NSTEMI workup",next:"stemi-nstemi-workup"}],summary:"Apply Sgarbossa/modified Smith criteria in LBBB — score ≥3 = 98% specific; LBBB + ischemic symptoms = manage as STEMI"},{id:"stemi-avr",type:"question",module:2,title:"aVR Elevation — Left Main Concern",body:`STE in aVR with ≥1 mm ST depression in multiple leads may suggest:
+• **Left main coronary artery** stenosis or occlusion
+• Triple vessel disease
+• Diffuse subendocardial ischemia
+
+**Important:** Only 10% of patients with this pattern have acute thrombotic coronary occlusion. [11] Clinical context is critical.
+
+Assess hemodynamic status — instability strongly favors emergent catheterization.`,citation:[5,11],options:[{label:"Hemodynamically unstable",description:"Emergent cath indicated",next:"stemi-confirmed",urgency:"critical"},{label:"Hemodynamically stable",description:"Consult cardiology, consider echo, serial ECGs",next:"stemi-serial"}],summary:"aVR STE + diffuse depression — only 10% are acute thrombotic occlusion; hemodynamic instability favors emergent cath"},{id:"stemi-serial",type:"question",module:2,title:"Serial ECGs & Continued Monitoring",body:`Obtain serial ECGs at **15- to 30-minute intervals** for the first 1–2 hours.
+
+• 8% of all STEMIs are identified only on repeat ECG [12]
+• Dynamic ST changes are expected in evolving AMI
+• Use fixed electrode positions for comparison
+
+**Consider bedside echo:** RWMA present in 93% of AMI patients (but also in 43% without AMI — sensitive but not specific) [13]
+
+**STEMI is an ECG diagnosis.** Do NOT wait for troponin to make treatment decisions. [4]
+
+See [STEMI Mimics](#/info/stemi-mimics)`,citation:[4,12,13],options:[{label:"Repeat ECG shows STEMI criteria",next:"stemi-confirmed",urgency:"critical"},{label:"ECG unchanged, ongoing symptoms",description:"Admit for observation, consult cardiology",next:"stemi-nstemi-workup"},{label:"Alternative diagnosis identified",description:"Pericarditis, hyperkalemia, etc.",next:"stemi-alt-dx"}],summary:"Serial ECGs q15-30 min — 8% of STEMIs identified only on repeat; bedside echo 93% sensitive for RWMA"},{id:"stemi-nstemi-workup",type:"result",module:2,title:"NSTEMI / ACS Workup",body:`STEMI criteria not met but ACS remains on differential.
+
+• Serial troponins: high-sensitivity assay (preferred) at 0 and 1–2 h; conventional assay at 0 and 3–6 h [23]
+• Continuous cardiac monitoring
+• [Aspirin](#/drug/aspirin/acs) 162–325 mg if not already given
+• Consider anticoagulation per NSTEMI protocol
+• Consult cardiology for risk stratification
+
+See [NSTEMI Management](#/tree/nstemi) for full NSTEMI decision pathway.`,recommendation:"Manage as NSTEMI/ACS. Serial troponins, cardiology consult, risk stratification. See NSTEMI consult for detailed management.",confidence:"recommended",citation:[4,5,23]},{id:"stemi-alt-dx",type:"result",module:2,title:"Alternative Diagnosis",body:`ST elevation identified as non-ACS etiology.
+
+**Common STEMI mimics:**
+• Pericarditis — diffuse concave STE, PR depression, no reciprocal changes
+• Hyperkalemia — peaked T waves, wide QRS, pseudo-STEMI pattern
+• Left ventricular hypertrophy — strain pattern
+• Benign early repolarization
+• Takotsubo cardiomyopathy — apical ballooning
+• Brugada syndrome
+
+See [Pericarditis vs STEMI](#/info/stemi-pericarditis-diff)
+
+Manage underlying condition appropriately.`,recommendation:"Treat underlying condition. Maintain index of suspicion for ACS if clinical picture evolves.",confidence:"recommended",citation:[5,14]},{id:"stemi-initial-tx",type:"info",module:3,title:"Initial Medical Therapy",body:`Start simultaneously with cath lab activation:
+
+**Antiplatelet:**
+• [Aspirin](#/drug/aspirin/acs) 162–325 mg chewed (if not given prehospital)
+• P2Y12 inhibitor loading — select agent next
+
+**Pain / Symptom management:**
+• [Nitroglycerin](#/drug/nitroglycerin/acs) 0.4 mg SL q5min × 3 (avoid if SBP <90, suspected RV infarct, or PDE-5 inhibitor use within 24–48h)
+• O₂ only if SpO₂ <90% — routine O₂ may INCREASE infarct size [15]
+• [Morphine](#/drug/morphine/acs) 4–8 mg IV only if refractory pain — may delay P2Y12 absorption and increase mortality [16][17]
+
+**Beta blocker:**
+• [Metoprolol](#/drug/metoprolol/acs) within 24h if no contraindications (do not need to start in ED)`,citation:[5,15,16,17,23],treatment:{firstLine:{drug:"Aspirin",dose:"162-325 mg",route:"PO",frequency:"Once (chewed)",duration:"Single dose, then 81 mg daily",notes:"Give immediately if not given prehospital"},alternative:{drug:"Nitroglycerin",dose:"0.4 mg",route:"Sublingual",frequency:"q5min x 3 doses",duration:"PRN chest pain",notes:"Avoid if SBP <90, RV infarct, or PDE-5 inhibitor use within 24-48h"},monitoring:"Continuous cardiac monitoring. BP before each nitroglycerin dose. Avoid morphine unless refractory pain."},next:"stemi-p2y12",summary:"ASA 162-325 mg chewed, NTG SL (avoid if SBP<90/RV infarct/PDE5i), O2 only if SpO2<90, avoid morphine",safetyLevel:"critical"},{id:"stemi-p2y12",type:"question",module:3,title:"P2Y12 Inhibitor Selection",body:`Load with ONE P2Y12 inhibitor before or at time of PCI. Discuss with interventional cardiologist.
+
+**[Prasugrel](#/drug/prasugrel/acs)** 60 mg loading → 10 mg daily
+• More potent platelet inhibition, lower ischemic events vs clopidogrel; ticagrelor and prasugrel are Class I equivalents (no preference) in 2025 ACC/AHA [18][23]
+• **CONTRAINDICATED:** prior stroke/TIA — basis: TRITON-TIMI 38 (n=13,608), where patients with prior stroke/TIA had net clinical harm with prasugrel [37]
+• **No benefit:** age >75y, weight <60 kg — basis: TRITON-TIMI 38 prespecified subgroups showing no net clinical benefit [37]
+
+**[Ticagrelor](#/drug/ticagrelor/acs)** 180 mg loading → 90 mg BID
+• Fewer stent thromboses and lower death rate vs clopidogrel [19]
+• Higher stroke/ICH risk vs clopidogrel [19]
+
+**[Clopidogrel](#/drug/clopidogrel/acs)** dose depends on reperfusion strategy:
+• **Primary PCI:** 600 mg loading → 75 mg daily
+• **With fibrinolysis:** 300 mg loading if age ≤75y (CLARITY-TIMI 28) [39]; age >75y: 75 mg with NO loading dose (COMMIT) [40] → 75 mg daily. Do NOT give 600 mg with a fibrinolytic.
+• Variable metabolism (CYP2C19) [20]
+• Use if CI to prasugrel AND ticagrelor, or high bleeding risk [5][23]
+
+**2025 ACC/AHA update:** Ticagrelor AND prasugrel are now Class I without distinction in PCI-managed STEMI; clopidogrel is the recommended concurrent P2Y12 agent for fibrinolytic-managed STEMI. [5][23]`,citation:[5,18,19,20,23,37,39,40],treatment:{firstLine:{drug:"Prasugrel",dose:"60 mg loading, then 10 mg",route:"PO",frequency:"Once for loading, then daily",duration:"12 months DAPT",notes:"CONTRAINDICATED if prior stroke/TIA. No benefit if age >75y or weight <60 kg."},alternative:{drug:"Ticagrelor",dose:"180 mg loading, then 90 mg",route:"PO",frequency:"Once for loading, then BID",duration:"12 months DAPT",notes:"Higher stroke/ICH risk vs clopidogrel. Fewer stent thromboses than clopidogrel."},otherOption:{drug:"Clopidogrel",dose:"Primary PCI: 600 mg loading, then 75 mg | With fibrinolysis: 300 mg loading if age <=75y; age >75y 75 mg with NO loading dose, then 75 mg",route:"PO",frequency:"Once for loading, then daily",duration:"12 months DAPT",notes:"Variable metabolism (CYP2C19). Use if CI to prasugrel AND ticagrelor, or high bleeding risk."},monitoring:"Monitor for bleeding complications. DAPT for 12 months post-PCI. Discuss with interventional cardiologist."},options:[{label:"Prasugrel or Ticagrelor (Class I, equivalent per 2025 ACC/AHA)",description:"PCI-bound patients. Avoid prasugrel if prior stroke/TIA.",next:"stemi-anticoag"},{label:"Clopidogrel (for fibrinolysis OR if prasugrel/ticagrelor CI)",description:"2025 ACC/AHA: clopidogrel is the P2Y12 agent for fibrinolytic-managed STEMI. With a lytic: 300 mg load if age <=75y, 75 mg with no load if >75y. Never 600 mg with a lytic.",next:"stemi-anticoag"}],summary:"Prasugrel and ticagrelor Class I equivalent for PCI (2025 ACC/AHA); clopidogrel for fibrinolysis or if others CI",safetyLevel:"warning"},{id:"stemi-anticoag",type:"info",module:3,title:"Anticoagulation",body:`**For primary PCI:**
+• [UFH](#/drug/ufh/stemi) 70–100 units/kg IV bolus (without GP IIb/IIIa) OR 50–70 units/kg (with GP IIb/IIIa)
+• [Bivalirudin](#/drug/bivalirudin/pci) 0.75 mg/kg IV bolus then 1.75 mg/kg/hr — preferred if high bleeding risk
+
+**For fibrinolytic therapy** (minimum 48 hours):
+• [UFH](#/drug/ufh/stemi) weight-based bolus + infusion
+• [Enoxaparin](#/drug/enoxaparin/stemi) — alternative (age-adjusted dosing)
+• [Fondaparinux](#/drug/fondaparinux/stemi) 2.5 mg SC daily — alternative
+
+See [Anticoagulation Details](#/info/stemi-anticoag-detail)`,citation:[5,8,23],treatment:{firstLine:{drug:"Unfractionated Heparin (UFH)",dose:"70-100 units/kg IV bolus (without GP IIb/IIIa) OR 50-70 units/kg (with GP IIb/IIIa)",route:"IV",frequency:"Bolus for PCI",duration:"During PCI procedure",notes:"For primary PCI. ACT-guided dosing in cath lab."},alternative:{drug:"Bivalirudin",dose:"0.75 mg/kg IV bolus, then 1.75 mg/kg/hr",route:"IV",frequency:"Bolus then infusion",duration:"During and post-PCI",notes:"Preferred if high bleeding risk. Direct thrombin inhibitor."},monitoring:"ACT during PCI. Monitor for bleeding. For fibrinolysis: anticoagulation minimum 48 hours."},next:"stemi-reperfusion-q",summary:"UFH 70-100 units/kg for PCI; bivalirudin if high bleeding risk; enoxaparin for fibrinolysis"},{id:"stemi-reperfusion-q",type:"question",module:4,title:"Reperfusion Strategy",body:`Primary PCI is preferred over fibrinolysis.
+
+See [Reperfusion Decision Pathway](#/info/stemi-reperfusion-pathway)
+
+**Time targets:**
+• FMC-to-device ≤90 min at PCI-capable facility
+• FMC-to-device ≤120 min for transfer patients
+• DIDO (door-in–door-out) ≤30 min at referring hospital
+• Door-to-needle ≤30 min for fibrinolytics
+
+Is PCI available within target timeframes?`,citation:[5,8,21],options:[{label:"PCI available — FMC-to-device ≤90 min",description:"At PCI-capable facility",next:"stemi-pci"},{label:"Transfer can achieve ≤120 min",next:"stemi-transfer"},{label:"PCI NOT available within 120 min",description:"Consider fibrinolytics",next:"stemi-lytics",urgency:"urgent"},{label:"Cardiogenic shock or severe HF",description:"Transfer immediately regardless of time",next:"stemi-shock",urgency:"critical"}],summary:"PCI preferred — FMC-to-device ≤90 min local, ≤120 min transfer; fibrinolytics if PCI not available within 120 min"},{id:"stemi-pci",type:"info",module:4,title:"Primary PCI",body:`**Goal: First medical contact-to-device ≤90 minutes.**
+
+• Indicated for symptom onset <12 hours [5][23]
+• Between 12–24 hours: reasonable if clinical or ECG evidence of ongoing ischemia [5][23]
+• >24 hours, asymptomatic, stable: PCI NOT recommended (no benefit) — basis is the OAT trial, which found no reduction in death, reinfarction, or class IV heart failure with late PCI of a persistently occluded infarct artery 3–28 days post-MI [32]
+
+**Advantages over fibrinolysis:**
+• Higher infarct artery patency rates
+• Lower rates of recurrent ischemia, reinfarction, ICH, and death [22]
+
+**Potential complications:** access site problems, contrast reactions, reperfusion arrhythmias, stent thrombosis.
+
+**Reperfusion arrhythmias** are common after successful PCI — assess next.`,citation:[5,22,23,32],next:"stemi-complications",summary:"Primary PCI for onset <12h; 12-24h if ongoing ischemia; >24h stable = PCI NOT recommended"},{id:"stemi-transfer",type:"info",module:4,title:"Transfer for PCI",body:`**Goal: Total FMC-to-device ≤120 minutes. DIDO ≤30 minutes.**
+
+• Consider helicopter EMS to reduce transport time
+• Continue anticoagulation during transport
+• Prehospital cath lab activation reduces FMC-to-balloon time
+• Bypass non-PCI facilities if transport time <30 min to PCI center [5]
+
+**If transfer cannot achieve 120 min:** Switch to fibrinolytic strategy.
+
+**Cardiogenic shock or severe HF:** Transfer immediately regardless of time delay from MI onset. [5]`,citation:[5,21],next:"stemi-complications",summary:"DIDO ≤30 min; consider helicopter; switch to fibrinolysis if transfer cannot achieve 120 min"},{id:"stemi-lytics",type:"question",module:4,title:"Fibrinolytic Therapy",body:`**Door-to-needle ≤30 minutes.** Fibrin-specific agents preferred.
+
+Check [Fibrinolytic Contraindications](#/info/stemi-lytic-contraindications)
+
+**Agents** (see [Fibrinolytic Dosing](#/info/stemi-lytic-agents)):
+• [Tenecteplase](#/drug/tenecteplase/stemi) — single weight-based IV bolus (preferred)
+• [Alteplase](#/drug/alteplase/stemi) — accelerated 90-min regimen
+• [Reteplase](#/drug/reteplase/stemi) — 10 + 10 unit double bolus
+
+**Age >75 years:** Consider half-dose tenecteplase (reduced ICH risk) — basis: STREAM-1 amended its protocol to half-dose TNK in patients ≥75y after excess ICH [22] (pooled STREAM analysis: ICH 7.1% with full dose vs 0% with half dose in ≥75y [38]); STREAM-2 randomized patients ≥60y to half-dose TNK with preserved reperfusion efficacy [33]; ACEP Level C also supports dose reduction in the elderly [21]
+
+**After fibrinolysis:** Transfer to PCI center. Angiography within 3–24 hours (NOT within first 2–3 hours). [5][8][23]
+
+Any contraindications to fibrinolysis?`,citation:[5,8,21,22,23,33,38],treatment:{firstLine:{drug:"Tenecteplase",dose:"Weight-based: <60kg: 30mg | 60-69kg: 35mg | 70-79kg: 40mg | 80-89kg: 45mg | >=90kg: 50mg",route:"IV bolus",frequency:"Single dose",duration:"One-time administration",notes:"Preferred fibrinolytic. Consider half-dose if age >75 years (reduced ICH risk)."},alternative:{drug:"Alteplase",dose:"15 mg IV bolus, then 0.75 mg/kg over 30 min (max 50 mg), then 0.5 mg/kg over 60 min (max 35 mg)",route:"IV",frequency:"Accelerated 90-min regimen",duration:"Total 90 minutes",notes:"Total dose not to exceed 100 mg."},monitoring:"Continuous cardiac monitoring. Monitor for reperfusion signs: pain resolution, >50% ST resolution within 60-90 min, reperfusion arrhythmias. Watch for bleeding complications."},options:[{label:"No contraindications — give fibrinolytic",next:"stemi-post-lytics"},{label:"Absolute contraindication",description:"Must transfer for PCI regardless of time",next:"stemi-transfer",urgency:"critical"},{label:"Relative contraindication",description:"Weigh risks vs benefits, consider transfer",next:"stemi-transfer",urgency:"urgent"}],summary:"Door-to-needle ≤30 min — tenecteplase preferred; half-dose if >75y; check contraindications first",safetyLevel:"critical"},{id:"stemi-post-lytics",type:"info",module:4,title:"Post-Fibrinolysis Management",body:`**After administering fibrinolytic:**
+
+**1. Anticoagulation** (minimum 48 hours): [5][8][23]
+• [UFH](#/drug/ufh/stemi) weight-based bolus + infusion, OR
+• [Enoxaparin](#/drug/enoxaparin/stemi) (age-adjusted) — age-adjusted regimen and superiority over 48h UFH established in ExTRACT-TIMI 25 (n=20,506; death or nonfatal reinfarction 9.9% vs 12.0%, at the cost of more major bleeding) [34]
+• [Fondaparinux](#/drug/fondaparinux/stemi) 2.5 mg SC daily [5][8]
+
+**2. Transfer** to PCI-capable center for angiography: [5][8][23]
+• Within 3–24 hours (NOT within first 2–3 hours after lytics)
+• Rescue PCI if fibrinolysis fails (persistent symptoms/STE)
+
+**3. Monitor for reperfusion signs:**
+• Pain resolution
+• ≥50% ST-segment resolution within 60–90 min
+• Reperfusion arrhythmias (PVCs, AIVR)
+
+**AIVR** (accelerated idioventricular rhythm) — well-tolerated, self-limited. Do NOT treat with antidysrhythmics (may cause hemodynamic collapse). [24]`,citation:[5,8,23,24,34],treatment:{firstLine:{drug:"Enoxaparin",dose:"<75y: 30 mg IV bolus + 1 mg/kg SC q12h | >=75y: NO bolus, 0.75 mg/kg SC q12h | CrCl <30: 1 mg/kg SC q24h",route:"IV bolus then SC",frequency:"q12h (age-adjusted)",duration:"Minimum 48 hours or until PCI",notes:"Age-adjusted dosing critical. Alternative to UFH post-fibrinolysis."},alternative:{drug:"UFH",dose:"60 units/kg IV bolus (max 4000 units), then 12 units/kg/hr (max 1000 units/hr)",route:"IV",frequency:"Continuous infusion",duration:"Minimum 48 hours or until PCI",notes:"Target aPTT 1.5-2x control (50-70 seconds). Check aPTT at 3, 6, 12, 24h."},monitoring:"Anticoagulation minimum 48h. Transfer to PCI center within 3-24h (NOT within first 2-3h). Monitor reperfusion signs: pain resolution, >50% ST resolution, reperfusion arrhythmias."},next:"stemi-complications",summary:"Anticoag ≥48h post-lytics; transfer for PCI in 3-24h (NOT within first 2-3h); AIVR is benign — do NOT treat",safetyLevel:"warning"},{id:"stemi-complications",type:"question",module:5,title:"Complications Assessment",body:`Assess for STEMI complications:
+• **Cardiogenic shock** (5–10% of AMI) — hypotension, cool skin, AMS
+• **RV involvement** (33–50% of inferior STEMIs) — hypotension with clear lungs
+• **Reperfusion arrhythmias** — PVCs, VT, AIVR, AF, VF
+• **AV block** (7% with thrombolytics) [25]
+• **Mechanical complications** — VSD, papillary muscle rupture, free wall rupture`,citation:[5,25,26],options:[{label:"Cardiogenic shock",next:"stemi-shock",urgency:"critical"},{label:"Suspected RV involvement",description:"Inferior STEMI with hypotension",next:"stemi-rv",urgency:"urgent"},{label:"Reperfusion arrhythmia",next:"stemi-arrhythmia"},{label:"No complications",next:"stemi-special"}],summary:"Screen for cardiogenic shock, RV involvement, reperfusion arrhythmias, AV block, and mechanical complications"},{id:"stemi-shock",type:"result",module:5,title:"Cardiogenic Shock",body:`Cardiogenic shock complicates 5–10% of AMI. [26]
+
+**Immediate management:**
+• **PCI regardless of time from MI onset** (Class I) — basis: the SHOCK trial (n=302) showed a survival benefit for early revascularization vs initial medical stabilization by 6 months, sustained at 6 years [5][23][35]
+• Volume resuscitation if no pulmonary edema [5][23]
+• Vasopressors to maintain coronary perfusion (norepinephrine preferred) — basis: the OptimaCC randomized trial found epinephrine produced similar arterial pressure and cardiac index to norepinephrine but a higher incidence of refractory shock [36]
+• Consider mechanical circulatory support (IABP, Impella, ECMO) [5][23]
+
+**Do NOT withhold vasopressors** for fear of worsening ischemia — the goal is coronary perfusion until revascularization.
+
+If at non-PCI center: **transfer immediately regardless of time delay.** [5][23]`,recommendation:"Emergent PCI regardless of timing. Vasopressors for perfusion. Transfer immediately if not at PCI center. Consider mechanical support.",confidence:"definitive",citation:[5,23,26,35,36]},{id:"stemi-rv",type:"info",module:5,title:"Right Ventricular Involvement",body:`33–50% of inferior STEMIs involve the right ventricle. [27]
+
+**Diagnosis — get right-sided leads:**
+• STE ≥1 mm in V4R is diagnostic
+• Place V1R-V6R as mirror image of standard precordial leads
+
+**Management — volume-dependent:**
+• **AVOID nitrates** (reduce preload → hemodynamic collapse)
+• **AVOID diuretics**
+• Volume resuscitation with NS boluses (250–500 mL, reassess)
+• If hypotensive despite fluids: dobutamine or milrinone for RV support
+• Reperfusion via PCI remains the priority`,citation:[5,27],images:[{src:"images/stemi/right-sided-leads.svg",alt:"Cross-section of the chest seen from below at the fifth intercostal space. V4R is at the right midclavicular line, V5R at the right anterior axillary line and V6R at the right midaxillary line, mirroring V4 to V6 on the left.",caption:"Right-sided lead placement: V4R (key lead), V5R, V6R mirror V4–V6 on the right chest (original diagram)",uncapped:!0},{src:"images/stemi/inferior-rv-stemi-v4r-commons.jpg",alt:"Fifteen-lead ECG with ST elevation in II, III and aVF and ST elevation in right-sided lead V4R, consistent with inferior STEMI with right ventricular involvement",caption:"Inferior STEMI with RV involvement: ST elevation in II, III, aVF and in V4R (top right). V7 and V8 also elevated (posterior extension). Image: Andrewmeyerson, Wikimedia Commons, CC BY-SA 4.0."}],next:"stemi-special",summary:"RV infarct: STE ≥1 mm V4R — AVOID nitrates/diuretics; volume-dependent, dobutamine if refractory",safetyLevel:"critical"},{id:"stemi-arrhythmia",type:"info",module:5,title:"Reperfusion Arrhythmias",body:`Most common reperfusion arrhythmias: PVCs, VT, AIVR, AF, VF. [24]
+
+**AIVR (Accelerated Idioventricular Rhythm):**
+• Regular wide-complex rhythm, rate 50–110 bpm
+• Usually a SIGN OF SUCCESSFUL REPERFUSION
+• Well-tolerated and self-limited
+• **Do NOT treat with antidysrhythmics** — may cause hemodynamic collapse
+• Resolves when sinus rate exceeds ventricular focus
+
+**VT/VF:** Defibrillate per ACLS protocol
+
+**AV block:** Incidence 7% with thrombolytic therapy. Manage bradycardia (atropine, transcutaneous pacing). [25]
+
+**Atrial fibrillation:** Rate control, see [A-Fib RVR](#/tree/afib-rvr) consult if needed.`,citation:[24,25],next:"stemi-special",summary:"AIVR is a sign of successful reperfusion — self-limited, do NOT treat with antidysrhythmics",safetyLevel:"warning"},{id:"stemi-special",type:"info",module:5,title:"Special Populations",body:`**Women:**
+• Less likely to present with central chest pain [28]
+• Same risk factors and treatment as men
+• CV mortality has remained higher in women since 1980s
+
+**Elderly (>75 years):**
+• More atypical presentations (dyspnea, syncope, nausea)
+• Higher complication rate, more contraindications to reperfusion
+• Age alone is NOT a reason to withhold reperfusion [29]
+• Consider half-dose tenecteplase if fibrinolysis indicated
+
+**Cocaine-associated STEMI:**
+• PCI strongly preferred over fibrinolysis (higher ICH risk with lytics)
+• Benzodiazepines for chest pain, HR, and BP control
+• **Avoid pure beta-blockers** (propranolol, metoprolol, esmolol; unopposed alpha stimulation). Mixed alpha/beta agents such as [Labetalol](#/drug/labetalol/acs) and carvedilol: evidence conflicts, not first line [30]
+
+**Post-cardiac arrest with STEMI:**
+• Early cath for sustained ROSC with STEMI or new LBBB
+• 2–3× higher favorable survival with early cath lab access [31]
+• Consider ECMO for refractory VF/pVT`,citation:[28,29,30,31],next:"stemi-dispo",summary:"Women: more atypical presentations; elderly: half-dose lytics; cocaine: avoid pure beta-blockers, PCI preferred",skippable:!0},{id:"stemi-dispo",type:"result",module:6,title:"Disposition — Admit ICU/CCU",body:`**All STEMI patients are admitted** after reperfusion (PCI or fibrinolysis).
+
+**In-hospital management** (guideline-directed medical therapy — basis: 2025 ACC/AHA ACS guideline and 2013 ACCF/AHA STEMI guideline): [5][23]
+• Continuous cardiac monitoring for reperfusion arrhythmias
+• [Metoprolol](#/drug/metoprolol/acs) within 24h if no CI (HR, BP permitting) [5][23]
+• [Atorvastatin](#/drug/atorvastatin/acs) 80 mg (start immediately) [5][23]
+• ACE inhibitor/ARB within 24h if EF ≤40%, HTN, or diabetes [5][23]
+• DAPT: [Aspirin](#/drug/aspirin/acs) 81 mg + P2Y12 inhibitor × 12 months [5][23]
+
+**Goals of care discussions** should be held for elderly patients and those with severe comorbidities. DNR/POLST/advance directives do NOT necessarily preclude intervention. [29]
+
+**Cardiac rehabilitation** referral before discharge (25% reduction in CV mortality). [5][23]`,recommendation:"Admit ICU/CCU. Start GDMT: beta-blocker, high-intensity statin, ACEi/ARB. Continue DAPT ×12 months. Cardiac rehab referral.",treatment:{firstLine:{drug:"Atorvastatin",dose:"80 mg",route:"PO",frequency:"Daily",duration:"Indefinite",notes:"High-intensity statin. Start immediately. No need to wait for lipid panel."},alternative:{drug:"Metoprolol succinate",dose:"25-50 mg",route:"PO",frequency:"Daily",duration:"Indefinite",notes:"Start within 24h if HR and BP permit. Contraindications: HR <60, SBP <100, decompensated HF, AV block, severe reactive airway disease."},monitoring:"Continuous cardiac monitoring. Echo for EF assessment. DAPT (aspirin 81 mg + P2Y12 inhibitor) x 12 months. ACEi/ARB if EF <=40%, HTN, or DM. Cardiac rehab referral before discharge."},confidence:"definitive",citation:[5,23,29]}],b=a.length,c=["Recognition & ECG","ECG Patterns","Initial Therapies","Reperfusion Strategy","Complications & Special","Disposition"],d=[{text:"12-lead ECG within 10 minutes of first medical contact - STEMI is an ECG diagnosis",nodeId:"stemi-start"},{text:"Activate cath lab immediately for confirmed STEMI - goal FMC-to-device ≤90 min",nodeId:"stemi-confirmed"},{text:"Aspirin 162-325 mg chewed + P2Y12 inhibitor loading before/during PCI",nodeId:"stemi-initial-tx"},{text:"Check posterior leads V7-V9 if V1-V3 show ST depression with upright T waves",nodeId:"stemi-posterior"},{text:"Apply Sgarbossa criteria for STEMI diagnosis in LBBB or paced rhythm",nodeId:"stemi-lbbb"},{text:"Load P2Y12 inhibitor early — prasugrel 60 mg or ticagrelor 180 mg preferred over clopidogrel for PCI (avoid prasugrel if prior stroke/TIA, age ≥75, or <60 kg)",nodeId:"stemi-p2y12"},{text:"Do NOT give morphine unless refractory pain - delays P2Y12 absorption, increases mortality",nodeId:"stemi-initial-tx"},{text:"Fibrinolytics within 30 min if PCI not available within 120 min FMC-to-device",nodeId:"stemi-lytics"},{text:"Check right-sided leads for all inferior STEMIs - avoid nitrates if RV involvement",nodeId:"stemi-rv"},{text:"AIVR post-reperfusion is benign - do NOT treat with antidysrhythmics (may cause collapse)",nodeId:"stemi-arrhythmia"}],e=[{num:1,text:"Gokhroo RK, Ranwa BL, Kishor K, et al. Sweating: a Specific Predictor of ST-Segment Elevation Myocardial Infarction Among the Symptoms of Acute Coronary Syndrome (SWIMI Study Group). Clin Cardiol. 2016;39(2):90-95. doi:10.1002/clc.22498. PMID: 26695479."},{num:2,text:"Fanaroff AC, Rymer JA, Goldstein SA, Simel DL, Newby LK. Does This Patient with Chest Pain Have Acute Coronary Syndrome? The Rational Clinical Examination Systematic Review. JAMA. 2015;314(18):1955-1965. doi:10.1001/jama.2015.12735. PMID: 26547467."},{num:3,text:"Brieger D, Eagle KA, Goodman SG, et al. Acute Coronary Syndromes Without Chest Pain, an Underdiagnosed and Undertreated High-Risk Group: Insights from the Global Registry of Acute Coronary Events (GRACE). Chest. 2004;126(2):461-469. doi:10.1378/chest.126.2.461. PMID: 15302732."},{num:4,text:"Thygesen K, Alpert JS, Jaffe AS, et al. Fourth Universal Definition of Myocardial Infarction (2018). Eur Heart J. 2019;40(3):237-269. doi:10.1093/eurheartj/ehy462. PMID: 30165617."},{num:5,text:"O’Gara PT, Kushner FG, Ascheim DD, et al. 2013 ACCF/AHA Guideline for the Management of ST-Elevation Myocardial Infarction. Circulation. 2013;127(4):e362-e425. doi:10.1161/CIR.0b013e3182742cf6. PMID: 23247304."},{num:6,text:"Hassen GW, Talebi S, Fernaine G, Kalantari H. Lead aVL on Electrocardiogram: Emerging as Important Lead in Early Diagnosis of Myocardial Infarction? Am J Emerg Med. 2014;32(7):785-788. doi:10.1016/j.ajem.2014.02.038. PMID: 24792939."},{num:7,text:"Wong C-K, White HD. Patients with Circumflex Occlusions Miss Out on Reperfusion: How to Recognize and Manage Them. Curr Opin Cardiol. 2012;27(4):327-330. doi:10.1097/HCO.0b013e32835482b7. PMID: 22565144."},{num:8,text:"Ibanez B, James S, Agewall S, et al. 2017 ESC Guidelines for the Management of Acute Myocardial Infarction in Patients Presenting with ST-Segment Elevation. Eur Heart J. 2018;39(2):119-177. doi:10.1093/eurheartj/ehx393. PMID: 28886621."},{num:9,text:"Smith SW, Dodd KW, Henry TD, Dvorak DM, Pearce LA. Diagnosis of STEMI in the Presence of Left Bundle Branch Block with the ST-Elevation to S-Wave Ratio in a Modified Sgarbossa Rule. Ann Emerg Med. 2012;60(6):766-776. doi:10.1016/j.annemergmed.2012.07.119. PMID: 22939607."},{num:10,text:"Tabas JA, Rodriguez RM, Seligman HK, Goldschlager NF. Electrocardiographic Criteria for Detecting Acute Myocardial Infarction in Patients with Left Bundle Branch Block: A Meta-Analysis. Ann Emerg Med. 2008;52(4):329-336. doi:10.1016/j.annemergmed.2007.12.006. PMID: 18342992."},{num:11,text:"Harhash AA, Huang JJ, Reddy S, et al. aVR ST Segment Elevation: Acute STEMI or Not? Incidence of an Acute Coronary Occlusion. Am J Med. 2019;132(5):622-630. doi:10.1016/j.amjmed.2018.12.021. PMID: 30639554."},{num:12,text:"Tanguay A, Lebon J, Lau L, Hébert D, Bégin F. Detection of STEMI Using Prehospital Serial 12-Lead Electrocardiograms. Prehosp Emerg Care. 2018;22(4):419-426. doi:10.1080/10903127.2017.1399185. PMID: 29336652."},{num:13,text:"Sabia P, Afrookteh A, Touchstone DA, Keller MW, Esquivel L, Kaul S. Value of Regional Wall Motion Abnormality in the Emergency Room Diagnosis of Acute Myocardial Infarction: A Prospective Study Using Two-Dimensional Echocardiography. Circulation. 1991;84(3 Suppl):I85-I92. PMID: 1884510."},{num:14,text:"Lange RA, Hillis LD. Acute Pericarditis. N Engl J Med. 2004;351(21):2195-2202. doi:10.1056/NEJMcp041997. PMID: 15548780."},{num:15,text:"Hofmann R, James SK, Jernberg T, et al. Oxygen Therapy in Suspected Acute Myocardial Infarction (DETO2X-AMI). N Engl J Med. 2017;377(13):1240-1249. doi:10.1056/NEJMoa1706222. PMID: 28844200."},{num:16,text:"Meine TJ, Roe MT, Chen AY, et al. Association of Intravenous Morphine Use and Outcomes in Acute Coronary Syndromes: Results from the CRUSADE Quality Improvement Initiative. Am Heart J. 2005;149(6):1043-1049. doi:10.1016/j.ahj.2005.02.010. PMID: 15976786."},{num:17,text:"Kubica J, Adamski P, Ostrowska M, et al. Morphine Delays and Attenuates Ticagrelor Exposure and Action in Patients with Myocardial Infarction: The Randomized, Double-Blind, Placebo-Controlled IMPRESSION Trial. Eur Heart J. 2016;37(3):245-252. doi:10.1093/eurheartj/ehv547. PMID: 26491112."},{num:18,text:"Olier I, Sirker A, Hildick-Smith DJR, et al. Association of Different Antiplatelet Therapies with Mortality After Primary Percutaneous Coronary Intervention. Heart. 2018;104(20):1683-1690. doi:10.1136/heartjnl-2017-312366. PMID: 29437885."},{num:19,text:"Wallentin L, Becker RC, Budaj A, et al. Ticagrelor versus Clopidogrel in Patients with Acute Coronary Syndromes (PLATO). N Engl J Med. 2009;361(11):1045-1057. doi:10.1056/NEJMoa0904327. PMID: 19717846."},{num:20,text:"Koski R, Kennedy B. Comparative Review of Oral P2Y(12) Inhibitors. P T. 2018;43(6):352-357. PMID: 29896034. PMCID: PMC5969212."},{num:21,text:"Promes SB, Glauser JM, Smith MD, et al.; American College of Emergency Physicians Clinical Policies Subcommittee. Clinical Policy: Emergency Department Management of Patients Needing Reperfusion Therapy for Acute ST-Segment Elevation Myocardial Infarction. Ann Emerg Med. 2017;70(5):724-739. doi:10.1016/j.annemergmed.2017.09.035. PMID: 29065990."},{num:22,text:"Armstrong PW, Gershlick AH, Goldstein P, et al. Fibrinolysis or Primary PCI in ST-Segment Elevation Myocardial Infarction (STREAM). N Engl J Med. 2013;368(15):1379-1387. doi:10.1056/NEJMoa1301092. PMID: 23473396."},{num:23,text:"Rao SV, O’Donoghue ML, Ruel M, et al. 2025 ACC/AHA/ACEP/NAEMSP/SCAI Guideline for the Management of Patients with Acute Coronary Syndromes. J Am Coll Cardiol. 2025;85(22):2135-2237. doi:10.1016/j.jacc.2024.11.009. PMID: 40013746. Copublished in Circulation. 2025;151(13):e771-e862."},{num:24,text:"Gildea TH, Levis JT. ECG Diagnosis: Accelerated Idioventricular Rhythm. Perm J. 2018;22:17-173. doi:10.7812/TPP/17-173. PMID: 29616912. PMCID: PMC5882183."},{num:25,text:"Meine TJ, Al-Khatib SM, Alexander JH, et al. Incidence, Predictors, and Outcomes of High-Degree Atrioventricular Block Complicating Acute Myocardial Infarction Treated with Thrombolytic Therapy. Am Heart J. 2005;149(4):670-674. doi:10.1016/j.ahj.2004.07.035. PMID: 15990751."},{num:26,text:"Vahdatpour C, Collins D, Goldberg S. Cardiogenic Shock. J Am Heart Assoc. 2019;8(8):e011991. doi:10.1161/JAHA.119.011991. PMID: 30947630."},{num:27,text:"Kinch JW, Ryan TJ. Right Ventricular Infarction. N Engl J Med. 1994;330(17):1211-1217. doi:10.1056/NEJM199404283301707. PMID: 8139631."},{num:28,text:"Mehta LS, Beckie TM, DeVon HA, et al. Acute Myocardial Infarction in Women: A Scientific Statement from the American Heart Association. Circulation. 2016;133(9):916-947. doi:10.1161/CIR.0000000000000351. PMID: 26811316."},{num:29,text:"Engberding N, Wenger NK. Acute Coronary Syndromes in the Elderly. F1000Res. 2017;6:1791. doi:10.12688/f1000research.11064.1. PMID: 29043079."},{num:30,text:"McCord J, Jneid H, Hollander JE, et al. Management of Cocaine-Associated Chest Pain and Myocardial Infarction: A Scientific Statement from the American Heart Association. Circulation. 2008;117(14):1897-1907. doi:10.1161/CIRCULATIONAHA.107.188950. PMID: 18347214."},{num:31,text:"Yannopoulos D, Bartos JA, Aufderheide TP, et al. The Evolving Role of the Cardiac Catheterization Laboratory in the Management of Patients with Out-of-Hospital Cardiac Arrest: A Scientific Statement from the American Heart Association. Circulation. 2019;139(12):e530-e552. doi:10.1161/CIR.0000000000000630. PMID: 30760026."},{num:32,text:"Hochman JS, Lamas GA, Buller CE, et al.; Occluded Artery Trial (OAT) Investigators. Coronary Intervention for Persistent Occlusion After Myocardial Infarction. N Engl J Med. 2006;355(23):2395-2407. doi:10.1056/NEJMoa066139. PMID: 17105759."},{num:33,text:"Van de Werf F, Ristić AD, Averkov OV, et al.; STREAM-2 Investigators. STREAM-2: Half-Dose Tenecteplase or Primary Percutaneous Coronary Intervention in Older Patients with ST-Segment-Elevation Myocardial Infarction: A Randomized, Open-Label Trial. Circulation. 2023;148(9):753-764. doi:10.1161/CIRCULATIONAHA.123.064521. PMID: 37439219."},{num:34,text:"Antman EM, Morrow DA, McCabe CH, et al.; ExTRACT-TIMI 25 Investigators. Enoxaparin versus Unfractionated Heparin with Fibrinolysis for ST-Elevation Myocardial Infarction. N Engl J Med. 2006;354(14):1477-1488. doi:10.1056/NEJMoa060898. PMID: 16537665."},{num:35,text:"Hochman JS, Sleeper LA, Webb JG, et al.; SHOCK Investigators. Early Revascularization in Acute Myocardial Infarction Complicated by Cardiogenic Shock. N Engl J Med. 1999;341(9):625-634. doi:10.1056/NEJM199908263410901. PMID: 10460813."},{num:36,text:"Levy B, Clere-Jehl R, Legras A, et al. Epinephrine versus Norepinephrine for Cardiogenic Shock After Acute Myocardial Infarction (OptimaCC). J Am Coll Cardiol. 2018;72(2):173-182. doi:10.1016/j.jacc.2018.04.051. PMID: 29976291."},{num:37,text:"Wiviott SD, Braunwald E, McCabe CH, et al.; TRITON-TIMI 38 Investigators. Prasugrel versus Clopidogrel in Patients with Acute Coronary Syndromes. N Engl J Med. 2007;357(20):2001-2015. doi:10.1056/NEJMoa0706482. PMID: 17982182."},{num:38,text:"Bainey KR, Welsh RC, Zheng Y, et al. Pharmaco-Invasive Strategy With Half-Dose Tenecteplase in Patients With STEMI: Prespecified Pooled Analysis of Patients Aged ≥75 Years in STREAM-1 and 2. Circ Cardiovasc Interv. 2024;17(12):e014251. doi:10.1161/CIRCINTERVENTIONS.124.014251. PMID: 39689189."},{num:39,text:"Sabatine MS, Cannon CP, Gibson CM, et al.; CLARITY-TIMI 28 Investigators. Addition of Clopidogrel to Aspirin and Fibrinolytic Therapy for Myocardial Infarction with ST-Segment Elevation. N Engl J Med. 2005;352(12):1179-1189. doi:10.1056/NEJMoa050522."},{num:40,text:"Chen ZM, Jiang LX, Chen YP, et al.; COMMIT Collaborative Group. Addition of clopidogrel to aspirin in 45,852 patients with acute myocardial infarction: randomised placebo-controlled trial. Lancet. 2005;366(9497):1607-1621. doi:10.1016/S0140-6736(05)67660-X."}],f=["Chest pain + diaphoresis has the highest likelihood ratio and positive predictive value for STEMI among ACS symptoms.","STEMI is an ECG diagnosis — do NOT wait for troponin results. A negative troponin does not rule out STEMI.","8% of STEMIs are identified only on repeat ECG. Obtain serial ECGs q15-30 min if initial ECG is nondiagnostic but clinical suspicion remains high.","Posterior STEMI (LCx occlusion) accounts for ~3% of acute MIs and is frequently missed. Obtain posterior leads V7-V9 when V1-V3 show ST depression with upright T waves.","In LBBB: Sgarbossa score ≥3 has 98% specificity for STEMI. Modified Sgarbossa (ST/S ratio < -0.25) outperforms the original 3rd criterion.","Routine oxygen in non-hypoxic STEMI patients provides no benefit and may increase infarct size. Administer O2 only if SpO2 <90%.","Morphine delays absorption of P2Y12 inhibitors (ticagrelor, clopidogrel) and was associated with higher mortality in the observational CRUSADE registry. Use only for refractory pain.","AIVR (accelerated idioventricular rhythm) after reperfusion is benign and self-limited. Treating with antidysrhythmics may cause hemodynamic collapse.","33-50% of inferior STEMIs involve the right ventricle. Get right-sided leads. Avoid nitrates and diuretics — these patients are volume-dependent.","Age alone is NOT a reason to withhold reperfusion therapy. Consider half-dose tenecteplase for patients >75 years to reduce ICH risk.","Cocaine-associated STEMI: PCI preferred over fibrinolysis. Avoid pure beta-blockers (unopposed alpha). Use benzodiazepines for symptom control.","Pericarditis mimics STEMI but shows diffuse concave STE without reciprocal changes, PR depression, and chest pain worsened by supine position."];export{b as STEMI_NODE_COUNT,a as STEMI_NODES,c as STEMI_MODULE_LABELS,d as STEMI_CRITICAL_ACTIONS,f as STEMI_CLINICAL_NOTES,e as STEMI_CITATIONS};

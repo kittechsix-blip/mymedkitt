@@ -1,5 +1,5 @@
-// @bedside-search-engine 1.8.1
-// @engine-sha256 2d032a0287dae5082aa0a9ec54f6c77bcf6cf3994302fb0f6d26d81edb3ff64f
+// @bedside-search-engine 1.10.0
+// @engine-sha256 4b2f89c62f918c02be1143fee44ef2052e13ab472a8e66632d3f35e674f92061
 // Vendored from ~/.claude/skills/bedside-search/engine. Do not edit here: change the canonical copy, then run bin/sync-engine.mjs.
 /**
  * Question-aware search for the Home screen (pure, deterministic, offline).
@@ -76,7 +76,7 @@ const INTENTS = [
     { id: 'antidote', strength: STRONG, tight: /antidote|reversal/, title: /antidote|revers|rescue|counteract/, kinds: { drug: 0.1 }, triggers: ['antidote', 'reversal', 'reverse', 'reversing', 'counteract'] },
     { id: 'followup', strength: MEDIUM, tight: /follow|discharge|dispo/, title: /follow|discharge|dispo|admit|return|monitor|surveillance|repeat|observation/, triggers: ['follow up', 'followup', 'disposition', 'dispo', 'admit', 'discharge', 'return precaution', 'monitor', 'monitoring', 'recheck'] },
     { id: 'procedure', strength: MEDIUM, title: /procedure|technique|step by step|placement|insertion|how to|maneuver/, triggers: ['maneuver', 'how to place', 'how do i place', 'how to perform', 'how do i perform', 'how to do', 'how do i do', 'technique', 'procedure', 'step by step', 'placement', 'insert', 'insertion', 'perform'] },
-    { id: 'timing', strength: 0.2, title: /\bwhen\b|timing|within|window|hours?|start/, triggers: ['how long', 'how soon', 'how often', 'timing', 'window'] },
+    { id: 'timing', strength: 0.2, title: /\bwhen\b|timing|within|window|hours?|start/, triggers: ['how long', 'how soon', 'how fast', 'how often', 'timing', 'window'] },
     { id: 'calc', strength: STRONG, tight: /score|calculator|\brule\b/, title: /score|calculator|\brule\b|scale/, kinds: { calc: 0.45 }, triggers: ['calculate', 'calculator', 'calculation', 'score', 'scoring', 'scale', 'rule'] },
 ];
 /** Dropped outright: words that make a sentence a question, not a topic. */
@@ -101,7 +101,7 @@ const ALTS = {
     ams: ['altered mental status'], sob: ['dyspnea', 'shortness of breath'], cp: ['chest pain'], abx: ['antibiotic'], antibiotic: ['antibiotic', 'ceftriaxone', 'vancomycin'],
     uti: ['urinary tract infection'], pna: ['pneumonia'], copd: ['chronic obstructive'], ards: ['acute respiratory distress'],
     dnr: ['code status'], ekg: ['ecg'], ecg: ['ekg'], us: ['ultrasound'], pocus: ['ultrasound'], norepi: ['norepinephrine'], epi: ['epinephrine'], pressors: ['vasopressor'], pressor: ['vasopressor'],
-    ffp: ['plasma'], prbc: ['red blood cell'], mtp: ['massive transfusion'], dic: ['disseminated intravascular coagulation'], lp: ['lumbar puncture'], csf: ['cerebrospinal'],
+    ffp: ['plasma'], prbc: ['red blood cell', 'rbc'], mtp: ['massive transfusion'], dic: ['disseminated intravascular coagulation'], lp: ['lumbar puncture'], csf: ['cerebrospinal'],
     hcg: ['pregnancy'], pid: ['pelvic inflammatory disease'], pep: ['post exposure prophylaxis'], aki: ['acute kidney injury'], ckd: ['chronic kidney disease'],
     rosc: ['post cardiac arrest', 'return of spontaneous circulation'], gi: ['gastrointestinal'], ugib: ['upper gi bleed'], lgib: ['lower gi bleed'], iop: ['intraocular pressure'], aacg: ['angle closure glaucoma'],
     od: ['overdose', 'toxicity', 'poisoning'], overdose: ['toxicity', 'poisoning', 'ingestion', 'od'], toxicity: ['overdose', 'poisoning'], poisoning: ['toxicity', 'overdose'],
@@ -111,6 +111,8 @@ const ALTS = {
     pregnant: ['pregnancy'], pregnancy: ['pregnant'], pediatric: ['peds'], peds: ['pediatric'], paeds: ['pediatric'],
     a1c: ['hemoglobin a1c'], hyperk: ['hyperkalemia'], hypok: ['hypokalemia'], hypona: ['hyponatremia'], hypernatremia: ['sodium'], cabg: ['bypass'],
     anc: ['absolute neutrophil count', 'neutropenia'],
+    lytic: ['fibrinolysis', 'thrombolysis', 'fibrinolytic', 'thrombolytic'],
+    peeing: ['void', 'urinating'], bad: ['severe'],
     naloxone: ['narcan'], narcan: ['naloxone'], flumazenil: ['romazicon'], dilt: ['diltiazem'], dig: ['digoxin'],
 };
 const TRIGGERS = INTENTS.flatMap((d) => d.triggers.map((t) => ({ seq: stems(t), intent: d.id }))).sort((a, b) => b.seq.length - a.seq.length);
@@ -144,6 +146,9 @@ const BIGRAMS = {
     'low anc': ['neutropenia'],
     'low neutrophil': ['neutropenia'],
     'low neutrophils': ['neutropenia'],
+    'platelets drop': ['thrombocytopenia'],
+    'platelet drop': ['thrombocytopenia'],
+    'low platelets': ['thrombocytopenia'],
     'passed out': ['syncope'],
     'collapsed lung': ['pneumothorax'],
     'water on': ['effusion'],
@@ -193,6 +198,12 @@ function rewriteLabs(raw) {
 }
 export function parseQuestion(raw) {
     const ws = rewriteBigrams(words(rewriteLabs(raw)));
+    // Cardiac catheterization shorthand is ambiguous outside a coronary context.
+    if (ws.includes('cath') && ws.some(w => /^(stemi|nstemi|coronary|acs|pci)$/.test(w))) {
+        ws[ws.indexOf('cath')] = 'angiography';
+    }
+    // Count-before-event questions retain their quantity cue, without treating counts as durations.
+    const countBefore = ws.includes('before') && ws.some((w, i) => w === 'how' && ws[i + 1] === 'many');
     const sts = ws.map(stem);
     // words the rewrite introduced (the condition behind a number or a "low X" / "high X"), not words the asker typed
     const typed = new Set(words(raw));
@@ -202,11 +213,15 @@ export function parseQuestion(raw) {
     let dropped = 0;
     let inContext;
     for (let i = 0; i < ws.length;) {
+        if (countBefore && ws[i] === 'many' && ws[i - 1] === 'how') {
+            sequence.push(sts[i++]);
+            continue;
+        }
         const hit = TRIGGERS.find((t) => t.seq.every((s, k) => sts[i + k] === s));
         // "mg" alone is the abbreviation for myasthenia gravis as often as a unit: it is a dose only after a number ("5 mg", "2 mg/kg")
         const bareMg = hit !== undefined && hit.seq.length === 1 && hit.seq[0] === 'mg' && !/^\d/.test(ws[i - 1] ?? '');
         if (hit && ws.length > hit.seq.length && !bareMg) {
-            intents.add(hit.intent);
+            intents.add(hit.intent === 'candidate' && ws[i] === 'when' && ws.includes('after') ? 'timing' : hit.intent);
             sequence.push(...hit.seq);
             i += hit.seq.length;
             dropped++;
@@ -346,6 +361,23 @@ function titleStarts(title, query) {
 /** A synonym match counts this much of a literal match. One named constant: changing it is a version bump, never a per-pair tweak. */
 export const SYNONYM_WEIGHT = 0.5;
 export function createQuestionIndex(docs, opts = {}) {
+    // Scoped vocabulary must not enter global postings or change unrelated word frequencies.
+    const scoped = new Map();
+    docs.forEach(({ scopedTerms: terms }, index) => {
+        if (!terms)
+            return;
+        const cues = terms.whenAny.flatMap(stems);
+        for (const [words, level] of [[terms.keywords, LOC_CTX], [terms.moduleTerms, LOC_PARENT]]) {
+            for (const w of (words ?? []).flatMap(stems)) {
+                const hits = scoped.get(w) ?? [];
+                hits.push({ index, cues, level });
+                scoped.set(w, hits);
+            }
+        }
+    });
+    function scopeFor(word, q) {
+        return scoped.get(stem(word))?.filter(hit => hit.cues.some(c => q.sequence.includes(c)));
+    }
     const prep = docs.map((d) => {
         const sub = stems(d.subtitle).filter((w) => !KIND_WORDS.has(w));
         const kw = d.keywords.filter((k) => k.length <= 80).flatMap(stems);
@@ -647,10 +679,14 @@ export function createQuestionIndex(docs, opts = {}) {
         const required = toks.map((t) => !t.context);
         const exps = toks.map((t) => {
             const e = expand(t.word);
-            return { e, alts: alternatives(t.word), syn: synonymsFor(t.word, q.sequence), viaAlias: consultsOf(e, aliasConsults), viaAcronym: consultsOf(e, acronymConsults) };
+            return { e, scoped: scopeFor(t.word, q), alts: alternatives(t.word), syn: synonymsFor(t.word, q.sequence), viaAlias: consultsOf(e, aliasConsults), viaAcronym: consultsOf(e, acronymConsults) };
         });
         const n = docs.length;
         const locArr = exps.map((p) => locations(p.e, p.alts, p.viaAlias, p.viaAcronym));
+        exps.forEach((p, ti) => {
+            for (const hit of p.scoped ?? [])
+                locArr[ti][hit.index] = Math.max(locArr[ti][hit.index], hit.level);
+        });
         // where a reviewed synonym of the word is found, kept apart from locArr so the word-frequency weights below never see it
         const synArr = exps.map((p) => (p.syn.length ? locations(new Set(), p.syn, new Set(), new Set()) : null));
         const subArr = exps.map((p) => subtitleLocations(p.e));
@@ -667,7 +703,7 @@ export function createQuestionIndex(docs, opts = {}) {
             const w = df === 0 ? 0 : Math.log(1 + n / df) * (toks[ti].context ? 1 : subject);
             // A word no title, heading, parent or keyword in the app ever uses ("doing", "cheapest") is chatter, not a topic:
             // being rare in body text must not make it count for more than an ordinary word, or it sinks every page that lacks it.
-            const named = [...p.e].some((x) => byLevel[0].has(x) || byLevel[1].has(x) || byLevel[2].has(x)) || p.alts.length > 0 || p.viaAlias.size > 0 || p.viaAcronym.size > 0;
+            const named = !!p.scoped?.length || [...p.e].some((x) => byLevel[0].has(x) || byLevel[1].has(x) || byLevel[2].has(x)) || p.alts.length > 0 || p.viaAlias.size > 0 || p.viaAcronym.size > 0;
             return named || subject > 1 ? w : Math.min(w, CHATTER_WEIGHT);
         });
         // A generic task word ("next step", "approach") must not weigh as much as the condition it is asked about. Down-weighted, never dropped,
@@ -824,6 +860,51 @@ export function createQuestionIndex(docs, opts = {}) {
         }
         return consultNames.filter((c) => c.parts.some((p) => p.every((w) => have.has(w)))).map((c) => c.id);
     }
+    // A timing question needs a measured interval or count. Prefer focused passages
+    // that name the action and its timing together over incidental mentions elsewhere.
+    function timingEvidence(doc, q, coverage, location) {
+        if (!doc.text)
+            return 0;
+        const count = q.sequence.includes('many') && q.tokens.some(t => t.word === 'before');
+        if (!count && !q.intents.includes('timing'))
+            return 0;
+        // A named window or schedule is a topic in its own right. Only rerank interval questions.
+        if (!q.tokens.some(t => t.context === 'after') && !q.sequence.some(w => ['fast', 'soon', 'many'].includes(w)))
+            return 0;
+        const lead = doc.text.slice(0, 500);
+        const measure = /\b(?:within|over|after|timing:?)\s*[<>≤≥]?\s*\d+(?:[–-]\d+)?\s*(?:[a-z]+ )?(?:hours?|minutes?|seconds?|days?|units?|hrs?|min)\b/i;
+        if (count ? !/\b\d+(?:[–-]\d+)?\s+(?:[a-z]+ )?(?:units?|doses?|cycles?|attempts?|shocks?)\b/i.test(lead) : !measure.test(lead))
+            return 0;
+        const hard = q.tokens.filter(t => !t.soft);
+        if (hard.length < 2)
+            return 0;
+        const topic = new Set(stems(lead + ' ' + doc.title + ' ' + (doc.parentTitle ?? '')));
+        const matches = hard.filter(t => topic.has(stem(t.word)) || (ALTS[t.word] ?? ALTS[stem(t.word)] ?? []).some(a => stems(a).every(w => topic.has(w))));
+        if (matches.length < 2)
+            return 0;
+        const focused = matches.length === hard.length && coverage >= 0.99;
+        const direct = !count && hard.some(t => !t.context && lead.toLowerCase().includes(t.word + ' within '));
+        // A rate question asks for both the amount and duration in one passage.
+        const rate = q.intents.includes('dose') && focused && location > 0.99;
+        return (focused ? STRONG : WEAK) + (direct ? MEDIUM : 0) + (rate ? STRONG + MEDIUM : 0);
+    }
+    // For bleeding with a named anticoagulant and antidote, prefer a reversal
+    // protocol explicitly naming the former and dosing the latter over unrelated indications.
+    function reversalEvidence(doc, q) {
+        if (!q.intents.includes('dose') || !q.tokens.some(t => /^(bleed|bleeding|hemorrhage)$/.test(t.word))
+            || !/\breversal\b/i.test(doc.title) || !doc.text)
+            return 0;
+        const title = new Set(stems(doc.title));
+        const drugs = q.tokens.filter(t => drugWords.has(stem(t.word)));
+        if (!drugs.some(t => title.has(stem(t.word))))
+            return 0;
+        const lead = new Set(stems(doc.text.slice(0, 150)));
+        const second = drugs.some(t => !title.has(stem(t.word)) &&
+            (lead.has(stem(t.word)) || alternatives(t.word).some(a => a.every(parts => [...parts].some(w => lead.has(w))))));
+        if (doc.text.trimStart().startsWith('|'))
+            return 0; // table rows cannot furnish a readable preview
+        return second && /\d+\s*(mg|mcg|IU|units?)\b/i.test(doc.text) ? STRONG + MEDIUM : 0;
+    }
     function rank(query, limit = 40, debug = false, force = false) {
         const parsed = parseQuestion(query);
         if (!parsed.active && !parsed.wide && !force)
@@ -878,6 +959,7 @@ export function createQuestionIndex(docs, opts = {}) {
                 if (lift)
                     score -= lift * liftShare(h.loc) * Math.min(1, h.cov / MIN_COVERAGE) ** 2;
             }
+            score -= timingEvidence(doc, parsed, h.cov, h.loc) + reversalEvidence(doc, parsed);
             const r = { doc, score, cov: h.cov };
             if (debug)
                 r.why = `base=${h.base.toFixed(3)} loc=${h.loc.toFixed(2)} cov=${h.cov.toFixed(2)} extra=${h.extra} home=${inHome} foreign=${foreign} lift=${intentLift(doc, parsed.intents).toFixed(2)}`;
@@ -933,14 +1015,14 @@ export function createQuestionIndex(docs, opts = {}) {
         if (q.intents.includes('procedure') && toks.some((t) => !present(t.word)))
             return false;
         // a reviewed synonym counts like a built-in alternative here: the word is known, and a page carrying the synonym matches it
-        const per = toks.map((t) => ({ e: expand(t.word), alts: [...alternatives(t.word), ...synonymsFor(t.word, q.sequence)], exact: stem(t.word), short: t.word.length <= 5, subject: t.subject ? stem(t.word) : '' }));
+        const per = toks.map((t) => ({ scoped: scopeFor(t.word, q), e: expand(t.word), alts: [...alternatives(t.word), ...synonymsFor(t.word, q.sequence)], exact: stem(t.word), short: t.word.length <= 5, subject: t.subject ? stem(t.word) : '' }));
         let known = 0;
         for (const p of per) {
             let df = 0;
             // a short word is known only as itself: a typo match ("reset" one edit from "rest") is not knowledge of the word
             for (const w of p.short ? [p.exact] : p.e)
                 df += (postings.get(w) ?? []).length;
-            if (df > 0 || p.alts.length > 0)
+            if (df > 0 || p.scoped?.length || p.alts.length > 0)
                 known++;
         }
         if (known / toks.length < ANSWER_MIN_KNOWN)
@@ -957,7 +1039,7 @@ export function createQuestionIndex(docs, opts = {}) {
             let exactMatched = 0;
             let names = 0;
             for (const p of per) {
-                const inNamed = [...p.e].some((w) => named.has(w)) || hasAlt(p.alts, named);
+                const inNamed = p.scoped?.some(hit => hit.index === i) || [...p.e].some((w) => named.has(w)) || hasAlt(p.alts, named);
                 const inText = [...p.e].some((w) => anywhere.has(w)) || hasAlt(p.alts, anywhere);
                 // a lab reading names its condition: a top result that carries that exact condition in its own text is about it ("K 2.1" -> hypokalemia).
                 // Exact stems only: a typo match would name "hypocalcemia" for "high calcium" (two edits apart) and answer the opposite condition.
@@ -1014,14 +1096,14 @@ const QUANTITY_WORDS = new Set(['number', 'value', 'level', 'threshold', 'cutoff
 const NUMBER_CAP = 3;
 /** The question asks for a figure (a dose intent, a score intent, or a word like goal / cutoff / how much). */
 function wantsNumber(parsed) {
-    return parsed.intents.includes('dose') || parsed.intents.includes('calc') || parsed.sequence.some((w) => QUANTITY_WORDS.has(w));
+    return parsed.intents.includes('timing') || parsed.intents.includes('dose') || parsed.intents.includes('calc') || parsed.sequence.some((w) => QUANTITY_WORDS.has(w));
 }
 /**
  * For a question that asks for a figure: the stretch of `flat` (up to maxLen, verbatim) that carries the
  * topic words, then the most distinct figures. Table markup is skipped (a row of cells is not a readable answer).
  * Returns '' when no stretch has a figure, so the caller keeps its usual preview.
  */
-function numericPreview(flat, want, maxLen) {
+function numericPreview(flat, want, maxLen, timing) {
     const spans = [];
     let at = 0;
     for (const m of flat.matchAll(/(?<=[.!?:;])\s+|\s+[\u2022\u2014]\s+|\s-\s/g)) {
@@ -1045,6 +1127,8 @@ function numericPreview(flat, want, maxLen) {
             continue;
         const have = new Set(stems(win));
         let score = Math.min(figures.size, NUMBER_CAP);
+        if (timing && /\d\s*(?:hours?|minutes?|seconds?|days?|hrs?|min)\b/i.test(win))
+            score += NUMBER_CAP + 1;
         for (const w of want)
             if (have.has(w))
                 score += NUMBER_CAP + 1;
@@ -1090,9 +1174,21 @@ export function previewFor(text, parsed, maxLen = 170, requireMatch = false) {
     });
     if (requireMatch && bestScore <= 0)
         return '';
+    // Adjacent classification headings can run together in flattened prose.
+    // Keep the heading and its interval together, ending before the next category.
+    if (parsed.intents.includes('timing')) {
+        const heads = [...flat.matchAll(/\b[\w-]+ \([A-Z][A-Z0-9-]+\) (?=— )/g)];
+        if (heads.length > 1) {
+            const sections = heads.map((m, i) => flat.slice(m.index, heads[i + 1]?.index).trim());
+            const relevant = sections.filter(s => /\d\s*(?:hours?|minutes?|days?|hrs?|min)\b/i.test(s)
+                && parsed.tokens.some(t => !t.soft && stems(s).includes(stem(t.word))));
+            if (relevant.length === 1 && relevant[0].length <= maxLen)
+                return relevant[0];
+        }
+    }
     if (wantsNumber(parsed)) {
         // topic words only: the intent words ("score", "dose", "how much") say what is asked for, not which passage holds it
-        const q = numericPreview(flat, new Set(parsed.tokens.filter((t) => !t.soft).map((t) => stem(t.word))), maxLen);
+        const q = numericPreview(flat, new Set(parsed.tokens.filter((t) => !t.soft).map((t) => stem(t.word))), maxLen, parsed.intents.includes('timing'));
         if (q)
             return q;
     }
@@ -1177,6 +1273,15 @@ export function buildQuestionDocs(input) {
     }
     for (const c of input.calcs)
         docs.push({ id: c.id, kind: 'calc', title: c.title, subtitle: c.subtitle, keywords: [c.id], calcId: c.id });
+    // Apply adapter vocabulary here so live retrieval and JSON replay see identical postings.
+    if (input.searchTerms)
+        for (const doc of docs) {
+            const terms = input.searchTerms[`${doc.kind}:${doc.id}`];
+            if (terms?.scoped)
+                doc.scopedTerms = terms.scoped;
+            if (terms?.keywords)
+                doc.keywords.push(...terms.keywords);
+        }
     return docs;
 }
 export const DEFAULT_ROUTES = {

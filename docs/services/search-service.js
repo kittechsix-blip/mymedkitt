@@ -9,7 +9,7 @@ import { calculatorDefinition, getAllCalculators } from '../components/calculato
 import { sanitizeSearchInput } from './sanitize.js';
 import { pediSearchAnswer } from '../components/pedi-resus-engine.js';
 import { pedsCardPin } from './peds-card-pin.js';
-import { CLINICAL_SYNONYMS, CONSULT_TITLE_ALIASES, DRUG_SYNONYMS } from './search-synonyms.js';
+import { withSearchVocabulary, CLINICAL_SYNONYMS, CONSULT_TITLE_ALIASES, DRUG_SYNONYMS } from './search-synonyms.js';
 import { oncPin, oncPrefix, setOncEntries } from './onc-search-pin.js';
 import { buildQuestionDocs, createQuestionIndex, drugInput, previewFor, routeFor } from './question-search.js';
 import { createSearchReadiness } from './search-ready.js';
@@ -212,7 +212,7 @@ function ensureQuestionIndex() {
             consults.push({ id: tree.id, title: tree.title, subtitle: tree.subtitle, synonyms: CLINICAL_SYNONYMS[tree.id] ?? [] });
         }
     }
-    const docs = buildQuestionDocs({
+    const docs = buildQuestionDocs(withSearchVocabulary({
         consults,
         nodes: [...rawNodes, ...(answerIndex?.extraNodes ?? [])],
         tricks: rawTricks,
@@ -220,7 +220,7 @@ function ensureQuestionIndex() {
         pages: answerIndex?.pages ?? [],
         drugs: getAllDrugs().map(d => drugInput(d, DRUG_SYNONYMS[d.name.toLowerCase()] ?? [])),
         calcs: getAllCalculators().map(c => ({ id: c.id, title: c.title, subtitle: c.subtitle })),
-    });
+    }));
     // Reviewed pairs baked into the answer index (engine >= 1.7); separate from CLINICAL_SYNONYMS above.
     questionIndex = createQuestionIndex(docs, { synonyms: answerIndex?.synonyms ?? [] });
     questionIndexStale = false;
@@ -491,7 +491,9 @@ function questionToResult(r, previewFor_) {
         const text = d.kind === 'drug' && r.indication ? d.text?.split(' \u2022 ').find(t => t.startsWith(r.indication + ':')) : d.text;
         // a whole page opens at its top: only show a sentence that really mentions the question, else its own subtitle
         const wholePage = d.kind === 'info' && !d.anchor;
-        const p = previewFor(text, previewFor_, 170, wholePage) || (wholePage && d.subtitle && d.subtitle !== d.title ? d.subtitle : '');
+        // Keep the dose alternatives and exclusions together on reversal protocols.
+        const protocol = previewFor_.intents.includes('dose') && /\breversal\b/i.test(d.title) && d.kind === 'node';
+        const p = previewFor(text, previewFor_, protocol ? 630 : previewFor_.intents.includes('timing') ? 320 : 170, wholePage) || (wholePage && d.subtitle && d.subtitle !== d.title ? d.subtitle : '');
         if (p)
             out.preview = p;
     }

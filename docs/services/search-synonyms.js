@@ -1,5 +1,5 @@
 /**
- * Clinical and drug synonyms for the Home search. Pure data (no imports) so the
+ * Clinical and drug synonyms for the Home search. No runtime imports so the
  * Node gold-set test builds exactly the same documents as the app.
  */
 /** Alternative names that should resolve directly in the Home title lookup. */
@@ -38,6 +38,7 @@ export const CONSULT_TITLE_ALIASES = {
 };
 /** Clinical synonyms for common queries */
 export const CLINICAL_SYNONYMS = {
+    'peds-submersion': ['drowning', 'nonfatal drowning', 'non-fatal drowning'],
     'atls': [...CONSULT_TITLE_ALIASES['atls'], 'hemorrhage class', 'hemorrhagic shock class', 'shock class', 'blood loss class', 'class I II III IV hemorrhage', 'Gustilo', 'Gustilo Anderson', 'open fracture grade', 'open fracture classification', 'neurogenic shock vs spinal shock', 'neurogenic vs spinal shock', 'spinal shock', 'cord syndromes', 'central cord syndrome', 'anterior cord syndrome', 'Brown-Sequard', 'ASIA grade', 'ASIA impairment scale', 'thoracotomy indications', 'who gets a thoracotomy', 'ED thoracotomy', 'resuscitative thoracotomy', 'EAST thoracotomy', 'WTA thoracotomy', 'chest tube size', 'needle decompression site', 'tension pneumothorax needle site', 'triangle of safety', 'neck zones', 'zones of the neck', 'penetrating neck hard signs', 'hard signs of vascular injury', 'arterial pressure index', 'ankle brachial index trauma', 'revised trauma score', 'RTS', 'injury severity score', 'ISS', 'shock index trauma', 'SIPA', 'permissive hypotension', 'GCS-P', 'GCS grid', 'Glasgow coma scale bands', 'pelvic binder', 'Young-Burgess', 'TXA timing', 'CRASH-2', 'massive transfusion triggers', 'critical administration threshold', 'FAST accuracy', 'eFAST sensitivity', 'tetanus prophylaxis table', 'field triage criteria', 'CDC triage', 'hypothermia in trauma', 'lethal triad', 'trauma mean arterial pressure spinal cord'],
     'pituitary-emergencies': [...CONSULT_TITLE_ALIASES['pituitary-emergencies'], 'steroids before levothyroxine', 'pituitary panel', 'desmopressin never omit', 'transsphenoidal', 'prolactinoma cabergoline CSF leak', 'incidental pituitary mass', 'apoplexy steroid dose'],
     'penile-emergencies': [...CONSULT_TITLE_ALIASES['penile-emergencies'], 'penile block', 'dorsal slit', 'lidocaine max dose penis', 'foreskin stuck', 'ring removal penis', 'amputated penis', 'urethral foreign body'],
@@ -115,3 +116,44 @@ export const DRUG_SYNONYMS = {
     'epinephrine': ['epi', 'adrenaline', 'pressor'],
     'magnesium': ['mag', 'torsades', 'eclampsia'],
 };
+// Distinguish survivor assessment and disposition from active cardiac arrest.
+const NONFATAL_SUBMERSION = new Set([
+    'submersion-asymptomatic', 'submersion-observation-ed', 'submersion-observation-admit',
+    'submersion-resp-treatment', 'submersion-icu-monitoring', 'submersion-disposition-critical',
+]);
+/** Carry the same vocabulary into offline Home search and exported search replays. */
+export function withSearchVocabulary(input) {
+    const searchTerms = {};
+    const bloodstreamTerms = ['meningococcemia', 'meningococcaemia'];
+    const contactTerms = { scoped: {
+            keywords: bloodstreamTerms,
+            whenAny: ['prophylaxis', 'chemoprophylaxis', 'PEP', 'exposure', 'contact'],
+        } };
+    for (const n of input.nodes) {
+        const keywords = [];
+        if (n.treeId === 'peds-submersion' && NONFATAL_SUBMERSION.has(n.id))
+            keywords.push('nonfatal drowning');
+        const text = [n.title, n.summary, n.body, n.recommendation].join(' ');
+        // Expand standalone abbreviations across conditions, keeping the named condition in the question.
+        if (/\bBP\b/.test(text))
+            keywords.push('blood pressure');
+        const moduleTerms = /meningococcal sepsis/i.test(text) && /Waterhouse.Friderichsen/i.test(text)
+            ? bloodstreamTerms : undefined;
+        if (keywords.length || moduleTerms)
+            searchTerms[`node:${n.treeId}/${n.id}`] = {
+                keywords, scoped: moduleTerms ? { moduleTerms, whenAny: ['complication', 'sequela', 'sequelae'] } : undefined,
+            };
+    }
+    // Keep sibling prophylaxis sections for other organisms distinct.
+    for (const p of input.pages ?? []) {
+        if (/prophylaxis/i.test(p.t) && /\b(meningococcal|meningitidis)\b/i.test(p.t + ' ' + p.s)) {
+            searchTerms[`info:page:${p.p}`] = contactTerms;
+        }
+    }
+    for (const section of input.info) {
+        if (/prophylaxis/i.test(section.h) && /\b(meningococcal|meningitidis)\b/i.test(section.h)) {
+            searchTerms[`info:${section.p}#${section.a}`] = contactTerms;
+        }
+    }
+    return { ...input, searchTerms };
+}
