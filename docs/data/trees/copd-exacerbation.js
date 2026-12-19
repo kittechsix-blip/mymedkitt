@@ -23,7 +23,7 @@ export const COPD_EXACERBATION_NODES = [
         type: 'info',
         module: 1,
         title: 'COPD Exacerbation: Initial Assessment',
-        body: '**Acute Exacerbation of COPD (AECOPD)** - acute worsening of respiratory symptoms requiring additional therapy.\n\n**Cardinal Symptoms (Anthonisen Criteria):**\n- Increased dyspnea\n- Increased sputum volume\n- Increased sputum purulence\n\n**Common Triggers:**\n- Viral infection (50-70%)\n- Bacterial infection (30-50%)\n- Environmental pollutants\n- Medication non-adherence\n- Unknown (30%)\n\n**Initial Actions:**\n1. IV access, cardiac monitor, SpO2\n2. Target SpO2 **88-92%** (avoid hyperoxia)\n3. Discontinue home inhalers initially\n4. Labs: CBC, BMP, VBG/ABG, procalcitonin\n5. CXR (rule out pneumonia, CHF, PTX)\n6. ECG (arrhythmia, RV strain)\n\n**Key Question:** How sick is this patient? [1][2]',
+        body: '**Acute Exacerbation of COPD (AECOPD)** - acute worsening of respiratory symptoms requiring additional therapy.\n\n**Cardinal Symptoms (Anthonisen Criteria):**\n- Increased dyspnea\n- Increased sputum volume\n- Increased sputum purulence\n\n**Common Triggers:**\n- Viral infection (50-70%)\n- Bacterial infection (30-50%)\n- Environmental pollutants\n- Medication non-adherence\n- Unknown (30%)\n\n**Initial Actions:**\n1. IV access, cardiac monitor, SpO2\n2. Target SpO2 **88-92%** (avoid hyperoxia)\n3. Continue home long-acting maintenance inhalers (LABA/LAMA ± ICS); add short-acting bronchodilators\n4. Labs: CBC, BMP, VBG/ABG, procalcitonin\n5. CXR (rule out pneumonia, CHF, PTX)\n6. ECG (arrhythmia, RV strain)\n\n**Key Question:** How sick is this patient? [1][2]',
         images: [{ src: 'images/copd-exacerbation/copd-cxr.jpg', alt: 'PA chest X-ray showing severe COPD with marked hyperinflation, flattened hemidiaphragms, and small cardiac silhouette', caption: 'Severe COPD CXR — hyperinflation, flattened diaphragms, barrel chest configuration. (CC BY-SA 3.0, James Heilman MD, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:COPD.JPG)' }],
         citation: [1, 2],
         next: 'copd-severity',
@@ -309,7 +309,7 @@ export const COPD_EXACERBATION_NODES = [
                 route: 'PO or IV',
                 frequency: 'Once daily',
                 duration: '5 days',
-                notes: 'Good respiratory penetration. Covers atypicals and most Pseudomonas. Watch tendon issues.',
+                notes: 'Good respiratory penetration. Covers atypicals. Boxed warning: tendinitis/tendon rupture, peripheral neuropathy, CNS effects, myasthenia gravis exacerbation; label says reserve for bronchitis exacerbations when there is no alternative. Not reliable alone for Pseudomonas: use or add an anti-pseudomonal beta-lactam.',
             },
             alternative: {
                 drug: 'Piperacillin-Tazobactam',
@@ -363,7 +363,7 @@ export const COPD_EXACERBATION_NODES = [
         type: 'info',
         module: 5,
         title: 'BiPAP Management',
-        body: '**Initial BiPAP Settings:**\n- iPAP: 10 cm H2O\n- ePAP: 5 cm H2O\n- FiO2: Titrate to SpO2 88-92%\n\n**Titration:**\n- Increase iPAP by 2-3 cm every 5-10 min\n- Target: iPAP 18-20 cm / ePAP 8 cm\n- Max practical: ~20 cm iPAP / 8-10 cm ePAP\n\n**Monitoring on BiPAP:**\n- Tidal volume >300-400 mL\n- Minute ventilation >5-6 L/min\n- Respiratory rate trending down\n- Patient comfort and synchrony\n\n**Sedation for BiPAP intolerance:**\n- [Dexmedetomidine](#/drug/dexmedetomidine/copd) preferred (no respiratory depression)\n- Haloperidol 2-5 mg IV if agitated\n- Avoid benzodiazepines/opioids\n\n**Reassess in 2 hours:**\n- If pH improving and RR decreasing - continue\n- If no improvement or worsening - consider intubation [1][2][6]',
+        body: '**Initial BiPAP Settings:**\n- iPAP: 10 cm H2O\n- ePAP: 5 cm H2O\n- FiO2: Titrate to SpO2 88-92%\n\n**Titration:**\n- Increase iPAP by 2-3 cm every 5-10 min\n- Target: iPAP 18-20 cm / ePAP 8 cm\n- Max practical: ~20 cm iPAP / 8-10 cm ePAP\n\n**Monitoring on BiPAP:**\n- Tidal volume >300-400 mL\n- Minute ventilation >5-6 L/min\n- Respiratory rate trending down\n- Patient comfort and synchrony\n\n**Sedation for BiPAP intolerance:**\n- [Dexmedetomidine](#/drug/dexmedetomidine/copd) preferred (no respiratory depression)\n- Haloperidol 2-5 mg IM if agitated. IV use is off-label: continuous ECG monitoring, check QTc, correct K+ and Mg2+, caution with other QT-prolonging drugs (azithromycin, levofloxacin)\n- Avoid benzodiazepines/opioids\n\n**Reassess in 2 hours:**\n- If pH improving and RR decreasing - continue\n- If no improvement or worsening - consider intubation [1][2][6]',
         citation: [1, 2, 6],
         treatment: {
             firstLine: {
@@ -380,7 +380,7 @@ export const COPD_EXACERBATION_NODES = [
                 route: 'IV infusion',
                 frequency: 'Continuous',
                 duration: 'While on BiPAP',
-                notes: 'For BiPAP intolerance. No respiratory depression. Very titratable. BiPAPidex = powerful combination.',
+                notes: 'For BiPAP intolerance. Minimal respiratory depression at sedative doses, but keep monitoring ventilation. Causes bradycardia and hypotension (some fatal per label): continuous HR/BP monitoring, reduce or stop the infusion if they occur. Label limits infusion to 24 hours.',
             },
             monitoring: 'Continuous SpO2, RR, TV/MV on device. ABG/VBG at 2 hours. If pH not improving, escalate care.',
         },
