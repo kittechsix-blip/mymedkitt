@@ -389,7 +389,7 @@ export const COPD_EXACERBATION_NODES: DecisionNode[] = [
       {
         label: 'Contraindication to NIV',
         description: 'Vomiting, unable to protect airway',
-        next: 'copd-hfnc',
+        next: 'copd-intubation',
         urgency: 'urgent',
       },
     ],
