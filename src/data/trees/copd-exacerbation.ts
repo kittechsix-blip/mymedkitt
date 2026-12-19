@@ -480,7 +480,7 @@ export const COPD_EXACERBATION_NODES: DecisionNode[] = [
         duration: 'Until ready to wean to NC',
         notes: 'GOLD 2026 formally endorsed for hypercapnic AECOPD failing or intolerant of NIV. Maximize flow first for CO2 washout. Better tolerated than BiPAP.',
       },
-      monitoring: 'Continuous SpO2, RR, work of breathing. Escalate to BiPAP if worsening or no improvement.',
+      monitoring: 'Continuous SpO2, RR, work of breathing; repeat VBG/ABG at 1-2 hours. If worsening or no improvement: intubate when BiPAP was contraindicated, failed or not tolerated. Trial BiPAP only if it has not yet been tried and is not contraindicated.',
     },
     next: 'copd-niv-response',
 
