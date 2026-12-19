@@ -1,3 +1,4 @@
+import { linkRheumTerms } from './rheum-terms.js';
 // MedKitt — Drug Reference Component
 // Searchable alphabetical drug list + detail modal overlay.
 // Drug names in tree body text use [name](#/drug/id) to open the modal.
@@ -427,6 +428,8 @@ export function showDrugModal(drugId, indicationHint) {
     drawMixLabels(overlayEl); // infusion mix recipes as IV bag labels; text unchanged
     drawKinetics(overlayEl); // onset / peak / duration written in a dose card as a flat strip of cells; text unchanged
     drawMonitoring(overlayEl); // Monitoring as a what / when sheet; text unchanged
+    if (/-(ra|gca|pmr|sle|vasc|ssc|iim)$/.test(drugId) || drug.indications?.includes('Rheumatoid arthritis · adult specialist therapy'))
+        linkRheumTerms(body, drugId);
     document.body.appendChild(overlayEl);
     // Used in: consults whose cards name this drug (index generated at build time)
     const usedIn = buildUsedIn(drugId, (treeId, nodeId) => {
