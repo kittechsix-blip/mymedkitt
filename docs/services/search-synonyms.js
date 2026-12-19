@@ -135,6 +135,17 @@ const NONFATAL_SUBMERSION = new Set([
     'submersion-asymptomatic', 'submersion-observation-ed', 'submersion-observation-admit',
     'submersion-resp-treatment', 'submersion-icu-monitoring', 'submersion-disposition-critical',
 ]);
+/** Standard bedside abbreviations, added to any page that spells out the long form. */
+function standardAbbreviations(text) {
+    const out = [];
+    if (/right lower quadrant/i.test(text))
+        out.push('RLQ');
+    if (/electrolyte/i.test(text))
+        out.push('lytes');
+    if (/intramuscular/i.test(text) || /\bIM\b/.test(text))
+        out.push('IM', 'intramuscular');
+    return out;
+}
 /** Carry the same vocabulary into offline Home search and exported search replays. */
 export function withSearchVocabulary(input) {
     const searchTerms = {};
@@ -151,6 +162,14 @@ export function withSearchVocabulary(input) {
         // Expand standalone abbreviations across conditions, keeping the named condition in the question.
         if (/\bBP\b/.test(text))
             keywords.push('blood pressure');
+        // PJP and Pneumocystis pneumonia are the two standard names; PCP is the older abbreviation still typed at the bedside.
+        if (/\bPJP\b|pneumocystis/i.test(n.title + ' ' + n.summary))
+            keywords.push('PCP', 'Pneumocystis pneumonia');
+        // Red man syndrome, vancomycin flushing syndrome and vancomycin infusion reaction are the same condition.
+        if (/red man syndrome|vancomycin flushing syndrome|vancomycin infusion reaction/i.test(text)) {
+            keywords.push('red man syndrome', 'vancomycin flushing syndrome', 'vancomycin infusion reaction');
+        }
+        keywords.push(...standardAbbreviations(text));
         const moduleTerms = /meningococcal sepsis/i.test(text) && /Waterhouse.Friderichsen/i.test(text)
             ? bloodstreamTerms : undefined;
         if (keywords.length || moduleTerms)
@@ -165,6 +184,11 @@ export function withSearchVocabulary(input) {
         }
     }
     for (const section of input.info) {
+        const abbrevs = standardAbbreviations(section.h + ' ' + section.t);
+        if (abbrevs.length) {
+            const key = `info:${section.p}#${section.a}`;
+            searchTerms[key] = { ...searchTerms[key], keywords: [...(searchTerms[key]?.keywords ?? []), ...abbrevs] };
+        }
         if (/prophylaxis/i.test(section.h) && /\b(meningococcal|meningitidis)\b/i.test(section.h)) {
             searchTerms[`info:${section.p}#${section.a}`] = contactTerms;
         }
