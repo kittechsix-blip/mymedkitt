@@ -592,7 +592,7 @@ Both were read as abstracts only. Our sources give no ED management for a hemato
 Still examine and image the adnexa: after ART a heterotopic or ectopic pregnancy can coexist with an intrauterine finding. See [IUP seen](#/node/ivf-iup-seen). [19, 20, 21]`,
     recommendation: 'The two meta-analyses disagree on preterm birth and our sources give no ED management for a hematoma. Involve OB or the fertility clinic.',
     confidence: 'consider',
-    citation: [40, 41],
+    citation: [19, 20, 21, 40, 41],
     summary: 'Two meta-analyses disagree on preterm birth; no ED management is sourced, so involve OB or the fertility clinic.',
   },
   {
