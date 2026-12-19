@@ -174,7 +174,7 @@ Symptoms of bleeding after retrieval typically start within 12 hours: 92% of sym
 | Large series, 23,827 retrievals | 0.23% (54 of 23,827) [6, 7] |
 | 25-case series | 0.05% (95% CI 0.03% to 0.07%) [12] |
 | Hemoperitoneum series | 0.379% (50 of 13,192): 44 admitted, 20 surgery, 12 transfused [11] |
-| Reviews | 0.06% to 0.27%, and 0.1% to 0.5% [13] |
+| Earlier reports | 0.06% to 0.27% [12], and 0.1% to 0.5% [13] |
 | Ludwig, 1,058 retrievals | No intra-abdominal bleeding [8] |
 | Ozaltin, 1,031 retrievals | No intra-abdominal bleeding [9] |
 
@@ -185,7 +185,7 @@ With a positive pregnancy test or a transfer, a ruptured ectopic or heterotopic 
             { label: 'Positive pregnancy test, or an embryo was transferred', description: 'Ruptured ectopic or heterotopic pregnancy', next: 'ivf-ectopic', urgency: 'critical' },
             { label: 'Not pregnant: bleeding after retrieval', description: 'Intra-abdominal hemorrhage', next: 'ivf-bleed', urgency: 'critical' },
         ],
-        citation: [7, 8, 9, 11, 12, 13, 20, 21],
+        citation: [6, 7, 8, 9, 11, 12, 13, 20, 21],
         summary: 'Shock or a rigid belly after retrieval is bleeding until proven otherwise; with a positive test, add ruptured ectopic.',
         safetyLevel: 'critical',
     },
@@ -371,7 +371,7 @@ Image credits: [Timeline page](#/info/ivf-timeline).`,
             { label: 'Mild or moderate features', description: 'Bloated, nauseated, enlarged ovaries', next: 'ivf-ohss-mild', urgency: 'urgent' },
             { label: 'Sudden severe one-sided pain', description: 'Do not stop at OHSS: torsion', next: 'ivf-torsion', urgency: 'critical' },
         ],
-        citation: [1, 2, 44, 58],
+        citation: [1, 2, 4, 44, 58],
         summary: 'Count days since the trigger, stage by features, then open the OHSS consult. This consult gives no fluid plan.',
         safetyLevel: 'warning',
         calculatorLinks: [
@@ -582,7 +582,7 @@ Both were read as abstracts only. Our sources give no ED management for a hemato
 Still examine and image the adnexa: after ART a heterotopic or ectopic pregnancy can coexist with an intrauterine finding. See [IUP seen](#/node/ivf-iup-seen). [19, 20, 21]`,
         recommendation: 'The two meta-analyses disagree on preterm birth and our sources give no ED management for a hematoma. Involve OB or the fertility clinic.',
         confidence: 'consider',
-        citation: [40, 41],
+        citation: [19, 20, 21, 40, 41],
         summary: 'Two meta-analyses disagree on preterm birth; no ED management is sourced, so involve OB or the fertility clinic.',
     },
     {
