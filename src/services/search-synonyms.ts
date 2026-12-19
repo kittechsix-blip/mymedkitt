@@ -146,6 +146,7 @@ const NONFATAL_SUBMERSION = new Set([
 function standardAbbreviations(text: string): string[] {
   const out: string[] = [];
   if (/right lower quadrant/i.test(text)) out.push('RLQ');
+  if (/electrolyte/i.test(text)) out.push('lytes');
   if (/intramuscular/i.test(text) || /\bIM\b/.test(text)) out.push('IM', 'intramuscular');
   return out;
 }
