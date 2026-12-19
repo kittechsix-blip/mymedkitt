@@ -156,6 +156,8 @@ export function withSearchVocabulary(input: BuildInput): BuildInput {
     const text = [n.title, n.summary, n.body, n.recommendation].join(' ');
     // Expand standalone abbreviations across conditions, keeping the named condition in the question.
     if (/\bBP\b/.test(text)) keywords.push('blood pressure');
+    // PJP and Pneumocystis pneumonia are the two standard names; PCP is the older abbreviation still typed at the bedside.
+    if (/\bPJP\b|pneumocystis/i.test(n.title + ' ' + n.summary)) keywords.push('PCP', 'Pneumocystis pneumonia');
     const moduleTerms = /meningococcal sepsis/i.test(text) && /Waterhouse.Friderichsen/i.test(text)
       ? bloodstreamTerms : undefined;
     if (keywords.length || moduleTerms) searchTerms[`node:${n.treeId}/${n.id}`] = {

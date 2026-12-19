@@ -1,5 +1,5 @@
-// @bedside-search-engine 1.10.0
-// @engine-sha256 4b2f89c62f918c02be1143fee44ef2052e13ab472a8e66632d3f35e674f92061
+// @bedside-search-engine 1.10.1
+// @engine-sha256 904428721f86f7d15d7a9f1ef4c221af4d99e5bfaf2659b69f6c5b773d84dd20
 // Vendored from ~/.claude/skills/bedside-search/engine. Do not edit here: change the canonical copy, then run bin/sync-engine.mjs.
 /**
  * Question-aware search for the Home screen (pure, deterministic, offline).
@@ -574,6 +574,16 @@ export function createQuestionIndex(docs: readonly QDoc[], opts: { synonyms?: re
     if (l) l.push(w);
     else byShape.set(key, [w]);
   }
+  // Short words the content only ever writes in capitals (DRESS, PEEP, DOAC) are acronyms: typed alone they name that exact term, never a prefix of longer words ("dress" is not "dressing").
+  const upperSeen = new Set<string>();
+  const otherSeen = new Set<string>();
+  for (const d of docs) {
+    for (const m of [d.title, d.subtitle, d.text ?? '', ...d.keywords].join(' ').matchAll(/[A-Za-z]{3,5}/g)) {
+      const f = m[0].toLowerCase();
+      (m[0] === m[0].toUpperCase() ? upperSeen : otherSeen).add(f);
+    }
+  }
+  const acronymOnly = (s: string) => upperSeen.has(s) && !otherSeen.has(s);
   const lowerBound = (prefix: string) => {
     let lo = 0;
     let hi = vocabSorted.length;
@@ -650,7 +660,7 @@ export function createQuestionIndex(docs: readonly QDoc[], opts: { synonyms?: re
     const out = new Set<string>([s]);
     const known = postings.has(s);
     const k = known ? 0 : s.length >= 9 ? 2 : s.length >= 5 ? 1 : 0;
-    if (s.length >= 3) for (let i = lowerBound(s); i < vocabSorted.length && vocabSorted[i].startsWith(s); i++) out.add(vocabSorted[i]);
+    if (s.length >= 3 && !(known && acronymOnly(s))) for (let i = lowerBound(s); i < vocabSorted.length && vocabSorted[i].startsWith(s); i++) out.add(vocabSorted[i]);
     // noun and adjective forms: hyponatremia / hyponatremic, ischemia / ischemic
     const root = s.length >= 8 ? s.replace(/(emia|emic)$/, 'emi') : s;
     if (root !== s) for (let i = lowerBound(root); i < vocabSorted.length && vocabSorted[i].startsWith(root); i++) out.add(vocabSorted[i]);
