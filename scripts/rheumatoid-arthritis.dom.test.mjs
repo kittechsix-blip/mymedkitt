@@ -96,6 +96,8 @@ test('All five rheumatology consults in cold offline tabs', {timeout:120000},asy
    await tab.goto(route);
    await tab.waitForSelector(CARD);
    assert.match(await tab.locator(CARD).last().innerText(), title);
+   await tab.locator(CARD+' .rheum-diagnosis').click();
+   await tab.locator('[data-info-page-id^="rheum-dx-"]').waitFor();
  }
  await ctx.close();
 });
@@ -277,4 +279,56 @@ test('Systemic sclerosis mobile · specialty, emergency shortcuts and search', a
   await page.getByText(/Systemic Sclerosis/i).first().waitFor();
   assert.deepEqual(page.errs, []);
   await ctx.close();
+});
+
+test('Symptom launcher and all eight undiagnosed pathways preserve consult state', async () => {
+  const {ctx,page}=await open();
+  page.setDefaultTimeout(8000);
+  try {
+    await page.goto(base+'?bundle=1#/',{waitUntil:'domcontentloaded'});
+    await page.locator('.category-card-v2').filter({hasText:'Rheumatology'}).click();
+    const launch = page.getByRole('button',{name:'Start with symptoms'});
+    await launch.click();
+    await page.locator('[data-info-page-id="rheum-dx-start"] [data-link-id="rheum-dx-ra"]').click();
+    await page.locator('[data-info-page-id="rheum-dx-ra"] [data-link-id="rheumatoid-arthritis/node/ra-hot"]').click();
+    await page.locator(CARD+'[data-node-id="ra-hot"]').waitFor();
+    assert.equal(await page.locator('.rheum-diagnosis').count(),0);
+    await page.goto(base+'?bundle=1#/category/rheumatology',{waitUntil:'domcontentloaded'});
+    await launch.click();
+    await page.locator('[data-info-page-id="rheum-dx-start"] [data-link-id="rheum-dx-ra"]').click();
+    await page.locator('[data-info-page-id="rheum-dx-ra"] [data-link-id="rheumatoid-arthritis"]').click();
+    await page.locator(CARD+'[data-node-id="ra-start"]').waitFor();
+    for (const [tree,key] of Object.entries({
+      'rheumatoid-arthritis':'ra','giant-cell-arteritis-pmr':'gca','systemic-lupus-erythematosus':'sle',
+      'systemic-vasculitis':'vasc','systemic-sclerosis':'ssc','acute-monoarthritis-hub':'mono',
+      'septic-arthritis':'septic',gout:'gout',
+    })) {
+      await page.goto(base+B+tree,{waitUntil:'domcontentloaded'});
+      const button=page.locator(CARD+' .rheum-diagnosis');
+      await page.waitForFunction(id => location.hash.endsWith('/'+id),tree);
+      await button.first().waitFor();
+      const link=page.url();
+      await button.first().click();
+      const modal=page.locator('[data-info-page-id="rheum-dx-'+key+'"]');
+      await modal.waitFor();
+      for (const width of [320,390]) {
+        await page.setViewportSize({width,height:844});
+        assert.ok(await modal.locator('.info-modal-body').evaluate(el=>el.scrollWidth<=el.clientWidth+1),tree);
+      }
+      await modal.getByRole('button',{name:'Close',exact:true}).first().click();
+      await modal.waitFor({state:'detached'});
+      assert.equal(page.url(),link);
+      assert.equal(await button.count(),1);
+    }
+    await page.goto(base+B+'hip-pain-hub',{waitUntil:'domcontentloaded'});
+    await page.waitForFunction(()=>!document.querySelector('.rheum-diagnosis') && !!document.querySelector('.decision-card--active'));
+    await page.evaluate(()=>{
+      localStorage.removeItem('medkitt-full-access');
+      localStorage.setItem('medkitt-shared-consults',JSON.stringify(['rheumatoid-arthritis']));
+    });
+    await page.goto(url());
+    await page.locator(CARD+'[data-node-id="ra-start"]').waitFor();
+    assert.equal(await page.locator('.rheum-diagnosis').count(),0);
+    assert.deepEqual(page.errs,[]);
+  } finally { await ctx.close(); }
 });
