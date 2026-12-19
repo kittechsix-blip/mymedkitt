@@ -365,6 +365,7 @@ export const TREE_REGISTRY = {
   'cauda-equina':     { prefix: 'CAUDA_EQUINA',        entryNodeId: 'ces-start',          categoryId: 'neurology' },
   'giant-cell-arteritis-pmr': { prefix: 'GIANT_CELL_ARTERITIS_PMR', entryNodeId: 'gca-start', categoryId: 'rheumatology' },
   'systemic-lupus-erythematosus': { prefix: 'SYSTEMIC_LUPUS_ERYTHEMATOSUS', entryNodeId: 'sle-start', categoryId: 'rheumatology' },
+  'systemic-vasculitis': { prefix: 'SYSTEMIC_VASCULITIS', entryNodeId: 'vasc-start', categoryId: 'rheumatology' },
   'rheumatoid-arthritis': { prefix: 'RHEUMATOID_ARTHRITIS', entryNodeId: 'ra-start', categoryId: 'rheumatology' },
   'radiculopathies': { prefix: 'RADICULOPATHIES', entryNodeId: 'rad-start', categoryId: 'neurology' },
   'cervical-spine-nontraumatic': { prefix: 'CERVICAL_SPINE_NONTRAUMATIC', entryNodeId: 'csnt-start', categoryId: 'emergency-medicine' },

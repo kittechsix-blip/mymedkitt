@@ -64,6 +64,17 @@ test('a short alias never matches part of a name, and two equally good drugs giv
   assert.equal(findDrugIdByName('Normal saline bolus'), undefined);
 });
 
+test('GCA orders and lupus-specific names resolve without taking over general oral rows', () => {
+  for (const [name, route, id] of [
+    ['Methylprednisolone (Solu-Medrol · GCA)', 'IV infusion', 'methylprednisolone-gca'],
+    ['Prednisone (GCA and PMR)', 'PO', 'prednisone-gca'],
+    ['Ibuprofen (lupus pericarditis)', 'PO', 'ibuprofen-sle'],
+    ['Colchicine (lupus pericarditis)', 'PO', 'colchicine-sle'],
+    ['Ibuprofen', 'PO', 'ibuprofen'],
+    ['Colchicine', 'PO', 'colchicine'],
+  ]) assert.equal(findDrugIdByName(name, route), id, name);
+});
+
 test('every order-sheet row in the data: a link is only ever to a drug the row names, as a whole word', async () => {
   const { rows, pairs, nodesWithTreatment } = await collectOrderRows();
   assert.ok(rows.size > 600 && nodesWithTreatment > 800, `rows=${rows.size} nodes=${nodesWithTreatment}`);

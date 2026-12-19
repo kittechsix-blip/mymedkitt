@@ -82,7 +82,7 @@ test('RA mobile navigation, tools, pharmacy and search', async()=>{
  const search=p.locator('input[placeholder*="Search or ask"]').first();await search.fill('ra flare');await p.waitForTimeout(700);assert.match(await p.locator('body').innerText(),/Rheumatoid Arthritis/i);
  assert.deepEqual(p.errs,[]);await ctx.close()
 });
-test('All three rheumatology consults in cold offline tabs', {timeout:120000},async()=>{
+test('All four rheumatology consults in cold offline tabs', {timeout:120000},async()=>{
  const {ctx,page}=await open('allow');await page.goto(base+B+'hip-pain-hub');await page.waitForSelector(CARD);assert.ok(await ready(page));await page.waitForTimeout(1600);
  // The first load installs the worker. Reload under its control to save
  // the localhost-only ?bundle=1 URL, as in bundle.dom.test.mjs.
@@ -91,7 +91,7 @@ test('All three rheumatology consults in cold offline tabs', {timeout:120000},as
  await page.waitForFunction(async () => !!(await caches.match(location.href.split('#')[0])));
  override = () => null;
  await ctx.setOffline(true);
- for (const [route, title] of [[url(), /what changed/i], [gcaUrl(), /any ischemia/i], [sleUrl(), /changing today/i]]) {
+ for (const [route, title] of [[url(), /what changed/i], [gcaUrl(), /any ischemia/i], [sleUrl(), /changing today/i], [vascUrl(), /which organ is at risk/i]]) {
    const tab = await ctx.newPage();
    await tab.goto(route);
    await tab.waitForSelector(CARD);
@@ -107,7 +107,7 @@ test('GCA and PMR · specialty, tools, oral cap and search', async () => {
   page.setDefaultTimeout(10000);
   await page.goto(base + '?bundle=1#/');
   const category = page.locator('.category-card-v2').filter({hasText: 'Rheumatology'});
-  assert.match(await category.innerText(), /6/);
+  assert.match(await category.innerText(), /7/);
   await category.click();
   await page.getByText('Giant Cell Arteritis & Polymyalgia Rheumatica', {exact: true}).first().click();
   await page.waitForSelector(CARD);
@@ -198,6 +198,44 @@ test('SLE mobile · specialty, emergency shortcuts, dosing and search', async ()
   await page.goto(base + '?bundle=1#/', {waitUntil: 'domcontentloaded'});
   await page.locator('input[placeholder*="Search or ask"]').first().fill('lupus nephritis');
   await page.getByText(/Systemic Lupus Erythematosus/i).first().waitFor();
+  assert.deepEqual(page.errs, []);
+  await ctx.close();
+});
+
+const vascUrl = () => base + B + 'systemic-vasculitis';
+test('Vasculitis mobile · specialty, emergency shortcuts and search', async () => {
+  const {ctx, page} = await open();
+  page.setDefaultTimeout(10000);
+  await page.goto(base + '?bundle=1#/', {waitUntil: 'domcontentloaded'});
+  await page.locator('.category-card-v2').filter({hasText: 'Rheumatology'}).click();
+  await page.getByText('Systemic Vasculitis', {exact: true}).first().click();
+  await page.waitForSelector(CARD);
+  for (const width of [390, 375, 320]) {
+    await page.setViewportSize({width, height: 844});
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+    assert.match(await page.locator(CARD).last().innerText(), /which organ is at risk/i);
+  }
+  await page.setViewportSize({width: 390, height: 844});
+  const tools = {
+    'Lung bleed': /diffuse alveolar hemorrhage/i, Workup: /vasculitis workup/i, Kidney: /kidney function deteriorating/i,
+    Purpura: /purpura confined/i, Ischemia: /perfusion threatened/i, Patterns: /compare vasculitis patterns/i,
+    'Induction / PLEX': /induction and plasma exchange/i, Drugs: /vasculitis medications/i,
+    Disposition: /safe disposition/i, Stop: /avoid these errors/i,
+  };
+  for (const [label, expected] of Object.entries(tools)) {
+    await page.reload({waitUntil: 'domcontentloaded'});
+    await page.waitForSelector(CARD);
+    const inline = page.locator('.contextual-toolbar__item').filter({hasText: label});
+    if (await inline.count()) await inline.first().click();
+    else {
+      await page.locator('.toolbar-tools-btn').click();
+      await page.locator('.toolbar-tools-item').filter({hasText: label}).first().click();
+    }
+    await page.getByText(expected).first().waitFor();
+  }
+  await page.goto(base + '?bundle=1#/', {waitUntil: 'domcontentloaded'});
+  await page.locator('input[placeholder*="Search or ask"]').first().fill('pulmonary renal syndrome');
+  await page.getByText(/Systemic Vasculitis/i).first().waitFor();
   assert.deepEqual(page.errs, []);
   await ctx.close();
 });

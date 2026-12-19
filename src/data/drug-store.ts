@@ -1,5 +1,6 @@
 import { GCA_DRUGS } from './new-content/gca-drugs.js';
 import { SLE_DRUGS } from './new-content/sle-drugs.js';
+import { VASC_DRUGS } from './new-content/vasc-drugs.js';
 import { RA_DRUGS } from './new-content/ra-drugs.js';
 import { HG_DRUGS } from './new-content/hyperglycemia-drugs.js';
 import { HTN_DRUGS } from './new-content/hypertension-drugs.js';
@@ -15774,6 +15775,7 @@ export const ALL_DRUGS: DrugEntry[] = [
   GADOTERATE,
   ...GCA_DRUGS,
   ...SLE_DRUGS,
+  ...VASC_DRUGS,
   ...RA_DRUGS,
   ...DRUGS_HTN_PHEO,
   ...DRUGS_ARDS_BCT,
@@ -16209,8 +16211,8 @@ function entryFacts(d: DrugEntry) {
   if (/\bIN\b/.test(own)) routes.add('intranasal');
   const carried = `${own} ${d.dosing.map((x) => `${x.indication} ${x.regimen}`).join(' ')}`;
   const ind = [...d.name.matchAll(/\(([^)]*)\)/g)].map((m) => m[1])
-    .filter((x) => /\b(?:hypertension|ed bridge|asthma|bronchodilation|prokinetic|dental)\b/i.test(x))
-    .flatMap((x) => x.toLowerCase().match(/hypertension|ed bridge|asthma|bronchodilation|prokinetic|dental/g) ?? []);
+    .filter((x) => /\b(?:hypertension|ed bridge|asthma|bronchodilation|prokinetic|dental|lupus pericarditis)\b/i.test(x))
+    .flatMap((x) => x.toLowerCase().match(/hypertension|ed bridge|asthma|bronchodilation|prokinetic|dental|lupus pericarditis/g) ?? []);
   f = { routes, salts: tagsOf(own, SALT_WORDS), named: strengthsOf(`${d.name} ${d.genericName}`), carried, indicationWords: ind };
   ENTRY_FACTS.set(d.id, f);
   return f;
