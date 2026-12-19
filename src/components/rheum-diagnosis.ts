@@ -7,6 +7,7 @@ export const RHEUM_DIAGNOSIS: Record<string, readonly [string, string]> = {
   'systemic-lupus-erythematosus': ['sle-start', 'rheum-dx-sle'],
   'systemic-vasculitis': ['vasc-start', 'rheum-dx-vasc'],
   'systemic-sclerosis': ['ssc-start', 'rheum-dx-ssc'],
+  'inflammatory-myopathies': ['iim-start', 'rheum-dx-iim'],
   'acute-monoarthritis-hub': ['mono-start', 'rheum-dx-mono'],
   'septic-arthritis': ['sa-start', 'rheum-dx-septic'],
   'gout': ['gout-start', 'rheum-dx-gout'],

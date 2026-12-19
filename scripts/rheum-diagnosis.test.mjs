@@ -6,12 +6,12 @@ import { INFO_PAGES } from '../docs/data/info-pages.js';
 import { RHEUM_DX_PAGES as pages } from '../docs/data/new-content/rheum-dx.js';
 import { TREE_REGISTRY } from './tree-registry.mjs';
 
-test('Symptom guide connects all eight presentations with cited, indexed sections and valid routes', () => {
+test('Symptom guide connects all nine presentations with cited, indexed sections and valid routes', () => {
   const trees = new Set(DEFAULT_CATEGORIES.flatMap(c => c.decisionTrees.map(t => t.id)));
   const index = JSON.parse(readFileSync(new URL('../docs/data/search-answer-index.json',import.meta.url),'utf8')).info;
   const owner = JSON.parse(readFileSync(new URL('../docs/data/node-tree-map.json',import.meta.url),'utf8')).map;
   const hub = JSON.stringify(pages['rheum-dx-start']);
-  assert.equal(Object.keys(pages).length, 9);
+  assert.equal(Object.keys(pages).length, 10);
   for (const [id,page] of Object.entries(pages)) {
     assert.equal(INFO_PAGES[id],page);
     assert.ok(page.citations.length >= 3);
@@ -35,6 +35,6 @@ test('Early disease and negative tests do not falsely close the differential', (
     ra:/normal early films cannot exclude RA/, gca:/Do not wait for imaging or biopsy/,
     sle:/positive ANA alone/i, vasc:/Hemoptysis can be absent/, ssc:/95 to 120/,
     mono:/cannot exclude deep infection/, septic:/Crystals do not exclude coinfection/,
-    gout:/at least two weeks/,
+    gout:/at least two weeks/, iim:/Normal CK does not exclude/,
   })) assert.match(JSON.stringify(pages['rheum-dx-'+key]),re);
 });

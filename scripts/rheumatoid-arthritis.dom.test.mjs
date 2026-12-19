@@ -82,7 +82,7 @@ test('RA mobile navigation, tools, pharmacy and search', async()=>{
  const search=p.locator('input[placeholder*="Search or ask"]').first();await search.fill('ra flare');await p.waitForTimeout(700);assert.match(await p.locator('body').innerText(),/Rheumatoid Arthritis/i);
  assert.deepEqual(p.errs,[]);await ctx.close()
 });
-test('All five rheumatology consults in cold offline tabs', {timeout:120000},async()=>{
+test('All six rheumatology consults in cold offline tabs', {timeout:120000},async()=>{
  const {ctx,page}=await open('allow');await page.goto(base+B+'hip-pain-hub');await page.waitForSelector(CARD);assert.ok(await ready(page));await page.waitForTimeout(1600);
  // The first load installs the worker. Reload under its control to save
  // the localhost-only ?bundle=1 URL, as in bundle.dom.test.mjs.
@@ -91,7 +91,7 @@ test('All five rheumatology consults in cold offline tabs', {timeout:120000},asy
  await page.waitForFunction(async () => !!(await caches.match(location.href.split('#')[0])));
  override = () => null;
  await ctx.setOffline(true);
- for (const [route, title] of [[url(), /what changed/i], [gcaUrl(), /any ischemia/i], [sleUrl(), /changing today/i], [vascUrl(), /which organ is at risk/i], [sscUrl(), /scleroderma.*what changed/i]]) {
+ for (const [route, title] of [[url(), /what changed/i], [gcaUrl(), /any ischemia/i], [sleUrl(), /changing today/i], [vascUrl(), /which organ is at risk/i], [sscUrl(), /scleroderma.*what changed/i], [iimUrl(), /muscle weakness.*what changed/i]]) {
    const tab = await ctx.newPage();
    await tab.goto(route);
    await tab.waitForSelector(CARD);
@@ -109,7 +109,7 @@ test('GCA and PMR · specialty, tools, oral cap and search', async () => {
   page.setDefaultTimeout(10000);
   await page.goto(base + '?bundle=1#/');
   const category = page.locator('.category-card-v2').filter({hasText: 'Rheumatology'});
-  assert.match(await category.innerText(), /8/);
+  assert.match(await category.innerText(), /9/);
   await category.click();
   await page.getByText('Giant Cell Arteritis & Polymyalgia Rheumatica', {exact: true}).first().click();
   await page.waitForSelector(CARD);
@@ -281,7 +281,7 @@ test('Systemic sclerosis mobile · specialty, emergency shortcuts and search', a
   await ctx.close();
 });
 
-test('Symptom launcher and all eight undiagnosed pathways preserve consult state', async () => {
+test('Symptom launcher and all nine undiagnosed pathways preserve consult state', async () => {
   const {ctx,page}=await open();
   page.setDefaultTimeout(8000);
   try {
@@ -300,7 +300,7 @@ test('Symptom launcher and all eight undiagnosed pathways preserve consult state
     await page.locator(CARD+'[data-node-id="ra-start"]').waitFor();
     for (const [tree,key] of Object.entries({
       'rheumatoid-arthritis':'ra','giant-cell-arteritis-pmr':'gca','systemic-lupus-erythematosus':'sle',
-      'systemic-vasculitis':'vasc','systemic-sclerosis':'ssc','acute-monoarthritis-hub':'mono',
+      'systemic-vasculitis':'vasc','systemic-sclerosis':'ssc','inflammatory-myopathies':'iim','acute-monoarthritis-hub':'mono',
       'septic-arthritis':'septic',gout:'gout',
     })) {
       await page.goto(base+B+tree,{waitUntil:'domcontentloaded'});
@@ -331,4 +331,50 @@ test('Symptom launcher and all eight undiagnosed pathways preserve consult state
     assert.equal(await page.locator('.rheum-diagnosis').count(),0);
     assert.deepEqual(page.errs,[]);
   } finally { await ctx.close(); }
+});
+
+const iimUrl = () => base + B + 'inflammatory-myopathies';
+test('Inflammatory myopathies mobile · specialty, emergency shortcuts and search', async () => {
+  const {ctx, page} = await open();
+  page.setDefaultTimeout(10000);
+  await page.goto(base + '?bundle=1#/', {waitUntil: 'domcontentloaded'});
+  await page.locator('.category-card-v2').filter({hasText: 'Rheumatology'}).click();
+  await page.getByText('Inflammatory Myopathies', {exact: true}).first().click();
+  await page.waitForSelector(CARD);
+  for (const width of [390, 375, 320]) {
+    await page.setViewportSize({width, height: 844});
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+    assert.match(await page.locator(CARD).last().innerText(), /muscle weakness.*what changed/i);
+  }
+  await page.setViewportSize({width: 390, height: 844});
+  const tools = {
+    Breathing: /muscle, lung or both/i, Swallow: /dysphagia and aspiration risk/i,
+    Localize: /localize the weakness/i, CK: /interpreting CK/i, Compare: /compare myopathy patterns/i,
+    'Skin signs': /skin signs of myositis/i, Antibodies: /myositis antibody guide/i,
+    'Cancer risk': /cancer risk in adult myositis/i, Disposition: /disposition and safe follow-up/i,
+    Stop: /avoid these errors/i, Drugs: /myositis medications/i,
+  };
+  for (const [label, expected] of Object.entries(tools)) {
+    await page.reload({waitUntil: 'domcontentloaded'});
+    await page.waitForSelector(CARD);
+    const inline = page.locator('.contextual-toolbar__item').filter({hasText: label});
+    if (await inline.count()) await inline.first().click();
+    else {
+      await page.locator('.toolbar-tools-btn').click();
+      await page.locator('.toolbar-tools-item').filter({hasText: label}).first().click();
+    }
+    await page.getByText(expected).first().waitFor();
+  }
+  await page.getByText('Pharmacy details', {exact:true}).nth(2).click();
+  await page.locator('.drug-window .dose-calc-link').first().click();
+  for (const [weight,dose] of [[60,24],[100,40]]) {
+    await page.getByLabel('Patient weight in kg').first().fill(String(weight));
+    await page.locator('.dose-calc-go-btn:visible').first().click();
+    assert.match(await page.locator('.dose-calc-result-value:visible').first().innerText(),new RegExp(dose + '\\s*g'));
+  }
+  await page.goto(base + '?bundle=1#/', {waitUntil: 'domcontentloaded'});
+  await page.locator('input[placeholder*="Search or ask"]').first().fill('dermatomyositis');
+  await page.getByText(/Inflammatory Myopathies/i).first().waitFor();
+  assert.deepEqual(page.errs, []);
+  await ctx.close();
 });

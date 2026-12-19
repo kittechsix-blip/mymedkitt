@@ -1,3 +1,4 @@
+import { IIM_SOURCES } from './iim-drugs.js';
 import type { InfoPage } from '../info-pages.js';
 
 const refs = {
@@ -38,12 +39,13 @@ function guide(key: string, title: string, subtitle: string, sections: Row[], so
 const guides = [
   guide('start', 'Start with symptoms', 'Adult with no established rheumatologic diagnosis', [
     ['Unstable or rapidly worsening', 'Stabilize first. Treat [probable sepsis or shock](#/tree/sepsis) immediately. New visual loss, severe dyspnea, a threatened digit or new kidney injury needs emergency assessment before outpatient testing.'],
+    ['Difficulty rising, lifting or swallowing', 'Check breathing and cough first. [Muscle weakness with or without a rash](#/info/rheum-dx-iim) · [Broader weakness assessment](#/tree/proximal-weakness-hub)'],
     ['One hot or swollen joint', '[Localize the pain](#/info/rheum-dx-mono) · [Could it be infected?](#/info/rheum-dx-septic) · [Gout or CPPD?](#/info/rheum-dx-gout)'],
     ['Several swollen joints or prolonged morning stiffness', '[Hands, wrists or forefeet](#/info/rheum-dx-ra) · [Rash, ulcers, pleurisy or urine changes](#/info/rheum-dx-sle) · [Shoulders and hips after age 50](#/info/rheum-dx-gca)'],
     ['New headache, jaw fatigue or visual disturbance', 'At age 50 or older, ask about transient vision loss and pain with chewing. [Assess for giant cell arteritis immediately](#/info/rheum-dx-gca).'],
     ['Purpura, foot drop or lung and kidney findings', '[Suspect vasculitis](#/info/rheum-dx-vasc) with a multisystem pattern. [Consider lupus](#/info/rheum-dx-sle) with cytopenias or inflammatory joint symptoms.'],
     ['Fingers change color, skin tightens or BP rises', '[Check for systemic sclerosis and renal crisis](#/info/rheum-dx-ssc). Persistent pain or discoloration may represent critical ischemia.'],
-  ], [refs.joint, refs.sepsis, refs.ra, refs.gca, refs.sle, refs.lung, refs.ssc]),
+  ], [IIM_SOURCES[0], IIM_SOURCES[8], refs.joint, refs.sepsis, refs.ra, refs.gca, refs.sle, refs.lung, refs.ssc]),
   guide('ra', 'Could this be rheumatoid arthritis?', 'First presentation · persistent inflammatory joint symptoms', [
     ['First exclude an infected joint', 'A single disproportionately hot joint, rapid loss of motion or systemic illness needs a [hot-joint assessment](#/tree/rheumatoid-arthritis/node/ra-hot) before a steroid trial. Several joints can be infected.'],
     ['What would bring them in?', '“I cannot make a fist in the morning. My rings are tight and walking on my forefeet hurts.” Ask how long stiffness lasts, whether movement helps and which joints actually swell. Weeks of symptoms and prolonged morning stiffness favor inflammation. Early RA can be asymmetric.'],
@@ -84,6 +86,14 @@ const guides = [
     ['Important alternatives', 'Acute fixed pain or a pulse deficit suggests embolism or arterial occlusion. Check vasoconstrictor exposure and consider [lupus](#/info/rheum-dx-sle), myositis overlap or [vasculitis](#/info/rheum-dx-vasc). Localized morphea alone does not establish systemic disease.'],
     ['Confirm the pattern', 'Arrange rheumatology evaluation, nailfold capillaroscopy, ANA, anticentromere, anti-topoisomerase I and anti-RNA polymerase III. Antibodies refine probability and organ risk. No single negative result excludes the disease. Plan lung and pulmonary pressure screening. New hypoxia, syncope or ischemia requires emergency evaluation now. [First presentation](#/tree/systemic-sclerosis/node/ssc-new) · [Open systemic sclerosis](#/tree/systemic-sclerosis)'],
   ], [refs.ssc, refs.src, refs.patterns]),
+  guide('iim', 'Could this be inflammatory myopathy?', 'First presentation · weakness, rash or unexplained lung disease', [
+    ['First exclude respiratory or bulbar failure', 'Ask about orthopnea, weak cough, choking, wet voice and difficulty clearing saliva. Check ventilation even with normal saturation. [Respiratory rescue](#/tree/inflammatory-myopathies/node/iim-vent) · [Unsafe swallow](#/tree/inflammatory-myopathies/node/iim-swallow)'],
+    ['What brings the patient in?', '“I need my arms to stand up. Washing my hair is exhausting.” Ask whether weakness is progressive over weeks, fluctuates with use or is limited by pain. Check stairs, falls, finger grip, rash, dry cough, statins, steroids and recent cancer immunotherapy.'],
+    ['Localize first', 'Symmetric shoulder and hip weakness with preserved sensation suggests muscle disease. Asymmetric finger flexor and quadriceps weakness over years suggests IBM. Ocular fatigability suggests myasthenia. Ascending weakness with reduced reflexes suggests Guillain–Barré. Sudden focal deficits need [stroke evaluation](#/tree/stroke). [Examine strength](#/info/iim-exam)'],
+    ['What else fits?', 'Pain and prolonged stiffness with preserved strength favor PMR in older adults. Consider hypothyroidism, electrolyte disorders, toxic or viral injury, steroid myopathy and inherited disease. New ocular, cardiac or bulbar symptoms after immunotherapy require [checkpoint overlap assessment](#/tree/inflammatory-myopathies/node/iim-ici).'],
+    ['Test and confirm', 'Check CK, metabolic panel, renal function, urine, CBC and TSH. Add aldolase, ECG, troponin I and pulmonary assessment by presentation. Normal CK does not exclude dermatomyositis or lung-predominant disease. Elevated CK alone cannot establish an autoimmune cause. Coordinate targeted antibodies, MRI, EMG and biopsy with neurology or rheumatology.'],
+    ['Next step', 'Admit progressive weakness, organ involvement, unsafe mobility or impaired intake. Arrange expedited evaluation for stable unexplained weakness. [Compare subtypes](#/info/iim-types) · [Open inflammatory myopathies](#/tree/inflammatory-myopathies)'],
+  ], [IIM_SOURCES[0], IIM_SOURCES[1], IIM_SOURCES[2], IIM_SOURCES[5], IIM_SOURCES[8], IIM_SOURCES[9], refs.pmr]),
   guide('mono', 'One painful joint · where to start?', 'First presentation · localize before labeling', [
     ['First decide if delay is dangerous', 'Look for systemic illness, penetrating trauma, fracture or dislocation, neurovascular compromise, rapidly spreading infection and a painful prosthesis. Treat [sepsis](#/tree/sepsis) immediately. A new atraumatic hot effusion warrants active consideration of [joint infection](#/info/rheum-dx-septic).'],
     ['Joint or nearby tissue?', 'Pain and restriction with both passive and active movement, an effusion or diffuse joint-line tenderness favor an intra-articular process. Focal bursal or tendon pain with relatively preserved passive motion suggests a periarticular source. These clues cannot exclude deep infection.'],
