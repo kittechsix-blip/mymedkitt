@@ -221,6 +221,23 @@ export async function initCategories(): Promise<void> {
 
 // ---- Public API (same signatures as data/categories.ts) ----
 
+// Cross-list related consults only in specialty navigation. Keep search, hubs
+// and saved consults on one canonical record per tree.
+export function getSpecialtyCategories(): Category[] {
+  const categories = getAllCategories();
+  const related = new Set(['acute-monoarthritis-hub', 'gout', 'septic-arthritis']);
+  const trees = categories.flatMap(c => c.decisionTrees);
+  return categories.map(category => {
+    if (category.id === 'nephro-rheum-endo' && category.name === 'Nephrology / Rheumatology / Endocrinology') {
+      return { ...category, name: 'Nephrology / Endocrinology' };
+    }
+    if (category.id !== 'rheumatology') return category;
+    const items = new Map(category.decisionTrees.map(t => [t.id, t]));
+    for (const tree of trees) if (related.has(tree.id)) items.set(tree.id, tree);
+    return { ...category, decisionTrees: [...items.values()] };
+  });
+}
+
 export function getAllCategories(): Category[] {
   const filtered = filterHiddenTrees(categoryCache);
   // Merge with custom categories from localStorage

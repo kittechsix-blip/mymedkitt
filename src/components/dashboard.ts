@@ -1,7 +1,7 @@
 // myMedKitt — Dashboard V2 (Command Center)
 // Hero search bar, recents row, clean category cards, quick actions
 
-import { getAllCategories } from '../services/category-service.js';
+import { getAllCategories, getSpecialtyCategories } from '../services/category-service.js';
 import { createIcon } from './tool-icons.js';
 import { kindPlate } from './search-kind.js';
 import { router } from '../services/router.js';
@@ -845,7 +845,7 @@ export function renderDashboard(container: HTMLElement): void {
   head.append(headTitle, headNote);
   categoriesSection.appendChild(head);
 
-  const allCategories = getAllCategories();
+  const allCategories = getSpecialtyCategories();
   const sharedMode = isSharedMode();
   const sharedIds = sharedMode ? new Set(getSharedTreeIds()) : null;
 

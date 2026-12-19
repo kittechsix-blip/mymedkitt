@@ -1,0 +1,203 @@
+import test, { before, after, beforeEach } from 'node:test';
+import assert from 'node:assert/strict';
+import http from 'node:http';
+import { createRequire } from 'node:module';
+import { readFileSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
+import { extname, join, normalize } from 'node:path';
+import { fileURLToPath } from 'node:url';
+const DOCS = fileURLToPath(new URL('../docs/', import.meta.url));
+const release = JSON.parse(/__MK_RELEASE = (\{.*\});/.exec(readFileSync(join(DOCS, 'bundle/start.js'), 'utf8'))[1]);
+const req = createRequire(import.meta.url);
+let pw;
+for (const from of [null, process.env.PLAYWRIGHT_PATH]) {
+  try { pw = from ? createRequire(from.endsWith('.json') ? from : from + '/package.json')('playwright') : req('playwright'); break; } catch { /* next */ }
+}
+assert.ok(pw, 'playwright not found');
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2' };
+let server, base, browser, asked = [];
+/** path -> body, null (404) or undefined (the real file) */
+let override = () => undefined;
+before(async () => {
+  server = http.createServer(async (rq, rs) => {
+    const p = decodeURIComponent(new URL(rq.url, 'http://x').pathname); asked.push(p);
+    const o = override(p);
+    if (o === null) { rs.writeHead(404); return rs.end(); }
+    try { const b = o ?? await readFile(normalize(join(DOCS, p.endsWith('/') ? p + 'index.html' : p))); rs.writeHead(200, { 'content-type': MIME[extname(p)] || 'application/octet-stream' }); rs.end(b); }
+    catch { rs.writeHead(404); rs.end(); }
+  });
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  base = `http://127.0.0.1:${server.address().port}/app.html`;
+  browser = await (process.env.BUNDLE_ENGINE === 'webkit' ? pw.webkit : pw.chromium).launch();
+});
+after(async () => { await browser?.close(); server?.closeAllConnections?.(); server?.close(); });
+beforeEach(() => { asked = []; override = () => undefined; });
+async function open(sw = 'block') {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: sw });
+  await ctx.addInitScript(() => { localStorage.setItem('medkitt-legal-acknowledged', 'true'); localStorage.setItem('medkitt-legal-acknowledged-date', new Date().toISOString()); });
+  await ctx.route(/supabase\.co/, (r) => r.abort());
+  const page = await ctx.newPage(); page.errs = []; page.on('pageerror', (e) => page.errs.push(e.message));
+  return { ctx, page };
+}
+const CARD = '.decision-card--active';
+const B = '?bundle=1#/tree/';
+const ready = (page) => page.evaluate(async (n) => {
+  for (let i = 0; i < 300; i++) {
+    const c = await caches.open('medkitt-bundle-v1');
+    if ((await c.keys()).length >= n && navigator.serviceWorker.controller) return true;
+    await new Promise((r) => setTimeout(r, 200));
+  }
+  return false;
+}, 1 + release.preload.length + Object.keys(release.chunks).length - 2);
+const url=()=>base+B+'rheumatoid-arthritis';
+test('RA mobile navigation, tools, pharmacy and search', async()=>{
+ const {ctx,page:p}=await open();
+ p.setDefaultTimeout(7000);
+ await p.goto(url());await p.waitForSelector(CARD);
+ const card=p.locator(CARD).last();
+ for(const width of [390,375,320]){
+  await p.setViewportSize({width,height:844}); await p.waitForTimeout(150);
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width);
+  assert.match(await card.innerText(),/what changed/i);
+
+  assert.ok(await p.locator('.contextual-toolbar').isVisible());
+ }
+ await p.setViewportSize({width:390,height:844});
+ for(const [label,match] of Object.entries({'Hot joint':/Infection can look/i,Flare:/prior flares/i,Toxicity:/medication signal/i,Disposition:/function safely/i,'Red flags':/first actions/i,Variants:/patterns and look/i,Workup:/Suspected RA/i,'Biologics / JAK':/Biologics and JAK/i,Stop:/avoid these errors/i,DMARDs:/Methotrexate/i})){
+  await p.reload();await p.waitForSelector(CARD);
+  const button=p.locator('.contextual-toolbar__item').filter({hasText:label});
+  if(await button.count())await button.first().click();
+  else {await p.locator('.toolbar-tools-btn').click();await p.locator('.toolbar-tools-item').filter({hasText:label}).first().click()}
+  await p.waitForTimeout(320);
+  assert.match(await p.locator('body').innerText(),match,label);console.log('opened',label);
+  if(label==='DMARDs'){await p.getByText('Pharmacy details',{exact:true}).first().click();await p.locator('.drug-window').waitFor();assert.match(await p.locator('.drug-window').innerText(),/WEEKLY/)}
+  if(label==='Variants'){await p.goBack();await p.waitForSelector(CARD);assert.equal(await p.locator('.info-sheet:visible').count(),0)}
+ }
+ await p.setViewportSize({width:390,height:844});
+ await p.goto(url()+'/node/ra-tap');
+ await p.locator('.pipe-table__table').first().waitFor();
+ assert.match(await p.locator('.pipe-table__table').first().innerText(),/culture first/i);
+ await p.goto(base+'?bundle=1#/'); const cat=p.locator('.category-card-v2').filter({hasText:'Rheumatology'});await cat.waitFor();console.log(await cat.innerText());await cat.click();
+ await p.getByText('Rheumatoid Arthritis',{exact:true}).first().click();await p.waitForSelector(CARD);await p.goto(base+'?bundle=1#/');
+ const search=p.locator('input[placeholder*="Search or ask"]').first();await search.fill('ra flare');await p.waitForTimeout(700);assert.match(await p.locator('body').innerText(),/Rheumatoid Arthritis/i);
+ assert.deepEqual(p.errs,[]);await ctx.close()
+});
+test('All three rheumatology consults in cold offline tabs', {timeout:120000},async()=>{
+ const {ctx,page}=await open('allow');await page.goto(base+B+'hip-pain-hub');await page.waitForSelector(CARD);assert.ok(await ready(page));await page.waitForTimeout(1600);
+ // The first load installs the worker. Reload under its control to save
+ // the localhost-only ?bundle=1 URL, as in bundle.dom.test.mjs.
+ await page.reload();
+ await page.waitForSelector(CARD);
+ await page.waitForFunction(async () => !!(await caches.match(location.href.split('#')[0])));
+ override = () => null;
+ await ctx.setOffline(true);
+ for (const [route, title] of [[url(), /what changed/i], [gcaUrl(), /any ischemia/i], [sleUrl(), /changing today/i]]) {
+   const tab = await ctx.newPage();
+   await tab.goto(route);
+   await tab.waitForSelector(CARD);
+   assert.match(await tab.locator(CARD).last().innerText(), title);
+ }
+ await ctx.close();
+});
+
+// Run against the same specialty, bundle and offline fixture as the RA consult.
+const gcaUrl = () => base + B + 'giant-cell-arteritis-pmr';
+test('GCA and PMR · specialty, tools, oral cap and search', async () => {
+  const {ctx, page} = await open();
+  page.setDefaultTimeout(10000);
+  await page.goto(base + '?bundle=1#/');
+  const category = page.locator('.category-card-v2').filter({hasText: 'Rheumatology'});
+  assert.match(await category.innerText(), /6/);
+  await category.click();
+  await page.getByText('Giant Cell Arteritis & Polymyalgia Rheumatica', {exact: true}).first().click();
+  await page.waitForSelector(CARD);
+  for (const width of [390, 375, 320]) {
+    await page.setViewportSize({width, height: 844});
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+    assert.match(await page.locator(CARD).last().innerText(), /any ischemia/i);
+  }
+  await page.setViewportSize({width: 390, height: 844});
+  const checks = {Vision: /protect the fellow eye/i, PMR: /stiffness or true weakness/i,
+    Relapse: /symptoms during treatment/i, Workup: /first minute/i, 'US / Biopsy': /expert ultrasound/i,
+    Mimics: /what else fits/i, Complications: /complications and maintenance/i,
+    Stop: /protect vision/i, Steroids: /steroid selection/i};
+  for (const [label, expected] of Object.entries(checks)) {
+    await page.reload();
+    await page.waitForSelector(CARD);
+    const button = page.locator('.contextual-toolbar__item').filter({hasText: label});
+    if (await button.count()) await button.first().click();
+    else {
+      await page.locator('.toolbar-tools-btn').click();
+      await page.locator('.toolbar-tools-item').filter({hasText: label}).first().click();
+    }
+    await page.getByText(expected).first().waitFor();
+  }
+  await page.getByText('Prednisone with calculator', {exact: true}).click();
+  await page.locator('.drug-window .dose-calc-link').first().click();
+  for (const [weight, dose] of [[62, 62], [102, 80]]) {
+    await page.getByLabel('Patient weight in kg').first().fill(String(weight));
+    await page.locator('.dose-calc-go-btn:visible').first().click();
+    const output = page.locator('.dose-calc-result-value:visible').first();
+    assert.match(await output.innerText(), new RegExp(dose + '\\s*mg'));
+  }
+  await page.goto(base + '?bundle=1#/');
+  const search = page.locator('input[placeholder*="Search or ask"]').first();
+  await search.fill('temporal arteritis');
+  await page.getByText(/Giant Cell Arteritis & Polymyalgia/i).first().waitFor();
+  assert.deepEqual(page.errs, []);
+  await ctx.close();
+});
+
+const sleUrl = () => base + B + 'systemic-lupus-erythematosus';
+test('SLE mobile · specialty, emergency shortcuts, dosing and search', async () => {
+  const {ctx, page} = await open();
+  page.setDefaultTimeout(10000);
+  await page.goto(base + '?bundle=1#/', {waitUntil: 'domcontentloaded'});
+  await page.locator('.category-card-v2').filter({hasText: 'Rheumatology'}).click();
+  await page.getByText('Systemic Lupus Erythematosus', {exact: true}).first().click();
+  await page.waitForSelector(CARD);
+  for (const width of [390, 375, 320]) {
+    await page.setViewportSize({width, height: 844});
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+    assert.match(await page.locator(CARD).last().innerText(), /changing today/i);
+  }
+  await page.setViewportSize({width: 390, height: 844});
+  const tools = {
+    Infection: /flare, infection or both/i, Workup: /lupus workup/i, Nephritis: /is there active lupus nephritis/i,
+    Chest: /before calling it serositis/i, Neuro: /new neurologic or behavioral/i, Cytopenias: /which blood cell/i,
+    'APS / Pregnancy': /APS and pregnancy/i, Disposition: /discharge only after/i, Stop: /avoid these errors/i,
+    Drugs: /lupus medications/i,
+  };
+  for (const [label, expected] of Object.entries(tools)) {
+    await page.reload({waitUntil: 'domcontentloaded'});
+    await page.waitForSelector(CARD);
+    const inline = page.locator('.contextual-toolbar__item').filter({hasText: label});
+    if (await inline.count()) await inline.first().click();
+    else {
+      await page.locator('.toolbar-tools-btn').click();
+      await page.locator('.toolbar-tools-item').filter({hasText: label}).first().click();
+    }
+    await page.getByText(expected).first().waitFor();
+    if (label === 'Cytopenias') await page.locator('.pipe-table__table').first().waitFor();
+  }
+  for (const [index, values] of [[1, [30, 40]], [2, [300, 400]]]) {
+    if (index === 2) {
+      await page.reload({waitUntil: 'domcontentloaded'});
+      await page.waitForSelector(CARD);
+      await page.locator('.contextual-toolbar__item').filter({hasText: 'Drugs'}).first().click();
+    }
+    await page.getByText('Pharmacy details', {exact: true}).nth(index).click();
+    await page.locator('.drug-window .dose-calc-link').first().click();
+    for (const [weight, dose] of [[60, values[0]], [100, values[1]]]) {
+      await page.getByLabel('Patient weight in kg').first().fill(String(weight));
+      await page.locator('.dose-calc-go-btn:visible').first().click();
+      const output = page.locator('.dose-calc-result-value:visible').first();
+      assert.match(await output.innerText(), new RegExp(dose + '\\s*mg'));
+    }
+  }
+  await page.goto(base + '?bundle=1#/', {waitUntil: 'domcontentloaded'});
+  await page.locator('input[placeholder*="Search or ask"]').first().fill('lupus nephritis');
+  await page.getByText(/Systemic Lupus Erythematosus/i).first().waitFor();
+  assert.deepEqual(page.errs, []);
+  await ctx.close();
+});

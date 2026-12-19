@@ -2048,8 +2048,39 @@ export const DEFAULT_CATEGORIES: Category[] = [
   },
   { id: 'med-calc',             name: 'Med-Calc',              icon: 'med-calc.png',          decisionTrees: [], isCustom: false },
   {
+    id: 'rheumatology',
+    name: 'Rheumatology',
+    icon: 'ortho.png',
+    decisionTrees: [{
+      id: 'rheumatoid-arthritis',
+      title: 'Rheumatoid Arthritis',
+      subtitle: 'Adult RA · hot joint, flare, systemic complications and drug toxicity',
+      categoryId: 'rheumatology',
+      version: '1.0',
+      nodeCount: 20,
+      entryNodeId: 'ra-start',
+    }, {
+      id: 'giant-cell-arteritis-pmr',
+      title: 'Giant Cell Arteritis & Polymyalgia Rheumatica',
+      subtitle: 'GCA and PMR · vision loss, steroid selection, confirmation and relapse',
+      categoryId: 'rheumatology',
+      version: '1.0',
+      nodeCount: 13,
+      entryNodeId: 'gca-start',
+    }, {
+      id: 'systemic-lupus-erythematosus',
+      title: 'Systemic Lupus Erythematosus',
+      subtitle: 'Flare or infection · nephritis, serositis and organ emergencies',
+      categoryId: 'rheumatology',
+      version: '1.0',
+      nodeCount: 20,
+      entryNodeId: 'sle-start',
+    }],
+    isCustom: false,
+  },
+  {
     id: 'nephro-rheum-endo',
-    name: 'Nephrology / Rheumatology / Endocrinology',
+    name: 'Nephrology / Endocrinology',
     icon: 'nephro-rheum-endo.png',
     decisionTrees: [
 {
@@ -4881,6 +4912,7 @@ export const CATEGORY_COLORS: Record<string, { card: string; iconBg: string; tex
   'gastroenterology':    { card: '#6D4C41', iconBg: '#6D4C41' },
   'heme-onc':            { card: '#AD1457', iconBg: '#AD1457' },
   'infectious-disease':  { card: '#2E7D32', iconBg: '#2E7D32' },
+  'rheumatology':        { card: '#8A3324', iconBg: '#8A3324' },
   'nephro-rheum-endo':   { card: '#4E342E', iconBg: '#4E342E' },
   'neurology':           { card: '#00695C', iconBg: '#00695C' },
   'ob-gyn':              { card: '#880E4F', iconBg: '#880E4F' },
