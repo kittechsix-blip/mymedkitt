@@ -182,7 +182,7 @@ Symptoms of bleeding after retrieval typically start within 12 hours: 92% of sym
 | Large series, 23,827 retrievals | 0.23% (54 of 23,827) [6, 7] |
 | 25-case series | 0.05% (95% CI 0.03% to 0.07%) [12] |
 | Hemoperitoneum series | 0.379% (50 of 13,192): 44 admitted, 20 surgery, 12 transfused [11] |
-| Reviews | 0.06% to 0.27%, and 0.1% to 0.5% [13] |
+| Earlier reports | 0.06% to 0.27% [12], and 0.1% to 0.5% [13] |
 | Ludwig, 1,058 retrievals | No intra-abdominal bleeding [8] |
 | Ozaltin, 1,031 retrievals | No intra-abdominal bleeding [9] |
 
