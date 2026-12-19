@@ -159,6 +159,8 @@ test('meningococcemia finds the exposure guide across prophylaxis questions', ()
   }
   // The guide covers contacts. The existing adrenal hemorrhage card covers a specific complication.
   expectFirst('meningococcemia complications', 'adrenal-insufficiency/ai-adrenal-hemorrhage');
+  expectFirst('meningococcemia initial antibiotics', 'ceftriaxone');
+  expectFirst('meningococcemia sepsis', 'sepsis');
   expectFirst('rabies prophylaxis', 'page:rabies-summary');
 });
 

@@ -1,5 +1,5 @@
-// @bedside-search-engine 1.8.1
-// @engine-sha256 2d032a0287dae5082aa0a9ec54f6c77bcf6cf3994302fb0f6d26d81edb3ff64f
+// @bedside-search-engine 1.9.0
+// @engine-sha256 99e01a23c92164e263646ac5aed33348c6608dd733f3082f89e6b3a6b2d4fbe1
 // Vendored from ~/.claude/skills/bedside-search/engine. Do not edit here: change the canonical copy, then run bin/sync-engine.mjs.
 /**
  * Question-aware search for the Home screen (pure, deterministic, offline).
@@ -26,6 +26,7 @@ export type QKind = 'consult' | 'node' | 'info' | 'drug' | 'calc' | 'trick';
 export interface QDoc {
   id: string;
   kind: QKind;
+  scopedTerms?: NonNullable<BuildInput['searchTerms']>[string]['scoped'];
   title: string;
   /** where it lives: "In: ectopic pregnancy", the info page title, the drug class */
   subtitle: string;
@@ -496,6 +497,22 @@ export interface SynonymPair {
 export const SYNONYM_WEIGHT = 0.5;
 
 export function createQuestionIndex(docs: readonly QDoc[], opts: { synonyms?: readonly SynonymPair[] } = {}): QuestionIndex {
+  // Scoped vocabulary must not enter global postings or change unrelated word frequencies.
+  const scoped = new Map<string, { index: number; cues: string[]; level: number }[]>();
+  docs.forEach(({ scopedTerms: terms }, index) => {
+    if (!terms) return;
+    const cues = terms.whenAny.flatMap(stems);
+    for (const [words, level] of [[terms.keywords, LOC_CTX], [terms.moduleTerms, LOC_PARENT]] as const) {
+      for (const w of (words ?? []).flatMap(stems)) {
+        const hits = scoped.get(w) ?? [];
+        hits.push({ index, cues, level });
+        scoped.set(w, hits);
+      }
+    }
+  });
+  function scopeFor(word: string, q: ParsedQuestion) {
+    return scoped.get(stem(word))?.filter(hit => hit.cues.some(c => q.sequence.includes(c)));
+  }
   const prep: Prep[] = docs.map((d) => {
     const sub = stems(d.subtitle).filter((w) => !KIND_WORDS.has(w));
     const kw = d.keywords.filter((k) => k.length <= 80).flatMap(stems);
@@ -753,10 +770,13 @@ export function createQuestionIndex(docs: readonly QDoc[], opts: { synonyms?: re
     const required = toks.map((t) => !t.context);
     const exps = toks.map((t) => {
       const e = expand(t.word);
-      return { e, alts: alternatives(t.word), syn: synonymsFor(t.word, q.sequence), viaAlias: consultsOf(e, aliasConsults), viaAcronym: consultsOf(e, acronymConsults) };
+      return { e, scoped: scopeFor(t.word, q), alts: alternatives(t.word), syn: synonymsFor(t.word, q.sequence), viaAlias: consultsOf(e, aliasConsults), viaAcronym: consultsOf(e, acronymConsults) };
     });
     const n = docs.length;
     const locArr = exps.map((p) => locations(p.e, p.alts, p.viaAlias, p.viaAcronym));
+    exps.forEach((p, ti) => {
+      for (const hit of p.scoped ?? []) locArr[ti][hit.index] = Math.max(locArr[ti][hit.index], hit.level);
+    });
     // where a reviewed synonym of the word is found, kept apart from locArr so the word-frequency weights below never see it
     const synArr = exps.map((p) => (p.syn.length ? locations(new Set<string>(), p.syn, new Set<string>(), new Set<string>()) : null));
     const subArr = exps.map((p) => subtitleLocations(p.e));
@@ -769,7 +789,7 @@ export function createQuestionIndex(docs: readonly QDoc[], opts: { synonyms?: re
       const w = df === 0 ? 0 : Math.log(1 + n / df) * (toks[ti].context ? 1 : subject);
       // A word no title, heading, parent or keyword in the app ever uses ("doing", "cheapest") is chatter, not a topic:
       // being rare in body text must not make it count for more than an ordinary word, or it sinks every page that lacks it.
-      const named = [...p.e].some((x) => byLevel[0].has(x) || byLevel[1].has(x) || byLevel[2].has(x)) || p.alts.length > 0 || p.viaAlias.size > 0 || p.viaAcronym.size > 0;
+      const named = !!p.scoped?.length || [...p.e].some((x) => byLevel[0].has(x) || byLevel[1].has(x) || byLevel[2].has(x)) || p.alts.length > 0 || p.viaAlias.size > 0 || p.viaAcronym.size > 0;
       return named || subject > 1 ? w : Math.min(w, CHATTER_WEIGHT);
     });
     // A generic task word ("next step", "approach") must not weigh as much as the condition it is asked about. Down-weighted, never dropped,
@@ -1000,13 +1020,13 @@ export function createQuestionIndex(docs: readonly QDoc[], opts: { synonyms?: re
     // a how-to question about a procedure or exam the app never names ("place a chest tube", "do the HINTS exam") has no procedure here
     if (q.intents.includes('procedure') && toks.some((t) => !present(t.word))) return false;
     // a reviewed synonym counts like a built-in alternative here: the word is known, and a page carrying the synonym matches it
-    const per = toks.map((t) => ({ e: expand(t.word), alts: [...alternatives(t.word), ...synonymsFor(t.word, q.sequence)], exact: stem(t.word), short: t.word.length <= 5, subject: t.subject ? stem(t.word) : '' }));
+    const per = toks.map((t) => ({ scoped: scopeFor(t.word, q), e: expand(t.word), alts: [...alternatives(t.word), ...synonymsFor(t.word, q.sequence)], exact: stem(t.word), short: t.word.length <= 5, subject: t.subject ? stem(t.word) : '' }));
     let known = 0;
     for (const p of per) {
       let df = 0;
       // a short word is known only as itself: a typo match ("reset" one edit from "rest") is not knowledge of the word
       for (const w of p.short ? [p.exact] : p.e) df += (postings.get(w) ?? []).length;
-      if (df > 0 || p.alts.length > 0) known++;
+      if (df > 0 || p.scoped?.length || p.alts.length > 0) known++;
     }
     if (known / toks.length < ANSWER_MIN_KNOWN) return false;
     for (const r of results.slice(0, ANSWER_TOP)) {
@@ -1020,7 +1040,7 @@ export function createQuestionIndex(docs: readonly QDoc[], opts: { synonyms?: re
       let exactMatched = 0;
       let names = 0;
       for (const p of per) {
-        const inNamed = [...p.e].some((w) => named.has(w)) || hasAlt(p.alts, named);
+        const inNamed = p.scoped?.some(hit => hit.index === i) || [...p.e].some((w) => named.has(w)) || hasAlt(p.alts, named);
         const inText = [...p.e].some((w) => anywhere.has(w)) || hasAlt(p.alts, anywhere);
         // a lab reading names its condition: a top result that carries that exact condition in its own text is about it ("K 2.1" -> hypokalemia).
         // Exact stems only: a typo match would name "hypocalcemia" for "high calcium" (two edits apart) and answer the opposite condition.
@@ -1181,6 +1201,8 @@ export function drugInput(d: { id: string; name: string; genericName: string; dr
 }
 
 export interface BuildInput {
+  /** Optional offline vocabulary by kind:id. Keywords match as context, module terms as section context. whenAny requires a matching query stem. */
+  searchTerms?: Record<string, { keywords?: string[]; scoped?: { keywords?: string[]; moduleTerms?: string[]; whenAny: string[] } }>;
   consults: { id: string; title: string; subtitle: string; synonyms: string[] }[];
   nodes: { id: string; treeId: string; title: string; summary: string; body: string; recommendation: string; /** the consult's section name for this node ("Severe HyperK Rx") */ ml?: string }[];
   tricks: { id: string; infoPageId: string; specialtyId: string; specialtyLabel: string; anchorId: string; title: string; blurb: string }[];
@@ -1237,6 +1259,12 @@ export function buildQuestionDocs(input: BuildInput): QDoc[] {
     });
   }
   for (const c of input.calcs) docs.push({ id: c.id, kind: 'calc', title: c.title, subtitle: c.subtitle, keywords: [c.id], calcId: c.id });
+  // Apply adapter vocabulary here so live retrieval and JSON replay see identical postings.
+  if (input.searchTerms) for (const doc of docs) {
+    const terms = input.searchTerms[`${doc.kind}:${doc.id}`];
+    if (terms?.scoped) doc.scopedTerms = terms.scoped;
+    if (terms?.keywords) doc.keywords.push(...terms.keywords);
+  }
   return docs;
 }
 

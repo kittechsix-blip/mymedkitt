@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { buildQuestionDocs, createQuestionIndex, drugInput, type BuildInput, type QDoc, type QuestionIndex } from '../src/services/question-search.ts';
-import { addSearchVocabulary, CLINICAL_SYNONYMS, DRUG_SYNONYMS } from '../src/services/search-synonyms.ts';
+import { withSearchVocabulary, CLINICAL_SYNONYMS, DRUG_SYNONYMS } from '../src/services/search-synonyms.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DOCS = path.join(ROOT, 'docs');
@@ -50,7 +50,7 @@ export async function loadInput(): Promise<BuildInput> {
       calcs: calcMod.getAllCalculators().map((c: { id: string; title: string; subtitle: string }) => ({ id: c.id, title: c.title, subtitle: c.subtitle })),
       synonyms: ansIdx.synonyms ?? [],
     };
-    return input;
+    return withSearchVocabulary(input);
   }
 }
 
@@ -59,7 +59,6 @@ export function loadCorpus(): Promise<Corpus> {
     const input = await loadInput();
     const consults = input.consults;
     const docs = buildQuestionDocs(input);
-    addSearchVocabulary(docs);
     const keys = new Set<string>();
     for (const c of consults) keys.add(`tree:${c.id}`);
     for (const n of input.nodes) keys.add(`node:${n.treeId}/${n.id}`);

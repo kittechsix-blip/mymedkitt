@@ -3,7 +3,7 @@
  * Node gold-set test builds exactly the same documents as the app.
  */
 
-import type { QDoc } from './question-search.js';
+import type { BuildInput } from './question-search.js';
 
 /** Alternative names that should resolve directly in the Home title lookup. */
 export const CONSULT_TITLE_ALIASES: Record<string, string[]> = {
@@ -128,20 +128,36 @@ const NONFATAL_SUBMERSION = new Set([
   'submersion-resp-treatment', 'submersion-icu-monitoring', 'submersion-disposition-critical',
 ]);
 
-/** Expand search metadata only. Keep previews and the clinical content verbatim. */
-export function addSearchVocabulary(docs: readonly QDoc[]): void {
+/** Carry the same vocabulary into offline Home search and exported search replays. */
+export function withSearchVocabulary(input: BuildInput): BuildInput {
+  const searchTerms: NonNullable<BuildInput['searchTerms']> = {};
   const bloodstreamTerms = ['meningococcemia', 'meningococcaemia'];
-  for (const doc of docs) {
-    if (doc.nodeId && NONFATAL_SUBMERSION.has(doc.nodeId)) doc.keywords.push('nonfatal drowning');
-    if (doc.kind === 'info' && /\b(meningococcal|meningitidis)\b/i.test(doc.title + ' ' + doc.subtitle) && /prophylaxis/i.test(doc.title)) {
-      doc.keywords.push(...bloodstreamTerms);
-    }
-    // Give sections explicitly covering meningococcal sepsis and Waterhouse-Friderichsen
-    // stronger topic context than the exposure guide. Preserve their existing section names.
-    if (doc.kind === 'node' && /meningococcal sepsis/i.test(doc.text ?? '') && /Waterhouse.Friderichsen/i.test(doc.text ?? '')) {
-      doc.moduleLabel = [doc.moduleLabel, ...bloodstreamTerms].filter(Boolean).join(' ');
-    }
-    // Index the expanded form of standalone BP across conditions, including cards that only use the abbreviation.
-    if (doc.kind === 'node' && (/\bBP\b/.test(doc.title) || /\bBP\b/.test(doc.text ?? ''))) doc.keywords.push('blood pressure');
+  const contactTerms = { scoped: {
+    keywords: bloodstreamTerms,
+    whenAny: ['prophylaxis', 'chemoprophylaxis', 'PEP', 'exposure', 'contact'],
+  } };
+  for (const n of input.nodes) {
+    const keywords: string[] = [];
+    if (n.treeId === 'peds-submersion' && NONFATAL_SUBMERSION.has(n.id)) keywords.push('nonfatal drowning');
+    const text = [n.title, n.summary, n.body, n.recommendation].join(' ');
+    // Expand standalone abbreviations across conditions, keeping the named condition in the question.
+    if (/\bBP\b/.test(text)) keywords.push('blood pressure');
+    const moduleTerms = /meningococcal sepsis/i.test(text) && /Waterhouse.Friderichsen/i.test(text)
+      ? bloodstreamTerms : undefined;
+    if (keywords.length || moduleTerms) searchTerms[`node:${n.treeId}/${n.id}`] = {
+      keywords, scoped: moduleTerms ? { moduleTerms, whenAny: ['complication', 'sequela', 'sequelae'] } : undefined,
+    };
   }
+  // Keep sibling prophylaxis sections for other organisms distinct.
+  for (const p of input.pages ?? []) {
+    if (/prophylaxis/i.test(p.t) && /\b(meningococcal|meningitidis)\b/i.test(p.t + ' ' + p.s)) {
+      searchTerms[`info:page:${p.p}`] = contactTerms;
+    }
+  }
+  for (const section of input.info) {
+    if (/prophylaxis/i.test(section.h) && /\b(meningococcal|meningitidis)\b/i.test(section.h)) {
+      searchTerms[`info:${section.p}#${section.a}`] = contactTerms;
+    }
+  }
+  return { ...input, searchTerms };
 }
