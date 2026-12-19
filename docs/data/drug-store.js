@@ -1,6 +1,7 @@
 import { GCA_DRUGS } from './new-content/gca-drugs.js';
 import { SLE_DRUGS } from './new-content/sle-drugs.js';
 import { VASC_DRUGS } from './new-content/vasc-drugs.js';
+import { SSC_DRUGS } from './new-content/ssc-drugs.js';
 import { RA_DRUGS } from './new-content/ra-drugs.js';
 import { HG_DRUGS } from './new-content/hyperglycemia-drugs.js';
 import { HTN_DRUGS } from './new-content/hypertension-drugs.js';
@@ -15357,6 +15358,7 @@ export const ALL_DRUGS = [
     ...GCA_DRUGS,
     ...SLE_DRUGS,
     ...VASC_DRUGS,
+    ...SSC_DRUGS,
     ...RA_DRUGS,
     ...DRUGS_HTN_PHEO,
     ...DRUGS_ARDS_BCT,

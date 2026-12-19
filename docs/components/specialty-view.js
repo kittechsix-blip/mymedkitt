@@ -11,7 +11,7 @@ import { railLetters } from './specialty-rail-letters.js';
 let railAbort = null;
 let dragging = false;
 const PINNED_TREE_ORDER = {
-    rheumatology: ['rheumatoid-arthritis', 'giant-cell-arteritis-pmr', 'systemic-lupus-erythematosus', 'systemic-vasculitis', 'acute-monoarthritis-hub', 'septic-arthritis'],
+    rheumatology: ['rheumatoid-arthritis', 'giant-cell-arteritis-pmr', 'systemic-lupus-erythematosus', 'systemic-vasculitis', 'systemic-sclerosis', 'acute-monoarthritis-hub', 'septic-arthritis'],
     psychiatry: [
         'psych-triage',
         'medical-clearance-psych',

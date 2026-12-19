@@ -1,0 +1,238 @@
+import"./shared-dwph60jr.js";var b=[{text:'Assess "Obtain & Maintain": Is position acceptable? Will fracture shift?',nodeId:"dr-start"},{text:"Perform hematoma block with 5-10mL 1% lidocaine (aspirate dark blood first)",nodeId:"dr-hema-block"},{text:"Apply TRACTION first to disimpact fragments before reducing",nodeId:"dr-traction"},{text:"Exaggerate deformity to unlock periosteum, then push palmar + ulnar deviate",nodeId:"dr-reduce"},{text:"Use PLASTER (not fiberglass) with 10 layers, minimal padding at fracture",nodeId:"dr-apply"},{text:"Mold with FLAT HANDS into oval cross-section, do NOT squeeze or move during setting",nodeId:"dr-mold"},{text:"Position wrist at 10° flexion with ulnar deviation, keep elbow/MCPs/thumb FREE",nodeId:"dr-position"},{text:"Verify post-reduction: 2nd metacarpal line parallel to radius, cast index <0.80",nodeId:"dr-post-xray"},{text:"Ortho follow-up in 5-7 days for repeat films",nodeId:"dr-dispo"}],a=[{id:"dr-start",type:"info",module:1,title:"Distal Radius Fracture Reduction",body:`[Reduction Steps Summary](#/info/dr-summary) — quick-reference TRAMP checklist to review before reduction.
+
+**"Obtain & Maintain"** — the two questions that guide every fracture decision: [1]
+
+**1. OBTAIN — Is the current position acceptable?**
+If yes → immobilize and follow up. If no → reduce.
+
+**2. MAINTAIN — Will the fracture shift?**
+If stable → fiberglass OK. If unstable → plaster cast with proper molding.
+
+This framework applies to every fracture you encounter. For distal radius, the TRAMP mnemonic provides the systematic reduction technique.
+
+[Pediatric Considerations](#/node/dr-peds) — remodeling potential, acceptable angulation by age, growth plate risks.`,citation:[1],next:"dr-assess",summary:"Most common fracture in adults — assess for neurovascular compromise and need for reduction"},{id:"dr-assess",type:"question",module:1,title:"Fracture Assessment — Is Reduction Needed?",body:`Evaluate the fracture on AP and lateral radiographs.
+
+**Acceptable position criteria:**
+• Radial height maintained
+• Radial inclination >15°
+• Volar tilt neutral or positive
+• No significant dorsal angulation
+• No intra-articular step-off >2 mm
+
+**Is the current position acceptable?**`,citation:[1,2],options:[{label:"Acceptable — stable fracture",description:"Immobilize only, no reduction needed",next:"dr-stable"},{label:"Unacceptable — needs reduction",description:"Proceed to analgesia and TRAMP reduction",next:"dr-analgesia"},{label:"Open / grossly unstable / comminuted",description:"Surgical consult required",next:"dr-surgical",urgency:"critical"}],summary:"Fracture Assessment — Is Reduction Needed? — assess clinical status to guide next management decision"},{id:"dr-stable",type:"result",module:1,title:"Stable Fracture — Immobilize Only",body:`**Buckle (torus) fractures:**
+• Removable wrist splint for 3–4 weeks
+• No follow-up x-ray needed — these do not displace
+
+**Minimally displaced, stable:**
+• Short arm splint or cast
+• Fiberglass is acceptable (no molding needed for stable fractures)
+• Ensure thumb, fingers, and elbow remain FREE
+
+**Follow-up:**
+• Ortho clinic in 5–7 days for repeat films
+• Return precautions: increasing pain, numbness/tingling, inability to move fingers`,recommendation:"Stable fracture — immobilize with splint or cast. Ortho follow-up in 5–7 days.",confidence:"recommended",citation:[1],summary:"Stable Fracture — Immobilize Only — determine disposition and follow-up plan based on clinical findings"},{id:"dr-surgical",type:"result",module:1,title:"Surgical Consult Required",body:`**Indications for operative management:**
+• Open fracture (any grade)
+• Grossly unstable / comminuted distal radius
+• Intra-articular step-off >2 mm
+• Radiocarpal subluxation
+• Associated distal radioulnar joint (DRUJ) instability
+• Failed closed reduction (2 attempts)
+
+**ED management while awaiting consult:**
+• Irrigate open wounds, apply sterile dressing
+• Reduce gross deformity if neurovascularly compromised
+• Splint in position of comfort
+• Antibiotics for open fractures (cefazolin ± gentamicin)
+• Update tetanus if needed
+• Neurovascular exam — document median nerve function`,recommendation:"Surgical consult required. Irrigate, splint, antibiotics if open, and consult orthopedics.",confidence:"definitive",citation:[1,2],treatment:{firstLine:{drug:"Cefazolin",dose:"2 g (3 g if >120 kg)",route:"IV",frequency:"Once, then q8h if prolonged time to OR",duration:"Until wound closure or 24h post-op",notes:"For open fractures. Give within 1 hour of injury if possible."},alternative:{drug:"Cefazolin + Gentamicin",dose:"Cefazolin 2 g IV + Gentamicin 5 mg/kg IV",route:"IV",frequency:"Cefazolin q8h, Gentamicin daily",duration:"Until wound closure or per ortho",notes:"Add gentamicin for Gustilo grade III open fractures or gross contamination."},pcnAllergy:{drug:"Clindamycin + Gentamicin",dose:"Clindamycin 900 mg IV + Gentamicin 5 mg/kg IV",route:"IV",frequency:"Clindamycin q8h, Gentamicin daily",duration:"Until wound closure or per ortho",notes:"For severe PCN allergy. Consider aztreonam if gentamicin contraindicated."},monitoring:"Assess renal function before gentamicin. Update tetanus if indicated. Serial neurovascular exams."},summary:"Surgical referral: unstable, intra-articular >2mm step-off, open fracture, bilateral, or failed reduction"},{id:"dr-analgesia",type:"question",module:2,title:"Analgesia Selection",body:`**Choose your analgesia approach.** Hematoma block is the preferred technique for most ED reductions — faster discharge (1.5 vs 4.6 hours), no NPO requirement, no monitoring team needed. [3][4][6]
+
+For complex reductions or patient anxiety, procedural sedation remains appropriate. Regional anesthesia offers superior and longer-lasting analgesia but requires more setup time.`,citation:[3,4,6],options:[{label:"Hematoma block (preferred)",description:"Fastest — inject local into fracture site",next:"dr-hema-block"},{label:"Procedural sedation",description:"Ketamine, propofol, or etomidate",next:"dr-proc-sed"},{label:"Regional anesthesia",description:"Bier block or US-guided nerve blocks",next:"dr-regional"}],summary:"Analgesia Selection — assess clinical status to guide next management decision"},{id:"dr-hema-block",type:"info",module:2,title:"Hematoma Block Technique",body:`[Hematoma Block Evidence](#/info/dr-hema-evidence) — comprehensive efficacy data, technique variations, and comparative studies.
+
+**TECHNIQUE:**
+1. Identify the fracture site on dorsal aspect of wrist
+2. Prep skin with chlorhexidine
+3. Insert **20-gauge needle** at dorsal fracture line
+4. **Aspirate** — dark blood confirms placement in fracture hematoma
+5. Inject **5–10 mL of 1% plain** [Lidocaine](#/drug/lidocaine/hematoma block)
+6. For combined radius + ulna fractures: second injection into ulnar hematoma
+7. Wait **5–10 minutes** for full anesthetic effect
+
+**ULTRASOUND GUIDANCE** improves accuracy and reduces pain during injection. [5][7][8]
+
+**SAFETY:** Max dose 4.5 mg/kg without epinephrine. Fracture hematoma is contiguous with marrow space — absorption is rapid, similar to IO administration. [3][5][6]`,citation:[3,5,6,7,8],images:[{src:"images/distal-radius/hematoma-block.svg",alt:"Side-view diagram of a hematoma block: needle entering dorsally at the fracture line, aspirating dark blood to confirm the hematoma, then injecting anesthetic",caption:"Hematoma block: Insert needle at dorsal fracture line, aspirate dark blood to confirm, inject 5–10 mL 1% lidocaine."}],treatment:{firstLine:{drug:"Lidocaine 1% (plain)",dose:"5-10 mL",route:"Local injection into fracture hematoma",frequency:"Once",duration:"Single procedure",notes:"Max dose 4.5 mg/kg without epinephrine. Aspirate dark blood to confirm placement before injecting."},monitoring:"Wait 5-10 minutes for full anesthetic effect before reduction. Monitor for signs of local anesthetic systemic toxicity (LAST)."},next:"dr-traction",summary:"Hematoma Block Technique — review key clinical information before proceeding",skippable:!0},{id:"dr-proc-sed",type:"info",module:2,title:"Procedural Sedation",body:`**Procedural sedation** provides excellent analgesia and amnesia but requires more resources and time.
+
+**COMMON AGENTS:**
+• [Ketamine](#/drug/ketamine/procedural sedation) 1–2 mg/kg IV — dissociative, maintains airway reflexes
+• [Propofol](#/drug/propofol/procedural sedation) 0.5–1 mg/kg IV — rapid onset/offset, no analgesia (add fentanyl)
+• [Etomidate](#/drug/etomidate/procedural sedation) 0.1–0.15 mg/kg IV — hemodynamically stable
+
+**REQUIREMENTS:**
+• NPO assessment (ideally 2+ hours for clear liquids)
+• Dedicated monitoring nurse
+• Capnography, pulse oximetry, cardiac monitor
+• Resuscitation equipment at bedside
+• Longer ED stay (mean 4.6 hours vs 1.5 hours for hematoma block) [4]
+
+**BEST FOR:** Complex reductions, highly anxious patients, pediatric patients who cannot cooperate with hematoma block.`,citation:[4],treatment:{firstLine:{drug:"Ketamine",dose:"1-2 mg/kg",route:"IV",frequency:"Once, may repeat 0.5-1 mg/kg PRN",duration:"Single procedure",notes:"Dissociative sedation. Maintains airway reflexes. Emergence reactions possible."},alternative:{drug:"Propofol",dose:"0.5-1 mg/kg",route:"IV",frequency:"Titrate to effect, bolus 0.25-0.5 mg/kg PRN",duration:"Single procedure",notes:"Rapid onset/offset. No analgesia - add fentanyl 0.5-1 mcg/kg. Causes apnea and hypotension."},monitoring:"Continuous capnography, pulse oximetry, cardiac monitoring. Dedicated monitoring nurse required. Resuscitation equipment at bedside."},next:"dr-traction",summary:"Procedural Sedation — review key clinical information before proceeding"},{id:"dr-regional",type:"info",module:2,title:"Regional Anesthesia",body:`**BIER BLOCK (IV Regional)**
+• Double-cuff tourniquet on affected arm
+• Exsanguinate, inflate proximal cuff to 100 mmHg above SBP
+• Inject 40–50 mL 0.5% lidocaine IV into dorsal hand vein
+• Switch to distal cuff after 5 min
+• Maintain tourniquet minimum 20 min to prevent systemic toxicity
+• Comparable efficacy to hematoma block with better patient satisfaction in some studies [10]
+
+**US-GUIDED NERVE BLOCKS**
+• Median + radial nerve blocks at wrist or forearm
+• Axillary brachial plexus block for complete coverage
+• Superior analgesia and longer duration than hematoma block [12][13]
+• Higher success rate for closed reduction (94% vs 74%) [12]
+• Requires ultrasound proficiency and additional setup time [9][11]
+
+**EVIDENCE:** Cochrane review found insufficient evidence to recommend one technique over another. Choice depends on clinician skill and patient factors. [9]`,citation:[9,10,11,12,13],treatment:{firstLine:{drug:"Lidocaine 0.5% (plain)",dose:"40-50 mL",route:"IV (Bier block) into dorsal hand vein",frequency:"Once",duration:"Single procedure",notes:"Bier block: Maintain tourniquet minimum 20 min to prevent systemic toxicity. Max 3 mg/kg."},alternative:{drug:"Lidocaine 1-2% or Bupivacaine 0.25-0.5%",dose:"10-20 mL total volume",route:"Perineural injection (US-guided nerve blocks)",frequency:"Once",duration:"Single procedure",notes:"US-guided median + radial nerve blocks or axillary brachial plexus block. Superior analgesia and longer duration than hematoma block."},monitoring:"Monitor for local anesthetic systemic toxicity (LAST). For Bier block: do not release tourniquet before 20 min. Have lipid emulsion available."},next:"dr-traction",summary:"Regional Anesthesia — review key clinical information before proceeding"},{id:"dr-traction",type:"info",module:3,title:"T — Traction",body:`**TRACTION — Disimpact the fracture first.** [1]
+
+Before you can reduce the fracture, you must recreate length by separating the fragments.
+
+**TECHNIQUE:**
+• Patient seated, arm pronated on table
+• Apply **longitudinal traction** — waterski position (lean back, steady pull)
+• Make small circles to free the distal fragment
+• Goal: recreate the length that was lost from impaction
+• Do NOT try to reduce yet — just get the fragments apart
+
+**FINGER TRAPS:** Place traps on the **thumb, index, and middle fingers** (digits 1–3) — this positions the hand in ulnar deviation during traction, which helps maintain radial length. Hang arm with 5–10 lbs of countertraction at the elbow. This frees your hands for reduction and splinting.
+
+**KEY POINT:** If you skip traction, the fragments are locked together and reduction will fail.`,citation:[1],images:[{src:"images/distal-radius/finger-trap-traction.png",alt:"Illustration showing finger trap traction setup with hand suspended from finger traps and countertraction weights at elbow for sustained traction during distal radius fracture reduction",caption:"Trtext: Finger traps with countertraction for sustained pull. Frees hands for reduction and splinting."}],next:"dr-reduce",summary:"T — Traction — review key clinical information before proceeding"},{id:"dr-reduce",type:"info",module:3,title:"R — Reduction",body:`**REDUCTION — Exaggerate, then correct.** [1]
+
+The key insight: you must first increase the deformity to unlock the periosteum, then push the fragment back into place.
+
+**TECHNIQUE:**
+1. With traction maintained, **exaggerate the deformity** (extend the wrist further dorsally)
+2. This unlocks the dorsal periosteal hinge
+3. Now **push the distal fragment palmar** (volar) with your thumbs
+4. Simultaneously apply **ulnar deviation** to restore radial inclination
+5. You should feel a satisfying "clunk" as the fragment reduces
+
+**WHY ULNAR DEVIATION IS CRITICAL:** Ulnar deviation maintains radial length. Without it, the radius shortens relative to the ulna, losing the reduction. This is one of the most important steps — always ulnar deviate during and after reduction.
+
+**COMMON MISTAKE:** Trying to push the fragment into place without first exaggerating — the locked periosteum blocks reduction.
+
+**BOTH BONES:** If ulna is also fractured, reduce radius first (restores radial length), then assess ulna — it often reduces with the radius.`,citation:[1],images:[{src:"images/distal-radius/reduction-technique.svg",alt:"Four-panel side-view diagram of distal radius reduction: traction, exaggerate the deformity, push the fragment palmar, fragment reduces",caption:"Reduction: (1) Traction, (2) Exaggerate deformity, (3) Push palmar + ulnar deviate, (4) Fragment reduces."}],next:"dr-apply",summary:"R — Reduction — review key clinical information before proceeding"},{id:"dr-apply",type:"info",module:3,title:"A — Apply Splint Materials",body:`**APPLY — Plaster, not fiberglass, when molding matters.** [1]
+
+Fiberglass sets too rigid too fast — you cannot mold it to maintain reduction. Save fiberglass for stable fractures that don't need molding.
+
+**PLASTER TECHNIQUE:**
+• **10 layers** of plaster (standard thickness for adults)
+• **6-inch width** for distal radius
+• Measure length on the **uninjured side** — wrist to proximal forearm
+• Cut a **thumb hole** before applying
+• **Minimal padding** at the fracture site — padding defeats molding
+  - 2 layers of Webril only
+  - More padding = less effective mold = fracture shifts
+
+**CRITICAL CONCEPT:** The purpose of the splint is to hold the reduction. Excessive padding creates a gap between the splint and skin, allowing the fracture to move inside the splint.`,citation:[1],images:[{src:"images/distal-radius/tramp.png",alt:"TRAMP mnemonic visual summary showing the five steps of distal radius fracture reduction: Traction, Reduction, Apply, Mold, Position with accompanying x-ray images",caption:"TRAMP mnemonic: Traction → Reduction → Apply → Mold → Position. Plaster over fiberglass when molding matters."}],next:"dr-mold",summary:"A — Apply Splint Materials — review key clinical information before proceeding"},{id:"dr-mold",type:"info",module:3,title:"M — Mold",body:`**MOLD — Flat hands, oval shape, don't squeeze, don't move.** [1][2]
+
+This is where most reductions are lost. Improper molding lets the fracture shift back.
+
+**TECHNIQUE:**
+• Use **flat hands** (thenar eminences) — never fingertips
+• Create an **oval cross-section**, NOT a circle
+  - "Straight cast → crooked bone, crooked cast → straight bone"
+• Apply **3-point pressure**: dorsal at fracture, volar proximal and distal
+• Hold the mold — **DO NOT move your hands while plaster sets**
+• Wait for the **exothermic reaction** (heat) — plaster is setting
+• Setting time: approximately 3–5 minutes
+
+**3-POINT MOLD PRINCIPLE:**
+The oval shape and 3-point pressure create a mechanical block that prevents the fracture from re-displacing dorsally. A round cast provides no resistance to displacement.
+
+**DO NOT SQUEEZE** — squeezing creates pressure points → skin breakdown. Mold with broad, flat pressure only.`,citation:[1,2],images:[{src:"images/distal-radius/splint-position.png",alt:"Illustration showing proper hand positioning for 3-point molding of plaster cast with flat hands creating oval cross-section and pressure points marked at dorsal fracture site, volar proximal, and volar distal",caption:"Mold: Flat hands, oval cross-section, 3-point pressure. Do NOT squeeze. Do NOT move while setting."}],next:"dr-position",summary:"M — Mold — review key clinical information before proceeding"},{id:"dr-position",type:"info",module:3,title:"P — Position",body:`**POSITION — 10° flexion, ulnar deviation, everything else FREE.** [1]
+
+**WRIST POSITION:**
+• **10° flexion** (slight volar tilt) — counteracts dorsal displacement
+• **Ulnar deviation** — restores radial inclination
+• Hold position with thumb + index finger + middle finger
+
+**WHAT MUST BE FREE:**
+• **Elbow** — cast stops below elbow (short arm)
+• **MCP joints** — cast stops at distal palmar crease
+• **Thumb** — full ROM through thumb hole
+
+**WHY THESE THREE:**
+• Immobilizing the elbow doesn't improve stability for distal radius
+• Blocking MCPs → finger stiffness → poor functional outcome
+• Thumb immobilization → unnecessary disability
+
+**SUGAR-TONG SPLINT:** For highly unstable fractures, a sugar-tong (elbow-to-palm with forearm loop) prevents pronation/supination and provides additional stability.`,citation:[1],images:[{src:"images/distal-radius/proper-splint.png",alt:"Photograph showing completed short arm cast with proper oval cross-section, thumb hole, and correct positioning at 10 degrees flexion with ulnar deviation",caption:"Position: 10° flexion, ulnar deviation. Elbow, MCPs, and thumb remain free."}],next:"dr-post-xray",summary:"P — Position — review key clinical information before proceeding"},{id:"dr-post-xray",type:"question",module:4,title:"Post-Reduction Assessment",body:`**Obtain post-reduction AP and lateral films.** [1]
+
+**ASSESSMENT CRITERIA:**
+• **2nd metacarpal line** should be parallel to the radial shaft on AP view
+• **Cast index** <0.80 (AP width ÷ lateral width of cast at fracture) — oval shape confirmed
+• Radial height, inclination, and volar tilt restored
+• No intra-articular step-off
+
+**"Straight cast = crooked bone. Crooked cast = straight bone."**
+If the cast looks perfectly round on x-ray, the mold is inadequate and the fracture will re-displace.
+
+**Is the reduction acceptable?**`,citation:[1],options:[{label:"Acceptable reduction",description:"Good alignment, cast index <0.80",next:"dr-dispo"},{label:"Inadequate — re-attempt",description:"Alignment not acceptable, try again",next:"dr-re-attempt",urgency:"urgent"},{label:"Won't maintain — surgical consult",description:"Reduces but immediately re-displaces",next:"dr-surgical",urgency:"critical"}],summary:"Post-Reduction Assessment — assess clinical status to guide next management decision"},{id:"dr-re-attempt",type:"info",module:4,title:"Re-Attempt Reduction",body:`**Assess what went wrong before trying again.** [1]
+
+**COMMON FAILURES:**
+• Insufficient traction — fragments still impacted
+• Did not exaggerate deformity — periosteum still locked
+• Round cast (poor mold) — no mechanical block to re-displacement
+• Too much padding — mold doesn't transmit to bone
+• Moved hands during plaster setting — lost the mold
+
+**BEFORE RE-ATTEMPT:**
+• Remove the current cast/splint completely
+• **Top up analgesia** — additional hematoma block or supplemental sedation
+• Reassess the fracture pattern on the post-reduction films
+• Address the specific failure point
+
+**RE-ATTEMPT THE FULL TRAMP SEQUENCE:**
+Do not skip steps. Start from Traction and work through each step again.
+
+**IF 2 ATTEMPTS FAIL** → consult orthopedics for operative management. Repeated manipulation increases soft tissue swelling and complication risk.`,citation:[1],next:"dr-traction",summary:"Re-Attempt Reduction — review key clinical information before proceeding"},{id:"dr-dispo",type:"result",module:4,title:"Disposition & Follow-Up",body:`**DISCHARGE INSTRUCTIONS:**
+• **Elevation** — keep hand above heart for 48 hours to minimize swelling
+• **Ice** — 20 min on / 20 min off over cast padding
+• **Finger exercises** — wiggle fingers frequently to prevent stiffness
+• **Neurovascular checks** — ensure fingers remain pink, warm, with normal sensation
+
+**RETURN IMMEDIATELY IF:**
+• Increasing pain not relieved by elevation and medication
+• Numbness, tingling, or inability to move fingers
+• Fingers turn blue, white, or cold
+• Cast feels too tight or causes pressure sores
+
+**COMPARTMENT SYNDROME WARNING:**
+Any of the above symptoms could indicate compartment syndrome — a surgical emergency.
+
+**FOLLOW-UP:**
+• **Ortho clinic in 5–7 days** for repeat films
+• 1-week x-ray checks for re-displacement (especially first 2 weeks)
+• Cast duration: typically 4–6 weeks for adults, 3–4 weeks for children
+
+[Discharge Instructions](#/info/distal-radius-discharge) — shareable patient handout`,recommendation:"Successful reduction. Discharge with elevation, ice, finger exercises, neurovascular check instructions, and ortho follow-up in 5–7 days. Review [Discharge Instructions](#/info/distal-radius-discharge) with patient.",confidence:"recommended",citation:[1],summary:"Disposition & Follow-Up — determine disposition and follow-up plan based on clinical findings"},{id:"dr-peds",type:"info",module:5,title:"Pediatric Considerations",body:`**Remodeling potential changes what counts as "acceptable."** [1]
+
+Children's fractures can remodel — but ONLY in the plane of joint motion. **Rotation does NOT remodel.** Any malrotation must be corrected.
+
+**ACCEPTABLE ANGULATION BY AGE:**
+• <10 years: up to 15–20° sagittal angulation may remodel
+• 10–16 years: less tolerance — aim for <10° angulation
+• Younger children tolerate more because more growth remaining
+
+**BUCKLE (TORUS) FRACTURES:**
+• Compression failure of one cortex — inherently stable
+• Removable splint for 3–4 weeks, no reduction needed
+• Evidence supports removable splint equal to casting [1]
+
+**GREENSTICK FRACTURES:**
+• Incomplete fracture — one cortex intact
+• May need reduction if significantly angulated
+• Do NOT complete the fracture — the intact cortex provides stability
+
+**GROWTH PLATE RISK:**
+• Delayed reduction increases risk of growth plate injury
+• Physeal fractures (Salter-Harris) → reduce early
+• Radial neck fractures in children: delayed reduction risks permanent growth arrest [1]
+
+**KEY DIFFERENCE:** Children tolerate more angulation but are less forgiving of delays. Reduce promptly if needed.`,citation:[1],next:"dr-assess",summary:"Pediatric Considerations — review key clinical information before proceeding"}],c=a.length,d=["Assessment","Analgesia","TRAMP Reduction","Post-Reduction","Special Populations"],e=[{num:1,text:"Sayal A. Fracture Reduction Demonstration. Emergency Medicine Cases. YouTube. https://www.youtube.com/watch?v=vAk_Ns76xVI"},{num:2,text:"AO Surgery Reference. Distal Radius — Splinting and Positioning. AO Foundation. https://surgeryreference.aofoundation.org/"},{num:3,text:"Fink PB, Wheeler AR, Smith WR, et al. Wilderness Medical Society Clinical Practice Guidelines for Treatment of Acute Pain in Austere Environments: 2024 Update. Wilderness Environ Med. 2024;35(2):198-218."},{num:4,text:"Hagness C, Golding M, Varndell W. Use and Efficacy of Haematoma Blocks in Managing Closed Reduction of Distal Radius Fractures by ENPs. Injury. 2025;56(8):112526."},{num:5,text:"Gawel RJ, Chen AE. Ultrasound-Guided Hematoma Block for Distal Forearm Fracture Reduction in Adolescent With Difficult Airway. Pediatr Emerg Care. 2025;41(2):143-145."},{num:6,text:"Singh A, Khalil P. POCUS-Guided Hematoma Block for Forearm Fracture Reduction. Pediatr Emerg Care. 2021;37(10):533-535."},{num:7,text:"Fathi M, Moezzi M, Abbasi S, et al. Ultrasound-Guided Hematoma Block in Distal Radial Fracture Reduction: A Randomised Clinical Trial. Emerg Med J. 2015;32(6):474-7."},{num:8,text:"Gottlieb M, Cosby K. Ultrasound-Guided Hematoma Block for Distal Radial and Ulnar Fractures. J Emerg Med. 2015;48(3):310-2."},{num:9,text:"Handoll HH, Madhok R, Dodds C. Anaesthesia for Treating Distal Radial Fracture in Adults. Cochrane Database Syst Rev. 2002;(3):CD003320."},{num:10,text:"Oakley B, Busby C, Kulkarni S, et al. Bier's Block vs Haematoma Block for Manipulation of Distal Radial Fractures. Ann R Coll Surg Engl. 2023;105(5):434-440."},{num:11,text:"Guirguis J, et al. Regional Anaesthesia vs Haematoma Block in Distal Radius Fracture Management. Injury. 2025;56(12):112815."},{num:12,text:"Christensen AB, et al. Ultrasound-Guided Nerve Blocks Improve Success of Closed Reduction of Colles' Fractures: A Randomised Controlled Trial. Acta Anaesthesiol Scand. 2025;69(6):e70063."},{num:13,text:"Rook B, et al. Ultrasound-guided Axillary Nerve Block vs Fracture Hematoma Block for Forearm Fracture Analgesia: A Randomised Controlled Trial. Am J Emerg Med. 2025;100:175-181."}],f=['"Obtain & Maintain" framework — two questions for every fracture: Is the current position acceptable? Will it shift?',"TRAMP mnemonic: Traction → Reduction → Apply → Mold → Position.","Hematoma block reduces ED time to 1.5 hours vs 4.6 hours for procedural sedation.","Plaster over fiberglass when molding matters — fiberglass sets too rigid too fast.","Apply 10 layers of 6-inch plaster with minimal padding (2 layers Webril) at the fracture site.","Mold with flat hands creating an oval cross-section. Do NOT squeeze. Do NOT move hands while setting.",'"Straight cast = crooked bone, crooked cast = straight bone" — a round cast cannot resist displacement.',"Post-reduction: 2nd metacarpal line parallel to radius, cast index <0.80 confirms adequate mold.","Pediatric remodeling occurs in the plane of joint motion only — rotation does NOT remodel.","Delayed pediatric reduction risks growth plate injury — reduce promptly if needed."];export{c as DISTAL_RADIUS_NODE_COUNT,a as DISTAL_RADIUS_NODES,d as DISTAL_RADIUS_MODULE_LABELS,b as DISTAL_RADIUS_CRITICAL_ACTIONS,f as DISTAL_RADIUS_CLINICAL_NOTES,e as DISTAL_RADIUS_CITATIONS};

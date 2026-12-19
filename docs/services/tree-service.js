@@ -1704,6 +1704,10 @@ async function loadHardcodedFallback(treeId) {
             const m = await import('../data/trees/systemic-vasculitis.js');
             return { nodes: m.SYSTEMIC_VASCULITIS_NODES, entryNodeId: 'vasc-start', categoryId: 'rheumatology', moduleLabels: m.SYSTEMIC_VASCULITIS_MODULE_LABELS, citations: m.SYSTEMIC_VASCULITIS_CITATIONS };
         },
+        'systemic-sclerosis': async () => {
+            const m = await import('../data/trees/systemic-sclerosis.js');
+            return { nodes: m.SYSTEMIC_SCLEROSIS_NODES, entryNodeId: 'ssc-start', categoryId: 'rheumatology', moduleLabels: m.SYSTEMIC_SCLEROSIS_MODULE_LABELS, citations: m.SYSTEMIC_SCLEROSIS_CITATIONS };
+        },
         'rheumatoid-arthritis': async () => {
             const m = await import('../data/trees/rheumatoid-arthritis.js');
             return { nodes: m.RHEUMATOID_ARTHRITIS_NODES, entryNodeId: 'ra-start', categoryId: 'rheumatology', moduleLabels: m.RHEUMATOID_ARTHRITIS_MODULE_LABELS, citations: m.RHEUMATOID_ARTHRITIS_CITATIONS };
