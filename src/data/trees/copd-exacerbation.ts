@@ -343,7 +343,7 @@ export const COPD_EXACERBATION_NODES: DecisionNode[] = [
         route: 'PO or IV',
         frequency: 'Once daily',
         duration: '5 days',
-        notes: 'Good respiratory penetration. Covers atypicals and most Pseudomonas. Watch tendon issues.',
+        notes: 'Good respiratory penetration. Covers atypicals. Boxed warning: tendinitis/tendon rupture, peripheral neuropathy, CNS effects, myasthenia gravis exacerbation; label says reserve for bronchitis exacerbations when there is no alternative. Not reliable alone for Pseudomonas: use or add an anti-pseudomonal beta-lactam.',
       },
       alternative: {
         drug: 'Piperacillin-Tazobactam',
