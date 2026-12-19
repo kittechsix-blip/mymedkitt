@@ -142,6 +142,14 @@ const NONFATAL_SUBMERSION = new Set([
   'submersion-resp-treatment', 'submersion-icu-monitoring', 'submersion-disposition-critical',
 ]);
 
+/** Standard bedside abbreviations, added to any page that spells out the long form. */
+function standardAbbreviations(text: string): string[] {
+  const out: string[] = [];
+  if (/right lower quadrant/i.test(text)) out.push('RLQ');
+  if (/intramuscular/i.test(text) || /\bIM\b/.test(text)) out.push('IM', 'intramuscular');
+  return out;
+}
+
 /** Carry the same vocabulary into offline Home search and exported search replays. */
 export function withSearchVocabulary(input: BuildInput): BuildInput {
   const searchTerms: NonNullable<BuildInput['searchTerms']> = {};
@@ -162,6 +170,7 @@ export function withSearchVocabulary(input: BuildInput): BuildInput {
     if (/red man syndrome|vancomycin flushing syndrome|vancomycin infusion reaction/i.test(text)) {
       keywords.push('red man syndrome', 'vancomycin flushing syndrome', 'vancomycin infusion reaction');
     }
+    keywords.push(...standardAbbreviations(text));
     const moduleTerms = /meningococcal sepsis/i.test(text) && /Waterhouse.Friderichsen/i.test(text)
       ? bloodstreamTerms : undefined;
     if (keywords.length || moduleTerms) searchTerms[`node:${n.treeId}/${n.id}`] = {
@@ -175,6 +184,11 @@ export function withSearchVocabulary(input: BuildInput): BuildInput {
     }
   }
   for (const section of input.info) {
+    const abbrevs = standardAbbreviations(section.h + ' ' + section.t);
+    if (abbrevs.length) {
+      const key = `info:${section.p}#${section.a}`;
+      searchTerms[key] = { ...searchTerms[key], keywords: [...(searchTerms[key]?.keywords ?? []), ...abbrevs] };
+    }
     if (/prophylaxis/i.test(section.h) && /\b(meningococcal|meningitidis)\b/i.test(section.h)) {
       searchTerms[`info:${section.p}#${section.a}`] = contactTerms;
     }
