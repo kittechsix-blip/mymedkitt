@@ -367,6 +367,7 @@ export const TREE_REGISTRY = {
   'systemic-lupus-erythematosus': { prefix: 'SYSTEMIC_LUPUS_ERYTHEMATOSUS', entryNodeId: 'sle-start', categoryId: 'rheumatology' },
   'systemic-vasculitis': { prefix: 'SYSTEMIC_VASCULITIS', entryNodeId: 'vasc-start', categoryId: 'rheumatology' },
   'systemic-sclerosis': { prefix: 'SYSTEMIC_SCLEROSIS', entryNodeId: 'ssc-start', categoryId: 'rheumatology' },
+  'antiphospholipid-syndrome': { prefix: 'ANTIPHOSPHOLIPID_SYNDROME', entryNodeId: 'aps-start', categoryId: 'rheumatology' },
   'inflammatory-myopathies': { prefix: 'INFLAMMATORY_MYOPATHIES', entryNodeId: 'iim-start', categoryId: 'rheumatology' },
   'rheumatoid-arthritis': { prefix: 'RHEUMATOID_ARTHRITIS', entryNodeId: 'ra-start', categoryId: 'rheumatology' },
   'radiculopathies': { prefix: 'RADICULOPATHIES', entryNodeId: 'rad-start', categoryId: 'neurology' },

@@ -17,6 +17,10 @@ export const rheumTerms: Record<string, string> = {
   SLE: 'Systemic lupus erythematosus. An autoimmune disease that can affect multiple organs.',
   SSc: 'Systemic sclerosis, also called scleroderma. An autoimmune disease affecting blood vessels and connective tissue.',
   CREST: 'Calcinosis, Raynaud phenomenon, esophageal dysfunction, sclerodactyly and telangiectasia. Features of limited cutaneous systemic sclerosis.',
+  CAPS: 'Catastrophic antiphospholipid syndrome. Rapid clotting and injury in multiple organs.',
+  INR: 'International normalized ratio, a standardized measure of clotting time used to monitor warfarin.', PT: 'Prothrombin time, a blood clotting test.',
+  'anti-Xa': 'Anti-factor Xa activity, a blood test used to measure the effect of certain anticoagulants.', IU: 'International units, a measure of biological activity.',
+  DVT: 'Deep vein thrombosis, a clot in a deep vein.', LMWH: 'Low molecular weight heparin, an injectable anticoagulant.',
   APS: 'Antiphospholipid syndrome. An autoimmune condition associated with blood clots or pregnancy complications.',
   IBM: 'Inclusion body myositis, a progressive muscle disease often affecting grip and knee extension.',
   ILD: 'Interstitial lung disease. Inflammation or scarring of tissue around the air sacs.', PAH: 'Pulmonary arterial hypertension, high pressure in the arteries of the lungs.',
@@ -140,7 +144,7 @@ export function linkRheumTerms(root: HTMLElement, context: string): void {
   for (const node of nodes) {
     const el = node.parentElement;
     if (!el || el.closest('script,style,svg,textarea,select,[hidden],[aria-hidden="true"],.info-page-citations,.reference-citation-list,code')) continue;
-    const skip = el.closest('button,a,label,summary,[role="button"],[role="link"],[tabindex],.decision-card__options');
+    const skip = el.closest('button,a,label,summary,[role="button"],[role="link"],[tabindex]:not(.pipe-table__scroll),.decision-card__options');
     const parts: (string|HTMLElement)[] = [];
     let pos = 0;
     for (const m of node.data.matchAll(pattern)) {

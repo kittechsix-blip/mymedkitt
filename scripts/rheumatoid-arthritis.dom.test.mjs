@@ -82,7 +82,7 @@ test('RA mobile navigation, tools, pharmacy and search', async()=>{
  const search=p.locator('input[placeholder*="Search or ask"]').first();await search.fill('ra flare');await p.waitForTimeout(700);assert.match(await p.locator('body').innerText(),/Rheumatoid Arthritis/i);
  assert.deepEqual(p.errs,[]);await ctx.close()
 });
-test('All six rheumatology consults in cold offline tabs', {timeout:120000},async()=>{
+test('All seven rheumatology consults in cold offline tabs', {timeout:120000},async()=>{
  const {ctx,page}=await open('allow');await page.goto(base+B+'hip-pain-hub');await page.waitForSelector(CARD);assert.ok(await ready(page));await page.waitForTimeout(1600);
  // The first load installs the worker. Reload under its control to save
  // the localhost-only ?bundle=1 URL, as in bundle.dom.test.mjs.
@@ -91,7 +91,7 @@ test('All six rheumatology consults in cold offline tabs', {timeout:120000},asyn
  await page.waitForFunction(async () => !!(await caches.match(location.href.split('#')[0])));
  override = () => null;
  await ctx.setOffline(true);
- for (const [route, title] of [[url(), /what changed/i], [gcaUrl(), /any ischemia/i], [sleUrl(), /changing today/i], [vascUrl(), /which organ is at risk/i], [sscUrl(), /scleroderma.*what changed/i], [iimUrl(), /muscle weakness.*what changed/i]]) {
+ for (const [route, title] of [[base+B+'antiphospholipid-syndrome',/clot, bleeding or pregnancy/i],[url(), /what changed/i], [gcaUrl(), /any ischemia/i], [sleUrl(), /changing today/i], [vascUrl(), /which organ is at risk/i], [sscUrl(), /scleroderma.*what changed/i], [iimUrl(), /muscle weakness.*what changed/i]]) {
    const tab = await ctx.newPage();
    await tab.goto(route);
    await tab.waitForSelector(CARD);
@@ -109,7 +109,7 @@ test('GCA and PMR · specialty, tools, oral cap and search', async () => {
   page.setDefaultTimeout(10000);
   await page.goto(base + '?bundle=1#/');
   const category = page.locator('.category-card-v2').filter({hasText: 'Rheumatology'});
-  assert.match(await category.innerText(), /9/);
+  assert.match(await category.innerText(), /10/);
   await category.click();
   await page.getByText('Giant Cell Arteritis & Polymyalgia Rheumatica', {exact: true}).first().click();
   await page.waitForSelector(CARD);
@@ -281,7 +281,7 @@ test('Systemic sclerosis mobile · specialty, emergency shortcuts and search', a
   await ctx.close();
 });
 
-test('Symptom launcher and all nine undiagnosed pathways preserve consult state', async () => {
+test('Symptom launcher and all ten undiagnosed pathways preserve consult state', async () => {
   const {ctx,page}=await open();
   page.setDefaultTimeout(8000);
   try {
@@ -300,7 +300,7 @@ test('Symptom launcher and all nine undiagnosed pathways preserve consult state'
     await page.locator(CARD+'[data-node-id="ra-start"]').waitFor();
     for (const [tree,key] of Object.entries({
       'rheumatoid-arthritis':'ra','giant-cell-arteritis-pmr':'gca','systemic-lupus-erythematosus':'sle',
-      'systemic-vasculitis':'vasc','systemic-sclerosis':'ssc','inflammatory-myopathies':'iim','acute-monoarthritis-hub':'mono',
+      'systemic-vasculitis':'vasc','systemic-sclerosis':'ssc','inflammatory-myopathies':'iim','antiphospholipid-syndrome':'aps','acute-monoarthritis-hub':'mono',
       'septic-arthritis':'septic',gout:'gout',
     })) {
       await page.goto(base+B+tree,{waitUntil:'domcontentloaded'});
@@ -428,5 +428,51 @@ test('Lupus biopsy class IV is distinct from IV pulses', async () => {
   assert.equal(await biopsy.locator('[aria-label="Define IV"]').count(),0);
   await sheet.locator('.info-page-section-heading').filter({hasText:'After IV pulses'}).locator('[aria-label="Define IV"]').click();
   assert.match(await page.locator('dialog[open]').innerText(),/Intravenous/);
+  await ctx.close();
+});
+
+test('Antiphospholipid syndrome mobile · specialty, emergency shortcuts and search', async () => {
+  const {ctx, page} = await open();
+  page.setDefaultTimeout(10000);
+  await page.goto(base + '?bundle=1#/', {waitUntil: 'domcontentloaded'});
+  await page.locator('.category-card-v2').filter({hasText: 'Rheumatology'}).click();
+  await page.getByText('Antiphospholipid Syndrome', {exact: true}).first().click();
+  await page.waitForSelector(CARD);
+  for (const width of [390, 375, 320]) {
+    await page.setViewportSize({width, height: 844});
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+    assert.match(await page.locator(CARD).last().innerText(), /clot, bleeding or pregnancy/i);
+  }
+  await page.setViewportSize({width: 390, height: 844});
+  const tools = {
+    Catastrophic: /suspect catastrophic APS/i, 'First labs': /first blood draw/i, Antibodies: /which antibody tests/i,
+    Mimics: /clots with low platelets/i, Monitoring: /can I trust the clotting time/i, Pregnancy: /pregnancy or postpartum emergency/i,
+    Recurrence: /new symptoms despite anticoagulation/i, Prevention: /secondary prevention/i, Disposition: /disposition and follow-up/i,
+    Stop: /avoid preventable harm/i, Drugs: /anticoagulants and rescue drugs/i,
+  };
+  for (const [label, expected] of Object.entries(tools)) {
+    await page.reload({waitUntil: 'domcontentloaded'});
+    await page.waitForSelector(CARD);
+    const inline = page.locator('.contextual-toolbar__item').filter({hasText: label});
+    if (await inline.count()) await inline.first().click();
+    else {
+      await page.locator('.toolbar-tools-btn').click();
+      await page.locator('.toolbar-tools-item').filter({hasText: label}).first().click();
+    }
+    await page.getByText(expected).first().waitFor();
+    if (label === 'First labs') {
+      await page.locator('.pipe-table [aria-label="Define CBC"]').first().click();
+      assert.match(await page.locator('dialog[open]').innerText(),/Complete blood count/);
+      await page.locator('dialog[open] button').click();
+    }
+  }
+
+  await page.locator('[data-info-page-id="aps-drugs"] [data-link-type="drug"]').first().click();
+  await page.locator('.drug-window').waitFor();
+  assert.match(await page.locator('.drug-window').innerText(),/enoxaparin/i);
+  await page.goto(base + '?bundle=1#/',{waitUntil:'domcontentloaded'});
+  await page.locator('input[placeholder*="Search or ask"]').first().fill('lupus anticoagulant');
+  await page.getByText(/Antiphospholipid Syndrome/i).first().waitFor();
+  assert.deepEqual(page.errs,[]);
   await ctx.close();
 });

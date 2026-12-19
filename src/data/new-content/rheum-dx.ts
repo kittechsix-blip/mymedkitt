@@ -1,3 +1,4 @@
+import { APS_SOURCES } from './aps-info.js';
 import { IIM_SOURCES } from './iim-drugs.js';
 import type { InfoPage } from '../info-pages.js';
 
@@ -39,13 +40,14 @@ function guide(key: string, title: string, subtitle: string, sections: Row[], so
 const guides = [
   guide('start', 'Start with symptoms', 'Adult with no established rheumatologic diagnosis', [
     ['Unstable or rapidly worsening', 'Stabilize first. Treat [probable sepsis or shock](#/tree/sepsis) immediately. New visual loss, severe dyspnea, a threatened digit or new kidney injury needs emergency assessment before outpatient testing.'],
+    ['Unusual clots or pregnancy losses', '[Could this be antiphospholipid syndrome?](#/info/rheum-dx-aps) Assess rapid multiorgan injury immediately.'],
     ['Difficulty rising, lifting or swallowing', 'Check breathing and cough first. [Muscle weakness with or without a rash](#/info/rheum-dx-iim) · [Broader weakness assessment](#/tree/proximal-weakness-hub)'],
     ['One hot or swollen joint', '[Localize the pain](#/info/rheum-dx-mono) · [Could it be infected?](#/info/rheum-dx-septic) · [Gout or CPPD?](#/info/rheum-dx-gout)'],
     ['Several swollen joints or prolonged morning stiffness', '[Hands, wrists or forefeet](#/info/rheum-dx-ra) · [Rash, ulcers, pleurisy or urine changes](#/info/rheum-dx-sle) · [Shoulders and hips after age 50](#/info/rheum-dx-gca)'],
     ['New headache, jaw fatigue or visual disturbance', 'At age 50 or older, ask about transient vision loss and pain with chewing. [Assess for giant cell arteritis immediately](#/info/rheum-dx-gca).'],
     ['Purpura, foot drop or lung and kidney findings', '[Suspect vasculitis](#/info/rheum-dx-vasc) with a multisystem pattern. [Consider lupus](#/info/rheum-dx-sle) with cytopenias or inflammatory joint symptoms.'],
     ['Fingers change color, skin tightens or BP rises', '[Check for systemic sclerosis and renal crisis](#/info/rheum-dx-ssc). Persistent pain or discoloration may represent critical ischemia.'],
-  ], [IIM_SOURCES[0], IIM_SOURCES[8], refs.joint, refs.sepsis, refs.ra, refs.gca, refs.sle, refs.lung, refs.ssc]),
+  ], [APS_SOURCES[0], APS_SOURCES[2], IIM_SOURCES[0], IIM_SOURCES[8], refs.joint, refs.sepsis, refs.ra, refs.gca, refs.sle, refs.lung, refs.ssc]),
   guide('ra', 'Could this be rheumatoid arthritis?', 'First presentation · persistent inflammatory joint symptoms', [
     ['First exclude an infected joint', 'A single disproportionately hot joint, rapid loss of motion or systemic illness needs a [hot-joint assessment](#/tree/rheumatoid-arthritis/node/ra-hot) before a steroid trial. Several joints can be infected.'],
     ['What would bring them in?', '“I cannot make a fist in the morning. My rings are tight and walking on my forefeet hurts.” Ask how long stiffness lasts, whether movement helps and which joints actually swell. Weeks of symptoms and prolonged morning stiffness favor inflammation. Early RA can be asymmetric.'],
@@ -94,6 +96,13 @@ const guides = [
     ['Test and confirm', 'Check CK, metabolic panel, renal function, urine, CBC and TSH. Add aldolase, ECG, troponin I and pulmonary assessment by presentation. Normal CK does not exclude dermatomyositis or lung-predominant disease. Elevated CK alone cannot establish an autoimmune cause. Coordinate targeted antibodies, MRI, EMG and biopsy with neurology or rheumatology.'],
     ['Next step', 'Admit progressive weakness, organ involvement, unsafe mobility or impaired intake. Arrange expedited evaluation for stable unexplained weakness. [Compare subtypes](#/info/iim-types) · [Open inflammatory myopathies](#/tree/inflammatory-myopathies)'],
   ], [IIM_SOURCES[0], IIM_SOURCES[1], IIM_SOURCES[2], IIM_SOURCES[5], IIM_SOURCES[8], IIM_SOURCES[9], refs.pmr]),
+  guide('aps', 'Could this be antiphospholipid syndrome?', 'First presentation · clot or pregnancy morbidity', [
+    ['Is more than one organ failing?', 'New kidney injury with hypoxemia, neurologic changes, falling platelets or ischemic skin over days needs [catastrophic APS assessment now](#/tree/antiphospholipid-syndrome/node/aps-caps). Do not wait for antibody results.'],
+    ['Who raises suspicion?', 'Ask about recurrent or unexplained venous or arterial clots, young stroke, unusual clot sites, lupus, recurrent early pregnancy losses, fetal death and severe early placental disease. APS can occur without lupus.'],
+    ['Prove the clinical event', 'Use objective imaging for the affected vessel. Check obstetric records. Review immobilization, cancer, estrogen exposure, cardiac emboli, infection and other causes. Thrombocytopenia or a mottled rash alone cannot confirm APS.'],
+    ['How to test', 'Send lupus anticoagulant, anticardiolipin and anti-beta-2 glycoprotein I antibodies. Check [assay interference](#/info/aps-panel). One positive test is insufficient. Confirm persistent qualifying antibodies at least 12 weeks apart. A normal aPTT cannot exclude APS.'],
+    ['If results are negative', 'Reliable negative panels make conventional APS unlikely. Review timing and drug effects with hematology if suspicion persists. Treat the acute event regardless. [Open the clot, bleeding and pregnancy pathway](#/tree/antiphospholipid-syndrome).'],
+  ], APS_SOURCES.slice(0,4)),
   guide('mono', 'One painful joint · where to start?', 'First presentation · localize before labeling', [
     ['First decide if delay is dangerous', 'Look for systemic illness, penetrating trauma, fracture or dislocation, neurovascular compromise, rapidly spreading infection and a painful prosthesis. Treat [sepsis](#/tree/sepsis) immediately. A new atraumatic hot effusion warrants active consideration of [joint infection](#/info/rheum-dx-septic).'],
     ['Joint or nearby tissue?', 'Pain and restriction with both passive and active movement, an effusion or diffuse joint-line tenderness favor an intra-articular process. Focal bursal or tendon pain with relatively preserved passive motion suggests a periarticular source. These clues cannot exclude deep infection.'],

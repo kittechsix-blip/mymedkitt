@@ -690,7 +690,7 @@ export function showInfoModal(pageId: string, anchorId?: string): boolean {
   disclaimer.textContent = 'Clinical decision support only. Verify against current guidelines and institutional protocols.';
   body.appendChild(disclaimer);
 
-  if (/^(rheumatoid-arthritis|giant-cell-arteritis-pmr|systemic-lupus-erythematosus|systemic-vasculitis|systemic-sclerosis|inflammatory-myopathies|acute-monoarthritis-hub|septic-arthritis|gout)-stop$/.test(pageId) || /^(rheum-dx|ra-|gca-|sle-|vasc-|ssc-|iim-|gout-|mono-|sa-)/.test(pageId)) linkRheumTerms(body,pageId);
+  if (/^(rheumatoid-arthritis|giant-cell-arteritis-pmr|systemic-lupus-erythematosus|systemic-vasculitis|systemic-sclerosis|antiphospholipid-syndrome|inflammatory-myopathies|acute-monoarthritis-hub|septic-arthritis|gout)-stop$/.test(pageId) || /^(rheum-dx|ra-|gca-|sle-|vasc-|ssc-|iim-|aps-|gout-|mono-|sa-)/.test(pageId)) linkRheumTerms(body,pageId);
   panel.appendChild(body);
   overlayEl.appendChild(panel);
   document.body.appendChild(overlayEl);

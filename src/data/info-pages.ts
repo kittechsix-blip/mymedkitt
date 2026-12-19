@@ -3,6 +3,7 @@ import { SLE_PAGES } from './new-content/sle-info.js';
 import { VASC_PAGES } from './new-content/vasc-info.js';
 import { RHEUM_DX_PAGES } from './new-content/rheum-dx.js';
 import { SSC_PAGES } from './new-content/ssc-info.js';
+import { APS_PAGES } from './new-content/aps-info.js';
 import { IIM_PAGES } from './new-content/iim-info.js';
 import { RA_PAGES } from './new-content/ra-info.js';
 import { ATLS_INFO_PAGES } from './new-content/atls-info.js';
@@ -32207,6 +32208,7 @@ export const INFO_PAGES: Record<string, InfoPage> = {
   ...VASC_PAGES,
   ...RHEUM_DX_PAGES,
   ...SSC_PAGES,
+  ...APS_PAGES,
   ...IIM_PAGES,
   ...RA_PAGES,
   ...INFO_PAGES_SCADV,
