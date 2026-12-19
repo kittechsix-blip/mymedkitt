@@ -352,7 +352,7 @@ export const COPD_EXACERBATION_NODES = [
             {
                 label: 'Contraindication to NIV',
                 description: 'Vomiting, unable to protect airway',
-                next: 'copd-hfnc',
+                next: 'copd-intubation',
                 urgency: 'urgent',
             },
         ],
@@ -435,7 +435,7 @@ export const COPD_EXACERBATION_NODES = [
                 duration: 'Until ready to wean to NC',
                 notes: 'GOLD 2026 formally endorsed for hypercapnic AECOPD failing or intolerant of NIV. Maximize flow first for CO2 washout. Better tolerated than BiPAP.',
             },
-            monitoring: 'Continuous SpO2, RR, work of breathing. Escalate to BiPAP if worsening or no improvement.',
+            monitoring: 'Continuous SpO2, RR, work of breathing; repeat VBG/ABG at 1-2 hours. If worsening or no improvement: intubate when BiPAP was contraindicated, failed or not tolerated. Trial BiPAP only if it has not yet been tried and is not contraindicated.',
         },
         next: 'copd-niv-response',
         summary: 'GOLD 2026 endorses HFNC for hypercapnic AECOPD failing/intolerant of NIV — flow 30-60 L/min, FiO2 to SpO2 88-92%',

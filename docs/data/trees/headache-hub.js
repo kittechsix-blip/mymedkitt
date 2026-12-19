@@ -246,7 +246,7 @@ export const HEADACHE_HUB_NODES = [
         type: 'result',
         module: 2,
         title: 'RULE IN \u2014 Antibiotics Within 60 Minutes',
-        body: 'Open [Meningitis / Encephalitis](#/tree/meningitis) for empiric selection by age + immune status, CT-before-LP indications, CSF interpretation, and steroid adjunct timing.\n\n**Empiric antibiotics target within 60 minutes of suspicion. Do NOT wait for imaging or LP.** CT before LP IS indicated for AMS / focal deficit / papilledema / immunocompromise / new-onset seizure within 1 week / history of CNS disease / age \u226560 (IDSA) \u2014 but that does NOT delay the empiric dose (draw cultures if fast, otherwise give antibiotics first).\n\n**Standard empiric (refined in the Meningitis consult):** ceftriaxone 2 g IV + vancomycin 15-20 mg/kg IV; add ampicillin 2 g IV if age <3 mo or >50 yo (Listeria); add acyclovir 10 mg/kg IV if encephalitis features. **Dexamethasone 10 mg IV with or just before the first antibiotic dose** if bacterial meningitis suspected.',
+        body: 'Open [Meningitis / Encephalitis](#/tree/meningitis) for empiric selection by age + immune status, CT-before-LP indications, CSF interpretation, and steroid adjunct timing.\n\n**Empiric antibiotics target within 60 minutes of suspicion. Do NOT wait for imaging or LP.** CT before LP IS indicated for AMS / focal deficit / papilledema / immunocompromise / new-onset seizure within 1 week / history of CNS disease / age \u226560 (IDSA) \u2014 but that does NOT delay the empiric dose (draw cultures if fast, otherwise give antibiotics first).\n\n**Standard empiric (refined in the Meningitis consult):** ceftriaxone 2 g IV + vancomycin 15-20 mg/kg IV; add ampicillin 2 g IV if age >50 yo, impaired cellular immunity or alcoholism (Listeria). These are ADULT doses: children need weight-based dosing, and infants <1 mo get ampicillin + cefotaxime or an aminoglycoside (see the Meningitis consult); add acyclovir 10 mg/kg IV if encephalitis features. **Dexamethasone 10 mg IV with or just before the first antibiotic dose** if bacterial meningitis suspected.',
         recommendation: 'Antibiotics within 60 min + dexamethasone with/before first dose. Open Meningitis consult. Do not delay for imaging/LP.',
         confidence: 'definitive',
         citation: [7, 10, 11],
@@ -315,7 +315,7 @@ export const HEADACHE_HUB_NODES = [
         type: 'question',
         module: 2,
         title: 'Carbon Monoxide \u2014 Confirm with Co-oximetry',
-        body: '\ud83d\uded1 **Standard pulse oximetry reads CO-Hgb as oxyhemoglobin \u2014 FALSELY NORMAL.** You cannot rule CO in or out with SpO\u2082. Use **co-oximetry** (arterial OR venous blood gas with co-ox, or a SpCO probe).\n\nWhile the level is pending, place the patient on **100% O\u2082 via non-rebreather** \u2014 do not wait for the number.',
+        body: '\ud83d\uded1 **Standard pulse oximetry reads CO-Hgb as oxyhemoglobin \u2014 FALSELY NORMAL.** You cannot rule CO in or out with SpO\u2082. Use **co-oximetry** on an arterial OR venous blood gas. A fingertip SpCO probe (pulse CO-oximetry) may screen but must NOT be used to diagnose or exclude CO toxicity: a low SpCO reading does not rule it out.\n\nWhile the level is pending, place the patient on **100% O\u2082 via non-rebreather** \u2014 do not wait for the number.',
         options: [
             {
                 label: 'CO-Hgb elevated (>3-5% non-smoker, >10% smoker) OR symptomatic with exposure',
