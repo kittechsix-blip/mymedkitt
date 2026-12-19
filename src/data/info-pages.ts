@@ -1,6 +1,7 @@
 import { GCA_PAGES } from './new-content/gca-info.js';
 import { SLE_PAGES } from './new-content/sle-info.js';
 import { VASC_PAGES } from './new-content/vasc-info.js';
+import { SSC_PAGES } from './new-content/ssc-info.js';
 import { RA_PAGES } from './new-content/ra-info.js';
 import { ATLS_INFO_PAGES } from './new-content/atls-info.js';
 import { IVF_INFO_PAGES } from './new-content/ivf-info.js';
@@ -32202,6 +32203,7 @@ export const INFO_PAGES: Record<string, InfoPage> = {
   ...GCA_PAGES,
   ...SLE_PAGES,
   ...VASC_PAGES,
+  ...SSC_PAGES,
   ...RA_PAGES,
   ...INFO_PAGES_SCADV,
   ...INFO_PAGES_BT_REACTION,
