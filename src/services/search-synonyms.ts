@@ -158,6 +158,10 @@ export function withSearchVocabulary(input: BuildInput): BuildInput {
     if (/\bBP\b/.test(text)) keywords.push('blood pressure');
     // PJP and Pneumocystis pneumonia are the two standard names; PCP is the older abbreviation still typed at the bedside.
     if (/\bPJP\b|pneumocystis/i.test(n.title + ' ' + n.summary)) keywords.push('PCP', 'Pneumocystis pneumonia');
+    // Red man syndrome, vancomycin flushing syndrome and vancomycin infusion reaction are the same condition.
+    if (/red man syndrome|vancomycin flushing syndrome|vancomycin infusion reaction/i.test(text)) {
+      keywords.push('red man syndrome', 'vancomycin flushing syndrome', 'vancomycin infusion reaction');
+    }
     const moduleTerms = /meningococcal sepsis/i.test(text) && /Waterhouse.Friderichsen/i.test(text)
       ? bloodstreamTerms : undefined;
     if (keywords.length || moduleTerms) searchTerms[`node:${n.treeId}/${n.id}`] = {
