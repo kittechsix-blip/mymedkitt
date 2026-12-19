@@ -34,6 +34,7 @@ export const CONSULT_TITLE_ALIASES = {
     'systemic-lupus-erythematosus': ['lupus', 'sle', 'lupus flare', 'sle flare', 'lupus nephritis', 'lupus cerebritis', 'lupus serositis'],
     'systemic-vasculitis': ['vasculitis', 'anca vasculitis', 'gpa', 'mpa', 'egpa', 'granulomatosis with polyangiitis', 'microscopic polyangiitis', 'eosinophilic granulomatosis with polyangiitis', 'iga vasculitis', 'polyarteritis nodosa', 'pulmonary renal syndrome'],
     'systemic-sclerosis': ['scleroderma', 'systemic scleroderma', 'scleroderma renal crisis', 'crest syndrome', 'diffuse cutaneous systemic sclerosis', 'limited cutaneous systemic sclerosis'],
+    'antiphospholipid-syndrome': ['aps', 'caps', 'catastrophic antiphospholipid syndrome', 'antiphospholipid antibody syndrome', 'hughes syndrome', 'lupus anticoagulant'],
     'inflammatory-myopathies': ['inflammatory myopathy', 'autoimmune myositis', 'dermatomyositis', 'polymyositis', 'antisynthetase syndrome', 'inclusion body myositis', 'immune mediated necrotizing myopathy', 'statin autoimmune myopathy', 'steroid myopathy'],
     'rheumatoid-arthritis': ['ra', 'ra flare', 'rheumatoid', 'felty syndrome', 'seronegative ra', 'rheumatoid vasculitis', 'palindromic rheumatism'],
     'radiculopathies': [
@@ -79,6 +80,7 @@ export const CLINICAL_SYNONYMS = {
     'systemic-lupus-erythematosus': [...CONSULT_TITLE_ALIASES['systemic-lupus-erythematosus'], 'flare vs infection', 'anti dsdna', 'malar rash', 'lupus pleuritis', 'lupus pericarditis', 'catastrophic antiphospholipid syndrome'],
     'systemic-vasculitis': [...CONSULT_TITLE_ALIASES['systemic-vasculitis'], 'wegener', 'churg strauss', 'henoch schonlein', 'palpable purpura', 'mononeuritis multiplex', 'cryoglobulinemia', 'takayasu', 'diffuse alveolar hemorrhage', 'anti gbm', 'rpgn'],
     'systemic-sclerosis': [...CONSULT_TITLE_ALIASES['systemic-sclerosis'], 'raynaud phenomenon', 'raynauds', 'digital ischemia', 'digital ulcers', 'scl 70', 'anti centromere', 'rna polymerase iii', 'normotensive renal crisis'],
+    'antiphospholipid-syndrome': [...CONSULT_TITLE_ALIASES['antiphospholipid-syndrome'], 'recurrent thrombosis', 'recurrent pregnancy loss', 'anticardiolipin', 'triple positive'],
     'inflammatory-myopathies': [...CONSULT_TITLE_ALIASES['inflammatory-myopathies'], 'gottron papules', 'heliotrope rash', 'anti hmgcr', 'anti mda5', 'anti jo 1', 'mechanics hands', 'myositis antibodies', 'imnm', 'amyopathic dermatomyositis', 'statin associated autoimmune myopathy'],
     'rheumatoid-arthritis': [...CONSULT_TITLE_ALIASES['rheumatoid-arthritis'], 'methotrexate toxicity', 'dmard', 'atlantoaxial instability', 'cricoarytenoid arthritis', 'anti ccp'],
     'radiculopathies': [...CONSULT_TITLE_ALIASES['radiculopathies'], 'pinched nerve', 'nerve root localization'],

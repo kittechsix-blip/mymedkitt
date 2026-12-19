@@ -1708,6 +1708,10 @@ async function loadHardcodedFallback(treeId) {
             const m = await import('../data/trees/systemic-sclerosis.js');
             return { nodes: m.SYSTEMIC_SCLEROSIS_NODES, entryNodeId: 'ssc-start', categoryId: 'rheumatology', moduleLabels: m.SYSTEMIC_SCLEROSIS_MODULE_LABELS, citations: m.SYSTEMIC_SCLEROSIS_CITATIONS };
         },
+        'antiphospholipid-syndrome': async () => {
+            const m = await import('../data/trees/antiphospholipid-syndrome.js');
+            return { nodes: m.ANTIPHOSPHOLIPID_SYNDROME_NODES, entryNodeId: 'aps-start', categoryId: 'rheumatology', moduleLabels: m.ANTIPHOSPHOLIPID_SYNDROME_MODULE_LABELS, citations: m.ANTIPHOSPHOLIPID_SYNDROME_CITATIONS };
+        },
         'inflammatory-myopathies': async () => {
             const m = await import('../data/trees/inflammatory-myopathies.js');
             return { nodes: m.INFLAMMATORY_MYOPATHIES_NODES, entryNodeId: 'iim-start', categoryId: 'rheumatology', moduleLabels: m.INFLAMMATORY_MYOPATHIES_MODULE_LABELS, citations: m.INFLAMMATORY_MYOPATHIES_CITATIONS };
