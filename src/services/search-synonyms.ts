@@ -1,7 +1,9 @@
 /**
- * Clinical and drug synonyms for the Home search. Pure data (no imports) so the
+ * Clinical and drug synonyms for the Home search. No runtime imports so the
  * Node gold-set test builds exactly the same documents as the app.
  */
+
+import type { QDoc } from './question-search.js';
 
 /** Alternative names that should resolve directly in the Home title lookup. */
 export const CONSULT_TITLE_ALIASES: Record<string, string[]> = {
@@ -40,6 +42,7 @@ export const CONSULT_TITLE_ALIASES: Record<string, string[]> = {
 
 /** Clinical synonyms for common queries */
 export const CLINICAL_SYNONYMS: Record<string, string[]> = {
+  'peds-submersion': ['drowning', 'nonfatal drowning', 'non-fatal drowning'],
   'atls': [...CONSULT_TITLE_ALIASES['atls'], 'hemorrhage class', 'hemorrhagic shock class', 'shock class', 'blood loss class', 'class I II III IV hemorrhage', 'Gustilo', 'Gustilo Anderson', 'open fracture grade', 'open fracture classification', 'neurogenic shock vs spinal shock', 'neurogenic vs spinal shock', 'spinal shock', 'cord syndromes', 'central cord syndrome', 'anterior cord syndrome', 'Brown-Sequard', 'ASIA grade', 'ASIA impairment scale', 'thoracotomy indications', 'who gets a thoracotomy', 'ED thoracotomy', 'resuscitative thoracotomy', 'EAST thoracotomy', 'WTA thoracotomy', 'chest tube size', 'needle decompression site', 'tension pneumothorax needle site', 'triangle of safety', 'neck zones', 'zones of the neck', 'penetrating neck hard signs', 'hard signs of vascular injury', 'arterial pressure index', 'ankle brachial index trauma', 'revised trauma score', 'RTS', 'injury severity score', 'ISS', 'shock index trauma', 'SIPA', 'permissive hypotension', 'GCS-P', 'GCS grid', 'Glasgow coma scale bands', 'pelvic binder', 'Young-Burgess', 'TXA timing', 'CRASH-2', 'massive transfusion triggers', 'critical administration threshold', 'FAST accuracy', 'eFAST sensitivity', 'tetanus prophylaxis table', 'field triage criteria', 'CDC triage', 'hypothermia in trauma', 'lethal triad', 'trauma mean arterial pressure spinal cord'],
   'pituitary-emergencies': [...CONSULT_TITLE_ALIASES['pituitary-emergencies'], 'steroids before levothyroxine', 'pituitary panel', 'desmopressin never omit', 'transsphenoidal', 'prolactinoma cabergoline CSF leak', 'incidental pituitary mass', 'apoplexy steroid dose'],
   'penile-emergencies': [...CONSULT_TITLE_ALIASES['penile-emergencies'], 'penile block', 'dorsal slit', 'lidocaine max dose penis', 'foreskin stuck', 'ring removal penis', 'amputated penis', 'urethral foreign body'],
@@ -118,3 +121,27 @@ export const DRUG_SYNONYMS: Record<string, string[]> = {
   'epinephrine': ['epi', 'adrenaline', 'pressor'],
   'magnesium': ['mag', 'torsades', 'eclampsia'],
 };
+
+// Distinguish survivor assessment and disposition from active cardiac arrest.
+const NONFATAL_SUBMERSION = new Set([
+  'submersion-asymptomatic', 'submersion-observation-ed', 'submersion-observation-admit',
+  'submersion-resp-treatment', 'submersion-icu-monitoring', 'submersion-disposition-critical',
+]);
+
+/** Expand search metadata only. Keep previews and the clinical content verbatim. */
+export function addSearchVocabulary(docs: readonly QDoc[]): void {
+  const bloodstreamTerms = ['meningococcemia', 'meningococcaemia'];
+  for (const doc of docs) {
+    if (doc.nodeId && NONFATAL_SUBMERSION.has(doc.nodeId)) doc.keywords.push('nonfatal drowning');
+    if (doc.kind === 'info' && /\b(meningococcal|meningitidis)\b/i.test(doc.title + ' ' + doc.subtitle) && /prophylaxis/i.test(doc.title)) {
+      doc.keywords.push(...bloodstreamTerms);
+    }
+    // Give sections explicitly covering meningococcal sepsis and Waterhouse-Friderichsen
+    // stronger topic context than the exposure guide. Preserve their existing section names.
+    if (doc.kind === 'node' && /meningococcal sepsis/i.test(doc.text ?? '') && /Waterhouse.Friderichsen/i.test(doc.text ?? '')) {
+      doc.moduleLabel = [doc.moduleLabel, ...bloodstreamTerms].filter(Boolean).join(' ');
+    }
+    // Index the expanded form of standalone BP across conditions, including cards that only use the abbreviation.
+    if (doc.kind === 'node' && (/\bBP\b/.test(doc.title) || /\bBP\b/.test(doc.text ?? ''))) doc.keywords.push('blood pressure');
+  }
+}
