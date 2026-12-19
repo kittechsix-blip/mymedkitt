@@ -48,6 +48,7 @@ const LOCAL_TREE_OVERRIDES = new Set([
   'psych-assessment',
   'psych-triage',
   'psychiatry-assessment',
+  'abdominal-pain-hub',
 ]);
 
 // Supabase row types

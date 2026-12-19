@@ -53,7 +53,7 @@ export const CHS_NODES: DecisionNode[] = [
     type: 'question',
     module: 1,
     title: 'Clinical Phase',
-    body: 'Which phase is the patient presenting in?\n\n**Prodromal:** Morning nausea, food aversion, vague abdominal discomfort\n**Hyperemetic:** Intense nausea/vomiting, compulsive hot bathing, significant dehydration\n**Recovery:** Resolving symptoms with cannabis abstinence\n\n*Basis:* The three-phase construct (prodromal / hyperemetic / recovery) is a descriptive framework from narrative and systematic reviews of case series [1,6,7]; it is **not a validated staging instrument** and has no prospectively tested inter-rater reliability or outcome linkage. Phase assignment is clinical judgement.',
+    body: 'Which phase is the patient presenting in?\n\n**Prodromal:** Morning nausea, food aversion, vague abdominal discomfort\n**Hyperemetic:** Intense nausea/vomiting, compulsive hot bathing, significant dehydration\n**Recovery:** Resolving symptoms with cannabis abstinence\n\n*Basis:* The three-phase construct (prodromal / hyperemetic / recovery) is a descriptive framework from narrative and systematic reviews of case series [1,6,7]; it is **not a validated staging system** and has no prospectively tested inter-rater reliability or outcome linkage. Phase assignment is clinical judgement.',
     citation: [1,6,7],
     options: [
       {
@@ -111,7 +111,7 @@ export const CHS_NODES: DecisionNode[] = [
     type: 'question',
     module: 2,
     title: 'Red Flags Present?',
-    body: 'Screen for features suggesting an alternative diagnosis:\n\u2022 Hematemesis or melena\n\u2022 Severe localized abdominal pain (RUQ, RLQ, epigastric)\n\u2022 Peritoneal signs (guarding, rigidity, rebound)\n\u2022 Bilious emesis\n\u2022 Fever >38.5\u00b0C\n\u2022 Jaundice\n\u2022 Age of first episode >50\n\u2022 No cannabis use history\n\n[Differential Diagnosis](#/info/chs-ddx)\n\n*Basis:* This is a **consensus red-flag list**, not a validated decision rule — no published instrument stratifies risk of an alternative diagnosis in suspected CHS, and none of these features has a reported likelihood ratio in this population. The individual features are drawn from the CHS diagnosis-of-exclusion literature [6,7] and the 2025 Emergency Medicine Practice review of cannabis-related emergencies [3]. Absence of red flags does not exclude organic disease; CHS remains a diagnosis of exclusion [6].',
+    body: 'Screen for features suggesting an alternative diagnosis:\n\u2022 Hematemesis or melena\n\u2022 Severe localized abdominal pain (RUQ, RLQ, epigastric)\n\u2022 Peritoneal signs (guarding, rigidity, rebound)\n\u2022 Bilious emesis\n\u2022 Fever >38.5\u00b0C\n\u2022 Jaundice\n\u2022 Age of first episode >50\n\u2022 No cannabis use history\n\n[Differential Diagnosis](#/info/chs-ddx)\n\n*Basis:* This is a **consensus red-flag list**, not a validated decision rule — no published tool stratifies risk of an alternative diagnosis in suspected CHS, and none of these features has a reported likelihood ratio in this population. The individual features are drawn from the CHS diagnosis-of-exclusion literature [6,7] and the 2025 Emergency Medicine Practice review of cannabis-related emergencies [3]. Absence of red flags does not exclude organic disease; CHS remains a diagnosis of exclusion [6].',
     citation: [3,6,7],
     options: [
       {

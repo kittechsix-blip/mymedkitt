@@ -3,6 +3,7 @@
 // hidden span (.ts-sr, or the app's own .chap-mk) and stay in the DOM, so textContent is unchanged. Anything doubtful is
 // left exactly as drawn. Each container is processed once (data-ts).
 import { markChapters } from './detail-chapters.js';
+import { drawDiffRows, hookDiffRowPrint } from './ddx-rows.js';
 
 const SKIP_TEXT = 'a, button, .chap-mk, .ts-sr, .answer-plate, .dose-calc-link, .pipe-table, em[data-ts-kind], del[data-ts-kind], script, style';
 
@@ -217,4 +218,6 @@ export function typesetBlock(c: HTMLElement): void {
     try { markChapters(c); } catch { /* leave as today */ }
   }
   inlinePass(c);
+  // differential rows that open on tap: only rows in the exact shape (components/ddx-rows.ts); everything else stays as drawn
+  try { drawDiffRows(c); hookDiffRowPrint(); } catch { /* leave as today */ }
 }

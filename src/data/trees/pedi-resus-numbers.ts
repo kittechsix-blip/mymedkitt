@@ -18,7 +18,7 @@ export const PEDI_RESUS_NUMBERS_NODES: DecisionNode[] = [
     type: 'info',
     module: 1,
     title: 'Pedi Resus Numbers: Color Zone Tape',
-    body: '[Steps Summary](#/info/pedi-resus-summary)\n\n**Open the Color Zone Tape first.** Enter an age, a weight or a length. The zone, tube sizes, lines and every resuscitation dose (mg and mL, cap applied) recompute as you type, and the tool works offline. [1][2]\n\nThe focused tools below use the same engine, so the numbers never disagree.',
+    body: '[Steps Summary](#/info/pedi-resus-summary)\n\n**Open the Color Zone Tape first.** Enter an age, a weight or a length. The zone, tube sizes, lines and every resuscitation dose (mg and mL, cap applied) recompute as you type, and the tool works offline. [1][2]\n\nThe focused tools below use the same formulas, so the numbers never disagree.',
     citation: [1, 2],
     calculatorLinks: [
       { id: 'pedi-zone', label: 'Color Zone Tape (all tabs)' },

@@ -75,7 +75,7 @@ export const TRANSVERSE_MYELITIS_NODES = [
         id: 'tm-mri-gate',
         type: 'question',
         module: 2,
-        title: 'MRI Gate: Check Diving Exception First',
+        title: 'MRI: Check Diving Exception First',
         body: '**Recent diving or rapid ascent?** New myelopathy may represent [spinal decompression illness](#/tree/decompression-sickness). Start high-concentration oxygen and contact hyperbaric/diving medicine immediately. Do not delay indicated recompression for routine spinal MRI. Suspected traumatic or compressive pathology still requires urgent targeted evaluation in parallel. [16]\n\n**For suspected inflammatory or compressive myelopathy after considering the diving exception:** Transverse myelitis is a diagnosis of exclusion — you cannot call cord dysfunction "inflammatory" until you have ruled out a surgically correctable compressive lesion.\n\n**Order: MRI of the spinal cord, WITH and WITHOUT gadolinium.**\n- Image the clinically suspected level **plus the whole cord** — multifocal disease and skip lesions are common, and a cervical lesion can present with a thoracic-feeling level.\n- If MRI is unavailable, CT myelography is the fallback to exclude compression.\n- Do NOT delay imaging for the LP. Compression first.\n\n**What you are hunting:** epidural abscess, hematoma, tumor/metastasis, herniated disc, or severe stenosis pressing on the cord.',
         images: [{
                 src: 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 240" font-family="sans-serif">'

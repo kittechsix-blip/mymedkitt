@@ -79,7 +79,7 @@ export const DECOMPRESSION_SICKNESS_NODES = [
         title: 'Tests Without Treatment Delay',
         body: '**DCI is a clinical diagnosis. Neither normal imaging nor routine laboratory testing excludes it.** [4,6]\n\nTailor tests to severity and alternative diagnoses: bedside glucose, blood count, electrolytes/renal function, blood gas for respiratory failure or shock, ECG and clinically indicated chest investigations. [6]\n\nDo not require routine head CT or spinal MRI to authorize recompression. If another emergency requires immediate diagnostic work-up, discuss sequencing with the hyperbaric service and minimize avoidable delay. Suspected pneumothorax is a specific pre-chamber safety indication for rapid evaluation. [4,5]',
         citation: [4, 5, 6], next: 'dcs-differential',
-        summary: 'Investigate complications and credible alternatives; routine CT, MRI or lab confirmation must not gate recompression.',
+        summary: 'Investigate complications and credible alternatives; routine CT, MRI or lab confirmation must not delay recompression.',
     },
     {
         id: 'dcs-differential', type: 'info', module: 3,

@@ -1,0 +1,259 @@
+// Differential rows that open on tap (ddx). A card body that lists diagnoses in ONE exact shape
+//   - **Name** — Clue: ... · Rule out: ... [· First steps: ... | · No consult yet — first steps: ...] [· [Link](#/...)]...
+// is drawn as native <details> rows, one per diagnosis, with the same words in the same order. Presentation only:
+//   - under a "## Group" heading (the differential): the closed row shows the name only; open shows clue, rule-out, steps, links
+//   - under a bold "DO NOT MISS" / "can't miss" heading (the can't-miss list): the closed row shows the name AND the clue;
+//     open shows the rest
+// A row is judged on its rendered DOM, so the shape is the shape the clinician would have read. Anything that does not match
+// every test below is left exactly as the app drew it today. The row's own nodes are MOVED into the pieces (never cloned, so
+// citation, link and dose-calc buttons keep their listeners); the separators (" — ", " · ") stay in the DOM inside visually
+// hidden .ts-sr spans, so textContent is byte-identical. If it ever differs, the original children are put back.
+// Nothing is stored: the open state of a row lives in the <details> element and nothing else.
+// Call drawDiffRows(body) at the very end of typesetBlock (after the bullet / heading / inline passes). Idempotent.
+
+export type RowKind = 'name' | 'clue';
+
+export interface RowPlan {
+  name: string;
+  /** Segment texts in source order, each exactly as it reads (first: "Clue: ...", second: "Rule out: ..."). Separator " · " is not included. */
+  segs: string[];
+}
+
+const SEP = ' · ';
+const DASH_CLUE = ' — Clue: ';
+const STEPS = /^(?:First steps: |No consult yet — first steps: )\S/;
+const MAX_NAME = 120;
+/** Elements a row may carry besides plain text; anything else (images, tables, step rails, answer plates) declines the row. */
+const OK_CHILD = '.cite-link, .body-inline-link, .dose-calc-link, .ts-sr, em[data-ts-kind], del[data-ts-kind], a';
+const CANT_MISS = /\b(?:do not miss|can['’]?t[- ]?miss)\b/i;
+
+/** Test hook only: lets a test run the app with the pass off (to prove nothing else changes) or force a failure. Never set in production. */
+export const ddxRowsConfig: { enabled: boolean; fault: null | 'throw' | 'mismatch' } = { enabled: true, fault: null };
+
+/**
+ * The pure shape test on the row's text after the "- " marker. `rest` is everything after the name; `linkTexts` lists the labels of
+ * the link elements in order (a link segment must be exactly one of them). Returns null when the row is not in the exact shape.
+ */
+export function planRow(name: string, rest: string, linkTexts: readonly string[]): RowPlan | null {
+  if (!name || name.length > MAX_NAME || name !== name.trim() || /\n/.test(name)) return null;
+  if (!rest.startsWith(DASH_CLUE)) return null;
+  const parts = rest.slice(' — '.length).split(SEP);
+  if (parts.length < 2) return null;
+  if (!/^Clue: \S/.test(parts[0])) return null;
+  if (!/^Rule out: \S/.test(parts[1])) return null;
+  let steps = 0, links = 0;
+  const tail = parts.slice(2);
+  for (const t of tail) {
+    if (STEPS.test(t)) {
+      steps++;
+      if (links > 0) return null; // steps come before the links, as in the source text
+    } else if (linkTexts.includes(t) && t.trim() === t) links++;
+    else return null;
+  }
+  if (steps > 1) return null;
+  if (parts.some((p) => !p.trim() || p !== p.trim())) return null;
+  return { name, segs: parts };
+}
+
+// ---------------------------------------------------------------- DOM
+
+function sr(text: string): HTMLSpanElement {
+  const s = document.createElement('span');
+  s.className = 'ts-sr ddx-sep';
+  s.setAttribute('aria-hidden', 'true');
+  s.textContent = text;
+  return s;
+}
+const div = (cls: string): HTMLDivElement => { const d = document.createElement('div'); d.className = cls; return d; };
+
+/** A bullet line the app drew ("- " marker in .chap-mk), by either path: the card typeset pass or the More Details chapter pass. */
+const isRowP = (e: Element | null): e is HTMLElement => {
+  if (!e || e.tagName !== 'P' || !e.classList.contains('chap-li')) return false;
+  const mk = e.firstElementChild;
+  return !!mk && mk.classList.contains('chap-mk') && mk.textContent === '- ';
+};
+
+/** The kind of list a run of rows sits in, from the heading directly above the run; null when it has no recognised heading. */
+function kindAbove(first: HTMLElement): RowKind | null {
+  let h = first.previousElementSibling;
+  while (h && (isRowP(h) || h.classList.contains('ddx-row'))) h = h.previousElementSibling;
+  if (!h || h.tagName !== 'P') return null;
+  const head = h as HTMLElement;
+  const isHead = h.classList.contains('chap-h') || h.classList.contains('chap-h2');
+  if (!isHead) return null;
+  const text = (h.textContent ?? '').replace(/^#{1,6}\s+/, '');
+  if (CANT_MISS.test(text)) return 'clue';
+  if (head.dataset.tsKind === 'head') return 'name'; // a "## Group" heading
+  return null;
+}
+
+/** One unit of the row after the name: a piece of text, or a whole element, with its place in the text. */
+interface Unit { node: Node; a: number; b: number }
+
+function drawOne(p: HTMLElement, kind: RowKind): HTMLElement | null {
+  // the More Details chapter pass leaves an empty text node after its marker
+  const kids = Array.from(p.childNodes).filter((n) => !(n.nodeType === 3 && !n.nodeValue));
+  const mk = kids[0];
+  if (!(mk instanceof HTMLElement) || !mk.classList.contains('chap-mk') || mk.textContent !== '- ') return null;
+  const strong = kids[1];
+  if (!(strong instanceof HTMLElement) || strong.tagName !== 'STRONG' || strong.children.length) return null;
+  const restNodes = kids.slice(2);
+  if (restNodes.some((n) => n.nodeType === 1 && !(n as Element).matches(OK_CHILD))) return null;
+  if (restNodes.some((n) => n.nodeType === 1 && (n as Element).querySelector(':scope > *:not(.ts-sr)') && !(n as Element).matches('a'))) return null;
+  const name = strong.textContent ?? '';
+  const units: Unit[] = [];
+  let pos = 0;
+  for (const n of restNodes) {
+    const len = (n.textContent ?? '').length;
+    units.push({ node: n, a: pos, b: pos + len });
+    pos += len;
+  }
+  const rest = restNodes.map((n) => n.textContent ?? '').join('');
+  const links = restNodes.filter((n): n is HTMLElement => n instanceof HTMLElement && n.matches('.body-inline-link, a'));
+  const plan = planRow(name, rest, links.map((l) => l.textContent ?? ''));
+  if (!plan) return null;
+
+  // character range of each segment inside `rest` (the leading " — " belongs to the first)
+  const cut: Array<[number, number]> = [];
+  let at = 0;
+  const lead = ' — '.length;
+  plan.segs.forEach((s, i) => {
+    const a = at;
+    const b = a + (i === 0 ? lead : 0) + s.length;
+    cut.push([a, b]);
+    at = b + SEP.length;
+  });
+  // pieces by segment: text sliced at the cuts; an element must lie wholly inside one segment (a separator is never inside an element)
+  const pieces: Node[][] = plan.segs.map(() => []);
+  const segOf = (x: number): number => cut.findIndex(([a, b]) => x >= a && x < b);
+  for (const u of units) {
+    if (u.b === u.a) { if (u.node.nodeType === 1) return null; continue; }
+    if (u.node.nodeType === 3) {
+      const v = u.node.nodeValue ?? '';
+      cut.forEach(([a, b], si) => {
+        const s = Math.max(a, u.a), e = Math.min(b, u.b);
+        if (e > s) pieces[si].push(document.createTextNode(v.slice(s - u.a, e - u.a)));
+      });
+      // text inside a separator is consumed by the separator spans built below
+    } else {
+      const si = segOf(u.a);
+      if (si < 0 || u.b > cut[si][1]) return null;
+      pieces[si].push(u.node);
+    }
+  }
+
+  const details = document.createElement('details');
+  details.className = `ddx-row ddx-row--${kind}`;
+  details.dataset.ddx = kind;
+  const summary = document.createElement('summary');
+  summary.className = 'ddx-row__head';
+  mk.setAttribute('aria-hidden', 'true');
+  summary.append(mk, strong);
+  const body = div('ddx-row__body');
+  details.append(summary, body);
+
+  // segment 0 is " — Clue: ..." : its dash is a hidden separator, the clue is the visible text
+  const firstPieces = pieces[0];
+  const dash = firstPieces[0];
+  if (!dash || dash.nodeType !== 3 || (dash.nodeValue ?? '').slice(0, lead) !== ' — ') {
+    // the dash may sit in a text node together with the label; split it off
+    return null;
+  }
+  const dashText = dash.nodeValue ?? '';
+  firstPieces[0] = document.createTextNode(dashText.slice(lead));
+  const clue = document.createElement('span');
+  clue.className = 'ddx-clue';
+  clue.append(...firstPieces);
+  if (kind === 'clue') summary.append(sr(' — '), clue);
+  else { body.append(sr(' — ')); const c = div('ddx-part ddx-part--clue'); c.append(clue); body.append(c); }
+
+  let group: HTMLElement | null = null;
+  for (let i = 1; i < plan.segs.length; i++) {
+    const isLink = pieces[i].length === 1 && pieces[i][0] instanceof HTMLElement && (pieces[i][0] as HTMLElement).matches('.body-inline-link, a') && links.includes(pieces[i][0] as HTMLElement);
+    if (isLink) {
+      if (!group) { group = div('ddx-part ddx-links'); body.append(group); group.append(sr(SEP)); } else group.append(sr(SEP));
+      group.append(pieces[i][0]);
+    } else {
+      group = null;
+      const part = div(i === 1 ? 'ddx-part ddx-part--rule' : 'ddx-part ddx-part--steps');
+      part.append(sr(SEP), ...pieces[i]);
+      body.append(part);
+    }
+  }
+  return details;
+}
+
+/** Draw every row of this body that has the exact shape and a recognised heading. Never throws; a row that cannot be drawn stays as it was. */
+export function drawDiffRows(body: HTMLElement): void {
+  if (!ddxRowsConfig.enabled) return;
+  for (const p of Array.from(body.children) as HTMLElement[]) {
+    try {
+      if (!isRowP(p) || p.dataset.ddx !== undefined) continue;
+      const kind = kindAbove(p);
+      if (!kind) continue;
+      const before = p.textContent ?? '';
+      const kids = Array.from(p.childNodes);
+      let made: HTMLElement | null = null;
+      try {
+        made = drawOne(p, kind);
+        if (made && ddxRowsConfig.fault === 'throw') throw new Error('fault');
+        if (made && ddxRowsConfig.fault === 'mismatch') made.append('x');
+      } catch { made = null; }
+      if (!made) { p.replaceChildren(...kids); continue; }
+      if ((made.textContent ?? '') !== before) { p.replaceChildren(...kids); continue; }
+      made.querySelector('summary > strong')?.classList.add('ddx-row__name');
+      p.replaceWith(made);
+    } catch { /* leave the row as built */ }
+  }
+}
+
+// ---------------------------------------------------------------- search landing and print (no stored state)
+
+const norm = (s: string): string => s.toLowerCase().replace(/\s+/g, ' ').trim();
+
+/**
+ * Which rows a Home-search landing opens. `texts` are the rows' full texts in order, `asked` the typed question, `preview` the
+ * card's own words the engine matched (when it gave any). A landing opens the rows that hold the match so it is not left hidden:
+ * the rows holding the preview; else the rows holding every word asked; else the rows holding the most of them (at least one).
+ * No match words at all (the card matched on its title) opens nothing.
+ */
+export function rowsToOpenForLanding(texts: readonly string[], asked: string, preview?: string): boolean[] {
+  const rows = texts.map(norm);
+  const none = rows.map(() => false);
+  const pv = preview ? norm(preview) : '';
+  if (pv.length >= 4) {
+    const hit = rows.map((t) => t.includes(pv));
+    if (hit.some(Boolean)) return hit;
+  }
+  const words = Array.from(new Set(norm(asked).split(/[^\p{L}\p{N}]+/u).filter((w) => w.length >= 3)));
+  if (!words.length) return none;
+  const score = rows.map((t) => words.filter((w) => t.includes(w)).length);
+  const best = Math.max(...score);
+  if (best === 0) return none;
+  const all = score.map((s) => s === words.length);
+  if (all.some(Boolean)) return all;
+  return score.map((s) => s === best);
+}
+
+/** Opens the rows of this card that hold a search landing's match. Returns the first opened row, if any. */
+export function openRowsForLanding(card: ParentNode, asked: string, preview?: string): HTMLDetailsElement | null {
+  const rows = Array.from(card.querySelectorAll<HTMLDetailsElement>('details.ddx-row'));
+  if (!rows.length) return null;
+  const open = rowsToOpenForLanding(rows.map((r) => r.textContent ?? ''), asked, preview);
+  let first: HTMLDetailsElement | null = null;
+  rows.forEach((r, i) => { if (open[i]) { r.open = true; first = first ?? r; } });
+  return first;
+}
+
+/** Print: every row prints open, then goes back to how it was. The browser prints a closed <details> closed. */
+let printHooked = false;
+export function hookDiffRowPrint(): void {
+  if (printHooked || typeof window === 'undefined') return;
+  printHooked = true;
+  window.addEventListener('beforeprint', () => {
+    document.querySelectorAll<HTMLDetailsElement>('details.ddx-row:not([open])').forEach((d) => { d.open = true; d.dataset.ddxPrint = ''; });
+  });
+  window.addEventListener('afterprint', () => {
+    document.querySelectorAll<HTMLDetailsElement>('details.ddx-row[data-ddx-print]').forEach((d) => { d.open = false; delete d.dataset.ddxPrint; });
+  });
+}

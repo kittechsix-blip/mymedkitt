@@ -12962,3 +12962,27 @@ body:has(> .contextual-toolbar) footer.legal-footer {
 .maoi-tool output:not(:empty) { display: block; padding: 12px; white-space: pre-line; border-left: 3px solid #299a8d; }
 .maoi-tool input { width: 22px; height: 22px; flex: none; }
 .maoi-tool summary { display: list-item; }
+
+/* --- Differential rows that open on tap (src/components/ddx-rows.ts): native <details>, same bordered look and umber chevron as More Details --- */
+.decision-card__body > details.ddx-row, .card-accordion__content > details.ddx-row {
+  margin: 0 0 6px; border: 1px solid var(--color-border); border-radius: 4px; background: #FFFFFF; text-wrap: pretty;
+}
+.ddx-row__head {
+  position: relative; display: block; box-sizing: border-box; min-height: 44px; padding: 10px 12px 10px 32px;
+  list-style: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  font-family: var(--font-sans); font-size: 15px; line-height: 24px; color: var(--color-text-primary);
+}
+.ddx-row__head::-webkit-details-marker { display: none; }
+.ddx-row__head::before { content: '\25B8'; position: absolute; left: 12px; top: 10px; color: var(--color-primary); }
+.ddx-row[open] > .ddx-row__head::before { content: '\25BE'; }
+.ddx-row__head:focus-visible { outline: 2px solid var(--color-primary); outline-offset: -2px; }
+.ddx-row__head > .chap-mk { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ddx-row__name { font-weight: 600; color: inherit; }
+.ddx-row--clue > .ddx-row__head .ddx-clue { display: block; font-family: var(--font-serif); font-size: 16px; line-height: 22px; color: var(--color-text-primary); }
+.ddx-row__body { padding: 0 12px 10px 32px; font-family: var(--font-serif); font-size: 16px; line-height: 23px; color: var(--color-text-primary); }
+.ddx-part { margin: 4px 0 0; overflow-wrap: anywhere; }
+.ddx-links { display: flex; flex-wrap: wrap; gap: 0 14px; }
+.ddx-links .body-inline-link { margin: 0; }
+.ddx-sep { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media print { details.ddx-row > .ddx-row__body { display: block; } }
+.ddx-row .cite-link { vertical-align: baseline; top: -0.5em; line-height: 0; margin-block: -22px; }  /* 44px floor kept; the box no longer inflates the line (same as More Details) */

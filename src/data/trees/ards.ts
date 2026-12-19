@@ -380,7 +380,7 @@ This screening list is expert practice, not taken from a cited trial. Confirm it
     id: 'ards-rescue-check',
     type: 'question',
     module: 4,
-    title: 'Refractory Hypoxemia: ECMO Gate',
+    title: 'Refractory Hypoxemia: ECMO Candidacy',
     body: `[ECMO](#/tree/ecmo) | [P/F Berlin calculator](#/calculator/ards-pf-berlin)
 
 **Only after protective ventilation, prone (if eligible), and conservative fluids have been tried.**

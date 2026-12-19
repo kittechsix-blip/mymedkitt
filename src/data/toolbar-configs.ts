@@ -915,6 +915,9 @@ export const TOOLBAR_CONFIGS: Record<string, ToolbarItem[]> = {
     { id: 'ap-triage', label: 'Rule In/Out', icon: '🚩', action: 'jump', target: 'ap-triage' },
     { id: 'ap-rescue-btn', label: 'Rescue', icon: '💉', action: 'jump', target: 'ap-rescue' },
     { id: 'ap-imaging-btn', label: 'Imaging', icon: '🔬', action: 'jump', target: 'ap-imaging' },
+    { id: 'ap-ask-btn', label: 'Ask', icon: '❓', action: 'jump', target: 'ap-ask' },
+    { id: 'ap-ddx-btn', label: 'Differential', icon: '🔀', action: 'jump', target: 'ap-ddx' },
+    { id: 'ap-workup-btn', label: 'Workup', icon: '🧪', action: 'jump', target: 'ap-workup' },
   ],
   'acute-dyspepsia-epigastric-hub': [
     { id: 'dysp-heart', label: 'HEART', icon: '🧮', action: 'calculator', target: 'heart-score', pinned: true },
@@ -1760,7 +1763,7 @@ export const TOOLBAR_CONFIGS: Record<string, ToolbarItem[]> = {
     { id: 'mg-intubate', label: 'Intubate?', icon: '🫁', action: 'calculator', target: 'nm-intubation' },
   ],
   'transverse-myelitis': [
-    { id: 'tm-mri', label: 'MRI Gate', icon: '🧲', action: 'jump', target: 'tm-mri-gate' },
+    { id: 'tm-mri', label: 'MRI', icon: '🧲', action: 'jump', target: 'tm-mri-gate' },
     { id: 'tm-compress', label: 'Compression', icon: '🚨', action: 'jump', target: 'tm-compression' },
     { id: 'tm-workup', label: 'Workup', icon: '🧪', action: 'jump', target: 'tm-workup' },
     { id: 'tm-criteria', label: 'Criteria', icon: '📋', action: 'jump', target: 'tm-criteria-node' },

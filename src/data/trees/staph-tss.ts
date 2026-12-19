@@ -28,7 +28,7 @@ export const STAPH_TSS_NODES: DecisionNode[] = [
     type: 'info',
     module: 1,
     title: 'CDC Case Definition',
-    body: 'The [CDC 2011 case definition](#/info/staph-tss-cdc-criteria) uses 5 clinical criteria (fever, rash, desquamation, hypotension, 3 or more organ systems) plus negative cultures and serologies.\n\n**It is a surveillance tool, not a treatment gate.** Desquamation is a late sign, so most ED patients can only reach "probable." Not meeting the definition never means withholding treatment.\n\n**Send:** blood cultures, cultures from the device or site (vaginal, wound, nasal), CBC, CMP with LFTs, CK, lactate, coags, urinalysis, and a pregnancy test.',
+    body: 'The [CDC 2011 case definition](#/info/staph-tss-cdc-criteria) uses 5 clinical criteria (fever, rash, desquamation, hypotension, 3 or more organ systems) plus negative cultures and serologies.\n\n**It is a surveillance tool, not a requirement before treating.** Desquamation is a late sign, so most ED patients can only reach "probable." Not meeting the definition never means withholding treatment.\n\n**Send:** blood cultures, cultures from the device or site (vaginal, wound, nasal), CBC, CMP with LFTs, CK, lactate, coags, urinalysis, and a pregnancy test.',
     calculatorLinks: [{ id: 'staph-tss-cdc', label: 'CDC Case-Definition Checker' }],
     citation: [1, 2],
     next: 'staph-tss-differential',
@@ -274,7 +274,7 @@ export const STAPH_TSS_CITATIONS: Citation[] = [
 ];
 
 export const STAPH_TSS_CRITICAL_ACTIONS = [
-  { text: 'Treat on suspicion: desquamation is late and the CDC definition is for surveillance, not a treatment gate', nodeId: 'staph-tss-criteria' },
+  { text: 'Treat on suspicion: desquamation is late and the CDC definition is for surveillance, not a requirement before treating', nodeId: 'staph-tss-criteria' },
   { text: 'Pain out of proportion suggests strep TSS with necrotizing infection: emergent surgical consult', nodeId: 'staph-tss-nsti' },
   { text: 'Source control first: speculum exam, remove tampon/cup/packing, open the wound even if it looks clean', nodeId: 'staph-tss-source' },
   { text: 'Fluids and norepinephrine to MAP 65 or higher per Surviving Sepsis Campaign', nodeId: 'staph-tss-resus' },

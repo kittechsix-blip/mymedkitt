@@ -413,7 +413,7 @@ Full page: [Empiric antibiotics tool](#/info/bursitis-antibiotics).`,
 
 **BACK TO SEPTIC WORK-UP IF:** fever, new warmth or redness, or a skin break appears [1]. If a culture was sent, follow it: a positive culture reclassifies the bursa as septic [1].`,
     options: [
-      { label: 'Considering a steroid injection', description: 'Check the infection gate first', next: 'bur-steroid-q', urgency: 'urgent' },
+      { label: 'Considering a steroid injection', description: 'Rule out infection first', next: 'bur-steroid-q', urgency: 'urgent' },
       { label: 'No injection', description: 'Conservative care; check surgery criteria', next: 'bur-surgery-q' },
     ],
     citation: [1, 8],
@@ -456,7 +456,7 @@ Full list: [Steroid checklist](#/info/bursitis-steroid).`,
     type: 'info',
     module: 6,
     title: 'Steroid Injection: Only After Infection Is Excluded',
-    body: `**GATE:** infection excluded and skin intact [2][9][10].
+    body: `**Before injecting:** infection ruled out and skin intact [2][9][10].
 
 **BENEFIT:** weak. Khodaee advises against routine intrabursal steroid for aseptic microtraumatic bursitis because of skin atrophy, depigmentation and infection risk [1]. StatPearls does not recommend injection into superficial bursae (iatrogenic septic bursitis, tendon injury, skin atrophy, draining sinus) and allows steroid with or without local anesthetic for deeper bursae [8]. Aaron's review says a local steroid may be used for prepatellar and olecranon bursitis [7]; the sources differ.
 

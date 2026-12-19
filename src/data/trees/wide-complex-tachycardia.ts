@@ -423,7 +423,7 @@ export const WIDE_COMPLEX_TACHYCARDIA_NODES: DecisionNode[] = [
     ],
     citation: [13, 14, 16],
     calculatorLinks: [{ id: 'wct-na-blockade', label: 'Sodium Channel Blockade Pattern' }],
-    summary: 'Hard gate before procainamide: exposure history, QRS ≥160 at rate <130, aVR findings, QRS widening from baseline, tox context. Any hit = bicarbonate instead.',
+    summary: 'Check before procainamide: exposure history, QRS ≥160 at rate <130, aVR findings, QRS widening from baseline, tox context. Any hit = bicarbonate instead.',
     safetyLevel: 'critical',
   },
 

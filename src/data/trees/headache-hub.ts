@@ -46,12 +46,12 @@ export const HEADACHE_HUB_NODES: DecisionNode[] = [
     id: 'hh-triage',
     type: 'question',
     module: 2,
-    title: 'Rule In / Rule Out — Pick the Thread to Walk',
-    body: 'Ask history-first. Each option opens a short chain that walks a validated rule or a tight clinical gate to an explicit verdict. If a cause is EXCLUDED you loop back here to walk the next thread. When every dangerous thread is cleared and the pattern matches prior benign HA \u2192 Rescue.',
+    title: 'Rule In / Rule Out — Pick the Diagnosis',
+    body: 'Take the history first. Start with the most dangerous headache that fits. Use its validated rule, exam or test to reach one of three answers: **ruled out**, **needs more testing**, or **confirmed: treat**. If it is ruled out, come back here and work the next one. When every dangerous cause is ruled out and the pattern matches a prior benign headache \u2192 Rescue.',
     options: [
       {
         label: 'First-ever / worst-of-life / thunderclap (peak <1 min)',
-        description: 'SAH \u2014 walk the Ottawa SAH Rule, then CT \u00b1 LP',
+        description: 'SAH \u2014 apply the Ottawa SAH Rule, then CT \u00b1 LP',
         next: 'hh-sah-entry',
         urgency: 'critical',
       },
@@ -105,7 +105,7 @@ export const HEADACHE_HUB_NODES: DecisionNode[] = [
       },
       {
         label: 'Recent trauma',
-        description: 'Walk the Canadian CT Head Rule',
+        description: 'Apply the Canadian CT Head Rule',
         next: 'hh-trauma-entry',
         urgency: 'urgent',
       },
@@ -121,13 +121,13 @@ export const HEADACHE_HUB_NODES: DecisionNode[] = [
         next: 'hh-tn-entry',
       },
       {
-        label: 'All dangerous threads cleared \u2014 pattern matches prior benign HA',
+        label: 'All dangerous causes ruled out \u2014 pattern matches prior benign HA',
         description: 'Rescue cocktail + reassess at 60-90 min',
         next: 'hh-rescue',
       },
     ],
     citation: [1, 7, 4, 5, 6],
-    summary: 'Walk each dangerous thread to a verdict. Excluded loops back here. All clear + benign pattern \u2192 Rescue.',
+    summary: 'Start with the most dangerous headache that fits. Rule it out, keep testing, or confirm and treat. All ruled out and benign pattern \u2192 Rescue.',
     safetyLevel: 'critical',
   },
 
@@ -137,7 +137,7 @@ export const HEADACHE_HUB_NODES: DecisionNode[] = [
     type: 'question',
     module: 2,
     title: 'SAH \u2014 Ottawa SAH Rule',
-    body: 'The **Ottawa SAH Rule** applies to alert (GCS 15) patients **older than 15 years** with a new SEVERE non-traumatic headache reaching MAXIMUM intensity within 1 hour, presenting within 14 days of onset, with no head trauma in the preceding 7 days.\n\n\ud83d\uded1 **Do NOT apply the rule to:** new focal neurologic deficit \u00b7 papilledema on fundoscopy \u00b7 known aneurysm, prior SAH, or known brain tumor \u00b7 an established recurrent headache syndrome (\u22653 similar episodes over \u22656 months) \u00b7 return visit for the same headache already worked up with CT + LP.\n\n**The rule is 100% sensitive for SAH (95% CI 94.6-100) but only ~13-15% specific.** It is a rule-OUT instrument only. A POSITIVE rule does not mean SAH \u2014 it means the patient is not cleared by the rule and now needs a clinical decision about imaging. Investigate if ANY of these is present:',
+    body: 'The **Ottawa SAH Rule** applies to alert (GCS 15) patients **older than 15 years** with a new SEVERE non-traumatic headache reaching MAXIMUM intensity within 1 hour, presenting within 14 days of onset, with no head trauma in the preceding 7 days.\n\n\ud83d\uded1 **Do NOT apply the rule to:** new focal neurologic deficit \u00b7 papilledema on fundoscopy \u00b7 known aneurysm, prior SAH, or known brain tumor \u00b7 an established recurrent headache syndrome (\u22653 similar episodes over \u22656 months) \u00b7 return visit for the same headache already worked up with CT + LP.\n\n**The rule is 100% sensitive for SAH (95% CI 94.6-100) but only ~13-15% specific.** It is a rule-OUT tool only. A POSITIVE rule does not mean SAH \u2014 it means the patient is not cleared by the rule and now needs a clinical decision about imaging. Investigate if ANY of these is present:',
     options: [
       {
         label: 'ANY high-risk feature present',
@@ -171,7 +171,7 @@ export const HEADACHE_HUB_NODES: DecisionNode[] = [
     type: 'result',
     module: 2,
     title: 'SAH \u2014 Ruled Out',
-    body: 'Ottawa SAH Rule negative in an eligible patient rules out SAH (100% sensitivity, 95% CI 94.6-100, prospectively validated). No CT mandated by the rule alone.\n\n\u26A0\ufe0f The rule only applies to the eligible population (alert/GCS 15, **older than 15 years**, new severe headache peaking within 1 h, presenting within 14 days, no head trauma in the prior 7 days, no focal deficit, no papilledema, no known aneurysm-SAH-tumor, not an established recurrent headache syndrome). If your patient falls OUTSIDE those criteria, the rule does not clear them \u2014 image on clinical grounds.\n\n\u26A0\ufe0f Note the lower bound of the sensitivity confidence interval is 94.6%, not 100%. In a very high pre-test-probability patient, a negative rule is not a substitute for judgment.\n\nReturn to Rule In / Rule Out and walk the next dangerous thread.',
+    body: 'Ottawa SAH Rule negative in an eligible patient rules out SAH (100% sensitivity, 95% CI 94.6-100, prospectively validated). No CT mandated by the rule alone.\n\n\u26A0\ufe0f The rule only applies to the eligible population (alert/GCS 15, **older than 15 years**, new severe headache peaking within 1 h, presenting within 14 days, no head trauma in the prior 7 days, no focal deficit, no papilledema, no known aneurysm-SAH-tumor, not an established recurrent headache syndrome). If your patient falls OUTSIDE those criteria, the rule does not clear them \u2014 image on clinical grounds.\n\n\u26A0\ufe0f Note the lower bound of the sensitivity confidence interval is 94.6%, not 100%. In a very high pre-test-probability patient, a negative rule is not a substitute for judgment.\n\nGo back to Rule In / Rule Out and work the next dangerous diagnosis.',
     recommendation: 'SAH excluded by negative Ottawa rule (eligible patients only). Continue triage.',
     confidence: 'definitive',
     citation: [5, 6, 16, 7],
@@ -217,7 +217,7 @@ export const HEADACHE_HUB_NODES: DecisionNode[] = [
     id: 'hh-neuro-excluded',
     type: 'result',
     module: 2,
-    title: 'Focal / AMS / Seizure \u2014 Not This Thread',
+    title: 'Focal / AMS / Seizure \u2014 Not the Cause',
     body: 'A fully reversible, typical aura (visual scintillations / march of sensory symptoms over 5-60 min, then resolution) in an established migraineur with NO new features does not require emergent imaging on its own.\n\n\u26A0\ufe0f First-ever aura, aura lasting >60 min, motor weakness (hemiplegic migraine mimics stroke), or any residual deficit \u2192 do NOT clear \u2014 image and treat as the rule-in branch.\n\nReturn to Rule In / Rule Out.',
     recommendation: 'Reversible typical aura in a known migraineur \u2014 not a structural emergency. Continue triage.',
     confidence: 'recommended',
@@ -265,7 +265,7 @@ export const HEADACHE_HUB_NODES: DecisionNode[] = [
     type: 'result',
     module: 2,
     title: 'Meningitis \u2014 Unlikely',
-    body: 'Afebrile, no meningeal or CNS signs, and immunocompetent makes acute bacterial meningitis unlikely on this visit. There is no validated ED rule that fully excludes it, so re-examine if fever or CNS signs emerge during the stay.\n\nReturn to Rule In / Rule Out and walk the next thread.',
+    body: 'Afebrile, no meningeal or CNS signs, and immunocompetent makes acute bacterial meningitis unlikely on this visit. There is no validated ED rule that fully excludes it, so re-examine if fever or CNS signs emerge during the stay.\n\nGo back to Rule In / Rule Out and work the next diagnosis.',
     recommendation: 'CNS infection unlikely with no fever/meningeal signs in an immunocompetent host. Re-check if picture changes.',
     confidence: 'recommended',
     citation: [7, 10],
@@ -312,7 +312,7 @@ export const HEADACHE_HUB_NODES: DecisionNode[] = [
     type: 'result',
     module: 2,
     title: 'AACG \u2014 Ruled Out',
-    body: 'Normal IOP with a white, quiet eye and a normal pupil rules out acute angle closure as the cause.\n\nIf the pain is more "behind/around" the eye with a NORMAL or miotic pupil + autonomic features (lacrimation, conjunctival injection, ptosis, rhinorrhea) + restlessness, think **cluster** instead \u2014 walk that thread from triage.\n\nReturn to Rule In / Rule Out.',
+    body: 'Normal IOP with a white, quiet eye and a normal pupil rules out acute angle closure as the cause.\n\nIf the pain is more "behind/around" the eye with a NORMAL or miotic pupil + autonomic features (lacrimation, conjunctival injection, ptosis, rhinorrhea) + restlessness, think **cluster** instead \u2014 go back to Rule In / Rule Out and work up cluster headache.\n\nReturn to Rule In / Rule Out.',
     recommendation: 'Angle closure excluded by normal IOP/quiet eye. Consider cluster if autonomic. Continue triage.',
     confidence: 'definitive',
     citation: [7, 22],
@@ -371,7 +371,7 @@ export const HEADACHE_HUB_NODES: DecisionNode[] = [
     id: 'hh-gca-entry',
     type: 'question',
     module: 2,
-    title: 'Giant Cell Arteritis \u2014 Clinical Gate',
+    title: 'Giant Cell Arteritis \u2014 Clinical Assessment',
     body: 'Age \u226550 is the entry criterion. Then look for the high-yield features that drive empiric treatment.',
     options: [
       {
@@ -418,7 +418,7 @@ export const HEADACHE_HUB_NODES: DecisionNode[] = [
     id: 'hh-dissection-entry',
     type: 'question',
     module: 2,
-    title: 'Cervical Artery Dissection \u2014 Clinical Gate',
+    title: 'Cervical Artery Dissection \u2014 Clinical Assessment',
     body: 'Headache and/or neck pain (often sudden, unilateral) PLUS any of: partial Horner syndrome (ptosis + miosis), pulsatile tinnitus, cranial nerve palsy, or posterior-circulation stroke symptoms. Ask about recent chiropractic manipulation, MVC (even minor), strenuous exertion, forceful cough/vomiting, or connective tissue disease.',
     options: [
       {
@@ -429,7 +429,7 @@ export const HEADACHE_HUB_NODES: DecisionNode[] = [
       },
       {
         label: 'Isolated neck ache, no Horner, no deficit, no mechanism',
-        description: 'Dissection low-probability on this thread',
+        description: 'Dissection unlikely \u2014 move on',
         next: 'hh-dissection-excluded',
       },
     ],
@@ -465,7 +465,7 @@ export const HEADACHE_HUB_NODES: DecisionNode[] = [
     id: 'hh-cvst-entry',
     type: 'question',
     module: 2,
-    title: 'CVST \u2014 Clinical Gate',
+    title: 'CVST \u2014 Clinical Assessment',
     body: 'Think CVST with a progressive or thunderclap headache PLUS a hypercoagulable context or raised-ICP picture: postpartum (peaks ~1-3 weeks out), OCP + smoking, thrombophilia, malignancy, dehydration; papilledema, seizure, or a focal deficit that does not fit an arterial territory; or an isolated raised-ICP picture without another cause.',
     options: [
       {
@@ -476,7 +476,7 @@ export const HEADACHE_HUB_NODES: DecisionNode[] = [
       },
       {
         label: 'No hypercoag risk, no papilledema/seizure, normal exam',
-        description: 'CVST low-probability on this thread',
+        description: 'CVST unlikely \u2014 move on',
         next: 'hh-cvst-excluded',
       },
     ],
@@ -596,7 +596,7 @@ export const HEADACHE_HUB_NODES: DecisionNode[] = [
     id: 'hh-cluster-entry',
     type: 'question',
     module: 2,
-    title: 'Cluster Headache \u2014 Phenotype Gate',
+    title: 'Cluster Headache \u2014 Pattern',
     body: 'Severe, strictly unilateral, orbital/supraorbital/temporal pain lasting 15-180 min, with at least one IPSILATERAL autonomic feature (conjunctival injection, lacrimation, nasal congestion/rhinorrhea, eyelid edema, ptosis/miosis) and a sense of restlessness/agitation. First-ever cluster-type attacks warrant neuroimaging at least once to exclude a secondary mimic.',
     options: [
       {
@@ -670,7 +670,7 @@ export const HEADACHE_HUB_NODES: DecisionNode[] = [
     type: 'info',
     module: 3,
     title: 'Rescue Cocktail — Benign-Pattern HA',
-    body: 'Every dangerous thread cleared, pattern matches prior benign HA (migraine, tension, undifferentiated). Standard parenteral cocktail (2025 AHS acute-migraine guideline, Robblee et al.):\n\n**THE COCKTAIL:**\n- [Prochlorperazine 10 mg IV](#/drug/prochlorperazine/migraine cocktail) over ~15 min \u2014 workhorse antidopaminergic, the highest-evidence parenteral agent (**2025 AHS Level A \u2014 "should be offered"**)\n- [Diphenhydramine 25 mg IV](#/drug/diphenhydramine/migraine cocktail) \u2014 akathisia prophylaxis (DO NOT SKIP \u2014 prochlorperazine is the worst offender)\n- [Ketorolac 15-30 mg IV](#/drug/ketorolac/migraine) \u2014 NSAID component, **2025 AHS Level B** (cap 15 mg if age \u226565, renal disease, or low body weight)\n- [Magnesium 1-2 g IV](#/drug/magnesium-sulfate/migraine) over 15 min \u2014 adjunct, best for migraine with aura and menstrual migraine\n- **1 L NS bolus** \u2014 often the most therapeutic single element\n\n**Metoclopramide alternative** if prochlorperazine is unavailable or QT is a concern: [Metoclopramide 10 mg IV](#/drug/metoclopramide/status migrainosus) \u2014 similar efficacy, slightly less akathisia (**2025 AHS Level B**).\n\n\u26A0\ufe0f **Know what the akathisia-prophylaxis evidence actually says.** The supporting RCT (Vinson & Drotts 2001) paired diphenhydramine **50 mg** IV with **prochlorperazine** and cut akathisia from 36% to 14% (ARR 22%, OR 0.39, p=.01). A separate RCT (Friedman 2009) paired diphenhydramine with **metoclopramide** and found NO benefit (OR 1.0, 95% CI 0.5-2.0). So: co-administer with prochlorperazine, and if you are running metoclopramide alone, do not assume diphenhydramine is protecting you \u2014 watch for restlessness and treat it if it appears.\n\n**2025 AHS also says (Level A, "must NOT offer"): do not give IV hydromorphone.** Sumatriptan 6 mg SC and IV ketorolac are Level B; IV dexamethasone, IV chlorpromazine, and IV valproate are Level C; IV paracetamol/acetaminophen is Level C "should not offer" as monotherapy.\n\n**Add-on with strong 2025 evidence:** a **greater occipital nerve block** is a **Level A "should be offered"** ED option in the 2025 AHS guideline (sphenopalatine block is Level B) \u2014 fast, safe, opioid-sparing (see refractory node).\n\n**Avoid:** opioids (worsen recurrence, feed medication-overuse HA), butalbital combinations (Fioricet), and repeat triptans within 24 h of any ergot.\n\n**Pregnancy:** acetaminophen IV + metoclopramide IV + diphenhydramine IV + magnesium is the safest cocktail. Avoid ergots and valproate. **NSAIDs: per the FDA 2020 advisory, limit use between 20 and 30 weeks (oligohydramnios / fetal renal risk) and AVOID entirely after 30 weeks (ductal closure).** Practically: if you are past 20 weeks, reach for something other than ketorolac.',
+    body: 'Every dangerous cause ruled out, pattern matches prior benign HA (migraine, tension, undifferentiated). Standard parenteral cocktail (2025 AHS acute-migraine guideline, Robblee et al.):\n\n**THE COCKTAIL:**\n- [Prochlorperazine 10 mg IV](#/drug/prochlorperazine/migraine cocktail) over ~15 min \u2014 workhorse antidopaminergic, the highest-evidence parenteral agent (**2025 AHS Level A \u2014 "should be offered"**)\n- [Diphenhydramine 25 mg IV](#/drug/diphenhydramine/migraine cocktail) \u2014 akathisia prophylaxis (DO NOT SKIP \u2014 prochlorperazine is the worst offender)\n- [Ketorolac 15-30 mg IV](#/drug/ketorolac/migraine) \u2014 NSAID component, **2025 AHS Level B** (cap 15 mg if age \u226565, renal disease, or low body weight)\n- [Magnesium 1-2 g IV](#/drug/magnesium-sulfate/migraine) over 15 min \u2014 adjunct, best for migraine with aura and menstrual migraine\n- **1 L NS bolus** \u2014 often the most therapeutic single element\n\n**Metoclopramide alternative** if prochlorperazine is unavailable or QT is a concern: [Metoclopramide 10 mg IV](#/drug/metoclopramide/status migrainosus) \u2014 similar efficacy, slightly less akathisia (**2025 AHS Level B**).\n\n\u26A0\ufe0f **Know what the akathisia-prophylaxis evidence actually says.** The supporting RCT (Vinson & Drotts 2001) paired diphenhydramine **50 mg** IV with **prochlorperazine** and cut akathisia from 36% to 14% (ARR 22%, OR 0.39, p=.01). A separate RCT (Friedman 2009) paired diphenhydramine with **metoclopramide** and found NO benefit (OR 1.0, 95% CI 0.5-2.0). So: co-administer with prochlorperazine, and if you are running metoclopramide alone, do not assume diphenhydramine is protecting you \u2014 watch for restlessness and treat it if it appears.\n\n**2025 AHS also says (Level A, "must NOT offer"): do not give IV hydromorphone.** Sumatriptan 6 mg SC and IV ketorolac are Level B; IV dexamethasone, IV chlorpromazine, and IV valproate are Level C; IV paracetamol/acetaminophen is Level C "should not offer" as monotherapy.\n\n**Add-on with strong 2025 evidence:** a **greater occipital nerve block** is a **Level A "should be offered"** ED option in the 2025 AHS guideline (sphenopalatine block is Level B) \u2014 fast, safe, opioid-sparing (see refractory node).\n\n**Avoid:** opioids (worsen recurrence, feed medication-overuse HA), butalbital combinations (Fioricet), and repeat triptans within 24 h of any ergot.\n\n**Pregnancy:** acetaminophen IV + metoclopramide IV + diphenhydramine IV + magnesium is the safest cocktail. Avoid ergots and valproate. **NSAIDs: per the FDA 2020 advisory, limit use between 20 and 30 weeks (oligohydramnios / fetal renal risk) and AVOID entirely after 30 weeks (ductal closure).** Practically: if you are past 20 weeks, reach for something other than ketorolac.',
     citation: [2, 14, 27, 28, 29],
     next: 'hh-rescue-reassess',
     summary: 'Prochlorperazine 10 IV + diphenhydramine 25 IV + ketorolac 15-30 IV + Mg 1-2 g + 1 L NS. Metoclopramide if unavailable. ONB is first-tier. Avoid opioids/butalbital.',
@@ -811,12 +811,12 @@ export const HEADACHE_HUB_NODES: DecisionNode[] = [
 
 export const HEADACHE_HUB_CRITICAL_ACTIONS = [
   { text: 'Sick check FIRST — vitals trend + AMS + quick neuro + quick eye. If unstable, resus parallel to workup.', nodeId: 'hh-start' },
-  { text: 'Thunderclap = walk the Ottawa SAH Rule. Positive → CT (~98% sens ≤6 h) → LP for xanthochromia if CT negative + onset >6 h.', nodeId: 'hh-sah-verdict' },
+  { text: 'Thunderclap = apply the Ottawa SAH Rule. Positive → CT (~98% sens ≤6 h) → LP for xanthochromia if CT negative + onset >6 h.', nodeId: 'hh-sah-verdict' },
   { text: 'Fever + meningismus or immunocompromise = empiric antibiotics + dexamethasone within 60 min. Do NOT delay for imaging or LP.', nodeId: 'hh-mening-verdict' },
   { text: 'Painful red eye + halos + mid-dilated pupil + IOP >30-40 = AACG. Do NOT dim lights, no mydriatics, no discharge without ophtho.', nodeId: 'hh-aacg-verdict' },
   { text: 'CO toxicity requires co-oximetry — standard SpO₂ is FALSELY NORMAL. 100% NRB now while disposition decided.', nodeId: 'hh-co-entry' },
   { text: 'Age ≥50 + new HA + jaw claudication / scalp tenderness / vision change = GCA. Empiric high-dose steroid BEFORE biopsy.', nodeId: 'hh-gca-verdict' },
-  { text: 'Post-trauma HA = walk the Canadian CT Head Rule. Anticoagulated / post-injury seizure / age <16 fall outside the rule — image them.', nodeId: 'hh-trauma-entry' },
+  { text: 'Post-trauma HA = apply the Canadian CT Head Rule. Anticoagulated / post-injury seizure / age <16 fall outside the rule — image them.', nodeId: 'hh-trauma-entry' },
   { text: 'Trigeminal neuralgia + at-risk ancestry = HLA-B*1502 screen BEFORE first carbamazepine or oxcarbazepine dose.', nodeId: 'hh-tn-verdict' },
   { text: 'Rescue cocktail (2025 AHS): prochlorperazine 10 IV + diphenhydramine 25 IV (akathisia prophylaxis) + ketorolac 15-30 IV + Mg 1-2 g + 1 L NS.', nodeId: 'hh-rescue' },
   { text: 'Reassess at 60-90 min. ANY new neuro finding = stop the rescue pathway, image, return to Rule In / Rule Out.', nodeId: 'hh-rescue-reassess' },

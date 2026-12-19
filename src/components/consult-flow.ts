@@ -33,6 +33,7 @@ import { buildAskedStrip } from './search-landing-ui.js';
 import { takeSearchLanding } from '../services/search-asked.js';
 import type { AskedContext } from '../services/search-asked.js';
 import { buildSectionRail } from '../services/section-rail.js';
+import { openRowsForLanding } from './ddx-rows.js';
 import { LANDING_GAP_PX, LANDING_OPEN_SELECTOR, landingScrollTop } from '../services/search-landing.js';
 import {
   getSlot, createSlot, closeSlot, releaseSlot, findOtherFor, findLegacy, clearLegacy, listOpen, isEmptySlot, isClosed, rebaseStart,
@@ -283,6 +284,12 @@ function scrollCardBelowHeader(cardEl: Element): void {
 function landSearchResult(card: Element): void {
   const wrap = card.closest('.active-card-wrap') ?? card;
   card.querySelectorAll<HTMLDetailsElement>(LANDING_OPEN_SELECTOR).forEach(d => { d.open = true; });
+  // differential rows hide their text until tapped: open the ones that hold what the search matched (nothing stored)
+  let heldRow: HTMLDetailsElement | null = null;
+  try {
+    const a = landing && landing.nodeId === card.getAttribute('data-node-id') ? landing.asked : null;
+    heldRow = a ? openRowsForLanding(card, a.asked, a.results.find(r => r.route === a.route)?.preview) : null;
+  } catch { /* rows stay as they were */ }
   const main = document.getElementById('main-content');
   if (!main) { card.scrollIntoView({ block: 'start' }); return; }
   const header = main.querySelector('.consult-flow-header') as HTMLElement | null;
@@ -298,6 +305,12 @@ function landSearchResult(card: Element): void {
     const cardTop = anchor.getBoundingClientRect().top;
     if (Math.abs(cardTop - headerBottom - LANDING_GAP_PX) < 1) break;
     main.scrollTo({ top: landingScrollTop(main.scrollTop, cardTop, headerBottom), behavior: 'instant' });
+  }
+  // a matched row below the fold: bring it just under the header so the match is on screen
+  if (heldRow) {
+    const headerBottom = header ? header.getBoundingClientRect().bottom : main.getBoundingClientRect().top;
+    const r = heldRow.getBoundingClientRect();
+    if (r.bottom > window.innerHeight - 80 || r.top < headerBottom) main.scrollTo({ top: landingScrollTop(main.scrollTop, r.top, headerBottom), behavior: 'instant' });
   }
 }
 
