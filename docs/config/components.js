@@ -270,13 +270,7 @@
                 {
                     '@type': 'MedicalWebPage',
                     'name': CONFIG?.seo?.title || 'MedKitt - Clinical Decision Support',
-                    'description': CONFIG?.seo?.description || 'Evidence-based clinical decision support',
-                    'lastReviewed': new Date().toISOString().split('T')[0],
-                    'reviewedBy': {
-                        '@type': 'Physician',
-                        'name': creds.name,
-                        'medicalSpecialty': 'Emergency Medicine'
-                    }
+                    'description': CONFIG?.seo?.description || 'Evidence-based clinical decision support'
                 },
                 {
                     '@type': 'Physician',
