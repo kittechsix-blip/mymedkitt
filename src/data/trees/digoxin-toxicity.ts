@@ -265,8 +265,8 @@ export const DIGOXIN_TOXICITY_NODES: DecisionNode[] = [
     type: 'question',
     module: 5,
     title: 'DigiFab Dosing',
-    body: '**[Digoxin Immune Fab](#/drug/digifab/digoxin toxicity)** (DigiFab, Digibind)\n\n**Dosing depends on known information:**\n\n**1. If AMOUNT INGESTED is known (acute):**\nVials = (mg ingested x 0.8) / 0.5\n• The 0.8 accounts for ~80% bioavailability\n• Each vial binds ~0.5 mg digoxin\n\n**2. If SERUM LEVEL is known:**\nVials = (level ng/mL x weight kg) / 100\n\n**3. EMPIRIC dosing (most common in practice):**\n• **Acute poisoning:** 10-20 vials\n• **Chronic toxicity:** 3-6 vials\n• For chronic toxicity, start low and repeat as needed [3]\n\nSelect dosing method:',
-    citation: [3],
+    body: '**[Digoxin Immune Fab](#/drug/digifab/digoxin toxicity)** (DigiFab)\n\n**Dosing depends on known information:**\n\n**1. If AMOUNT INGESTED is known (acute):**\nVials = (mg ingested x 0.8) / 0.5\n• The 0.8 accounts for ~80% bioavailability\n• Each vial binds ~0.5 mg digoxin\n\n**2. If SERUM LEVEL is known:**\nVials = (level ng/mL x weight kg) / 100\n\n**3. EMPIRIC dosing (most common in practice):**\n• **Acute poisoning:** 10-20 vials\n• **Chronic toxicity:** 3-6 vials\n• For chronic toxicity, start low and repeat as needed [3]\n\nSelect dosing method:',
+    citation: [3, 6],
     calculatorLinks: [
       { id: 'dig-fab-dosing', label: 'DigiFab Dosing Calculator' },
     ],
@@ -282,7 +282,7 @@ export const DIGOXIN_TOXICITY_NODES: DecisionNode[] = [
     module: 5,
     title: 'DigiFab Dosing — Known Ingestion',
     body: '**Formula: Vials = (mg ingested x 0.8) / 0.5** [3]\n\n**Example:**\nPatient ingested forty 0.25 mg tablets = 10 mg total\nVials = (10 x 0.8) / 0.5 = 16 vials\n\n**Administration:**\n• Reconstitute each vial with 4 mL sterile water\n• Dilute in 100-250 mL NS\n• Infuse IV over 30 minutes\n• In cardiac arrest: may give as IV push [3]\n\n**Post-DigiFab:**\n• Response in 30-60 minutes (may take up to 4 hours)\n• May need repeat dosing — reassess at 1-2 hours\n• **Digoxin levels are MEANINGLESS post-Fab** — assay measures bound + free digoxin [3]\n\nRound up in severe toxicity. Better to over-treat than under-treat.',
-    citation: [3],
+    citation: [3, 6],
     treatment: {
       firstLine: {
         drug: 'Digoxin Immune Fab (DigiFab)',
@@ -304,7 +304,7 @@ export const DIGOXIN_TOXICITY_NODES: DecisionNode[] = [
     module: 5,
     title: 'DigiFab Dosing — Known Serum Level',
     body: '**Formula: Vials = (level ng/mL x weight kg) / 100** [3]\n\n**Example:**\n70 kg patient with level of 8 ng/mL\nVials = (8 x 70) / 100 = 5.6 → **6 vials**\n\n**Important notes:**\n• Level must be at steady state (≥6 hours post-ingestion) for accuracy\n• In acute ingestion, level may still be rising — use clinical judgment\n• In chronic toxicity, lower levels may cause significant toxicity\n\n**Administration:**\n• Reconstitute each vial with 4 mL sterile water\n• Dilute in 100-250 mL NS\n• Infuse IV over 30 minutes\n• In cardiac arrest: may give as IV push [3]\n\nRound up in severe toxicity.',
-    citation: [3],
+    citation: [3, 6],
     treatment: {
       firstLine: {
         drug: 'Digoxin Immune Fab (DigiFab)',
@@ -326,7 +326,7 @@ export const DIGOXIN_TOXICITY_NODES: DecisionNode[] = [
     module: 5,
     title: 'DigiFab Dosing — Empiric',
     body: '**Empiric dosing when amount and level unknown:** [3]\n\n**Acute poisoning:**\n• **10-20 vials** initially\n• Use higher end (20 vials) for cardiac arrest or massive ingestion\n\n**Chronic toxicity:**\n• **3-6 vials** initially\n• Start low — chronic patients often need less\n• Redose in 1-2 hours if inadequate response\n\n**Rationale for lower chronic dosing:**\n• Smaller total body load in chronic toxicity\n• Risk of rapid reversal causing acute heart failure exacerbation or AF with rapid ventricular response (if dig was being used for rate control) [3]\n\n**Administration:**\n• Reconstitute each vial with 4 mL sterile water\n• Dilute in 100-250 mL NS\n• Infuse IV over 30 minutes\n• In cardiac arrest: may give as IV push',
-    citation: [3],
+    citation: [3, 6],
     treatment: {
       firstLine: {
         drug: 'Digoxin Immune Fab (DigiFab)',
@@ -349,7 +349,7 @@ export const DIGOXIN_TOXICITY_NODES: DecisionNode[] = [
     module: 5,
     title: 'Post-DigiFab Management',
     body: '**After DigiFab administration:**\n\n**Response timeline:**\n• Initial response: 30-60 minutes\n• Full effect: may take up to 4 hours\n• Duration: 15-20 hour half-life (renal elimination) [3]\n\n**Repeat dosing:**\n• May repeat in 1-2 hours if inadequate clinical response\n• Consider if: persistent arrhythmia, persistent hyperkalemia, recurrent symptoms\n\n**Digoxin levels post-Fab:**\n• **MEANINGLESS** — standard assays measure TOTAL digoxin (bound + free)\n• Levels will appear falsely elevated for days\n• Follow clinical response, not levels [3]\n\n**Rebinding toxicity:**\n• Rare — can occur if Fab is renally cleared faster than digoxin redistributes\n• More common with massive ingestions\n• May need additional Fab doses\n\n**Allergic reactions:**\n• Rare (<1%), can occur in patients with sheep protein allergy or prior Fab exposure\n• Have epinephrine available',
-    citation: [3],
+    citation: [3, 6],
     next: 'dig-dispo',
   
     summary: 'Post-DigiFab Management — review key clinical information before proceeding',
@@ -415,4 +415,5 @@ export const DIGOXIN_TOXICITY_CITATIONS: Citation[] = [
   { num: 3, text: 'Lapostolle F, et al. Digoxin-specific Fab fragments as single first-line therapy in digitalis poisoning. Crit Care Med. 2008;36(11):3014-3018. PMID 18824911' },
   { num: 4, text: 'Chan BS, Buckley NA. Digoxin-specific antibody fragments in the treatment of digoxin toxicity. Clin Toxicol (Phila). 2014;52(8):824-836. PMID 25089630' },
   { num: 5, text: 'Levine M, et al. The effects of intravenous calcium in patients with digoxin toxicity. J Emerg Med. 2011;40(1):41-46. PMID 19201134' },
+  { num: 6, text: 'DigiFab (digoxin immune fab, ovine) prescribing information. DailyMed. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c05ee6a5-c98b-45f4-83fd-40781639d653' },
 ];
