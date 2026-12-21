@@ -13,7 +13,7 @@
 // --list prints a JSON array, one entry per page. --review prints "changed" or
 // "unchanged"; a refusal prints the plain reason to stderr and exits 2.
 import { createHash } from 'node:crypto';
-import { readdirSync, readFileSync, writeFileSync, renameSync, statSync, chmodSync, unlinkSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync, renameSync, statSync, chmodSync, unlinkSync, realpathSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -372,6 +372,9 @@ function main(argv) {
   return 1;
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+// Compare real paths: node resolves import.meta.url through links (/var -> /private/var on macOS),
+// so a script started through a linked folder would otherwise match nothing and print nothing.
+const realOf = (p) => { try { return realpathSync(p); } catch { return resolve(p); } };
+if (process.argv[1] && realOf(process.argv[1]) === realOf(fileURLToPath(import.meta.url))) {
   process.exitCode = main(process.argv.slice(2)); // not process.exit: a piped --list must flush
 }

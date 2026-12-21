@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { chmodSync, copyFileSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, copyFileSync, mkdirSync, mkdtempSync, symlinkSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -451,4 +451,23 @@ test('any other failure exits 1 with one plain line and no stack trace', () => {
     assert.match(r.stderr, /^failed: .*nothing was written\n$/);
     assert.doesNotMatch(r.stderr, /\n\s+at /);
   } finally { chmodSync(dir, 0o700); rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('command line: --list still prints when the script is started through a linked folder', () => {
+  const pages = tempDir(['aacg', 'acetaminophen']);
+  const root = mkdtempSync(join(tmpdir(), 'ig-footer-link-'));
+  try {
+    const realDir = join(root, 'real');
+    mkdirSync(realDir);
+    copyFileSync(SCRIPT, join(realDir, 'infographic-footer.mjs'));
+    const linkDir = join(root, 'link');
+    symlinkSync(realDir, linkDir);
+    const r = spawnSync(process.execPath, [join(linkDir, 'infographic-footer.mjs'), '--list', pages], { encoding: 'utf8' });
+    assert.equal(r.status, 0, r.stderr);
+    assert.notEqual(r.stdout.trim(), '', 'a linked path must not make the list silent');
+    assert.equal(JSON.parse(r.stdout).length, 2);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+    rmSync(pages, { recursive: true, force: true });
+  }
 });
