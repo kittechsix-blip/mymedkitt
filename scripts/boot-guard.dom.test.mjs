@@ -109,7 +109,11 @@ test('first visit: never reloads while the legal boxes are being ticked', async 
   // wait for the box to be on screen and press it directly.
   const box = page.locator('.legal-checkbox-item').first();
   await box.waitFor({ state: 'visible' });
+  // the loading screen fades out on the page's own clock; step it until that screen is gone, so the press lands on the box
+  for (let ms = 0; ms < 900 && await page.locator('.splash-overlay').count(); ms += 50) await page.clock.runFor(50);
+  assert.equal(await page.locator('.splash-overlay').count(), 0, 'the loading screen is gone before the tick');
   await box.click({ force: true });
+  assert.ok(await page.locator('#ack-1').isChecked(), 'the first box is ticked');
   assert.equal(await page.locator('.legal-splash-hidden').count(), 0, 'the legal screen is showing');
   assert.equal(await page.locator('.boot-failed').count(), 0, 'not the "did not finish loading" screen');
   assert.ok(!(await page.locator('#main-content').innerText()).includes('Still loading'), 'not the 20 s slow screen');

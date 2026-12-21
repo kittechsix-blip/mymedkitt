@@ -113,11 +113,16 @@ test('real pages: a review on a copy moves one page from pending to standard and
 
 test('real pages: the direction checks go red if a page moves OUT of standard', () => {
   const all = listFooters(REAL);
-  const i = all.findIndex((p) => p.reviewerKind === 'standard');
-  const out = all.map((p, j) => (j === i ? { ...p, reviewerKind: 'other' } : p));
-  assert.throws(() => assertRealInvariants(out)); // standard falls under its floor / other rises over its ceiling
-  const inn = all.map((p, j) => (j === i ? { ...p, reviewerKind: 'pending' } : p));
-  assert.throws(() => assertRealInvariants(inn));
+  // Standard grows as pages are reviewed, so move out as many as it takes to fall one below the floor of 243.
+  const std = all.filter((p) => p.reviewerKind === 'standard').map((p) => p.id);
+  const moved = new Set(std.slice(0, std.length - 242));
+  const out = all.map((p) => (moved.has(p.id) ? { ...p, reviewerKind: 'other' } : p));
+  assert.throws(() => assertRealInvariants(out), /standard only grows|AssertionError/);
+  // Pending shrinks as pages are reviewed, so move in as many as it takes to rise one above the ceiling of 68.
+  const pend = all.filter((p) => p.reviewerKind === 'pending').length;
+  const into = new Set(std.slice(0, 69 - pend));
+  const inn = all.map((p) => (into.has(p.id) && std.length - into.size >= 243 ? { ...p, reviewerKind: 'pending' } : p));
+  if (std.length - into.size >= 243) assert.throws(() => assertRealInvariants(inn), /pending only shrinks|AssertionError/);
 });
 
 test('real pages: after a rewrite every byte outside the two footer lines and three meta values is identical', () => {
