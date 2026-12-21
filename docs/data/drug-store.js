@@ -5884,7 +5884,7 @@ const POTASSIUM_PHOSPHATE = {
     dosing: [
         {
             indication: 'Severe hypophosphatemia — adult IV repletion',
-            regimen: 'Dose is ELEMENTAL PHOSPHORUS and is identical for either salt. Weight-based, infused over about 6 hours:\n\nPhos 1.7-2.2 mg/dL: 0.2 mmol/kg\nPhos 1.0-1.7 mg/dL: 0.4 mmol/kg\nPhos <1.0 mg/dL: 0.6 mmol/kg\n\nDose on actual body weight. Reduce by about 50% in renal impairment or AKI.\n\nMAXIMUM initial or single dose 45 mmol phosphorus (= 66 mEq potassium). Severe deficits often need 60-90 mmol total — recheck and redose rather than exceeding the cap in one order.\n\nDilute in 100-250 mL NS or D5W for adults and patients 12 years and older. NEVER give undiluted or by IV push.',
+            regimen: "Adult severe hypophosphatemia (P <1 mg/dL): initial IV phosphorus 0.44–0.64 mmol/kg. Maximum initial or single dose 45 mmol (66 mEq K). Use actual weight. Consider adjusted weight with pharmacy in marked obesity. Stable eGFR 30 to <60: start at 0.44 mmol/kg. Avoid in AKI or anuria. Normalize calcium first.\n\n60 kg example with normal renal function: 0.50 mmol/kg = 30 mmol P + 44 mEq K over 6 h. Only for 3 mmol P/mL (4.4 mEq K/mL) concentrate. Pharmacy prepares two sequential bags, each with 5 mL concentrate diluted in NS or D5W to 250 mL final peripherally or 100 mL final centrally. Pump each over 3 h (83.3 or 33.3 mL/h respectively). Stagger preparation. Finish each bag within 4 h of dilution at room temperature (Fresenius Kabi). Never push or infuse undiluted. Monitor ECG and P, K, Ca, Mg and renal function before redosing.",
         },
         {
             indication: 'DKA phosphate repletion',
@@ -5893,8 +5893,9 @@ const POTASSIUM_PHOSPHATE = {
     ],
     contraindications: [
         'Hyperkalemia',
-        'Serum potassium 4 mEq/L or higher — the FDA label restricts this product to serum potassium below 4 mEq/L; use sodium phosphate instead',
-        'Severe renal failure with anuria',
+        'K ≥4 mEq/L: consider sodium phosphate under its own protocol',
+        'eGFR below 30 mL/min/1.73 m² or ESRD',
+        'Hypercalcemia or significant hypocalcemia',
         'Hyperphosphatemia',
         'Untreated Addison disease',
     ],
@@ -5904,13 +5905,14 @@ const POTASSIUM_PHOSPHATE = {
         'Continuous ECG monitoring for rates above potassium 10 mEq/hr in adults and patients 20 kg or greater, or 0.5 mEq/kg/hr in smaller pediatric patients',
         'Do NOT infuse with calcium-containing IV fluids (lactated Ringer, calcium gluconate) — calcium-phosphate precipitation. Use a separate line or flush between',
         'Check serum potassium AND calcium before administration and normalize the calcium first; rapid infusion causes transient hyperphosphatemia then acute hypocalcemia, tetany and QT prolongation',
-        'Switch to sodium phosphate when K is 4 mEq/L or higher, renal function is impaired, or potassium is being released by tumor lysis, rhabdomyolysis or hemolysis',
+        'Review non-potassium replacement when K is 4 mEq/L or higher or potassium is being released by tumor lysis, rhabdomyolysis or hemolysis',
         'Correct magnesium in parallel — hypomagnesemia makes both potassium and phosphate repletion refractory',
         'Oral phosphate products do NOT share this ratio (K-Phos Neutral and Phospha 250 Neutral supply about 250 mg phosphorus with only 1.1 mEq potassium and 13 mEq sodium per tablet). Read the specific product label before assuming a potassium load',
     ],
     monitoring: 'Serum phosphorus, potassium, calcium (ionized where available), magnesium and creatinine before the dose and 2-4 hours after the infusion completes. Continuous cardiac monitoring for high potassium rates or any concurrent potassium infusion. In refeeding, check phosphate, potassium and magnesium q6-12h for the first 72 hours.',
-    notes: 'Potassium phosphate is a potassium product that happens to carry phosphate — the potassium rides along and cannot be dialled down independently. Worked example: an 80 kg adult given the top-of-range 0.6 mmol/kg receives 48 mmol phosphorus = 70 mEq potassium, above the labelled single-dose maximum. Split the dose or use sodium phosphate.',
+    notes: 'Maximum phosphorus concentration per 100 mL: peripheral 6.8 mmol, central 18 mmol. Reassess before any additional dose.',
     citations: [
+        'Vanderbilt University Medical Center. Phosphorous Replacement, p. 3. https://www.vumc.org/trauma-and-scc/sites/default/files/public_files/Manual/Nurse%20Managed%20Electrolyte%20Imbalance%20Protocol.pdf#page=3',
         'Potassium Phosphates Injection, USP — FDA prescribing information. Fresenius Kabi USA. DailyMed. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fbbd8380-9848-4862-8c73-2f53fcdf7120',
         'Geerse DA, Bindels AJ, Kuiper MA, Roos AN, Spronk PE, Schultz MJ. Treatment of hypophosphatemia in the intensive care unit: a review. Crit Care. 2010;14(4):R147.',
         'Taylor BE, Huey WY, Buchman TG, Boyle WA, Coopersmith CM. Treatment of hypophosphatemia using a protocol based on patient weight and serum phosphorus level in a surgical intensive care unit. J Am Coll Surg. 2004;198(2):198-204.',
@@ -5926,7 +5928,7 @@ const SODIUM_PHOSPHATE = {
     dosing: [
         {
             indication: 'Severe hypophosphatemia — adult IV repletion',
-            regimen: 'Dose is ELEMENTAL PHOSPHORUS and is identical to potassium phosphate — only the counter-ion changes. Weight-based, infused over about 6 hours:\n\nPhos 1.7-2.2 mg/dL: 0.2 mmol/kg\nPhos 1.0-1.7 mg/dL: 0.4 mmol/kg\nPhos <1.0 mg/dL: 0.6 mmol/kg\n\nFixed-dose alternative: 15 mmol over 2 hours if phosphate >1.5 mg/dL; 30-45 mmol over 4 hours if phosphate <1.5 mg/dL.\n\nReduce by about 50% in renal impairment. MUST BE DILUTED before IV use — never undiluted, never IV push.',
+            regimen: 'Sodium phosphate protocol expressed as elemental phosphorus. Use separate product-specific guidance for potassium phosphate. Weight-based, infused over about 6 hours:\n\nPhos 1.7-2.2 mg/dL: 0.2 mmol/kg\nPhos 1.0-1.7 mg/dL: 0.4 mmol/kg\nPhos <1.0 mg/dL: 0.6 mmol/kg\n\nFixed-dose alternative: 15 mmol over 2 hours if phosphate >1.5 mg/dL; 30-45 mmol over 4 hours if phosphate <1.5 mg/dL.\n\nReduce by about 50% in renal impairment. MUST BE DILUTED before IV use — never undiluted, never IV push.',
         },
         {
             indication: 'Parenteral nutrition phosphorus source',
@@ -5948,7 +5950,7 @@ const SODIUM_PHOSPHATE = {
         'Aluminum toxicity risk with prolonged administration in renal impairment and in premature neonates',
     ],
     monitoring: 'Serum calcium, sodium, inorganic phosphate, magnesium and renal function before and after the infusion. Recheck phosphorus 2-4 hours after the infusion completes.',
-    notes: 'This is the salt to use when the patient cannot take a potassium load: serum potassium 4 mEq/L or higher, renal impairment or AKI, adrenal insufficiency, concurrent ACE inhibitor / ARB / potassium-sparing diuretic / trimethoprim, or ongoing cell lysis (tumor lysis, rhabdomyolysis, hemolysis, crush). The phosphorus dose is unchanged.',
+    notes: 'Consider this salt when a potassium load is unsafe: serum potassium 4 mEq/L or higher, renal impairment or AKI, adrenal insufficiency, concurrent ACE inhibitor / ARB / potassium-sparing diuretic / trimethoprim, or ongoing cell lysis (tumor lysis, rhabdomyolysis, hemolysis, crush). Review dosing and sodium load with pharmacy, especially in renal impairment.',
     citations: [
         'Sodium Phosphates Injection, USP, 3 mM P/mL — FDA prescribing information. Hospira/Pfizer. DailyMed. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e6169d3b-39d2-47f9-8d5b-b53ec069a722',
         'Geerse DA, Bindels AJ, Kuiper MA, Roos AN, Spronk PE, Schultz MJ. Treatment of hypophosphatemia in the intensive care unit: a review. Crit Care. 2010;14(4):R147.',

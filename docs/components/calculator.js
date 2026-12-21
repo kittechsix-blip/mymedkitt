@@ -45065,7 +45065,9 @@ const HS_COMORBIDITY_SCREEN_CALCULATOR = {
         return { value, label: `${count} of 12 positive`, description, colorVar };
     },
 };
+import { IV_KPHOS } from './iv-potassium-phosphate.js';
 const CALCULATORS = {
+    'iv-potassium-phosphate': IV_KPHOS,
     'ft-loss-assessment': FIRST_TRIMESTER_LOSS_ASSESSMENT_CALCULATOR,
     'renal-colic-disposition': RENAL_COLIC_DISPOSITION_CALCULATOR,
     'bell-palsy-prognosis': BELL_PALSY_PROGNOSIS_CALCULATOR,

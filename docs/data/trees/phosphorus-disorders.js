@@ -2,7 +2,7 @@
 // Hypophosphatemia and hyperphosphatemia: replacement, elimination, TLS/refeeding, CKD/dialysis caveats.
 export const PHOSPHORUS_DISORDERS_CRITICAL_ACTIONS = [
     { text: 'Phos <1 mg/dL or symptomatic hypophosphatemia: use monitored IV phosphate replacement.', nodeId: 'phos-hypo-severe' },
-    { text: 'Choose sodium phosphate if K is high or renal function is impaired; choose potassium phosphate only when K is low/normal.', nodeId: 'phos-hypo-severe' },
+    { text: 'Potassium phosphate requires K <4 mEq/L and renal clearance. If impaired, review replacement with pharmacy.', nodeId: 'phos-hypo-severe' },
     { text: 'Severe hyperphosphatemia with renal failure, symptomatic hypocalcemia, or TLS may require urgent dialysis.', nodeId: 'phos-hyper-acute' },
     { text: 'Do not reflexively give calcium for asymptomatic TLS-related hypocalcemia; treat phosphate and clinical instability.', nodeId: 'phos-stop' },
     { text: 'Refeeding/DKA/alcohol use: monitor phosphate, K, and Mg together; phosphate can crash quickly after insulin or nutrition.', nodeId: 'phos-refeeding' },
@@ -51,11 +51,11 @@ export const PHOSPHORUS_DISORDERS_NODES = [
         id: 'phos-hypo-severe',
         type: 'info',
         module: 2,
-        title: 'Severe Hypophosphatemia',
-        body: 'Use IV phosphate when phos <1 mg/dL, severe symptoms, inability to take PO, respiratory failure, myocardial dysfunction, rhabdomyolysis, hemolysis, or critical illness.\n\nTypical adult IV strategy — dose is elemental phosphorus and is the same for either salt, infused over about 6 hours:\n- Phos 1.7-2.2 mg/dL: 0.2 mmol/kg\n- Phos 1.0-1.7 mg/dL: 0.4 mmol/kg\n- Phos <1.0 mg/dL: 0.6 mmol/kg\nReduce dose by about 50% in renal dysfunction. Do not exceed 45 mmol phosphorus in a single dose.\n\nUse [potassium phosphate](#/drug/potassium-phosphate/Severe hypophosphatemia) only if potassium is low/normal (label threshold: serum K below 4 mEq/L) and renal function allows. It carries a fixed 1.47 mEq of potassium per mmol of phosphorus — 30 mmol P = 44 mEq K, 45 mmol P = 66 mEq K. Count that against every other potassium the patient is receiving.\n\nUse [sodium phosphate](#/drug/sodium-phosphate/Severe hypophosphatemia) when K is high, renal function is impaired, or potassium load is unsafe. It carries 1.33 mEq sodium per mmol phosphorus.\n\nRate for potassium phosphate is limited by the potassium: 6.8 mmol/hr phosphorus peripherally (10 mEq/hr K), 15 mmol/hr centrally (22 mEq/hr K), continuous ECG above 10 mEq/hr K. Do not run phosphate through a line carrying calcium.\n\n**After nutrition restarted?** Treat the driver as well as the phosphate: [Established refeeding syndrome treatment](#/tree/eating-disorders/node/ed-refeeding).',
-        citation: [1, 2, 7, 8, 9],
+        title: 'Severe Hypophosphatemia: IV Potassium Phosphate Dosing',
+        body: "Adult severe hypophosphatemia (P <1 mg/dL): initial IV potassium phosphate replacement dose [0.44–0.64 mmol/kg](#/calculator/iv-potassium-phosphate) phosphorus (maximum 45 mmol per dose).\n\n**Check before ordering**\n- K must be <4 mEq/L. If ≥4, consider [sodium phosphate](#/drug/sodium-phosphate/Severe hypophosphatemia) under its own protocol.\n- Normalize calcium first. Exclude AKI, anuria and ongoing potassium release. No [potassium phosphate](#/drug/potassium-phosphate/Severe hypophosphatemia) for eGFR <30 or ESRD. At stable eGFR 30 to <60 start at [0.44 mmol/kg](#/calculator/iv-potassium-phosphate).\n- Use actual weight. If substantially above ideal weight, discuss adjusted weight with pharmacy. Count potassium from all sources.\n\n**60 kg • normal renal function**\nStarting range 26.4–38.4 mmol. [0.50 mmol/kg](#/calculator/iv-potassium-phosphate) gives 30 mmol phosphorus + 44 mEq K. [0.60 mmol/kg](#/calculator/iv-potassium-phosphate) gives 36 mmol. Choose one dose.\n\n**30 mmol over 6 h • example order**\nVerify concentrate 3 mmol P + 4.4 mEq K per mL. Pharmacy prepares two sequential bags. For EACH bag use 5 mL concentrate (15 mmol P + 22 mEq K). Aseptically dilute with NS or D5W to the FINAL volume below. Mix and inspect. Stagger preparation. Finish each bag within 4 h of dilution at room temperature (Fresenius Kabi).\n- Peripheral: 250 mL over 3 h (≈83.3 mL/h) twice in sequence.\n- Central: 100 mL over 3 h (≈33.3 mL/h) twice in sequence.\n- Both deliver 5 mmol P/h and 7.33 mEq K/h. Pump by volume and time. No overlap, IV push, undiluted infusion or calcium co-infusion. Monitor ECG, P, K, Ca, Mg and renal function. Recheck before redosing.\n\n**Other indications**\nSevere symptoms, respiratory failure, myocardial dysfunction, rhabdomyolysis, hemolysis or inability to take PO may warrant IV therapy at higher phosphorus levels. Use the measured level and product-specific dosing table. Do not apply the severe range automatically. [Refeeding syndrome](#/tree/eating-disorders/node/ed-refeeding).",
+        citation: [1, 2, 7, 8, 9, 10],
         next: 'phos-monitoring',
-        summary: 'IV phosphate for phos <1 or symptomatic; choose NaPhos vs KPhos by potassium and renal function.',
+        summary: 'Adult P <1 mg/dL: check K, calcium and renal function before IV replacement. Open dosing below for the weight calculator and pump settings.',
         safetyLevel: 'critical',
     },
     {
@@ -130,9 +130,9 @@ export const PHOSPHORUS_DISORDERS_NODES = [
         type: 'result',
         module: 4,
         title: 'STOP: Phosphate Pitfalls',
-        body: '- Do not give IV phosphate without checking potassium and renal function.\n- Do not use potassium phosphate when hyperkalemic, anuric, or high-risk for potassium accumulation — it delivers a fixed 1.47 mEq of potassium per mmol of phosphorus (30 mmol P = 44 mEq K), and the FDA label restricts it to serum K below 4 mEq/L.\n- Do not run phosphate through a line carrying calcium (lactated Ringer, calcium gluconate), and do not exceed 6.8 mmol/hr peripherally or 15 mmol/hr centrally — rapid infusion causes transient hyperphosphatemia, acute hypocalcemia and precipitation.\n- Do not give repeated IV calcium for asymptomatic hypocalcemia from severe hyperphosphatemia/TLS; treat phosphate and clinical instability.\n- Do not ignore magnesium; phosphate depletion and phosphate replacement can both worsen Mg problems.\n- Do not discharge severe, symptomatic, recurrent, renal-failure, TLS, rhabdo, DKA, or refeeding-risk phosphate disorders without a monitoring plan.',
+        body: '- Do not give IV phosphate without checking potassium and renal function.\n- Do not use potassium phosphate when hyperkalemic, anuric, or high-risk for potassium accumulation — it delivers a fixed 1.47 mEq of potassium per mmol of phosphorus (30 mmol P = 44 mEq K), and requires serum K below 4 mEq/L.\n- For potassium phosphate, check BOTH concentration and rate. Peripheral maximum 6.8 mmol/100 mL and 6.8 mmol/h (10 mEq K/h). Central maximum 18 mmol/100 mL and 15 mmol/h (22 mEq K/h). Continuous ECG above 10 mEq K/h. Never run with calcium-containing fluids — rapid infusion causes transient hyperphosphatemia, acute hypocalcemia and precipitation.\n- Do not give repeated IV calcium for asymptomatic hypocalcemia from severe hyperphosphatemia/TLS; treat phosphate and clinical instability.\n- Do not ignore magnesium; phosphate depletion and phosphate replacement can both worsen Mg problems.\n- Do not discharge severe, symptomatic, recurrent, renal-failure, TLS, rhabdo, DKA, or refeeding-risk phosphate disorders without a monitoring plan.',
         recommendation: 'Phosphate therapy is paired-electrolyte therapy: recheck Ca/Mg/K/Cr and treat the driver.',
-        citation: [1, 2, 3, 5],
+        citation: [1, 2, 3, 5, 8, 10],
         confidence: 'recommended',
     },
 ];
@@ -143,8 +143,8 @@ export const PHOSPHORUS_DISORDERS_MODULE_LABELS = [
     'Shift / Stop',
 ];
 export const PHOSPHORUS_DISORDERS_CITATIONS = [
-    { num: 10, text: 'da Silva JSV et al. ASPEN Consensus Recommendations for Refeeding Syndrome. Nutr Clin Pract. 2020;35:178-195. https://doi.org/10.1002/ncp.10474' },
     { num: 1, text: 'Farkas J. Hypophosphatemia. Internet Book of Critical Care (IBCC). EMCrit. Updated 2025. https://emcrit.org/ibcc/hypophos/' },
+    { num: 10, text: 'da Silva JSV et al. ASPEN Consensus Recommendations for Refeeding Syndrome. Nutr Clin Pract. 2020;35:178-195. https://doi.org/10.1002/ncp.10474' },
     { num: 2, text: 'Bansal VK, Khammash AJ, Hanoon AH. Hypophosphatemia. StatPearls. Updated 2024. NCBI Bookshelf.' },
     { num: 3, text: 'Reddy P, Mooradian AD. Hyperphosphatemia. StatPearls. Updated 2024. NCBI Bookshelf.' },
     { num: 4, text: 'KDIGO CKD-MBD Update Work Group. KDIGO 2017 Clinical Practice Guideline Update for CKD-MBD. Kidney Int Suppl. 2017;7:1-59.' },
@@ -152,6 +152,7 @@ export const PHOSPHORUS_DISORDERS_CITATIONS = [
     { num: 6, text: 'Farkas J. Refeeding syndrome. Internet Book of Critical Care (IBCC). EMCrit. Updated 2024. https://emcrit.org/ibcc/refeeding/' },
     { num: 7, text: 'Geerse DA, Bindels AJ, Kuiper MA, Roos AN, Spronk PE, Schultz MJ. Treatment of hypophosphatemia in the intensive care unit: a review. Crit Care. 2010;14(4):R147.' },
     { num: 8, text: 'Potassium Phosphates Injection, USP. FDA prescribing information. Fresenius Kabi USA. DailyMed. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fbbd8380-9848-4862-8c73-2f53fcdf7120' },
+    { num: 10, text: 'Vanderbilt University Medical Center. Phosphorous Replacement, p. 3. https://www.vumc.org/trauma-and-scc/sites/default/files/public_files/Manual/Nurse%20Managed%20Electrolyte%20Imbalance%20Protocol.pdf#page=3' },
     { num: 9, text: 'Sodium Phosphates Injection, USP, 3 mM P/mL. FDA prescribing information. Hospira/Pfizer. DailyMed. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e6169d3b-39d2-47f9-8d5b-b53ec069a722' },
 ];
 export const PHOSPHORUS_DISORDERS_NODE_COUNT = PHOSPHORUS_DISORDERS_NODES.length;

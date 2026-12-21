@@ -263,7 +263,22 @@ export function showDrugModal(drugId, indicationHint) {
             }
             const regimen = document.createElement('div');
             regimen.className = 'info-page-drug-regimen';
-            renderRegimenWithCalcLinks(regimen, dose.regimen, calcPanel, dose.weightCalc);
+            if (drugId === 'potassium-phosphate' && dose.indication.startsWith('Severe hypophosphatemia')) {
+                for (const part of dose.regimen.split(/(\d+\.\d+(?:–\d+\.\d+)? mmol\/kg)/)) {
+                    if (!part.endsWith('mmol/kg')) {
+                        regimen.append(part);
+                        continue;
+                    }
+                    const link = document.createElement('a');
+                    link.href = '#/calculator/iv-potassium-phosphate';
+                    link.className = 'dose-calc-link';
+                    link.textContent = part;
+                    regimen.appendChild(link);
+                }
+            }
+            else {
+                renderRegimenWithCalcLinks(regimen, dose.regimen, calcPanel, dose.weightCalc);
+            }
             card.appendChild(regimen);
             if (calcPanel) {
                 card.appendChild(calcPanel);
