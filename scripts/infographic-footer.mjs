@@ -251,12 +251,13 @@ export function readFooter(html) {
   };
 }
 
-export function rewriteFooter(html, reviewedOn) {
+// `builder` is a test seam: a test can pass a deliberately wrong one to prove the self-proof below catches it.
+export function rewriteFooter(html, reviewedOn, builder = build) {
   if (!isRealDate(reviewedOn)) throw new FooterShapeError('the review date is not a real date (use YYYY-MM-DD)');
   const a = analyse(html);
   if (a.shape !== 'ok') throw new FooterShapeError(a.why);
 
-  const result = build(a, reviewedOn);
+  const result = builder(a, reviewedOn);
 
   // Self-proof: the page still reads cleanly, only the expected facts moved, only 3 lines changed.
   const fail = (why) => { throw new FooterShapeError(`the rewrite did not check out (${why}); nothing was written`); };
@@ -308,13 +309,23 @@ export function listFooters(dir) {
     .map((f) => ({ id: f.slice(0, -5), ...readFooter(readFileSync(join(dir, f), 'utf8')) }));
 }
 
+export const EARLIEST_REVIEW = '2026-01-01';
+
 export function reviewPage(dir, id, reviewedOn) {
   if (!/^[a-z0-9][a-z0-9-]*$/.test(id)) throw new FooterShapeError('that is not a page id');
+  if (!isRealDate(reviewedOn)) throw new FooterShapeError('the review date is not a real date (use YYYY-MM-DD)');
+  // UTC is never behind Chicago, so a real review day is never "in the future" by this test.
+  if (reviewedOn > new Date().toISOString().slice(0, 10)) throw new FooterShapeError('the review date is in the future');
+  if (reviewedOn < EARLIEST_REVIEW) throw new FooterShapeError(`the review date is before ${EARLIEST_REVIEW}`);
   const file = join(dir, `${id}.html`);
   let buf;
   try { buf = readFileSync(file); } catch { throw new FooterShapeError('that page does not exist'); }
   const html = buf.toString('utf8');
   if (!Buffer.from(html, 'utf8').equals(buf)) throw new FooterShapeError('the page is not plain UTF-8 text');
+  const shown = readFooter(html);
+  if (shown.shape === 'ok' && reviewedOn < shown.reviewed) {
+    throw new FooterShapeError(`the page already says it was reviewed on a later date (${shown.reviewed})`);
+  }
   const next = rewriteFooter(html, reviewedOn);
   if (next === html) return 'unchanged';
   const tmp = `${file}.tmp-${process.pid}`;
@@ -353,7 +364,8 @@ function main(argv) {
         console.error(`refused: ${e.message}`);
         return 2;
       }
-      throw e;
+      console.error(`failed: ${e && e.message ? e.message : e}; nothing was written`);
+      return 1;
     }
   }
   console.error('usage: --list <dir> | --review <id> --on YYYY-MM-DD [--dir docs/infographics]');

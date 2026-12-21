@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { copyFileSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, copyFileSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -129,6 +129,14 @@ test('real pages: version and evidence text are kept byte for byte', () => {
 test('real pages: the two pages with no footer are refused, by function and by command line', () => {
   for (const id of ['nerve-root', 'shock-rsi-safety']) {
     refuses(realHtml(`${id}.html`), ON, /no footer/);
+    const dir = tempDir([id]);
+    try {
+      const before = readFileSync(join(dir, `${id}.html`), 'utf8');
+      const r = run(['--review', id, '--on', ON, '--dir', dir]);
+      assert.equal(r.status, 2, id);
+      assert.match(r.stderr, /refused: no footer/);
+      assert.equal(readFileSync(join(dir, `${id}.html`), 'utf8'), before);
+    } finally { rmSync(dir, { recursive: true, force: true }); }
   }
 });
 
@@ -331,7 +339,8 @@ test('command line: --review changes one page, says changed then unchanged, leav
     assert.equal(first.status, 0, first.stderr);
     assert.equal(first.stdout.trim(), 'changed');
     const body = readFileSync(join(dir, 'aacg.html'), 'utf8');
-    assert.match(body.split('\n')[199], /reviewed 2026-12-21 · evidence through .* · next review 2027-12-21<\/div>/);
+    const bl = body.split('\n');
+    assert.match(bl[bl.indexOf('<footer class="ig-footer">') + 1], /reviewed 2026-12-21 · evidence through .* · next review 2027-12-21<\/div>/);
     const second = run(['--review', 'aacg', '--on', ON, '--dir', dir]);
     assert.equal(second.status, 0);
     assert.equal(second.stdout.trim(), 'unchanged');
@@ -376,4 +385,70 @@ test('command line: --list prints one entry per page with the footer facts and a
   assert.equal(a.reviewerKind, 'standard');
   assert.match(a.fingerprint, /^[0-9a-f]{64}$/);
   assert.equal(all.find((p) => p.id === 'nerve-root').shape, 'none');
+});
+
+test('rule: a review date in the future, or before 2026, is refused and nothing is written', () => {
+  const dir = tempDir(['aacg']);
+  try {
+    const before = readFileSync(join(dir, 'aacg.html'), 'utf8');
+    for (const [on, re] of [['2099-01-01', /in the future/], ['9999-12-31', /in the future/], ['1900-01-01', /before 2026-01-01/], ['2025-12-31', /before 2026-01-01/]]) {
+      const r = run(['--review', 'aacg', '--on', on, '--dir', dir]);
+      assert.equal(r.status, 2, on);
+      assert.match(r.stderr, re, on);
+    }
+    const tomorrow = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+    assert.equal(run(['--review', 'aacg', '--on', tomorrow, '--dir', dir]).status, 2);
+    assert.equal(readFileSync(join(dir, 'aacg.html'), 'utf8'), before);
+    assert.equal(run(['--review', 'aacg', '--on', new Date().toISOString().slice(0, 10), '--dir', dir]).status, 0);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('rule: a review date earlier than the one the page already shows is refused; the same date is unchanged', () => {
+  const dir = tempDir(['aacg']);
+  try {
+    assert.equal(run(['--review', 'aacg', '--on', '2026-12-21', '--dir', dir]).status, 0);
+    const before = readFileSync(join(dir, 'aacg.html'), 'utf8');
+    const r = run(['--review', 'aacg', '--on', '2026-12-20', '--dir', dir]);
+    assert.equal(r.status, 2);
+    assert.match(r.stderr, /already says it was reviewed on a later date \(2026-12-21\)/);
+    assert.equal(readFileSync(join(dir, 'aacg.html'), 'utf8'), before);
+    assert.equal(run(['--review', 'aacg', '--on', '2026-12-21', '--dir', dir]).stdout.trim(), 'unchanged');
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('rule: the self-proof inside the rewrite catches a wrong page (seam: a deliberately broken builder)', () => {
+  const good = page();
+  // Builder that also changes text outside the allowed facts.
+  const strayEdit = (a, on) => {
+    const lines = a.lines.slice();
+    lines[1] = '<div class="body">content CHANGED</div>';
+    lines[a.fi + 1] = `  <div>v${a.version} · reviewed ${on} · evidence through ${a.evidenceRaw} · next review 2027-12-21</div>`;
+    lines[a.fi + 2] = `  <div>${REVIEWER}</div>`;
+    let json = a.jsonText;
+    json = json.replace('"lastReviewed":"2026-07-12"', `"lastReviewed":"${on}"`).replace('"nextReview":"2027-07-12"', '"nextReview":"2027-12-21"').replace(/"reviewer":"[^"]*"/, `"reviewer":"${REVIEWER}"`);
+    lines[a.si] = `<script type="application/json" id="ig-spec">${json}</script>`;
+    return lines.join('\n');
+  };
+  // Builder that updates the footer but forgets the stored facts.
+  const forgetMeta = (a, on) => {
+    const lines = a.lines.slice();
+    lines[a.fi + 1] = `  <div>v${a.version} · reviewed ${on} · evidence through ${a.evidenceRaw} · next review 2027-12-21</div>`;
+    lines[a.fi + 2] = `  <div>${REVIEWER}</div>`;
+    return lines.join('\n');
+  };
+  assert.throws(() => rewriteFooter(good, ON, strayEdit), (e) => e instanceof FooterShapeError && /did not check out/.test(e.message));
+  assert.throws(() => rewriteFooter(good, ON, forgetMeta), (e) => e instanceof FooterShapeError && /did not check out/.test(e.message));
+});
+
+test('any other failure exits 1 with one plain line and no stack trace', () => {
+  const dir = tempDir(['aacg']);
+  try {
+    chmodSync(dir, 0o500); // cannot create the temporary file
+    const r = run(['--review', 'aacg', '--on', ON, '--dir', dir]);
+    chmodSync(dir, 0o700);
+    if (process.getuid && process.getuid() === 0) return; // root ignores permissions
+    assert.equal(r.status, 1);
+    assert.match(r.stderr, /^failed: .*nothing was written\n$/);
+    assert.doesNotMatch(r.stderr, /\n\s+at /);
+  } finally { chmodSync(dir, 0o700); rmSync(dir, { recursive: true, force: true }); }
 });
