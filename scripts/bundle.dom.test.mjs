@@ -42,12 +42,14 @@ for (const from of [null, process.env.PLAYWRIGHT_PATH, '/Users/kittechsix/Develo
 assert.ok(pw, 'playwright not found');
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2' };
 let server, base, browser, asked = [];
-/** path -> body, null (404) or undefined (the real file) */
+/** path -> body, null (404), GONE (the connection drops, like a dead server) or undefined (the real file) */
+const GONE = Symbol('gone');
 let override = () => undefined;
 before(async () => {
   server = http.createServer(async (rq, rs) => {
     const p = decodeURIComponent(new URL(rq.url, 'http://x').pathname); asked.push(p);
     const o = override(p);
+    if (o === GONE) return rq.socket.destroy(); // setOffline does not cut a service worker's own fetches, so really fail them
     if (o === null) { rs.writeHead(404); return rs.end(); }
     try { const b = o ?? await readFile(normalize(join(DOCS, p.endsWith('/') ? p + 'index.html' : p))); rs.writeHead(200, { 'content-type': MIME[extname(p)] || 'application/octet-stream' }); rs.end(b); }
     catch { rs.writeHead(404); rs.end(); }
@@ -122,7 +124,7 @@ test('after one visit a consult never opened before opens with the server gone; 
   await page.reload(); await page.waitForSelector(CARD); await page.waitForTimeout(500);
   assert.deepEqual(asked.filter((p) => /^\/bundle\/(?!start)/.test(p)), [], 'hashed files come from the device');
   assert.ok(asked.filter((p) => p.endsWith('.js')).length <= 8, asked.join(' '));
-  override = () => null; // every request now fails
+  override = () => GONE; // every request now fails
   await ctx.setOffline(true);
   const p2 = await ctx.newPage(); await p2.goto(base + B + 'dka'); await p2.waitForSelector(CARD, { timeout: 20000 });
   await ctx.close();
@@ -198,7 +200,7 @@ for (const [name, lose] of [['an app file', (p, next) => p === `/bundle/${next}`
     const r = await nextRelease({ lose });
     assert.ok(r.lost() >= 2, 'it was refused, twice');
     assert.equal(r.state.state, 'redundant'); assert.ok(r.state.caches.includes(r.cur));
-    override = () => null; await r.ctx.setOffline(true);
+    override = () => GONE; await r.ctx.setOffline(true);
     const p2 = await r.ctx.newPage(); await p2.goto(base + B + 'dka'); await p2.waitForSelector(CARD, { timeout: 20000 }); await p2.close();
     await r.ctx.setOffline(false); override = (p) => r.files[p];
     await r.page.locator(CARD).click({ position: { x: 4, y: 4 } });
