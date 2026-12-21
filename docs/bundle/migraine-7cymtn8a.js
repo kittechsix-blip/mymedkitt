@@ -1,0 +1,367 @@
+import"./shared-j3pt7ce0.js";var a=[{id:"migraine-start",type:"info",module:1,title:"Migraine: Initial Assessment",body:`**Primary headache** — migraine, tension-type, cluster — accounts for most ED headache visits. But first, **rule out secondary causes**.
+
+**Key Question:** Does this patient have any red flags suggesting a dangerous secondary headache?
+
+**SNNOOP10 Mnemonic — Red Flags:**
+- **S**ystemic symptoms (fever, weight loss, immunocompromise)
+- **N**eoplasm history
+- **N**eurologic deficit (decreased LOC, focal signs)
+- **O**nset sudden (thunderclap — SAH, RCVS, CVT)
+- **O**lder age onset (>50 years — GCA, stroke, mass)
+- **P**attern change or new headache
+- Positional, Precipitated by Valsalva, Papilledema
+- Progressive, Pregnancy/puerperium, Painful eye + autonomic
+- Post-traumatic, Pathology of immune system, Painkiller overuse
+
+[Ottawa SAH Rule](#/calculator/ottawa-sah) — validated decision tool for thunderclap headache. [1][2]`,images:[{src:"images/migraine/trigeminal-nerve.png",alt:"Sensory distribution of the three divisions of the trigeminal nerve (V1, V2, V3) on the face",caption:"Trigeminal nerve sensory distribution — migraine pain is mediated through the trigeminovascular pathway. V1 (ophthalmic), V2 (maxillary), V3 (mandibular). Henry Vandyke Carter / Gray's Anatomy (1918). Public domain."}],citation:[1,2],calculatorLinks:[{id:"ottawa-sah",label:"Ottawa SAH Rule"}],next:"migraine-red-flags",summary:"Secondary causes FIRST — SNNOOP10 red flags every headache"},{id:"migraine-red-flags",type:"question",module:1,title:"Red Flag Assessment",body:`**Does the patient have ANY of the following?**
+
+- Sudden onset "thunderclap" headache (peak intensity <1 min)
+- Worst headache of life
+- New neurologic deficit (weakness, numbness, vision loss, confusion)
+- Fever + neck stiffness (meningitis signs)
+- Papilledema on fundoscopy
+- New headache in patient >50 years old
+- Headache with immunocompromise or cancer history
+- Post-traumatic headache
+- Pregnancy/postpartum
+- Progressively worsening over days-weeks
+
+**If ANY present → workup for secondary cause before treating as migraine.**`,citation:[1,2],options:[{label:"Yes — Red Flag Present",description:"Workup for secondary cause (CT, LP, etc.)",next:"migraine-secondary-workup",urgency:"critical"},{label:"No — No Red Flags",description:"Proceed to migraine diagnosis",next:"migraine-diagnosis"}],summary:"Thunderclap, worst, deficit, fever+stiff = workup first"},{id:"migraine-secondary-workup",type:"info",module:1,title:"Secondary Headache Workup",body:`**Red flag present — evaluate for dangerous secondary causes:**
+
+**Thunderclap headache:**
+- CT head non-contrast (sens ~95% for SAH within 6h)
+- If CT negative + high suspicion → LP (xanthochromia)
+- Consider CTA for aneurysm, RCVS, CVT
+
+**Fever + neck stiffness:**
+- LP for meningitis (unless contraindicated)
+- Blood cultures, empiric antibiotics if delayed LP
+
+**New neuro deficit:**
+- CT head → MRI if CT negative
+- Consider stroke workup
+
+**Age >50, new headache:**
+- ESR, CRP for giant cell arteritis (GCA)
+- Temporal artery biopsy if high suspicion
+
+**Papilledema:**
+- CT/MRI for mass, hydrocephalus
+- LP for opening pressure (IIH)
+
+**If workup negative** → return to migraine pathway.
+
+[SAH Consult](#/tree/sah) | [Meningitis Consult](#/tree/meningitis) | [Stroke Consult](#/tree/stroke)`,citation:[1,2],next:"migraine-diagnosis",summary:"Thunderclap CT 6hrs 95% SAH — negative = LP xanthochromia"},{id:"migraine-diagnosis",type:"question",module:2,title:"Does This Meet Migraine Criteria?",body:`**ICHD-3 Migraine Without Aura Criteria:**
+
+**A.** ≥5 attacks meeting B-D
+
+**B.** Duration 4-72 hours (untreated)
+
+**C.** ≥2 of 4:
+- Unilateral location
+- Pulsating quality
+- Moderate-severe intensity
+- Aggravated by routine physical activity
+
+**D.** During headache, ≥1 of:
+- Nausea and/or vomiting
+- Photophobia AND phonophobia
+
+**E.** Not better explained by another diagnosis
+
+**Migraine WITH Aura:** Add fully reversible visual, sensory, or speech symptoms lasting 5-60 min, followed by headache within 60 min.
+
+Does this presentation meet migraine criteria?`,citation:[1,3],calculatorLinks:[{id:"migraine-criteria",label:"ICHD-3 Criteria Check"}],options:[{label:"Yes — Meets Migraine Criteria",description:"Typical migraine features present",next:"migraine-severity"},{label:"Probable Migraine",description:"Most features but missing 1 criterion",next:"migraine-severity"},{label:"Not Migraine — Other Primary Headache",description:"Consider tension-type, cluster, or other",next:"migraine-other-primary"}],summary:"ICHD-3: >=5 attacks, 4-72h, 2/4 features + N/V or phono"},{id:"migraine-other-primary",type:"info",module:2,title:"Other Primary Headaches",body:`**If not migraine, consider:**
+
+**Tension-Type Headache:**
+- Bilateral, pressing/tightening (non-pulsating)
+- Mild-moderate intensity
+- NOT aggravated by routine activity
+- No nausea/vomiting
+- Treatment: NSAIDs, acetaminophen
+
+**Cluster Headache (Trigeminal Autonomic Cephalalgia):**
+- Severe unilateral orbital/supraorbital pain
+- Duration 15-180 min, up to 8/day
+- Ipsilateral autonomic features (tearing, rhinorrhea, ptosis, miosis)
+- Treatment: 100% O₂ 12-15 L/min x 15 min, sumatriptan SC
+
+**Medication Overuse Headache:**
+- Headache ≥15 days/month
+- Regular overuse of acute headache meds ≥3 months
+- Treatment: Withdraw offending medication, bridge therapy
+
+If atypical features → reassess for secondary causes.`,citation:[1],next:"migraine-severity",summary:"Tension bilateral, cluster orbital autonomic",skippable:!0},{id:"migraine-severity",type:"question",module:2,title:"Assess Migraine Severity",body:`**Assess current attack severity:**
+
+**Mild:**
+- Pain 1-3/10
+- Able to function
+- No significant nausea/vomiting
+- May respond to oral meds
+
+**Moderate:**
+- Pain 4-6/10
+- Functional impairment
+- Some nausea
+- May need parenteral therapy
+
+**Severe / Status Migrainosus:**
+- Pain 7-10/10
+- Debilitated
+- Significant nausea/vomiting
+- May have been >72 hours (status migrainosus)
+- Requires IV therapy
+
+What is the severity?`,citation:[1,3],options:[{label:"Mild",description:"Pain 1-3/10, functional",next:"migraine-mild-treatment"},{label:"Moderate",description:"Pain 4-6/10, impaired function",next:"migraine-first-line"},{label:"Severe",description:"Pain 7-10/10, debilitated",next:"migraine-first-line",urgency:"urgent"},{label:"Status Migrainosus (>72 hours)",description:"Prolonged severe migraine",next:"migraine-status",urgency:"urgent"}],summary:"Mild oral, mod/severe IV cocktail, status >72hrs"},{id:"migraine-mild-treatment",type:"info",module:3,title:"Mild Migraine — Oral Therapy",body:`**Mild migraine may respond to oral medications:**
+
+**First-Line Options:**
+- **NSAIDs:** Ibuprofen 400-800 mg, Naproxen 500-550 mg, Ketorolac 10 mg PO
+- **Acetaminophen:** 1000 mg (if NSAIDs contraindicated)
+- **Triptan:** Sumatriptan 50-100 mg, Rizatriptan 10 mg, Eletriptan 40 mg
+
+**Combination more effective than monotherapy:**
+- Sumatriptan 50-100 mg + Naproxen 500 mg (or fixed-dose sumatriptan 85 mg/naproxen 500 mg tablet — Treximet)
+
+**Antiemetic if nausea:**
+- Ondansetron 4-8 mg ODT
+- Metoclopramide 10 mg PO
+
+**If no improvement in 1-2 hours** → escalate to parenteral therapy.
+
+**Triptan Contraindications:**
+- CAD, prior MI/stroke
+- Uncontrolled hypertension
+- Hemiplegic or basilar migraine
+- MAO inhibitor use within 14 days`,citation:[3,4],treatment:{firstLine:{drug:"Ibuprofen + Sumatriptan",dose:"Ibuprofen 400-800 mg + Sumatriptan 50-100 mg",route:"PO",frequency:"Once, may repeat sumatriptan x1 after 2h",duration:"Single dose",notes:"Combination therapy more effective than monotherapy"},alternative:{drug:"Naproxen",dose:"500-550 mg",route:"PO",frequency:"Once",duration:"Single dose",notes:"May combine with triptan; preferred NSAID for longer duration"},nsaidAllergy:{drug:"Acetaminophen + Sumatriptan",dose:"Acetaminophen 1000 mg + Sumatriptan 50-100 mg",route:"PO",frequency:"Once",duration:"Single dose",notes:"Use if NSAIDs contraindicated"},monitoring:"Reassess in 1-2 hours; escalate to parenteral therapy if no improvement"},next:"migraine-response-check",summary:"NSAID + triptan best — triptan CI in CAD/stroke"},{id:"migraine-first-line",type:"info",module:3,title:"Moderate-Severe Migraine — IV Cocktail",body:`**2025 AHS Guidelines — ED First-Line:**
+
+**Standard "Migraine Cocktail":**
+
+| Step | Medication | Dose | Notes |
+|------|------------|------|-------|
+| 1 | [Diphenhydramine](#/drug/diphenhydramine/migraine cocktail) | 25-50 mg IV | Give FIRST (prevents akathisia) |
+| 2 | [Prochlorperazine](#/drug/prochlorperazine/migraine cocktail) | 10 mg IV over 15 min | **Level A — Must Offer** (upgraded 2025) |
+| 3 | [Ketorolac](#/drug/ketorolac/migraine) | 15-30 mg IV | 15 mg equally effective as 30 mg |
+| 4 | **NS Bolus** | 500-1000 mL | If dehydrated from vomiting |
+
+⚡ **2025 Update:** Prochlorperazine upgraded to Level A (from Level B). Preferred over metoclopramide when available.
+
+**Before discharge, add:**
+- [Dexamethasone](#/drug/dexamethasone/migraine) 10 mg IV — prevents 48-72h recurrence (NNT=9)
+
+**Key Points:**
+- Slow infusion (15 min) may reduce akathisia risk vs rapid bolus (evidence mixed across trials)
+- Darken the room
+- Give all meds up front (more effective than stepwise)
+- Reassess at 30-60 min [1][3][4]`,citation:[1,3,4],calculatorLinks:[{id:"migraine-tx-algo",label:"Treatment Algorithm"}],treatment:{firstLine:{drug:"Diphenhydramine + Prochlorperazine + Ketorolac",dose:"Diphenhydramine 25-50 mg + Prochlorperazine 10 mg + Ketorolac 15-30 mg",route:"IV",frequency:"Once (give all meds together)",duration:"Single dose; infuse prochlorperazine over 15 min",notes:"Give diphenhydramine FIRST to prevent akathisia; 15 mg ketorolac equally effective as 30 mg"},alternative:{drug:"Diphenhydramine + Metoclopramide + Ketorolac",dose:"Diphenhydramine 25-50 mg + Metoclopramide 10-20 mg + Ketorolac 15-30 mg",route:"IV",frequency:"Once",duration:"Single dose; infuse metoclopramide slowly",notes:"Second-line per 2025 AHS (Level B); use if prochlorperazine unavailable"},adjunct:{drug:"Dexamethasone",dose:"10 mg",route:"IV",frequency:"Once before discharge",duration:"Single dose",notes:"Prevents 48-72h recurrence (NNT=9); give to all patients before discharge"},monitoring:"Reassess at 30-60 min; monitor for akathisia, dystonia, sedation"},next:"migraine-response-check",summary:"Diphenhydramine FIRST, prochlorperazine 15min + ketorolac"},{id:"migraine-status",type:"info",module:3,title:"Status Migrainosus (>72 hours)",body:`**Status migrainosus = migraine lasting >72 hours**
+
+**Initial Management:**
+- Aggressive IV hydration (1-2L NS)
+- Standard migraine cocktail (prochlorperazine + diphenhydramine + ketorolac)
+- **Dexamethasone 10 mg IV** (reduces recurrence)
+
+**If standard cocktail fails:**
+
+**Dihydroergotamine (DHE) Protocol:**
+- Metoclopramide 10 mg IV (give 30 min before DHE)
+- DHE 1 mg IV over 3 min
+- Can repeat DHE 0.5-1 mg q8h x 24-48h if needed
+- **Contraindicated:** CAD, uncontrolled HTN, pregnancy, recent triptan use
+
+**Alternative:**
+- **Valproate** 500-1000 mg IV (Level C)
+- [Magnesium sulfate](#/drug/magnesium-sulfate/migraine) 1-2 g IV
+
+**Consider admission if:**
+- Refractory to multiple agents
+- Severe dehydration
+- Unable to tolerate PO
+- Need for DHE protocol [1][3]`,citation:[1,3],treatment:{firstLine:{drug:"Migraine Cocktail + Dexamethasone + IV Fluids",dose:"Diphenhydramine 25-50 mg + Prochlorperazine 10 mg + Ketorolac 15-30 mg + Dexamethasone 10 mg + NS 1-2L",route:"IV",frequency:"Once",duration:"Single dose cocktail; fluids over 1-2 hours",notes:"Aggressive hydration critical in status migrainosus"},alternative:{drug:"Dihydroergotamine (DHE) Protocol",dose:"Metoclopramide 10 mg IV (30 min before), then DHE 1 mg IV over 3 min",route:"IV",frequency:"DHE 0.5-1 mg q8h",duration:"24-48 hours (requires admission)",notes:"Contraindicated: CAD, uncontrolled HTN, pregnancy, triptan within 24h"},adjunct:{drug:"Magnesium sulfate",dose:"1-2 g",route:"IV",frequency:"Once",duration:"Infuse over 15-30 min",notes:"Especially helpful if migraine with aura"},monitoring:"Monitor for DHE side effects: nausea, chest tightness, leg cramps; telemetry if DHE protocol"},next:"migraine-response-check",summary:"Status >72h: hydration + cocktail + dexa + consider DHE"},{id:"migraine-response-check",type:"question",module:3,title:"Treatment Response Assessment",body:`**Reassess at 30-60 minutes:**
+
+**Good response:**
+- Pain significantly improved (≥50% reduction)
+- Nausea resolved
+- Able to tolerate PO
+- Ready for discharge
+
+**Partial response:**
+- Some improvement but still significant pain
+- May need additional therapy
+
+**No response:**
+- Pain unchanged or worse
+- Consider rescue therapy or nerve block
+
+What is the response?`,citation:[1],options:[{label:"Good Response",description:"Pain significantly improved, ready for discharge",next:"migraine-disposition"},{label:"Partial Response",description:"Some improvement, needs more therapy",next:"migraine-rescue"},{label:"No Response",description:"Pain unchanged, need rescue therapy",next:"migraine-rescue",urgency:"urgent"}],summary:"30-60min: good=DC, none=rescue or nerve block"},{id:"migraine-rescue",type:"question",module:4,title:"Rescue Therapy Options",body:`**First-line failed — rescue options:**
+
+**Level A (Must Offer):**
+- **Greater Occipital Nerve Block** — highly effective, no systemic side effects
+
+**Level B (Should Offer):**
+- **Sumatriptan SC** 6 mg — if no contraindications
+- **Supraorbital Nerve Block** — alternative to GON
+
+**Level C (May Offer):**
+- **Valproate IV** 500-1000 mg — third-line
+- **Chlorpromazine IV** 12.5 mg — alternative antiemetic
+- [Magnesium sulfate](#/drug/magnesium-sulfate/migraine) 1-2 g IV — especially if aura
+
+**Emerging (Limited Evidence):**
+- [Ketamine](#/drug/ketamine/sub-dissociative analgesia) low-dose IV
+- **Lidocaine** IV infusion
+- **SPG block** (intranasal)
+
+**DO NOT USE:**
+- **Opioids** — Level A against (hydromorphone ineffective)
+- **IV Acetaminophen** — likely ineffective
+
+Select rescue approach:`,citation:[1,3,4],options:[{label:"Greater Occipital Nerve Block",description:"Level A recommendation, highly effective",next:"migraine-gon-block"},{label:"Sumatriptan SC 6 mg",description:"If no vascular contraindications",next:"migraine-triptan-rescue"},{label:"Valproate IV",description:"Third-line option",next:"migraine-valproate"},{label:"SPG Block (Intranasal)",description:"Non-invasive nerve block",next:"migraine-spg-block"}],summary:"GON block Level A, SC triptan B — AVOID opioids"},{id:"migraine-triptan-rescue",type:"info",module:4,title:"Triptan Rescue",body:`**Sumatriptan SC 6 mg:**
+
+**Dosing:** 6 mg SC, may repeat x1 after 1 hour (max 12 mg/24h)
+
+**Contraindications:**
+- Coronary artery disease, prior MI
+- Stroke or TIA history
+- Uncontrolled hypertension
+- Hemiplegic or basilar migraine
+- MAO inhibitor within 14 days
+- Pregnancy (relative)
+
+**Side Effects:**
+- Chest tightness (usually benign "triptan sensation")
+- Tingling, flushing, dizziness
+- Injection site reaction
+
+**Alternative Routes:**
+- Sumatriptan nasal 20 mg
+- Zolmitriptan nasal 5 mg
+
+**If triptan fails or contraindicated** → proceed to nerve block.`,citation:[3,4],treatment:{firstLine:{drug:"Sumatriptan",dose:"6 mg",route:"SC",frequency:"May repeat x1 after 1 hour",duration:"Max 12 mg/24h",notes:"Most effective route; onset 10-15 min"},alternative:{drug:"Sumatriptan nasal",dose:"20 mg",route:"Intranasal",frequency:"May repeat x1 after 2 hours",duration:"Max 40 mg/24h",notes:"Alternative if patient refuses injection"},vascularContraindication:{drug:"Proceed to nerve block",dose:"N/A",route:"N/A",frequency:"N/A",duration:"N/A",notes:"If CAD, prior MI/stroke, uncontrolled HTN, hemiplegic/basilar migraine"},monitoring:"Observe for chest tightness (usually benign triptan sensation); contraindicated if vascular disease"},next:"migraine-response-rescue",summary:"Sumatriptan 6mg SC — CI CAD, stroke, HTN"},{id:"migraine-valproate",type:"info",module:4,title:"Valproate IV — Third-Line",body:`**Valproate sodium IV:**
+
+**Dosing:** 500-1000 mg IV over 30-60 min
+
+**Mechanism:** Anticonvulsant with migraine prophylactic effect; may work acutely via GABA modulation.
+
+**Evidence:** Level C (may offer) — limited but some trials show benefit.
+
+**Contraindications:**
+- Hepatic disease
+- Pregnancy (teratogenic — neural tube defects)
+- Pancreatitis history
+- Urea cycle disorders
+
+**Side Effects:**
+- Nausea, sedation
+- Thrombocytopenia (with chronic use)
+- Hepatotoxicity (rare)
+
+**Best for:**
+- Refractory status migrainosus
+- Patients who cannot receive other options
+- Consider if planning prophylaxis with valproate`,citation:[1,3],treatment:{firstLine:{drug:"Valproate sodium",dose:"500-1000 mg",route:"IV",frequency:"Once",duration:"Infuse over 30-60 min",notes:"Level C evidence; third-line option for refractory migraine"},pregnancyContraindication:{drug:"DO NOT USE",dose:"N/A",route:"N/A",frequency:"N/A",duration:"N/A",notes:"Teratogenic (neural tube defects); contraindicated in pregnancy"},monitoring:"Monitor for nausea, sedation; check LFTs if hepatic disease suspected; avoid in pregnancy"},next:"migraine-response-rescue"},{id:"migraine-gon-block",type:"info",module:5,title:"Greater Occipital Nerve Block",body:`**GON Block — Level A Recommendation**
+
+**Indications:**
+- Migraine with occipital component
+- Refractory to first-line therapy
+- Contraindication to other treatments
+
+**Equipment:**
+- 25-27 gauge, 1.5 inch needle
+- 3 mL syringe
+- 2% lidocaine OR 0.5% bupivacaine (2-3 mL per side)
+
+**Technique:**
+1. Patient seated, head flexed forward
+2. Locate occipital protuberance
+3. GON is 1/3 distance from protuberance to mastoid, medial to occipital artery
+4. Clean with alcohol
+5. Insert needle at 45° angle, aim superior/medial
+6. Advance to bone, withdraw 1-2 mm
+7. Aspirate → inject 2-3 mL
+8. Can do bilateral if needed
+
+**Onset:** 5-10 minutes
+**Duration:** Hours to days
+
+**Complications:** Rare — local hematoma, transient numbness, rare vasovagal [1][5]`,citation:[1,5],images:[],treatment:{firstLine:{drug:"Lidocaine 2%",dose:"2-3 mL per side",route:"Local injection (GON)",frequency:"Once; can do bilateral",duration:"Hours to days effect",notes:"Onset 5-10 min; Level A recommendation"},alternative:{drug:"Bupivacaine 0.5%",dose:"2-3 mL per side",route:"Local injection (GON)",frequency:"Once; can do bilateral",duration:"Longer duration than lidocaine",notes:"Preferred for longer-lasting effect"},monitoring:"Observe 15 min post-procedure; watch for vasovagal, local hematoma; reassess pain at 30 min"},next:"migraine-response-rescue",summary:"3mL bupivacaine 0.5% occipital — no systemic effects"},{id:"migraine-spg-block",type:"info",module:5,title:"Sphenopalatine Ganglion Block",body:`**SPG Block — Non-Invasive Alternative**
+
+**Indications:**
+- Migraine, cluster headache
+- Alternative when GON not appropriate
+
+**Cotton Applicator Technique:**
+1. Soak 10 cm cotton-tipped applicator in 2% lidocaine
+2. Patient supine, head in sniffing position
+3. Insert along floor of nose / superior to middle turbinate
+4. Advance until resistance at nasopharynx
+5. Leave in place 10-20 minutes
+6. Repeat on other side if bilateral symptoms
+
+**Atomizer Technique:**
+1. 5 mL syringe with atomizer attachment
+2. Apply 2 mL 2% lidocaine to each nostril
+3. Patient holds breath, sniffs gently
+4. Reassess in 10-15 minutes
+
+**Warn patient:** Throat numbness — avoid eating/drinking until resolved.
+
+**Evidence:** Level U (insufficient) but safe and reasonable to try. [5]`,citation:[5],treatment:{firstLine:{drug:"Lidocaine 2% (cotton applicator)",dose:"Saturate 10 cm cotton-tipped applicator",route:"Intranasal (transnasal)",frequency:"Leave in place 10-20 min; bilateral if needed",duration:"Single application",notes:"Non-invasive; patient supine with head in sniffing position"},alternative:{drug:"Lidocaine 2% (atomizer)",dose:"2 mL per nostril",route:"Intranasal spray",frequency:"Once; reassess in 10-15 min",duration:"Single application",notes:"Faster but may be less effective than applicator technique"},monitoring:"Warn patient about throat numbness; NPO until numbness resolves; reassess pain at 15-20 min"},next:"migraine-response-rescue"},{id:"migraine-response-rescue",type:"question",module:5,title:"Rescue Response Assessment",body:`**Reassess 30-60 minutes after rescue therapy:**
+
+**Improved:**
+- Pain now tolerable
+- Ready for discharge planning
+
+**Still refractory:**
+- Multiple treatments failed
+- Consider admission for DHE protocol
+- Neurology consult
+
+What is the response?`,citation:[1],options:[{label:"Improved — Ready for Discharge",description:"Pain tolerable, can take PO",next:"migraine-disposition"},{label:"Still Refractory",description:"Multiple treatments failed",next:"migraine-refractory",urgency:"urgent"}]},{id:"migraine-refractory",type:"info",module:5,title:"Refractory Migraine — Consider Admission",body:`**Multiple treatments failed — options:**
+
+**Admission for DHE Protocol:**
+- Metoclopramide 10 mg IV q8h (30 min before each DHE)
+- DHE 1 mg IV q8h x 24-72 hours
+- Requires telemetry monitoring
+- Contraindicated: CAD, uncontrolled HTN, recent triptan
+
+**Neurology Consult indications:**
+- Status migrainosus >72h refractory to ED treatment
+- Frequent ED visits for migraine
+- Need for prophylaxis evaluation
+- Atypical features concerning for secondary cause
+
+**Admission Criteria:**
+- Refractory to ≥3 parenteral treatments
+- Severe dehydration
+- Unable to tolerate PO
+- Need for DHE protocol
+- Concern for secondary cause requiring inpatient workup
+
+**If discharging despite incomplete relief:**
+- Provide rescue meds (triptan, NSAID, antiemetic)
+- Neurology follow-up within 1-2 weeks
+- Clear return precautions`,citation:[1,3],next:"migraine-disposition"},{id:"migraine-disposition",type:"result",module:6,title:"Migraine — Disposition",body:`**Before Discharge:**
+
+**1. Dexamethasone 10 mg IV** — prevents 48-72h recurrence (NNT=9)
+
+**2. Discharge Medications:**
+- Triptan (sumatriptan, rizatriptan) — if no contraindications
+- NSAID (naproxen, ibuprofen)
+- Antiemetic PRN (ondansetron ODT, metoclopramide)
+
+**3. Return Precautions:**
+- Sudden severe "worst headache of life"
+- New fever, neck stiffness
+- Confusion, weakness, vision changes
+- Seizure
+- Headache significantly different from usual
+
+**4. Referral:**
+- Neurology if ≥4 migraines/month (prophylaxis candidate)
+- PCP follow-up for medication optimization
+
+**5. Patient Education:**
+- Avoid medication overuse (>10-15 days/month)
+- Keep headache diary
+- Identify triggers (sleep, stress, diet, menses)
+
+**Admission if:** Refractory to multiple treatments, dehydration, unable to tolerate PO, DHE protocol needed.`,recommendation:"Discharge with dexamethasone (prevents recurrence), triptan + NSAID prescription, and neurology referral if frequent migraines. Return precautions for thunderclap headache, fever, or neuro changes.",confidence:"recommended",citation:[1,3,4],calculatorLinks:[{id:"migraine-criteria",label:"ICHD-3 Criteria"},{id:"migraine-tx-algo",label:"Treatment Algorithm"}],treatment:{firstLine:{drug:"Dexamethasone (pre-discharge)",dose:"10 mg",route:"IV",frequency:"Once before discharge",duration:"Single dose",notes:"Prevents 48-72h recurrence (NNT=9); give to all migraine discharges"},dischargeMeds:{drug:"Sumatriptan + Naproxen + Ondansetron",dose:"Sumatriptan 50-100 mg, Naproxen 500 mg, Ondansetron 4-8 mg ODT",route:"PO",frequency:"PRN for recurrence",duration:"Rx for 6-9 doses each",notes:"Triptan contraindicated if vascular disease; can substitute rizatriptan 10 mg"},vascularContraindication:{drug:"NSAID + Antiemetic only",dose:"Naproxen 500 mg + Ondansetron 4-8 mg ODT",route:"PO",frequency:"PRN",duration:"Rx for 6-9 doses",notes:"Omit triptan if CAD, prior MI/stroke, uncontrolled HTN"},monitoring:"Return if thunderclap headache, fever/neck stiffness, neuro changes, or significantly different headache pattern"},summary:"Dexa 10mg IV before DC — NNT=9 recurrence prevention"}],b=a.length,c=["Red Flag Screen","Diagnosis","First-Line Treatment","Rescue Therapy","Nerve Blocks","Disposition"],d=[{text:"Ottawa SAH Rule: sudden-onset worst headache, thunderclap onset, age ≥40 with new headache = CT + LP if negative",nodeId:"migraine-red-flags"},{text:"First-line: Diphenhydramine 25-50 mg IV (give FIRST) + Prochlorperazine 10 mg IV over 15 min + Ketorolac 15-30 mg IV + NS 500-1000 mL bolus if dehydrated",nodeId:"migraine-first-line"},{text:"Magnesium sulfate 1-2 g IV over 15-30 min (especially for aura)",nodeId:"migraine-status"},{text:"Avoid opioids (rebound headache, medication overuse)",nodeId:"migraine-rescue"},{text:"Greater occipital nerve block for refractory migraine (2-3 mL 0.5% bupivacaine per side)",nodeId:"migraine-gon-block"},{text:"Dexamethasone 10 mg IV/IM to prevent recurrence within 72h",nodeId:"migraine-disposition"},{text:"Triptans contraindicated in basilar/hemiplegic migraine, uncontrolled HTN, recent stroke/MI",nodeId:"migraine-triptan-rescue"},{text:"Admit for thunderclap onset, new neurologic deficits, or inability to exclude secondary cause",nodeId:"migraine-disposition"},{text:"Discharge with rescue triptan (sumatriptan 100 mg) and follow-up with neurology",nodeId:"migraine-disposition"},{text:"Red flags: sudden onset, fever, seizure, focal deficit, altered mental status, papilledema",nodeId:"migraine-red-flags"}],e=[{num:1,text:"EB Medicine. Evidence-Based Emergency Medicine Management of Migraine and Other Primary Headaches. 2024."},{num:2,text:"Perry JJ, et al. Ottawa SAH Rule for Headache Evaluation. JAMA. 2013;310(12):1248-1255."},{num:3,text:"Marmura MJ, et al. 2025 AHS Guideline Update: Emergency Department Management of Acute Migraine. Headache. 2025."},{num:4,text:"UpToDate. Acute Treatment of Migraine in Adults. 2025."},{num:5,text:"ACEP. Minimally Invasive Procedures for Headaches: GON and SPG Blocks. 2023."}];export{b as MIGRAINE_NODE_COUNT,a as MIGRAINE_NODES,c as MIGRAINE_MODULE_LABELS,d as MIGRAINE_CRITICAL_ACTIONS,e as MIGRAINE_CITATIONS};

@@ -6,6 +6,7 @@ import { SSC_PAGES } from './new-content/ssc-info.js';
 import { APS_PAGES } from './new-content/aps-info.js';
 import { IIM_PAGES } from './new-content/iim-info.js';
 import { RA_PAGES } from './new-content/ra-info.js';
+import { ETCO2_INFO_PAGES } from './new-content/etco2-info.js';
 import { ATLS_INFO_PAGES } from './new-content/atls-info.js';
 import { IVF_INFO_PAGES } from './new-content/ivf-info.js';
 import { HCM_CITATIONS as hcmReferences } from './trees/hypertrophic-cardiomyopathy.js';
@@ -30788,6 +30789,7 @@ export const INFO_PAGES = {
     ...HEARING_LOSS_INFO_PAGES,
     ...IVF_INFO_PAGES,
     ...ATLS_INFO_PAGES,
+    ...ETCO2_INFO_PAGES,
     'hypertrophic-cardiomyopathy-steps': {
         id: 'hypertrophic-cardiomyopathy-steps', title: 'HCM • Steps', subtitle: 'Adult', citations: hcmReferences,
         sections: [

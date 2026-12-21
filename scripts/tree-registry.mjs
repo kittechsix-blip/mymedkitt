@@ -9,6 +9,7 @@ export const TREE_REGISTRY = {
   'lyme-disease': { prefix: 'LYME_DISEASE', entryNodeId: 'lyme-start', categoryId: 'infectious-disease' },
   'sudden-hearing-loss': { prefix: 'HEARING_LOSS', entryNodeId: 'sudden-hearing-loss-start', categoryId: 'ent' },
   'ivf': { prefix: 'IVF', entryNodeId: 'ivf-start', categoryId: 'ob-gyn' },
+  'etco2': { prefix: 'ETCO2', entryNodeId: 'etco2-start', categoryId: 'critical-care' },
   'atls': { prefix: 'ATLS', entryNodeId: 'atls-start', categoryId: 'trauma-surg' },
   'hypertrophic-cardiomyopathy': { prefix: 'HCM', entryNodeId: 'hcm-start', categoryId: 'cardiology' },
   'drug-packer-stuffer': { prefix: 'DRUG_PACKER_STUFFER', entryNodeId: 'drug-packer-stuffer-start', categoryId: 'emergency-medicine' },

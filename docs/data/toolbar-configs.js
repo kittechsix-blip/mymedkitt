@@ -13,6 +13,7 @@ import { TOOLBAR_SCADV } from './new-content/scad-vasospasm-toolbar.js';
  * existing inline-all behavior, no regression. See PLAN.md R2 + Phase 1.2.
  */
 export const TOOLBAR_OVERFLOW = new Set([
+    'etco2',
     'atls',
     'ivf',
     'facial-swelling-hub',
@@ -108,6 +109,21 @@ export const TOOLBAR_CONFIGS = {
         { id: 'steroids', label: 'Steroids', icon: '💊', action: 'overlay', target: 'hearing-loss-steroids', pinned: true },
         { id: 'timeline', label: 'Timeline', icon: '⏱️', action: 'overlay', target: 'hearing-loss-timeline' },
         { id: 'workup', label: 'Workup', icon: '🔎', action: 'overlay', target: 'hearing-loss-workup' },
+    ],
+    'etco2': [
+        { id: 'etco2-atlas', label: 'Atlas', icon: '\u{1F4C8}', action: 'overlay', target: 'etco2-atlas', pinned: true },
+        { id: 'etco2-gap', label: 'Gap', icon: '\u{1F9EE}', action: 'calculator', target: 'etco2-gap', pinned: true },
+        { id: 'etco2-arrest', label: 'Arrest', icon: '\u{1FAC0}', action: 'overlay', target: 'etco2-arrest', pinned: true },
+        { id: 'etco2-tube', label: 'Tube', icon: '\u{1F50E}', action: 'overlay', target: 'etco2-tube', pinned: true },
+        { id: 'etco2-sedation', label: 'Sedation', icon: '\u{1F4A4}', action: 'overlay', target: 'etco2-sedation', pinned: true },
+        { id: 'etco2-dka-screen', label: 'DKA Screen', icon: '\u{1F9EA}', action: 'calculator', target: 'etco2-dka-screen' },
+        { id: 'etco2-pitfalls', label: 'Pitfalls', icon: '\u{1F527}', action: 'overlay', target: 'etco2-pitfalls' },
+        { id: 'etco2-ca-guide', label: 'Arrest Guide', icon: '\u{1F4CB}', action: 'overlay', target: 'ca-etco2-guide' },
+        { id: 'etco2-winters', label: "Winter's", icon: '\u{1F9EE}', action: 'calculator', target: 'winters-formula' },
+        { id: 'etco2-rass', label: 'RASS', icon: '\u{1F9EE}', action: 'calculator', target: 'rass' },
+        { id: 'etco2-pbw', label: 'ARDS PBW', icon: '\u{1FAC1}', action: 'calculator', target: 'ards-pbw-tidal-volume' },
+        { id: 'etco2-steps', label: 'Steps', icon: '\u{1F9ED}', action: 'overlay', target: 'etco2-steps' },
+        { id: 'etco2-stop', label: 'Stop', icon: '\u{1F6D1}', action: 'overlay', target: 'etco2-stop' },
     ],
     'atls': [
         { id: 'atls-numbers', label: 'Numbers', icon: '\u{1F4CB}', action: 'overlay', target: 'atls-numbers', pinned: true },

@@ -11,6 +11,14 @@
 import type { GoldQuestion } from './search-heldout.ts';
 
 export const GOLD: GoldQuestion[] = [
+  // End-Tidal CO2 (Capnography). A one-word query takes the alphabetical title-prefix path in index.search, so the capnography row is the two-word form;
+  // the one-word form is proved against the full Home path (index.find) in scripts/etco2.test.ts.
+  { q: 'etco2', expect: ['tree:etco2'] },
+  { q: 'capnography waveform', expect: ['tree:etco2', 'info:etco2-atlas', 'node:etco2/etco2-patterns'] },
+  { q: 'shark fin', expect: ['node:etco2/etco2-p-shark', 'info:etco2-atlas', 'tree:etco2'] },
+  { q: 'curare cleft', expect: ['node:etco2/etco2-p-dips', 'info:etco2-atlas', 'tree:etco2'] },
+  { q: 'etco2 cardiac arrest', expect: ['node:etco2/etco2-arrest', 'node:etco2/etco2-cpr-quality', 'info:etco2-arrest', 'info:ca-etco2-guide'] },
+  { q: 'etco2 dka', expect: ['node:etco2/etco2-dka', 'calc:etco2-dka-screen', 'tree:etco2'] },
   // ATLS: Trauma Survey. A one-word query takes the alphabetical title-prefix path in index.search, so the
   // Gustilo row is the two-word form; the one-word form is proved against the full Home path (index.find) in scripts/atls.test.ts.
   // 'neurogenic shock vs spinal shock' and 'thoracotomy indications' are owned by existing consults whose titles say exactly that

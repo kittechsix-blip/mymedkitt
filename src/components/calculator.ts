@@ -1,3 +1,5 @@
+import { ETCO2_GAP } from '../data/etco2-gap.js';
+import { ETCO2_DKA_SCREEN } from '../data/etco2-dka-screen.js';
 import { ATLS_SHOCK_CLASS } from '../data/atls-shock-class.js';
 import { REVISED_TRAUMA_SCORE } from '../data/revised-trauma-score.js';
 import { ATLS_THORACOTOMY } from '../data/atls-thoracotomy.js';
@@ -47086,6 +47088,8 @@ const CALCULATORS: Record<string, CalculatorDefinition> = {
   'mening-abx': MENING_ABX_CALCULATOR,
   'lp-interp': LP_INTERP_CALCULATOR,
   'ivf-cycle-day': IVF_CYCLE_DAY,
+  'etco2-gap': ETCO2_GAP,
+  'etco2-dka-screen': ETCO2_DKA_SCREEN,
   'atls-shock-class': ATLS_SHOCK_CLASS,
   'revised-trauma-score': REVISED_TRAUMA_SCORE,
   'atls-thoracotomy': ATLS_THORACOTOMY,

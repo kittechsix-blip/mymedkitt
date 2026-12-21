@@ -356,6 +356,15 @@ export const DEFAULT_CATEGORIES: Category[] = [
     icon: 'critical-care.png',
     decisionTrees: [
       {
+        id: 'etco2',
+        title: 'End-Tidal CO2 (Capnography)',
+        subtitle: 'Read the waveform, use it at the bedside',
+        categoryId: 'critical-care',
+        version: '1.0',
+        nodeCount: 37,
+        entryNodeId: 'etco2-start',
+      },
+      {
         id: 'pe-treatment',
         title: 'PE Treatment',
         subtitle: 'Risk Stratification \u2192 Management',

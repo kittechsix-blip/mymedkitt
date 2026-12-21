@@ -13008,3 +13008,6 @@ body:has(> .contextual-toolbar) footer.legal-footer {
 .rheum-diagnosis::after { content: '›'; font-size: 22px; line-height: 1; }
 .rheum-diagnosis:active { background: #f4e2ca; }
 .specialty-view > .rheum-diagnosis { margin: 12px 16px 0; width: calc(100% - 32px); }
+
+/* End-Tidal CO2 atlas: long reference links wrap inside a phone screen. */
+[data-info-page-id="etco2-atlas"] .reference-citation-text { min-width: 0; overflow-wrap: anywhere; }

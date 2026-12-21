@@ -1,0 +1,116 @@
+{
+  "etco2-cpr-artifact.png": {
+    "source_url": "https://doi.org/10.1371/journal.pone.0201565.g002",
+    "license_tag": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "license_evidence_url": "https://doi.org/10.1371/journal.pone.0201565",
+    "author": "Gutierrez JJ, Leturiondo M, Ruiz de Gauna S et al.",
+    "credit": "Gutierrez JJ et al., PLoS One 2018;13(8):e0201565, Fig 2A, CC BY 4.0 \u00b7 Cropped to the capnogram row and resized",
+    "retrieval_timestamp": "2026-12-21T17:00:00Z",
+    "andy_approval_commit": "PENDING: Andy approval of every image required before deploy (consult/etco2 worktree, 2026-12-21)",
+    "notes": "Viewed 2026-12-21: real capnograms during CPR, compression artifact types I, II and III, 0 to 40 mmHg axis. Cropped from the full figure (compression-depth and spectrum panels removed). Licence read from the Europe PMC XML (PMC6072040): CC BY 4.0.",
+    "sha256": "adbc2b5305086e10a22197b5667d9275edf7909ff4a26e847b5604b6fc61ac58"
+  },
+  "etco2-neonatal-patterns-1.jpg": {
+    "source_url": "https://doi.org/10.3389/fped.2024.1396846",
+    "license_tag": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "license_evidence_url": "https://doi.org/10.3389/fped.2024.1396846",
+    "author": "Williams EE, Dassios T, Harris C, Greenough A",
+    "credit": "Williams EE et al., Front Pediatr 2024;12:1396846, Fig 1, CC BY 4.0 \u00b7 Unmodified",
+    "retrieval_timestamp": "2026-12-21T17:00:00Z",
+    "andy_approval_commit": "PENDING: Andy approval of every image required before deploy (consult/etco2 worktree, 2026-12-21)",
+    "notes": "Viewed 2026-12-21: schematic (authors' drawing) panels A normal, B water in the circuit, C increased expiratory resistance (shark fin), D dislodged tube. Panel letters match the article caption. Licence read from the Europe PMC XML (PMC11024230): CC BY 4.0.",
+    "sha256": "0f4a6e6ce23da5c608a29f2c3f0913f5271926ee5d4ad500f3b2fe1e3bd35d8e"
+  },
+  "etco2-neonatal-patterns-2.jpg": {
+    "source_url": "https://doi.org/10.3389/fped.2024.1396846",
+    "license_tag": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "license_evidence_url": "https://doi.org/10.3389/fped.2024.1396846",
+    "author": "Williams EE, Dassios T, Harris C, Greenough A",
+    "credit": "Williams EE et al., Front Pediatr 2024;12:1396846, Fig 2, CC BY 4.0 \u00b7 Unmodified",
+    "retrieval_timestamp": "2026-12-21T17:00:00Z",
+    "andy_approval_commit": "PENDING: Andy approval of every image required before deploy (consult/etco2 worktree, 2026-12-21)",
+    "notes": "Viewed 2026-12-21: schematic panels A rebreathing (rising baseline), B infant asynchrony, C hyperventilation, D hypoventilation. Panel letters match the article caption. Licence read from the Europe PMC XML (PMC11024230): CC BY 4.0.",
+    "sha256": "e435515d79475dc257df150b730fe26d8abd69f2186c661107f88bd684360453"
+  },
+  "etco2-ng-tube-stomach.png": {
+    "source_url": "https://doi.org/10.1186/s13054-026-06246-9",
+    "license_tag": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "license_evidence_url": "https://doi.org/10.1186/s13054-026-06246-9",
+    "author": "Chau JPC, Thompson DR, Fernandez R et al.",
+    "credit": "Chau JPC et al., Crit Care 2026, Fig 4, CC BY 4.0 \u00b7 Resized",
+    "retrieval_timestamp": "2026-12-21T17:00:00Z",
+    "andy_approval_commit": "PENDING: Andy approval of every image required before deploy (consult/etco2 worktree, 2026-12-21)",
+    "notes": "Viewed 2026-12-21: five real capnograms from nasogastric tubes (not endotracheal tubes): A airway 32 mmHg, B stomach 0, C false positive 47 mmHg decaying, D small bowel 32, E above the diaphragm 13. Licence read from the Europe PMC XML (PMC13757115): CC BY 4.0.",
+    "sha256": "e7649ccd0bf640b861c9497117abcf36e21f679d72176c92d56743fd2e2a651c"
+  },
+  "etco2-normal-phases.png": {
+    "source_url": "https://doi.org/10.1371/journal.pone.0201565.g001",
+    "license_tag": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "license_evidence_url": "https://doi.org/10.1371/journal.pone.0201565",
+    "author": "Gutierrez JJ, Leturiondo M, Ruiz de Gauna S et al.",
+    "credit": "Gutierrez JJ et al., PLoS One 2018;13(8):e0201565, Fig 1, CC BY 4.0 \u00b7 Resized",
+    "retrieval_timestamp": "2026-12-21T17:00:00Z",
+    "andy_approval_commit": "PENDING: Andy approval of every image required before deploy (consult/etco2 worktree, 2026-12-21)",
+    "notes": "Viewed 2026-12-21: two normal breaths, y-axis CO2 mmHg, phases 0, I, II, III labelled, dotted ETCO2 line near 40 mmHg, inspiration and expiration bar. Licence read from the Europe PMC XML (PMC6072040): CC BY 4.0.",
+    "sha256": "51159515e4acca2757e6f01795fbc74d7ed3eca8022a15955eb2fca745b051a9"
+  },
+  "etco2-schem-alpha.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-21T17:00:00Z",
+    "andy_approval_commit": "PENDING: Andy approval of every image required before deploy (consult/etco2 worktree, 2026-12-21)",
+    "notes": "Original SVG schematic trace generated by scripts/etco2-traces.mjs from plotted points. Alpha angle 108 against 140 degrees, drawn at equal scale from Kodali 2014 (Fig 4 caption). Heights and times are illustrative; the figure says so on its face.",
+    "sha256": "6ee5d307c81d66f51128e10b94f043a7b2d82663aa43167130aeb4500778045e"
+  },
+  "etco2-schem-fall.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-21T17:00:00Z",
+    "andy_approval_commit": "PENDING: Andy approval of every image required before deploy (consult/etco2 worktree, 2026-12-21)",
+    "notes": "Original SVG schematic trace generated by scripts/etco2-traces.mjs from plotted points. Seven normal breaths falling in height; direction only (Kodali 2014). Heights and times are illustrative; the figure says so on its face.",
+    "sha256": "7965287569332a789a942473e63f3589c0261aa1d8f601bf3a1c34e42c850724"
+  },
+  "etco2-schem-not-in-trachea.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-21T17:00:00Z",
+    "andy_approval_commit": "PENDING: Andy approval of every image required before deploy (consult/etco2 worktree, 2026-12-21)",
+    "notes": "Original SVG schematic trace generated by scripts/etco2-traces.mjs from plotted points. Flat; fading under 7.5 mmHg; sustained over 7 breaths. AAGBI 2021, PUMA 2022, Chau 2026, Sum Ping 1991. Heights and times are illustrative; the figure says so on its face.",
+    "sha256": "64f84f6170d2b04be00c22e8aaa4f02206950f73d3512f30706cf8ff4019d5d6"
+  },
+  "etco2-schem-notch.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-21T17:00:00Z",
+    "andy_approval_commit": "PENDING: Andy approval of every image required before deploy (consult/etco2 worktree, 2026-12-21)",
+    "notes": "Original SVG schematic trace generated by scripts/etco2-traces.mjs from plotted points. Dip in the last third of the plateau, from the Williams 2024 description of asynchrony (\"beaking\"). Heights and times are illustrative; the figure says so on its face.",
+    "sha256": "d0faacc45f657969bf382657825eacf291799222df9323157e656ed174df87a9"
+  },
+  "etco2-schem-oscillations.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-21T17:00:00Z",
+    "andy_approval_commit": "PENDING: Andy approval of every image required before deploy (consult/etco2 worktree, 2026-12-21)",
+    "notes": "Original SVG schematic trace generated by scripts/etco2-traces.mjs from plotted points. Small regular dips at the heart rate, from the Singh 2023 case description. Heights and times are illustrative; the figure says so on its face.",
+    "sha256": "3a30e0fbcb0a92bc35ae026c76575328da21217392cb467941265310ccd05d7d"
+  },
+  "etco2-schem-rosc.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-21T17:00:00Z",
+    "andy_approval_commit": "PENDING: Andy approval of every image required before deploy (consult/etco2 worktree, 2026-12-21)",
+    "notes": "Original SVG schematic trace generated by scripts/etco2-traces.mjs from plotted points. Step up after compressions (Kodali 2014); bicarbonate trend uses the Roh 2024 medians (21 to 41 mmHg, lag 17 s, peak 35 s, lasted 420 s). Heights and times are illustrative; the figure says so on its face.",
+    "sha256": "8318247af973f8b80f2ddaee988857cd67e382244f9bd14a4ecaeffbd211b9b3"
+  }
+}

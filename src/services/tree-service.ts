@@ -1306,6 +1306,10 @@ async function loadHardcodedFallback(treeId: string): Promise<TreeConfig | null>
       const m = await import('../data/trees/sudden-hearing-loss.js');
       return { nodes: m.HEARING_LOSS_NODES, entryNodeId: 'sudden-hearing-loss-start', categoryId: 'ent', moduleLabels: m.HEARING_LOSS_MODULE_LABELS, citations: m.HEARING_LOSS_CITATIONS, criticalActions: m.HEARING_LOSS_CRITICAL_ACTIONS };
     },
+    'etco2': async () => {
+      const m = await import('../data/trees/etco2.js');
+      return { nodes: m.ETCO2_NODES, entryNodeId: 'etco2-start', categoryId: 'critical-care', moduleLabels: m.ETCO2_MODULE_LABELS, citations: m.ETCO2_CITATIONS, criticalActions: m.ETCO2_CRITICAL_ACTIONS };
+    },
     'atls': async () => {
       const m = await import('../data/trees/atls.js');
       return { nodes: m.ATLS_NODES, entryNodeId: 'atls-start', categoryId: 'trauma-surg', moduleLabels: m.ATLS_MODULE_LABELS, citations: m.ATLS_CITATIONS, criticalActions: m.ATLS_CRITICAL_ACTIONS };

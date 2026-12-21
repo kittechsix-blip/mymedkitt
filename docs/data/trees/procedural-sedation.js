@@ -6,7 +6,7 @@ export const PROCEDURAL_SEDATION_NODES = [
         type: 'info',
         module: 1,
         title: 'ED Procedural Sedation',
-        body: 'Use this for short ED procedures when analgesia, anxiolysis, amnesia, or dissociation is needed and the team can immediately rescue airway/ventilation.\n\nOpen first:\n- [Sedation Steps](#/info/ps-steps)\n- [Airway Rescue Setup](#/info/ps-airway)\n- [Agent Selection](#/info/ps-agents)\n- [Monitoring](#/info/ps-monitor)\n- [Stop / Escalate](#/info/ps-stop)',
+        body: 'Use this for short ED procedures when analgesia, anxiolysis, amnesia, or dissociation is needed and the team can immediately rescue airway/ventilation.\n\nOpen first:\n- [Sedation Steps](#/info/ps-steps)\n- [Airway Rescue Setup](#/info/ps-airway)\n- [Agent Selection](#/info/ps-agents)\n- [Monitoring](#/info/ps-monitor)\n- [Stop / Escalate](#/info/ps-stop)\n\nRelated: [End-Tidal CO2: flat or climbing trace during sedation](#/tree/etco2/node/etco2-sed).',
         citation: [1, 2, 3],
         images: [
             {

@@ -17,7 +17,7 @@ export const DKA_NODES: DecisionNode[] = [
     type: 'question',
     module: 1,
     title: 'Suspected Diabetic Ketoacidosis — Diagnosis',
-    body: "**Adult DKA requires all three domains:**\n• Known diabetes or glucose ≥200 mg/dL.\n• Blood beta-hydroxybutyrate ≥3.0 mmol/L (or urine ketones ≥2+ when blood testing is unavailable).\n• Venous pH <7.3 and/or bicarbonate <18 mmol/L. [1]\n\nNear-normal glucose does not exclude DKA, particularly with SGLT2 inhibitors, reduced intake, insulin use or pregnancy. Ketosis alone does not prove DKA; vomiting may cause a concurrent alkalosis. [Compare ketoacidosis causes](#/info/ab-lactate-ketones).",
+    body: "**Adult DKA requires all three domains:**\n• Known diabetes or glucose ≥200 mg/dL.\n• Blood beta-hydroxybutyrate ≥3.0 mmol/L (or urine ketones ≥2+ when blood testing is unavailable).\n• Venous pH <7.3 and/or bicarbonate <18 mmol/L. [1]\n\nNear-normal glucose does not exclude DKA, particularly with SGLT2 inhibitors, reduced intake, insulin use or pregnancy. Ketosis alone does not prove DKA; vomiting may cause a concurrent alkalosis. [Compare ketoacidosis causes](#/info/ab-lactate-ketones).\n\nRelated: [End-Tidal CO2: cut-offs for DKA, by study](#/tree/etco2/node/etco2-dka).",
     citation: [1, 2, 3],
     options: [
       {
