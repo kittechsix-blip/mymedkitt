@@ -62,24 +62,62 @@ const realFiles = readdirSync(REAL).filter((f) => f.endsWith('.html')).sort();
 const realHtml = (f) => readFileSync(join(REAL, f), 'utf8');
 
 // ---------------------------------------------------------------- real pages
-test('real pages: 338 pages, 336 readable footers and 2 with no footer', () => {
-  const all = listFooters(REAL);
-  assert.equal(all.length, 338);
-  assert.equal(all.filter((p) => p.shape === 'ok').length, 336);
+// What must stay true however many pages the owner reviews. A review only ever moves a page INTO the
+// standard reviewer kind, so those four counts are checked by direction, never pinned to a day's numbers.
+// Adding a page to docs/infographics means updating TOTAL_PAGES (and the version-form counts) on purpose.
+const TOTAL_PAGES = 338;
+function assertRealInvariants(all) {
+  const ok = all.filter((p) => p.shape === 'ok');
+  const count = (k, v) => ok.filter((p) => p[k] === v).length;
+  assert.equal(all.length, TOTAL_PAGES);
+  assert.equal(ok.length, 336);
   assert.deepEqual(all.filter((p) => p.shape === 'none').map((p) => p.id).sort(), ['nerve-root', 'shock-rsi-safety']);
   assert.equal(all.filter((p) => p.shape === 'odd').length, 0);
-});
-
-test('real pages: version line forms and reviewer classes match the audit counts', () => {
-  const ok = listFooters(REAL).filter((p) => p.shape === 'ok');
-  const count = (k, v) => ok.filter((p) => p[k] === v).length;
+  assert.equal(new Set(ok.map((p) => p.fingerprint)).size, ok.length, 'every fingerprint is distinct');
+  // a review never adds or removes "evidence" or "next review"
   assert.equal(count('versionForm', 'evidence+next'), 215);
   assert.equal(count('versionForm', 'bare'), 108);
   assert.equal(count('versionForm', 'evidence'), 13);
-  assert.equal(count('reviewerKind', 'standard'), 243);
-  assert.equal(count('reviewerKind', 'pending'), 68);
-  assert.equal(count('reviewerKind', 'name-wrong'), 8);
-  assert.equal(count('reviewerKind', 'other'), 17);
+  assert.equal(count('versionForm', 'evidence+next') + count('versionForm', 'bare') + count('versionForm', 'evidence'), ok.length);
+  const kinds = ['standard', 'pending', 'name-wrong', 'other'];
+  assert.equal(kinds.reduce((n, k) => n + count('reviewerKind', k), 0), ok.length, 'the four reviewer kinds cover every footer');
+  assert.ok(count('reviewerKind', 'standard') >= 243, 'standard only grows');
+  assert.ok(count('reviewerKind', 'pending') <= 68, 'pending only shrinks');
+  assert.ok(count('reviewerKind', 'name-wrong') <= 8);
+  assert.ok(count('reviewerKind', 'other') <= 17);
+}
+
+test('real pages: 338 pages, 336 readable footers and 2 with no footer; version forms and reviewer kinds hold', () => {
+  assertRealInvariants(listFooters(REAL));
+});
+
+test('real pages: a review on a copy moves one page from pending to standard and the invariants still hold', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ig-footer-real-'));
+  try {
+    for (const f of realFiles) copyFileSync(join(REAL, f), join(dir, f));
+    const before = listFooters(dir);
+    const target = before.find((p) => p.reviewerKind === 'pending');
+    assert.ok(target, 'a pending page to review');
+    const r = run(['--review', target.id, '--on', ON, '--dir', dir]);
+    assert.equal(r.status, 0, r.stderr);
+    const after = listFooters(dir);
+    assertRealInvariants(after);
+    const n = (l, k) => l.filter((p) => p.reviewerKind === k).length;
+    assert.equal(n(after, 'standard'), n(before, 'standard') + 1);
+    assert.equal(n(after, 'pending'), n(before, 'pending') - 1);
+    assert.equal(n(after, 'name-wrong'), n(before, 'name-wrong'));
+    assert.equal(n(after, 'other'), n(before, 'other'));
+    before.forEach((p, i) => { if (p.id !== target.id) assert.deepEqual(after[i], p, p.id); });
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('real pages: the direction checks go red if a page moves OUT of standard', () => {
+  const all = listFooters(REAL);
+  const i = all.findIndex((p) => p.reviewerKind === 'standard');
+  const out = all.map((p, j) => (j === i ? { ...p, reviewerKind: 'other' } : p));
+  assert.throws(() => assertRealInvariants(out)); // standard falls under its floor / other rises over its ceiling
+  const inn = all.map((p, j) => (j === i ? { ...p, reviewerKind: 'pending' } : p));
+  assert.throws(() => assertRealInvariants(inn));
 });
 
 test('real pages: after a rewrite every byte outside the two footer lines and three meta values is identical', () => {
