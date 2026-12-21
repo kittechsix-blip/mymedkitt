@@ -98,22 +98,29 @@ test('a file that never arrives ends on a message, not a loop; Try again works o
 test('first visit: never reloads while the legal boxes are being ticked', async () => {
   const { ctx, page } = await open({ ack: false });
   let loads = 0; page.on('load', () => loads++);
-  // The file is refused only AFTER the first tick lands. The guard's automatic reload comes one second after the
-  // refusal, and Playwright takes about 0.9 s to settle on the animated checkbox, so refusing at page open left
-  // a 0.1 s margin that a busy machine lost (two loads). Refusing after the tick tests the same rule without the race.
-  let release; const ticked = new Promise((r) => { release = r; });
-  let seen = 0;
-  await page.route('**/data/info-pages.js', async (route) => {
-    if (seen++ > 0) return route.continue();
-    await ticked; failed++; await route.fulfill({ status: 429, body: 'slow down' });
-  });
+  shouldFail = failTimes('/data/info-pages.js', 1);
+  // The page's own clock is held still until the tick has landed. The guard reloads one second after the refusal,
+  // and Playwright needs about 0.9 s to settle on the animated checkbox, so on a real clock a busy machine lost
+  // that race (two loads). The refusal still happens at page open, as on a real first visit.
+  await page.clock.install({ time: 0 });
+  await page.clock.pauseAt(1000);
   await page.goto(base + LINK);
-  await page.locator('.legal-checkbox-item').first().click();
-  release();
-  await page.waitForTimeout(3500);
+  // A stopped clock also stops requestAnimationFrame, which Playwright's "has it stopped moving" wait relies on, so
+  // wait for the box to be on screen and press it directly.
+  const box = page.locator('.legal-checkbox-item').first();
+  await box.waitFor({ state: 'visible' });
+  await box.click({ force: true });
+  assert.equal(await page.locator('.legal-splash-hidden').count(), 0, 'the legal screen is showing');
+  assert.equal(await page.locator('.boot-failed').count(), 0, 'not the "did not finish loading" screen');
+  assert.ok(!(await page.locator('#main-content').innerText()).includes('Still loading'), 'not the 20 s slow screen');
+  await page.clock.runFor(3500); // the guard's 1 s reload and its 500 ms re-checks all come due while the box is ticked
+  await page.waitForTimeout(500); // a reload that was started by those timers has time to show as a second load
   assert.equal(failed, 1); assert.equal(loads, 1, 'held');
   await page.locator('#splash-check-all').click();
   await page.locator('#splash-acknowledge').click();
+  await page.clock.runFor(1000); // the guard's next 500 ms re-check: it reloads now
+  await page.waitForLoadState('load');
+  await page.clock.resume(); // the reloaded page needs a running clock to draw
   await page.waitForSelector(CARD, { timeout: 15000 });
   assert.equal(loads, 2);
   await ctx.close();
