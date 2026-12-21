@@ -146,6 +146,7 @@ test('Close this consult with numbers: the question spans, Yes close it clears t
   await page.evaluate(() => document.getElementById('main-content')?.scrollTo(0, 0));
   const [t, a, s] = await page.evaluate((sels) => sels.map((q) => { const r = document.querySelector(q).getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height }; }),
     ['.open-consult-bar__text', '.open-consult-bar__actions', '.patient-strip']);
+  assert.ok(t.height > 0 && a.height > 0 && s.height > 0, 'the sentence, its buttons and the keys are all on screen');
   assert.ok(t.y < a.y && a.y + a.height <= s.y + 1, 'sentence, then its buttons, then the keys');
   await page.locator('.open-consult-btn--confirm').tap();
   await page.waitForTimeout(500);

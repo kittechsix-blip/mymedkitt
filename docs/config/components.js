@@ -256,7 +256,7 @@
         
         const badges = CONFIG?.trustBadges || [
             { icon: '✓', title: 'Clinical Decision Support', description: 'Evidence-based algorithms' },
-            { icon: '🔒', title: 'Privacy-First', description: 'No patient data stored' },
+            { icon: '🔒', title: 'Privacy-First', description: 'No patient data collected' },
             { icon: '⚕', title: 'Built by Physicians', description: 'Designed by clinicians' }
         ];
 
