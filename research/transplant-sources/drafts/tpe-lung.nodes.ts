@@ -19,7 +19,7 @@ import type { Citation } from './neurosyphilis.js';
 export const CRITICAL_ACTIONS: CriticalAction[] = [
   { text: 'Editor note: call the transplant team before changing, holding or stopping any immunosuppressant.', nodeId: 'tpe-lung' },
   { text: 'ALAD: empiric treatment may be started before testing (reached consensus).', nodeId: 'tpe-lung-unstable' },
-  { text: 'Rapidly progressive ALAD: augmenting immunosuppression to treat rejection should be initiated without delay for testing (reached consensus) (call the transplant team first).', nodeId: 'tpe-lung-unstable' },
+  { text: 'Rapidly progressive ALAD: augmenting immunosuppression to treat rejection should be initiated without delay for testing (barely reached consensus) (call the transplant team first).', nodeId: 'tpe-lung-unstable' },
   { text: 'Severe ALAD: empiric broad-spectrum antibiotics should be initiated (reached consensus).', nodeId: 'tpe-lung-severe' },
   { text: 'Severe ALAD: early, aggressive respiratory support should be considered, including ECMO (reached consensus).', nodeId: 'tpe-lung-severe' },
   { text: 'New or increased oxygen need, or respiratory admission, is severe ALAD whatever the spirometry (reached consensus).', nodeId: 'tpe-lung' },

@@ -6,7 +6,7 @@ summary tpe-bk: For sustained DNAemia or biopsy-proven nephropathy without high 
 summary tpe-bk-team: BK consensus 2024: for sustained DNAemia or biopsy-proven nephropathy without high immunologic risk or concurrent acute rejection, reducing immunosuppression is the primary treatment (strong, B) (call the transplant team
 summary tpe-cytopenia-differ: Labels advise against valganciclovir or ganciclovir below ANC 500/µL; CMV consensus 2025 treatment: attempt to continue (ungraded), no dose reduction for leukopenia alone (strong, moderate) (call the transplant team firs
 critical action tpe-heart-rejection: High-dose IV steroid first-line (call the transplant team first).
-critical action tpe-lung-unstable: Rapidly progressive ALAD: augmenting immunosuppression to treat rejection should be initiated without delay for testing (reached consensus) (call the transplant team first).
+critical action tpe-lung-unstable: Rapidly progressive ALAD: augmenting immunosuppression to treat rejection should be initiated without delay for testing (barely reached consensus) (call the transplant team first).
 critical action tpe-lung-team: For possible alloimmune ALAD, pulse steroids, IVIg, lymphocyte-depleting agents or plasma exchange may be considered (reached consensus), no doses (call the transplant team first).
 critical action tpe-cmv-safety: During CMV treatment, leukopenia alone: antiviral dose reduction is not recommended (strong, moderate); options: G-CSF, adjusting other myelosuppressive drugs (call the transplant team first).
 critical action tpe-cytopenia-differ: CMV consensus 2025 treatment: attempt to continue valganciclovir or ganciclovir (ungraded); dose reduction for leukopenia alone not recommended (strong, moderate) (call the transplant team first).
