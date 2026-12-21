@@ -549,6 +549,6 @@ export const PE_TREATMENT_CITATIONS = [
     { num: 8, text: 'Jaber WA, Gonsalves CF, Stortecky S, et al. PEERLESS Trial: Large-Bore Mechanical Thrombectomy vs Catheter-Directed Thrombolysis for Intermediate-Risk PE. Circulation. 2025 Feb;151(4):260-273. doi:10.1161/CIRCULATIONAHA.124.072364. (No mortality or major-bleeding difference.)' },
     { num: 9, text: 'Piazza G, Hohlfelder B, Jaff MR, et al. OPTALYSE PE: Ultrasound-Assisted Catheter-Directed Thrombolysis. JACC Cardiovasc Interv. 2015;8(11):1382-92.' },
     { num: 10, text: 'Corsi F, Lebreton G, Aubert S, et al. ECMO for Massive Pulmonary Embolism. Ann Thorac Surg. 2017;103(1):188-194.' },
-    { num: 11, text: 'HI-PEITHO Investigators. Reduced-Dose Tissue Plasminogen Activator with Ultrasound-Facilitated Catheter-Directed Thrombolysis vs Anticoagulation Alone for Intermediate-High Risk PE. 2026.' },
-    { num: 12, text: 'STRATIFY Investigators. Peripheral Slow-Infusion Alteplase vs Catheter-Directed Thrombolysis for Intermediate-Risk Pulmonary Embolism. 2026.' },
+    { num: 11, text: 'HI-PEITHO Investigators. N Engl J Med. 2026;394(20):1979-1990. doi:10.1056/NEJMoa2516567.' },
+    { num: 12, text: 'STRATIFY Investigators. Cardiovasc Res. 2026;122(4):539-549. doi:10.1093/cvr/cvag038.' },
 ];
