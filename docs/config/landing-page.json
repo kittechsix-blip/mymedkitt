@@ -246,14 +246,9 @@
       "description": "Evidence-based algorithms aligned with current guidelines"
     },
     {
-      "icon": "✎",
-      "title": "Peer-Reviewed Content",
-      "description": "All clinical content reviewed by board-certified physicians"
-    },
-    {
       "icon": "🔒",
-      "title": "HIPAA Compliant",
-      "description": "Enterprise-grade security and privacy protection"
+      "title": "No patient data collected",
+      "description": "Numbers you enter stay in this browser and are never sent to us. No accounts, no patient records."
     },
     {
       "icon": "⚕",
