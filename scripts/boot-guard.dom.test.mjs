@@ -98,9 +98,18 @@ test('a file that never arrives ends on a message, not a loop; Try again works o
 test('first visit: never reloads while the legal boxes are being ticked', async () => {
   const { ctx, page } = await open({ ack: false });
   let loads = 0; page.on('load', () => loads++);
-  shouldFail = failTimes('/data/info-pages.js', 1);
+  // The file is refused only AFTER the first tick lands. The guard's automatic reload comes one second after the
+  // refusal, and Playwright takes about 0.9 s to settle on the animated checkbox, so refusing at page open left
+  // a 0.1 s margin that a busy machine lost (two loads). Refusing after the tick tests the same rule without the race.
+  let release; const ticked = new Promise((r) => { release = r; });
+  let seen = 0;
+  await page.route('**/data/info-pages.js', async (route) => {
+    if (seen++ > 0) return route.continue();
+    await ticked; failed++; await route.fulfill({ status: 429, body: 'slow down' });
+  });
   await page.goto(base + LINK);
   await page.locator('.legal-checkbox-item').first().click();
+  release();
   await page.waitForTimeout(3500);
   assert.equal(failed, 1); assert.equal(loads, 1, 'held');
   await page.locator('#splash-check-all').click();
