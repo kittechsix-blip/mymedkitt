@@ -25,3 +25,14 @@ test('Home retrieves adult IV dosing guidance', async () => {
     assert.equal(index.search(q,5).results[0].doc.id,'phosphorus-disorders/phos-hypo-severe',q);
   }
 });
+
+test('phosphate dosing and refeeding use distinct, unambiguous citations', async () => {
+  const { PHOSPHORUS_DISORDERS_NODES: nodes, PHOSPHORUS_DISORDERS_CITATIONS: refs } =
+    await import('../src/data/trees/phosphorus-disorders.ts');
+  const sources = new Map(refs.map(ref => [ref.num, ref.text]));
+  assert.equal(sources.size, refs.length);
+  for (const id of ['phos-hypo-severe','phos-stop','phos-refeeding']) {
+    const node = nodes.find(n => n.id === id)!;
+    assert.match(node.citation!.map(n => sources.get(n)).join(' '), id === 'phos-refeeding' ? /ASPEN/ : /Vanderbilt/);
+  }
+});

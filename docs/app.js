@@ -1,6 +1,7 @@
 // myMedKitt — App Entry Point
 // Registers service worker, sets up routes, renders views.
 // Pearl white theme — no dark/light toggle needed.
+import { DATA_VERSION } from './services/cache-db.js';
 import { initFactAdoption } from './services/fact-adoption.js';
 import { renderProcedureApp } from './components/procedure-app.js';
 import { router } from './services/router.js';
@@ -384,6 +385,7 @@ function handleNotFound() {
 // Initialize
 // -------------------------------------------------------------------
 async function init() {
+    document.querySelector('.legal-footer p:last-child')?.append(' · Build ' + DATA_VERSION);
     registerServiceWorker();
     initOfflineBadge();
     initOverlayHistory();
