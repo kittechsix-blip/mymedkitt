@@ -6,8 +6,8 @@
 //  - Non-case route (home, lists, hubs...) -> reload now.
 //  - Case route (/tree, /calculator, /info, /reference, open modal) -> show an
 //    "Update ready - Refresh" chip and reload at the next safe moment: the route leaves the
-//    case, or the app comes back after 3+ minutes in the background.
-//  - Fresh launch: a signal within 20 s of page load (or of a resume after 30 s+ hidden), before any touch or key, reloads on any
+//    case. Time in the background never implies the case has ended.
+//  - Fresh launch: a signal within 20 s of page load, before any touch or key, reloads on any
 //    route (an iOS PWA reopens on the last calculator, which would otherwise hold the update forever).
 //  - A suppressed reload always leaves the chip up, so no tab is stranded on old code.
 import { showToast } from '../components/toast.js';
@@ -77,48 +77,39 @@ function ensureChip() {
 function evaluate() {
     if (!updatePending)
         return;
+    if (document.querySelector('#legal-splash:not(.legal-splash-hidden)'))
+        return;
     if (!isCaseContext() && reloadGuarded(false))
         return;
     ensureChip();
-}
-/** How long the app must sit in the background, mid-case, before we reload it on return. A
- *  quick switch to the EHR and back must not wipe a half-filled calculator. */
-const HIDDEN_RELOAD_MS = 3 * 60000;
-let hiddenAt = 0;
-function onVisibility() {
-    if (!updatePending)
-        return;
-    if (document.visibilityState === 'hidden') {
-        hiddenAt = Date.now();
-        if (!isCaseContext())
-            reloadGuarded(false);
-        return;
-    }
-    if (hiddenAt && Date.now() - hiddenAt >= HIDDEN_RELOAD_MS && reloadGuarded(false))
-        return;
-    evaluate();
 }
 /** A page still running old code can fail to lazy-load a new module while the chip is up
  *  (the SW serves new files network-first). Reloading is the fix, and it is what the chip does. */
 const MODULE_LOAD_ERROR = /dynamically imported module|Importing a module script failed|does not provide an export named/i;
 function onRuntimeError(message) {
     if (updatePending && typeof message === 'string' && MODULE_LOAD_ERROR.test(message))
-        reloadGuarded(true);
+        evaluate();
 }
 function onUpdateSignal() {
     if (updatePending)
         return; // dedupe: controllerchange + sw-activated both arrive
     updatePending = true;
-    if (shouldReloadOnSignal({ msSinceFreshStart: performance.now() - freshStart, interacted, caseContext: isCaseContext() }) && reloadGuarded(false))
+    const legal = document.querySelector('#legal-splash:not(.legal-splash-hidden)');
+    if (legal) {
+        const observer = new MutationObserver(() => {
+            if (!legal.classList.contains('legal-splash-hidden'))
+                return;
+            observer.disconnect();
+            evaluate();
+        });
+        observer.observe(legal, { attributes: true, attributeFilter: ['class'] });
+    }
+    if (!legal && (!freshStart || !isCaseContext()) && shouldReloadOnSignal({ msSinceFreshStart: performance.now() - freshStart, interacted, caseContext: isCaseContext() }) && reloadGuarded(false))
         return;
     window.addEventListener('hashchange', evaluate);
-    document.addEventListener('visibilitychange', onVisibility);
+    document.addEventListener('visibilitychange', evaluate);
     window.addEventListener('error', (ev) => onRuntimeError(ev.message));
     window.addEventListener('unhandledrejection', (ev) => onRuntimeError(String((ev.reason && ev.reason.message) || ev.reason)));
-    if (document.visibilityState === 'hidden') {
-        onVisibility();
-        return;
-    }
     evaluate();
 }
 const RESUME_CHECK_MS = 60000;
@@ -138,6 +129,10 @@ export function initAppUpdates() {
         window.addEventListener(ev, markInteracted, { capture: true, passive: true });
     }
     checkForUpdate();
+    window.addEventListener('online', () => {
+        lastUpdateCheck = 0; // A failed offline check must not delay reconnection.
+        checkForUpdate();
+    });
     document.addEventListener('visibilitychange', () => {
         trackResume();
         if (document.visibilityState === 'visible')

@@ -398,8 +398,8 @@ test('(g2) the drug window weight box: per-keystroke never stores; emptied on ch
   await ctx.close();
 });
 
-// The 44 calculators the prototype filled with {age 68 y, weight 80 kg, hr 118, sbp 86, dbp 52, na 138, glucose 400, temp 33 C}.
-const PROTOTYPE_FILLED = ['adrogue-madias', 'aortic-anti-impulse', 'artesunate-dosing', 'aub-treatment', 'bicarb-dose', 'bipap-titration', 'bsa', 'corrected-na', 'crcl-cockcroft-gault', 'dig-fab-dosing', 'dnb-last-lipid', 'dnb-volume-tracker', 'esmolol-calc', 'factor-dosing', 'fnb-last-lipid', 'fnb-volume-tracker', 'frostbite-iloprost-rate', 'fwd', 'half-dose-alteplase', 'hg-basal-start', 'hg-plan-builder', 'hop-hypoxic-intubation', 'hop-metabolic-intubation', 'hypo-key-temps', 'hypo-treatment', 'kawasaki-doses', 'lmwh-dosing', 'map-calculator', 'mening-abx', 'methb-blue-dosing', 'nac-dosing', 'pcc-dosing', 'peds-blood-volume', 'peds-dka-fluid-calc', 'pen-la-max', 'pesi', 'primaquine-safety', 'ps-fluids', 'shock-index', 'tdd-estimator', 'uti-crcl', 'vkdb-doses', 'vpa-l-carnitine', 'weight-dose'];
+// The 44 prototype calculators plus IV potassium phosphate, filled with {age 68 y, weight 80 kg, hr 118, sbp 86, dbp 52, na 138, glucose 400, temp 33 C}.
+const PROTOTYPE_FILLED = ['adrogue-madias', 'aortic-anti-impulse', 'artesunate-dosing', 'aub-treatment', 'bicarb-dose', 'bipap-titration', 'bsa', 'corrected-na', 'crcl-cockcroft-gault', 'dig-fab-dosing', 'dnb-last-lipid', 'dnb-volume-tracker', 'esmolol-calc', 'factor-dosing', 'fnb-last-lipid', 'fnb-volume-tracker', 'frostbite-iloprost-rate', 'fwd', 'half-dose-alteplase', 'hg-basal-start', 'hg-plan-builder', 'hop-hypoxic-intubation', 'hop-metabolic-intubation', 'hypo-key-temps', 'hypo-treatment', 'iv-potassium-phosphate', 'kawasaki-doses', 'lmwh-dosing', 'map-calculator', 'mening-abx', 'methb-blue-dosing', 'nac-dosing', 'pcc-dosing', 'peds-blood-volume', 'peds-dka-fluid-calc', 'pen-la-max', 'pesi', 'primaquine-safety', 'ps-fluids', 'shock-index', 'tdd-estimator', 'uti-crcl', 'vkdb-doses', 'vpa-l-carnitine', 'weight-dose'];
 const NEVER_FILLED = ['hop-acidotic-intubation', 'dobutamine-calc', 'norepi-calc', 'dnb-la-max-dose', 'fnb-la-max-dose', 'la-combo-max', 'peds-dose'];
 
 test('(f) every registered calculator opened from a consult: never "From earlier entry", no page errors, the filled set is the prototype\'s', async () => {
@@ -419,6 +419,11 @@ test('(f) every registered calculator opened from a consult: never "From earlier
       plate: document.querySelectorAll('.calc-carry-plate').length,
       untouched: document.getElementById('calc-score-display')?.dataset.touched === undefined,
     }));
+    if (id === 'iv-potassium-phosphate') {
+      assert.equal(r.consult, 1, 'only consult weight carries into phosphate');
+      assert.deepEqual(await page.locator('.calculator-number-input').evaluateAll(inputs => inputs.map(input => input.value)), ['80', '', '']);
+      assert.match(await page.locator('#calc-score-display').innerText(), /Hold/i);
+    }
     if (r.consult) filled.push(id);
     if (r.earlier) earlier.push(id);
     assert.ok(r.untouched, id + ' arrives untouched');

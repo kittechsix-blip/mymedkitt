@@ -69,7 +69,8 @@ test('legal footer: compact on Home, above the rail on a consult, rail height pu
     };
   });
   console.log('home footer height', home.h, 'link heights', home.links);
-  assert.equal(home.text, expectedText, 'every word kept');
+  const { dataVersion } = JSON.parse(/__MK_RELEASE = (\{.*\});/.exec(await readFile(join(DOCS, 'bundle/start.js'), 'utf8'))[1]);
+  assert.equal(home.text, expectedText.replace('Terms of Service', 'Terms of Service · Build ' + dataVersion), 'every word kept and active build shown');
   assert.ok(home.h <= 60, `footer height ${home.h} <= 60`);
   assert.equal(home.links.length, 2);
   for (const h of home.links) assert.ok(h >= 44, `link hit box ${h} >= 44`);
