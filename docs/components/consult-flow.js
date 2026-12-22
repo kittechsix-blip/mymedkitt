@@ -1,3 +1,4 @@
+import { mountPegTool, resetPegTool } from './peg-tube.js';
 import { obPanel } from './ob-patient.js';
 // myMedKitt — Consult Flow (replaces tree-wizard.ts)
 // Renders stacked decision cards on pearl white background.
@@ -831,6 +832,7 @@ function renderFlow(container) {
             onStartOver: () => {
                 if (!controller || !currentEntryNodeId)
                     return;
+                resetPegTool(controller);
                 controller.reset(currentEntryNodeId);
                 renderFlow(container);
             },
@@ -839,6 +841,17 @@ function renderFlow(container) {
                 router.navigate('/');
             },
         });
+        if (currentTreeId === 'peg-g-tube') {
+            mountPegTool(activeCard, currentNode.id, controller, target => {
+                trackedJump(target);
+                renderFlow(container);
+                requestAnimationFrame(() => {
+                    const card = container.querySelector('.decision-card--active');
+                    if (card)
+                        scrollCardBelowHeader(card);
+                });
+            });
+        }
         // "You asked" strip: only above the card Home search landed on; any other card drops it
         if (landing && landing.nodeId === currentNode.id)
             stackContainer.appendChild(buildAskedStrip(landing.asked));
@@ -1461,6 +1474,7 @@ function renderFlowHeader(container, categoryId) {
         const hadProgress = controller.getCardStack().length > 0;
         const snapshot = hadProgress ? controller.snapshotSession() : null;
         forgetOutline();
+        resetPegTool(controller);
         controller.reset(currentEntryNodeId);
         renderFlow(container);
         if (snapshot && currentTreeId)

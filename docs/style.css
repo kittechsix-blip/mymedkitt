@@ -13038,3 +13038,11 @@ body:has(> .contextual-toolbar) footer.legal-footer {
 
 /* End-Tidal CO2 atlas: long reference links wrap inside a phone screen. */
 [data-info-page-id="etco2-atlas"] .reference-citation-text { min-width: 0; overflow-wrap: anywhere; }
+
+.peg-tool { min-width:0; font: 16px/1.5 var(--font-sans); color:#2d1b15; }
+.peg-tool :is(select,button) { display:block; width:100%; min-width:0; max-width:100%; box-sizing:border-box; font:inherit; padding:10px 6px; margin:6px 0 14px; border:1px solid #b69880; border-radius:8px; background:white; color:#602415; }
+.peg-tool :is(label,summary,h3,button) { font-weight:650; }
+.peg-tool aside { padding:12px; margin:12px 0; background:#ffefe0; border-left:4px solid #91351b; }
+.peg-tool .peg-ready { background:#ebf6ed; border-color:#246646; }
+.peg-tool :is(h3,p,li,details) { margin:10px 0; }
+.peg-tool ol { padding-left:22px; }
