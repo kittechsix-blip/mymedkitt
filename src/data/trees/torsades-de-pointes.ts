@@ -376,7 +376,7 @@ export const TORSADES_DE_POINTES_CITATIONS: Citation[] = [
   { num: 1, text: 'Farkas J. Torsades de Pointes (TdP). EMCrit Internet Book of Critical Care. https://emcrit.org/ibcc/torsades/' },
   { num: 2, text: 'Nickson C. Torsades de Pointes — An Evidence-Based Approach. First10EM. https://first10em.com/torsades/' },
   { num: 3, text: 'Kalus JS. Torsades de Pointes. StatPearls [Internet]. Updated 2024. https://www.ncbi.nlm.nih.gov/books/NBK459388/' },
-  { num: 4, text: 'Link MS, et al. 2015 AHA/ACC/HRS Guideline for Management of Adult Patients With Supraventricular Tachycardia. Circulation. 2016;133(14):e506-e574.' },
+  { num: 4, text: 'Wigginton JG, et al. Part 9: Adult Advanced Life Support: 2025 American Heart Association Guidelines for CPR and ECC. Circulation. 2025;152(suppl 2):S538-S577. doi: 10.1161/CIR.0000000000001376' },
   { num: 5, text: 'Drew BJ, et al. Prevention of Torsade de Pointes in Hospital Settings: AHA/ACCF Scientific Statement. Circulation. 2010;121(8):1047-1060.' },
   { num: 6, text: 'Woosley RL, Heise CW, Romero KA. www.CredibleMeds.org, QTdrugs List. AZCERT, Inc. Oro Valley, AZ.' },
   { num: 7, text: 'Priori SG, et al. 2015 ESC Guidelines for the Management of Patients with Ventricular Arrhythmias and the Prevention of Sudden Cardiac Death. Eur Heart J. 2015;36(41):2793-2867.' },
