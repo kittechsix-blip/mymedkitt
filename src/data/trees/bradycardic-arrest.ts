@@ -199,7 +199,7 @@ export const BRADYCARDIC_ARREST_NODES: DecisionNode[] = [
     type: 'info',
     module: 4,
     title: 'Treating Reversible Cause',
-    body: 'Continue treating identified cause while maintaining pacing/medications.\n\n• Reassess rhythm and hemodynamics after each intervention\n• If **hyperkalemia** suspected, treat empirically even before labs return — calcium gluconate has minimal downside\n• Monitor for response: narrowing QRS, improving rate, return of pulse\n• May need to treat multiple causes simultaneously',
+    body: 'Continue treating identified cause while maintaining pacing/medications.\n\n• Reassess rhythm and hemodynamics after each intervention\n• If **hyperkalemia** suspected, treat empirically even before labs return — calcium chloride 1 g IV or calcium gluconate 3 g IV (same doses as Reversible Causes); minimal downside\n• Monitor for response: narrowing QRS, improving rate, return of pulse\n• May need to treat multiple causes simultaneously',
     citation: [2, 5],
     next: 'brady-tvp',
     summary: 'Treat empirically — calcium gluconate minimal downside even if hyperK unconfirmed',
