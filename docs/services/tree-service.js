@@ -20,6 +20,15 @@ const LOCAL_TREE_OVERRIDES = new Set([
     'psychiatry-assessment',
     'abdominal-pain-hub',
     'altered-mental-status-hub',
+    'opioid-toxicity',
+    'sedative-hypnotic-toxicity',
+    'anticholinergic-toxicity',
+    'hepatic-encephalopathy',
+    'wernicke-encephalopathy',
+    'hypercapnic-respiratory-failure',
+    'brain-abscess',
+    'autoimmune-encephalitis',
+    'alcohol-intoxication',
 ]);
 // Re-attach summaryHook flags that aren't stored in Supabase. Keyed by node ID
 // so it survives DB round-trips. Add new entries here when a node needs to
@@ -1864,6 +1873,42 @@ async function loadHardcodedFallback(treeId) {
         'penile-zipper-release': async () => {
             const m = await import('../data/trees/penile-zipper-release.js');
             return { nodes: m.PENILE_ZIPPER_RELEASE_NODES, entryNodeId: 'pzr-start', categoryId: 'procedures', moduleLabels: m.PENILE_ZIPPER_RELEASE_MODULE_LABELS, citations: m.PENILE_ZIPPER_RELEASE_CITATIONS, criticalActions: m.PENILE_ZIPPER_RELEASE_CRITICAL_ACTIONS };
+        },
+        'opioid-toxicity': async () => {
+            const m = await import('../data/trees/opioid-toxicity.js');
+            return { nodes: m.OPIOID_TOXICITY_NODES, entryNodeId: 'opioid-toxicity-start', categoryId: 'toxicology', moduleLabels: m.OPIOID_TOXICITY_MODULE_LABELS, citations: m.OPIOID_TOXICITY_CITATIONS, criticalActions: m.OPIOID_TOXICITY_CRITICAL_ACTIONS };
+        },
+        'sedative-hypnotic-toxicity': async () => {
+            const m = await import('../data/trees/sedative-hypnotic-toxicity.js');
+            return { nodes: m.SEDATIVE_HYPNOTIC_TOXICITY_NODES, entryNodeId: 'sedative-hypnotic-toxicity-start', categoryId: 'toxicology', moduleLabels: m.SEDATIVE_HYPNOTIC_TOXICITY_MODULE_LABELS, citations: m.SEDATIVE_HYPNOTIC_TOXICITY_CITATIONS, criticalActions: m.SEDATIVE_HYPNOTIC_TOXICITY_CRITICAL_ACTIONS };
+        },
+        'anticholinergic-toxicity': async () => {
+            const m = await import('../data/trees/anticholinergic-toxicity.js');
+            return { nodes: m.ANTICHOLINERGIC_TOXICITY_NODES, entryNodeId: 'anticholinergic-toxicity-start', categoryId: 'toxicology', moduleLabels: m.ANTICHOLINERGIC_TOXICITY_MODULE_LABELS, citations: m.ANTICHOLINERGIC_TOXICITY_CITATIONS, criticalActions: m.ANTICHOLINERGIC_TOXICITY_CRITICAL_ACTIONS };
+        },
+        'hepatic-encephalopathy': async () => {
+            const m = await import('../data/trees/hepatic-encephalopathy.js');
+            return { nodes: m.HEPATIC_ENCEPHALOPATHY_NODES, entryNodeId: 'hepatic-encephalopathy-start', categoryId: 'gastroenterology', moduleLabels: m.HEPATIC_ENCEPHALOPATHY_MODULE_LABELS, citations: m.HEPATIC_ENCEPHALOPATHY_CITATIONS, criticalActions: m.HEPATIC_ENCEPHALOPATHY_CRITICAL_ACTIONS };
+        },
+        'wernicke-encephalopathy': async () => {
+            const m = await import('../data/trees/wernicke-encephalopathy.js');
+            return { nodes: m.WERNICKE_ENCEPHALOPATHY_NODES, entryNodeId: 'wernicke-encephalopathy-start', categoryId: 'neurology', moduleLabels: m.WERNICKE_ENCEPHALOPATHY_MODULE_LABELS, citations: m.WERNICKE_ENCEPHALOPATHY_CITATIONS, criticalActions: m.WERNICKE_ENCEPHALOPATHY_CRITICAL_ACTIONS };
+        },
+        'hypercapnic-respiratory-failure': async () => {
+            const m = await import('../data/trees/hypercapnic-respiratory-failure.js');
+            return { nodes: m.HYPERCAPNIC_RESPIRATORY_FAILURE_NODES, entryNodeId: 'hypercapnic-respiratory-failure-start', categoryId: 'critical-care', moduleLabels: m.HYPERCAPNIC_RESPIRATORY_FAILURE_MODULE_LABELS, citations: m.HYPERCAPNIC_RESPIRATORY_FAILURE_CITATIONS, criticalActions: m.HYPERCAPNIC_RESPIRATORY_FAILURE_CRITICAL_ACTIONS };
+        },
+        'brain-abscess': async () => {
+            const m = await import('../data/trees/brain-abscess.js');
+            return { nodes: m.BRAIN_ABSCESS_NODES, entryNodeId: 'brain-abscess-start', categoryId: 'infectious-disease', moduleLabels: m.BRAIN_ABSCESS_MODULE_LABELS, citations: m.BRAIN_ABSCESS_CITATIONS, criticalActions: m.BRAIN_ABSCESS_CRITICAL_ACTIONS };
+        },
+        'autoimmune-encephalitis': async () => {
+            const m = await import('../data/trees/autoimmune-encephalitis.js');
+            return { nodes: m.AUTOIMMUNE_ENCEPHALITIS_NODES, entryNodeId: 'autoimmune-encephalitis-start', categoryId: 'neurology', moduleLabels: m.AUTOIMMUNE_ENCEPHALITIS_MODULE_LABELS, citations: m.AUTOIMMUNE_ENCEPHALITIS_CITATIONS, criticalActions: m.AUTOIMMUNE_ENCEPHALITIS_CRITICAL_ACTIONS };
+        },
+        'alcohol-intoxication': async () => {
+            const m = await import('../data/trees/alcohol-intoxication.js');
+            return { nodes: m.ALCOHOL_INTOXICATION_NODES, entryNodeId: 'alcohol-intoxication-start', categoryId: 'toxicology', moduleLabels: m.ALCOHOL_INTOXICATION_MODULE_LABELS, citations: m.ALCOHOL_INTOXICATION_CITATIONS, criticalActions: m.ALCOHOL_INTOXICATION_CRITICAL_ACTIONS };
         },
     };
     const loader = TREE_IMPORTS[treeId];

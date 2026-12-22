@@ -429,4 +429,13 @@ export const TREE_REGISTRY = {
   'bowel-obstruction-volvulus': { prefix: 'SBOV', entryNodeId: 'bowel-obstruction-volvulus-start', categoryId: 'gastroenterology' },
   'scad-vasospasm': { prefix: 'SCADV', entryNodeId: 'scad-vasospasm-start', categoryId: 'cardiology' },  'dexmedetomidine': { prefix: 'DEXMEDETOMIDINE', entryNodeId: 'dex-start', categoryId: 'pharmacist' },
   'parkinson-ed': { prefix: 'PARKINSON_ED', entryNodeId: 'pd-start', categoryId: 'neurology' },
+  'opioid-toxicity': { prefix: 'OPIOID_TOXICITY', entryNodeId: 'opioid-toxicity-start', categoryId: 'toxicology' },
+  'sedative-hypnotic-toxicity': { prefix: 'SEDATIVE_HYPNOTIC_TOXICITY', entryNodeId: 'sedative-hypnotic-toxicity-start', categoryId: 'toxicology' },
+  'anticholinergic-toxicity': { prefix: 'ANTICHOLINERGIC_TOXICITY', entryNodeId: 'anticholinergic-toxicity-start', categoryId: 'toxicology' },
+  'hepatic-encephalopathy': { prefix: 'HEPATIC_ENCEPHALOPATHY', entryNodeId: 'hepatic-encephalopathy-start', categoryId: 'gastroenterology' },
+  'wernicke-encephalopathy': { prefix: 'WERNICKE_ENCEPHALOPATHY', entryNodeId: 'wernicke-encephalopathy-start', categoryId: 'neurology' },
+  'hypercapnic-respiratory-failure': { prefix: 'HYPERCAPNIC_RESPIRATORY_FAILURE', entryNodeId: 'hypercapnic-respiratory-failure-start', categoryId: 'critical-care' },
+  'brain-abscess': { prefix: 'BRAIN_ABSCESS', entryNodeId: 'brain-abscess-start', categoryId: 'infectious-disease' },
+  'autoimmune-encephalitis': { prefix: 'AUTOIMMUNE_ENCEPHALITIS', entryNodeId: 'autoimmune-encephalitis-start', categoryId: 'neurology' },
+  'alcohol-intoxication': { prefix: 'ALCOHOL_INTOXICATION', entryNodeId: 'alcohol-intoxication-start', categoryId: 'toxicology' },
 };
