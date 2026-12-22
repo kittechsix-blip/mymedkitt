@@ -234,7 +234,7 @@ No flat plateau. The upstroke is rounded, the plateau slants steadily upward, th
 | Kodali 2014 | Alpha angle 108 degrees normal and 140 degrees in bronchospasm [6] |
 | Howe 2011 (30 ED asthma patients) | Alpha angle and phase III slope improved with treatment (p < 0.001 each). Peak flow agreed poorly with every capnogram measure [41] |
 
-The drawing below sets the two alpha angles side by side.`,
+The drawing below sets a normal trace beside a shark fin.`,
     recommendation: 'A sloping plateau means obstructed or uneven airflow out of the lungs. Look for bronchospasm, treat what you find, and watch whether the plateau flattens.',
     confidence: 'recommended',
     citation: [6, 40, 41, 43],
@@ -248,8 +248,8 @@ The drawing below sets the two alpha angles side by side.`,
       },
       {
         src: 'images/etco2/etco2-schem-alpha.svg',
-        alt: 'Two schematic capnograph screens drawn at equal scale on both axes. In the first the plateau rises gently and the alpha angle is marked 108 degrees. In the second the plateau rises steeply and the alpha angle is marked 140 degrees.',
-        caption: 'Image: schematic trace drawn for myMedKitt from the alpha angles in Kodali 2014 (108 degrees normal, 140 degrees in bronchospasm). Not a patient recording. Angles depend on the monitor\'s sweep speed and scale; compare the shapes, not the degrees.',
+        alt: 'Two schematic capnograph screens, three breaths each. Top, normal: a near-vertical upstroke, an almost flat plateau, a sharp fall to zero, and an arc marking the alpha angle. Bottom, bronchospasm: a slurred upstroke that climbs with no plateau to a peak at the end of the breath, the shark fin.',
+        caption: 'Top: normal. Bottom: bronchospasm (shark fin). The arc shows where the alpha angle is measured. Image: schematic trace drawn for myMedKitt from Williams 2024 and Hisamuddin 2009. Not a patient recording, and not drawn to measure angles.',
       },
     ],
   },

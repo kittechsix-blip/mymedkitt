@@ -12,7 +12,7 @@ const usedCitations = (page) => {
 const CREDIT_PLOS1 = 'Normal capnogram (Fig 1) and compression waves (Fig 2A, cropped to the capnogram row): Gutierrez JJ, Leturiondo M, Ruiz de Gauna S et al., "Enhancing ventilation detection during cardiopulmonary resuscitation by filtering chest compression artifact from the capnography waveform", PLoS One 2018;13(8):e0201565, https://doi.org/10.1371/journal.pone.0201565, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: resized; Fig 2 cropped.';
 const CREDIT_WILLIAMS = 'Neonatal pattern schematics (Figs 1 and 2): Williams EE, Dassios T, Harris C, Greenough A, "Capnography waveforms: basic interpretation in neonatal intensive care", Front Pediatr 2024;12:1396846, https://doi.org/10.3389/fped.2024.1396846, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: none.';
 const CREDIT_CHAU = 'Nasogastric tube capnograms (Fig 4): Chau JPC, Thompson DR, Fernandez R et al., Crit Care 2026, https://doi.org/10.1186/s13054-026-06246-9, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: resized. These are nasogastric tubes, not endotracheal tubes.';
-const CREDIT_SCHEM = 'Schematic traces: drawn for myMedKitt by scripts/etco2-traces.mjs from the sourced shape descriptions (Williams 2024; Singh 2023; Kodali 2014; Roh 2024; PUMA 2022; AAGBI 2021). Not patient recordings. Heights and times are illustrative. Original work, Kittech Six.';
+const CREDIT_SCHEM = 'Schematic traces: drawn for myMedKitt by scripts/etco2-traces.mjs from the sourced shape descriptions (Williams 2024; Hisamuddin 2009; Singh 2023; Kodali 2014; Roh 2024; PUMA 2022; AAGBI 2021). Not patient recordings. Heights and times are illustrative. Original work, Kittech Six.';
 const RAW_PAGES = {
     'etco2-steps': {
         id: 'etco2-steps',
@@ -84,13 +84,13 @@ const RAW_PAGES = {
                 body: '**Fits:** uneven emptying of the lungs and increased expiratory resistance, including bronchospasm. [40][43] **Do:** treat the airway obstruction and watch whether the slope flattens. [Shark fin](#/node/etco2-p-shark).',
             },
             {
-                heading: 'Alpha angle: 108 degrees against 140 degrees',
+                heading: 'Normal against bronchospasm: the alpha angle',
                 image: {
                     src: 'images/etco2/etco2-schem-alpha.svg',
-                    alt: 'Two schematic screens drawn at equal scale. Alpha angle 108 degrees with a gently rising plateau, and 140 degrees with a steeply rising plateau.',
-                    caption: 'Image: schematic trace drawn for myMedKitt from Kodali 2014 (108 normal, 140 in bronchospasm). Not a patient recording. Angles depend on the monitor\'s sweep speed and scale; compare the shapes, not the degrees.',
+                    alt: 'Two schematic screens. Top, normal: a near-vertical upstroke and an almost flat plateau, with an arc marking the alpha angle. Bottom, bronchospasm: a slurred upstroke climbing with no plateau, the shark fin.',
+                    caption: 'Top: normal. Bottom: bronchospasm (shark fin). Image: schematic trace drawn for myMedKitt from Williams 2024 and Hisamuddin 2009. Not a patient recording, and not drawn to measure angles.',
                 },
-                body: 'The sources use different cut-offs, so do not use one angle as a rule. [6] In an ED asthma study the alpha angle improved with treatment. [41]',
+                body: 'Kodali 2014 gives an alpha angle of 108 degrees normal and 140 degrees in bronchospasm. The sources use different cut-offs, so do not use one angle as a rule. [6] In an ED asthma study the alpha angle improved with treatment. [41]',
             },
             {
                 heading: 'Rising baseline: rebreathing',

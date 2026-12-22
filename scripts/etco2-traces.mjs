@@ -6,7 +6,7 @@
 //   oscillations: Singh 2023 case letter (cyclic notches at the heart rate, gone with PEEP 4 cmH2O)
 //   rosc:         Kodali 2014 (abrupt and sustained rise in height); bicarbonate numbers are Roh 2024 medians (21 to 41 mmHg, lag 17 s, peak 35 s, lasting 420 s)
 //   not-in-trachea: AAGBI 2021 and PUMA 2022 (flat; not sustained over 7 breaths; peak under 7.5 mmHg above baseline); Chau 2026 and Sum Ping 1991 (decaying gastric CO2)
-//   alpha:        Kodali 2014 Fig 4 caption (alpha 108 degrees normal, 140 degrees in bronchospasm)
+//   alpha:        shapes only, not drawn to measure angles. Normal against the shark fin of Williams 2024 and Hisamuddin 2009 (upstroke loses its steepness, phase III steepens)
 //   fall:         Kodali 2014 (falling cardiac output lowers ETCO2); direction only
 // Usage: node scripts/etco2-traces.mjs   (writes the SVG files; prints their names)
 import { writeFileSync, mkdirSync } from 'node:fs';
@@ -60,18 +60,20 @@ const notch_depth = () => 0.45;
 const join = (...parts) => parts.flat();
 
 // ---- drawing
-function screen({ title, h = 200, path, yMax = YMAX, xEnd, ticks = [0, 20, 40], extra = '', xLabel = 'time', guides = [], paths = null }) {
-  const pb = h - 38;
+// `large` sets bigger lettering for a figure that has to be read on a phone.
+function screen({ title, h = 200, path, yMax = YMAX, xEnd, ticks = [0, 20, 40], extra = '', xLabel = 'time', guides = [], paths = null, large = false }) {
+  const pb = h - (large ? 46 : 38);
+  const titleSize = large ? 27 : 19, axisSize = large ? 22 : 16;
   const sx = (t) => PL + (t / xEnd) * (PR - PL);
   const sy = (y) => pb - (y / yMax) * (pb - PT);
   let s = `<rect x="0" y="0" width="${W}" height="${h}" rx="10" fill="${COLORS.bg}"/>`;
-  s += `<text x="16" y="28" font-size="19" font-weight="700" fill="${COLORS.text}">${esc(title)}</text>`;
-  s += pill(h);
+  s += `<text x="16" y="${large ? 34 : 28}" font-size="${titleSize}" font-weight="700" fill="${COLORS.text}">${esc(title)}</text>`;
+  s += pill(h, large);
   for (let v = 0; v <= yMax; v += 10) s += `<line x1="${PL}" x2="${PR}" y1="${f(sy(v))}" y2="${f(sy(v))}" stroke="${COLORS.grid}" stroke-width="1"/>`;
-  for (const v of ticks) s += `<text x="${PL - 8}" y="${f(sy(v) + 6)}" font-size="16" text-anchor="end" fill="${COLORS.axis}">${v}</text>`;
-  s += `<text x="16" y="${f((PT + pb) / 2 + 24)}" font-size="16" fill="${COLORS.axis}" transform="rotate(-90 16 ${f((PT + pb) / 2 + 24)})" text-anchor="middle">mmHg</text>`;
+  for (const v of ticks) s += `<text x="${PL - 8}" y="${f(sy(v) + 6)}" font-size="${axisSize}" text-anchor="end" fill="${COLORS.axis}">${v}</text>`;
+  s += `<text x="${large ? 22 : 16}" y="${f((PT + pb) / 2 + 24)}" font-size="${axisSize}" fill="${COLORS.axis}" transform="rotate(-90 ${large ? 22 : 16} ${f((PT + pb) / 2 + 24)})" text-anchor="middle">mmHg</text>`;
   s += `<line x1="${PL}" x2="${PR}" y1="${pb}" y2="${pb}" stroke="${COLORS.axis}" stroke-width="1.5"/><line x1="${PL}" x2="${PL}" y1="${PT - 6}" y2="${pb}" stroke="${COLORS.axis}" stroke-width="1.5"/>`;
-  s += `<text x="${PR}" y="${h - 10}" font-size="16" text-anchor="end" fill="${COLORS.axis}">${esc(xLabel)} →</text>`;
+  s += `<text x="${PR}" y="${h - 10}" font-size="${axisSize}" text-anchor="end" fill="${COLORS.axis}">${esc(xLabel)} →</text>`;
   for (const g of guides) {
     s += `<line x1="${PL}" x2="${PR}" y1="${f(sy(g.y))}" y2="${f(sy(g.y))}" stroke="${COLORS.guide}" stroke-width="1.5" stroke-dasharray="6 5"/>`;
     s += `<text x="${PR - 4}" y="${f(sy(g.y) - 6)}" font-size="15" text-anchor="end" fill="${COLORS.guide}">${esc(g.label)}</text>`;
@@ -85,7 +87,7 @@ function screen({ title, h = 200, path, yMax = YMAX, xEnd, ticks = [0, 20, 40], 
   return { h, body: s };
 }
 
-const pill = (h) => `<rect x="${PL}" y="${h - 32}" width="170" height="24" rx="12" fill="none" stroke="${COLORS.guide}" stroke-width="1.5"/><text x="${PL + 85}" y="${h - 15}" font-size="15" font-weight="700" text-anchor="middle" fill="${COLORS.guide}">Schematic trace</text>`;
+const pill = (h, large = false) => `<rect x="${PL}" y="${h - (large ? 36 : 32)}" width="${large ? 204 : 170}" height="${large ? 30 : 24}" rx="${large ? 15 : 12}" fill="none" stroke="${COLORS.guide}" stroke-width="1.5"/><text x="${PL + (large ? 102 : 85)}" y="${h - 15}" font-size="${large ? 22 : 15}" font-weight="700" text-anchor="middle" fill="${COLORS.guide}">Schematic trace</text>`;
 const label = (x, y, t, anchor = 'start', color = COLORS.text, size = 16) => `<text x="${f(x)}" y="${f(y)}" font-size="${size}" text-anchor="${anchor}" fill="${color}">${esc(t)}</text>`;
 
 function svg(file, title, desc, screens, gap = 14) {
@@ -163,35 +165,31 @@ svg('etco2-schem-notch.svg', 'Schematic capnogram: dip in the plateau',
     ]);
 }
 
-// 5. Alpha angle, normal versus bronchospasm. Phase II is drawn vertical (Williams: "sharp vertical upstroke"), so alpha = 90 + the plateau's upward angle at equal scale on both axes.
+// 5. Normal against bronchospasm (shark fin). Shapes only: not drawn to scale for angles, so no degrees are printed.
 {
-  const panel = (alphaDeg, title, tag) => {
-    const h = 235, pb = h - 38;
-    const ox = 90, oy = pb - 12; // start of the upstroke
-    const rise = 50, L3 = 110;
-    const th = ((alphaDeg - 90) * Math.PI) / 180;
-    const px = ox + 70, py = oy - rise; // corner between phase II and phase III
-    const ex = px + L3 * Math.cos(th), ey = py - L3 * Math.sin(th);
-    const dx = ex + 50, dy = oy; // fall to baseline
-    const pts = `${PL},${oy} ${ox},${oy} ${px},${oy} ${px},${py} ${f(ex)},${f(ey)} ${f(ex + 10)},${f(ey + 20)} ${f(dx)},${f(dy)} ${PR - 40},${f(dy)}`;
-    const r = 44;
-    const ay0 = py + r; // the arc starts straight below the corner and ends along the plateau
-    const sx1 = px + r * Math.cos(th), sy1 = py - r * Math.sin(th);
-    const large = alphaDeg > 180 ? 1 : 0;
-    let s = `<rect x="0" y="0" width="${W}" height="${h}" rx="10" fill="${COLORS.bg}"/>`;
-    s += `<text x="16" y="28" font-size="19" font-weight="700" fill="${COLORS.text}">${esc(title)}</text>`;
-    s += pill(h);
-    s += `<line x1="${PL}" x2="${PR}" y1="${pb}" y2="${pb}" stroke="${COLORS.axis}" stroke-width="1.5"/><line x1="${PL}" x2="${PL}" y1="${PT - 6}" y2="${pb}" stroke="${COLORS.axis}" stroke-width="1.5"/>`;
-    s += `<text x="16" y="${f((PT + pb) / 2 + 24)}" font-size="16" fill="${COLORS.axis}" transform="rotate(-90 16 ${f((PT + pb) / 2 + 24)})" text-anchor="middle">mmHg</text>`;
-    s += `<text x="${PR}" y="${h - 10}" font-size="16" text-anchor="end" fill="${COLORS.axis}">time →</text>`;
-    s += `<polyline points="${pts}" fill="none" stroke="${COLORS.trace}" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>`;
-    s += `<path d="M ${f(px)} ${f(ay0)} A ${r} ${r} 0 ${large} 0 ${f(sx1)} ${f(sy1)}" fill="none" stroke="${COLORS.guide}" stroke-width="2"/>`;
-    s += label(px + 54, py + 38, `alpha angle ${tag}`, 'start', COLORS.guide, 18);
-    return { h, body: s };
+  const PEAK = 38;
+  // Normal: near-vertical upstroke, plateau rising very slightly to the peak, sharp fall to zero.
+  const normal = (t0) => [[t0, 0], [t0 + 0.1, 0, 'L'], [t0 + 0.122, 32, 'L'], [t0 + 0.135, 34.6, 'L'], [t0 + 0.165, 36, 'L'], [t0 + 0.66, PEAK, 'L'], [t0 + 0.685, 0, 'L'], [t0 + 1, 0, 'L']];
+  // Shark fin: one curve from the slurred upstroke into a continuing upslope; the highest point is the last.
+  const curve = (u) => 0.5 * (1 - Math.exp(-6 * u)) + 0.5 * u;
+  const fin = (t0) => {
+    const pts = [[t0, 0], [t0 + 0.1, 0, 'L']];
+    for (let i = 1; i <= 40; i++) pts.push([t0 + 0.1 + (0.62 * i) / 40, (PEAK * curve(i / 40)) / curve(1), 'L']);
+    pts.push([t0 + 0.75, 0, 'L'], [t0 + 1, 0, 'L']);
+    return pts;
   };
-  svg('etco2-schem-alpha.svg', 'Schematic capnograms: the alpha angle, normal and in bronchospasm',
-    'Two screens drawn at equal scale on both axes. The first has an alpha angle of 108 degrees between the upstroke and a slightly rising plateau. The second has an alpha angle of 140 degrees, with a steeper rising plateau.',
-    [panel(108, 'Normal: alpha angle 108 degrees', '108°'), panel(140, 'Bronchospasm: alpha angle 140 degrees', '140°')]);
+  const three = (shape) => join(shape(0.08), shape(1.08).slice(1), shape(2.08).slice(1));
+  // Arc inside the corner of the first normal breath, between upstroke and plateau.
+  const arc = (sx, sy) => {
+    const cx = sx(0.08 + 0.128), cy = sy(36), r = 32;
+    const at = (deg) => `${f(cx + r * Math.cos((deg * Math.PI) / 180))} ${f(cy + r * Math.sin((deg * Math.PI) / 180))}`;
+    return `<path d="M ${at(80)} A ${r} ${r} 0 0 0 ${at(10)}" fill="none" stroke="${COLORS.guide}" stroke-width="2.5"/>` +
+      label(cx + 14, cy + 58, 'alpha', 'start', COLORS.guide, 22) + label(cx + 14, cy + 82, 'angle', 'start', COLORS.guide, 22);
+  };
+  const panel = (title, shape, extra) => screen({ title, h: 270, yMax: 43, xEnd: 3.16, path: three(shape), extra, large: true });
+  svg('etco2-schem-alpha.svg', 'Schematic capnograms: normal and bronchospasm',
+    'Two capnograph screens, three breaths each. Top, normal: a near-vertical upstroke, an almost flat plateau and a sharp fall to zero, with a small arc marking the alpha angle. Bottom, bronchospasm: a slurred upstroke that keeps climbing with no plateau to its highest point at the end of the breath, then a sharp fall to zero (shark fin).',
+    [panel('Normal: flat plateau', normal, arc), panel('Bronchospasm: shark fin', fin, '')]);
 }
 
 // 6. Gradual fall in height
