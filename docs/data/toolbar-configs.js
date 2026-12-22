@@ -3248,6 +3248,12 @@ export const TOOLBAR_CONFIGS = {
         { id: 'tetanus', label: 'Tetanus', icon: '💉', action: 'calculator', target: 'tet-prophylaxis' },
         { id: 'urology', label: 'Urology', icon: '🏥', action: 'overlay', target: 'pzr-urology-template' },
     ],
+    'abnormal-bleeding-bruising-hub': [
+        { id: 'abb-ask-btn', label: 'Ask', icon: '❓', action: 'jump', target: 'abb-ask' },
+        { id: 'abb-ddx-btn', label: 'Differential', icon: '🔀', action: 'jump', target: 'abb-ddx' },
+        { id: 'abb-workup-btn', label: 'Workup', icon: '🧪', action: 'jump', target: 'abb-workup' },
+        { id: 'abb-triage-btn', label: 'Diagnosis List', icon: '🚩', action: 'jump', target: 'abb-triage' },
+    ],
 };
 // Stop button appended automatically to every consult
 const STOP_ITEM = { id: 'stop', label: 'Stop', icon: '🛑', action: 'overlay', target: '' };

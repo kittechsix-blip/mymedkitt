@@ -29,6 +29,7 @@ const LOCAL_TREE_OVERRIDES = new Set([
     'brain-abscess',
     'autoimmune-encephalitis',
     'alcohol-intoxication',
+    'abnormal-bleeding-bruising-hub',
 ]);
 // Re-attach summaryHook flags that aren't stored in Supabase. Keyed by node ID
 // so it survives DB round-trips. Add new entries here when a node needs to
@@ -1909,6 +1910,10 @@ async function loadHardcodedFallback(treeId) {
         'alcohol-intoxication': async () => {
             const m = await import('../data/trees/alcohol-intoxication.js');
             return { nodes: m.ALCOHOL_INTOXICATION_NODES, entryNodeId: 'alcohol-intoxication-start', categoryId: 'toxicology', moduleLabels: m.ALCOHOL_INTOXICATION_MODULE_LABELS, citations: m.ALCOHOL_INTOXICATION_CITATIONS, criticalActions: m.ALCOHOL_INTOXICATION_CRITICAL_ACTIONS };
+        },
+        'abnormal-bleeding-bruising-hub': async () => {
+            const m = await import('../data/trees/abnormal-bleeding-bruising-hub.js');
+            return { nodes: m.ABNORMAL_BLEEDING_BRUISING_HUB_NODES, entryNodeId: 'abb-start', categoryId: 'emergency-medicine', moduleLabels: m.ABNORMAL_BLEEDING_BRUISING_HUB_MODULE_LABELS, citations: m.ABNORMAL_BLEEDING_BRUISING_HUB_CITATIONS, criticalActions: m.ABNORMAL_BLEEDING_BRUISING_HUB_CRITICAL_ACTIONS, type: 'hub' };
         },
     };
     const loader = TREE_IMPORTS[treeId];
