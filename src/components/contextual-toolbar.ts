@@ -48,6 +48,50 @@ export function removeContextualToolbar(): void {
   closeInfographic();
 }
 
+/** Narrowest a key may be, px. */
+const KEY_MIN = 48;
+/** Widest a key grows when they all fit, px. */
+const KEY_MAX = 78;
+
+/**
+ * Size the keys so none is ever cut off. All fit: share the width. Otherwise a whole number of
+ * equal keys fills the strip, swipes snap key to key, and More stays in the last place.
+ */
+function fitRail(toolbar: HTMLElement, strip: HTMLElement, cue: HTMLElement, more: HTMLElement): void {
+  const keys = [...Array.from(strip.children) as HTMLElement[], more];
+  const style = getComputedStyle(toolbar);
+  const avail = toolbar.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+  const gap = parseFloat(style.columnGap) || 0;
+  if (!(avail > 0)) return;
+  // the narrowest width at which no word of any label is broken
+  for (const k of keys) k.style.width = 'min-content';
+  const need = Math.ceil(Math.max(KEY_MIN, ...keys.map(k => {
+    // ...and no label runs past two lines
+    const label = k.lastElementChild as HTMLElement;
+    const twoLines = 2 * parseFloat(getComputedStyle(label).lineHeight) + 1;
+    let w = Math.ceil(Math.max(KEY_MIN, k.getBoundingClientRect().width));
+    k.style.width = `${w}px`;
+    while (label.getBoundingClientRect().height > twoLines && w < avail / 2) k.style.width = `${w += 4}px`;
+    return w;
+  })));
+  const n = keys.length;
+  const fits = n * need + (n - 1) * gap <= avail;
+  cue.hidden = fits;
+  const CUE = 10;
+  const shown = fits ? n : Math.max(2, Math.floor((avail - CUE - gap) / (need + gap)));
+  const width = fits
+    ? Math.min(Math.max(KEY_MAX, need), (avail - (n - 1) * gap) / n)
+    : (avail - CUE - shown * gap) / shown;
+  for (const k of keys) k.style.width = `${width}px`;
+  strip.style.flex = fits ? '0 0 auto' : `0 0 ${(shown - 1) * width + (shown - 2) * gap}px`;
+  setCue(strip, cue);
+}
+
+/** Point the arrow toward the keys that are still off screen. */
+function setCue(strip: HTMLElement, cue: HTMLElement): void {
+  cue.classList.toggle('contextual-toolbar__cue--back', strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 2);
+}
+
 /** Render the contextual toolbar for a consult */
 export function renderContextualToolbar(
   consultId: string,
@@ -88,10 +132,14 @@ export function renderContextualToolbar(
     drawerItems = [];
   }
 
+  // Keys sit in a strip that swipes; More stays fixed beside it (see fitRail)
+  const strip = document.createElement('div');
+  strip.className = 'contextual-toolbar__strip';
+
   // Inline tool buttons (the one whose jump target is the open card is marked active)
   const openNodeId = controller.getCurrentNode()?.id ?? null;
   for (const item of inlineItems) {
-    toolbar.appendChild(createToolbarButton(item, controller, openNodeId));
+    strip.appendChild(createToolbarButton(item, controller, openNodeId));
   }
   drawerPageKeys = new Set(drawerItems.map(toolPageKey).filter((k): k is string => !!k));
 
@@ -110,7 +158,7 @@ export function renderContextualToolbar(
     toolsBtn.addEventListener('click', () => {
       toggleToolsSheet(consultId, drawerItems, controller);
     });
-    toolbar.appendChild(toolsBtn);
+    strip.appendChild(toolsBtn);
   }
 
   // Overflow (•••) button → opens Decision Map
@@ -128,14 +176,26 @@ export function renderContextualToolbar(
   overflowBtn.addEventListener('click', () => {
     toggleDecisionMap(controller, moduleLabels || []);
   });
-  toolbar.appendChild(overflowBtn);
+  const cue = document.createElement('span');
+  cue.className = 'contextual-toolbar__cue';
+  cue.setAttribute('aria-hidden', 'true');
+  strip.addEventListener('scroll', () => setCue(strip, cue), { passive: true });
+  toolbar.append(strip, cue, overflowBtn);
 
   document.body.appendChild(toolbar);
   toolbarEl = toolbar;
   // publish the rail height so the legal footer can sit fully above it
   const publishRailH = () => document.documentElement.style.setProperty('--rail-h', Math.round(toolbar.getBoundingClientRect().height) + 'px');
-  publishRailH();
-  if (typeof ResizeObserver !== 'undefined') { railObserver = new ResizeObserver(publishRailH); railObserver.observe(toolbar); }
+  let fittedWidth = -1;
+  const refit = (force = false) => {
+    if (toolbarEl !== toolbar || (!force && toolbar.clientWidth === fittedWidth)) return;
+    fittedWidth = toolbar.clientWidth;
+    fitRail(toolbar, strip, cue, overflowBtn);
+    publishRailH();
+  };
+  refit(true);
+  document.fonts?.ready.then(() => refit(true));
+  if (typeof ResizeObserver !== 'undefined') { railObserver = new ResizeObserver(() => { requestAnimationFrame(() => { refit(); publishRailH(); }); }); railObserver.observe(toolbar); }
   syncToolPageKey();
 }
 
@@ -153,7 +213,7 @@ function setKeyActive(btn: HTMLElement, on: boolean): void {
 function syncToolPageKey(): void {
   if (!toolbarEl) return;
   const page = currentToolPage(openInfoId, openInfographicTarget, window.location.hash);
-  const keys = Array.from(toolbarEl.querySelectorAll<HTMLElement>(':scope > button.contextual-toolbar__item'));
+  const keys = Array.from(toolbarEl.querySelectorAll<HTMLElement>('button.contextual-toolbar__item'));
   let lit: HTMLElement | null = null;
   if (page) {
     lit = keys.find(k => k.getAttribute('data-tool-page') === page) ?? null;
@@ -163,11 +223,14 @@ function syncToolPageKey(): void {
     setKeyActive(k, lit ? k === lit : k.getAttribute('data-jump-active') === '1');
   }
   if (lit && page !== lastLitPage) {
-    // bring it into view inside the rail only (never scrolls the page); clear the 32px right-edge fade
-    const box = toolbarEl.getBoundingClientRect();
-    const r = lit.getBoundingClientRect();
-    if (r.left < box.left + 8) toolbarEl.scrollLeft -= box.left + 8 - r.left;
-    else if (r.right > box.right - 40) toolbarEl.scrollLeft += r.right - (box.right - 40);
+    // bring it into view inside the strip only (never scrolls the page); More is always in view
+    const strip = lit.parentElement;
+    if (strip?.classList.contains('contextual-toolbar__strip')) {
+      const box = strip.getBoundingClientRect();
+      const r = lit.getBoundingClientRect();
+      if (r.left < box.left - 1) strip.scrollLeft -= box.left - r.left;
+      else if (r.right > box.right + 1) strip.scrollLeft += r.right - box.right;
+    }
   }
   lastLitPage = lit ? page : null;
 }
@@ -200,7 +263,15 @@ function createToolbarButton(
   const resolved = resolveToolIcon(item);
   icon.appendChild(createIcon(resolved.name, 'tool-icon', resolved.danger));
   const label = document.createElement('span');
-  label.textContent = item.label;
+  // short hyphenated terms (A-E, X-ray) stay on one line
+  for (const part of item.label.split(/(\s+)/)) {
+    if (part.includes('-') && part.length <= 8) {
+      const whole = document.createElement('span');
+      whole.style.whiteSpace = 'nowrap';
+      whole.textContent = part;
+      label.appendChild(whole);
+    } else label.append(part);
+  }
   btn.appendChild(icon);
   btn.appendChild(label);
   btn.addEventListener('click', () => {

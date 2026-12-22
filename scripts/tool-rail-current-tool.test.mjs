@@ -60,8 +60,8 @@ async function open(view, tree) {
 }
 
 /** labels of the lit rail keys */
-const lit = page => page.evaluate(() => Array.from(document.querySelectorAll('.contextual-toolbar > button')).filter(b => b.classList.contains('contextual-toolbar__item--active') || b.getAttribute('aria-current') === 'true').map(b => `${b.textContent.trim()}|${b.classList.contains('contextual-toolbar__item--active')}|${b.getAttribute('aria-current')}`));
-const rail = (page, label) => page.locator('.contextual-toolbar > button', { hasText: label }).first();
+const lit = page => page.evaluate(() => Array.from(document.querySelectorAll('.contextual-toolbar button')).filter(b => b.classList.contains('contextual-toolbar__item--active') || b.getAttribute('aria-current') === 'true').map(b => `${b.textContent.trim()}|${b.classList.contains('contextual-toolbar__item--active')}|${b.getAttribute('aria-current')}`));
+const rail = (page, label) => page.locator('.contextual-toolbar button', { hasText: label }).first();
 // a page covers the rail with its scrim, so a tool tapped "from" an open page is clicked on the element itself
 const press = (page, label) => rail(page, label).evaluate(b => b.click());
 const closeInfo = page => page.locator('.info-modal-overlay .modal-header button[aria-label="Close"]').click();
@@ -205,10 +205,10 @@ test('dvt: a calculator opened from the Tools drawer lights the Tools key', asyn
   await ctx.close();
 });
 
-test('a key that starts off-screen is brought into view (clear of the fade), once; the page does not scroll', async () => {
+test('a key that starts off-screen is brought into view (whole key), once; the page does not scroll', async () => {
   const { ctx, page } = await open(VIEWS[0], 'oncological-emergencies');
   const geo = () => page.evaluate(() => {
-    const t = document.querySelector('.contextual-toolbar'), tb = t.getBoundingClientRect();
+    const t = document.querySelector('.contextual-toolbar__strip'), tb = t.getBoundingClientRect();
     const keys = Array.from(t.querySelectorAll('[data-tool-page^="info:"]'));
     const k = keys[keys.length - 1], b = k.getBoundingClientRect();
     return { page: k.getAttribute('data-tool-page'), left: b.left, right: b.right, boxL: tb.left, boxR: tb.right, sl: t.scrollLeft, y: scrollY };
@@ -218,10 +218,10 @@ test('a key that starts off-screen is brought into view (clear of the fade), onc
   const id = g0.page.slice(5);
   await page.evaluate(i => window.dispatchEvent(new CustomEvent('medkitt-info-open', { detail: i })), id);
   const g1 = await geo();
-  assert.ok(g1.left >= g1.boxL && g1.right <= g1.boxR - 32, 'in view and clear of the 32px fade');
+  assert.ok(g1.left >= g1.boxL - 1 && g1.right <= g1.boxR + 1, 'in view, whole');
   assert.equal(g1.y, g0.y);
   // the user scrolls the rail back while the page is open: a later sync must not snap it
-  await page.evaluate(() => { document.querySelector('.contextual-toolbar').scrollLeft = 0; });
+  await page.evaluate(() => { document.querySelector('.contextual-toolbar__strip').scrollLeft = 0; });
   await page.evaluate(() => window.dispatchEvent(new Event('hashchange')));
   assert.equal((await geo()).sl, 0, 'no snap-back');
   await ctx.close();

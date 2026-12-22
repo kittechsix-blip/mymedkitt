@@ -40,7 +40,7 @@ async function openMap() {
   const page = await ctx.newPage(); const errs = [];
   page.on('pageerror', (e) => errs.push(String(e)));
   await page.goto(base + 'app.html#/tree/dka');
-  const more = page.locator('.contextual-toolbar__item[aria-label*="More"], .contextual-toolbar__item:last-child').first();
+  const more = page.locator('.contextual-toolbar > button.contextual-toolbar__item:last-child').first();
   await more.waitFor({ state: 'visible', timeout: 15000 });
   await more.click();
   await page.waitForSelector('.decision-map-overlay', { state: 'visible' });
