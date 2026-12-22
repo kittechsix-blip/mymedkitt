@@ -8,9 +8,9 @@ export const HEPATIC_ENCEPHALOPATHY_NODES: DecisionNode[] = [
     id: 'hepatic-encephalopathy-start',
     type: 'question',
     module: 1,
-    title: 'Hepatic Encephalopathy: Recognize and Grade',
-    body: 'Consider hepatic encephalopathy (HE) in any patient with altered mental status [1]. Overt HE is a diagnosis of exclusion [1].\n\n**West Haven criteria (grades 0\u20134)** [3]\n\n| Grade | Features |\n|---|---|\n| 1 | Trivial clinical signs: mild cognitive impairment, decreased attention span; counted as covert HE [3] [1] |\n| 2 | Lethargy or apathy, personality change, mild disorientation to time or place [3] |\n| 3 | Apparent disorientation to time or place, abnormal behavior, semi-stupor to stupor but responsive [3] |\n| 4 | Coma: no response to verbal or external stimuli [3] |\n\nWhat needs attention first?',
-    citation: [1, 3],
+    title: 'Glucose, Trigger and Grade',
+    body: '**Check glucose now, and look for the trigger:** infection, GI bleeding, electrolyte abnormalities, constipation or sedatives [1][4]. [Precipitants](#/node/hepatic-encephalopathy-precipitants)\n\nConsider hepatic encephalopathy (HE) in any patient with altered mental status [1]. Overt HE is a diagnosis of exclusion [1].\n\n**West Haven criteria (grades 0\u20134)** [3]\n\n| Grade | Features |\n|---|---|\n| 1 | Trivial clinical signs: mild cognitive impairment, decreased attention span; counted as covert HE [3] [1] |\n| 2 | Lethargy or apathy, personality change, mild disorientation to time or place [3] |\n| 3 | Apparent disorientation to time or place, abnormal behavior, semi-stupor to stupor but responsive [3] |\n| 4 | Coma: no response to verbal or external stimuli [3] |\n\nWhat needs attention first?',
+    citation: [1, 3, 4],
     options: [
       {
         label: 'Coma (West Haven grade 4)',
@@ -47,8 +47,8 @@ export const HEPATIC_ENCEPHALOPATHY_NODES: DecisionNode[] = [
     type: 'info',
     module: 6,
     title: 'Sedation for Dangerous Agitation',
-    body: 'For dangerous agitation, a benzodiazepine or [propofol](#/drug/propofol) can be used to control symptoms [3].\n\nIf a sedative is needed, give a **reduced dose by slow IV infusion** [3]. Sedatives can themselves precipitate HE; with propofol, monitor oxygen saturation and respiratory rate for respiratory depression [3].\n\nFlumazenil can be used when a benzodiazepine caused the HE [2].\n\n[Alcohol withdrawal: HE caution](#/tree/alcohol-withdrawal/node/aw-he-warning)',
-    citation: [2, 3],
+    body: 'For dangerous agitation, a benzodiazepine or [propofol](#/drug/propofol) can be used to control symptoms [3].\n\nIf a sedative is needed, give a **reduced dose by slow IV infusion** [3]. Sedatives can themselves precipitate HE; with propofol, monitor oxygen saturation and respiratory rate for respiratory depression [3].\n\n**Flumazenil**\nIt can be used when a benzodiazepine caused the HE [2], but it can cause seizures. Do not give it to a patient with epilepsy or a proconvulsant co-ingestion [9]. Avoid it with chronic high-dose benzodiazepine use: seizures and ventricular arrhythmias are seen mainly in that group and with tricyclic co-ingestion [9]. Decision and dose: [Sedative-Hypnotic Toxicity](#/tree/sedative-hypnotic-toxicity/node/sedative-hypnotic-toxicity-flumazenil-check)\n\n[Alcohol withdrawal: HE caution](#/tree/alcohol-withdrawal/node/aw-he-warning)',
+    citation: [2, 3, 9],
     safetyLevel: 'warning',
     next: 'hepatic-encephalopathy-mimics',
   },
@@ -157,7 +157,7 @@ export const HEPATIC_ENCEPHALOPATHY_NODES: DecisionNode[] = [
     type: 'info',
     module: 5,
     title: 'Rectal Lactulose',
-    body: '| Source | Regimen | Frequency |\n|---|---|---|\n| ACEP panel: severe HE, not intubated [1] | Lactulose 200 g rectally | Every hour until mental status improves |\n| Korean guideline [2] | Enema: 300 mL lactulose in 700 mL water | 3\u20134 times per day |\n\nRetain the enema for at least 30 minutes [2].\n\nThe two sources differ on frequency.',
+    body: '| Source | Regimen | Frequency |\n|---|---|---|\n| ACEP panel: severe HE, not intubated [1] | Lactulose 200 g rectally | Every hour until mental status improves |\n| Korean guideline [2] | Enema: 300 mL lactulose in 700 mL water | 3\u20134 times per day |\n\nRetain the enema for at least 30 minutes [2].\n\nRecommended frequency varies, as shown.',
     citation: [1, 2],
     next: 'hepatic-encephalopathy-peg',
   },
@@ -166,7 +166,7 @@ export const HEPATIC_ENCEPHALOPATHY_NODES: DecisionNode[] = [
     type: 'info',
     module: 5,
     title: 'PEG 3350: Alternative or Adjunct',
-    body: 'In severe HE (grade 4 or obtunded), PEG-3350 4 L by nasogastric tube can be added to lactulose as adjunctive therapy [1].\n\n**HELP randomized trial** [5]\n\u2022 PEG was given as a single dose over 4 hours\n\u2022 Median time to HE resolution: 1 day with PEG, 2 days with standard lactulose therapy\n\n**Monitor potassium** during cathartic therapy: six patients in each group developed potassium below 3.5 mmol/L [5].',
+    body: 'In severe HE (grade 4 or obtunded), PEG-3350 4 L by nasogastric tube can be added to lactulose as adjunctive therapy [1].\n\n**HELP randomized trial** [5]\n\u2022 PEG was given as a single dose over 4 hours\n\u2022 Median time to HE resolution: 1 day with PEG, 2 days with standard lactulose therapy\n\n**Monitor potassium** during cathartic therapy: six patients in each group developed potassium below 3.5 mEq/L (3.5 mmol/L) [5].',
     citation: [1, 5],
     next: 'hepatic-encephalopathy-rifaximin',
   },
@@ -315,5 +315,9 @@ export const HEPATIC_ENCEPHALOPATHY_CITATIONS: Citation[] = [
   {
     num: 8,
     text: 'Ammonia Levels Do Not Guide Clinical Management of Patients With Hepatic Encephalopathy Caused by Cirrhosis (2020). https://pubmed.ncbi.nlm.nih.gov/31658104/',
+  },
+  {
+    num: 9,
+    text: 'Management of pharmaceutical and recreational drug poisoning (Ann Intensive Care 2020). https://pmc.ncbi.nlm.nih.gov/articles/PMC7683636/',
   },
 ];

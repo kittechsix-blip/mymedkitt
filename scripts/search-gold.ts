@@ -11,6 +11,22 @@
 import type { GoldQuestion } from './search-heldout.ts';
 
 export const GOLD: GoldQuestion[] = [
+  // The nine consults behind the Altered Mental Status Hub's differential
+  { q: 'opioid overdose', expect: ['tree:opioid-toxicity'] },
+  { q: 'benzo overdose', expect: ['tree:sedative-hypnotic-toxicity'] },
+  { q: 'flumazenil dose', expect: ['tree:sedative-hypnotic-toxicity'] },
+  { q: 'anticholinergic toxicity', expect: ['tree:anticholinergic-toxicity'] },
+  { q: 'alcohol intoxication', expect: ['tree:alcohol-intoxication'] },
+  { q: 'wernicke encephalopathy', expect: ['tree:wernicke-encephalopathy'] },
+  { q: 'hepatic encephalopathy', expect: ['tree:hepatic-encephalopathy'] },
+  { q: 'lactulose dose', expect: ['tree:hepatic-encephalopathy'] },
+  { q: 'hypercapnic respiratory failure', expect: ['tree:hypercapnic-respiratory-failure'] },
+  { q: 'co2 narcosis', expect: ['tree:hypercapnic-respiratory-failure'] },
+  { q: 'brain abscess', expect: ['tree:brain-abscess'] },
+  { q: 'autoimmune encephalitis', expect: ['tree:autoimmune-encephalitis'] },
+  { q: 'nmda encephalitis', expect: ['tree:autoimmune-encephalitis', 'node:acute-psychosis/ap-nmda'] },
+  { q: 'alcohol poisoning', expect: ['tree:alcohol-intoxication'] },
+  { q: 'benadryl overdose', expect: ['tree:anticholinergic-toxicity'] },
   // End-Tidal CO2 (Capnography). A one-word query takes the alphabetical title-prefix path in index.search, so the capnography row is the two-word form;
   // the one-word form is proved against the full Home path (index.find) in scripts/etco2.test.ts.
   { q: 'etco2', expect: ['tree:etco2'] },
@@ -100,7 +116,7 @@ export const GOLD: GoldQuestion[] = [
   { q: 'who needs fasciotomy', expect: ['tree:compartment-syndrome', 'node:compartment-syndrome/cs-fasciotomy', 'node:compartment-syndrome/cs-surgery'] },
   { q: 'beta blocker overdose treatment', expect: ['tree:beta-blocker-od', 'calc:bb-agent-guide'] },
   { q: 'salicylate toxicity alkalinization', expect: ['tree:salicylate', 'calc:sal-tox-guide'] },
-  { q: 'naloxone dose', expect: ['drug:naloxone'] },
+  { q: 'naloxone dose', expect: ['drug:naloxone', 'node:opioid-toxicity/opioid-toxicity-adult-dose'] },
   { q: 'which toxic alcohol is it', expect: ['calc:tox-alc-which', 'tree:toxic-alcohols'] },
   { q: 'sulfonylurea hypoglycemia octreotide', expect: ['tree:hypoglycemia', 'drug:octreotide'] },
   // Cardiology
@@ -165,7 +181,7 @@ export const GOLD: GoldQuestion[] = [
   { q: 'norepinephrine dose for septic shock', expect: ['drug:norepinephrine', 'tree:sepsis'] },
   { q: 'labetalol dosing', expect: ['drug:labetalol'] },
   { q: 'ceftriaxone dose for meningitis', expect: ['drug:ceftriaxone', 'calc:mening-abx'] },
-  { q: 'how much naloxone for opioid overdose', expect: ['drug:naloxone'] },
+  { q: 'how much naloxone for opioid overdose', expect: ['drug:naloxone', 'node:opioid-toxicity/opioid-toxicity-adult-dose'] },
   { q: 'push dose pressors', expect: ['tree:push-dose-pressors'] },
   // Calculators
   { q: 'calculate qtc', expect: ['calc:qtc-calculator'] },

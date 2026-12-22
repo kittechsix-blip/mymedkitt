@@ -4418,7 +4418,7 @@ export const DEFAULT_CATEGORIES: Category[] = [
         type: 'hub',
         displayCategoryId: 'toxicology',
       },
-      { id: 'opioid-toxicity', title: 'Opioid Toxicity', subtitle: 'Airway → Naloxone → Observe → Discharge', categoryId: 'toxicology', version: '1.0', nodeCount: 21, entryNodeId: 'opioid-toxicity-start' },
+      { id: 'opioid-toxicity', title: 'Opioid Toxicity', subtitle: 'Airway → Naloxone → Observe → Disposition', categoryId: 'toxicology', version: '1.0', nodeCount: 22, entryNodeId: 'opioid-toxicity-start' },
       { id: 'sedative-hypnotic-toxicity', title: 'Sedative-Hypnotic Toxicity', subtitle: 'Airway → Flumazenil → Disposition', categoryId: 'toxicology', version: '1.0', nodeCount: 18, entryNodeId: 'sedative-hypnotic-toxicity-start' },
       { id: 'anticholinergic-toxicity', title: 'Anticholinergic Toxicity', subtitle: 'Recognize → Treat → Antidote → Disposition', categoryId: 'toxicology', version: '1.0', nodeCount: 18, entryNodeId: 'anticholinergic-toxicity-start' },
       { id: 'alcohol-intoxication', title: 'Alcohol Intoxication', subtitle: 'Red flags → Mimics → Airway → Disposition', categoryId: 'toxicology', version: '1.0', nodeCount: 24, entryNodeId: 'alcohol-intoxication-start' },

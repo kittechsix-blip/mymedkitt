@@ -19,6 +19,7 @@ import { STOP_PAGES_12 } from './stop-pages/batch-12.js';
 import { STOP_PAGES_13 } from './stop-pages/batch-13.js';
 import { STOP_PAGES_14 } from './stop-pages/batch-14.js';
 import { STOP_PAGES_15 } from './stop-pages/batch-15.js';
+import { STOP_PAGES_16 } from './stop-pages/batch-16.js';
 
 export const STOP_PAGES: Record<string, InfoPage> = {
   ...STOP_PAGES_01,
@@ -36,6 +37,7 @@ export const STOP_PAGES: Record<string, InfoPage> = {
   ...STOP_PAGES_13,
   ...STOP_PAGES_14,
   ...STOP_PAGES_15,
+  ...STOP_PAGES_16,
 };
 
 export function getAllStopPages(): InfoPage[] {

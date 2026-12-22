@@ -4,9 +4,9 @@ export const OPIOID_TOXICITY_NODES = [
         id: 'opioid-toxicity-start',
         type: 'info',
         module: 1,
-        title: 'Recognize the Opioid Toxidrome',
-        body: 'In altered mental status, these findings were highly sensitive for a response to naloxone:\n\n\u2022 Respirations of 12 or less\n\u2022 Or any one of: slow respirations, miotic pupils, circumstantial evidence of opioid use\n\nPrioritize airway and breathing over giving naloxone.',
-        citation: [8, 1],
+        title: 'Airway Before Naloxone',
+        body: '**Open the airway and assist ventilation before giving naloxone.**\n\n**Suspect opioids**\nIn altered mental status, these findings were highly sensitive for a response to naloxone:\n\n\u2022 Respirations of 12 or less\n\u2022 Or any one of: slow respirations, miotic pupils, circumstantial evidence of opioid use',
+        citation: [1, 2, 8],
         next: 'opioid-toxicity-airway',
     },
     // MODULE 2: AIRWAY AND VENTILATION
@@ -40,17 +40,17 @@ export const OPIOID_TOXICITY_NODES = [
         type: 'info',
         module: 2,
         title: 'Cardiac Arrest or Intubated',
-        body: 'Keep the priority on airway, breathing and circulation.\n\nA Canadian hospital antidote guide does not recommend in-hospital naloxone for intubated patients or during opioid-related cardiac arrest.',
+        body: '**Cardiac arrest:** follow [Cardiac Arrest](#/tree/cardiac-arrest).\n\nKeep the priority on airway, breathing and circulation.\n\nNaloxone is not recommended in the hospital for an intubated patient or during cardiac arrest from an opioid.',
         citation: [1],
         safetyLevel: 'critical',
-        next: 'opioid-toxicity-ecg',
+        next: 'opioid-toxicity-admit',
     },
     // MODULE 3: NALOXONE DOSING
     {
         id: 'opioid-toxicity-population',
         type: 'question',
         module: 3,
-        title: 'Choose the Naloxone Starting Dose',
+        title: 'Choose the Starting Dose',
         body: 'Titrate to reversal of respiratory depression.\n\nIn pregnancy, naloxone can and should be given for overdose to save the mother\u2019s life.',
         citation: [1, 5],
         options: [
@@ -73,7 +73,7 @@ export const OPIOID_TOXICITY_NODES = [
         type: 'info',
         module: 3,
         title: 'Adult Naloxone',
-        body: '[Naloxone](#/drug/naloxone/opioid toxicity) 0.1 to 0.4 mg direct IV. Titrate every 2\u20133 min as needed until respiratory depression reverses.\n\nNaloxone is also effective IM, subcutaneously and intranasally.\n\nFor nitazene exposures in two Australian toxicosurveillance systems, standard naloxone dosing appeared effective in most cases.',
+        body: '[Naloxone](#/drug/naloxone/opioid toxicity) 0.1 to 0.4 mg direct IV. Titrate every 2\u20133 min as needed until respiratory depression reverses.\n\n**No IV access**\nNaloxone is also effective IM, subcutaneously and intranasally. Intranasal: 4 mg, one spray in one nostril. May repeat in the other nostril every 2\u20133 min (drug card).\n\n**Nitazenes**\nFor nitazene exposures in two Australian toxicosurveillance systems, standard naloxone dosing appeared effective in most cases.',
         citation: [1, 2, 13],
         next: 'opioid-toxicity-harms',
     },
@@ -91,7 +91,7 @@ export const OPIOID_TOXICITY_NODES = [
         type: 'info',
         module: 3,
         title: 'Pediatric Naloxone',
-        body: '**Dependence not suspected**\nNaloxone 0.01 mg/kg (max 0.4 mg) direct IV. Titrate by increasing the dose every 2\u20133 min as needed until reversal.\n\n**Suspected opioid dependence**\nStart naloxone at 0.001\u20130.005 mg/kg (max 0.04 mg) direct IV and titrate until respiratory depression reverses.\n\nThese are the low titrated doses of the antidote guide. The [naloxone](#/drug/naloxone/opioid toxicity) card lists a higher pediatric dose, 0.1 mg/kg (max 2 mg). Start low when dependence is possible. If breathing does not recover, increase the dose every 2\u20133 min.',
+        body: '**Dependence not suspected**\nNaloxone 0.01 mg/kg (max 0.4 mg) direct IV. Titrate by increasing the dose every 2\u20133 min as needed until reversal.\n\n**Suspected opioid dependence**\nStart naloxone at 0.001\u20130.005 mg/kg (max 0.04 mg) direct IV and titrate until respiratory depression reverses.\n\nThese are low starting doses, to be titrated. The [naloxone](#/drug/naloxone/opioid toxicity) card lists a higher pediatric dose, 0.1 mg/kg (max 2 mg). Start low when dependence is possible. If breathing does not recover, increase the dose every 2\u20133 min.',
         citation: [1],
         next: 'opioid-toxicity-harms',
     },
@@ -99,7 +99,7 @@ export const OPIOID_TOXICITY_NODES = [
         id: 'opioid-toxicity-harms',
         type: 'info',
         module: 3,
-        title: 'Naloxone Harms',
+        title: 'Withdrawal and Other Antidote Harms',
         body: '| Comparison or exposure | Finding |\n|---|---|\n| Higher vs lower dose regimens | More withdrawal, and reversal achieved more often |\n| Intranasal 8 mg vs 4 mg by law enforcement: survival | Similar: 99.0% vs 99.2% |\n| Intranasal 8 mg vs 4 mg by law enforcement: withdrawal signs | 37.6% vs 19.4% |\n| Out-of-hospital dose above 4.4 mg | 62% more likely to have a pulmonary complication; causality unproven |',
         citation: [10, 7, 11],
         next: 'opioid-toxicity-response',
@@ -108,7 +108,7 @@ export const OPIOID_TOXICITY_NODES = [
         id: 'opioid-toxicity-response',
         type: 'question',
         module: 3,
-        title: 'Response to Naloxone',
+        title: 'Is Breathing Restored?',
         body: 'Reassess breathing and level of consciousness.\n\nIf there is no response after a total naloxone dose of 10 mg, consider another diagnosis.',
         citation: [1, 2, 3],
         options: [
@@ -153,11 +153,11 @@ export const OPIOID_TOXICITY_NODES = [
         id: 'opioid-toxicity-infusion',
         type: 'info',
         module: 4,
-        title: 'Naloxone Infusion',
+        title: 'Infusion for Recurrent Toxicity',
         body: 'Infuse two-thirds of the effective [naloxone](#/drug/naloxone/opioid toxicity) bolus each hour. This was modeled to keep naloxone levels at or above those present 30 minutes after the bolus.\n\n**Withdrawal on the infusion**\nIn an opioid-dependent patient, stop the infusion immediately and keep monitoring for recurrent toxicity.',
         citation: [9, 1],
         safetyLevel: 'warning',
-        next: 'opioid-toxicity-ecg',
+        next: 'opioid-toxicity-admit',
     },
     // MODULE 5: MIMICS AND ADULTERANTS
     {
@@ -168,7 +168,7 @@ export const OPIOID_TOXICITY_NODES = [
         body: 'Keep supporting the airway and ventilation while you work through these.\n\n**Medetomidine**\n\u2022 Consider it, or other polydrug intoxication, when sedation persists after adequate opioid reversal\n\u2022 Check heart rate: bradycardia and lack of response to naloxone defined a Chicago medetomidine\u2013opioid cluster\n\u2022 In 12 confirmed cases, 11 (92%) had partial or no improvement after naloxone\n\u2022 Reversal medications do not reverse medetomidine, but an illegal opioid, usually fentanyl, is nearly always co-involved\n\n**Xylazine**\n\u2022 Detected in 90 patients (28.0%) in a multicenter ED study of opioid overdose\n\u2022 [Xylazine toxicity](#/tree/xylazine-toxicity)\n\n**Potent novel opioids**\n\u2022 Both patients with metonitazene in a small ED cohort (2) presented in cardiac arrest\n\n**Another diagnosis**\n\u2022 Consider it if there is no response after 10 mg total naloxone\n\u2022 Check glucose and treat if below 72 mg/dL (4 mmol/L): [Hypoglycemia](#/tree/hypoglycemia)\n\u2022 [Altered mental status workup](#/tree/altered-mental-status-hub)',
         citation: [3, 6, 17, 16, 1, 2, 19],
         safetyLevel: 'warning',
-        next: 'opioid-toxicity-ecg',
+        next: 'opioid-toxicity-admit',
     },
     // MODULE 6: CO-INGESTANTS AND ECG
     {
@@ -186,7 +186,7 @@ export const OPIOID_TOXICITY_NODES = [
         type: 'question',
         module: 7,
         title: 'Set the Observation Period',
-        body: 'After naloxone, closely observe consciousness and breathing until full recovery.',
+        body: 'After naloxone, closely observe consciousness and breathing until full recovery.\n\nIf respiratory depression recurs or a naloxone infusion is needed: [admit](#/node/opioid-toxicity-admit)',
         citation: [2, 1],
         options: [
             {
@@ -200,7 +200,7 @@ export const OPIOID_TOXICITY_NODES = [
                 urgency: 'urgent',
             },
             {
-                label: 'Naloxone given or on an infusion, or asymptomatic with no naloxone',
+                label: 'Naloxone given and breathing has stayed normal, or asymptomatic with no naloxone',
                 next: 'opioid-toxicity-observe',
             },
             {
@@ -214,7 +214,7 @@ export const OPIOID_TOXICITY_NODES = [
         type: 'info',
         module: 7,
         title: 'Contact the Poison Center',
-        body: 'Contact the poison center to direct monitoring and disposition.\n\nApplies to buprenorphine exposure, transdermal fentanyl exposure, body packers and body stuffers.\n\n[Drug packer or stuffer](#/tree/drug-packer-stuffer)',
+        body: 'Contact the poison center to direct monitoring and disposition.\n\nApplies to buprenorphine exposure, transdermal fentanyl exposure, body packers and body stuffers.\n\nIf respiratory depression recurs: [admit](#/node/opioid-toxicity-admit)\n\n[Drug packer or stuffer](#/tree/drug-packer-stuffer)',
         safetyLevel: 'warning',
         citation: [1],
         next: 'opioid-toxicity-oud',
@@ -224,7 +224,7 @@ export const OPIOID_TOXICITY_NODES = [
         type: 'info',
         module: 7,
         title: 'Sustained-Release Ingestion',
-        body: 'Observe at least 12 hours, including when no naloxone was needed. If naloxone was given, also observe at least 6 hours after the last IV dose. Both conditions must be met.',
+        body: 'Observe at least 12 hours, including when no naloxone was needed. If naloxone was given, also observe at least 6 hours after the last IV dose. Both conditions must be met.\n\nIf respiratory depression recurs: [admit](#/node/opioid-toxicity-admit)',
         citation: [1],
         safetyLevel: 'warning',
         next: 'opioid-toxicity-oud',
@@ -234,7 +234,7 @@ export const OPIOID_TOXICITY_NODES = [
         type: 'info',
         module: 7,
         title: 'Observe to Full Recovery',
-        body: '**Naloxone given**\nObserve symptomatic patients at least 6 hours after the last IV or IM naloxone dose, or after the infusion stops.\n\n**Asymptomatic, no naloxone given**\n\n| Exposure | Monitor |\n|---|---|\n| Injected, smoked or insufflated | 2 hours |\n| Ingested, regular release | 4 hours |\n| Ingested, sustained release | 12 hours |\n\nWatch consciousness and breathing until full recovery.',
+        body: '**Naloxone given**\nObserve symptomatic patients at least 6 hours after the last IV or IM naloxone dose, or after the infusion stops.\n\n**Asymptomatic, no naloxone given**\n\n| Exposure | Monitor |\n|---|---|\n| Injected, smoked or insufflated | 2 hours |\n| Ingested, regular release | 4 hours |\n| Ingested, sustained release | 12 hours |\n\nWatch consciousness and breathing until full recovery. If respiratory depression recurs: [admit](#/node/opioid-toxicity-admit)',
         citation: [1, 2],
         next: 'opioid-toxicity-oud',
     },
@@ -243,9 +243,20 @@ export const OPIOID_TOXICITY_NODES = [
         type: 'info',
         module: 7,
         title: 'Early Discharge After Prehospital Naloxone',
-        body: 'A normal 1-hour evaluation after prehospital naloxone may be used to risk stratify for early discharge. Normal means the patient mobilizes as usual and has normal oxygen saturation (the validation study used a 95% threshold), respiratory rate, temperature, heart rate and Glasgow Coma Scale score.\n\nThe rule is not a guarantee: in the validation study it was 84.1% sensitive for adverse events, with a negative predictive value of 95.6%. Only one patient with a normal evaluation later received more naloxone, after presumed heroin overdose.\n\nA separate study found delayed intubation after 4 hours of monitoring exceedingly rare in presumed opioid overdose.\n\nThe longer observation periods for symptomatic patients, sustained-release ingestion and special exposures still apply.',
+        body: 'A normal 1-hour evaluation after prehospital naloxone may be used to risk stratify for early discharge. Normal means the patient can walk as usual and has normal oxygen saturation (the validation study used a 95% threshold), respiratory rate, temperature, heart rate and Glasgow Coma Scale score.\n\nThe rule is not a guarantee: in the validation study it was 84.1% sensitive for adverse events, with a negative predictive value of 95.6%. Only one patient with a normal evaluation later received more naloxone, after presumed heroin overdose.\n\nA separate study found delayed intubation after 4 hours of monitoring exceedingly rare in presumed opioid overdose.\n\nThe longer observation periods for symptomatic patients, sustained-release ingestion and special exposures still apply.',
         citation: [12, 15, 1],
         next: 'opioid-toxicity-oud',
+    },
+    {
+        id: 'opioid-toxicity-admit',
+        type: 'result',
+        module: 7,
+        title: 'Admit: ICU or Monitored Bed',
+        body: '**ICU**\n\u2022 Respiratory failure, coma or intubation\n\u2022 After cardiac arrest: [Post-Cardiac Arrest Care](#/tree/post-rosc)\n\n**ICU or monitored bed**\n\u2022 Naloxone infusion\n\u2022 Recurrent toxicity\n\u2022 Little or no response to naloxone, or sedation that persists: keep looking for [another cause](#/node/opioid-toxicity-mimics)\n\n**Monitor**\nConsciousness, respiratory rate and pulse oximetry. Add capnography if the patient is on oxygen.\n\n**Also needed**\n\u2022 ECG for QTc prolongation\n\u2022 [Acetaminophen](#/tree/acetaminophen) screen\n\u2022 After a naloxone infusion stops: observe at least 6 more hours\n\u2022 Before the patient leaves the hospital: treatment for opioid use disorder if present, and take-home naloxone',
+        recommendation: 'Admit. Respiratory failure, coma, intubation or cardiac arrest needs the ICU. Do not send this patient home from the ED.',
+        citation: [1, 4, 14, 18, 20],
+        safetyLevel: 'critical',
+        confidence: 'recommended',
     },
     // MODULE 8: OUD TREATMENT AND HARM REDUCTION
     {
@@ -253,7 +264,7 @@ export const OPIOID_TOXICITY_NODES = [
         type: 'question',
         module: 8,
         title: 'Before Discharge: Opioid Use Disorder',
-        body: 'Once observation is complete, identify opioid use disorder and plan treatment and overdose prevention.',
+        body: 'Discharge only when observation is complete and breathing has stayed normal. If not: [admit](#/node/opioid-toxicity-admit)\n\nIdentify opioid use disorder and plan treatment and overdose prevention.',
         citation: [4],
         options: [
             {
@@ -396,5 +407,9 @@ export const OPIOID_TOXICITY_CITATIONS = [
     {
         num: 19,
         text: 'Brazilian Psychiatric Association Consensus for the Management of Acute Intoxication: general management and specific interventions for drugs of abuse. https://pmc.ncbi.nlm.nih.gov/articles/PMC11332681/',
+    },
+    {
+        num: 20,
+        text: 'Management of pharmaceutical and recreational drug poisoning (Ann Intensive Care 2020). https://pmc.ncbi.nlm.nih.gov/articles/PMC7683636/',
     },
 ];

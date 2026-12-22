@@ -63,7 +63,7 @@ export const ALCOHOL_INTOXICATION_NODES = [
         type: 'info',
         module: 2,
         title: 'Opioid Co-Ingestion: Naloxone',
-        body: '[Naloxone](#/drug/naloxone/opioid) | [Opioid toxicity](#/tree/opioid-toxicity)\n\n| Situation | IV dose |\n|---|---|\n| Opioid intoxication | 0.2\u20130.4 mg |\n| Apnea or cardiorespiratory arrest | 1\u20132 mg |\n| Repeat | Every 2\u20133 minutes |\n| Maximum | 10 mg |',
+        body: 'Support breathing first. Give [naloxone](#/drug/naloxone/opioid) if breathing is depressed and opioids are possible.\n\nDosing, cardiac arrest, the intubated patient and observation: [Opioid toxicity](#/tree/opioid-toxicity)',
         citation: [1],
         safetyLevel: 'warning',
         next: 'alcohol-intoxication-head'
@@ -114,7 +114,7 @@ export const ALCOHOL_INTOXICATION_NODES = [
         type: 'info',
         module: 4,
         title: 'Airway at Risk',
-        body: 'Protect the airway and maintain breathing first. Decide on intubation from the aspiration risk factors, not from the GCS alone.\n\nSeverely intoxicated patients should be admitted to a setting that can provide high-dependency or intensive care.',
+        body: 'Protect the airway and maintain breathing first. Decide on intubation from the aspiration risk factors, not from the GCS alone.\n\nSeverely intoxicated patients should be admitted to a step-down unit or the ICU.',
         citation: [1, 8, 9],
         safetyLevel: 'critical',
         next: 'alcohol-intoxication-supportive'
@@ -193,7 +193,7 @@ export const ALCOHOL_INTOXICATION_NODES = [
         type: 'info',
         module: 6,
         title: 'Treat Suspected Wernicke Encephalopathy',
-        body: '| Drug | Dose | Duration |\n|---|---|---|\n| Parenteral [thiamine](#/drug/thiamine/Wernicke) | At least 500 mg daily | At least 3\u20135 days |\n\nWhere practical, give thiamine before any carbohydrate load.\n\n**The drug card differs**\nThe thiamine card lists a higher regimen: 500 mg IV three times daily for 3 days, then 250 mg IV daily for 3\u20135 days.\n\n[Wernicke encephalopathy](#/tree/wernicke-encephalopathy)',
+        body: '**Give parenteral [thiamine](#/drug/thiamine/Wernicke) now, and keep giving it every day for at least 3\u20135 days.** A single dose is not treatment.\n\nDose and frequency: [Wernicke encephalopathy](#/tree/wernicke-encephalopathy/node/wernicke-encephalopathy-treatment)\n\nWhere practical, give thiamine before any carbohydrate load, but do not hold dextrose to wait for it.',
         citation: [2],
         safetyLevel: 'warning',
         next: 'alcohol-intoxication-withdrawal'
@@ -252,7 +252,7 @@ export const ALCOHOL_INTOXICATION_NODES = [
         type: 'question',
         module: 7,
         title: 'Toxic Alcohol Workup',
-        body: 'Check blood gases, electrolytes and anion gap, and repeat them.\n\n\u2022 With ethylene glycol, metabolic acidemia appears only after a latent period of about 3\u20136 h. An early normal pH does not exclude it.\n\u2022 The osmol gap is a poor screening test for ethylene glycol, especially when the gap is low.\n\n**Indications for extracorporeal treatment covered here**\n\n| Poisoning | Indication |\n|---|---|\n| Ethylene glycol | Anion gap > 27 mmol/L |\n| Methanol | Coma, seizures or new vision deficits |\n| Methanol | Blood pH \u2264 7.15 |\n\nThese are indications for dialysis only. The antidote decision, levels and the rest of the workup are in [Toxic alcohols](#/tree/toxic-alcohols).',
+        body: 'Check blood gases, electrolytes and anion gap, and repeat them.\n\n\u2022 With ethylene glycol, metabolic acidemia appears only after a latent period of about 3\u20136 h. An early normal pH does not exclude it.\n\u2022 The osmol gap is a poor screening test for ethylene glycol, especially when the gap is low.\n\n**Indications for dialysis (extracorporeal treatment)**\n\n| Poisoning | Indication |\n|---|---|\n| Ethylene glycol | Anion gap > 27 mEq/L (27 mmol/L) |\n| Methanol | Coma, seizures or new vision deficits |\n| Methanol | Blood pH \u2264 7.15 |\n\nThese are indications for dialysis only. Other dialysis indications, the antidote decision, levels and the rest of the workup are in [Toxic alcohols](#/tree/toxic-alcohols).',
         citation: [1, 5, 6],
         safetyLevel: 'warning',
         options: [
@@ -273,7 +273,7 @@ export const ALCOHOL_INTOXICATION_NODES = [
         type: 'result',
         module: 7,
         title: 'Toxic Alcohol: Extracorporeal Treatment Indicated',
-        body: '| Poisoning | Indication |\n|---|---|\n| Ethylene glycol | Anion gap > 27 mmol/L |\n| Methanol | Coma, seizures or new vision deficits |\n| Methanol | Blood pH \u2264 7.15 |\n\n[Toxic alcohols](#/tree/toxic-alcohols)',
+        body: '| Poisoning | Indication |\n|---|---|\n| Ethylene glycol | Anion gap > 27 mEq/L (27 mmol/L) |\n| Methanol | Coma, seizures or new vision deficits |\n| Methanol | Blood pH \u2264 7.15 |\n\n[Toxic alcohols](#/tree/toxic-alcohols)',
         citation: [5, 6],
         recommendation: 'Call nephrology for hemodialysis, and give the antidote as in the Toxic alcohols consult.',
         safetyLevel: 'critical',
@@ -306,7 +306,7 @@ export const ALCOHOL_INTOXICATION_NODES = [
         title: 'Admit',
         body: 'Admission can be considered for severe intoxication, medical complications (Wernicke encephalopathy, alcoholic hepatitis, dysrhythmias or convulsions), persistent disorientation or continued cardiopulmonary abnormality.',
         citation: [1],
-        recommendation: 'Admit. Severe intoxication needs a setting that can provide high-dependency or intensive care.',
+        recommendation: 'Admit. Severe intoxication needs a step-down unit or the ICU.',
         safetyLevel: 'warning',
         confidence: 'recommended'
     },
@@ -350,7 +350,7 @@ export const ALCOHOL_INTOXICATION_CRITICAL_ACTIONS = [
         nodeId: 'alcohol-intoxication-toxic'
     },
     {
-        text: 'Suspected Wernicke encephalopathy needs parenteral thiamine at least 500 mg daily.',
+        text: 'Suspected Wernicke encephalopathy: parenteral thiamine now, then repeated doses every day.',
         nodeId: 'alcohol-intoxication-thiamine'
     }
 ];
