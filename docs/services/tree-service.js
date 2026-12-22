@@ -564,6 +564,10 @@ async function loadHardcodedFallback(treeId) {
             const m = await import('../data/trees/calcium-disorders.js');
             return { nodes: m.CALCIUM_DISORDERS_NODES, entryNodeId: 'ca-start', categoryId: 'nephro-rheum-endo', moduleLabels: m.CALCIUM_DISORDERS_MODULE_LABELS, citations: m.CALCIUM_DISORDERS_CITATIONS, criticalActions: m.CALCIUM_DISORDERS_CRITICAL_ACTIONS };
         },
+        'calciphylaxis': async () => {
+            const m = await import('../data/trees/calciphylaxis.js');
+            return { nodes: m.CALCIPHYLAXIS_NODES, entryNodeId: 'calciphylaxis-start', categoryId: 'nephro-rheum-endo', moduleLabels: m.CALCIPHYLAXIS_MODULE_LABELS, citations: m.CALCIPHYLAXIS_CITATIONS, criticalActions: m.CALCIPHYLAXIS_CRITICAL_ACTIONS };
+        },
         'phosphorus-disorders': async () => {
             const m = await import('../data/trees/phosphorus-disorders.js');
             return { nodes: m.PHOSPHORUS_DISORDERS_NODES, entryNodeId: 'phos-start', categoryId: 'nephro-rheum-endo', moduleLabels: m.PHOSPHORUS_DISORDERS_MODULE_LABELS, citations: m.PHOSPHORUS_DISORDERS_CITATIONS, criticalActions: m.PHOSPHORUS_DISORDERS_CRITICAL_ACTIONS };

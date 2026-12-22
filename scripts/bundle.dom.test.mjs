@@ -208,3 +208,26 @@ for (const [name, lose] of [['an app file', (p, next) => p === `/bundle/${next}`
     await r.ctx.close();
   });
 }
+
+test('Calciphylaxis atlas opens offline before the first lesion visit', SW, async () => {
+  const { ctx, page } = await open('allow');
+  try {
+    await page.goto(base + B + 'hip-pain-hub');
+    await page.waitForSelector(CARD);
+    assert.ok(await ready(page));
+    override = () => GONE;
+    await ctx.setOffline(true);
+    const offline = await ctx.newPage();
+    await offline.goto(base + B + 'calciphylaxis/node/calciphylaxis-lesions');
+    await offline.waitForSelector(CARD);
+    const images = offline.locator('img[src*="assets/calciphylaxis/"]');
+    assert.equal(await images.count(), 3);
+    for (const img of await images.all()) {
+      await img.scrollIntoViewIfNeeded();
+      await img.evaluate(el => el.decode());
+      assert.ok(await img.evaluate(el => el.naturalWidth > 550));
+    }
+  } finally {
+    await ctx.close();
+  }
+});
