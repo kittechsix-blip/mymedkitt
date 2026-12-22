@@ -24,7 +24,7 @@ export const STOP_PAGES_16 = {
             },
             {
                 heading: '🛑 Do NOT send home a patient with recurrent toxicity, a naloxone infusion or little response',
-                body: 'Naloxone wears off sooner than most opioids. [5] Admit to the ICU or a monitored bed. [See admission](#/node/opioid-toxicity-admit)',
+                body: 'Naloxone wears off sooner than most opioids. [5] Admit to the ICU or a step-down unit. [See admission](#/node/opioid-toxicity-admit)',
             },
             {
                 heading: '🛑 Do NOT use the short observation time after a sustained-release opioid',
@@ -282,7 +282,7 @@ export const STOP_PAGES_16 = {
             },
             {
                 heading: '🛑 Do NOT let NIV or BiPAP delay intubation in asthma',
-                body: 'The BTS/ICS guideline advises against NIV in acute asthma with hypercapnia. [1] Involve the senior physician or ICU now. [See asthma with hypercapnia](#/node/hypercapnic-respiratory-failure-asthma)',
+                body: 'The BTS/ICS guideline advises against NIV in acute asthma with hypercapnia. [1] Involve the attending or ICU now. [See asthma with hypercapnia](#/node/hypercapnic-respiratory-failure-asthma)',
             },
             {
                 heading: '🛑 Do NOT substitute high-flow nasal cannula for NIV in moderate hypercapnic COPD',
