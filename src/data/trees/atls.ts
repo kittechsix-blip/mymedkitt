@@ -145,7 +145,7 @@ export const ATLS_NODES: DecisionNode[] = [
 
 The 11th edition of ATLS added the "x" to the front of the mnemonic: rapid control of severe external bleeding. [1] Then comes the secondary survey. Pick the problem in front of you, or open [Numbers to know](#/info/atls-numbers) for every key number with its source.
 
-Every number in this consult comes from a named paper or guideline. Where sources disagree, both are shown. The numbers are for your judgment; they do not replace it.`,
+Most numbers in this consult come from a named paper or guideline. A few are carried over from other myMedKitt consults and are marked that way. Where sources disagree, both are shown. The numbers are for your judgment; they do not replace it.`,
     options: [
       { label: 'Severe bleeding you can see', description: 'x: control it, then blood and TXA', next: 'atls-x', urgency: 'critical' },
       { label: 'Airway at risk, or cannot protect it', description: 'A: intubation triggers, cervical spine rules', next: 'atls-a', urgency: 'critical' },
