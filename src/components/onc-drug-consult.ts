@@ -756,8 +756,9 @@ function effectRow(refs: Refs, e: ResolvedEffect, startOpen: boolean, onToggle: 
   panel.appendChild(line);
   void treeOf(e.tox.page.tree).then((cfg) => {
     const node = cfg?.nodes.find((n) => n.id === e.tox.page.node);
-    if (!node || !node.summary) { line.remove(); return; }
-    renderBodyText(line, node.summary, { noDoseCalc: isDoseCalcOptedOut(node.id) });
+    const text = node?.summary || e.tox.page.summary;
+    if (!node || !text) { line.remove(); return; }
+    renderBodyText(line, text, { noDoseCalc: isDoseCalcOptedOut(node.id) });
     const nums = (node.citation ?? []).map((n) => refs.fromTree(e.tox.page.tree, cfg, n));
     if (nums.length) {
       line.appendChild(refs.chips(nums));

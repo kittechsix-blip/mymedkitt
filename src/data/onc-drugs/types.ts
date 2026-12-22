@@ -4,7 +4,7 @@
 export type SourceKey = string;                       // key into ONC_SOURCES
 export interface OncSource { key: SourceKey; kind: 'fda-pi' | 'fda-db' | 'guideline' | 'trial'; text: string; url?: string; revised?: string }
 export interface Cited { v: string; cite: SourceKey[] }  // any clinical claim; digits => cite.length >= 1
-export interface ToxPage { tree: string; node: string }   // node must carry summary + citation
+export interface ToxPage { tree: string; node: string; /** shown when the page itself has no summary (a hub's opening screen keeps its list on view instead) */ summary?: string }   // node must carry summary + citation
 export interface Toxicity {
   id: string; label: string; page: ToxPage;
   more?: { info: string; anchor?: string; label: string }[];

@@ -198,7 +198,7 @@ export async function checkOnc(d: OncData, env: Env, od: { resolveEffects: Funct
     const n = tr.nodes.find((x) => x.id === t.page.node);
     if (!n) { e('TOX-PAGE', `${t.id}: node ${t.page.node} does not exist in ${t.page.tree}`); continue; }
     if (t.page.tree === cfg.treeId) referenced.add(n.id);
-    if (!n.summary || !n.summary.trim()) e('TOX-PAGE', `${t.id}: node ${n.id} has no summary`);
+    if (!n.summary?.trim() && !t.page.summary?.trim()) e('TOX-PAGE', `${t.id}: node ${n.id} has no summary`);
     if (!n.citation?.length) e('TOX-PAGE', `${t.id}: node ${n.id} has no citation`);
     for (const num of n.citation ?? []) if (!tr.cites.has(num)) e('TOX-PAGE', `${t.id}: node ${n.id} cites [${num}] missing from ${t.page.tree}`);
     for (const m of t.more ?? []) {

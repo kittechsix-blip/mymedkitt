@@ -22,7 +22,7 @@ export const TX_TOXICITIES: Toxicity[] = [
     complaints: ['dyspnea-cough', 'rash-skin', 'fatigue-hypotension', 'chest-pain'], ask: [] },
   { id: 'tx-cytopenia', label: 'Low blood counts', page: tp('tpe-cytopenia'), lethality: 1,
     complaints: ['fever', 'bleeding-bruising', 'fatigue-hypotension'], ask: [] },
-  { id: 'tx-gi-bleed', label: 'Gastrointestinal bleeding', page: { tree: 'gi-bleed-hub', node: 'gib-start' }, lethality: 1,
+  { id: 'tx-gi-bleed', label: 'Gastrointestinal bleeding', page: { tree: 'gi-bleed-hub', node: 'gib-start', summary: 'Look, count, feel — then commit. Shock index >1 = ongoing loss. Rectal exam now.' }, lethality: 1,
     complaints: ['diarrhea-abdominal-pain', 'fatigue-hypotension', 'bleeding-bruising'], ask: [] },
   { id: 'tx-angioedema', label: 'Angioedema', page: { tree: 'angioedema', node: 'angio-start' }, lethality: 1,
     complaints: ['dyspnea-cough', 'rash-skin'], ask: [] },

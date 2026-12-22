@@ -222,7 +222,7 @@ function checkLiveSummaries(toxicities: Toxicity[], nodeOf: (tree: string, node:
     if ((t as { plainOnly?: true }).plainOnly === true) continue; // no row, no page by design
     const n = nodeOf(t.page.tree, t.page.node);
     if (!n) errs.push(`LIVE-SUMMARY: ${t.id} -> ${t.page.tree}/${t.page.node} does not exist`);
-    else if (!n.summary?.trim()) errs.push(`LIVE-SUMMARY: ${t.id} -> ${t.page.tree}/${t.page.node} has no summary (placeholder or unwritten page)`);
+    else if (!n.summary?.trim() && !t.page.summary?.trim()) errs.push(`LIVE-SUMMARY: ${t.id} -> ${t.page.tree}/${t.page.node} has no summary (placeholder or unwritten page)`);
   }
   return errs;
 }
@@ -302,6 +302,11 @@ test('break USABLE: a row list missing a usable id or listing an unusable one, a
   const sp = od.splitEffects([{ ...e, boxed: undefined, tox: { ...e.tox, id: 'zz-a' } }, { ...e, boxed: true, tox: { ...e.tox, id: 'zz-b' } }] as never, ['nothing']) as { plain: { tox: { id: string } }[] };
   assert.deepEqual(sp.plain.map((x) => x.tox.id), ['zz-b', 'zz-a']);
   assert.equal((od.splitEffects([e] as never, undefined) as { plain: unknown[] }).plain.length, 0, 'oncology (no option): all rows, no plain lines');
+});
+test('LIVE-SUMMARY: a row with its own line passes when the page has none; a blank line does not', () => {
+  const row = (summary: string) => ({ id: 'x', page: { tree: 'a', node: 'b', summary } }) as Toxicity;
+  assert.deepEqual(checkLiveSummaries([row('Look, count, feel.')], () => ({})), []);
+  assert.equal(checkLiveSummaries([row(' ')], () => ({})).length, 1);
 });
 test('break LIVE-SUMMARY: an empty summary and a missing node fail', () => {
   const tox = clone(tx.TX_DATA.toxicities.find((t: { plainOnly?: true }) => !t.plainOnly) as Toxicity);
