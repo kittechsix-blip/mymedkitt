@@ -113,7 +113,7 @@ test('open row: parts, links work and do not toggle; citation in a closed clue d
   const cite = row.locator('summary .cite-link').first();
   await cite.click({ force: true });
   assert.equal(await row.evaluate((d) => d.open), false, 'tapping a citation does not open the row');
-  await row.locator('summary').click({ position: { x: 60, y: 10 } });
+  await row.locator('summary').click({ position: { x: 20, y: 10 } });   // the arrow (the name is now a link)
   assert.equal(await row.evaluate((d) => d.open), true);
   const link = row.locator('.ddx-links .body-inline-link').first();
   const box = await link.boundingBox();
@@ -166,7 +166,9 @@ test('a failure inside the draw leaves the row as the app drew it', async () => 
     cfg.ddxRowsConfig.enabled = false; const off = mk();
     cfg.ddxRowsConfig.enabled = true;
     const res = {};
-    for (const f of ['throw', 'mismatch']) { cfg.ddxRowsConfig.fault = f; res[f] = mk() === off; }
+    // a line that could not be drawn as a row is still a "Clue / Rule out" line, so its name stays a link: unwrap it to compare
+    const unlinked = (h) => h.replace(/<a class="body-inline-link ddx-go"[^>]*>(.*?)<\/a>/g, '$1');
+    for (const f of ['throw', 'mismatch']) { cfg.ddxRowsConfig.fault = f; res[f] = unlinked(mk()) === off; }
     cfg.ddxRowsConfig.fault = null;
     return res;
   }, [DDX]);
@@ -194,7 +196,7 @@ test('no screen changes unless it has rows, and a screen with rows keeps every w
             cfg.ddxRowsConfig.enabled = false; const off = dc.createDecisionCard(n, { state: 'active', treeId: f }); const a = norm(off.outerHTML); const aw = words(off);
             cfg.ddxRowsConfig.enabled = true; const c = dc.createDecisionCard(n, { state: 'active', treeId: f });
             // a screen with rows is drawn differently by design, but never loses, gains or reorders a word; any other screen is byte for byte the same
-            if (c.querySelector('details.ddx-row')) { fired++; if (words(c) !== aw) lost.push(f + ':' + n.id); }
+            if (c.querySelector('details.ddx-row, .ddx-go')) { fired++; if (words(c) !== aw) lost.push(f + ':' + n.id); }
             else if (norm(c.outerHTML) !== a) diff.push(f + ':' + n.id);
           } catch { /* a node the bare card cannot draw alone */ }
         }
@@ -211,4 +213,88 @@ test('no screen changes unless it has rows, and a screen with rows keeps every w
   assert.ok(out.nodes > 3000, 'the sweep really looked at the trees: ' + out.nodes);
   assert.deepEqual(out.diff, []);
   assert.deepEqual(out.lost, [], 'a screen with rows kept every word');
+});
+
+const NAMES = '**⚠️ DO NOT MISS**\n'
+  + '1. **Numbered one** — Clue: one clue [7] · Rule out: one rule · [Consult](#/tree/stemi)\n'
+  + '2. **Numbered two** — Clue: two clue · Rule out: two rule · [Work it up](#/node/zz)\n'
+  + '3. **Numbered three** — Clue: three clue · Rule out: three rule · [Consult](#/tree/stemi) · [Other](#/tree/dka)\n\n'
+  + '## Group Alpha\n'
+  + '- **One consult** — Clue: a clue · Rule out: a rule · [Consult](#/tree/stemi) · [Work it up](#/node/zz)\n'
+  + '- **Two consults** — Clue: b clue · Rule out: b rule · [Consult](#/tree/stemi) · [Other](#/tree/dka)\n'
+  + '- **No consult** — Clue: c clue · Rule out: c rule\n'
+  + '- **Hub page only** — Clue: d clue · Rule out: d rule · [Work it up](#/node/zz)\n'
+  + '- **A very long diagnosis name that has to wrap onto a second line on a phone screen** — Clue: e clue · Rule out: e rule · [Consult](#/tree/stemi)';
+
+// records what reaches the app's delegated link handler (consult-flow listens on the card's container)
+const listen = () => page.evaluate(() => {
+  window.__hits = [];
+  document.getElementById('fxhost').addEventListener('click', (e) => { const t = e.target.closest('[data-link-type]'); if (t) { e.preventDefault(); window.__hits.push(t.dataset.linkType + ':' + t.dataset.linkId); } });
+});
+const hits = () => page.evaluate(() => window.__hits.splice(0));
+const rowOf = (name) => page.locator('#fxhost details.ddx-row', { has: page.locator('summary strong', { hasText: name }) });
+const isOpen = (row) => row.evaluate((d) => d.open);
+
+test('the name is a link for exactly one consult, never for two, none or an in-hub page', async () => {
+  const on = await render(NAMES);
+  const linked = await page.evaluate(() => [...document.querySelectorAll('#fxhost .ddx-go')].map((a) => [a.textContent, a.getAttribute('href')]));
+  assert.deepEqual(linked, [['Numbered one', '#/tree/stemi'], ['One consult', '#/tree/stemi'], ['A very long diagnosis name that has to wrap onto a second line on a phone screen', '#/tree/stemi']]);
+  await clear();
+  const off = await render(NAMES, { enabled: false }); await clear();
+  assert.equal(on.text, off.text, 'textContent is identical');
+});
+
+test('tapping the name opens the consult and leaves the row shut; the arrow and the empty part still open it', async () => {
+  await render(NAMES); await listen();
+  const row = rowOf('One consult');
+  await row.locator('.ddx-go').click();
+  assert.deepEqual(await hits(), ['tree:stemi']);
+  assert.equal(await isOpen(row), false);
+  await row.locator('summary').click({ position: { x: 22, y: 22 } });
+  assert.equal(await isOpen(row), true);
+  const box = await row.locator('summary').boundingBox();
+  await row.locator('summary').click({ position: { x: box.width - 8, y: 22 } });
+  assert.equal(await isOpen(row), false);
+  assert.deepEqual(await hits(), []);
+  const two = rowOf('Two consults');
+  await two.locator('summary strong').click();
+  assert.equal(await isOpen(two), true, 'a row without a linked name opens from its name as before');
+  await clear();
+});
+
+test('tap areas: name at least 44px high, arrow column at least 44 x 44 clear of the name', async () => {
+  await render(NAMES);
+  const m = await page.evaluate(() => [...document.querySelectorAll('#fxhost details.ddx-row .ddx-go')].map((a) => {
+    a.closest('summary').scrollIntoView({ block: 'center' });
+    const s = a.closest('summary').getBoundingClientRect(), r = a.getClientRects()[0];
+    const hit = document.elementFromPoint(s.left + 43, s.top + s.height / 2);
+    return { h: r.height, left: r.left - s.left, row: s.height, arrowClear: !hit.closest('a') };
+  }));
+  for (const x of m) assert.ok(x.h >= 44 && x.left >= 44 && x.row >= 44 && x.arrowClear, JSON.stringify(x));
+  await clear();
+});
+
+test('can\'t-miss numbered line: the name opens the consult', async () => {
+  await render(NAMES); await listen();
+  const a = page.locator('#fxhost p .ddx-go').first();
+  assert.ok((await a.boundingBox()).height >= 44);
+  await a.click();
+  assert.deepEqual(await hits(), ['tree:stemi']);
+  await clear();
+});
+
+test('keyboard: Enter on the name opens the consult without toggling; Space and Enter on the row still toggle', async () => {
+  await render(NAMES); await listen();
+  const row = rowOf('One consult');
+  await row.locator('.ddx-go').focus();
+  await page.keyboard.press('Enter');
+  assert.deepEqual(await hits(), ['tree:stemi']);
+  assert.equal(await isOpen(row), false);
+  await row.locator('summary').focus();
+  await page.keyboard.press('Space');
+  assert.equal(await isOpen(row), true);
+  await page.keyboard.press('Enter');
+  assert.equal(await isOpen(row), false);
+  assert.deepEqual(await hits(), []);
+  await clear();
 });

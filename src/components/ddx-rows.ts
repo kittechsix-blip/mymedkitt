@@ -9,6 +9,10 @@
 // citation, link and dose-calc buttons keep their listeners); the separators (" — ", " · ") stay in the DOM inside visually
 // hidden .ts-sr spans, so textContent is byte-identical. If it ever differs, the original children are put back.
 // Nothing is stored: the open state of a row lives in the <details> element and nothing else.
+// Name link: when a row, or a line "**Name** — Clue: ... · Rule out: ..." that is not drawn as a row, links to exactly ONE
+// consult, the diagnosis name itself becomes a link to it. It only clicks the line's own consult link, so routing, Back and
+// tracking are the same. No words change. A native <a> inside <summary> (not a button, not a copy of the name outside the row):
+// the text stays in place, a long name wraps like text, Enter opens it, and the "Consult" link in the row is still there.
 // Call drawDiffRows(body) at the very end of typesetBlock (after the bullet / heading / inline passes). Idempotent.
 
 export type RowKind = 'name' | 'clue';
@@ -183,6 +187,45 @@ function drawOne(p: HTMLElement, kind: RowKind): HTMLElement | null {
   return details;
 }
 
+// ---------------------------------------------------------------- the name as a link
+
+/** Which of a line's consult links its name opens: only when they all point to one consult. Ids read "tree" or "tree/node/x". */
+export function consultForName(linkIds: readonly string[]): number {
+  if (new Set(linkIds.map((id) => id.split('/')[0])).size !== 1) return -1;
+  const bare = linkIds.findIndex((id) => !id.includes('/'));
+  return bare < 0 ? 0 : bare;
+}
+
+/** The bold name of a "**Name** — Clue: ... · Rule out: ..." line (after its "- " or "1." marker), else null. */
+function clueLineName(p: HTMLElement): HTMLElement | null {
+  const strong = p.querySelector<HTMLElement>(':scope > strong');
+  if (!strong || strong.children.length) return null;
+  let lead = '';
+  for (let n = p.firstChild; n && n !== strong; n = n.nextSibling) lead += n.textContent ?? '';
+  if (!/^\s*(?:-|\d{1,2}\.)?\s*$/.test(lead)) return null;
+  const rest = (p.textContent ?? '').slice(lead.length + (strong.textContent ?? '').length);
+  return rest.startsWith(DASH_CLUE) && rest.includes(SEP + 'Rule out: ') ? strong : null;
+}
+
+/** Makes the name a link that clicks the line's own consult link. Leaves it alone when there is not exactly one consult. */
+function linkName(line: HTMLElement, strong: HTMLElement): boolean {
+  const links = Array.from(line.querySelectorAll<HTMLElement>('[data-link-type="tree"][data-link-id]'));
+  const at = consultForName(links.map((l) => l.dataset.linkId ?? ''));
+  if (at < 0) return false;
+  const own = links[at];
+  const a = document.createElement('a');
+  a.className = 'body-inline-link ddx-go';
+  a.href = '#/tree/' + own.dataset.linkId;
+  a.append(...Array.from(strong.childNodes));
+  a.addEventListener('click', (e) => {
+    e.preventDefault();   // no row toggle, no second route from the href
+    e.stopPropagation();
+    own.click();
+  });
+  strong.append(a);
+  return true;
+}
+
 /** Draw every row of this body that has the exact shape and a recognised heading. Never throws; a row that cannot be drawn stays as it was. */
 export function drawDiffRows(body: HTMLElement): void {
   if (!ddxRowsConfig.enabled) return;
@@ -204,6 +247,17 @@ export function drawDiffRows(body: HTMLElement): void {
       made.querySelector('summary > strong')?.classList.add('ddx-row__name');
       p.replaceWith(made);
     } catch { /* leave the row as built */ }
+  }
+  for (const line of Array.from(body.children) as HTMLElement[]) {
+    try {
+      if (line.classList.contains('ddx-row')) {
+        const strong = line.querySelector<HTMLElement>(':scope > summary > strong');
+        if (strong && !strong.children.length && linkName(line, strong)) line.classList.add('ddx-row--go');
+      } else if (line.tagName === 'P') {
+        const strong = clueLineName(line);
+        if (strong) linkName(line, strong);
+      }
+    } catch { /* the name stays plain */ }
   }
 }
 

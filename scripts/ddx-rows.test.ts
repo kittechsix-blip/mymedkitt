@@ -1,7 +1,7 @@
 // Differential rows that open on tap: the pure rules. Run: node --test scripts/ddx-rows.test.ts
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { planRow, rowsToOpenForLanding } from '../src/components/ddx-rows.ts';
+import { consultForName, planRow, rowsToOpenForLanding } from '../src/components/ddx-rows.ts';
 
 const REST = ' — Clue: alpha finding · Rule out: beta test';
 
@@ -43,4 +43,12 @@ test('landing falls back to rows holding every asked word, then the best', () =>
 test('landing with nothing matched opens nothing', () => {
   assert.deepEqual(rowsToOpenForLanding(['a b c'], 'zzzz'), [false]);
   assert.deepEqual(rowsToOpenForLanding(['a b c'], ''), [false]);
+});
+
+test('the name links only when the line points to exactly one consult, and prefers the plain consult link', () => {
+  assert.equal(consultForName(['hypoglycemia']), 0);
+  assert.equal(consultForName(['sepsis/node/a', 'sepsis']), 1);
+  assert.equal(consultForName(['hub/node/entry']), 0);
+  assert.equal(consultForName([]), -1);
+  assert.equal(consultForName(['stemi', 'dka']), -1);
 });
