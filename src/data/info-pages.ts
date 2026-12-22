@@ -13473,7 +13473,7 @@ const CA_TOR_RULES: InfoPage = {
     },
     {
       heading: 'ALS rule (EMS, out of hospital)',
-      body: 'Stop in the field if ALL of:\n• Arrest not witnessed by a bystander or EMS\n• No bystander CPR\n• No ROSC before transport\n• No shock delivered before transport\n\nMorrison 2007 derivation (4,673 patients): 100% sensitive for survival, 100% negative predictive value for death [5]. AHA 2025: Class 2a for ALS crews; pooled survival when all four are met 0.01% [4]. Specificity outside North America runs lower (about 96%) [4].',
+      body: 'Stop in the field if ALL of:\n• Arrest not witnessed by a bystander or EMS\n• No bystander CPR\n• No ROSC before transport\n• No shock delivered before transport\n\nMorrison 2007 derivation (4,673 patients): 100% sensitive for survival, 100% negative predictive value for death [5]. AHA 2025: Class 2a for ALS crews; pooled survival when all four are met 0.01% [4]. Pooled specificity 96% (17 studies) [4].',
     },
     {
       heading: 'ETCO₂ Criteria',

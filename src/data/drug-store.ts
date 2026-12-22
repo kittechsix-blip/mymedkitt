@@ -2890,7 +2890,7 @@ const DOPAMINE: DrugEntry = {
   cautions: ['Tachyarrhythmias (dose-dependent)', 'Tissue necrosis with extravasation', 'MAO inhibitor interaction (reduce dose by 90%)', 'Hypovolemia must be corrected first'],
   monitoring: 'Continuous ECG, BP, HR. Central line preferred for high doses. Watch for tachyarrhythmias.',
   notes: 'Second-line to epinephrine for bradycardia per AHA. Dose-dependent receptor activation: D1 (low) → beta-1 (mid) → alpha-1 (high). Less preferred than norepinephrine for septic shock (SOAP II trial).',
-  citations: ['Panchal AR et al. 2023 AHA Focused Update on ACLS. Circulation. 2023.', 'De Backer D et al. Dopamine versus norepinephrine in cardiogenic shock (SOAP II). NEJM. 2010;362(9):779-789.'],
+  citations: ['Panchal AR, et al. Part 3: Adult Basic and Advanced Life Support: 2020 AHA Guidelines for CPR and ECC. Circulation. 2020;142(16 Suppl 2):S366-S468. PMID 33081529', 'De Backer D et al. Dopamine versus norepinephrine in cardiogenic shock (SOAP II). NEJM. 2010;362(9):779-789.'],
 };
 
 const DOLUTEGRAVIR: DrugEntry = {
