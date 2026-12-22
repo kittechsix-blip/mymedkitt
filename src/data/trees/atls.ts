@@ -471,7 +471,7 @@ Photos and sizes: [needle sites, triangle of safety and chest tubes](#/info/atls
     body: `| Situation | What the Chest Tube consult says |
 |---|---|
 | Traumatic pneumothorax under 35 mm on CT, stable, not on positive-pressure ventilation | Observation is supported [73] |
-| Occult pneumothorax (CT only) on a ventilator | The OPTICC trial found selective observation safe, with close monitoring [73] |
+| Occult pneumothorax (CT only) on a ventilator | OPTICC: respiratory distress 38% with observation vs 25% with drainage (p = 0.14, underpowered). 40% of observed patients ventilated more than 5 days needed a drain. Observe only if stable, ventilation is expected to be short, and rescue drainage is immediately available [73] |
 | 35 mm or more, symptomatic, or with blood | Chest tube [73] |
 | Tension signs | Decompress now: [Tension pneumothorax](#/node/atls-tension) [74] |
 
