@@ -60,6 +60,7 @@ const LOCAL_TREE_OVERRIDES = new Set([
   'autoimmune-encephalitis',
   'alcohol-intoxication',
   'abnormal-bleeding-bruising-hub',
+  'dyspnea-hub',
 ]);
 
 // Supabase row types

@@ -1041,9 +1041,9 @@ export const TOOLBAR_CONFIGS = {
         { id: 'cp-imaging-btn', label: 'Imaging', icon: '🔬', action: 'jump', target: 'cp-imaging' },
     ],
     'dyspnea-hub': [
-        { id: 'dysp-wells-pe', label: 'Wells PE', icon: '🧮', action: 'calculator', target: 'wells-pe', pinned: true },
-        { id: 'dysp-geneva', label: 'Geneva', icon: '🧮', action: 'calculator', target: 'revised-geneva', pinned: true },
-        { id: 'dysp-perc', label: 'PERC', icon: '✅', action: 'calculator', target: 'perc-rule', pinned: true },
+        { id: 'dysp-wells-pe', label: 'Wells PE', icon: '🧮', action: 'calculator', target: 'wells-pe' },
+        { id: 'dysp-geneva', label: 'Geneva', icon: '🧮', action: 'calculator', target: 'revised-geneva' },
+        { id: 'dysp-perc', label: 'PERC', icon: '✅', action: 'calculator', target: 'perc-rule' },
         { id: 'dysp-pesi', label: 'PESI', icon: '📊', action: 'calculator', target: 'pesi' },
         { id: 'dysp-curb65', label: 'CURB-65', icon: '🫁', action: 'calculator', target: 'curb-65' },
         { id: 'dysp-psi', label: 'PSI/PORT', icon: '🫁', action: 'calculator', target: 'psi-port' },
@@ -1053,6 +1053,9 @@ export const TOOLBAR_CONFIGS = {
         { id: 'dysp-triage', label: 'Rule In/Out', icon: '🚩', action: 'jump', target: 'dysp-triage' },
         { id: 'dysp-rescue-btn', label: 'Rescue', icon: '💉', action: 'jump', target: 'dysp-rescue' },
         { id: 'dysp-imaging-btn', label: 'Imaging', icon: '🔬', action: 'jump', target: 'dysp-imaging' },
+        { id: 'dysp-ask-btn', label: 'Ask', icon: '❓', action: 'jump', target: 'dysp-ask' },
+        { id: 'dysp-ddx-btn', label: 'Differential', icon: '🔀', action: 'jump', target: 'dysp-ddx' },
+        { id: 'dysp-workup-btn', label: 'Workup', icon: '🧪', action: 'jump', target: 'dysp-workup' },
     ],
     'acute-cyanosis-hypoxemia-hub': [
         { id: 'cyanosis-wells-pe', label: 'Wells PE', icon: '🧮', action: 'calculator', target: 'wells-pe', pinned: true },
