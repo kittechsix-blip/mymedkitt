@@ -164,7 +164,7 @@ export const TORSADES_DE_POINTES_NODES: DecisionNode[] = [
     type: 'info',
     module: 2,
     title: 'Unknown Etiology — Treat as Acquired',
-    body: '**When uncertain, treat as acquired (safer default).**\n\n**Reasoning:**\n• Acquired TdP is >95% of cases in the ED\n• Magnesium is beneficial in both acquired and congenital\n• Overdrive pacing is safe in both\n• Isoproterenol is safe in acquired but harmful in congenital — but you will only reach isoproterenol if refractory to Mg + pacing\n\n**Gather history while treating:**\n• Family history of sudden cardiac death or syncope\n• Prior ECGs (was QT prolonged at baseline?)\n• Current medication list — use QT Drug Checker\n• Recent electrolyte panels\n• Age of onset of symptoms',
+    body: '**When uncertain, treat as acquired (safer default).**\n\n**Reasoning:**\n• Acquired TdP is >95% of cases in the ED\n• Magnesium is beneficial in both acquired and congenital\n• Overdrive pacing is safe in both\n• Isoproterenol is safe in acquired but harmful in congenital. The next screens offer it as a bridge before pacing, so do not give isoproterenol while congenital LQTS is still possible (young patient, family history of sudden death or syncope, adrenergic trigger, long QT on a prior ECG). Use magnesium and pacing instead\n\n**Gather history while treating:**\n• Family history of sudden cardiac death or syncope\n• Prior ECGs (was QT prolonged at baseline?)\n• Current medication list — use QT Drug Checker\n• Recent electrolyte panels\n• Age of onset of symptoms',
     citation: [1, 3],
     next: 'tdp-mg-protocol',
 
