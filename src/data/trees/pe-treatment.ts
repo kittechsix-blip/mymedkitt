@@ -307,7 +307,7 @@ export const PE_TREATMENT_NODES: DecisionNode[] = [
     type: 'info',
     module: 4,
     title: 'VA-ECMO',
-    body: '**Indications:**\n• Refractory cardiogenic shock despite vasopressors/inotropes\n• Cardiac arrest from PE\n• Failed or contraindicated thrombolysis\n\n**Role:** Bridge to reperfusion (systemic lysis, surgical embolectomy, or catheter intervention).\n\n**Outcomes:**\n• Mortality ~57% with ECMO alone (no reperfusion)\n• Better outcomes when ECMO bridges to definitive clot removal\n\n**Requirements:**\n• ECMO center capability\n• Multidisciplinary PERT coordination\n• Rapid cannulation team',
+    body: '**Indications:**\n• Refractory cardiogenic shock despite vasopressors/inotropes\n• Cardiac arrest from PE\n• Failed or contraindicated thrombolysis\n\n**Role:** Bridge to reperfusion (systemic lysis, surgical embolectomy, or catheter intervention).\n\n**Outcomes:**\n• 90-day survival 47% in a 17-patient VA-ECMO series (Corsi 2017, Crit Care); ECMO is a bridge to reperfusion, not a stand-alone therapy\n• Better outcomes when ECMO bridges to definitive clot removal\n\n**Requirements:**\n• ECMO center capability\n• Multidisciplinary PERT coordination\n• Rapid cannulation team',
     citation: [6, 10],
     next: 'pe-anticoag-selection',
 
