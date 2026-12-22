@@ -217,7 +217,8 @@ Major risks:
 
 Avoid/caution:
 - Shock, severe hypovolemia, tenuous preload, severe RV failure, elderly/frail without major dose reduction.
-- No analgesia: pair with analgesic when procedure is painful.`,
+- No analgesia: pair with analgesic when procedure is painful.
+- Contraindicated (DIPRIVAN label): known hypersensitivity to propofol or its components, or a history of anaphylaxis to eggs, egg products, soybeans or soy products.`,
         recommendation: 'Use propofol when rapid titratable hypnosis and rapid recovery are the priority and airway/BP rescue are ready.',
         treatment: {
             firstLine: {
