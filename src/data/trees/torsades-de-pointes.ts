@@ -380,7 +380,7 @@ export const TORSADES_DE_POINTES_CITATIONS: Citation[] = [
   { num: 5, text: 'Drew BJ, et al. Prevention of Torsade de Pointes in Hospital Settings: AHA/ACCF Scientific Statement. Circulation. 2010;121(8):1047-1060.' },
   { num: 6, text: 'Woosley RL, Heise CW, Romero KA. www.CredibleMeds.org, QTdrugs List. AZCERT, Inc. Oro Valley, AZ.' },
   { num: 7, text: 'Priori SG, et al. 2015 ESC Guidelines for the Management of Patients with Ventricular Arrhythmias and the Prevention of Sudden Cardiac Death. Eur Heart J. 2015;36(41):2793-2867.' },
-  { num: 8, text: 'Tzivoni D, et al. Treatment of Torsade de Pointes with Magnesium Sulfate. Circulation. 1988;77(2):392-397.' },
+  { num: 8, text: 'Tzivoni D, et al. Treatment of Torsade de Pointes with Magnesium Sulfate. Circulation. 1988;77(2):392-397. PMID 3338130' },
   { num: 9, text: 'Yates C, Manini AF. Utility of the Electrocardiogram in Drug Overdose and Poisoning: ACEP Toxicology Section Clinical Policy. 2012.' },
   { num: 10, text: 'Roden DM. Drug-Induced Prolongation of the QT Interval. NEJM. 2004;350(10):1013-1022.' },
 ];
