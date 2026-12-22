@@ -170,7 +170,7 @@ export const HTN_PREGNANCY_NODES: DecisionNode[] = [
       },
       {
         label: 'Preeclampsia — no severe features',
-        description: 'HTN + proteinuria or end-organ, BP <160/110, platelets ≥100K, LFTs normal',
+        description: 'HTN + proteinuria and NO severe feature: BP <160/110, platelets ≥100K, LFTs <2× ULN, Cr ≤1.1 (not doubled), no pulmonary edema, no new headache or visual symptoms. Any end-organ finding = severe features.',
         next: 'htnp-pe-no-severe',
       },
       {
