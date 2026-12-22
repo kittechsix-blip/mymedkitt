@@ -373,7 +373,7 @@ export const TORSADES_DE_POINTES_MODULE_LABELS: string[] = [
 ];
 
 export const TORSADES_DE_POINTES_CITATIONS: Citation[] = [
-  { num: 1, text: 'Farkas J. Torsades de Pointes (TdP). EMCrit Internet Book of Critical Care. https://emcrit.org/ibcc/torsades/' },
+  { num: 1, text: 'Farkas J. Ventricular arrhythmias (torsade de pointes section). EMCrit Internet Book of Critical Care. https://emcrit.org/ibcc/tdp/' },
   { num: 2, text: 'Nickson C. Torsades de Pointes — An Evidence-Based Approach. First10EM. https://first10em.com/torsades/' },
   { num: 3, text: 'Kalus JS. Torsades de Pointes. StatPearls [Internet]. Updated 2024. https://www.ncbi.nlm.nih.gov/books/NBK459388/' },
   { num: 4, text: 'Wigginton JG, et al. Part 9: Adult Advanced Life Support: 2025 American Heart Association Guidelines for CPR and ECC. Circulation. 2025;152(suppl 2):S538-S577. doi: 10.1161/CIR.0000000000001376' },
