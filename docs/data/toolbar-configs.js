@@ -1072,6 +1072,9 @@ export const TOOLBAR_CONFIGS = {
         { id: 'rescue', label: 'Rescue', icon: '💉', action: 'jump', target: 'ams-rescue' },
         { id: 'imaging', label: 'Imaging', icon: '🔬', action: 'jump', target: 'ams-imaging' },
         { id: 'stop', label: 'Stop', icon: '🛑', action: 'overlay', target: 'ams-stop' },
+        { id: 'ams-ask-btn', label: 'Ask', icon: '❓', action: 'jump', target: 'ams-ask' },
+        { id: 'ams-ddx-btn', label: 'Differential', icon: '🔀', action: 'jump', target: 'ams-ddx' },
+        { id: 'ams-workup-btn', label: 'Workup', icon: '🧪', action: 'jump', target: 'ams-workup' },
     ],
     'generalized-weakness-hub': [
         { id: 'steps', label: 'Steps', icon: '📋', action: 'overlay', target: 'gw-steps' },
