@@ -3,7 +3,7 @@
 // 6 modules: Initial Assessment → Stage Classification → Risk Assessment & Testing → Test Interpretation → Treatment → Special Populations & Disposition
 // 32 nodes total.
 export const SYPHILIS_CRITICAL_ACTIONS = [
-    { text: 'Pregnancy: Penicillin is the ONLY acceptable treatment - desensitization MANDATORY if PCN-allergic', nodeId: 'syph-treat-pregnancy' },
+    { text: 'Pregnancy: Penicillin is the ONLY acceptable treatment - urgent Allergy assessment if PCN allergy reported', nodeId: 'syph-treat-pregnancy' },
     { text: 'Ocular/otosyphilis = neurosyphilis treatment (IV Penicillin G) regardless of CSF findings - do NOT delay for LP', nodeId: 'syph-neuro-route' },
     { text: 'Benzathine PCN-G does NOT achieve treponemicidal CSF levels - inadequate for neurosyphilis', nodeId: 'syph-neuro-route' },
     { text: 'Early syphilis (primary/secondary/early latent): Benzathine PCN-G 2.4M units IM × 1 dose', nodeId: 'syph-treat-early' },
@@ -133,10 +133,10 @@ export const SYPHILIS_NODES = [
         type: 'info',
         module: 1,
         title: 'Syphilis in Pregnancy',
-        body: 'Syphilis in pregnancy is a **public health emergency**. Congenital syphilis cases increased 755% from 2012-2022 (3,761 cases in 2022), with 282 stillbirths and infant deaths. [3][10][11]\n\n**Critical rules:**\n• ALL pregnant patients with syphilis must receive **penicillin** — there are **NO adequate alternatives**\n• If PCN-allergic: **desensitization is MANDATORY** (oral protocol preferred, can be done in ED/L&D with monitoring)\n• Vertical transmission risk is highest in primary/secondary syphilis but can occur at any stage\n\n**Screening schedule:**\n• First prenatal visit\n• Beginning of third trimester (28 weeks)\n• At delivery (in high-prevalence areas)\n\n**Jarisch-Herxheimer retext:** Can precipitate preterm labor and fetal distress. Monitor with continuous fetal monitoring × 24h if viable gestational age. [3][12]\n\n[Congenital Syphilis Risks & Signs](#/info/syph-congenital)',
-        citation: [3, 10, 11, 12],
+        body: 'Syphilis in pregnancy is a **public health emergency**. Congenital syphilis cases increased 755% from 2012-2022 (3,761 cases in 2022), with 282 stillbirths and infant deaths. [3][10][11]\n\n**Critical rules:**\n• ALL pregnant patients with syphilis must receive **penicillin** — there are **NO adequate alternatives**\n• PCN allergy → [Penicillin desensitization protocol](#/info/syph-pcn-desensitization) [49]. Consult Allergy and OB urgently. Exclude severe delayed reactions before proceeding.\n• Vertical transmission risk is highest in primary/secondary syphilis but can occur at any stage\n\n**Screening schedule:**\n• First prenatal visit\n• Beginning of third trimester (28 weeks)\n• At delivery (in high-prevalence areas)\n\n**Jarisch-Herxheimer reaction:** Can precipitate preterm labor and fetal distress. Coordinate fetal monitoring with OB by gestational age. [3][12]\n\n[Congenital Syphilis Risks & Signs](#/info/syph-congenital)',
+        citation: [3, 10, 11, 12, 49, 50],
         next: 'syph-stage-classify',
-        summary: 'Pregnancy: PCN ONLY effective — desensitize if allergic; congenital syphilis up 755%; Jarisch-Herxheimer can cause preterm labor',
+        summary: 'Pregnancy: PCN ONLY effective — urgent Allergy assessment; congenital syphilis up 755%; Jarisch-Herxheimer can cause preterm labor',
         safetyLevel: 'critical',
     },
     // =====================================================================
@@ -413,7 +413,7 @@ export const SYPHILIS_NODES = [
             },
             {
                 label: 'Pregnant',
-                description: 'PCN ONLY — desensitize if allergic',
+                description: 'Pregnancy: urgent Allergy and OB assessment',
                 next: 'syph-treat-pregnancy',
                 urgency: 'urgent',
             },
@@ -483,8 +483,8 @@ export const SYPHILIS_NODES = [
         type: 'question',
         module: 5,
         title: 'Penicillin Allergy Alternatives',
-        body: '**Desensitization preferred** — PCN is the only proven curative therapy. [1][5][31][33]\n\n⚠️ **Azithromycin NOT recommended** — macrolide resistance documented, treatment failures in US. [34][35][36]',
-        citation: [1, 5, 31, 33, 34, 35, 36],
+        body: 'Pregnant? [Penicillin desensitization protocol](#/info/syph-pcn-desensitization) [49]. Exclude severe delayed reactions first.\n\n**Desensitization preferred** — PCN is the only proven curative therapy. [1][5][31][33]\n\n⚠️ **Azithromycin NOT recommended** — macrolide resistance documented, treatment failures in US. [34][35][36]',
+        citation: [1, 5, 31, 33, 34, 35, 36, 49, 50],
         options: [
             {
                 label: 'Non-Pregnant, Early Syphilis',
@@ -503,7 +503,7 @@ export const SYPHILIS_NODES = [
             },
             {
                 label: 'Pregnant — Any Stage',
-                description: 'MUST desensitize — no alternatives',
+                description: 'Pregnancy: urgent Allergy and OB assessment',
                 next: 'syph-treat-pregnancy',
                 urgency: 'critical',
             },
@@ -569,9 +569,9 @@ export const SYPHILIS_NODES = [
         type: 'result',
         module: 6,
         title: 'Syphilis in Pregnancy — Treatment',
-        body: '**Penicillin is the ONLY acceptable treatment.** No alternatives prevent congenital syphilis. [3][10][11][12]\n\n**PCN-allergic:** Desensitization is **MANDATORY** (oral protocol preferred, can be done in ED/L&D).\n\n**Treatment:** Same as non-pregnant — Early: 2.4M units × 1; Late: 2.4M units weekly × 3\n\n**Jarisch-Herxheimer in pregnancy:** Can precipitate preterm labor. Continuous fetal monitoring × 24h if viable GA. Do NOT delay treatment.\n\n**Inadequate for congenital prevention:**\n• Non-penicillin regimen\n• Treatment <30 days before delivery\n• No 4-fold titer decline',
-        recommendation: 'PCN per stage. PCN-allergic: desensitize. Fetal monitoring if viable GA. OB involvement mandatory.',
-        citation: [3, 10, 11, 12],
+        body: "[Penicillin desensitization protocol](#/info/syph-pcn-desensitization)\n\n**Reported allergy:** Call Allergy and OB now. For immediate hypersensitivity, arrange allergist-led inpatient desensitization with continuous monitoring. Severe delayed reactions (SJS/TEN, DRESS or organ injury) require urgent specialist management. **Do not challenge or desensitize** in that setting. [49]\n\n**Penicillin G is the only proven therapy for fetal infection.** [50][51]\n\n**Primary, secondary or early latent:** Benzathine penicillin G (Bicillin L-A) 2.4 million units IM once. Consider an additional dose 1 week later in pregnancy.\n\n**Late latent or unknown duration:** 2.4 million units benzathine penicillin G IM weekly for 3 doses. If more than 9 days elapse between doses, restart the full series.\n\n**Neuro, ocular or otic disease:** Urgent specialist evaluation for IV aqueous crystalline penicillin G. IM benzathine alone is inadequate.\n\nCoordinate monitoring with OB. Jarisch-Herxheimer fever may precipitate contractions or fetal distress. Do not delay treatment. Seek urgent obstetric evaluation for fever, contractions or decreased fetal movement.\n\nDelivery within 30 days of initiating therapy suggests inadequate treatment. Lack of a fourfold titer decline by delivery alone does not establish failure.",
+        recommendation: 'Treat promptly by stage. Involve OB and Allergy for suspected penicillin allergy.',
+        citation: [3, 10, 11, 12, 49, 50, 51],
         treatment: {
             firstLine: {
                 drug: 'Benzathine Penicillin G',
@@ -583,13 +583,13 @@ export const SYPHILIS_NODES = [
             },
             pcnAllergy: {
                 drug: 'Penicillin desensitization',
-                dose: 'Per protocol',
-                route: 'Oral (preferred)',
-                frequency: 'Single procedure',
-                duration: 'Then treat per stage',
-                notes: 'MANDATORY — can be done in ED/L&D',
+                dose: 'See linked protocol after Allergy evaluation',
+                route: 'Allergist-selected',
+                frequency: 'Temporary tolerance only',
+                duration: 'Follow with definitive treatment',
+                notes: 'Monitored inpatient setting. Exclude severe delayed reactions.',
             },
-            monitoring: 'Fetal monitoring × 24h if viable GA; monthly RPR until delivery',
+            monitoring: 'Coordinate maternal and fetal monitoring and repeat titers with OB.',
         },
         next: 'syph-disposition',
     },
@@ -749,4 +749,7 @@ export const SYPHILIS_CITATIONS = [
     { num: 46, text: 'Ghanem KG, Ram S, Rice PA. The modern epidemic of syphilis. N Engl J Med. 2020;382(9):845-854.' },
     { num: 47, text: 'Hook EW, Dionne JA, Workowski K, et al. One dose versus three doses of benzathine penicillin G in early syphilis. N Engl J Med. 2025;393(9):869-878.' },
     { num: 48, text: 'Park IU, Tran A, Pereira L, Fakile Y. Sensitivity and specificity of treponemal-specific tests for the diagnosis of syphilis. Clin Infect Dis. 2020;71(Suppl 1):S13-S20.' },
+    { num: 49, text: 'CDC. Managing Persons Who Have a History of Penicillin Allergy. https://www.cdc.gov/std/treatment-guidelines/penicillin-allergy.htm' },
+    { num: 50, text: 'CDC. Syphilis During Pregnancy. https://www.cdc.gov/std/treatment-guidelines/syphilis-pregnancy.htm' },
+    { num: 51, text: 'CDC. Latent Syphilis. https://www.cdc.gov/std/treatment-guidelines/latent-syphilis.htm' },
 ];

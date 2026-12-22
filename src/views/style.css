@@ -3665,6 +3665,22 @@ img[data-full-size]:focus-visible { outline: 3px solid var(--color-primary, #8A3
   background: transparent;
 }
 
+/* Keep the penicillin dose visible beside its volume on small screens. */
+[data-info-page-id="syph-pcn-desensitization"] .info-page-comparison-table {
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+[data-info-page-id="syph-pcn-desensitization"] .info-page-comparison-table :is(th, td) {
+  min-width: 0;
+  width: auto;
+  padding: 8px;
+  text-align: right;
+}
+[data-info-page-id="syph-pcn-desensitization"] .info-page-comparison-table :is(th, td):first-child {
+  text-align: center;
+  box-shadow: none;
+}
+
 /* Header row: quiet paper strip, sentence case, umber rule beneath */
 .info-page-comparison-table th {
   position: sticky;

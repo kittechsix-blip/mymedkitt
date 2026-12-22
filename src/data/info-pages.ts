@@ -7594,6 +7594,209 @@ const SYPH_TESTING_ALGORITHM: InfoPage = {
   ],
 };
 
+const SYPH_PCN_DESENSITIZATION: InfoPage = {
+  id: "syph-pcn-desensitization",
+  title: "Penicillin Desensitization in Pregnancy",
+  subtitle: "Syphilis • Inpatient Allergy protocol",
+  sections: [
+    {
+      heading: "1. Confirm eligibility with Allergy and OB",
+      body: "**Monitored inpatient procedure only.** Consult Allergy, OB and ID urgently. Transfer if expertise or resuscitation capability is unavailable. Penicillin G is the only proven treatment for fetal infection. [1][2]\n\n**Stop for severe delayed reactions** including SJS/TEN, DRESS, AGEP, hemolysis, hepatitis or interstitial nephritis. Avoid beta-lactams. No skin testing, challenge or desensitization here. Obtain urgent tertiary guidance.\n\nClarify symptoms, timing and subsequent tolerance. Isolated GI intolerance is unlikely to be allergy. If appropriate, Allergy can perform skin testing followed, if negative, by observed amoxicillin challenge with pregnancy support available. If both are negative, treat normally. For confirmed or strongly suspected immediate allergy, Allergy selects the inpatient protocol. Prior anaphylaxis requires individualized risk assessment."
+    },
+    {
+      heading: "2. Prepare before the first dose",
+      body: "**Published oral example** from CDC 2015 Table 1 [3]. Use only with local Allergy and pharmacy approval. This is neither a diagnostic challenge nor definitive therapy.\n\nConfirm clinical stability and consent. Establish IV access. Record baseline vitals, monitor SpO₂ and rhythm continuously and coordinate fetal monitoring with OB according to gestation. Have IM epinephrine, oxygen, fluids and airway equipment immediately available.\n\nPharmacy prepares three **oral penicillin V suspensions** in units/mL. Label each oral syringe with step, concentration, volume and units. Independently verify each dose, especially steps 8 and 11. Never substitute injectable penicillin or read units as mg."
+    },
+    {
+      heading: "3. Reassess before every dose",
+      body: "Check symptoms and vital signs before advancing. Dilute each measured aliquot in approximately 30 mL water and give orally. Allow **15 to 30 minutes between doses** per Allergy orders. Advance only if tolerated. [3]\n\n**Hold immediately for any reaction.** For suspected anaphylaxis give IM epinephrine immediately, call resuscitation and OB teams, position left lateral and support airway, breathing and circulation. [Anaphylaxis pathway](#/tree/anaphylaxis)\n\nAfter a reaction, emesis or interruption, do not repeat or advance automatically. Allergy must reassess and direct any restart."
+    },
+    {
+      heading: "Steps 1–7 · 1,000 units/mL",
+      body: "Penicillin V 1,000 units/mL by mouth. [3]",
+      comparisonTable: {
+        columns: [
+          {
+            key: "step",
+            label: "Step"
+          },
+          {
+            key: "volume",
+            label: "mL"
+          },
+          {
+            key: "dose",
+            label: "Dose (units)"
+          }
+        ],
+        rows: [
+          {
+            cells: {
+              step: "1",
+              volume: "0.1",
+              dose: "100"
+            }
+          },
+          {
+            cells: {
+              step: "2",
+              volume: "0.2",
+              dose: "200"
+            }
+          },
+          {
+            cells: {
+              step: "3",
+              volume: "0.4",
+              dose: "400"
+            }
+          },
+          {
+            cells: {
+              step: "4",
+              volume: "0.8",
+              dose: "800"
+            }
+          },
+          {
+            cells: {
+              step: "5",
+              volume: "1.6",
+              dose: "1,600"
+            }
+          },
+          {
+            cells: {
+              step: "6",
+              volume: "3.2",
+              dose: "3,200"
+            }
+          },
+          {
+            cells: {
+              step: "7",
+              volume: "6.4",
+              dose: "6,400"
+            }
+          }
+        ]
+      }
+    },
+    {
+      heading: "Steps 8–10 · 10,000 units/mL",
+      body: "**Change concentration.** Penicillin V 10,000 units/mL by mouth. [3]",
+      comparisonTable: {
+        columns: [
+          {
+            key: "step",
+            label: "Step"
+          },
+          {
+            key: "volume",
+            label: "mL"
+          },
+          {
+            key: "dose",
+            label: "Dose (units)"
+          }
+        ],
+        rows: [
+          {
+            cells: {
+              step: "8",
+              volume: "1.2",
+              dose: "12,000"
+            }
+          },
+          {
+            cells: {
+              step: "9",
+              volume: "2.4",
+              dose: "24,000"
+            }
+          },
+          {
+            cells: {
+              step: "10",
+              volume: "4.8",
+              dose: "48,000"
+            }
+          }
+        ]
+      }
+    },
+    {
+      heading: "Steps 11–14 · 80,000 units/mL",
+      body: "**Change concentration.** Penicillin V 80,000 units/mL by mouth. [3]",
+      comparisonTable: {
+        columns: [
+          {
+            key: "step",
+            label: "Step"
+          },
+          {
+            key: "volume",
+            label: "mL"
+          },
+          {
+            key: "dose",
+            label: "Dose (units)"
+          }
+        ],
+        rows: [
+          {
+            cells: {
+              step: "11",
+              volume: "1",
+              dose: "80,000"
+            }
+          },
+          {
+            cells: {
+              step: "12",
+              volume: "2",
+              dose: "160,000"
+            }
+          },
+          {
+            cells: {
+              step: "13",
+              volume: "4",
+              dose: "320,000"
+            }
+          },
+          {
+            cells: {
+              step: "14",
+              volume: "8",
+              dose: "640,000"
+            }
+          }
+        ]
+      }
+    },
+    {
+      heading: "4. Observe, then treat syphilis",
+      body: "After step 14 (cumulative 1,296,700 units), observe for **30 minutes** before parenteral penicillin. If stable, proceed promptly under supervision. Continue observation per Allergy and OB. [2][3]\n\n**Primary, secondary or early latent:** Benzathine penicillin G (Bicillin L-A) 2.4 million units IM once. Consider an additional dose 1 week later in pregnancy.\n\n**Late latent or unknown duration:** 2.4 million units benzathine penicillin G IM weekly for 3 doses. If more than 9 days elapse between doses, restart the full series.\n\n**Neuro, ocular or otic disease:** Urgent specialist evaluation for IV aqueous crystalline penicillin G. IM benzathine alone is inadequate.\n\n**Tolerance is temporary.** Document the reaction history and procedure. Do not remove the allergy label on this basis. Arrange an Allergy plan before each subsequent dose or after a gap. Repeat desensitization may be required.\n\nCoordinate monitoring with OB. Jarisch-Herxheimer fever may precipitate contractions or fetal distress. Do not delay treatment. Seek urgent obstetric evaluation for fever, contractions or decreased fetal movement.\n\nDelivery within 30 days of initiating therapy suggests inadequate treatment. Lack of a fourfold titer decline by delivery alone does not establish failure."
+    }
+  ],
+  citations: [
+    { num: 4, text: 'CDC. Latent Syphilis. https://www.cdc.gov/std/treatment-guidelines/latent-syphilis.htm' },
+    {
+      num: 1,
+      text: "CDC. Managing Persons Who Have a History of Penicillin Allergy. https://www.cdc.gov/std/treatment-guidelines/penicillin-allergy.htm"
+    },
+    {
+      num: 2,
+      text: "CDC. Syphilis During Pregnancy. https://www.cdc.gov/std/treatment-guidelines/syphilis-pregnancy.htm"
+    },
+    {
+      num: 3,
+      text: "CDC. 2015 STD Treatment Guidelines, Table 1. Wendel et al. Oral penicillin V schedule. https://www.cdc.gov/mmwr/preview/mmwrhtml/rr6403a1.htm#Tab1"
+    }
+  ]
+};
+
 const SYPH_TREATMENT_TABLE: InfoPage = {
   id: 'syph-treatment-table',
   title: 'Syphilis Treatment Summary',
@@ -7613,7 +7816,7 @@ const SYPH_TREATMENT_TABLE: InfoPage = {
     },
     {
       heading: 'Pregnancy (Any Stage)',
-      body: '**Penicillin is the ONLY acceptable treatment.**\n\nSame dosing as non-pregnant by stage. If PCN-allergic \u2192 **desensitization is mandatory** (no alternatives proven for congenital syphilis prevention).\n\nMonitor for Jarisch-Herxheimer reaction with fetal monitoring \u00D7 24h if viable gestational age.\n\nInadequate for preventing congenital syphilis:\n\u2022 Non-penicillin regimen used\n\u2022 Treatment < 30 days before delivery\n\u2022 No documented 4-fold titer decline',
+      body: "[Penicillin desensitization protocol](#/info/syph-pcn-desensitization)\n\n**Reported allergy:** Call Allergy and OB now. For immediate hypersensitivity, arrange allergist-led inpatient desensitization with continuous monitoring. Severe delayed reactions (SJS/TEN, DRESS or organ injury) require urgent specialist management. **Do not challenge or desensitize** in that setting. [49][50][51]\n\n**Primary, secondary or early latent:** Benzathine penicillin G (Bicillin L-A) 2.4 million units IM once. Consider an additional dose 1 week later in pregnancy.\n\n**Late latent or unknown duration:** 2.4 million units benzathine penicillin G IM weekly for 3 doses. If more than 9 days elapse between doses, restart the full series.\n\n**Neuro, ocular or otic disease:** Urgent specialist evaluation for IV aqueous crystalline penicillin G. IM benzathine alone is inadequate.\n\nCoordinate monitoring with OB. Jarisch-Herxheimer fever may precipitate contractions or fetal distress. Do not delay treatment. Seek urgent obstetric evaluation for fever, contractions or decreased fetal movement.\n\nDelivery within 30 days of initiating therapy suggests inadequate treatment. Lack of a fourfold titer decline by delivery alone does not establish failure.",
     },
     {
       heading: 'Doxycycline Post-Exposure Prophylaxis (DoxyPEP)',
@@ -7621,6 +7824,9 @@ const SYPH_TREATMENT_TABLE: InfoPage = {
     },
   ],
   citations: [
+    { num: 49, text: 'CDC. Penicillin Allergy. https://www.cdc.gov/std/treatment-guidelines/penicillin-allergy.htm' },
+    { num: 50, text: 'CDC. Syphilis During Pregnancy. https://www.cdc.gov/std/treatment-guidelines/syphilis-pregnancy.htm' },
+    { num: 51, text: 'CDC. Latent Syphilis. https://www.cdc.gov/std/treatment-guidelines/latent-syphilis.htm' },
     { num: 5, text: 'Hazra A, et al. CDC STI Treatment Guidelines, 2021. JAMA. 2022;327(9):870-871.' },
     { num: 42, text: 'Luetkemeyer AF, et al. Postexposure doxycycline to prevent bacterial STIs. N Engl J Med. 2023;388(14):1296-1306.' },
     { num: 43, text: 'Molina JM, et al. Doxycycline PEP in MSM. Lancet Infect Dis. 2018;18(3):308-317.' },
@@ -7701,10 +7907,13 @@ const SYPH_CONGENITAL: InfoPage = {
     },
     {
       heading: 'Prevention',
-      body: '**Screen ALL pregnant women:**\n\u2022 First prenatal visit\n\u2022 Third trimester (28 weeks)\n\u2022 At delivery (in high-prevalence areas)\n\n**Treatment:** Penicillin is the ONLY acceptable treatment in pregnancy. Desensitize if allergic.\n\n**Inadequate treatment (infant at risk):**\n\u2022 Mother received non-penicillin regimen\n\u2022 Treatment completed < 30 days before delivery\n\u2022 No documented 4-fold titer decline\n\u2022 No treatment during pregnancy\n\n**Newborn treatment:** Aqueous crystalline penicillin G 50,000 units/kg IV q12h (< 7 days old) or q8h (> 7 days) \u00D7 10 days.',
+      body: '**Screen ALL pregnant women:**\n\u2022 First prenatal visit\n\u2022 Third trimester (28 weeks)\n\u2022 At delivery (in high-prevalence areas)\n\n**Treatment:** Penicillin is the ONLY acceptable treatment in pregnancy. [Penicillin desensitization protocol](#/info/syph-pcn-desensitization) for suspected immediate allergy after Allergy evaluation. Exclude severe delayed reactions. [49][50]\n\n**Inadequate treatment (infant at risk):**\n\u2022 Mother received non-penicillin regimen\n\u2022 Treatment initiated < 30 days before delivery\n\u2022 Maternal titer at delivery fourfold above pretreatment titer\n\u2022 No treatment during pregnancy\n\n**Newborn treatment:** Aqueous crystalline penicillin G 50,000 units/kg IV q12h (< 7 days old) or q8h (> 7 days) \u00D7 10 days.',
     },
   ],
   citations: [
+    { num: 49, text: 'CDC. Penicillin Allergy. https://www.cdc.gov/std/treatment-guidelines/penicillin-allergy.htm' },
+    { num: 50, text: 'CDC. Syphilis During Pregnancy. https://www.cdc.gov/std/treatment-guidelines/syphilis-pregnancy.htm' },
+    { num: 51, text: 'CDC. Latent Syphilis. https://www.cdc.gov/std/treatment-guidelines/latent-syphilis.htm' },
     { num: 3, text: 'Eppes CS, et al. Syphilis in pregnancy. Am J Obstet Gynecol. 2022;227(6):822-838.' },
     { num: 4, text: 'CDC. STI Surveillance, 2024 (provisional). 2025.' },
     { num: 11, text: 'Wan Z, et al. Maternal syphilis treatment and pregnancy outcomes. BMC Pregnancy Childbirth. 2020;20(1):648.' },
@@ -33015,6 +33224,7 @@ export const INFO_PAGES: Record<string, InfoPage> = {
   'syph-steps-summary': SYPH_STEPS_SUMMARY,
   'syph-stages': SYPH_STAGES,
   'syph-testing-algorithm': SYPH_TESTING_ALGORITHM,
+  'syph-pcn-desensitization': SYPH_PCN_DESENSITIZATION,
   'syph-treatment-table': SYPH_TREATMENT_TABLE,
   'syph-jarisch-herxheimer': SYPH_JARISCH_HERXHEIMER,
   'syph-partner-notification': SYPH_PARTNER_NOTIFICATION,
