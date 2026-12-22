@@ -210,13 +210,13 @@ Bleeding that is not external, or that continues, is a transfusion and source-co
 | ACS TQIP 2026 | Balanced resuscitation, ideally 1:1:1 red cells, plasma, platelets, or low-titer whole blood. [7] |
 | PROPPR, 1:1:1 against 1:1:2 | 24-hour mortality 12.7% vs 17.0% (P = .12). Death from bleeding by 24 hours 9.2% vs 14.6% (P = .03). [13] |
 | European 2023 | Fibrinogen concentrate or cryoprecipitate with red cells, or plasma to red cells at least 1:2. [2] |
-| Whole blood trial, 2026 | 30-day mortality 25.9% vs 20.5% with whole blood, adjusted OR 1.24 (0.87 to 1.76; P = 0.24). [19] |
+| Whole blood trial, 2026 (prehospital, air medical) | 30-day mortality 25.9% with whole blood vs 20.5% with components, adjusted OR 1.24 (0.87 to 1.76; P = 0.24). [19] |
 
 **Calcium: no trial, two sources**
 
 | Source | Says |
 |---|---|
-| ACS TQIP 2026 | Consider calcium after each 2 or more units: calcium chloride 10% 20 mg/kg IV (maximum 1 g) or calcium gluconate 10% 40 mg/kg IV (maximum 2 g). Not in the line that carries blood products. [7] |
+| ACS TQIP 2026 | Consider calcium after each 2 or more units: calcium chloride 10% 20 mg/kg IV (maximum 1 g) or calcium gluconate 10% 40 mg/kg IV (maximum 2 g). ACS adjusts the dose for children: calcium chloride 5 mg/kg by slow IV injection or calcium gluconate 50 mg/kg IV, each at a maximum rate of 100 mg/min. Not in the line that carries blood products. [7] |
 | European 2023 | Keep ionised calcium in the normal range (1.1 to 1.3 mmol/L) and give calcium chloride for low levels. No dose. [2] |
 
 **REBOA: the trial and the guideline disagree**
@@ -285,7 +285,7 @@ All patients, within 8 hours: death from bleeding 4.9% vs 5.7% (RR 0.85); death 
                 route: 'IV',
                 frequency: 'Once',
                 duration: 'As soon as possible after the massive hemorrhage protocol starts',
-                notes: 'ACS TQIP 2026, adults.',
+                notes: 'ACS TQIP 2026, adults. ACS caution: do not give more than 2 g in total. Count any dose given before arrival.',
             },
             monitoring: 'Write down the time of injury and the time the first dose starts.',
         },
@@ -457,7 +457,7 @@ Photos and sizes: [needle sites, triangle of safety and chest tubes](#/info/atls
         body: `| Situation | What the Chest Tube consult says |
 |---|---|
 | Traumatic pneumothorax under 35 mm on CT, stable, not on positive-pressure ventilation | Observation is supported [73] |
-| Occult pneumothorax (CT only) on a ventilator | The OPTICC trial found selective observation safe, with close monitoring [73] |
+| Occult pneumothorax (CT only) on a ventilator | OPTICC: respiratory distress 38% with observation vs 25% with drainage (p = 0.14, underpowered). 40% of observed patients ventilated more than 5 days needed a drain. Observe only if stable, ventilation is expected to be short, and rescue drainage is immediately available [73] |
 | 35 mm or more, symptomatic, or with blood | Chest tube [73] |
 | Tension signs | Decompress now: [Tension pneumothorax](#/node/atls-tension) [74] |
 
