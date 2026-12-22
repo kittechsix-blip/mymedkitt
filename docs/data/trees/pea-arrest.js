@@ -20,7 +20,7 @@ export const PEA_ARREST_NODES = [
         type: 'info',
         module: 1,
         title: 'PEA Arrest: Recognition',
-        body: '[PEA Arrest Steps Summary](#/info/pea-steps-summary)\n\n**Pulseless Electrical Activity (PEA):** organized rhythm on the monitor with NO palpable pulse.\n\nPEA is NOT a single diagnosis — it is a presentation with a treatable cause.\n\n**Immediate actions:**\n• Begin high-quality CPR\n• Attach ETCO₂ immediately — target >20 mmHg\n• POCUS at first pulse check\n• Obtain IV/IO access\n• Identify and treat reversible causes',
+        body: '[PEA Arrest Steps Summary](#/info/pea-steps-summary)\n\n**Pulseless Electrical Activity (PEA):** organized rhythm on the monitor with NO palpable pulse.\n\nPEA is NOT a single diagnosis — it is a presentation with a treatable cause.\n\n**Immediate actions:**\n• Begin high-quality CPR\n• Attach ETCO₂ immediately — target at least 10 mmHg, ideally 20 or higher\n• POCUS at first pulse check\n• Obtain IV/IO access\n• Identify and treat reversible causes',
         images: [
             { src: 'images/pea-arrest/pea-ecg.svg', alt: 'ECG rhythm strip showing organized QRS complexes with a flat arterial line, no palpable pulse (PEA)', caption: 'PEA rhythm — organized QRS complexes without a perfusing pulse. NOT shockable. Focus on CPR + identifying reversible causes (H\'s and T\'s). Original diagram, myMedKitt.' },
         ],
@@ -68,12 +68,12 @@ export const PEA_ARREST_NODES = [
         type: 'question',
         module: 2,
         title: 'PREM: Pseudo-PEA Assessment',
-        body: '**PREM (cardiac motion present) = pseudo-PEA = profound shock state, NOT cardiac arrest.**\n\n**Weingart Chain of Survival — where is this patient?**\n1. Rhythm capable of perfusion? ✓ (organized rhythm)\n2. Rhythm causing cardiac contraction? ✓ (POCUS shows motion)\n3. Contraction generating a pulse? → **Assess now**\n4. Pulse generating sufficient BP to perfuse organs?\n\n**4 tools to assess for perfusion:**\n• **POCUS pulse** — femoral/carotid pulsation visible?\n• **Arterial line** — DBP >30-40 mmHg?\n• **SpO₂ waveform** — persistent plethysmographic waveform?\n• **ETCO₂** — persistent elevation >30-40 mmHg?\n\nAny sign of perfusion suggests pseudo-PEA → treat as **shock**, not arrest.',
+        body: '**PREM (cardiac motion present) = pseudo-PEA = profound shock state, NOT cardiac arrest.**\n\n**Weingart Chain of Survival — where is this patient?**\n1. Rhythm capable of perfusion? ✓ (organized rhythm)\n2. Rhythm causing cardiac contraction? ✓ (POCUS shows motion)\n3. Contraction generating a pulse? → **Assess now**\n4. Pulse generating sufficient BP to perfuse organs?\n\n**4 tools to assess for perfusion:**\n• **POCUS pulse** — femoral/carotid pulsation visible?\n• **Arterial line** — DBP >30-40 mmHg?\n• **SpO₂ waveform** — persistent plethysmographic waveform?\n• **ETCO₂** — persistent elevation >30-40 mmHg?\n\nAny sign of perfusion suggests pseudo-PEA → treat as **shock**, not arrest. Do not stop compressions on the ETCO₂ number alone; confirm at the rhythm and pulse check.',
         citation: [12, 13, 14],
         options: [
             {
                 label: 'Signs of perfusion present',
-                description: 'POCUS pulse, SpO₂ waveform, ETCO₂ >30, or art line DBP >30',
+                description: 'POCUS pulse, SpO₂ waveform, or art line DBP >30. ETCO₂ >30 supports it but is not enough alone',
                 next: 'pea-shock-mgmt',
             },
             {
@@ -83,7 +83,7 @@ export const PEA_ARREST_NODES = [
                 urgency: 'urgent',
             },
         ],
-        summary: 'Weingart chain: 4 tools to assess perfusion — POCUS pulse, arterial line, SpO2 waveform, ETCO2 >30-40',
+        summary: 'Check perfusion: POCUS pulse, arterial line, SpO2 waveform. ETCO2 >30-40 is not enough alone',
     },
     {
         id: 'pea-shock-mgmt',
@@ -332,10 +332,10 @@ export const PEA_ARREST_NODES = [
         type: 'info',
         module: 5,
         title: 'CPR Quality & Monitoring',
-        body: '**CPR quality metrics:**\n• Rate 100-120/min, depth 2-2.4 inches\n• Full chest recoil between compressions\n• Minimize interruptions (<10 sec for pulse/rhythm checks)\n• Rotate compressor every 2 minutes\n\n**ETCO₂ monitoring:**\n• Target ETCO₂ >20 mmHg during CPR\n• ETCO₂ <10 mmHg after 20 min = strong predictor of non-survival → consider TOR\n• Sudden ETCO₂ jump >10 above baseline = possible ROSC — check pulse\n\n**Rhythm check every 2 minutes:**\n• Assess rhythm + POCUS simultaneously\n• If VF/VT develops → defibrillate (PEA can degenerate or convert)',
-        citation: [5, 7, 9],
+        body: '**CPR quality metrics:**\n• Rate 100-120/min, depth 2-2.4 inches\n• Full chest recoil between compressions\n• Minimize interruptions (<10 sec for pulse/rhythm checks)\n• Rotate compressor every 2 minutes\n\n**ETCO₂ monitoring:**\n• Target at least 10 mmHg, ideally 20 or higher\n• Intubated, not above 10 mmHg after 20 min of ALS: may be one part of the decision to stop, never the only reason\n• Not intubated: do not use any ETCO₂ cutoff to stop\n• Abrupt, sustained rise (typically 40 mmHg or higher): think ROSC. A rise over 10 may indicate it; no set cutoff. Do not stop compressions early; confirm at the next rhythm and pulse check\n\n**Rhythm check every 2 minutes:**\n• Assess rhythm + POCUS simultaneously\n• If VF/VT develops → defibrillate (PEA can degenerate or convert)',
+        citation: [5, 7, 9, 18],
         next: 'pea-epi',
-        summary: 'Rate 100-120/min, depth 2-2.4in; ETCO2 >20 target; ETCO2 <10 after 20min predicts non-survival; sudden jump suggests ROSC',
+        summary: 'Rate 100-120, depth 2-2.4in; ETCO2 10+, ideally 20+. Never stop on ETCO2 alone. Abrupt sustained rise: think ROSC',
     },
     {
         id: 'pea-epi',
@@ -403,10 +403,10 @@ export const PEA_ARREST_NODES = [
         type: 'info',
         module: 6,
         title: 'Termination of Resuscitation',
-        body: '**Consider TOR when ALL of the following are present:**\n\n• No ROSC after adequate resuscitation\n• No cardiac activity on POCUS (multiple checks)\n• ETCO₂ <10 mmHg after 20 minutes of CPR\n• No reversible cause identified or all reversible causes treated\n• BLS/ALS TOR rules met\n\n**Factors favoring continued resuscitation:**\n• Toxicologic arrest (prolonged resus may succeed)\n• Hypothermia ("not dead until warm and dead")\n• Young patient with potentially reversible cause\n• Post-lytic therapy (continue 60-90 min)\n\n[TOR Rules](#/info/ca-tor-rules)',
-        citation: [1, 5, 8],
+        body: '**Consider TOR when ALL of the following are present:**\n\n• No ROSC after adequate resuscitation\n• No cardiac activity on POCUS (multiple checks)\n• Intubated: ETCO₂ not above 10 mmHg after 20 minutes of ALS (one part of the decision, never the only reason). Not intubated: use no ETCO₂ cutoff\n• No reversible cause identified or all reversible causes treated\n• Out-of-hospital arrest: EMS termination criteria met (supports the call; the rules were validated in the field, not the ED)\n\n**Factors favoring continued resuscitation:**\n• Toxicologic arrest (prolonged resus may succeed)\n• Hypothermia ("not dead until warm and dead")\n• Young patient with potentially reversible cause\n• Post-lytic therapy (continue 60-90 min)\n\n[TOR Rules](#/info/ca-tor-rules)',
+        citation: [1, 5, 8, 18],
         next: 'pea-code-called',
-        summary: 'TOR when: no ROSC, no POCUS activity, ETCO2 <10 at 20min, no reversible cause; continue for tox, hypothermia, post-lytic',
+        summary: 'TOR: no ROSC, no POCUS activity, no reversible cause. ETCO2 counts only if intubated. Continue for tox, hypothermia, post-lytic',
     },
     {
         id: 'pea-code-called',
@@ -444,4 +444,5 @@ export const PEA_ARREST_CITATIONS = [
     { num: 15, text: 'Bergman R. Wide vs Narrow QRS Complex Approach to PEA Arrest. Resuscitation. 2016;109:e13.' },
     { num: 16, text: 'Perkins GD, Ji C, Deakin CD, et al. A Randomized Trial of Epinephrine in Out-of-Hospital Cardiac Arrest (PARAMEDIC-2). N Engl J Med. 2018;379(8):711-721. Epi improved 30-day survival (3.2% vs 2.4%) but increased severe neurologic disability; packs contained 10 doses — trial did NOT set a cumulative dose cap.' },
     { num: 17, text: "NICE NG39. Major trauma: assessment and initial management. Recommendations 1.3.4–1.3.6 and 1.4.1–1.4.2. https://www.nice.org.uk/guidance/ng39/chapter/recommendations ; Merck Manual Professional. Tension Pneumothorax. Updated October 2026. https://www.merckmanuals.com/professional/injuries-poisoning/thoracic-trauma/tension-pneumothorax" },
+    { num: 18, text: 'Panchal AR et al. Part 3: Adult Basic and Advanced Life Support: 2020 AHA Guidelines for CPR and ECC. Circulation. 2020;142(16 Suppl 2):S366-S468. PMID: 33081529.' },
 ];

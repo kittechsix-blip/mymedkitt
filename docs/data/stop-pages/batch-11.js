@@ -246,7 +246,7 @@ export const STOP_PAGES_11 = {
             },
             {
                 heading: '🛑 Do NOT declare PEA futile without POCUS confirmation of standstill',
-                body: 'Prolonged cardiac standstill (PRES) after adequate resuscitation is the strongest futility signal. But ETCO₂ <10 and no activity must both be confirmed after genuinely high-quality CPR and exhaustive reversible cause search. One POCUS image is not enough — reassess each cycle. [See this node](#/node/pea-no-activity).',
+                body: 'Prolonged cardiac standstill (PRES) after adequate resuscitation is the strongest futility signal. It is not a reason to stop on its own, and neither is ETCO₂. Intubated: ETCO₂ not above 10 mmHg after 20 minutes of ALS may be one part of the decision. Not intubated: use no ETCO₂ cutoff. Confirm high-quality CPR and search every reversible cause first. One POCUS image is not enough — reassess each cycle. [See this node](#/node/pea-no-activity).',
             },
         ],
         citations: [],

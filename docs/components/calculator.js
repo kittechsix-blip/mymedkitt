@@ -14252,7 +14252,7 @@ const ECMO_ECPR_CRITERIA_CALCULATOR = {
         { min: 10, max: Infinity, label: 'Good Candidate', risk: 'ECPR reasonable', mortality: 'Proceed if available', colorVar: '--color-primary' },
     ],
     thresholdNote: 'ECPR best outcomes: witnessed VF, bystander CPR, <60 min, ECMO center.',
-    citations: ['Richardson ASC, et al. ECPR for refractory cardiac arrest. Circulation. 2021;143(23):2250-2263.'],
+    citations: ['Richardson ASC, et al. Extracorporeal cardiopulmonary resuscitation in adults: interim guideline consensus statement from the Extracorporeal Life Support Organization. ASAIO J. 2021;67(3):221-228. PMID 33627592'],
 };
 // -------------------------------------------------------------------
 // ROX Index Calculator (HFNC)

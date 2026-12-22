@@ -12868,7 +12868,7 @@ const CA_NO_CPR_CRITERIA = {
         },
     ],
     citations: [
-        { num: 1, text: 'Panchal AR et al. 2023 AHA Focused Update on ACLS. Circulation. 2023.' },
+        { num: 1, text: 'Panchal AR, et al. Part 3: Adult Basic and Advanced Life Support: 2020 AHA Guidelines for CPR and ECC. Circulation. 2020;142(16 Suppl 2):S366-S468. PMID 33081529' },
         { num: 2, text: 'Farkas J. Futility in Cardiac Arrest. EMCrit. https://emcrit.org/' },
         { num: 3, text: 'Millin MG et al. Withholding and Termination of Resuscitation of Adult Cardiopulmonary Arrest. Prehosp Emerg Care. 2007;11(4):334-339.' },
     ],
@@ -12879,20 +12879,20 @@ const CA_TOR_RULES = {
     subtitle: 'BLS Rule, ALS Rule, ETCO₂ Criteria, and POCUS Futility',
     sections: [
         {
-            heading: 'BLS Termination Rule',
-            body: 'Consider TOR if ALL of the following:\n• Arrest not witnessed by EMS\n• No bystander CPR\n• No AED shock delivered\n• No ROSC prior to transport decision\n\nValidated in multiple studies — 99.5% specificity for non-survival.',
+            heading: 'BLS / Universal rule (EMS, out of hospital)',
+            body: 'These are EMS field rules for adult out-of-hospital arrest. They were never validated in the ED or for in-hospital, trauma or overdose arrest. Use them to understand what EMS saw, not as the reason to stop in the ED [2][4].\n\nStop in the field if ALL of:\n• Arrest not witnessed by EMS\n• No ROSC before transport\n• No AED shock delivered\n\nMorrison 2006 (1,240 patients): 4 of 776 who met the rule survived (0.5%). Positive predictive value for death 99.5%; specificity 90.2% [1]. AHA 2025: Class 1 for BLS crews. The same three criteria are the Universal rule for tiered BLS/ALS systems (Class 2a) [4].',
         },
         {
-            heading: 'ALS Termination Rule',
-            body: 'Consider TOR if ALL of the following:\n• Arrest not witnessed (or witnessed but non-shockable)\n• No ROSC prior to transport\n• No shocks delivered during resuscitation\n\nAdds ALS-level information to BLS rule.',
+            heading: 'ALS rule (EMS, out of hospital)',
+            body: 'Stop in the field if ALL of:\n• Arrest not witnessed by a bystander or EMS\n• No bystander CPR\n• No ROSC before transport\n• No shock delivered before transport\n\nMorrison 2007 derivation (4,673 patients): 100% sensitive for survival, 100% negative predictive value for death [5]. AHA 2025: Class 2a for ALS crews; pooled survival when all four are met 0.01% [4]. Specificity outside North America runs lower (about 96%) [4].',
         },
         {
             heading: 'ETCO₂ Criteria',
-            body: '• **ETCO₂ <10 mmHg after 20 minutes** of quality CPR\n• Must ensure adequate CPR technique (not falsely low from poor compressions)\n• Combined with other criteria, not alone\n• Exception: hypothermic arrest, poisoning',
+            body: '• **Intubated:** failure to get above 10 mmHg after 20 minutes of ALS may be one part of the decision, never the only reason (Class 2b) [2][4]\n• **Not intubated:** do not use any ETCO₂ cutoff to stop (Class 3: Harm) [2]\n• Must ensure adequate CPR technique (not falsely low from poor compressions)\n• Exception: hypothermic arrest, poisoning',
         },
         {
             heading: 'POCUS Futility Signal',
-            body: '• **No cardiac activity on POCUS** after adequate resuscitation duration\n• Combined with ETCO₂ <10 = strongest futility signal\n• Cardiac standstill at any point = near-zero survival (but NOT absolute)\n• Always reassess for reversible causes before calling',
+            body: '• **No cardiac activity on POCUS** after adequate resuscitation duration\n• Not a reason to stop on its own, with or without a low ETCO₂ [4]\n• No cardiac activity on POCUS means a very poor prognosis, not zero: in REASON (793 ED patients, PEA or asystole), 0.6% with no activity on the first scan still survived to discharge [6]. AHA 2025: echo for prognosis is not well established (Class 2b). Repeat it each cycle and weigh it with the rest of the picture [4]\n• Always reassess for reversible causes before calling',
         },
         {
             heading: 'When to CONTINUE Resuscitation',
@@ -12900,9 +12900,12 @@ const CA_TOR_RULES = {
         },
     ],
     citations: [
-        { num: 1, text: 'Morrison LJ et al. Validation of a Rule for Termination of Resuscitation. NEJM. 2006;355(5):478-487.' },
-        { num: 2, text: 'Panchal AR et al. 2023 AHA Focused Update on ACLS. Circulation. 2023.' },
+        { num: 1, text: 'Morrison LJ et al. Validation of a Rule for Termination of Resuscitation. NEJM. 2006;355(5):478-487. PMID 16885551' },
+        { num: 2, text: 'Panchal AR, et al. Part 3: Adult Basic and Advanced Life Support: 2020 AHA Guidelines for CPR and ECC. Circulation. 2020;142(16 Suppl 2):S366-S468. PMID 33081529' },
         { num: 3, text: 'Soar J et al. ERC Guidelines 2021: Advanced Life Support. Resuscitation. 2021;161:115-151.' },
+        { num: 4, text: 'Wigginton JG, et al. Part 9: Adult Advanced Life Support: 2025 AHA Guidelines for CPR and ECC. Circulation. 2025;152(16 Suppl 2):S538-S577. PMID 41122884' },
+        { num: 5, text: 'Morrison LJ, et al. Derivation and evaluation of a termination of resuscitation clinical prediction rule for advanced life support providers. Resuscitation. 2007;74(2):266-275. PMID 17383072' },
+        { num: 6, text: 'Gaspari R, et al. Emergency department point-of-care ultrasound in out-of-hospital and in-ED cardiac arrest (REASON). Resuscitation. 2016;109:33-39. PMID 27693280' },
     ],
 };
 const PEA_RUSH_PROTOCOL = {
@@ -13010,7 +13013,7 @@ const CA_HS_TS_TABLE = {
         },
     ],
     citations: [
-        { num: 1, text: 'Panchal AR et al. 2023 AHA Focused Update on ACLS. Circulation. 2023.' },
+        { num: 1, text: 'Panchal AR, et al. Part 3: Adult Basic and Advanced Life Support: 2020 AHA Guidelines for CPR and ECC. Circulation. 2020;142(16 Suppl 2):S366-S468. PMID 33081529' },
         { num: 2, text: 'Farkas J. Cardiac Arrest. EMCrit IBCC. https://emcrit.org/ibcc/' },
         { num: 3, text: 'Taming the SRU. Reversible Causes of Cardiac Arrest. tamingthesru.com.' },
         { num: 4, text: "NICE NG39. Major trauma: assessment and initial management. Recommendations 1.3.4\u20131.3.6 and 1.4.1\u20131.4.2. https://www.nice.org.uk/guidance/ng39/chapter/recommendations" },
@@ -17679,7 +17682,7 @@ const AFE_ACLS_PREGNANCY = {
         },
         {
             heading: 'Airway',
-            body: '• **Early intubation** — higher aspiration risk + airway edema + difficult airway\n• **Smaller ETT (6.0–7.0)** — laryngeal and mucosal edema\n• **Cricoid pressure during bagging** until intubated\n• **Expect difficult airway** — full-term body habitus, large breasts, Mallampati worsening\n• **Waveform capnography** immediately post-intubation — ETCO₂ >20 = adequate CPR',
+            body: '• **Early intubation** — higher aspiration risk + airway edema + difficult airway\n• **Smaller ETT (6.0–7.0)** — laryngeal and mucosal edema\n• **Cricoid pressure during bagging** until intubated\n• **Expect difficult airway** — full-term body habitus, large breasts, Mallampati worsening\n• **Waveform capnography** immediately post-intubation — ETCO₂ in CPR at least 10, ideally 20 or higher',
         },
         {
             heading: 'IV access & drugs',
@@ -19823,7 +19826,7 @@ const CARDIAC_ARREST_SUMMARY = {
         },
         {
             heading: '4. Universal Resuscitation Principles',
-            body: '• [Vascular access — IV, then IO if no IV in 60 sec](#/node/ca-access)\n• [Epinephrine 1 mg IV/IO q3-5 min — non-shockable after 1st cycle, shockable after 2nd shock](#/node/ca-epi)\n• [ETCO₂ waveform target >20 mmHg = adequate CPR; sudden ↑ = ROSC](#/node/ca-universal)',
+            body: '• [Vascular access — IV, then IO if no IV in 60 sec](#/node/ca-access)\n• [Epinephrine 1 mg IV/IO q3-5 min — non-shockable after 1st cycle, shockable after 2nd shock](#/node/ca-epi)\n• [ETCO₂ in CPR: at least 10 mmHg, ideally 20+; abrupt sustained rise = think ROSC, confirm at pulse check](#/node/ca-universal)',
         },
         {
             heading: '5. Reversible Causes — H\'s & T\'s',
@@ -19831,7 +19834,7 @@ const CARDIAC_ARREST_SUMMARY = {
         },
         {
             heading: '6. ROSC or Termination of Resuscitation',
-            body: '• [ROSC pathway → post-arrest care, target temperature, reperfusion](#/node/ca-rosc)\n• [TOR criteria: ETCO₂ <10 mmHg after 20 min adequate CPR + no reversible cause](#/node/ca-tor-criteria)\n• [No cardiac activity on POCUS = poor prognosis](#/node/ca-no-activity)\n• [Code called — TOR documentation, family debrief, organ donation](#/node/ca-code-called)',
+            body: '• [ROSC pathway → post-arrest care, target temperature, reperfusion](#/node/ca-rosc)\n• [TOR: adequate CPR, no reversible cause; ETCO₂ never alone, no cutoff if not intubated](#/node/ca-tor-criteria)\n• [No cardiac activity on POCUS = poor prognosis](#/node/ca-no-activity)\n• [Code called — TOR documentation, family debrief, organ donation](#/node/ca-code-called)',
         },
         {
             heading: 'Image Credits',
@@ -19873,7 +19876,7 @@ const PEA_ARREST_SUMMARY = {
         },
         {
             heading: '6. ROSC or Termination',
-            body: '• [Rhythm/pulse check — ROSC achieved?](#/node/pea-rosc-check)\n• [ROSC → post-arrest care pathway](#/node/pea-rosc)\n• [Continue resuscitation if reversible cause still treatable](#/node/pea-continue)\n• [Termination criteria — no ROSC + no reversible cause + asystole/standstill](#/node/pea-tor)\n• [Code called — TOR documentation](#/node/pea-code-called)',
+            body: '• [Rhythm/pulse check — ROSC achieved?](#/node/pea-rosc-check)\n• [ROSC → post-arrest care pathway](#/node/pea-rosc)\n• [Continue resuscitation if reversible cause still treatable](#/node/pea-continue)\n• [Termination: no ROSC, no reversible cause, team decision. Standstill and ETCO2 support it, never alone](#/node/pea-tor)\n• [Code called — TOR documentation](#/node/pea-code-called)',
         },
         {
             heading: 'Image Credits',
@@ -20078,7 +20081,7 @@ const VT_SUMMARY = {
     ],
     citations: [
         { num: 1, text: 'Al-Khatib SM, et al. 2017 AHA/ACC/HRS Guideline for Management of Patients With Ventricular Arrhythmias. Circulation. 2018;138(13):e272-e391.' },
-        { num: 2, text: 'Panchal AR, et al. 2023 AHA Focused Update on ACLS. Circulation. 2023.' },
+        { num: 2, text: 'Panchal AR, et al. Part 3: Adult Basic and Advanced Life Support: 2020 AHA Guidelines for CPR and ECC. Circulation. 2020;142(16 Suppl 2):S366-S468. PMID 33081529' },
     ],
 };
 // -------------------------------------------------------------------
@@ -20111,7 +20114,7 @@ const POST_ROSC_SUMMARY = {
         },
     ],
     citations: [
-        { num: 1, text: 'Panchal AR et al. 2023 AHA Focused Update on ACLS. Circulation. 2023.' },
+        { num: 1, text: 'Perman SM, et al. 2023 AHA Focused Update on Adult Advanced Cardiovascular Life Support. Circulation. 2024;149(5):e254-e273. PMID 38108133' },
         { num: 2, text: 'Nolan JP et al. ERC/ESICM Guidelines on Post-Resuscitation Care. Resuscitation. 2021;161:220-269.' },
     ],
 };
