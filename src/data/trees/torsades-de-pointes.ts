@@ -209,7 +209,7 @@ export const TORSADES_DE_POINTES_NODES: DecisionNode[] = [
     type: 'info',
     module: 3,
     title: 'Magnesium Effective — Continue Protocol',
-    body: '**TdP has terminated. Continue magnesium infusion per protocol.**\n\n• Continue Mg infusion: 1–4 g/hr titrated to target (EMCrit taper: 1 g/hr × 4h → 0.5 g/hr × 20h)\n• Target serum Mg 3.5–5.0 mg/dL\n• Monitor serum Mg q2–4h\n\n**Now address the underlying cause:**\n• Stop all QT-prolonging drugs\n• Correct electrolytes aggressively\n• Identify and treat precipitating factors\n\nProceed to drug review and electrolyte correction.',
+    body: '**TdP has terminated. Continue magnesium infusion per protocol.**\n\n• Continue Mg infusion: 3–20 mg/min (≈0.2–1.2 g/hr; Tzivoni 1988) until QTc <500 ms; do not exceed 30–40 g in 24 h (EMCrit taper: 1 g/hr × 4h → 0.5 g/hr × 20h)\n• Target serum Mg 3.5–5.0 mg/dL\n• Monitor serum Mg q2–4h\n\n**Now address the underlying cause:**\n• Stop all QT-prolonging drugs\n• Correct electrolytes aggressively\n• Identify and treat precipitating factors\n\nProceed to drug review and electrolyte correction.',
     citation: [1],
     next: 'tdp-stop-drugs',
 
