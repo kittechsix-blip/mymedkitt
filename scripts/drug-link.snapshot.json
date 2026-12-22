@@ -637,7 +637,7 @@
  "Phenylephrine [route: IV bolus]": "phenylephrine",
  "Phenylephrine [route: IV push]": "phenylephrine",
  "Phenylephrine [route: Intracavernosal injection]": "phenylephrine",
- "Physostigmine [route: IV slow push over 5 min]": "physostigmine",
+ "Physostigmine [route: IV slow push over at least 5 min]": "physostigmine",
  "Pilocarpine 2% [route: Topical to affected eye]": null,
  "Pilocarpine 4% [route: Topical to affected eye]": null,
  "Piperacillin-Tazobactam [route: IV]": "piperacillin-tazobactam",

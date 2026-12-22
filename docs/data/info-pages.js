@@ -4289,7 +4289,7 @@ const FT_NVP_PATHWAY = {
         },
         {
             heading: 'Step 3 — IV Therapy',
-            body: '**Rehydration:** D5NS preferred (slightly better than NS for nausea)\n**Thiamine** 100 mg IV before dextrose if protracted vomiting\n\nIV antiemetics — choose one:\n• **Metoclopramide** 10 mg IV q8h — preferred (no fetal malformation risk)\n• **Ondansetron** 4-8 mg IV over 15 min q12h — effective but exhaust other options first\n• **Dimenhydrinate** 50 mg IV in 50 mL NS over 20 min q6h\n• **Promethazine** 12.5 mg IV q6h (dilute, slow push — tissue necrosis risk)',
+            body: '**Rehydration:** D5NS preferred (slightly better than NS for nausea)\n**Thiamine** 100 mg IV before dextrose if protracted vomiting. Never delay dextrose for hypoglycemia.\n\nIV antiemetics — choose one:\n• **Metoclopramide** 10 mg IV q8h — preferred (no fetal malformation risk)\n• **Ondansetron** 4-8 mg IV over 15 min q12h — effective but exhaust other options first\n• **Dimenhydrinate** 50 mg IV in 50 mL NS over 20 min q6h\n• **Promethazine** 12.5 mg IV q6h (dilute, slow push — tissue necrosis risk)',
         },
         {
             heading: 'Step 4 — Admit (Hyperemesis Gravidarum)',
@@ -9315,7 +9315,7 @@ const AW_SUPPORTIVE_CARE = {
     sections: [
         {
             heading: 'Thiamine (Vitamin B1)',
-            body: '• **If altered mental status or Wernicke possible:** 500 mg IV q8h × 2-3 days [1][2]\n• **If normal mental status:** 100 mg IV daily to prevent Wernicke encephalopathy\n• Always give thiamine **BEFORE or WITH** glucose — glucose metabolism consumes thiamine\n• Transition to PO (100 mg daily) at discharge\n• Wernicke encephalopathy can mimic alcohol withdrawal — when in doubt, treat with high-dose thiamine',
+            body: '• **If altered mental status or Wernicke possible:** 500 mg IV q8h × 2-3 days [1][2]\n• **If normal mental status:** 100 mg IV daily to prevent Wernicke encephalopathy\n• Always give thiamine **BEFORE or WITH** glucose — glucose metabolism consumes thiamine\n• Never delay dextrose for hypoglycemia\n• Transition to PO (100 mg daily) at discharge\n• Wernicke encephalopathy can mimic alcohol withdrawal — when in doubt, treat with high-dose thiamine',
         },
         {
             heading: 'Electrolyte Repletion',
@@ -10126,7 +10126,7 @@ const COMB_SEDATION_TABLE = {
             drugTable: [
                 { drug: 'Ketamine', regimen: '4 mg/kg IM (onset 3-5 min) or 1-2 mg/kg IV. Max 400 mg IM. Prepare for intubation. Avoid in schizophrenia, elderly.' },
                 { drug: 'Dexmedetomidine', regimen: 'SL film 120-180 mcg or IV infusion 0.2-1.5 mcg/kg/hr. No respiratory depression. Bradycardia risk.' },
-                { drug: 'Physostigmine', regimen: '0.5-2 mg IV over 5 min. Anticholinergic delirium ONLY. Check QRS <120 ms first. Not for TCA.' },
+                { drug: 'Physostigmine', regimen: '0.5-1 mg IV slow push over at least 5 min; may repeat every 20-30 min (maximum 2 mg in the first hour). Anticholinergic delirium ONLY. Check QRS <120 ms first. Not for TCA.' },
             ],
         },
         {
@@ -10198,7 +10198,7 @@ const COMB_SPECIAL_POPS = {
         },
         {
             heading: 'Anticholinergic Delirium',
-            body: '• Benzodiazepines only — NO antipsychotics (worsen anticholinergic toxicity)\n• Physostigmine 0.5-2 mg IV is definitive antidote\n• Contraindications: QRS >120 ms, TCA ingestion, reactive airway disease\n• Pre-treat with glycopyrrolate 0.2 mg IV\n• May need large cumulative benzo doses',
+            body: '• Benzodiazepines only — NO antipsychotics (worsen anticholinergic toxicity)\n• Physostigmine 0.5-1 mg IV slow push over at least 5 min is definitive antidote; may repeat every 20-30 min (maximum 2 mg in the first hour)\n• Contraindications: QRS >120 ms, TCA ingestion, reactive airway disease\n• Keep atropine at the bedside for cholinergic excess\n• May need large cumulative benzo doses',
         },
         {
             heading: 'Renal / Hepatic Impairment',
@@ -11024,7 +11024,7 @@ const DM_SUMMARY = {
         },
         {
             heading: 'Module 2: Hypoglycemia',
-            body: '**Alert patient (glucose <70):**\n- 15-20g fast-acting carbs PO\n- Recheck in 15 min, repeat PRN\n\n**Severe/AMS:**\n- IV: D50W 25-50 mL or D10W 100-250 mL\n- No IV: Glucagon 1 mg IM or 3 mg intranasal\n- Thiamine first in alcoholics\n\n**Sulfonylurea-induced:**\n- Prolonged monitoring (12-72h)\n- D10W infusion\n- Consider octreotide 50-100 mcg q6-8h',
+            body: '**Alert patient (glucose <70):**\n- 15-20g fast-acting carbs PO\n- Recheck in 15 min, repeat PRN\n\n**Severe/AMS:**\n- IV: D50W 25-50 mL or D10W 100-250 mL\n- No IV: Glucagon 1 mg IM or 3 mg intranasal\n- Thiamine before or with dextrose in alcoholics; never delay dextrose for hypoglycemia\n\n**Sulfonylurea-induced:**\n- Prolonged monitoring (12-72h)\n- D10W infusion\n- Consider octreotide 50-100 mcg q6-8h',
         },
         {
             heading: 'Module 3: Inpatient Hyperglycemia',
@@ -14873,7 +14873,7 @@ const OVP_AEIOU_TIPS = {
         },
         {
             heading: 'T — Temperature / Trauma / Thiamine',
-            body: '• Hypothermia, hyperthermia (heat stroke)\n• Head trauma, subdural hematoma\n• Wernicke encephalopathy (give thiamine before glucose)',
+            body: '• Hypothermia, hyperthermia (heat stroke)\n• Head trauma, subdural hematoma\n• Wernicke encephalopathy (give thiamine before or with glucose; never delay dextrose for hypoglycemia)',
         },
         {
             heading: 'I — Insulin (Hypoglycemia)',
@@ -21809,7 +21809,7 @@ const ACUTE_PANCREATITIS_SUMMARY = {
         },
         {
             heading: '3. Etiology & Workup',
-            body: '• [All patients: RUQ US, triglycerides, LFTs](#/node/ap-etiology)\n• [Gallstone (40-70%) — assess for cholangitis](#/node/ap-gallstone)\n• [Cholangitis → urgent ERCP <24h; no cholangitis → no routine ERCP](#/node/ap-gallstone)\n• [Mild AP + gallstones → same-admission cholecystectomy](#/node/ap-gallstone)\n• [Alcoholic → thiamine before glucose, watch for withdrawal](#/node/ap-alcohol)\n• [HTG (TG >1000) → insulin infusion, target <500, apheresis if >2000](#/node/ap-htg)',
+            body: '• [All patients: RUQ US, triglycerides, LFTs](#/node/ap-etiology)\n• [Gallstone (40-70%) — assess for cholangitis](#/node/ap-gallstone)\n• [Cholangitis → urgent ERCP <24h; no cholangitis → no routine ERCP](#/node/ap-gallstone)\n• [Mild AP + gallstones → same-admission cholecystectomy](#/node/ap-gallstone)\n• [Alcoholic → thiamine before or with glucose, watch for withdrawal](#/node/ap-alcohol)\n• [HTG (TG >1000) → insulin infusion, target <500, apheresis if >2000](#/node/ap-htg)',
         },
         {
             heading: '4. Complications Assessment',
@@ -28833,7 +28833,7 @@ const HYPEREMESIS_SUMMARY_PAGE = {
     sections: [
         {
             heading: 'Step 1 — Resuscitate',
-            body: '\u2022 Isotonic crystalloid; correct dehydration.\n\u2022 Replace K and Mg; recheck after repletion.\n\u2022 **Give thiamine 100 mg IV before any dextrose** in prolonged poor intake \u2014 glucose first can precipitate Wernicke. [2]',
+            body: '\u2022 Isotonic crystalloid; correct dehydration.\n\u2022 Replace K and Mg; recheck after repletion.\n\u2022 **Give thiamine 100 mg IV before any dextrose** in prolonged poor intake \u2014 glucose first can precipitate Wernicke. Never delay dextrose for hypoglycemia. [2]',
         },
         {
             heading: 'Step 2 — Screen the can\u2019t-miss organic causes',
@@ -28947,7 +28947,7 @@ const HYPEREMESIS_ALGORITHM_PAGE = {
         },
         {
             heading: 'Safety gates that remain essential',
-            body: '• Exclude surgical, infectious, metabolic, neurologic, and molar-pregnancy mimics before labeling symptoms hyperemesis.\n• Give thiamine before dextrose when prolonged vomiting or poor intake creates deficiency risk.\n• Reassess volume status, electrolytes, renal function, QTc risk, oral tolerance, and disposition after each treatment step. [2][3]',
+            body: '• Exclude surgical, infectious, metabolic, neurologic, and molar-pregnancy mimics before labeling symptoms hyperemesis.\n• Give thiamine before dextrose when prolonged vomiting or poor intake creates deficiency risk. Never delay dextrose for hypoglycemia.\n• Reassess volume status, electrolytes, renal function, QTc risk, oral tolerance, and disposition after each treatment step. [2][3]',
         },
         {
             heading: 'How to use the visual',
@@ -29180,8 +29180,8 @@ const BEHAVIOR_CHANGE_HUB_STOP_PAGE = {
             body: "Benzodiazepines **worsen delirium** and prolong confusion in the elderly — reserve them for alcohol/sedative withdrawal only. Use non-pharmacologic measures first and reserve low-dose antipsychotics for agitation that threatens safety. [Delirium management](#/node/beh-delirium-verdict).",
         },
         {
-            heading: "🛑 Do NOT give glucose before thiamine in the malnourished or alcoholic patient",
-            body: "Administering dextrose first can precipitate **Wernicke encephalopathy** in the thiamine-depleted patient. Give thiamine before (or with) glucose whenever malnutrition or alcohol use is suspected. [Give thiamine first](#/node/beh-hypo-verdict).",
+            heading: "🛑 Do NOT forget thiamine with glucose in the malnourished or alcoholic patient",
+            body: "Glucose without thiamine can precipitate **Wernicke encephalopathy** in the thiamine-depleted patient. Give thiamine before or with glucose whenever malnutrition or alcohol use is suspected. Never delay dextrose for hypoglycemia. [Give thiamine](#/node/beh-hypo-verdict).",
         },
         {
             heading: "🛑 Do NOT start insulin before replacing potassium in DKA",
@@ -29205,7 +29205,7 @@ const HYPEREMESIS_STOP_PAGE = {
     sections: [
         {
             heading: "🛑 Do NOT give dextrose before thiamine",
-            body: "In any patient with prolonged poor intake, glucose in a thiamine-deficient state precipitates **Wernicke encephalopathy**. Give **thiamine 100 mg IV first**, then dextrose-containing fluids. [Thiamine before dextrose](#/node/hg-iv).",
+            body: "In any patient with prolonged poor intake, glucose in a thiamine-deficient state precipitates **Wernicke encephalopathy**. Give **thiamine 100 mg IV first**, then dextrose-containing fluids. Never delay dextrose for hypoglycemia. [Thiamine before dextrose](#/node/hg-iv).",
         },
         {
             heading: "🛑 Do NOT call it a functional syndrome when there are red flags",

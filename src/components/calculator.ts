@@ -12607,7 +12607,7 @@ const HYPO_TREATMENT_CALCULATOR: CalculatorDefinition = {
     return {
       value: 'D50W 50 mL IV',
       label: severity,
-      description: `**Current glucose:** ${currentBg} mg/dL\n**Mental Status:** Altered - requires IV/IM treatment\n\n**IV Treatment (first-line):**\n- **D50W** 25-50 mL (12.5-25g dextrose) IV push, OR\n- **D10W** 100-250 mL IV over 10-15 min\n\n**No IV Access:**\n- **Glucagon** ${glucagonDose} mg IM/SC (lateral thigh), OR\n- **Glucagon intranasal** 3 mg (Baqsimi)\n\n**THIAMINE FIRST** if alcoholic/malnourished:\n- Thiamine 100 mg IV before or with dextrose\n\n**Recheck glucose in 15 min.** May need repeat dosing or D10W infusion.\n\n**Sulfonylurea-induced:** Extended monitoring required (12-72h). Consider octreotide.`,
+      description: `**Current glucose:** ${currentBg} mg/dL\n**Mental Status:** Altered - requires IV/IM treatment\n\n**IV Treatment (first-line):**\n- **D50W** 25-50 mL (12.5-25g dextrose) IV push, OR\n- **D10W** 100-250 mL IV over 10-15 min\n\n**No IV Access:**\n- **Glucagon** ${glucagonDose} mg IM/SC (lateral thigh), OR\n- **Glucagon intranasal** 3 mg (Baqsimi)\n\n**Thiamine** if alcoholic/malnourished:\n- Thiamine 100 mg IV before or with dextrose\n- Never delay dextrose for hypoglycemia\n\n**Recheck glucose in 15 min.** May need repeat dosing or D10W infusion.\n\n**Sulfonylurea-induced:** Extended monitoring required (12-72h). Consider octreotide.`,
       colorVar,
     };
   },
@@ -42496,7 +42496,7 @@ const PUQE_CALCULATOR: CalculatorDefinition = {
     { min: 7, max: 13, label: 'Moderate', risk: 'Moderate NVP', mortality: 'Score 7–12 — add oral antiemetics; assess hydration and ketonuria.', colorVar: '--color-warning' },
     { min: 13, max: Infinity, label: 'Severe', risk: 'Severe NVP / HG', mortality: 'Score ≥13 — consider IV rehydration (thiamine before dextrose), IV antiemetics, and admission.', colorVar: '--color-danger' },
   ],
-  thresholdNote: 'HG is a clinical diagnosis of exclusion (NVP + >5% weight loss / ketonuria / electrolyte derangement); PUQE grades severity, it does not diagnose HG. Give thiamine before any dextrose in prolonged vomiting.',
+  thresholdNote: 'HG is a clinical diagnosis of exclusion (NVP + >5% weight loss / ketonuria / electrolyte derangement); PUQE grades severity, it does not diagnose HG. Give thiamine before any dextrose in prolonged vomiting. Never delay dextrose for hypoglycemia.',
   citations: [
     'Koren G, Boskovic R, Hard M, et al. Motherisk-PUQE (pregnancy-unique quantification of emesis and nausea) scoring system for nausea and vomiting of pregnancy. Am J Obstet Gynecol. 2002;186(5 Suppl):S228-31.',
     'ACOG Practice Bulletin No. 189: Nausea and Vomiting of Pregnancy. Obstet Gynecol. 2018;131(1):e15-e30.',
@@ -45139,7 +45139,7 @@ const ELECTROLYTE_REPLACEMENT_CALCULATOR: CalculatorDefinition = {
   ],
   results: [],
   thresholdNote:
-    '**Order matters and is not optional: thiamine \u2192 magnesium \u2192 potassium \u2192 phosphate \u2192 calories.** Thiamine goes in before any dextrose or feeding \u2014 glucose first can precipitate Wernicke encephalopathy. Potassium will not correct until magnesium is repleted. **Potassium >10 mEq/hr requires central access and continuous cardiac monitoring**; the peripheral ceiling is 10 mEq/hr. Potassium phosphate carries **1.47 mEq of potassium per mmol of phosphorus** \u2014 the phosphate order and the potassium order do not know about each other, so add them yourself. Use sodium phosphate if K \u22654 mEq/L or renal function is impaired. **Maximum 45 mmol phosphorus in a single dose.** Never infuse phosphate through a line carrying calcium. Reduce all doses by about 50% in AKI or CrCl <30. Serum magnesium is entered in **mg/dL** (normal 1.7-2.4 mg/dL = 1.4-2.0 mEq/L). A fall of >30% in phosphorus, potassium or magnesium within 5 days of reintroducing calories is severe refeeding syndrome \u2014 halve the calories.',
+    '**Order matters and is not optional: thiamine \u2192 magnesium \u2192 potassium \u2192 phosphate \u2192 calories.** Thiamine goes in before any dextrose or feeding (never delay dextrose for hypoglycemia) \u2014 glucose first can precipitate Wernicke encephalopathy. Potassium will not correct until magnesium is repleted. **Potassium >10 mEq/hr requires central access and continuous cardiac monitoring**; the peripheral ceiling is 10 mEq/hr. Potassium phosphate carries **1.47 mEq of potassium per mmol of phosphorus** \u2014 the phosphate order and the potassium order do not know about each other, so add them yourself. Use sodium phosphate if K \u22654 mEq/L or renal function is impaired. **Maximum 45 mmol phosphorus in a single dose.** Never infuse phosphate through a line carrying calcium. Reduce all doses by about 50% in AKI or CrCl <30. Serum magnesium is entered in **mg/dL** (normal 1.7-2.4 mg/dL = 1.4-2.0 mEq/L). A fall of >30% in phosphorus, potassium or magnesium within 5 days of reintroducing calories is severe refeeding syndrome \u2014 halve the calories.',
   citations: [
     'da Silva JSV, Seres DS, Sabino K, et al. ASPEN Consensus Recommendations for Refeeding Syndrome. Nutr Clin Pract. 2020;35(2):178-195. PMID 32115791. Erratum Nutr Clin Pract. 2020;35(3):584-585, PMID 32383800 (corrects Tables 3 and 5).',
     'NICE CG32. Nutrition support for adults: oral nutrition support, enteral tube feeding and parenteral nutrition. 2006, updated 2017. \u2014 risk criteria, the 10 and 5 kcal/kg/day starts, thiamine 200-300 mg, and the K 2-4 / phosphate 0.3-0.6 / magnesium 0.2-0.4 mmol/kg/day maintenance figures.',
@@ -45165,7 +45165,7 @@ const ELECTROLYTE_REPLACEMENT_CALCULATOR: CalculatorDefinition = {
         value: '\u2014',
         label: 'Enter weight and electrolytes',
         description:
-          'Enter body weight and at least one of potassium, magnesium or phosphorus to build the protocol.\n\n**REGARDLESS OF THE NUMBERS \u2014 THIAMINE FIRST.** Thiamine **100-200 mg IV** goes in before any dextrose or feeding. Giving glucose to a thiamine-deplete patient can precipitate Wernicke encephalopathy, and that decision does not wait for labs.',
+          'Enter body weight and at least one of potassium, magnesium or phosphorus to build the protocol.\n\n**REGARDLESS OF THE NUMBERS \u2014 THIAMINE FIRST.** Thiamine **100-200 mg IV** goes in before any dextrose or feeding (never delay dextrose for hypoglycemia). Giving glucose to a thiamine-deplete patient can precipitate Wernicke encephalopathy, and that decision does not wait for labs.',
         colorVar: '--color-text-muted',
       };
     }
@@ -45178,7 +45178,7 @@ const ELECTROLYTE_REPLACEMENT_CALCULATOR: CalculatorDefinition = {
     if (!thiamineGiven) {
       parts.push(
         '**STEP ' + step++ + ' \u2014 THIAMINE, BEFORE ANY CARBOHYDRATE**\n' +
-          'Thiamine **100-200 mg IV now**, before any dextrose or feeding, then **200-300 mg PO daily for 10 days** (NICE CG32).\n' +
+          'Thiamine **100-200 mg IV now**, before any dextrose or feeding (never delay dextrose for hypoglycemia), then **200-300 mg PO daily for 10 days** (NICE CG32).\n' +
           '\u2022 ASPEN 2020: at least 100 mg IV before any dextrose-containing solution\n' +
           '\u2022 Paediatric: 2 mg/kg, max 100-200 mg/day (ASPEN 2020)\n' +
           '\u2022 Giving glucose first can precipitate Wernicke encephalopathy. Routine thiamine levels have limited value \u2014 treat, do not measure.'

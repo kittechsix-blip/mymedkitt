@@ -300,7 +300,7 @@ export const DIABETES_MANAGEMENT_NODES = [
         type: 'question',
         module: 2,
         title: 'Severe Hypoglycemia - IV Access?',
-        body: '**Severe hypoglycemia requires immediate intervention.** [7][8]\n\n**IV access available:**\n- Dextrose 50% (D50W) or Dextrose 10% (D10W) preferred\n- Faster and more reliable than IM glucagon\n\n**No IV access:**\n- Glucagon IM/SC/intranasal\n- Can use IM in outer thigh through clothing\n- Intranasal glucagon (Baqsimi) if available\n\n**Special considerations:**\n- Alcoholics: Give thiamine BEFORE or WITH dextrose (Wernicke prevention)\n- Malnourished patients: Same thiamine consideration\n- Sulfonylurea overdose: Will need prolonged monitoring/treatment',
+        body: '**Severe hypoglycemia requires immediate intervention.** [7][8]\n\n**IV access available:**\n- Dextrose 50% (D50W) or Dextrose 10% (D10W) preferred\n- Faster and more reliable than IM glucagon\n\n**No IV access:**\n- Glucagon IM/SC/intranasal\n- Can use IM in outer thigh through clothing\n- Intranasal glucagon (Baqsimi) if available\n\n**Special considerations:**\n- Alcoholics: Give thiamine BEFORE or WITH dextrose (Wernicke prevention); never delay dextrose for hypoglycemia\n- Malnourished patients: Same thiamine consideration\n- Sulfonylurea overdose: Will need prolonged monitoring/treatment',
         citation: [7, 8],
         options: [
             {
@@ -323,8 +323,8 @@ export const DIABETES_MANAGEMENT_NODES = [
         type: 'result',
         module: 2,
         title: 'IV Dextrose for Severe Hypoglycemia',
-        body: '**IV dextrose is first-line for severe hypoglycemia with IV access:** [7][8]\n\n**Adult dosing:**\n- **D50W:** 25-50 mL (12.5-25g dextrose) IV push\n- **D10W:** 100-250 mL (10-25g dextrose) IV infusion\n\n**Why D10W may be preferred:**\n- Less osmotic/tissue injury if extravasation\n- Can run through peripheral IV safely\n- Easier to titrate\n- D50W is hyperosmolar and can cause phlebitis/tissue necrosis\n\n**Expected response:**\n- Mental status should improve within 5-15 minutes\n- Recheck glucose after 15 minutes\n- May need repeat dosing\n\n**Calculator:** [Hypoglycemia Treatment Calculator](#/calculator/hypo-treatment)\n\n**IMPORTANT - Give thiamine first in:**\n- Chronic alcoholics\n- Malnourished patients\n- Suspected thiamine deficiency\n- [Thiamine](#/drug/thiamine/hypoglycemia) 100 mg IV before or with dextrose',
-        recommendation: 'D50W 25-50 mL IV push or D10W 100-250 mL IV. Recheck glucose in 15 min. Give thiamine first in alcoholics/malnourished.',
+        body: '**IV dextrose is first-line for severe hypoglycemia with IV access:** [7][8]\n\n**Adult dosing:**\n- **D50W:** 25-50 mL (12.5-25g dextrose) IV push\n- **D10W:** 100-250 mL (10-25g dextrose) IV infusion\n\n**Why D10W may be preferred:**\n- Less osmotic/tissue injury if extravasation\n- Can run through peripheral IV safely\n- Easier to titrate\n- D50W is hyperosmolar and can cause phlebitis/tissue necrosis\n\n**Expected response:**\n- Mental status should improve within 5-15 minutes\n- Recheck glucose after 15 minutes\n- May need repeat dosing\n\n**Calculator:** [Hypoglycemia Treatment Calculator](#/calculator/hypo-treatment)\n\n**IMPORTANT - Never delay dextrose for hypoglycemia. Give thiamine before or with it in:**\n- Chronic alcoholics\n- Malnourished patients\n- Suspected thiamine deficiency\n- [Thiamine](#/drug/thiamine/hypoglycemia) 100 mg IV before or with dextrose',
+        recommendation: 'D50W 25-50 mL IV push or D10W 100-250 mL IV. Recheck glucose in 15 min. Give thiamine before or with dextrose in alcoholics/malnourished; never delay dextrose for hypoglycemia.',
         citation: [7, 8],
         confidence: 'definitive',
         calculatorLinks: [{ id: 'hypo-treatment', label: 'Calculate Dextrose Dose' }],

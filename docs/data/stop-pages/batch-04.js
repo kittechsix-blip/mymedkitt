@@ -221,8 +221,8 @@ export const STOP_PAGES_04 = {
                 body: 'If a patient fails to respond to >20 mg/kg cumulative phenobarbital, consider non-alcohol-related delirium (NARD). Continuing to escalate GABAergic medications for NARD causes a vicious cycle of oversedation → coma. Stop, reassess, and consider haloperidol or dexmedetomidine. [See NARD node](#/node/aw-nard).',
             },
             {
-                heading: '🛑 Do NOT give glucose before thiamine',
-                body: 'Thiamine is an essential cofactor for glucose metabolism. Giving IV glucose before thiamine to a thiamine-depleted alcoholic can precipitate or worsen Wernicke encephalopathy. Always give thiamine before or simultaneously with any glucose-containing solutions. [See controlled/disposition node](#/node/aw-controlled).',
+                heading: '🛑 Do NOT forget thiamine with glucose',
+                body: 'Thiamine is an essential cofactor for glucose metabolism. Giving IV glucose without thiamine to a thiamine-depleted alcoholic can precipitate or worsen Wernicke encephalopathy. Always give thiamine before or simultaneously with any glucose-containing solutions. Never delay dextrose for hypoglycemia. [See controlled/disposition node](#/node/aw-controlled).',
             },
             {
                 heading: '🛑 Do NOT discharge a patient after a first withdrawal seizure without observation',

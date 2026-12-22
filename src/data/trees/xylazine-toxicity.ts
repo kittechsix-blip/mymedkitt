@@ -330,11 +330,11 @@ export const XYLAZINE_TOXICITY_NODES: DecisionNode[] = [
     type: 'info',
     module: 3,
     title: 'Monitoring Parameters',
-    body: '**Standard monitoring:**\n• Continuous pulse oximetry\n• Cardiac telemetry\n• Temperature (hypothermia common)\n• Glucose (hyperglycemia common)\n• ECG at baseline (QTc)\n\n**Labs:**\n• BMP (glucose, renal function)\n• VBG/ABG if concern for hypoperfusion\n• Lactate\n• Consider troponin if chest pain\n\n**Duration:**\n• Minimum 4-6 hours post-naloxone\n• Longer if xylazine confirmed/suspected\n• Watch for delayed wound complications\n\n**No antidote exists:** Atipamezole (veterinary alpha-2 antagonist) is NOT available for human use [1][2]',
+    body: '**Standard monitoring:**\n• Continuous pulse oximetry\n• Cardiac telemetry\n• Temperature (hypothermia common)\n• Glucose (hyperglycemia common)\n• ECG at baseline (QTc)\n\n**Labs:**\n• BMP (glucose, renal function)\n• VBG/ABG if concern for hypoperfusion\n• Lactate\n• Consider troponin if chest pain\n\n**Duration:**\n• At least 6 hours after the last naloxone dose\n• Longer if xylazine confirmed/suspected\n• Watch for delayed wound complications\n\n**No antidote exists:** Atipamezole (veterinary alpha-2 antagonist) is NOT available for human use [1][2]',
     citation: [1, 2],
     next: 'xyl-wound-assess',
 
-    summary: 'Monitor SpO2, telemetry, temperature, glucose; minimum 4-6h post-naloxone; no antidote exists for xylazine',
+    summary: 'Monitor SpO2, telemetry, temperature, glucose; at least 6h after last naloxone; no antidote exists for xylazine',
   },
 
   // ═══════════════════════════════════════════════════════════════
@@ -433,27 +433,27 @@ export const XYLAZINE_TOXICITY_NODES: DecisionNode[] = [
     type: 'question',
     module: 6,
     title: 'Disposition Assessment',
-    body: '**Discharge criteria:**\n• Hemodynamically stable (HR >50, SBP >90)\n• Adequate respirations (RR >12, SpO₂ >92%)\n• Ambulatory\n• Tolerating PO\n• Wound care plan in place (if applicable)\n• 4-6 hours post-naloxone without re-sedation\n\n**Admit criteria:**\n• Persistent respiratory depression\n• Hemodynamic instability requiring pressors\n• Stage 2-3 wounds with infection\n• Severe withdrawal requiring dex infusion\n• Unable to protect airway [1]\n\nWhat is the disposition?',
+    body: '**Discharge criteria:**\n• Hemodynamically stable (HR >50, SBP >90)\n• Adequate respirations (RR >12, SpO₂ >92%)\n• Ambulatory\n• Tolerating PO\n• Wound care plan in place (if applicable)\n• At least 6 hours after the last naloxone dose without re-sedation\n\n**Admit criteria:**\n• Persistent respiratory depression\n• Hemodynamic instability requiring pressors\n• Stage 2-3 wounds with infection\n• Severe withdrawal requiring dex infusion\n• Unable to protect airway [1]\n\nWhat is the disposition?',
     citation: [1, 5],
     options: [
       { label: 'Stable — discharge appropriate', next: 'xyl-discharge' },
-      { label: 'Needs observation', description: '4-6 hour post-naloxone period, stable wounds', next: 'xyl-observation', urgency: 'urgent' },
+      { label: 'Needs observation', description: 'At least 6 hours after the last naloxone dose, stable wounds', next: 'xyl-observation', urgency: 'urgent' },
       { label: 'Admit telemetry', description: 'Wound infection, withdrawal management', next: 'xyl-admit-obs', urgency: 'urgent' },
       { label: 'Admit ICU', description: 'Intubated, pressors, severe withdrawal', next: 'xyl-admit-icu', urgency: 'critical' },
     ],
 
-    summary: 'Discharge if stable 4-6h post-naloxone, HR >50, SBP >90, RR >12; admit if persistent depression or infected wounds',
+    summary: 'Discharge if stable 6h or more after last naloxone, HR >50, SBP >90, RR >12; admit if persistent depression or infected wounds',
   },
   {
     id: 'xyl-observation',
     type: 'info',
     module: 6,
     title: 'ED Observation',
-    body: '**Observation period: 4-6 hours post-naloxone**\n\n**Rationale:**\n• Fentanyl half-life can outlast naloxone\n• Xylazine effects persist longer\n• Watch for recurrent respiratory depression\n\n**Monitoring during observation:**\n• Pulse oximetry continuous\n• Vitals q1h\n• LOC checks\n• Aspiration precautions (elevate HOB)\n\n**Re-dose naloxone if:**\n• RR <12\n• SpO₂ <92%\n• Increasing sedation',
+    body: '**Observation period: at least 6 hours after the last naloxone dose**\n\n**Rationale:**\n• Fentanyl half-life can outlast naloxone\n• Xylazine effects persist longer\n• Watch for recurrent respiratory depression\n\n**Monitoring during observation:**\n• Pulse oximetry continuous\n• Vitals q1h\n• LOC checks\n• Aspiration precautions (elevate HOB)\n\n**Re-dose naloxone if:**\n• RR <12\n• SpO₂ <92%\n• Increasing sedation',
     citation: [1],
     next: 'xyl-discharge',
 
-    summary: 'Observe 4-6h post-naloxone; continuous SpO2 and vitals q1h; re-dose naloxone if RR <12 or SpO2 <92%',
+    summary: 'Observe at least 6h after last naloxone; continuous SpO2 and vitals q1h; re-dose naloxone if RR <12 or SpO2 <92%',
   },
   {
     id: 'xyl-discharge',

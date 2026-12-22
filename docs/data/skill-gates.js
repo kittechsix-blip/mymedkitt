@@ -339,7 +339,7 @@ export const SKILL_GATES = {
     "corrected-glucose-does-not-clear-sulfonylurea-hypoglycemia": {
         id: "corrected-glucose-does-not-clear-sulfonylurea-hypoglycemia",
         ruleId: "dextrose-bolus-corrects-sulfonylurea-hypoglycemia",
-        prompt: "When a dextrose bolus corrects the glucose and stops a hypoglycemic seizure, do NOT treat the episode as resolved if the cause is a sulfonylurea or long-acting insulin — these rebound. A single bolus is not definitive: recheck glucose at 15 minutes, start a dextrose infusion if the cause persists, add octreotide for sulfonylurea, and admit to treat the source. Give thiamine before or with dextrose in alcoholic/malnourished patients.",
+        prompt: "When a dextrose bolus corrects the glucose and stops a hypoglycemic seizure, do NOT treat the episode as resolved if the cause is a sulfonylurea or long-acting insulin — these rebound. A single bolus is not definitive: recheck glucose at 15 minutes, start a dextrose infusion if the cause persists, add octreotide for sulfonylurea, and admit to treat the source. Give thiamine before or with dextrose in alcoholic/malnourished patients; never delay dextrose for hypoglycemia.",
         appliesWhen: "Hypoglycemia from a short-acting cause fully corrected, patient at baseline, low rebound risk.",
         doesNotApplyWhen: "Sulfonylurea or long-acting insulin — a single dextrose bolus is not definitive; dextrose infusion + admission (octreotide for sulfonylurea) required.",
         sourceTreeId: "seizure-hub",
@@ -372,7 +372,7 @@ export const SKILL_GATES = {
     "withdrawal-label-does-not-defer-imaging": {
         id: "withdrawal-label-does-not-defer-imaging",
         ruleId: "withdrawal-label-defers-imaging",
-        prompt: "Do NOT anchor on 'alcohol withdrawal' and defer imaging. A drinker with a first-ever seizure or any focal features still needs a CT — attributing every seizure in a drinker to withdrawal misses subdural (from a fall), CNS infection, hyponatremia, and hypoglycemia. Withdrawal seizures are typically 1-2 brief generalized fits 6-48 h after the last drink; phenytoin does not prevent them, and thiamine goes in before dextrose.",
+        prompt: "Do NOT anchor on 'alcohol withdrawal' and defer imaging. A drinker with a first-ever seizure or any focal features still needs a CT — attributing every seizure in a drinker to withdrawal misses subdural (from a fall), CNS infection, hyponatremia, and hypoglycemia. Withdrawal seizures are typically 1-2 brief generalized fits 6-48 h after the last drink; phenytoin does not prevent them, and thiamine goes in before or with dextrose (never delay dextrose for hypoglycemia).",
         appliesWhen: "Typical withdrawal seizure — known pattern, non-focal, prior identical fits, no first-ever or focal red flag.",
         doesNotApplyWhen: "First-ever seizure or focal features in a drinker — image; do NOT anchor on withdrawal.",
         sourceTreeId: "seizure-hub",

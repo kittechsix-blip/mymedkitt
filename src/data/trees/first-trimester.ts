@@ -693,7 +693,7 @@ export const FIRST_TRIMESTER_NODES: DecisionNode[] = [
     type: 'question',
     module: 4,
     title: 'IV Therapy for NVP / Hyperemesis',
-    body: '**IV fluid resuscitation:**\n• **D5NS** preferred over NS (slightly decreased nausea at 8-16h) [25]\n• Consider adding [Thiamine](#/drug/thiamine/hyperemesis) 100 mg IV if protracted vomiting (prevents Wernicke encephalopathy before glucose administration) [22]\n\n**Lab workup:** BMP (electrolytes, renal function), LFTs, urinalysis (ketonuria)\n\n**IV antiemetics — choose one:**\n• [Metoclopramide](#/drug/metoclopramide/nvp) 10 mg IV q8h — reasonable first choice, no fetal malformation risk\n• [Ondansetron](#/drug/ondansetron/nvp) 8 mg IV over 15 min q12h — effective but possible small risk of fetal cardiac abnormalities [26]\n• [Dimenhydrinate](#/drug/dimenhydrinate/nvp iv) 50 mg IV in 50 mL NS over 20 min q6h\n• [Promethazine](#/drug/promethazine/nvp iv) 12.5 mg IV q6h\n\n**Ondansetron:** Exhaust other options first given possible fetal cardiac risk. [26]\n\nDid IV therapy improve symptoms?',
+    body: '**IV fluid resuscitation:**\n• **D5NS** preferred over NS (slightly decreased nausea at 8-16h) [25]\n• Consider adding [Thiamine](#/drug/thiamine/hyperemesis) 100 mg IV if protracted vomiting (prevents Wernicke encephalopathy before glucose administration) [22]. Never delay dextrose for hypoglycemia.\n\n**Lab workup:** BMP (electrolytes, renal function), LFTs, urinalysis (ketonuria)\n\n**IV antiemetics — choose one:**\n• [Metoclopramide](#/drug/metoclopramide/nvp) 10 mg IV q8h — reasonable first choice, no fetal malformation risk\n• [Ondansetron](#/drug/ondansetron/nvp) 8 mg IV over 15 min q12h — effective but possible small risk of fetal cardiac abnormalities [26]\n• [Dimenhydrinate](#/drug/dimenhydrinate/nvp iv) 50 mg IV in 50 mL NS over 20 min q6h\n• [Promethazine](#/drug/promethazine/nvp iv) 12.5 mg IV q6h\n\n**Ondansetron:** Exhaust other options first given possible fetal cardiac risk. [26]\n\nDid IV therapy improve symptoms?',
     citation: [22, 25, 26],
     options: [
       {
@@ -728,7 +728,7 @@ export const FIRST_TRIMESTER_NODES: DecisionNode[] = [
         route: 'IV',
         frequency: 'Thiamine daily, Metoclopramide q8h, Fluids continuous',
         duration: 'Until tolerating PO and ketonuria resolved',
-        notes: 'Give thiamine BEFORE dextrose to prevent Wernicke encephalopathy. D5NS preferred over NS.',
+        notes: 'Give thiamine BEFORE dextrose to prevent Wernicke encephalopathy. Never delay dextrose for hypoglycemia. D5NS preferred over NS.',
       },
       alternative: {
         drug: 'Ondansetron',

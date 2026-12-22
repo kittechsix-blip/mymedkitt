@@ -116,7 +116,7 @@ export const UNKNOWN_INGESTION_HUB_NODES = [
         type: 'result',
         module: 3,
         title: 'Anticholinergic Toxidrome',
-        body: '**Next 5 minutes:** [lorazepam](#/drug/lorazepam/agitation) for agitation, active cooling, IV fluids, ECG (check QRS - many anticholinergics also have Na-channel blockade). [Physostigmine](#/drug/physostigmine/dosing) 1-2 mg IV slow push ONLY for pure anticholinergic toxicity with severe agitation/delirium - CONTRAINDICATED if any QRS prolongation, TCA, or unknown co-ingestion.\n\n**Differential pitfall:** dry/hot = anticholinergic; wet/hot = sympathomimetic or serotonergic.',
+        body: '**Next 5 minutes:** [lorazepam](#/drug/lorazepam/agitation) for agitation, active cooling, IV fluids, ECG (check QRS - many anticholinergics also have Na-channel blockade). [Physostigmine](#/drug/physostigmine/anticholinergic delirium) 0.5-1 mg IV slow push over at least 5 min, may repeat every 20-30 min, maximum 2 mg in the first hour, ONLY for pure anticholinergic toxicity with severe agitation/delirium - CONTRAINDICATED if any QRS prolongation, TCA, or unknown co-ingestion.\n\n**Differential pitfall:** dry/hot = anticholinergic; wet/hot = sympathomimetic or serotonergic.',
         recommendation: 'Benzos and cooling for everyone. Physostigmine only when QRS is narrow and the toxidrome is pure.',
         citation: [2, 8, 9],
         safetyLevel: 'critical',

@@ -3,7 +3,7 @@
 // 4 modules: Assessment → Severity → Treatment → Disposition & AUD
 // 32 nodes total.
 export const ALCOHOL_WITHDRAWAL_CRITICAL_ACTIONS = [
-    { text: 'Give thiamine 100-500mg IV BEFORE glucose to prevent Wernicke', nodeId: 'aw-start' },
+    { text: 'Give thiamine 100-500mg IV before or with glucose; never delay dextrose for hypoglycemia', nodeId: 'aw-start' },
     { text: 'Check fingerstick glucose, electrolytes (Ca/Mg/Phos), CBC, LFTs', nodeId: 'aw-start' },
     { text: 'Screen for hepatic encephalopathy (contraindication to phenobarbital)', nodeId: 'aw-he-warning' },
     { text: 'Give phenobarbital 15-20mg/kg IV for withdrawal seizure', nodeId: 'aw-seizure' },
@@ -23,10 +23,10 @@ export const ALCOHOL_WITHDRAWAL_NODES = [
         module: 1,
         title: 'Alcohol Withdrawal',
         body: '[Alcohol Withdrawal Steps Summary](#/info/aw-summary) — quick reference.\n\nAlcohol withdrawal occurs when chronic alcohol use is abruptly reduced or stopped. Symptoms range from mild tremor to life-threatening delirium tremens (DT).\n\n**Pathophysiology:**\n• Chronic alcohol ↑ inhibitory GABA activity and ↓ excitatory glutamate activity\n• Brain adapts: **down-regulates** GABA receptors, **up-regulates** glutamate receptors\n• Cessation unmasks these adaptations → CNS hyperexcitability\n\n**Immediate actions:**\n• Fingerstick glucose (exclude hypoglycemia)\n• Electrolytes including Ca/Mg/Phos\n• CBC, INR, liver function tests\n• Chest X-ray\n• Consider CT head (exclude subdural hematoma)\n• [Thiamine](#/drug/thiamine/wernicke) 100-500 mg IV (prevent Wernicke encephalopathy)',
-        images: [{ src: 'images/alcohol-withdrawal/wernicke-mri.jpg', alt: 'MRI FLAIR sequence showing hyperintense signal in mammillary bodies and periventricular regions in Wernicke Encephalopathy', caption: "Wernicke Encephalopathy MRI — hyperintense FLAIR signal in mammillary bodies and periaqueductal grey. Give thiamine BEFORE dextrose in any alcohol patient. (CC BY-SA 3.0)" }],
+        images: [{ src: 'images/alcohol-withdrawal/wernicke-mri.jpg', alt: 'MRI FLAIR sequence showing hyperintense signal in mammillary bodies and periventricular regions in Wernicke Encephalopathy', caption: "Wernicke Encephalopathy MRI — hyperintense FLAIR signal in mammillary bodies and periaqueductal grey. Give thiamine before or with dextrose in any alcohol patient; never delay dextrose for hypoglycemia. (CC BY-SA 3.0)" }],
         citation: [1, 2, 3],
         next: 'aw-history',
-        summary: 'Give thiamine IV BEFORE glucose, check glucose/electrolytes/LFTs — withdrawal from GABA downregulation + glutamate upregulation',
+        summary: 'Thiamine IV before or with glucose (never delay dextrose for low glucose), check glucose/electrolytes/LFTs — withdrawal from GABA downregulation + glutamate upregulation',
         safetyLevel: 'warning',
     },
     {
@@ -492,7 +492,7 @@ export const ALCOHOL_WITHDRAWAL_NODES = [
         type: 'info',
         module: 3,
         title: 'Withdrawal Controlled — Supportive Care',
-        body: 'Acute withdrawal symptoms are controlled. Address supportive care and plan disposition.\n\n[Supportive Care Reference](#/info/aw-supportive-care)\n\n**Thiamine (Wernicke prophylaxis):**\n• If altered mental status: [Thiamine](#/drug/thiamine/wernicke) **500 mg IV q8h** × 2-3 days [2][3]\n• If normal mental status: [Thiamine](#/drug/thiamine/wernicke) **100 mg IV daily** [2]\n• Always give thiamine BEFORE or WITH glucose [2]\n\n**Electrolyte repletion:**\n• [Magnesium Sulfate](#/drug/magnesium-sulfate/hypomagnesemia) — alcoholics often severely depleted, may require multiple IV doses\n• Potassium — hypokalemia common from renal/extrarenal losses\n• Phosphate — monitor for refeeding syndrome in malnourished patients\n\n**Fluids:** Isotonic IV fluid until clinically euvolemic\n**Glucose:** Monitor fingerstick — risk of hypoglycemia with depleted glycogen stores\n**Nutrition:** Most patients are malnourished with high metabolic needs',
+        body: 'Acute withdrawal symptoms are controlled. Address supportive care and plan disposition.\n\n[Supportive Care Reference](#/info/aw-supportive-care)\n\n**Thiamine (Wernicke prophylaxis):**\n• If altered mental status: [Thiamine](#/drug/thiamine/wernicke) **500 mg IV q8h** × 2-3 days [2][3]\n• If normal mental status: [Thiamine](#/drug/thiamine/wernicke) **100 mg IV daily** [2]\n• Always give thiamine BEFORE or WITH glucose [2]\n• Never delay dextrose for hypoglycemia\n\n**Electrolyte repletion:**\n• [Magnesium Sulfate](#/drug/magnesium-sulfate/hypomagnesemia) — alcoholics often severely depleted, may require multiple IV doses\n• Potassium — hypokalemia common from renal/extrarenal losses\n• Phosphate — monitor for refeeding syndrome in malnourished patients\n\n**Fluids:** Isotonic IV fluid until clinically euvolemic\n**Glucose:** Monitor fingerstick — risk of hypoglycemia with depleted glycogen stores\n**Nutrition:** Most patients are malnourished with high metabolic needs',
         citation: [1, 2, 3],
         treatment: {
             firstLine: {

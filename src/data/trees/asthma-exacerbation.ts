@@ -96,11 +96,11 @@ export const ASTHMA_EXACERBATION_NODES: DecisionNode[] = [
     type: 'info',
     module: 1,
     title: 'Life-Threatening - Critical',
-    body: '**🚨 CRITICAL STATUS - IMPENDING RESPIRATORY FAILURE:** [3][6]\n\n**Immediate Actions:**\n1. **Call for help** - anesthesia, ICU, RT\n2. **Prepare airway equipment** - but don\'t intubate yet if possible\n3. **Aggressive medical therapy** while preparing\n4. **BiPAP with ketamine sedation** if patient can tolerate\n\n**Signs of Impending Arrest:**\n• Silent chest\n• Altered mental status\n• Bradycardia\n• Hypotension\n• Cyanosis\n\n**If Patient Arrests:**\nProceed immediately to intubation - no time for DSI\n\n**If Patient Still Conscious:**\nTry maximum medical therapy + BiPAP with ketamine first.\n\n"Intubation is often the beginning of the end in severe asthma" [3]',
+    body: '**🚨 CRITICAL STATUS - IMPENDING RESPIRATORY FAILURE:** [3][6]\n\n**Immediate Actions:**\n1. **Call for help** - anesthesia, ICU, RT\n2. **Prepare airway equipment** - but don\'t intubate yet if possible\n3. **Aggressive medical therapy** while preparing\n4. **BiPAP with ketamine sedation** only if alert and protecting the airway\n\n**Signs of Impending Arrest:**\n• Silent chest\n• Altered mental status\n• Bradycardia\n• Hypotension\n• Cyanosis\n\n**If Patient Arrests:**\nProceed immediately to intubation - no time for DSI\n\n**If Patient Alert and Protecting the Airway:**\nTry maximum medical therapy + BiPAP with ketamine first.\n\n"Intubation is often the beginning of the end in severe asthma" [3]',
     citation: [3, 6],
     next: 'asthma-critical-decision',
 
-    summary: 'Impending arrest: silent chest, AMS, bradycardia — try BiPAP + ketamine first, intubation is often beginning of end',
+    summary: 'Impending arrest: silent chest, AMS, bradycardia. BiPAP + ketamine only if alert and protecting the airway',
     safetyLevel: 'critical',
   },
 
@@ -111,11 +111,12 @@ export const ASTHMA_EXACERBATION_NODES: DecisionNode[] = [
     title: 'Critical - Next Step',
     body: 'What is the patient\'s current status?',
     options: [
-      { label: 'Still Conscious', description: 'Try max medical therapy + BiPAP', next: 'asthma-bipap-sedation' },
-      { label: 'Agonal/Arresting', description: 'Must intubate immediately', next: 'asthma-crash-airway' },
+      { label: 'Alert, protecting airway', description: 'Try max medical therapy + BiPAP', next: 'asthma-bipap-sedation' },
+      { label: 'Altered but still breathing', description: 'No BiPAP trial. Intubate now: delayed sequence', next: 'asthma-dsi' },
+      { label: 'Obtunded, agonal or arresting', description: 'Must intubate immediately', next: 'asthma-crash-airway' },
     ],
 
-    summary: 'Still conscious → max medical therapy + BiPAP; agonal/arresting → intubate immediately',
+    summary: 'Alert, protecting airway → max therapy + BiPAP; altered → intubate (DSI); obtunded or arresting → intubate immediately',
   },
 
   // =====================================================================
@@ -181,7 +182,7 @@ export const ASTHMA_EXACERBATION_NODES: DecisionNode[] = [
     title: 'After Ketamine',
     body: 'What is the next step?',
     options: [
-      { label: 'Use for BiPAP Sedation', description: 'Patient needs NIV support', next: 'asthma-bipap-sedation' },
+      { label: 'Use for BiPAP Sedation', description: 'Only if alert and protecting the airway', next: 'asthma-bipap-sedation' },
       { label: 'Add Epinephrine', description: 'Still not improving', next: 'asthma-epinephrine' },
       { label: 'Reassess', description: 'Check response', next: 'asthma-disposition-criteria' },
     ],
@@ -226,7 +227,7 @@ export const ASTHMA_EXACERBATION_NODES: DecisionNode[] = [
     type: 'info',
     module: 3,
     title: 'BiPAP - Indications',
-    body: '**BiPAP can prevent intubation in severe asthma:** [12]\n\n**Indications for BiPAP:**\n• Severe asthma failing maximal medical therapy\n• Fatigue/respiratory distress despite treatment\n• Rising pCO2 on VBG\n• Patient still alert and cooperative\n\n**Contraindications:**\n• Altered mental status (unless from hypercapnia)\n• Inability to protect airway\n• Facial trauma/burns\n• Uncooperative patient (consider sedation first)\n• Hemodynamic instability\n\n**Evidence:**\n• Cochrane review shows benefit in acute asthma [12]\n• Reduces work of breathing\n• Can deliver nebulized meds through circuit\n• Bridge to allow medications time to work\n\n**Key Concept:**\nBiPAP "buys time" for medications to work. Combine with ketamine sedation if patient is anxious or fighting the mask.',
+    body: '**BiPAP can prevent intubation in severe asthma:** [12]\n\n**Indications for BiPAP:**\n• Severe asthma failing maximal medical therapy\n• Fatigue/respiratory distress despite treatment\n• Rising pCO2 on VBG\n• Patient still alert and cooperative\n\n**Contraindications:**\n• Altered mental status\n• Inability to protect airway\n• Facial trauma/burns\n• Uncooperative patient (consider sedation first)\n• Hemodynamic instability\n\n**Evidence:**\n• Cochrane review shows benefit in acute asthma [12]\n• Reduces work of breathing\n• Can deliver nebulized meds through circuit\n• Bridge to allow medications time to work\n\n**Key Concept:**\nBiPAP "buys time" for medications to work. Combine with ketamine sedation if patient is anxious or fighting the mask.',
     citation: [12],
     next: 'asthma-bipap-settings',
 
@@ -265,7 +266,7 @@ export const ASTHMA_EXACERBATION_NODES: DecisionNode[] = [
     type: 'info',
     module: 3,
     title: 'Sedation for BiPAP',
-    body: '**Ketamine is the IDEAL sedative for BiPAP in asthma:** [9]\n\n**Why Ketamine?**\n• Does NOT cause respiratory depression\n• Bronchodilatory properties\n• Maintains airway reflexes\n• Patient remains arousable\n\n**Dosing for BiPAP Tolerance:**\n• **Bolus: 0.2-0.3 mg/kg IV** (20-30mg for typical adult)\n• **Infusion: 0.5-1 mg/kg/hr** (optional for ongoing sedation)\n• Can repeat bolus q10-15 min as needed\n\n**Goal:**\n• Patient calm but arousable\n• Tolerating mask\n• Not fighting BiPAP\n• Still breathing spontaneously\n\n**Adjuncts if Needed:**\n• **Glycopyrrolate 0.2-0.4mg IV** for hypersalivation\n• Small dose **midazolam 0.5-1mg IV** if emergence concern (rare)\n\n**⚠️ AVOID in asthma:**\n• Propofol (respiratory depression)\n• High-dose benzodiazepines\n• Opioids (respiratory depression)\n\n**Pearl:** "A little ketamine goes a long way - start low"',
+    body: '**Only for a patient who is alert and protecting the airway.** If altered, do not sedate onto BiPAP: [intubation decision](#/node/asthma-intubation-indications).\n\n**Ketamine is the IDEAL sedative for BiPAP in asthma:** [9]\n\n**Why Ketamine?**\n• Does NOT cause respiratory depression\n• Bronchodilatory properties\n• Maintains airway reflexes\n• Patient remains arousable\n\n**Dosing for BiPAP Tolerance:**\n• **Bolus: 0.2-0.3 mg/kg IV** (20-30mg for typical adult)\n• **Infusion: 0.5-1 mg/kg/hr** (optional for ongoing sedation)\n• Can repeat bolus q10-15 min as needed\n\n**Goal:**\n• Patient calm but arousable\n• Tolerating mask\n• Not fighting BiPAP\n• Still breathing spontaneously\n\n**Adjuncts if Needed:**\n• **Glycopyrrolate 0.2-0.4mg IV** for hypersalivation\n• Small dose **midazolam 0.5-1mg IV** if emergence concern (rare)\n\n**⚠️ AVOID in asthma:**\n• Propofol (respiratory depression)\n• High-dose benzodiazepines\n• Opioids (respiratory depression)\n\n**Pearl:** "A little ketamine goes a long way - start low"',
     citation: [9],
     next: 'asthma-bipap-settings',
 
@@ -310,9 +311,9 @@ export const ASTHMA_EXACERBATION_NODES: DecisionNode[] = [
     body: 'After reviewing all options, what is the best course?',
     options: [
       { label: 'Return to Medical Therapy', description: 'More time for meds to work', next: 'asthma-continuous-nebs' },
-      { label: 'Try BiPAP + Ketamine', description: 'Last chance before tube', next: 'asthma-bipap-sedation' },
-      { label: 'Must Intubate - DSI', description: 'Patient still conscious', next: 'asthma-dsi' },
-      { label: 'Crash Intubation', description: 'Agonal or arresting', next: 'asthma-crash-airway' },
+      { label: 'Try BiPAP + Ketamine', description: 'Only if alert and protecting the airway', next: 'asthma-bipap-sedation' },
+      { label: 'Must Intubate - DSI', description: 'Still breathing, alert or altered', next: 'asthma-dsi' },
+      { label: 'Crash Intubation', description: 'Obtunded, agonal or arresting', next: 'asthma-crash-airway' },
     ],
 
     summary: 'Decision point: return to medical therapy, try BiPAP + ketamine, DSI, or crash airway',

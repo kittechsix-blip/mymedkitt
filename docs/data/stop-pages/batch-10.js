@@ -545,7 +545,7 @@ export const STOP_PAGES_10 = {
             },
             {
                 heading: '🛑 Do NOT intubate before maximizing non-invasive options',
-                body: '"Intubation is often the beginning of the end in severe asthma." Maximize medical therapy (continuous nebs, magnesium, epinephrine IM) and BiPAP with ketamine sedation before proceeding to RSI. Intubation dramatically increases mortality in status asthmaticus. [See critical decision node](#/node/asthma-critical-decision).',
+                body: '"Intubation is often the beginning of the end in severe asthma." Maximize medical therapy (continuous nebs, magnesium, epinephrine IM) and, if the patient is alert and protecting the airway, BiPAP with ketamine sedation before proceeding to RSI. Intubation dramatically increases mortality in status asthmaticus. [See critical decision node](#/node/asthma-critical-decision).',
             },
             {
                 heading: '🛑 Do NOT discharge without steroids and action plan',

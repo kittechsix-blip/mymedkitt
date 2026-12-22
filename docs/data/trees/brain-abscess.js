@@ -171,9 +171,9 @@ export const BRAIN_ABSCESS_NODES = [
         id: 'brain-abscess-abx-child',
         type: 'info',
         module: 5,
-        title: 'Child: Cephalosporin Plus Metronidazole',
-        body: 'Give a 3rd-generation cephalosporin plus metronidazole. [1]\n\n**Community-onset pediatric doses** [3]\n\n| Drug | Pediatric dose |\n|---|---|\n| [Ceftriaxone](#/drug/ceftriaxone) | 50 mg/kg/dose IV every 12 hours (max 2000 mg/dose) |\n| [Metronidazole](#/drug/metronidazole) | 10 mg/kg/dose IV every 8 hours (max 500 mg/dose) |\n\nThe UCSF pediatric guideline also starts vancomycin in every community-onset child and stops it if MRSA is not identified. [3]\n\n**Add IV [vancomycin](#/drug/vancomycin/meningitic pediatric) when S. aureus, including MRSA, is likely**\n\u2022 Known MRSA positive [2]\n\u2022 Penetrating head trauma: S. aureus is relatively more common [1]\n\nUse the CNS (meningitis) dose on the vancomycin card. After neurosurgery, use the [post-neurosurgical regimen](#/node/brain-abscess-abx-postop).',
-        citation: [1, 2, 3],
+        title: 'Child: Cephalosporin, Metronidazole and Vancomycin',
+        body: 'Give ceftriaxone AND metronidazole AND vancomycin to every child older than 3 months with a community-onset abscess. Stop vancomycin if MRSA is not identified. [3]\n\n**Community-onset pediatric doses, older than 3 months** [3]\n\n| Drug | Pediatric dose |\n|---|---|\n| [Ceftriaxone](#/drug/ceftriaxone) | 50 mg/kg/dose IV every 12 hours (max 2000 mg/dose) |\n| [Metronidazole](#/drug/metronidazole) | 10 mg/kg/dose IV every 8 hours (max 500 mg/dose) |\n| [Vancomycin](#/drug/vancomycin/meningitic pediatric) | CNS (meningitis) dose on the vancomycin card |\n\nInfant 3 months old or younger: this regimen does not apply. Call pediatric infectious diseases now for the regimen. Do not delay antibiotics in severe disease.\n\nFor an immunocompromised child, a hospital-acquired abscess, or one after neurosurgery or trauma, call infectious diseases for the regimen. [3]\n\nVancomycin in a larger child or adolescent: confirm the maximum dose with pharmacy.\n\n[Post-neurosurgical regimen](#/node/brain-abscess-abx-postop)',
+        citation: [3],
         next: 'brain-abscess-edema',
     },
     {

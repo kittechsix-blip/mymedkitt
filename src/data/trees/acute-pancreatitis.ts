@@ -172,14 +172,14 @@ export const ACUTE_PANCREATITIS_NODES: DecisionNode[] = [
     type: 'info',
     module: 3,
     title: 'Alcoholic Pancreatitis',
-    body: '**Management Considerations:** [1]\n\n**Acute Phase:**\n• Same resuscitation principles as other etiologies\n• Watch for alcohol withdrawal syndrome\n• Thiamine 100mg IV before glucose-containing fluids\n• Consider CIWA protocol\n\n**Alcohol Withdrawal Risk:**\n• Onset 6-24 hours after last drink\n• Peak risk 24-72 hours\n• Benzodiazepines for prophylaxis/treatment\n\n**Long-term:**\n• Alcohol cessation counseling critical\n• Recurrent episodes → chronic pancreatitis\n• Consider GI follow-up for chronic pancreatitis evaluation',
+    body: '**Management Considerations:** [1]\n\n**Acute Phase:**\n• Same resuscitation principles as other etiologies\n• Watch for alcohol withdrawal syndrome\n• Thiamine 100mg IV before or with glucose-containing fluids; never delay dextrose for hypoglycemia\n• Consider CIWA protocol\n\n**Alcohol Withdrawal Risk:**\n• Onset 6-24 hours after last drink\n• Peak risk 24-72 hours\n• Benzodiazepines for prophylaxis/treatment\n\n**Long-term:**\n• Alcohol cessation counseling critical\n• Recurrent episodes → chronic pancreatitis\n• Consider GI follow-up for chronic pancreatitis evaluation',
     citation: [1],
     calculatorLinks: [
       { id: 'ciwa-ar', label: 'CIWA-Ar Score' },
     ],
     next: 'ap-complications-q',
 
-    summary: 'Give thiamine before glucose, watch for alcohol withdrawal 6-72h, cessation counseling critical',
+    summary: 'Give thiamine before or with glucose, watch for alcohol withdrawal 6-72h, cessation counseling critical',
   },
 
   {

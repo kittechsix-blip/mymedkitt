@@ -1919,7 +1919,7 @@ const DEXTROSE = {
     cautions: [
         'D50W is hypertonic (2,525 mOsm/L) — causes venous irritation. Central line preferred for repeated dosing.',
         'Hyperglycemia may worsen outcomes in stroke/TBI — monitor closely in those settings',
-        'Thiamine deficiency: give thiamine BEFORE or WITH dextrose in alcoholics/malnourished (Wernicke prevention)',
+        'Thiamine deficiency: give thiamine BEFORE or WITH dextrose in alcoholics/malnourished (Wernicke prevention); never delay dextrose for hypoglycemia',
     ],
     monitoring: 'Fingerstick glucose q15-30 min after bolus. Hourly during D5W/D10W infusion. Serum glucose and electrolytes q4h.',
     notes: 'In salicylate toxicity, uncoupled oxidative phosphorylation in CNS mitochondria causes massive local glucose consumption. CSF glucose can be critically low despite normal serum glucose. This "neuroglycopenia" causes altered mental status and seizures that respond to dextrose even when serum glucose is normal.',
