@@ -228,7 +228,7 @@ Bleeding that is not external, or that continues, is a transfusion and source-co
 
 | Source | Says |
 |---|---|
-| ACS TQIP 2026 | Consider calcium after each 2 or more units: calcium chloride 10% 20 mg/kg IV (maximum 1 g) or calcium gluconate 10% 40 mg/kg IV (maximum 2 g). Not in the line that carries blood products. [7] |
+| ACS TQIP 2026 | Consider calcium after each 2 or more units: calcium chloride 10% 20 mg/kg IV (maximum 1 g) or calcium gluconate 10% 40 mg/kg IV (maximum 2 g). ACS adjusts the dose for children: calcium chloride 5 mg/kg by slow IV injection or calcium gluconate 50 mg/kg IV, each at a maximum rate of 100 mg/min. Not in the line that carries blood products. [7] |
 | European 2023 | Keep ionised calcium in the normal range (1.1 to 1.3 mmol/L) and give calcium chloride for low levels. No dose. [2] |
 
 **REBOA: the trial and the guideline disagree**
