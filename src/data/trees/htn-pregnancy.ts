@@ -276,7 +276,7 @@ export const HTN_PREGNANCY_NODES: DecisionNode[] = [
         dose: '5–10 mg IV',
         route: 'IV',
         frequency: 'Every 20 min until BP controlled',
-        duration: 'Max 30 mg; switch to labetalol if uncontrolled',
+        duration: 'Max 20 mg cumulative; switch to labetalol if uncontrolled',
         notes: 'Slower onset than labetalol. Pre-load 500 mL NS if volume-depleted. May cause reflex tachycardia.',
       },
       monitoring: 'BP q10–15 min during titration. HR. Continuous fetal monitoring. Evaluate response at 20 min, not sooner.',
