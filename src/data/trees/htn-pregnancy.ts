@@ -282,7 +282,7 @@ export const HTN_PREGNANCY_NODES: DecisionNode[] = [
       monitoring: 'BP q10–15 min during titration. HR. Continuous fetal monitoring. Evaluate response at 20 min, not sooner.',
     },
     next: 'htnp-severe-reassess',
-    summary: 'Hydralazine 5–10 mg IV q20min, max 30 mg. Slower, reflex tachycardia — pre-load NS if volume-down.',
+    summary: 'Hydralazine 5–10 mg IV q20min, max 20 mg. Slower, reflex tachycardia — pre-load NS if volume-down.',
   },
 
   {
