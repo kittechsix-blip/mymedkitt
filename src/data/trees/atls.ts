@@ -297,7 +297,7 @@ All patients, within 8 hours: death from bleeding 4.9% vs 5.7% (RR 0.85); death 
         route: 'IV',
         frequency: 'Once',
         duration: 'As soon as possible after the massive hemorrhage protocol starts',
-        notes: 'ACS TQIP 2026, adults.',
+        notes: 'ACS TQIP 2026, adults. ACS caution: do not give more than 2 g in total. Count any dose given before arrival.',
       },
       monitoring: 'Write down the time of injury and the time the first dose starts.',
     },
