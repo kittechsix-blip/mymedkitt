@@ -354,7 +354,7 @@ export const SKILL_GATES = {
         appliesWhen: "Suggestive features interpreted only after glucose checked and true seizure/status excluded.",
         doesNotApplyWhen: "Never label PNES on features (or a normal lactate) alone — check glucose and exclude true seizure/status first.",
         sourceTreeId: "seizure-hub",
-        sourceNodeIds: ["sz-exc-pnes", "sz-exclusions"],
+        sourceNodeIds: ["sz-exc-pnes", "sz-triage"],
         appliesToConsults: ["seizure-hub", "pnes", "status-epilepticus"],
         signedOff: true,
     },

@@ -15,7 +15,7 @@ export const PE_PREGNANCY_NODES = [
         citation: [1, 2],
         calculatorLinks: [
             { id: 'wells-pe', label: 'Wells PE Score (not validated in pregnancy)' },
-            { id: 'perc-rule', label: 'PERC Rule' },
+            { id: 'perc-rule', label: 'PERC Rule (not validated in pregnancy)' },
             { id: 'years-algorithm', label: 'Pregnancy-Adapted YEARS' },
             { id: 'lmwh-dosing', label: 'LMWH Pregnancy Dosing' },
         ],

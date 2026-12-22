@@ -1090,6 +1090,9 @@ export const TOOLBAR_CONFIGS: Record<string, ToolbarItem[]> = {
     { id: 'cp-triage', label: 'Rule In/Out', icon: '🚩', action: 'jump', target: 'cp-triage' },
     { id: 'cp-rescue-btn', label: 'Rescue', icon: '💉', action: 'jump', target: 'cp-rescue' },
     { id: 'cp-imaging-btn', label: 'Imaging', icon: '🔬', action: 'jump', target: 'cp-imaging' },
+    { id: 'cp-ask-btn', label: 'Ask', icon: '❓', action: 'jump', target: 'cp-ask' },
+    { id: 'cp-ddx-btn', label: 'Differential', icon: '🔀', action: 'jump', target: 'cp-ddx' },
+    { id: 'cp-workup-btn', label: 'Workup', icon: '🧪', action: 'jump', target: 'cp-workup' },
   ],
   'dyspnea-hub': [
     { id: 'dysp-wells-pe', label: 'Wells PE', icon: '🧮', action: 'calculator', target: 'wells-pe' },
@@ -3307,6 +3310,11 @@ export const TOOLBAR_CONFIGS: Record<string, ToolbarItem[]> = {
     { id: 'abb-ddx-btn', label: 'Differential', icon: '🔀', action: 'jump', target: 'abb-ddx' },
     { id: 'abb-workup-btn', label: 'Workup', icon: '🧪', action: 'jump', target: 'abb-workup' },
     { id: 'abb-triage-btn', label: 'Diagnosis List', icon: '🚩', action: 'jump', target: 'abb-triage' },
+  ],
+  'seizure-hub': [
+    { id: 'sz-ask-btn', label: 'Ask', icon: '❓', action: 'jump', target: 'sz-ask' },
+    { id: 'sz-ddx-btn', label: 'Differential', icon: '🔀', action: 'jump', target: 'sz-ddx' },
+    { id: 'sz-workup-btn', label: 'Workup', icon: '🧪', action: 'jump', target: 'sz-workup' },
   ],
 };
 
