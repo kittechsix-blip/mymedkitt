@@ -222,7 +222,7 @@ Bleeding that is not external, or that continues, is a transfusion and source-co
 | ACS TQIP 2026 | Balanced resuscitation, ideally 1:1:1 red cells, plasma, platelets, or low-titer whole blood. [7] |
 | PROPPR, 1:1:1 against 1:1:2 | 24-hour mortality 12.7% vs 17.0% (P = .12). Death from bleeding by 24 hours 9.2% vs 14.6% (P = .03). [13] |
 | European 2023 | Fibrinogen concentrate or cryoprecipitate with red cells, or plasma to red cells at least 1:2. [2] |
-| Whole blood trial, 2026 | 30-day mortality 25.9% vs 20.5% with whole blood, adjusted OR 1.24 (0.87 to 1.76; P = 0.24). [19] |
+| Whole blood trial, 2026 (prehospital, air medical) | 30-day mortality 25.9% with whole blood vs 20.5% with components, adjusted OR 1.24 (0.87 to 1.76; P = 0.24). [19] |
 
 **Calcium: no trial, two sources**
 
