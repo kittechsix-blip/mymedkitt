@@ -2201,6 +2201,15 @@ export const DEFAULT_CATEGORIES: Category[] = [
         entryNodeId: 'ca-start',
       },
       {
+        id: 'calciphylaxis',
+        title: 'Calciphylaxis',
+        subtitle: 'Calcific uremic arteriolopathy (CUA) · Painful plaques, necrosis and dialysis care',
+        categoryId: 'nephro-rheum-endo',
+        version: '1.0',
+        nodeCount: 10,
+        entryNodeId: 'calciphylaxis-start',
+      },
+      {
         id: 'phosphorus-disorders',
         title: 'Phosphorous Disorders',
         subtitle: 'HypoPhos vs HyperPhos \u2192 Replacement/Elimination \u2192 Refeeding/TLS \u2192 CKD/Dialysis',

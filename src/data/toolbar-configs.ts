@@ -202,6 +202,13 @@ export const TOOLBAR_CONFIGS: Record<string, ToolbarItem[]> = {
     { id: 'rhythm', label: 'Rhythm', icon: '💓', action: 'jump', target: 'hcm-rhythm' },
     { id: 'dispo', label: 'Dispo', icon: '✓', action: 'jump', target: 'hcm-dispo' },
   ],
+  'calciphylaxis': [
+    { id: 'cua-start', label: 'Steps', icon: '📋', action: 'jump', target: 'calciphylaxis-start', pinned: true },
+    { id: 'cua-lesions', label: 'Lesions', icon: '🔍', action: 'jump', target: 'calciphylaxis-lesions', pinned: true },
+    { id: 'cua-mimics', label: 'Mimics', icon: '🔀', action: 'jump', target: 'calciphylaxis-mimics', pinned: true },
+    { id: 'cua-wounds', label: 'Wounds', icon: '🩹', action: 'jump', target: 'calciphylaxis-wounds', pinned: true },
+    { id: 'cua-therapy', label: 'Therapy', icon: '💊', action: 'jump', target: 'calciphylaxis-therapy', pinned: true },
+  ],
   'drug-packer-stuffer': [
     { id: 'dps-steps', label: 'Steps', icon: '📋', action: 'overlay', target: 'drug-packer-stuffer-steps', pinned: true },
     { id: 'stop', label: 'Stop', icon: '🛑', action: 'overlay', target: 'drug-packer-stuffer-stop', pinned: true },
