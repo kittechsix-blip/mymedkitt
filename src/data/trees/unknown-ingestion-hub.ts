@@ -132,7 +132,7 @@ export const UNKNOWN_INGESTION_HUB_NODES: DecisionNode[] = [
     type: 'result',
     module: 2,
     title: 'Serotonin Syndrome',
-    body: 'Open [Serotonin Syndrome](#/tree/serotonin-syndrome).\n\n**Next 5 minutes:** stop offending agents, [lorazepam](#/drug/lorazepam/agitation) titration, active cooling, IV fluids. [Cyproheptadine](#/drug/cyproheptadine/dosing) 12 mg PO/NGT then 2 mg q2h for moderate-severe cases. Intubate + paralyze if hyperthermia >41.5C unresponsive to sedation.',
+    body: 'Open [Serotonin Syndrome](#/tree/serotonin-syndrome).\n\n**Next 5 minutes:** stop offending agents, [lorazepam](#/drug/lorazepam/agitation) titration, active cooling, IV fluids. [Cyproheptadine](#/drug/cyproheptadine/dosing) 12 mg PO/NGT then 2 mg q2h for moderate-severe cases. Immediate sedation, nondepolarizing paralysis and intubation if temperature >41.1C (avoid succinylcholine).',
     recommendation: 'Clonus + recent serotonergic agent is the recognition combo. Cooling beats meds.',
     citation: [4, 9],
     safetyLevel: 'critical',
