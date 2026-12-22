@@ -517,7 +517,7 @@ export const RHEUMATOID_ARTHRITIS_CITATIONS = [
     },
     {
         num: 19,
-        text: "DailyMed US prescribing information for Actemra, Xeljanz and Rinvoq. See Biologics / JAK for product links."
+        text: "DailyMed US prescribing information. Actemra https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2e5365ff-cb2a-4b16-b2c7-e35c6bf2de13 Xeljanz https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cf74ba2f-afc5-4baa-8594-979c889a5831 Rinvoq https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2966aec7-2ef0-923c-d8ff-fe1a957bf095"
     },
     {
         num: 20,

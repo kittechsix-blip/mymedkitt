@@ -43,7 +43,7 @@ export const IVF_CITATIONS = [
     { num: 44, text: 'Ovidrel (choriogonadotropin alfa) prescribing information. DailyMed, 28 Dec 2023 https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=a683e58a-63ea-44b8-a326-1a99a537bcf2' },
     { num: 45, text: 'ACOG · Clinical Consensus No. 11: Management of Positive hCG Test Results in Nonpregnant Patients. Obstet Gynecol 2026;147(2):e32-e38 https://doi.org/10.1097/AOG.0000000000006155' },
     { num: 46, text: 'ASRM / ReproductiveFacts.org · Progesterone supplementation during IVF (patient fact sheet) https://www.reproductivefacts.org/news-and-publications/fact-sheets-and-infographics/progesterone-supplementation-during-ivf/' },
-    { num: 47, text: 'Clomiphene citrate tablet label (Cosette Pharmaceuticals). DailyMed setid 72719958-7454-4c54-9bb4-f3054d0c5d82 https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/72719958-7454-4c54-9bb4-f3054d0c5d82.xml' },
+    { num: 47, text: 'Clomiphene citrate tablet label (Cosette Pharmaceuticals). DailyMed setid 72719958-7454-4c54-9bb4-f3054d0c5d82 https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=72719958-7454-4c54-9bb4-f3054d0c5d82' },
     { num: 48, text: 'Menopur (menotropins) prescribing information, Ferring. DailyMed setid 22c8db95-c3db-1770-8086-31356fbabe35, 11 May 2026' },
     { num: 49, text: 'Cetrotide (cetrorelix) prescribing information, EMD Serono. DailyMed setid aca7768e-28a7-4027-b1d8-e66247665f79, 29 Sep 2025' },
     { num: 50, text: 'Ganirelix acetate injection prescribing information, Amphastar. DailyMed setid 9c286f64-8039-44ec-8fdd-d1a2f52b4c3c, 7 Dec 2026' },
