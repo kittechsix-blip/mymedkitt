@@ -215,6 +215,12 @@ test('Calciphylaxis atlas opens offline before the first lesion visit', SW, asyn
     await page.goto(base + B + 'hip-pain-hub');
     await page.waitForSelector(CARD);
     assert.ok(await ready(page));
+    // Let the installed worker control a full launch before disconnecting.
+    await page.reload();
+    await page.waitForSelector(CARD);
+    await page.waitForFunction(async () => (await Promise.all([
+      'purpura', 'erythema', 'eschar'
+    ].map(name => caches.match('./assets/calciphylaxis/' + name + '.png')))).every(Boolean));
     override = () => GONE;
     await ctx.setOffline(true);
     const offline = await ctx.newPage();
