@@ -138,7 +138,7 @@ export const BRADYCARDIC_ARREST_NODES: DecisionNode[] = [
     type: 'info',
     module: 3,
     title: 'Atropine',
-    body: '[Atropine](#/drug/atropine/bradycardia) 1mg IV q3-5 min, max 3 doses (3mg total)\n\n**Effective in:**\n• Sinus bradycardia\n• AV nodal block (1° AVB, Mobitz I)\n\n**Limited efficacy in:**\n• Infranodal block (Mobitz II, 3° AVB) — block is below the vagal innervation\n• Transplanted hearts — denervated, no vagal tone to reverse\n• Wide-complex escape rhythms\n\n**Do NOT delay pacing for atropine** — atropine is an adjunct, not a substitute for pacing',
+    body: '[Atropine](#/drug/atropine/bradycardia) 1mg IV q3-5 min, max 3 doses (3mg total)\n\n**Effective in:**\n• Sinus bradycardia\n• AV nodal block (1° AVB, Mobitz I)\n\n**Limited efficacy in:**\n• Infranodal block (Mobitz II, 3° AVB) — block is below the vagal innervation\n• Transplanted hearts — do NOT give atropine if no evidence of autonomic reinnervation (2018 ACC/AHA/HRS Class III: Harm); use isoproterenol, epinephrine or pacing\n• Wide-complex escape rhythms\n\n**Do NOT delay pacing for atropine** — atropine is an adjunct, not a substitute for pacing',
     citation: [2, 5, 6, 7],
     next: 'brady-epi-infusion',
     summary: 'Atropine 1mg IV q3-5min max 3mg — ineffective for infranodal block',
