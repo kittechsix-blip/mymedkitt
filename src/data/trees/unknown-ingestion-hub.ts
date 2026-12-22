@@ -165,7 +165,7 @@ export const UNKNOWN_INGESTION_HUB_NODES: DecisionNode[] = [
     type: 'result',
     module: 2,
     title: 'Toxic Alcohols',
-    body: 'Open [Toxic Alcohols](#/tree/toxic-alcohols).\n\n**Next 5 minutes:** [Fomepizole](#/drug/fomepizole/dosing) 15 mg/kg IV loading dose if osm gap or AG acidosis with appropriate history. Bicarbonate drip for severe acidemia. Cofactors: folate (methanol), thiamine + pyridoxine (ethylene glycol). Dialysis for severe acidosis, end-organ damage, or level >50 mg/dL (where available).',
+    body: 'Open [Toxic Alcohols](#/tree/toxic-alcohols).\n\n**Next 5 minutes:** [Fomepizole](#/drug/fomepizole/dosing) 15 mg/kg IV loading dose if osm gap or AG acidosis with appropriate history. Bicarbonate drip for severe acidemia. Cofactors: folate (methanol), thiamine + pyridoxine (ethylene glycol). Dialysis (EXTRIP): coma, seizures, new vision deficit or AKI; pH ≤7.15 or anion gap >24 (methanol); glycolate >12 mmol/L or anion gap >27 (ethylene glycol); or by level: methanol >70 mg/dL on fomepizole (>60 on ethanol, >50 with no ADH blocker), ethylene glycol >310 mg/dL (50 mmol/L) or osmol gap >50 on fomepizole.',
     recommendation: 'Empiric fomepizole pays for itself in saved retinas and kidneys.',
     citation: [2, 9, 14],
     safetyLevel: 'critical',
