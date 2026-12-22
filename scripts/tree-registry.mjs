@@ -438,4 +438,5 @@ export const TREE_REGISTRY = {
   'brain-abscess': { prefix: 'BRAIN_ABSCESS', entryNodeId: 'brain-abscess-start', categoryId: 'infectious-disease' },
   'autoimmune-encephalitis': { prefix: 'AUTOIMMUNE_ENCEPHALITIS', entryNodeId: 'autoimmune-encephalitis-start', categoryId: 'neurology' },
   'alcohol-intoxication': { prefix: 'ALCOHOL_INTOXICATION', entryNodeId: 'alcohol-intoxication-start', categoryId: 'toxicology' },
+  'abnormal-bleeding-bruising-hub': { prefix: 'ABNORMAL_BLEEDING_BRUISING_HUB', entryNodeId: 'abb-start', categoryId: 'emergency-medicine' },
 };
