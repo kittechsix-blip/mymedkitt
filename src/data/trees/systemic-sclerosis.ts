@@ -77,7 +77,7 @@ export const SYSTEMIC_SCLEROSIS_NODES: DecisionNode[] = [
   },
   {
     id: 'ssc-watch', type: 'result', module: 2, title: "Rising BP without documented AKI",
-    recommendation: "Confirm the trend and repeat renal assessment. Discuss an unexplained sustained rise with the treating team today, especially after steroid exposure.",
+    recommendation: "Confirm the trend and repeat renal assessment with urine dipstick. With raised BP, dipstick protein above 2+ and/or blood 1+ or a significant creatinine rise means start an ACE inhibitor and admit per UKSSG. Otherwise discuss an unexplained sustained rise with the treating team today, especially after steroid exposure.",
     body: "Check prior results, adherence, urine microscopy, protein, CBC and symptoms. Observe for serial testing if baseline is uncertain or the pressure is evolving. New organ dysfunction requires immediate escalation. Do not start an ACE inhibitor solely to prevent renal crisis.\n\nDischarge only after exclusion of emergency, with documented home BP checks, an explicit callback plan and early repeat creatinine and urine studies. Return immediately for headache, visual symptoms, dyspnea, falling urine output or rising BP.",
     citation: [1, 2, 3, 13],
     safetyLevel: 'warning', confidence: 'recommended',
