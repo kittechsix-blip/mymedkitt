@@ -621,7 +621,7 @@
  "Penicillin G [route: IV]": "penicillin-g-iv",
  "Penicillin V (strep eradication) [route: PO]": null,
  "Penicillin allergy only: ceftriaxone is usually acceptable (side chain differs). Severe cephalosporin reaction: meropenem plus vancomycin [route: IV]": null,
- "Penicillin desensitization [route: Oral (preferred)]": null,
+ "Penicillin desensitization [route: Allergist-selected]": null,
  "Pentamidine or Atovaquone [route: IV (pentamidine) or PO (atovaquone)]": null,
  "Phenobarbital [route: IV at 50-100 mg/min]": "phenobarbital",
  "Phenobarbital [route: IV at ≤50 mg/min]": "phenobarbital",
