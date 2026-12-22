@@ -75,13 +75,13 @@ Do not carry the 1000 threshold into a patient who has any YEARS item — that i
 
 | 2026 Category | Physiology | Old label |
 |---|---|---|
-| **A** | Low risk — no RV dysfunction, normal biomarkers | Low-risk |
-| **B** | Normotensive with RV dysfunction **or** elevated biomarkers | Submassive (intermediate-low) |
-| **C** | Normotensive with RV dysfunction **and** elevated biomarkers, or clinical deterioration | Submassive (intermediate-high) |
-| **D** | Hypotension / shock — SBP <90, vasopressor requirement, or lactate elevation | Massive |
-| **E** | Cardiac arrest or peri-arrest from PE | Massive (arrest) |
+| **A** | No symptoms (subclinical, found incidentally) | Low-risk |
+| **B** | Symptoms with low clinical severity: PESI I-II or sPESI 0, no RV strain, normal troponin and BNP, no hypotension | Low-risk |
+| **C** | Normotensive with elevated clinical severity (PESI >85 or sPESI ≥1); RV dysfunction and raised troponin or BNP mark the higher-risk patients | Submassive |
+| **D** | Impending circulatory failure: transient or borderline hypotension, or HR <40 | Submassive, deteriorating |
+| **E** | Sustained SBP <90, cardiogenic shock or cardiac arrest | Massive |
 
-**Activating a PERT (PE Response Team) is a Class 1 recommendation** for Categories C-E. Do not sit on an intermediate-high PE waiting for it to declare. [20]
+**Categories C-E need admission. Activate the PE Response Team (PERT) early**, and right away for D and E. Do not wait for a higher-risk PE to declare itself. [20]
 
 **Categories C-E resuscitation traps (all covered in detail in [PE Treatment](#/tree/pe-treatment)):**
 - **Avoid deep sedation and mechanical ventilation when possible (Class 3: Harm).** Positive pressure worsens RV performance.
@@ -89,7 +89,7 @@ Do not carry the 1000 threshold into a patient who has any YEARS item — that i
 - **Norepinephrine early** rather than fluids for hypotension.
 - **No routine IVC filter** in patients who can be anticoagulated. [20]
 
-**Full-dose thrombolysis in cardiac arrest from suspected PE:** alteplase 50 mg IV bolus with sustained CPR. [20]`,recommendation:"Confirmed PE: anticoagulate; stratify with PESI; lyse/intervene if massive.",citation:[4,9,20],safetyLevel:"critical",confidence:"definitive"},{id:"dysp-pe-excluded",type:"result",module:2,title:"PE - Ruled Out",body:`PE is excluded by this validated pathway. **Document the pathway** (score tier + PERC or age-adjusted D-dimer result) so the reasoning is independently reviewable.
+**Thrombolysis in cardiac arrest from suspected PE:** alteplase 50 mg IV bolus with sustained CPR. [20]`,recommendation:"Confirmed PE: anticoagulate; stratify with PESI; reperfusion for Category D-E (hypotension, shock or arrest).",citation:[4,9,20],safetyLevel:"critical",confidence:"definitive"},{id:"dysp-pe-excluded",type:"result",module:2,title:"PE - Ruled Out",body:`PE is excluded by this validated pathway. **Document the pathway** (score tier + PERC or age-adjusted D-dimer result) so the reasoning is independently reviewable.
 
 Go back to Rule In / Rule Out and work the next diagnosis if dyspnea is unexplained — a negative PE workup is not a diagnosis.`,recommendation:"PE excluded by validated pathway; document and pursue alternate cause.",citation:[5,7],next:"dysp-triage",safetyLevel:"warning",confidence:"definitive"},{id:"dysp-scape-entry",type:"question",module:2,title:"Acute Pulmonary Edema - Rule In",body:`Rule in cardiogenic pulmonary edema at the bedside. **Diffuse bilateral B-lines on lung POCUS** are ~94% sensitive / ~92% specific for cardiogenic edema and beat CXR early. BNP helps when the picture is mixed (<100 pg/mL argues against; >500 supports).
 
@@ -181,7 +181,7 @@ Go back to Rule In / Rule Out and work the next diagnosis if dyspnea is unexplai
 
 **Know which Sgarbossa you are using — the two populations are different.**
 - The **modified Sgarbossa criteria** were derived and validated in **left bundle branch block** (Smith 2012): any concordant STE ≥1 mm, any concordant ST depression in V1-V3, or **proportionally excessive discordant STE with an ST/S ratio ≤-0.25**. Replacing the original 5 mm absolute-discordance rule with the proportional ratio is what improved sensitivity. [16]
-- The extension to **ventricular paced rhythm** is a **separate derivation** (Dodd 2021) — the same three criteria applied to paced rhythm, with the discordance ratio threshold at **≤-0.30**. Do not assume the LBBB thresholds transfer unchanged to a paced patient. [27]
+- The extension to **ventricular paced rhythm** was validated separately (Dodd 2021, PERFECT study) using the same three criteria and the **same discordance ratio threshold, ST/S ≤-0.25**. Sensitivity for occlusion MI was 81% versus 56% for the original criteria, with specificity 96%. [27]
 
 **Sgarbossa-negative does not mean occlusion-negative.** It is a rule-in tool; sensitivity is imperfect in both LBBB and paced rhythm. If the patient has refractory symptoms, hemodynamic instability, or a strong clinical story, get serial ECGs, a bedside echo for regional wall-motion abnormality, and talk to cardiology — do not let a negative score close the case. [16][27]
 
@@ -258,7 +258,7 @@ Go back to Rule In / Rule Out and work the next diagnosis if dyspnea is unexplai
 
 **NIV vs HFNC vs intubation, in one line each:**
 - **CPAP/bilevel NIV** — cardiogenic pulmonary edema and hypercapnic COPD (both strong ERS/ATS recommendations); needs a cooperative patient who protects their airway. [31]
-- **HFNC** — hypoxemic (type 1) failure; endorsed in COPD by GOLD 2026 when NIV is not tolerated. Track the **ROX index** ((SpO2/FiO2)/RR): **≥4.88** at 2/6/12 h predicts success; **<3.85** predicts intubation. [13]
+- **HFNC** — hypoxemic (type 1) failure; endorsed in COPD by GOLD 2026 when NIV is not tolerated. Track the **ROX index** ((SpO2/FiO2)/RR): **≥4.88** at 2, 6 or 12 h predicts success; failure thresholds are time-specific: **<2.85 at 2 h, <3.47 at 6 h, <3.85 at 12 h** (Roca 2019, derived in pneumonia with hypoxemic failure). Values in between are indeterminate: reassess in 1-2 h.
 - **Intubation** — failure to protect the airway, deteriorating mental status, refractory hypoxemia, or a failed NIV trial at 1-2 hours. Device selection and titration detail: [Oxygen Delivery](#/tree/oxygen-delivery) and [HFNC](#/tree/hfnc).
 
 **Screen before you induce.** Run [HOp Killers](#/tree/hop-killers) on any dyspneic patient you are about to intubate — hypotension, hypoxemia, acidosis, and RV failure each turn a routine induction into an arrest, and severe dyspnea frequently carries more than one.`,citation:[1,2,13,30,31],next:"dysp-reassess",summary:"Position, oxygen target, ECG/CXR/POCUS, VBG when ventilation matters, treat the cause in parallel.",safetyLevel:"critical"},{id:"dysp-reassess",type:"question",module:3,title:"Reassess After Initial Bundle",body:"The dyspnea patient can improve quickly or crash quickly. Reassess physiology, not just the diagnosis label.",options:[{label:"Worse or tiring: AMS, rising CO2, exhaustion, shock",description:"Airway/NIV/ICU path; recheck what you ruled out",next:"dysp-triage",urgency:"critical"},{label:"Stable but diagnosis unclear",description:"Use imaging strategy",next:"dysp-imaging"},{label:"Clearly improving with diagnosis and safe follow-up",description:"Disposition checklist",next:"dysp-disposition"}],citation:[1,2],summary:"Tiring patients need escalation; stable unclear patients need diagnosis-directed imaging."},{id:"dysp-imaging",type:"info",module:4,title:"Imaging Decision",body:`**Imaging by likely cause:**
