@@ -104,7 +104,7 @@ export const SYSTEMIC_VASCULITIS_NODES: DecisionNode[] = [
     citation: [6,7,8,9,11,14],
     options: [
       { label: 'Shock, toxicity or rapidly spreading febrile purpura', next: 'vasc-unstable', urgency: 'critical' },
-      { label: 'Low platelets, hemolysis, fever or necrotic lesions', next: 'vasc-danger' },
+      { label: 'Low platelets, hemolysis, fever or necrotic lesions', next: 'vasc-danger', urgency: 'critical' },
       { label: 'Abdominal pain, nerve deficit or cold limb', next: 'vasc-ischemia' },
       { label: 'New blood or protein in urine or AKI', next: 'vasc-renal' },
       { label: 'Stable, reassuring organ screen, skin only', next: 'vasc-dispo' },
