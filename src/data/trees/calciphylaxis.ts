@@ -105,17 +105,17 @@ export const CALCIPHYLAXIS_NODES: DecisionNode[] = [
     ],
     images: [
       {
-        src: "assets/images/calciphylaxis/purpura.png",
+        src: "assets/calciphylaxis/purpura.png",
         alt: "Nonulcerated plaque with retiform purpura",
         caption: "Nonulcerated plaque with retiform purpura. Branching purpura surrounds a plaque. Severe pain can precede breakdown. Dutta et al., PLOS ONE 2019, Fig 2B (cropped). CC BY 4.0 [4]."
       },
       {
-        src: "assets/images/calciphylaxis/erythema.png",
+        src: "assets/calciphylaxis/erythema.png",
         alt: "Erythematous lower leg lesions",
         caption: "Erythematous lower leg lesions. Redness can mimic cellulitis. Check for induration and infection. Dutta et al., PLOS ONE 2019, Fig 2C (cropped). CC BY 4.0 [4]."
       },
       {
-        src: "assets/images/calciphylaxis/eschar.png",
+        src: "assets/calciphylaxis/eschar.png",
         alt: "Black eschar with a violaceous margin",
         caption: "Black eschar with a violaceous margin. Assess perfusion, infection and the need for source control urgently. Dutta et al., PLOS ONE 2019, Fig 2A (cropped). CC BY 4.0 [4]."
       }

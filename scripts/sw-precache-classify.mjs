@@ -20,7 +20,7 @@ const CODE_OR_DATA = /\.(js|json|css|html)$/i;
 const LAZY_DIRS = ['infographics/', 'skill/'];
 // Procedure apps (chest tube, thoracotomy, arterial line) are consults rendered in an iframe:
 // they must work offline from install, media included.
-const CORE_DIRS = ['procedures/'];
+const CORE_DIRS = ['procedures/', 'assets/calciphylaxis/'];
 // Small-enough rule would push these to LAZY, but the splash screen and home header
 // paint them on every cold start, so they must work offline from install.
 const FORCE_CORE = new Set(['assets/mymedkitt-bag-transparent.png']);
