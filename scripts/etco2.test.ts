@@ -178,6 +178,14 @@ test('ETCO2: both sides of each conflict are on the page', () => {
   assert.match(body('etco2-nowave'), /7\.5 mmHg/);
 });
 
+test('ETCO2: the AHA wording on CPR quality, return of circulation and stopping is on the cards and cited', () => {
+  assert.match(byId.get('etco2-cpr-quality')!.body, /at least 10 mmHg, and ideally 20 mmHg or higher[\s\S]*\[51\]/);
+  assert.match(byId.get('etco2-rosc')!.body, /typically 40 mmHg or higher[\s\S]*drops the 40[\s\S]*\[51, 52\]/);
+  assert.match(byId.get('etco2-prognosis')!.body, /\| AHA \|[^\n]*Class 2b[^\n]*Class 3: Harm[^\n]*\[51, 52\]/);
+  assert.doesNotMatch(allText, /found no source: an AHA|proves return of circulation \(no primary source/);
+  assert.doesNotMatch(byId.get('etco2-arrest')!.body, /may differ/);
+});
+
 test('ETCO2: every pooled-abstract number that came through a summarizing fetch was re-read on PubMed (spot pins)', () => {
   const dka = byId.get('etco2-dka')!.body;
   assert.match(dka, /0\.83 \(0\.52 to 0\.98\)/); // Fearon

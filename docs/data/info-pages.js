@@ -12600,34 +12600,41 @@ const FUO_CATEGORIES = {
 const CA_ETCO2_GUIDE = {
     id: 'ca-etco2-guide',
     title: 'ETCO₂ in Cardiac Arrest',
-    subtitle: 'Waveform Capnography for CPR Quality, ROSC Detection, and TOR',
+    subtitle: 'Tube position, CPR quality, return of circulation, and stopping',
     sections: [
         {
             heading: 'Why ETCO₂ Matters in Arrest',
-            body: 'ETCO₂ is the most reliable real-time indicator of CPR quality and the earliest detector of ROSC — often minutes before a palpable pulse.\n\n• Waveform capnography preferred over colorimetric\n• Attach immediately after advanced airway secured\n• Continuous display during resuscitation',
+            body: '• **Tube:** continuous waveform capnography plus clinical assessment is the most reliable way to confirm and monitor an endotracheal tube [1]\n• **CPR:** the number reflects how much blood compressions are moving through the lungs [2]\n• Connect it as soon as the advanced airway is in, and leave it on [1]\n• **Flat trace after intubation:** treat as esophageal until proven otherwise, even in arrest [3]\n• With bag-mask ventilation, the number is less well validated [1]',
         },
         {
             heading: 'CPR Quality Targets',
-            body: '• **>20 mmHg** = adequate CPR quality (EMCrit target)\n• **>10 mmHg** = AHA minimum acceptable\n• **<10 mmHg** = poor compressions — check technique, depth, rate, recoil\n• Use feedback to coach compressors in real time\n• Rotate compressors every 2 minutes (fatigue → declining ETCO₂)',
+            body: '• **Aim for at least 10 mmHg, ideally 20 or higher.** AHA says targeting compressions to these values may be useful [1][2]\n• **Low or falling:** reassess CPR [4]\n• Push at least 5 cm (2 in) at 100-120/min, full recoil, few pauses, no over-ventilation [4]\n• Change compressors every 2 minutes, or sooner if tired [4]',
         },
         {
-            heading: 'ROSC Detection',
-            body: '• **Sudden rise >10 mmHg** from baseline = likely ROSC\n• Often precedes palpable pulse by 30-60 seconds\n• Sustained rise to **>35-40 mmHg** strongly suggests ROSC\n• Do NOT interrupt CPR to check pulse based on ETCO₂ alone — wait for scheduled rhythm check',
+            heading: 'Return of Circulation (ROSC)',
+            body: '• **Abrupt, sustained rise:** think ROSC. The AHA 2020 algorithm gives "typically 40 mmHg or higher" [1]\n• A rise of more than 10 mmHg may indicate ROSC, but no specific cutoff has been established [1]\n• Do not stop compressions early for the number alone. Confirm at the next rhythm and pulse check\n• **Just gave sodium bicarbonate?** The rise may be the drug. In one study the median went from 21 to 41 mmHg and lasted about 7 minutes [5]',
         },
         {
-            heading: 'Termination of Resuscitation Signal',
-            body: '• **ETCO₂ <10 mmHg after 20 minutes** of optimal CPR = very poor prognosis\n• Combined with no cardiac activity on POCUS = near-zero survival\n• NOT an absolute criterion — still consider reversible causes\n• Exception: hypothermia, poisoning (continue resuscitation)',
+            heading: 'ETCO₂ and Stopping Resuscitation',
+            body: '• **Never stop on ETCO₂ alone** [1][6]\n• **Intubated:** failure to get above 10 mmHg after 20 minutes of ALS may be one part of the decision (AHA, Class 2b) [1][2]\n• **Not intubated:** do not use any ETCO₂ cutoff to stop (AHA 2020, Class 3: Harm) [1]\n• Levine 1997 (150 intubated out-of-hospital PEA patients): none with 10 mmHg or less at 20 minutes survived to admission [7]. ILCOR 2020 still advises against using a cutoff alone [6]\n• First check the tube and CPR quality, and treat reversible causes [3][4]\n• **Hypothermia:** do not stop for a low number. It is hard to interpret because CO₂ production falls, and CPR often has to be prolonged [8]\n• **Poisoning:** a low number alone is not a reason to stop. Call toxicology early and consider VA-ECMO [9]',
         },
         {
             heading: 'Common Pitfalls',
-            body: '• Sodium bicarbonate causes transient ETCO₂ spike (CO₂ released from buffering) — do not mistake for ROSC\n• Epinephrine may transiently decrease ETCO₂ (vasoconstriction reduces pulmonary blood flow)\n• Low ETCO₂ with good compressions → consider massive PE, air trapping, or equipment malfunction\n• BVM ventilation gives less reliable readings than ETT/SGA',
+            body: '• **Epinephrine:** the effect varies. The average fell 0.3 mmHg in one study and about 4 mmHg in another, so do not judge from one reading right after a dose [10][11]\n• **Low despite good compressions:** check the tube and sampling line, then think of PE, tension pneumothorax and severe bronchospasm [3]\n• Ventilation rate, drugs, airway type and cause of arrest all change the number [2]',
         },
     ],
     citations: [
-        { num: 1, text: 'Farkas J. ETCO₂-Guided Resuscitation. EMCrit IBCC. https://emcrit.org/ibcc/etco2/' },
-        { num: 2, text: 'Panchal AR et al. 2023 AHA Focused Update on ACLS. Circulation. 2023.' },
-        { num: 3, text: 'Touma O, Davies M. The prognostic value of end-tidal carbon dioxide during cardiac arrest: a systematic review. Resuscitation. 2013;84(11):1470-1479.' },
-        { num: 4, text: 'Levine RL et al. End-tidal CO2 and outcome of out-of-hospital cardiac arrest. NEJM. 1997;337(5):301-306.' },
+        { num: 1, text: 'Panchal AR, et al. Part 3: Adult Basic and Advanced Life Support: 2020 AHA Guidelines for CPR and ECC. Circulation. 2020;142(16 Suppl 2):S366-S468. doi:10.1161/CIR.0000000000000916' },
+        { num: 2, text: 'Wigginton JG, et al. Part 9: Adult Advanced Life Support: 2025 AHA Guidelines for CPR and ECC. Circulation. 2025;152(16 Suppl 2):S538-S577. doi:10.1161/CIR.0000000000001376' },
+        { num: 3, text: 'Chrimes N, et al. Preventing unrecognised oesophageal intubation: a consensus guideline (PUMA). Anaesthesia. 2022;77(12):1395-1415. PMID 35977431' },
+        { num: 4, text: 'American Heart Association. Adult Cardiac Arrest Circular Algorithm. 2025.', url: 'https://professional.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-ACLS-CA-Circular-250620.pdf' },
+        { num: 5, text: 'Roh YI, et al. End-tidal carbon dioxide after sodium bicarbonate infusion during mechanical ventilation or ongoing cardiopulmonary resuscitation. Am J Emerg Med. 2024;76:211-216. PMID 38096770' },
+        { num: 6, text: 'Soar J, et al. Adult Advanced Life Support: 2020 International Consensus on CPR and ECC Science With Treatment Recommendations. Resuscitation. 2020;156:A80-A119. PMID 33099419' },
+        { num: 7, text: 'Levine RL, Wayne MA, Miller CC. End-tidal carbon dioxide and outcome of out-of-hospital cardiac arrest. N Engl J Med. 1997;337(5):301-306. PMID 9233867' },
+        { num: 8, text: 'Paal P, et al. Accidental hypothermia: an update. Scand J Trauma Resusc Emerg Med. 2016;24:111. PMID 27633781' },
+        { num: 9, text: 'Lavonas EJ, et al. 2023 AHA Focused Update on the Management of Patients With Cardiac Arrest or Life-Threatening Toxicity Due to Poisoning. Circulation. 2023;148(16):e149-e184. PMID 37721023' },
+        { num: 10, text: 'Callaham M, Barton C, Matthay M. Effect of epinephrine on the ability of end-tidal carbon dioxide readings to predict initial resuscitation from cardiac arrest. Crit Care Med. 1992;20(3):337-343. PMID 1541094' },
+        { num: 11, text: 'Cantineau JP, et al. Effect of epinephrine on end-tidal carbon dioxide pressure during prehospital cardiopulmonary resuscitation. Am J Emerg Med. 1994;12(3):267-270. PMID 8179728' },
     ],
 };
 const CA_NO_CPR_CRITERIA = {

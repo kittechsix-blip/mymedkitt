@@ -13202,7 +13202,7 @@ const CA_ETCO2_GUIDE: InfoPage = {
     },
     {
       heading: 'ETCO₂ and Stopping Resuscitation',
-      body: '• **Never stop on ETCO₂ alone** [1][6]\n• **Intubated:** failure to get above 10 mmHg after 20 minutes of ALS may be one part of the decision (AHA, Class 2b) [1][2]\n• **Not intubated:** do not use any ETCO₂ cutoff to stop (AHA 2020, Class 3: Harm) [1]\n• Levine 1997 (150 intubated out-of-hospital PEA patients): none with 10 mmHg or less at 20 minutes survived to admission [7]. ILCOR 2020 still advises against using a cutoff alone [6]\n• First check the tube and CPR quality, and treat reversible causes [3][4]\n• **Hypothermia:** do not stop for a low number. It is hard to interpret because CO₂ production falls, and CPR often has to be prolonged [8]\n• **Poisoning:** do not stop for a low number. Call toxicology early and consider VA-ECMO [9]. We found no ETCO₂ cutoff studied for poisoning',
+      body: '• **Never stop on ETCO₂ alone** [1][6]\n• **Intubated:** failure to get above 10 mmHg after 20 minutes of ALS may be one part of the decision (AHA, Class 2b) [1][2]\n• **Not intubated:** do not use any ETCO₂ cutoff to stop (AHA 2020, Class 3: Harm) [1]\n• Levine 1997 (150 intubated out-of-hospital PEA patients): none with 10 mmHg or less at 20 minutes survived to admission [7]. ILCOR 2020 still advises against using a cutoff alone [6]\n• First check the tube and CPR quality, and treat reversible causes [3][4]\n• **Hypothermia:** do not stop for a low number. It is hard to interpret because CO₂ production falls, and CPR often has to be prolonged [8]\n• **Poisoning:** a low number alone is not a reason to stop. Call toxicology early and consider VA-ECMO [9]',
     },
     {
       heading: 'Common Pitfalls',

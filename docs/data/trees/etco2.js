@@ -54,6 +54,8 @@ export const ETCO2_CITATIONS = [
     { num: 48, text: 'Lin HT, Wang SC, Zuo Z et al. · Increased requirement for minute ventilation and negative arterial to end-tidal carbon dioxide gradient may indicate malignant hyperthermia (case report). J Chin Med Assoc 2014;77(4):209-212 https://pubmed.ncbi.nlm.nih.gov/24560543/' },
     { num: 49, text: 'Damam S, Meshram RJ, Taksande A, Lohiya A · Navigating pediatric capnography: a comprehensive review of scope and limitations. Cureus 2024;16:e53289 https://pubmed.ncbi.nlm.nih.gov/38435961/' },
     { num: 50, text: 'Goli V, Webster LR, Lamson MJ et al. · Effects of concurrent intravenous morphine and naltrexone on end-tidal carbon dioxide (healthy opioid users, not overdose patients). Harm Reduct J 2012;9:13 https://pubmed.ncbi.nlm.nih.gov/22420453/' },
+    { num: 51, text: 'Panchal AR, Bartos JA, Cabañas JG et al. · Part 3: Adult Basic and Advanced Life Support: 2020 American Heart Association Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care. Circulation 2020;142(16 Suppl 2):S366-S468 https://pubmed.ncbi.nlm.nih.gov/33081529/' },
+    { num: 52, text: 'Wigginton JG, Agarwal S, Bartos JA et al. · Part 9: Adult Advanced Life Support: 2025 American Heart Association Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care. Circulation 2025;152(16 Suppl 2):S538-S577 https://pubmed.ncbi.nlm.nih.gov/41122884/' },
 ];
 export const ETCO2_MODULE_LABELS = [
     'First look',
@@ -514,7 +516,7 @@ Seven, for the waveform. See the fading-trace card for the six against seven que
         title: 'Cardiac arrest: what do you need from the trace?',
         body: `During CPR the waveform shows two things: that the tube is in the airway, and how much blood the compressions are moving through the lungs. [6] A waveform that stays small but repeats supports a tracheal tube. [2][6]
 
-The consult [Cardiac Arrest](#/tree/cardiac-arrest) and the page [ETCO2 in Cardiac Arrest](#/info/ca-etco2-guide) cover the wider resuscitation. The numbers there come from other sources and may differ from the ones below.`,
+The consult [Cardiac Arrest](#/tree/cardiac-arrest) and the page [ETCO2 in Cardiac Arrest](#/info/ca-etco2-guide) cover the wider resuscitation.`,
         options: [
             { label: 'Is CPR good enough?', description: 'Compression waves, the number to aim for', next: 'etco2-cpr-quality', urgency: 'critical' },
             { label: 'Has the heart restarted?', description: 'A rise that stays up, and what can fake it', next: 'etco2-rosc' },
@@ -544,10 +546,11 @@ A 2014 review advises making every effort to reach an ETCO2 of at least 20 mmHg.
 **What this means**
 A low or falling value means less blood is reaching the lungs. Use it as a prompt to reassess compression quality and to look for other causes. [6]
 
-Often taught, but we found no source: an AHA target of more than 10 mmHg during CPR, in primary guideline text we could read. The page [ETCO2 in Cardiac Arrest](#/info/ca-etco2-guide) quotes other thresholds from other sources.`,
+**What AHA says**
+AHA 2020: targeting compressions to an ETCO2 of at least 10 mmHg, and ideally 20 mmHg or higher, may be useful. This comes from the text supporting the recommendation; the recommendation itself (Class 2b) names no number. [51]`,
         recommendation: 'Use the height of each breath and the number as feedback on compressions. Aim for at least 20 mmHg, and when it is low or falling, reassess compression quality and look for other causes.',
         confidence: 'recommended',
-        citation: [6, 44],
+        citation: [6, 44, 51],
         summary: 'Aim for ETCO2 of at least 20 mmHg during CPR. A low or falling value is a prompt to reassess compressions.',
         safetyLevel: 'critical',
         images: [
@@ -569,12 +572,13 @@ An abrupt and sustained increase in the height of the capnogram. [6] The drawing
 **What can fake it: sodium bicarbonate**
 In 33 patients the median peak ETCO2 rose from 21 to 41 mmHg after bicarbonate, in people on CPR and not. The rise began after a median 17 seconds (IQR 12 to 21), peaked at 35 seconds (27 to 52) and lasted a median 420 seconds (90 to 639). [12] A rise that fades within minutes after a dose is more likely the bicarbonate.
 
-**Often taught, but we found no source:** that 35 to 40 mmHg proves return of circulation (no primary source we could verify). The change from the earlier values is the better clue.
+**What AHA says**
+The 2020 algorithm lists an abrupt sustained rise, typically 40 mmHg or higher, as a sign of return of circulation; the same guideline says a rise of more than 10 mmHg may indicate it and no cutoff has been identified. The 2025 guideline keeps the rise and drops the 40. No source shows that reaching 35 to 40 mmHg proves return of circulation: the change from the earlier values is the clue. [51, 52]
 
 After return of circulation: [Post-ROSC care](#/tree/post-rosc).`,
         recommendation: 'An abrupt rise that stays up fits return of circulation. Confirm it with your usual pulse and rhythm check, and ask whether sodium bicarbonate was just given: that can make a rise that fades within minutes.',
         confidence: 'recommended',
-        citation: [6, 12],
+        citation: [6, 12, 51, 52],
         summary: 'A rise that stays up fits return of circulation. A rise that fades within minutes of bicarbonate is the drug, not a pulse.',
         safetyLevel: 'critical',
         calculatorLinks: [{ id: 'post-rosc', label: 'Post-ROSC care', kind: 'tree' }],
@@ -599,12 +603,13 @@ After return of circulation: [Post-ROSC care](#/tree/post-rosc).`,
 | Paiva 2018 (17 observational studies, 6,198 patients) | Below 10 mmHg after 20 minutes: a 0.5% likelihood of return of circulation. An initial or 20-minute ETCO2 above 20 predicted return better than the 10 cut-off. The evidence is low quality, and trends may help more than static values [9] |
 | ILCOR 2020 | Recommends against using ETCO2 cut-offs alone to predict death or to decide to stop (strong, low-quality). Suggests 10 mmHg or more after intubation or at 20 minutes may predict return of circulation (weak). Suggests 10 or more after intubation, or 20 or more at 20 minutes, may predict survival to discharge (weak, moderate) [1] |
 | PUMA 2022 | Below 7.5 mmHg during compressions may mean a misplaced tube or a very poor outlook: check the tube first [4] |
+| AHA | Intubated: failure to get above 10 mmHg after 20 minutes of ALS may be one part of the decision, never alone (Class 2b). Not intubated: do not use any ETCO2 cutoff to stop (Class 3: Harm) [51, 52] |
 
 **The conflict**
 Levine concluded CPR may be terminated at 10 mmHg or less. ILCOR recommends against deciding on that number alone.`,
         recommendation: 'Do not stop a resuscitation on one ETCO2 number. A value of 10 mmHg or less after 20 minutes of good CPR points to a poor outcome, but check the tube first and weigh it with the rest of the picture.',
         confidence: 'recommended',
-        citation: [1, 4, 8, 9],
+        citation: [1, 4, 8, 9, 51, 52],
         summary: 'Do not stop on one ETCO2 number. 10 mmHg or less at 20 minutes points to a poor outcome: check the tube, then weigh the whole picture.',
         safetyLevel: 'critical',
     },
