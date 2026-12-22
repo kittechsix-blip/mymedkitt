@@ -1528,6 +1528,15 @@ export const DEFAULT_CATEGORIES: Category[] = [
         entryNodeId: 'ap-start',
       },
       {
+        id: 'peg-g-tube',
+        title: 'PEG Tube / G-Tube',
+        subtitle: 'Adult gastrostomy troubleshooting, displacement, replacement and stoma care',
+        categoryId: 'gastroenterology',
+        version: '1.0',
+        nodeCount: 9,
+        entryNodeId: 'peg-start',
+      },
+      {
         id: 'upper-gi-bleed',
         title: 'Upper GI Bleed',
         subtitle: 'Assessment → Resuscitation → Variceal → Blakemore Tube → Disposition',

@@ -202,6 +202,13 @@ export const TOOLBAR_CONFIGS: Record<string, ToolbarItem[]> = {
     { id: 'rhythm', label: 'Rhythm', icon: '💓', action: 'jump', target: 'hcm-rhythm' },
     { id: 'dispo', label: 'Dispo', icon: '✓', action: 'jump', target: 'hcm-dispo' },
   ],
+  'peg-g-tube': [
+    { id: 'peg-start', label: 'Steps', icon: '📋', action: 'jump', target: 'peg-start', pinned: true },
+    { id: 'peg-out', label: 'Tube Out', icon: '⏱', action: 'jump', target: 'peg-out', pinned: true },
+    { id: 'peg-replace', label: 'Replace', icon: '🔄', action: 'jump', target: 'peg-replace', pinned: true },
+    { id: 'peg-clog', label: 'Clog', icon: '💧', action: 'jump', target: 'peg-clog', pinned: true },
+    { id: 'peg-site', label: 'Site', icon: '🩹', action: 'jump', target: 'peg-site', pinned: true },
+  ],
   'calciphylaxis': [
     { id: 'cua-start', label: 'Steps', icon: '📋', action: 'jump', target: 'calciphylaxis-start', pinned: true },
     { id: 'cua-lesions', label: 'Lesions', icon: '🔍', action: 'jump', target: 'calciphylaxis-lesions', pinned: true },
