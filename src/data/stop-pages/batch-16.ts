@@ -291,7 +291,7 @@ export const STOP_PAGES_16: Record<string, InfoPage> = {
       },
       {
         heading: '🛑 Do NOT let NIV or BiPAP delay intubation in asthma',
-        body: 'The BTS/ICS guideline advises against NIV in acute asthma with hypercapnia. [1] Involve the attending or ICU now. [See asthma with hypercapnia](#/node/hypercapnic-respiratory-failure-asthma)',
+        body: 'Involve the attending or ICU now. Give a BiPAP trial with maximal asthma treatment if the patient is alert and protecting the airway; stop and intubate if worsening. The BTS/ICS guideline advises against NIV in acute asthma with hypercapnia. [1] [See asthma with hypercapnia](#/node/hypercapnic-respiratory-failure-asthma)',
       },
       {
         heading: '🛑 Do NOT substitute high-flow nasal cannula for NIV in moderate hypercapnic COPD',

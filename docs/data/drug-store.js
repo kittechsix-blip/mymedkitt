@@ -5056,11 +5056,12 @@ const NALOXONE = {
         'Acute coronary events reported after rapid reversal (sympathetic surge)',
         'Vomiting is common — aspiration risk in obtunded patients (position laterally)',
     ],
-    monitoring: 'Continuous SpO2, respiratory rate, level of consciousness. Monitor for at least 2 hours after last dose (4-6 hours for long-acting opioids). Observe for re-sedation as naloxone wears off.',
+    monitoring: 'Continuous SpO2, respiratory rate, level of consciousness. Symptomatic patients: observe at least 6 hours after the last IV or IM naloxone dose, or after the infusion stops. Sustained-release ingestion: observe at least 12 hours, even if no naloxone was needed; if naloxone was given, also at least 6 hours after the last IV dose. Methadone: at least 8-12 hours (ED Methadone consult). Buprenorphine, transdermal fentanyl, body packer or stuffer: call the poison center. After prehospital naloxone, a normal 1-hour evaluation may allow early discharge. Full observation times: Opioid Toxicity consult. Observe for re-sedation as naloxone wears off.',
     notes: 'Naloxone is a competitive mu-opioid receptor antagonist. The key clinical principle is TITRATION — the goal is to restore adequate ventilation, not full reversal. Over-reversal precipitates severe withdrawal, pain crisis, and sympathetic surge. For known chronic opioid users, start with 0.04 mg IV and titrate. For unknown patients with respiratory depression, 0.4 mg IV is a reasonable starting dose. For suspected fentanyl analogs (xylazine-laced street drugs), higher doses may be needed. Duration of action (30-90 min) is shorter than most opioids — observation and possible infusion required. Intranasal route (Narcan nasal spray 4 mg) is standard for bystander/EMS use.',
     citations: [
         'Boyer EW. Management of Opioid Analgesic Overdose. N Engl J Med. 2012;367(2):146-155.',
         'Rzasa Lynn R, Galinkin JL. Naloxone Dosage for Opioid Reversal: Current Evidence and Clinical Implications. Ther Adv Drug Saf. 2018;9(1):63-88.',
+        'Naloxone (in-hospital administration), antidote guide, Sant\u00E9 Qu\u00E9bec Capitale-Nationale. https://www.ciusss-capitalenationale.gouv.qc.ca/en/antidotes/naloxone-hospital-administration',
     ],
 };
 const NALTREXONE = {
@@ -7097,7 +7098,7 @@ const THIAMINE = {
         },
         {
             indication: 'Wernicke encephalopathy',
-            regimen: '500 mg IV TID x 3 days, then 250 mg IV daily x 3-5 days. Give BEFORE glucose in alcoholic patients — glucose metabolism consumes remaining thiamine stores.',
+            regimen: '500 mg IV TID x 3 days, then 250 mg IV daily x 3-5 days. Give before or with glucose in alcoholic patients — glucose metabolism consumes remaining thiamine stores. Never delay dextrose for hypoglycemia to give thiamine first.',
         },
         {
             indication: 'Hyperemesis gravidarum — Wernicke prevention',
@@ -7107,7 +7108,7 @@ const THIAMINE = {
     contraindications: [],
     cautions: [
         'Anaphylaxis extremely rare with IV administration',
-        'Give BEFORE glucose/dextrose in alcoholic patients',
+        'Give before or with glucose/dextrose in alcoholic patients. Never delay dextrose for hypoglycemia to give thiamine first.',
         'Low cost, minimal risk — threshold to give empirically should be very low',
     ],
     monitoring: 'Clinical response (mental status, ataxia, ophthalmoplegia for Wernicke).',
@@ -11319,11 +11320,11 @@ const PHYSOSTIGMINE = {
     dosing: [
         {
             indication: 'Anticholinergic delirium',
-            regimen: '0.5-1 mg IV slow push over at least 5 min. May repeat q10-15 min to effect (usual total 1-2 mg). Duration 30-60 min, so delirium can return: redose or use benzodiazepines. Routine glycopyrrolate pre-treatment is not needed; keep atropine at the bedside for cholinergic excess.',
+            regimen: '0.5-1 mg IV slow push over at least 5 min. May repeat q20-30 min to effect (maximum 2 mg in the first hour; usual total 1-2 mg). Duration 30-60 min, so delirium can return: redose or use benzodiazepines. Routine glycopyrrolate pre-treatment is not needed; keep atropine at the bedside for cholinergic excess.',
         },
         {
             indication: 'Anticholinergic delirium (pediatric)',
-            regimen: '0.02 mg/kg IV slow push over at least 5 min. Max 0.5 mg per dose. May repeat q10-15 min to effect.',
+            regimen: '0.02 mg/kg IV slow push over at least 5 min. Max 0.5 mg per dose. May repeat q20-30 min to effect (maximum 2 mg in the first hour).',
             weightCalc: { dosePerKg: 0.02, unit: 'mg', maxDose: 0.5, label: 'Pediatric, IV slow push, per dose' },
         },
     ],

@@ -46,7 +46,7 @@ export const HYPERCAPNIC_RESPIRATORY_FAILURE_NODES = [
         type: 'question',
         module: 2,
         title: 'Which Cause Are You Working Up?',
-        body: 'More than one may apply. Asthma changes the plan: guideline advice is not to use NIV for it.',
+        body: 'More than one may apply. Asthma changes the plan: maximal asthma treatment, the attending or ICU, and a BiPAP trial if the patient is alert and can protect the airway.',
         citation: [1, 5, 6, 14],
         options: [
             { label: 'COPD exacerbation', next: 'hypercapnic-respiratory-failure-copd' },
@@ -162,17 +162,17 @@ export const HYPERCAPNIC_RESPIRATORY_FAILURE_NODES = [
         type: 'question',
         module: 7,
         title: 'Asthma With Hypercapnia: Get Help Now',
-        body: '**Involve the attending or ICU now. Do not let NIV or BiPAP delay intubation.**\n\n**Advice on NIV differs**\n\u2022 The BTS/ICS guideline: do not use NIV for an acute asthma exacerbation with acute hypercapnic respiratory failure. [1]\n\u2022 The [Asthma Exacerbation](#/tree/asthma-exacerbation) consult lists [BiPAP](#/tree/asthma-exacerbation/node/asthma-bipap-indications) as an option for a patient who can protect the airway.',
+        body: '**Involve the attending or ICU now. Do not let BiPAP delay intubation.**\n\n**Start a BiPAP trial**\n\u2022 Alert patient who can protect the airway\n\u2022 Alongside maximal asthma treatment\n\u2022 Check [indications and contraindications](#/tree/asthma-exacerbation/node/asthma-bipap-indications) first\n\u2022 Set it up with the [asthma BiPAP settings](#/tree/asthma-exacerbation/node/asthma-bipap-settings)\n\u2022 Recheck the patient and a blood gas at 30\u201360 minutes\n\u2022 Stop and intubate for fatigue despite BiPAP, rapidly rising pCO2 with acidosis, severe hypoxemia, obtundation, or a patient who cannot tolerate BiPAP: [asthma intubation decision](#/tree/asthma-exacerbation/node/asthma-intubation-indications)\n\nThe BTS/ICS guideline advises against NIV for acute asthma with hypercapnia. [1]',
         citation: [1],
         safetyLevel: 'critical',
         options: [
             {
-                label: 'Invasive ventilation needed',
+                label: 'Cannot protect the airway, or intubation needed',
                 next: 'hypercapnic-respiratory-failure-intubate',
                 urgency: 'critical',
             },
             {
-                label: 'Invasive ventilation not needed now',
+                label: 'Alert and protecting the airway: BiPAP trial',
                 next: 'hypercapnic-respiratory-failure-asthma-treat',
             },
         ],
@@ -181,10 +181,10 @@ export const HYPERCAPNIC_RESPIRATORY_FAILURE_NODES = [
         id: 'hypercapnic-respiratory-failure-asthma-treat',
         type: 'result',
         module: 7,
-        title: 'Treat the Asthma and Watch Closely',
-        body: 'Treatment: [Asthma Exacerbation](#/tree/asthma-exacerbation). It lists BiPAP as an option for a patient who can protect the airway; the BTS/ICS guideline advises against NIV here. [1] Make that decision with the attending or ICU.\n\n[Invasive ventilation indications](#/tree/hypercapnic-respiratory-failure/node/hypercapnic-respiratory-failure-intubate) if the patient deteriorates.',
+        title: 'Asthma: BiPAP Trial With Maximal Treatment',
+        body: 'Treatment: [Asthma Exacerbation](#/tree/asthma-exacerbation). Start the BiPAP trial with the [asthma BiPAP settings](#/tree/asthma-exacerbation/node/asthma-bipap-settings).\n\nRecheck the patient and a blood gas at 30\u201360 minutes. Stop and intubate for fatigue despite BiPAP, rapidly rising pCO2 with acidosis, severe hypoxemia, obtundation, or a patient who cannot tolerate BiPAP: [asthma intubation decision](#/tree/asthma-exacerbation/node/asthma-intubation-indications).\n\nThe BTS/ICS guideline advises against NIV here. [1]',
         citation: [1],
-        recommendation: 'Give maximal asthma treatment with the attending or ICU involved. Guideline advice is not to use NIV. Never let a trial of BiPAP delay intubation.',
+        recommendation: 'Give maximal asthma treatment plus a BiPAP trial if alert and protecting the airway, with the attending or ICU involved. BiPAP never delays intubation: stop and intubate if worsening.',
         safetyLevel: 'critical',
         confidence: 'recommended',
     },
@@ -203,7 +203,7 @@ export const HYPERCAPNIC_RESPIRATORY_FAILURE_NODES = [
         type: 'question',
         module: 3,
         title: 'Any Contraindication to NIV?',
-        body: '| Contraindication | Type |\n|---|---|\n| Fixed upper airway obstruction | Absolute |\n| Facial burns, trauma or surgery | Absolute |\n| Inability to protect the airway | Relative |\n\nAcute asthma: the BTS/ICS guideline advises against NIV. See [asthma with hypercapnia](#/node/hypercapnic-respiratory-failure-asthma) first.',
+        body: '| Contraindication | Type |\n|---|---|\n| Fixed upper airway obstruction | Absolute |\n| Facial burns, trauma or surgery | Absolute |\n| Inability to protect the airway | Relative |\n\nAcute asthma: see [asthma with hypercapnia](#/node/hypercapnic-respiratory-failure-asthma) first. BiPAP trial if alert and protecting the airway; the BTS/ICS guideline advises against it. [1]',
         citation: [1, 3],
         safetyLevel: 'warning',
         options: [
@@ -434,7 +434,7 @@ export const HYPERCAPNIC_RESPIRATORY_FAILURE_CRITICAL_ACTIONS = [
         nodeId: 'hypercapnic-respiratory-failure-niv-check',
     },
     {
-        text: 'Acute asthma with hypercapnia: guideline advises against NIV. Involve ICU; never delay intubation.',
+        text: 'Acute asthma with hypercapnia: BiPAP trial if alert and protecting the airway. Involve ICU; never delay intubation.',
         nodeId: 'hypercapnic-respiratory-failure-asthma',
     },
     {
