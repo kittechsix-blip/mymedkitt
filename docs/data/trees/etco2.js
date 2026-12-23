@@ -10,7 +10,7 @@ export const ETCO2_CITATIONS = [
     { num: 4, text: 'Chrimes N et al. · Preventing unrecognised oesophageal intubation: a consensus guideline from the Project for Universal Management of Airways and international airway societies (PUMA). Anaesthesia 2022;77(12):1395-1415 https://pubmed.ncbi.nlm.nih.gov/35977431/' },
     { num: 5, text: 'Cook TM, Woodall N, Harper J, Benger J · Major complications of airway management in the UK: results of the Fourth National Audit Project (NAP4), Part 2: intensive care and emergency departments. Br J Anaesth 2011;106(5):632-642 https://pubmed.ncbi.nlm.nih.gov/21447489/' },
     { num: 6, text: 'Kodali BS, Urman RD · Capnography during cardiopulmonary resuscitation: current evidence and future directions (review). J Emerg Trauma Shock 2014;7(4):332-340 https://pubmed.ncbi.nlm.nih.gov/25400399/' },
-    { num: 7, text: 'Draude JA, Wilson JH · Review of capnography for basic anesthetic monitoring. US Navy Naval Postgraduate Dental School Clinical Update 2012;34(2) (review; the numbers it cites from older papers were not re-read)' },
+    { num: 7, text: 'Draude JA, Wilson JH · Review of capnography for basic anesthetic monitoring. US Navy Naval Postgraduate Dental School Clinical Update 2012;34(2) (review; the numbers it cites from older papers were not re-read) https://upload.wikimedia.org/wikipedia/commons/5/52/Clinical_Update_Vol._34,_No._2_(IA_2012002ReviewOfCapnographyForBasicAnestheticMonitoring).pdf' },
     { num: 8, text: 'Levine RL, Wayne MA, Miller CC · End-tidal carbon dioxide and outcome of out-of-hospital cardiac arrest. N Engl J Med 1997;337(5):301-306 https://pubmed.ncbi.nlm.nih.gov/9233867/' },
     { num: 9, text: 'Paiva EF, Paxton JH, O\'Neil BJ · The use of end-tidal carbon dioxide (ETCO2) measurement to guide management of cardiac arrest: a systematic review. Resuscitation 2018;123:1-7 https://pubmed.ncbi.nlm.nih.gov/29217394/' },
     { num: 10, text: 'Callaham M, Barton C, Matthay M · Effect of epinephrine on the ability of end-tidal carbon dioxide readings to predict initial resuscitation from cardiac arrest. Crit Care Med 1992;20(3):337-343 https://pubmed.ncbi.nlm.nih.gov/1541094/' },
@@ -396,7 +396,7 @@ If you must change the plan for the airway: [Difficult airway, bougie first](#/t
             {
                 src: 'images/etco2/etco2-schem-not-in-trachea.svg',
                 alt: 'Three schematic capnograph screens. First, a flat line at zero. Second, breaths that get smaller each time and fall under a dashed 7.5 mmHg line. Third, seven or more breaths of equal height well above the 7.5 mmHg line.',
-                caption: 'Top screen: no waveform. Middle: fading, not sustained. Bottom: sustained. Image: schematic traces drawn for myMedKitt from AAGBI 2021 and PUMA 2022 (7 breaths, 7.5 mmHg). Not a patient recording.',
+                caption: 'Top screen: no waveform. Middle: fading, not sustained. Bottom: sustained. Image: schematic traces drawn for myMedKitt from Association of Anaesthetists 2021 and PUMA 2022 (7 breaths, 7.5 mmHg). Not a patient recording.',
             },
         ],
     },
