@@ -1,7 +1,7 @@
 // MedKitt — Aortic Aneurysm ED Management
 // Initial Assessment → Diagnosis → Hemodynamic Management → Type-Specific Management → Surgical Consultation & Disposition
 // 5 modules: Initial Assessment → Diagnosis → Hemodynamic Management → Type-Specific Management → Surgical Consultation & Disposition
-// 25 nodes total.
+// 26 nodes total.
 export const AORTIC_ANEURYSM_NODES = [
     // =====================================================================
     // MODULE 1: INITIAL ASSESSMENT
@@ -27,6 +27,12 @@ export const AORTIC_ANEURYSM_NODES = [
                 label: 'Suspected Ruptured AAA',
                 description: 'Abdominal/back pain, hypotension, pulsatile mass',
                 next: 'aortic-aaa-eval',
+                urgency: 'critical',
+            },
+            {
+                label: 'GI Bleeding After Aortic Repair',
+                description: 'Any vomited blood, black stool or rectal bleeding with an aortic graft or stent graft: aortoenteric fistula until proven otherwise',
+                next: 'aortic-graft-bleed',
                 urgency: 'critical',
             },
             {
@@ -393,6 +399,17 @@ export const AORTIC_ANEURYSM_NODES = [
         summary: 'EVAR preferred when anatomy allows (local anesthesia); OSR for unsuitable anatomy; 30-min 3D analysis determines approach',
     },
     {
+        id: 'aortic-graft-bleed',
+        type: 'info',
+        module: 4,
+        title: 'GI Bleeding After Aortic Repair - Aortoenteric Fistula',
+        body: '**Any GI bleed after aortic surgery is an aortoenteric fistula until proven otherwise.** Open graft or stent graft, any bleed size, any number of years after repair. [17]\n\n**The first bleed may be small and stop on its own.** Massive bleeding can follow at any time, and the interval cannot be predicted. In one series it came at a median of 6 days. [17]\n\n**Do now:**\n1. Call vascular surgery before the scan. Do not wait for proof.\n2. CT angiography of the abdomen and pelvis if stable enough to scan. If unstable, vascular surgery decides between the scanner and the operating room.\n3. Two large-bore IVs, type and crossmatch, complete blood count, INR and lactate. Have blood products ready.\n4. Blood cultures, since the graft may be infected.\n\n**What CT angiography can show:** gas or soft tissue around the graft, loss of the fat plane between the graft and the duodenum, bowel wall thickening at the graft. It showed abnormalities in 79% of patients but the fistula itself in only 35%. [17]\n\n**A normal test does not exclude it.** Half of upper endoscopies were completely normal. If the CT does not show a fistula, vascular surgery still decides the next step. [17]\n\n**No prior repair:** a large untreated abdominal aortic aneurysm with GI bleeding can also be a fistula. Use the same workup. [18]\n\nFor other causes and transfusion, open the [GI Bleed Hub](#/tree/gi-bleed-hub).',
+        citation: [17, 18, 19],
+        next: 'aortic-dispo-surgery',
+        summary: 'Aortic graft plus any GI bleed: call vascular surgery now and get CT angiography. A normal endoscopy does not exclude a fistula.',
+        safetyLevel: 'critical',
+    },
+    {
         id: 'aortic-symptomatic',
         type: 'info',
         module: 4,
@@ -490,4 +507,7 @@ export const AORTIC_ANEURYSM_CITATIONS = [
     { num: 14, text: 'Holcomb JB, Tilley BC, Baraniuk S, et al. Transfusion of Plasma, Platelets, and Red Blood Cells in a 1:1:1 vs a 1:1:2 Ratio and Mortality in Patients with Severe Trauma: The PROPPR Randomized Clinical Trial. JAMA. 2015;313(5):471-482.' },
     { num: 15, text: 'European Society for Vascular Surgery (ESVS) 2024 Clinical Practice Guidelines on the Management of Abdominal Aorto-Iliac Artery Aneurysms. Eur J Vasc Endovasc Surg. 2024;67(2):192-279.' },
     { num: 16, text: 'EBMedicine. Thoracic Aortic Syndromes: ED Diagnosis and Management. Emergency Medicine Practice. 2024.' },
+    { num: 17, text: 'The Importance of Early Diagnosis and Treatment of Patients with Aortoenteric Fistulas Presenting with Herald Bleeds. 2016. https://pubmed.ncbi.nlm.nih.gov/27423720/' },
+    { num: 18, text: 'Saers SJ, Scheltinga MR. Primary aortoenteric fistula. Br J Surg. 2005;92(2):143-152.' },
+    { num: 19, text: 'Bergqvist D, Björck M. Secondary arterioenteric fistulation - a systematic literature analysis. Eur J Vasc Endovasc Surg. 2009;37(1):31-42.' },
 ];

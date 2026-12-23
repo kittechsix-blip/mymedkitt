@@ -1031,6 +1031,9 @@ export const TOOLBAR_CONFIGS = {
         { id: 'rescue', label: 'Rescue', icon: '💉', action: 'jump', target: 'gib-rescue' },
         { id: 'imaging', label: 'Imaging', icon: '🔬', action: 'jump', target: 'gib-imaging' },
         { id: 'stop', label: 'Stop', icon: '🛑', action: 'overlay', target: 'gib-stop' },
+        { id: 'gib-ask-btn', label: 'Ask', icon: '❓', action: 'jump', target: 'gib-ask' },
+        { id: 'gib-ddx-btn', label: 'Differential', icon: '🔀', action: 'jump', target: 'gib-ddx' },
+        { id: 'gib-workup-btn', label: 'Workup', icon: '🧪', action: 'jump', target: 'gib-workup' },
     ],
     'unknown-ingestion-hub': [
         { id: 'steps', label: 'Steps', icon: '📋', action: 'overlay', target: 'ui-steps' },

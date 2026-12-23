@@ -69,6 +69,7 @@ const LOCAL_TREE_OVERRIDES = new Set([
   'dizziness-hub',
   'palpitations-hub',
   'headache-hub',
+  'gi-bleed-hub',
 ]);
 
 // Supabase row types
