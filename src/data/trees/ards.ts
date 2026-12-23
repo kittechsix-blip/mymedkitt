@@ -302,7 +302,7 @@ The protocol lists these as incremental options, not a requirement. The higher-P
 This screening list is expert practice, not taken from a cited trial. Confirm it against the unit protocol before use.`,
     citation: [6, 7, 8],
     options: [
-      { label: 'Severe ARDS (P/F <150, FiO2 ≥0.6, PEEP ≥5), invasive ventilation', description: 'Meets prone entry criteria', next: 'ards-prone-result', urgency: 'critical' },
+      { label: 'Moderate to severe ARDS (P/F <150, FiO2 ≥0.6, PEEP ≥5), invasive ventilation', description: 'Meets prone entry criteria', next: 'ards-prone-result', urgency: 'critical' },
       { label: 'Not severe enough, or screening fails', description: 'Continue protective ventilation', next: 'ards-nmb-check', urgency: 'routine' },
     ],
     summary: 'Prone for severe ARDS meeting the PROSEVA entry ratio on high FiO2 and PEEP.',
