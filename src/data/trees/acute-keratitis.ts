@@ -80,7 +80,7 @@ export const ACUTE_KERATITIS_NODES: DecisionNode[] = [
     "type": "result",
     "module": 1,
     "title": "Urgent Ocular Assessment",
-    "body": "Severe vision loss, marked anterior chamber inflammation, recent intraocular surgery/injection with pain, or an examination inconsistent with isolated surface disease needs emergency ophthalmology. [13]\n\n[Angle-Closure Glaucoma](#/tree/aacg) | [Monocular Vision Loss](#/tree/monocular-vision-loss-hub).",
+    "body": "Severe vision loss, marked anterior chamber inflammation, recent intraocular surgery/injection with pain, or an examination inconsistent with isolated surface disease needs emergency ophthalmology. [13]\n\n[Angle-Closure Glaucoma](#/tree/aacg) | [Monocular Vision Loss](#/tree/monocular-vision-loss-hub).\n\nSee [Endophthalmitis](#/tree/endophthalmitis).",
     "citation": [
       1,
       13

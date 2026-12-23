@@ -129,7 +129,7 @@ export const HYPERTHERMIA_HUB_NODES: DecisionNode[] = [
     type: 'result',
     module: 2,
     title: 'Sepsis / Fever Physiology',
-    body: 'Open [Sepsis Management](#/tree/sepsis).\n\n**When this is true fever, not hyperthermia:** an infectious source, rigors, the set point is raised so antipyretics help, and skin can still sweat. But fever and true hyperthermia can coexist (e.g., infection precipitating thyroid storm or NMS).\n\n**First minutes:** lactate, cultures (do not delay antibiotics), early broad-spectrum antibiotics, fluids for hypoperfusion, source control, vasopressors for persistent hypotension. Reassess for a second hyperthermic process if temp is disproportionate or rigidity/clonus appears.',
+    body: 'Open [Sepsis Management](#/tree/sepsis).\n\n**When this is true fever, not hyperthermia:** an infectious source, rigors, the set point is raised so antipyretics help, and skin can still sweat. But fever and true hyperthermia can coexist (e.g., infection precipitating thyroid storm or NMS).\n\n**First minutes:** lactate, cultures (do not delay antibiotics), early broad-spectrum antibiotics, fluids for hypoperfusion, source control, vasopressors for persistent hypotension. Reassess for a second hyperthermic process if temp is disproportionate or rigidity/clonus appears.\n\nFever without a clear cause: [Fever hub](#/tree/fever-hub).',
     recommendation: 'If infection physiology fits, run the sepsis pathway. Keep a hyperthermic toxidrome/NMS/storm on the differential if temp is disproportionate or neuromuscular signs appear.',
     citation: [10],
     safetyLevel: 'critical',

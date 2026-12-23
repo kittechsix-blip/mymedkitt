@@ -9,6 +9,18 @@ import { RA_PAGES } from './new-content/ra-info.js';
 import { ETCO2_INFO_PAGES } from './new-content/etco2-info.js';
 import { ATLS_INFO_PAGES } from './new-content/atls-info.js';
 import { IVF_INFO_PAGES } from './new-content/ivf-info.js';
+// Copied from trees/febrile-neutropenia.ts: an import here would load that whole consult with every page.
+const fnpReferences = [{"num":1,"text":"Freifeld AG, Bow EJ, Sepkowitz KA, et al. Clinical practice guideline for the use of antimicrobial agents in neutropenic patients with cancer: 2010 update by the Infectious Diseases Society of America. Clin Infect Dis. 2011;52(4):e56-e93."},{"num":2,"text":"Taplitz RA, Kennedy EB, Bow EJ, et al. Outpatient management of fever and neutropenia in adults treated for malignancy: ASCO and IDSA clinical practice guideline update. J Clin Oncol. 2018;36(14):1443-1453."},{"num":3,"text":"Cefepime injection, US prescribing information (revised 5/2020). US Food and Drug Administration."},{"num":4,"text":"Piperacillin/tazobactam 4 g/0.5 g, Summary of Product Characteristics. Electronic Medicines Compendium (UK)."},{"num":5,"text":"Meronem (meropenem) IV 1 g, Summary of Product Characteristics. Electronic Medicines Compendium (UK)."}];
+// Copied from trees/spinal-epidural-abscess.ts: an import here would load that whole consult with every page.
+const seaReferences = [{"num":1,"text":"Guy MA, Guy JS. A clinical review on spinal epidural abscess: epidemiology, pathophysiology, diagnosis, and management for emergency medicine and hospitalist physicians. HCA Healthc J Med. 2024;5(4):397-404."},{"num":2,"text":"Berbari EF, Kanj SS, Kowalski TJ, et al. Executive summary: 2015 IDSA clinical practice guidelines for the diagnosis and treatment of native vertebral osteomyelitis in adults. Clin Infect Dis. 2015;61(6):859-863."},{"num":3,"text":"Berbari EF, Kanj SS, Kowalski TJ, et al. 2015 IDSA clinical practice guidelines for the diagnosis and treatment of native vertebral osteomyelitis in adults (full text). Clin Infect Dis. 2015;61(6):e26-e46."}];
+// Copied from trees/cellulitis.ts: an import here would load that whole consult with every page.
+const cellulitisReferences = [{"num":1,"text":"Stevens DL, Bisno AL, Chambers HF, et al. Practice guidelines for the diagnosis and management of skin and soft tissue infections: 2014 update by the Infectious Diseases Society of America. Clin Infect Dis. 2014;59(2):e10-e52."},{"num":2,"text":"Daum RS, Miller LG, Immergluck L, et al. A placebo-controlled trial of antibiotics for smaller skin abscesses. N Engl J Med. 2017;376(26):2545-2555."},{"num":3,"text":"Talan DA, Mower WR, Krishnadasan A, et al. Trimethoprim-sulfamethoxazole versus placebo for uncomplicated skin abscess. N Engl J Med. 2016;374(9):823-832."}];
+// Copied from trees/influenza-covid.ts: an import here would load that whole consult with every page.
+const INFLUENZA_COVID_CITATIONS = [{"num":1,"text":"CDC. Influenza Antiviral Medications: Summary for Clinicians. Updated December 18, 2026. https://www.cdc.gov/flu/hcp/antivirals/summary-clinicians.html"},{"num":2,"text":"Uyeki TM, Bernstein HH, Bradley JS, et al. Clinical Practice Guidelines by the Infectious Diseases Society of America: 2018 Update on Diagnosis, Treatment, Chemoprophylaxis, and Institutional Outbreak Management of Seasonal Influenza. Clin Infect Dis. 2019;68(6):e1-e47. https://pmc.ncbi.nlm.nih.gov/articles/PMC6653685/"},{"num":3,"text":"CDC. People at Increased Risk for Flu Complications. https://www.cdc.gov/flu/highrisk/index.htm"},{"num":4,"text":"Infectious Diseases Society of America. Guidelines on the Treatment and Management of Patients with COVID-19. https://www.idsociety.org/practice-guideline/covid-19-guideline-treatment-and-management/"},{"num":5,"text":"CDC. COVID-19 Treatment Clinical Care for Outpatients. Updated October 8, 2026. https://www.cdc.gov/covid/hcp/clinical-care/outpatient-treatment.html"},{"num":6,"text":"Pfizer. PAXLOVID (nirmatrelvir tablets; ritonavir tablets) Prescribing Information. https://labeling.pfizer.com/ShowLabeling.aspx?id=19599"}];
+// Copied from trees/tickborne-rickettsial.ts: an import here would load that whole consult with every page.
+const TICKBORNE_RICKETTSIAL_CITATIONS = [{"num":1,"text":"Biggs HM, Behravesh CB, Bradley KK, et al. Diagnosis and Management of Tickborne Rickettsial Diseases: Rocky Mountain Spotted Fever and Other Spotted Fever Group Rickettsioses, Ehrlichioses, and Anaplasmosis - United States. MMWR Recomm Rep. 2016;65(2):1-44. https://www.cdc.gov/mmwr/volumes/65/rr/rr6502a1.htm"},{"num":2,"text":"Krause PJ, Auwaerter PG, Bannuru RR, et al. Clinical Practice Guidelines by the Infectious Diseases Society of America (IDSA): 2020 Guideline on Diagnosis and Management of Babesiosis. Clin Infect Dis. 2021;72(2):e49-e64. https://www.idsociety.org/practice-guideline/babesiosis/"}];
+// Copied from trees/diverticulitis.ts: an import here would load that whole consult with every page.
+const DIVERTICULITIS_CITATIONS = [{"num":1,"text":"Sartelli M, Weber DG, Kluger Y, et al. 2020 update of the WSES guidelines for the management of acute colonic diverticulitis in the emergency setting. World J Emerg Surg. 2020;15:32. https://pmc.ncbi.nlm.nih.gov/articles/PMC7206757/"},{"num":2,"text":"Peery AF, Shaukat A, Strate LL. AGA Clinical Practice Update on Medical Management of Colonic Diverticulitis: Expert Review. Gastroenterology. 2021;160(3):906-911. https://pmc.ncbi.nlm.nih.gov/articles/PMC7878331/"},{"num":3,"text":"Qaseem A, Etxeandia-Ikobaltzeta I, Lin JS, et al. Diagnosis and Management of Acute Left-Sided Colonic Diverticulitis: A Clinical Guideline From the American College of Physicians. Ann Intern Med. 2022;175(3):399-415. https://www.acpjournals.org/doi/10.7326/M21-2710"},{"num":4,"text":"Qaseem A, et al. Colonoscopy for Diagnostic Evaluation and Interventions to Prevent Recurrence After Acute Left-Sided Colonic Diverticulitis: A Clinical Guideline From the American College of Physicians. Ann Intern Med. 2022;175(3):416-431. https://www.acpjournals.org/doi/10.7326/M21-2711"},{"num":5,"text":"Solomkin JS, Mazuski JE, Bradley JS, et al. Diagnosis and Management of Complicated Intra-abdominal Infection in Adults and Children: Guidelines by the Surgical Infection Society and the Infectious Diseases Society of America. Clin Infect Dis. 2010;50(2):133-164. https://academic.oup.com/cid/article/50/2/133/327316"},{"num":6,"text":"AUGMENTIN (amoxicillin and clavulanate potassium) Prescribing Information. FDA, 2024. https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/050564s060,050575s051,050597s052,050720s037,050725s036,050726s027lbl.pdf"},{"num":7,"text":"CIPRO (ciprofloxacin hydrochloride) Prescribing Information. FDA, 2016. https://www.accessdata.fda.gov/drugsatfda_docs/label/2016/019537s086lbl.pdf"}];
 import { HCM_CITATIONS as hcmReferences } from './trees/hypertrophic-cardiomyopathy.js';
 import { DRUG_PACKER_STUFFER_CITATIONS as packetReferences } from './trees/drug-packer-stuffer.js';
 import { FIRST_TRIMESTER_LOSS_INFO_PAGES } from './new-content/first-trimester-loss-info.js';
@@ -25852,7 +25864,7 @@ const NP_STEPS_PAGE: InfoPage = {
   subtitle: 'Airway, CNS infection, dissection, spine infection, cord, imaging',
   sections: [
     {
-      body: '1. **Sick check first.** Check airway/swallow/voice, neuro, trauma/strangulation/manipulation, infection risk, and cardiac/aortic clues.\n2. **Time-critical exclusions:**\n   - Trauma/midline tenderness/neuro deficit -> [Cervical Spine Injuries](#/tree/cervical-spine).\n   - Fever, meningismus, AMS, petechiae -> [Meningitis](#/tree/meningitis). Empiric therapy should not wait for LP logistics.\n   - Sudden unilateral posterior HA/neck pain, Horner, neuro symptoms, manipulation/strangulation -> [Cervical Artery Dissection](#/tree/cervical-artery-dissection) and [Stroke](#/tree/stroke).\n   - Drooling, muffled voice, trismus, dysphagia, neck swelling -> [Deep Neck Infection](#/tree/deep-neck-infection). Airway plan before supine CT if airway signs.\n   - Fever/IVDU/immunosuppression/focal spine tenderness/neuro finding -> [Cervical Spine Pain](#/tree/cervical-spine-nontraumatic), MRI for SEA/NVO.\n   - Hand clumsiness, gait change, hyperreflexia, bilateral symptoms -> myelopathy/cord pathway.\n   - Chest/jaw/arm symptoms, ischemic ECG, tearing pain -> [Chest Pain Hub](#/tree/chest-pain-hub) or [Aortic Dissection](#/tree/aortic-dissection).\n3. **Initial bundle:** analgesia, repeat neuro/airway/swallow exam, ESR/CRP by infection risk, avoid manipulation advice until red flags cleared.\n4. **Imaging:** CT C-spine trauma; CTA head/neck dissection; CT neck contrast deep infection; MRI C-spine cord/spine infection/malignancy/progressive deficit.\n5. **Disposition:** admit airway, CNS/spine infection, dissection/stroke, fracture/instability, myelopathy, unstable vitals. Discharge only benign mechanical pattern with normal neuro/airway exam.',
+      body: '1. **Sick check first.** Check airway/swallow/voice, neuro, trauma/strangulation/manipulation, infection risk, and cardiac/aortic clues.\n2. **Time-critical exclusions:**\n   - Trauma/midline tenderness/neuro deficit -> [Cervical Spine Injuries](#/tree/cervical-spine).\n   - Fever, meningismus, AMS, petechiae -> [Meningitis](#/tree/meningitis). Empiric therapy should not wait for LP logistics.\n   - Sudden unilateral posterior HA/neck pain, Horner, neuro symptoms, manipulation/strangulation -> [Cervical Artery Dissection](#/tree/cervical-artery-dissection) and [Stroke](#/tree/stroke).\n   - Drooling, muffled voice, trismus, dysphagia, neck swelling -> [Deep Neck Infection](#/tree/deep-neck-infection). Airway plan before supine CT if airway signs.\n   - Fever/IVDU/immunosuppression/focal spine tenderness/neuro finding -> [Spinal Epidural Abscess](#/tree/spinal-epidural-abscess), MRI for SEA/NVO.\n   - Hand clumsiness, gait change, hyperreflexia, bilateral symptoms -> myelopathy/cord pathway.\n   - Chest/jaw/arm symptoms, ischemic ECG, tearing pain -> [Chest Pain Hub](#/tree/chest-pain-hub) or [Aortic Dissection](#/tree/aortic-dissection).\n3. **Initial bundle:** analgesia, repeat neuro/airway/swallow exam, ESR/CRP by infection risk, avoid manipulation advice until red flags cleared.\n4. **Imaging:** CT C-spine trauma; CTA head/neck dissection; CT neck contrast deep infection; MRI C-spine cord/spine infection/malignancy/progressive deficit.\n5. **Disposition:** admit airway, CNS/spine infection, dissection/stroke, fracture/instability, myelopathy, unstable vitals. Discharge only benign mechanical pattern with normal neuro/airway exam.',
     },
   ],
   citations: [
@@ -26187,7 +26199,7 @@ const MVL_STEPS_PAGE: InfoPage = {
   subtitle: 'Retinal ischemia, GCA, glaucoma, trauma, retina, optic nerve, infection',
   sections: [
     {
-      body: '1. **Sick check first.** Confirm monocular vs binocular by covering ONE eye at a time. If the deficit persists when the unaffected eye is covered it is a homonymous hemifield defect (retrochiasmal/occipital stroke), not monocular loss -> [Stroke](#/tree/stroke). Document last-known-normal/onset. Check visual acuity each eye, pupils/RAPD, fields, EOM, external eye, fluorescein/slit lamp, IOP when open globe is not suspected.\n2. **Time-critical exclusions:**\n   - Sudden painless persistent loss -> [CRAO](#/tree/crao), [Stroke](#/tree/stroke). CRAO IS an acute ischemic stroke: stroke pathway, carotid/cardiac workup, ESR/CRP if age >=50. Ocular massage and anterior chamber paracentesis are unproven and possibly harmful [1].\n   - Transient curtain/shade with recovery -> [Amaurosis Fugax](#/tree/amaurosis-fugax). Treat as retinal TIA.\n   - Age >=50 with headache/jaw/scalp/PMR/diplopia -> GCA labs and empiric steroids when suspicious: IV methylprednisolone 500-1000 mg/day x 3-5 d if vision is threatened, prednisone 1 mg/kg up to 80 mg/day if not [3].\n   - Painful red eye/halos/vomiting/high IOP -> [AACG](#/tree/aacg). Definitive treatment is laser peripheral iridotomy.\n   - Trauma/open globe/OCS signs -> [Ocular Trauma](#/tree/ocular-trauma), [Globe Rupture](#/tree/globe-rupture). Shield, no pressure. Orbital compartment syndrome is clinical: canthotomy does not wait for CT.\n   - Flashes/floaters/curtain -> retinal detachment/vitreous hemorrhage, [Ocular POCUS](#/tree/ocular-pocus) if globe intact. Macula-on detachment is the time-critical one.\n   - Pain with eye movement/dyschromatopsia -> [Optic Neuritis](#/tree/optic-neuritis), [Optic Neuropathy Hub](#/tree/optic-neuropathy-hub), or [Multiple Sclerosis](#/tree/multiple-sclerosis). Never oral prednisone alone.\n   - Orbital pain/swelling/proptosis/ophthalmoplegia -> [Orbital Cellulitis](#/tree/orbital-cellulitis). Suspected endophthalmitis needs emergent ophthalmology for intravitreal antibiotics, not IV antibiotics alone.\n3. **Initial bundle:** VA, RAPD, IOP when safe, fundus/photo if available, glucose/ECG/neuro exam for vascular lane, ESR/CRP/CBC for GCA risk.\n4. **Imaging:** stroke MRI/CTA/carotids for retinal ischemia; CT orbit for trauma/infection; POCUS for retina when safe; MRI orbits/brain for optic neuritis.\n5. **Disposition:** emergent pathway for CRAO/TMVL high risk, GCA, AACG, open globe, OCS, orbital infection, severe persistent loss. Discharge only clear benign diagnosis, baseline vision, and reliable follow-up.',
+      body: '1. **Sick check first.** Confirm monocular vs binocular by covering ONE eye at a time. If the affected eye is covered and the deficit is also present in the unaffected eye, it is a homonymous hemifield defect (retrochiasmal/occipital stroke), not monocular loss -> [Stroke](#/tree/stroke). Document last-known-normal/onset. Check visual acuity each eye, pupils/RAPD, fields, EOM, external eye, fluorescein/slit lamp, IOP when open globe is not suspected.\n2. **Time-critical exclusions:**\n   - Sudden painless persistent loss -> [CRAO](#/tree/crao), [Stroke](#/tree/stroke). CRAO IS an acute ischemic stroke: stroke pathway, carotid/cardiac workup, ESR/CRP if age >=50. Ocular massage and anterior chamber paracentesis are unproven and possibly harmful [1].\n   - Transient curtain/shade with recovery -> [Amaurosis Fugax](#/tree/amaurosis-fugax). Treat as retinal TIA.\n   - Age >=50 with headache/jaw/scalp/PMR/diplopia -> GCA labs and empiric steroids when suspicious: IV methylprednisolone 500-1000 mg/day x 3-5 d if vision is threatened, prednisone 1 mg/kg up to 80 mg/day if not [3].\n   - Painful red eye/halos/vomiting/high IOP -> [AACG](#/tree/aacg). Definitive treatment is laser peripheral iridotomy. Aching red eye with a small pupil: [Uveitis](#/tree/anterior-uveitis).\n   - Trauma/open globe/OCS signs -> [Ocular Trauma](#/tree/ocular-trauma), [Globe Rupture](#/tree/globe-rupture). Shield, no pressure. [Hyphema](#/tree/hyphema). Orbital compartment syndrome is clinical: canthotomy does not wait for CT.\n   - Flashes/floaters/curtain -> [retinal detachment/vitreous hemorrhage](#/tree/retinal-detachment), [Ocular POCUS](#/tree/ocular-pocus) if globe intact. Macula-on detachment is the time-critical one.\n   - Pain with eye movement/dyschromatopsia -> [Optic Neuritis](#/tree/optic-neuritis), [Optic Neuropathy Hub](#/tree/optic-neuropathy-hub), or [Multiple Sclerosis](#/tree/multiple-sclerosis). Never oral prednisone alone.\n   - Orbital pain/swelling/proptosis/ophthalmoplegia -> [Orbital Cellulitis](#/tree/orbital-cellulitis). Suspected [endophthalmitis](#/tree/endophthalmitis) needs emergent ophthalmology for intravitreal antibiotics, not IV antibiotics alone.\n3. **Initial bundle:** VA, RAPD, IOP when safe, fundus/photo if available, glucose/ECG/neuro exam for vascular causes, ESR/CRP/CBC for GCA risk.\n4. **Imaging:** stroke MRI/CTA/carotids for retinal ischemia; CT orbit for trauma/infection; POCUS for retina when safe; MRI orbits/brain for optic neuritis.\n5. **Disposition:** emergent pathway for CRAO/TMVL high risk, GCA, AACG, open globe, OCS, orbital infection, severe persistent loss. Discharge only clear benign diagnosis, baseline vision, and reliable follow-up.',
     },
   ],
   citations: [
@@ -26206,7 +26218,7 @@ const MVL_STOP_PAGE: InfoPage = {
   sections: [
     {
       heading: 'Do NOT accept "I lost vision in my left eye" without covering the good eye',
-      body: 'Patients routinely lateralize a homonymous hemifield defect to one eye. Cover each eye separately. If the deficit is still present when the unaffected eye is covered, this is a retrochiasmal/occipital process and belongs on the brain-stroke pathway, not the eye pathway.',
+      body: 'Patients routinely lateralize a homonymous hemifield defect to one eye. Cover each eye separately. If, with the affected eye covered, the deficit is also present in the unaffected eye, this is a retrochiasmal/occipital process and belongs on the brain-stroke pathway, not the eye pathway.',
     },
     {
       heading: 'Do NOT wait for perfect fundoscopy to activate a vascular pathway',
@@ -26230,7 +26242,7 @@ const MVL_STOP_PAGE: InfoPage = {
     },
     {
       heading: 'Do NOT call a painful red eye conjunctivitis until IOP and cornea/anterior chamber fit',
-      body: 'AACG, keratitis, uveitis, endophthalmitis, and orbital processes can threaten sight.',
+      body: 'AACG, keratitis, [uveitis](#/tree/anterior-uveitis), [endophthalmitis](#/tree/endophthalmitis), and orbital processes can threaten sight.',
     },
     {
       heading: 'Do NOT discharge unexplained persistent vision loss',
@@ -26344,7 +26356,7 @@ const PPF_STEPS_PAGE: InfoPage = {
   subtitle: 'Pregnancy, ectopic, torsion, PID/TOA, surgical abdomen, urinary, disposition',
   sections: [
     {
-      body: '1. **Sick check first.** Vitals/shock index, pregnancy test, LMP/gestational age, contraception/IUD/fertility treatment, pain phenotype, bleeding/discharge, abdominal/pelvic/CVA exam.\n2. **Time-critical exclusions:**\n   - Positive pregnancy test + pain/bleeding/syncope/shoulder pain -> [First Trimester Emergencies](#/tree/first-trimester). Ectopic until safe.\n   - Sudden unilateral pain/vomiting/adnexal mass -> ovarian/adnexal torsion. Normal Doppler flow does not rule it out.\n   - Fever/discharge/CMT/adnexal tenderness/STI risk -> [PID](#/tree/pid), consider TOA/severe PID.\n   - Sudden pain/free fluid/falling Hgb -> ruptured hemorrhagic cyst or hemoperitoneum after ectopic excluded.\n   - Peritoneal signs/RLQ migration/vomiting -> appendicitis or surgical abdomen.\n   - Flank/CVA/urinary symptoms/stone colic -> [UTI-Adult](#/tree/adult-uti), renal colic, infected stone.\n   - Postpartum/recent procedure -> hemorrhage, retained products, infection, perforation, thrombosis.\n3. **Initial bundle:** analgesia/antiemetic, pregnancy test, targeted labs, pelvic exam when it changes care, bedside/formal US, repeat exam.\n4. **Imaging:** pelvic US first for pregnancy/gynecologic suspicion; CT A/P for non-gynecologic surgical disease; MRI selectively when radiation avoidance matters.\n5. **Disposition:** admit ectopic/torsion/TOA/sepsis/surgical abdomen/unstable/uncontrolled pain. Discharge only with stable vitals, controlled pain, dangerous causes addressed, and reliable follow-up.',
+      body: '1. **Sick check first.** Vitals/shock index, pregnancy test, LMP/gestational age, contraception/IUD/fertility treatment, pain phenotype, bleeding/discharge, abdominal/pelvic/CVA exam.\n2. **Time-critical exclusions:**\n   - Positive pregnancy test + pain/bleeding/syncope/shoulder pain -> [First Trimester Emergencies](#/tree/first-trimester). Ectopic until safe.\n   - Sudden unilateral pain/vomiting/adnexal mass -> [Ovarian Torsion](#/tree/ovarian-torsion). Normal Doppler flow does not rule it out.\n   - Fever/discharge/CMT/adnexal tenderness/STI risk -> [PID](#/tree/pid), consider TOA/severe PID.\n   - Sudden pain/free fluid/falling Hgb -> ruptured hemorrhagic cyst or hemoperitoneum after ectopic excluded.\n   - Peritoneal signs/RLQ migration/vomiting -> appendicitis or surgical abdomen.\n   - Flank/CVA/urinary symptoms/stone colic -> [UTI-Adult](#/tree/adult-uti), renal colic, infected stone.\n   - Postpartum/recent procedure -> hemorrhage, retained products, [infection or thrombosis](#/tree/peripartum-infection), perforation.\n3. **Initial bundle:** analgesia/antiemetic, pregnancy test, targeted labs, pelvic exam when it changes care, bedside/formal US, repeat exam.\n4. **Imaging:** pelvic US first for pregnancy/gynecologic suspicion; CT A/P for non-gynecologic surgical disease; MRI selectively when radiation avoidance matters.\n5. **Disposition:** admit ectopic/torsion/TOA/sepsis/surgical abdomen/unstable/uncontrolled pain. Discharge only with stable vitals, controlled pain, dangerous causes addressed, and reliable follow-up.',
     },
   ],
   citations: [
@@ -26436,7 +26448,7 @@ const CI_STEPS_PAGE: InfoPage = {
   subtitle: 'Fever, respiratory/cardiac, GI/GU, trauma, occult pain, feeding, disposition',
   sections: [
     {
-      body: '1. **Sick check first.** Age, rectal temp, full vitals, appearance/perfusion/work of breathing, feeding/urine output, birth history, prematurity, maternal GBS/HSV, and caregiver concern.\n2. **Time-critical exclusions:**\n   - Fever/hypothermia/toxic/poor feeding/age <60 days with fever -> [Fever < 6 Months](#/tree/peds-fever).\n   - Respiratory distress/cyanosis/sweating feeds/murmur/weak pulses -> [Bronchiolitis](#/tree/bronchiolitis), [BRUE](#/tree/brue), cardiac lane.\n   - Bilious emesis, distension, episodic crying, bloody stool, lethargy between episodes -> [Intussusception](#/tree/intussusception), obstruction/hernia/volvulus.\n   - Scrotal/groin/genital findings -> [Testicular Torsion](#/tree/testicular-torsion), hernia, urinary retention, hair tourniquet.\n   - Bruising/burns/swelling/inconsistent story -> trauma/non-accidental trauma pathway.\n   - Hair tourniquet, corneal abrasion, mouth/ear/skin/diaper/extremity pain -> find and treat occult source.\n   - Bulging fontanelle, seizure, abnormal tone, altered responsiveness -> CNS/neuro lane.\n3. **Initial bundle:** rectal temp, vitals, glucose if risky, full undressed exam, feeding/hydration assessment, analgesia when painful cause suspected, targeted tests.\n4. **Imaging/workup:** by lane: febrile infant labs, US for intussusception, GU US only if it will not delay high-suspicion torsion care, NAT imaging/labs, fluorescein eye exam.\n5. **Disposition:** admit abnormal vitals, fever high-risk age, poor feeding/dehydration, GI/GU/resp/neuro/trauma concern, unsafe home, or persistent unexplained inconsolability. Discharge only normal vitals/exam, feeding, consolable, and safe caregiver plan.',
+      body: '1. **Sick check first.** Age, rectal temp, full vitals, appearance/perfusion/work of breathing, feeding/urine output, birth history, prematurity, maternal GBS/HSV, and caregiver concern.\n2. **Time-critical exclusions:**\n   - Fever/hypothermia/toxic/poor feeding/age <60 days with fever -> [Fever < 6 Months](#/tree/peds-fever).\n   - Respiratory distress/cyanosis/sweating feeds/murmur/weak pulses -> [Bronchiolitis](#/tree/bronchiolitis), [BRUE](#/tree/brue), cardiac causes.\n   - Bilious emesis, distension, episodic crying, bloody stool, lethargy between episodes -> [Intussusception](#/tree/intussusception), obstruction/hernia/volvulus.\n   - Scrotal/groin/genital findings -> [Testicular Torsion](#/tree/testicular-torsion), hernia, urinary retention, hair tourniquet.\n   - Bruising/burns/swelling/inconsistent story -> trauma/non-accidental trauma pathway.\n   - Hair tourniquet, corneal abrasion, mouth/ear/skin/diaper/extremity pain -> find and treat occult source.\n   - Bulging fontanelle, seizure, abnormal tone, altered responsiveness -> neurologic causes.\n3. **Initial bundle:** rectal temp, vitals, glucose if risky, full undressed exam, feeding/hydration assessment, analgesia when painful cause suspected, targeted tests.\n4. **Imaging/workup:** by suspected cause: febrile infant labs, US for intussusception, GU US only if it will not delay high-suspicion torsion care, NAT imaging/labs, fluorescein eye exam.\n5. **Disposition:** admit abnormal vitals, fever high-risk age, poor feeding/dehydration, GI/GU/resp/neuro/trauma concern, unsafe home, or persistent unexplained inconsolability. Discharge only normal vitals/exam, feeding, consolable, and safe caregiver plan.',
     },
   ],
   citations: [
@@ -32281,6 +32293,262 @@ const ONC_DSE_STOP_CYTOTOXIC_PAGE: InfoPage = {
   ],
 };
 
+// Fever hub, ophthalmology, infection and airway consults
+const ENDOPHTHALMITIS_STOP_PAGE: InfoPage = {
+  id: 'endophthalmitis-stop',
+  title: 'Endophthalmitis - Do NOT',
+  subtitle: 'Critical pitfalls to avoid',
+  sections: [
+    { heading: '🛑 Do NOT wait for morning clinic', body: 'Call ophthalmology when you suspect it. [Recognize](#/node/endo-start).' },
+    { heading: '🛑 Do NOT treat with drops or IV antibiotics alone', body: 'Intravitreal antibiotics are the core treatment, given by ophthalmology. [After surgery](#/node/endo-postop).' },
+    { heading: '🛑 Do NOT press on a possible open globe', body: 'No tonometry, no ultrasound. Shield it. [Open globe](#/node/endo-trauma).' },
+    { heading: '🛑 Do NOT rule it out for lack of fever, pain or hypopyon', body: 'All three can be absent. [Exam](#/node/endo-exam).' },
+    { heading: '🛑 Do NOT apply the cataract surgery trial to other causes', body: 'Its finding that IV antibiotics did not help covers acute post-cataract cases only. Bloodstream cases need systemic therapy. [Endogenous](#/node/endo-endogenous).' },
+    { heading: '🛑 Do NOT forget blood cultures and a source search', body: 'When there is no eye procedure or injury. [Endogenous](#/node/endo-endogenous).' },
+    { heading: '🛑 Do NOT start steroid drops in the ED', body: 'Infection must be assessed first. [Route of infection](#/node/endo-route).' },
+  ],
+  citations: [
+    { num: 1, text: 'Endophthalmitis Vitrectomy Study Group. Arch Ophthalmol. 1995;113(12):1479-1496. PMID: 7487614.' },
+    { num: 2, text: 'Durand ML. Bacterial and Fungal Endophthalmitis. Clin Microbiol Rev. 2017;30(3):597-613. PMID: 28356323.' },
+  ],
+  shareable: true,
+};
+
+const ENDOPHTHALMITIS_STEPS_PAGE: InfoPage = {
+  id: 'endophthalmitis-steps',
+  title: 'Endophthalmitis - Steps Summary',
+  subtitle: 'Protect, call, find the route',
+  sections: [
+    { body: '1. [Call ophthalmology now](#/node/endo-start)\n2. [Exclude an open globe before touching the eye](#/node/endo-globe)\n3. [Record acuity and slit lamp findings](#/node/endo-exam)\n4. [Find how the infection got in](#/node/endo-route)\n5. [No procedure or injury: blood cultures, IV antibiotics, find the source](#/node/endo-endogenous)\n6. [Candida or mold: antifungal plan with ID and ophthalmology](#/node/endo-fungal)' },
+  ],
+  citations: [{ num: 1, text: 'Durand ML. Bacterial and Fungal Endophthalmitis. Clin Microbiol Rev. 2017;30(3):597-613. PMID: 28356323.' }],
+  shareable: true,
+};
+
+const RETINAL_DETACHMENT_STOP_PAGE: InfoPage = {
+  id: 'retinal-detachment-stop',
+  title: 'Retinal Detachment - Do NOT',
+  subtitle: 'Critical pitfalls to avoid',
+  sections: [
+    { heading: '🛑 Do NOT reassure on a normal undilated exam', body: 'A peripheral tear cannot be seen that way. [Tear risk](#/node/rd-tear-risk).' },
+    { heading: '🛑 Do NOT rule it out with a negative ultrasound', body: '[Ultrasound](#/node/rd-us).' },
+    { heading: '🛑 Do NOT scan or press on a possible open globe', body: '[Open globe](#/node/rd-globe-result).' },
+    { heading: '🛑 Do NOT blame a vitreous hemorrhage and stop there', body: 'If the retina is hidden, assume a tear or detachment. [Vitreous hemorrhage](#/node/rd-vh).' },
+    { heading: '🛑 Do NOT book clinic for a curtain with good central vision', body: 'This is the most urgent case. [Macula attached](#/node/rd-macula-on).' },
+  ],
+  citations: [
+    { num: 1, text: 'Hollands H, et al. JAMA. 2009;302(20):2243-2249. PMID: 19934426.' },
+    { num: 2, text: 'Kim DJ, et al. Acad Emerg Med. 2019;26(1):16-22. PMID: 29774966.' },
+  ],
+  shareable: true,
+};
+
+const RETINAL_DETACHMENT_STEPS_PAGE: InfoPage = {
+  id: 'retinal-detachment-steps',
+  title: 'Retinal Detachment - Steps Summary',
+  subtitle: 'Acuity, open globe, macula, retina',
+  sections: [
+    { body: '1. [Acuity, fields and pupils](#/node/rd-start)\n2. [Exclude an open globe](#/node/rd-globe)\n3. [Sort by what the patient sees](#/node/rd-symptoms)\n4. [Central vision good or lost](#/node/rd-macula)\n5. [Ultrasound if the globe is intact](#/node/rd-us)\n6. [Call the retina surgeon](#/node/rd-macula-on)' },
+  ],
+  citations: [{ num: 1, text: 'American Academy of Ophthalmology. Summary Benchmarks for Preferred Practice Pattern Guidelines, 2024.' }],
+  shareable: true,
+};
+
+const ANTERIOR_UVEITIS_STOP_PAGE: InfoPage = {
+  id: 'anterior-uveitis-stop',
+  title: 'Uveitis - Do NOT',
+  subtitle: 'Critical pitfalls to avoid',
+  sections: [
+    { heading: '🛑 Do NOT call a hypopyon iritis until infection is excluded', body: '[Dangerous causes](#/node/uv-dangers).' },
+    { heading: '🛑 Do NOT start steroid drops before herpes and infection are excluded', body: '[Treatment](#/node/uv-treat).' },
+    { heading: '🛑 Do NOT skip fluorescein and pressure', body: 'Keratitis and angle closure look alike. [Dangerous causes](#/node/uv-dangers).' },
+    { heading: '🛑 Do NOT miss syphilis', body: 'Test recurrent, bilateral, posterior or unexplained cases. [Workup](#/node/uv-workup).' },
+    { heading: '🛑 Do NOT treat floaters or vision loss as simple iritis', body: '[Posterior disease](#/node/uv-posterior).' },
+  ],
+  citations: [{ num: 1, text: 'Centers for Disease Control and Prevention. STI Treatment Guidelines 2021: Neurosyphilis, Ocular Syphilis, and Otosyphilis.' }],
+  shareable: true,
+};
+
+const HYPHEMA_STOP_PAGE: InfoPage = {
+  id: 'hyphema-stop',
+  title: 'Hyphema - Do NOT',
+  subtitle: 'Critical pitfalls to avoid',
+  sections: [
+    { heading: '🛑 Do NOT press, measure or scan before excluding an open globe', body: '[Open globe](#/node/hy-globe).' },
+    { heading: '🛑 Do NOT give acetazolamide or mannitol before sickle status is known', body: '[Sickle status](#/node/hy-sickle).' },
+    { heading: '🛑 Do NOT prescribe aspirin or NSAIDs', body: '[Rebleeding](#/node/hy-care).' },
+    { heading: '🛑 Do NOT reassure because the hyphema is small', body: 'In sickle cell trait a small clot can raise pressure. [Grade and examine](#/node/hy-grade).' },
+    { heading: '🛑 Do NOT miss abuse in a child or a posterior injury', body: '[Admit or observe](#/node/hy-admit).' },
+  ],
+  citations: [{ num: 1, text: 'American Academy of Ophthalmology. 5 Pearls for Managing Hyphema, 2024.' }],
+  shareable: true,
+};
+
+const EPIGLOTTITIS_STEPS: InfoPage = {
+  id: 'epiglottitis-steps',
+  title: 'Epiglottitis Steps Summary',
+  subtitle: 'Airway first',
+  sections: [
+    { heading: '1. Recognize', body: '• [Painful swallowing out of proportion to the throat exam](#/node/epg-start)\n• Muffled voice, drooling, sitting forward' },
+    { heading: '2. Protect the airway', body: '• [Adult in distress: upright, ENT and anesthesia, surgical airway ready](#/node/epg-unstable)\n• [Child: keep calm, no throat exam, operating room](#/node/epg-child)' },
+    { heading: '3. Confirm', body: '• [Stable adult: flexible scope by ENT](#/node/epg-evaluate)\n• [Neck imaging only if stable and watched](#/node/epg-imaging)' },
+    { heading: '4. Treat', body: '• [Antibiotics once the airway is safe](#/node/epg-antibiotics)' },
+    { heading: '5. Admit', body: '• [Adult: ICU](#/node/epg-adult)\n• [Child: PICU](#/node/epg-peds)' },
+  ],
+  citations: [
+    { num: 1, text: 'Sutton AE, Waseem M. Epiglottitis. StatPearls. https://www.ncbi.nlm.nih.gov/books/NBK430960/' },
+  ],
+};
+
+const EPIGLOTTITIS_STOP: InfoPage = {
+  id: 'epiglottitis-stop',
+  title: 'Epiglottitis — Do NOT',
+  subtitle: 'Critical pitfalls to avoid',
+  sections: [
+    { heading: '🛑 Do NOT rule it out on a normal throat exam', body: 'The swelling is below what you can see. [Recognition](#/node/epg-start).' },
+    { heading: '🛑 Do NOT lay the patient flat', body: 'It can close the airway. [Airway](#/node/epg-unstable).' },
+    { heading: '🛑 Do NOT use a tongue blade on a child', body: 'Agitation can cause complete obstruction. [Child](#/node/epg-child).' },
+    { heading: '🛑 Do NOT send an unsecured airway to imaging', body: 'A normal film does not exclude it either. [Imaging](#/node/epg-imaging).' },
+    { heading: '🛑 Do NOT induce or paralyze without a surgical airway ready', body: 'Losing airway tone can cause complete obstruction. [Airway](#/node/epg-unstable).' },
+    { heading: '🛑 Do NOT let steroids or nebulizers delay the airway plan', body: 'Both are unproven. [Adult care](#/node/epg-adult).' },
+  ],
+  citations: [
+    { num: 1, text: 'Sutton AE, Waseem M. Epiglottitis. StatPearls. https://www.ncbi.nlm.nih.gov/books/NBK430960/' },
+    { num: 2, text: 'Bridwell RE, Koyfman A, Long B. Adult epiglottitis. Am J Emerg Med. 2022;57:14-20. https://pubmed.ncbi.nlm.nih.gov/35489220/' },
+  ],
+};
+
+const OVARIAN_TORSION_STEPS: InfoPage = {
+  id: 'ovarian-torsion-steps',
+  title: 'Ovarian Torsion Steps Summary',
+  subtitle: 'Time matters for the ovary',
+  sections: [
+    { heading: '1. Sort', body: '• [β-hCG and vital signs](#/node/ovt-pregnancy)\n• [Unstable: resuscitate, surgeon now](#/node/ovt-unstable)' },
+    { heading: '2. Consult', body: '• [Story fits: call gynecology first](#/node/ovt-call)' },
+    { heading: '3. Image', body: '• [Pelvic ultrasound with Doppler](#/node/ovt-ultrasound)\n• [Normal study does not exclude it](#/node/ovt-persist)' },
+    { heading: '4. Operate', body: '• [Laparoscopy, detorsion, keep the ovary](#/node/ovt-surgery)' },
+  ],
+  citations: [
+    { num: 1, text: 'ACOG Committee Opinion No. 783. Adnexal Torsion in Adolescents. 2019. https://pubmed.ncbi.nlm.nih.gov/31348225/' },
+  ],
+};
+
+const OVARIAN_TORSION_STOP: InfoPage = {
+  id: 'ovarian-torsion-stop',
+  title: 'Ovarian Torsion — Do NOT',
+  subtitle: 'Critical pitfalls to avoid',
+  sections: [
+    { heading: '🛑 Do NOT rule it out with Doppler flow', body: 'Flow can be present in a torsed ovary. [Normal study](#/node/ovt-persist).' },
+    { heading: '🛑 Do NOT wait for imaging to call gynecology', body: 'Call and image together. [Consult](#/node/ovt-call).' },
+    { heading: '🛑 Do NOT skip the pregnancy test', body: 'Ectopic changes everything. [First look](#/node/ovt-pregnancy).' },
+    { heading: '🛑 Do NOT require a mass in a child or adolescent', body: 'Normal ovaries can torse. [Overview](#/node/ovt-start).' },
+    { heading: '🛑 Do NOT discharge pain that comes and goes without thinking of torsion', body: 'Intermittent torsion is real. [Another cause](#/node/ovt-other).' },
+  ],
+  citations: [
+    { num: 1, text: 'ACOG Committee Opinion No. 783. Adnexal Torsion in Adolescents. 2019. https://pubmed.ncbi.nlm.nih.gov/31348225/' },
+    { num: 2, text: 'Wattar B, et al. Accuracy of imaging modalities for adnexal torsion. BJOG. 2021;128:37-44. https://pubmed.ncbi.nlm.nih.gov/32570294/' },
+  ],
+};
+
+const PERIPARTUM_INFECTION_STEPS: InfoPage = {
+  id: 'peripartum-infection-steps',
+  title: 'Pregnancy & Postpartum Infection Steps Summary',
+  subtitle: 'Find the source, treat early',
+  sections: [
+    { heading: '1. First look', body: '• [Sepsis signs, obstetrics, cultures](#/node/ppi-start)\n• [Where she is in pregnancy](#/node/ppi-timing)' },
+    { heading: '2. Antepartum', body: '• [Criteria for intraamniotic infection](#/node/ppi-iai)\n• [Antibiotics and delivery plan](#/node/ppi-iai-rx)\n• [After pregnancy loss](#/node/ppi-septic-abortion)' },
+    { heading: '3. Postpartum', body: '• [Find the source](#/node/ppi-postpartum)\n• [Shock or severe pain: surgery](#/node/ppi-toxic)\n• [Endometritis antibiotics](#/node/ppi-endo)' },
+    { heading: '4. Persistent fever', body: '• [Image the abdomen and pelvis](#/node/ppi-persist)\n• [Pelvic thrombophlebitis](#/node/ppi-spt)' },
+  ],
+  citations: [
+    { num: 1, text: 'ACOG Committee Opinion No. 712. Intrapartum Management of Intraamniotic Infection. https://pubmed.ncbi.nlm.nih.gov/28742677/' },
+    { num: 2, text: 'Boushra M, et al. Postpartum Infection. StatPearls. https://www.ncbi.nlm.nih.gov/books/NBK560804/' },
+  ],
+};
+
+const PERIPARTUM_INFECTION_STOP: InfoPage = {
+  id: 'peripartum-infection-stop',
+  title: 'Pregnancy & Postpartum Infection — Do NOT',
+  subtitle: 'Critical pitfalls to avoid',
+  sections: [
+    { heading: '🛑 Do NOT wait for fever', body: 'Serious infection can present afebrile. [First look](#/node/ppi-start).' },
+    { heading: '🛑 Do NOT hold antibiotics for test results', body: 'Draw cultures and treat. [First look](#/node/ppi-start).' },
+    { heading: '🛑 Do NOT treat septic abortion with antibiotics alone', body: 'Retained tissue needs evacuation. [After pregnancy loss](#/node/ppi-septic-abortion).' },
+    { heading: '🛑 Do NOT push cesarean for infection alone', body: 'Delivery route follows obstetric reasons. [Intraamniotic infection](#/node/ppi-iai-rx).' },
+    { heading: '🛑 Do NOT miss a necrotizing or toxin infection', body: 'Shock or pain out of proportion needs surgery. [Toxic infection](#/node/ppi-toxic).' },
+    { heading: '🛑 Do NOT keep changing antibiotics without imaging', body: 'Persistent fever means a collection, tissue or clot until looked for. [Persistent fever](#/node/ppi-persist).' },
+  ],
+  citations: [
+    { num: 1, text: 'ACOG Clinical Practice Update on suspected intraamniotic infection. 2024. https://journals.lww.com/greenjournal/fulltext/10.1097/aog.0000000000005593' },
+    { num: 2, text: 'ACOG Committee Opinion No. 712. https://pubmed.ncbi.nlm.nih.gov/28742677/' },
+    { num: 3, text: 'Boushra M, et al. Postpartum Infection. StatPearls. https://www.ncbi.nlm.nih.gov/books/NBK560804/' },
+  ],
+};
+
+const FEVER_HUB_STOP: InfoPage = {
+  id: 'fever-hub-stop',
+  title: 'Fever — Do NOT',
+  subtitle: 'Critical pitfalls to avoid',
+  citations: [
+    { num: 1, text: 'Prescott HC, Antonelli M, Alhazzani W, et al. Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2026. Crit Care Med. 2026;54(4):725-812. doi:10.1097/CCM.0000000000007075. Concurrently published: Intensive Care Med. 2026. doi:10.1007/s00134-026-08361-1.' },
+    { num: 2, text: 'Lipman GS, Gaudio FG, Eifling KP, et al. Wilderness Medical Society Clinical Practice Guidelines for the Prevention and Treatment of Heat Illness: 2019 Update. Wilderness Environ Med. 2019;30(4S). doi:10.1016/j.wem.2018.10.004. PMID: 31221601.' },
+  ],
+  sections: [
+    { heading: '🛑 Do NOT let a normal temperature reassure you', body: 'Older adults, neutropenia, steroid or immunosuppressant use and young infants can be septic without fever. [Sick check](#/node/fev-start).' },
+    { heading: '🛑 Do NOT delay antibiotics for tests in a sick patient', body: 'Draw cultures first only if this causes no delay. [Possible sepsis](#/node/fev-sepsis).' },
+    { heading: '🛑 Do NOT use qSOFA alone to screen for sepsis', body: 'A low score does not exclude sepsis. [Workup](#/node/fev-workup).' },
+    { heading: '🛑 Do NOT treat heat stroke or drug-induced hyperthermia with antipyretics alone', body: 'They do not work; cool actively. [Hot and altered](#/node/fev-hyper).' },
+    { heading: '🛑 Do NOT take a rectal temperature or do a rectal exam in neutropenia', body: 'Do not wait for the ANC before antibiotics. [Immunocompromised](#/node/fev-immune).' },
+    { heading: '🛑 Do NOT wait for serology when tickborne rickettsial disease is suspected', body: 'Start doxycycline at any age. [Differential](#/node/fev-ddx).' },
+    { heading: '🛑 Do NOT force a throat exam for possible epiglottitis', body: 'A normal oropharynx does not exclude it. [Epiglottitis](#/tree/epiglottitis).' },
+    { heading: '🛑 Do NOT forget to ask about travel', body: 'Fever after travel to a malaria area needs testing now. [Malaria](#/tree/malaria).' },
+    { heading: '🛑 Do NOT stop at a positive urine or viral swab', body: 'Keep looking if the patient is sicker than it explains. [Workup](#/node/fev-workup).' },
+  ],
+};
+
+const FEVER_HUB_STEPS: InfoPage = {
+  id: 'fever-steps',
+  title: 'Fever — Steps',
+  subtitle: 'Sick check to disposition',
+  citations: [
+    { num: 1, text: 'Prescott HC, Antonelli M, Alhazzani W, et al. Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2026. Crit Care Med. 2026;54(4):725-812. doi:10.1097/CCM.0000000000007075. Concurrently published: Intensive Care Med. 2026. doi:10.1007/s00134-026-08361-1.' },
+  ],
+  sections: [
+    { heading: '1. Sick check', body: '• [Vital signs, mentation, perfusion, can’t-miss list](#/node/fev-start)\n• [Possible sepsis: cultures, antibiotics, fluids](#/node/fev-sepsis)\n• [Hot and altered: cool first](#/node/fev-hyper)' },
+    { heading: '2. Sort', body: '• [Five questions](#/node/fev-ask)\n• [Differential with consult links](#/node/fev-ddx)' },
+    { heading: '3. Test', body: '• [Workup by patient group](#/node/fev-workup)' },
+    { heading: '4. Decide', body: '• [What fits best](#/node/fev-triage)\n• [Negative workup: observe or discharge](#/node/fev-negative)' },
+  ],
+};
+
+const ST_STEPS_PAGE: InfoPage = {
+  id: 'st-steps',
+  title: 'Severe Sore Throat - Steps Summary',
+  subtitle: 'Airway first, then the differential',
+  sections: [
+    { body: '1. [Screen for airway red flags](#/node/st-start).\n2. [Sort by the five questions](#/node/st-ask), then the [differential](#/node/st-ddx).\n3. [Order the workup](#/node/st-workup).\n4. [Pick the diagnosis](#/node/st-triage).\n5. [Testing and symptom relief](#/node/st-rescue) when the airway is safe.\n6. [Disposition](#/node/st-dispo).' },
+  ],
+  citations: [ { num: 1, text: 'Cirilli AR. Emergency evaluation and management of the sore throat. Emerg Med Clin North Am. 2013;31(2):501-515. PMID: 23601485.' } ],
+};
+
+const ST_STOP_PAGE: InfoPage = {
+  id: 'st-stop',
+  title: 'Severe Sore Throat - Do NOT',
+  subtitle: 'Critical pitfalls',
+  sections: [
+    { heading: '🛑 Do NOT force a throat exam or lie the patient flat', body: 'Either can precipitate complete obstruction in [epiglottitis](#/node/st-exc-epiglottitis).' },
+    { heading: '🛑 Do NOT send an unstable airway to radiology', body: 'Secure it first. See [imaging](#/node/st-imaging).' },
+    { heading: '🛑 Do NOT be reassured by a normal-looking throat', body: 'Severe pain or dysphagia out of proportion needs [airway evaluation](#/node/st-exc-epiglottitis).' },
+    { heading: '🛑 Do NOT miss descending mediastinitis', body: 'Chest pain or sepsis with a [deep neck infection](#/node/st-exc-deepneck) needs chest imaging and surgery.' },
+    { heading: '🛑 Do NOT rely on epinephrine or steroids for bradykinin angioedema', body: 'Stop the ACE inhibitor and protect the [airway](#/node/st-exc-angioedema).' },
+    { heading: '🛑 Do NOT give amoxicillin when mononucleosis is suspected', body: 'It causes rash. See [symptom relief](#/node/st-rescue).' },
+  ],
+  citations: [
+    { num: 1, text: 'Bridwell RE, Koyfman A, Long B. High risk and low prevalence diseases: Adult epiglottitis. Am J Emerg Med. 2022;57:14-20. PMID: 35489220.' },
+    { num: 2, text: 'Long BJ, Koyfman A, Gottlieb M. Evaluation and Management of Angioedema in the Emergency Department. West J Emerg Med. 2019;20(4):587-600. PMID: 31316698.' },
+  ],
+};
+
 export const INFO_PAGES: Record<string, InfoPage> = {
   ...FIRST_TRIMESTER_LOSS_INFO_PAGES,
   ...RENAL_COLIC_INFO_PAGES,
@@ -33613,6 +33881,167 @@ export const INFO_PAGES: Record<string, InfoPage> = {
   // Oncology Drugs Side-effects
   'onc-drug-side-effects-stop': ONC_DSE_STOP_PAGE,
   'onc-drug-side-effects-stop-cytotoxic': ONC_DSE_STOP_CYTOTOXIC_PAGE,
+
+  // Fever hub, ophthalmology, infection and airway consults
+  'endophthalmitis-stop': ENDOPHTHALMITIS_STOP_PAGE,
+  'endophthalmitis-steps': ENDOPHTHALMITIS_STEPS_PAGE,
+  'retinal-detachment-stop': RETINAL_DETACHMENT_STOP_PAGE,
+  'retinal-detachment-steps': RETINAL_DETACHMENT_STEPS_PAGE,
+  'anterior-uveitis-stop': ANTERIOR_UVEITIS_STOP_PAGE,
+  'hyphema-stop': HYPHEMA_STOP_PAGE,
+  'febrile-neutropenia-steps': {
+    id: 'febrile-neutropenia-steps', title: 'Febrile Neutropenia: Steps', subtitle: 'First hour',
+    citations: fnpReferences,
+    sections: [
+      { heading: '1. Recognize', body: '[Recent chemotherapy and fever: start now](#/node/fnp-start). [1, 2]' },
+      { heading: '2. Draw', body: '[Two sets of blood cultures, CBC, chemistry, lactate](#/node/fnp-first-hour). [2]' },
+      { heading: '3. Treat within 1 hour', body: '[Anti-pseudomonal beta-lactam](#/node/fnp-abx). Do not wait for the ANC. [1, 2]' },
+      { heading: '4. Stratify', body: '[MASCC, CISNE and exclusions](#/node/fnp-risk). [1, 2]' },
+      { heading: '5. Disposition', body: '[Admit](#/node/fnp-high) or [outpatient therapy](#/node/fnp-low). [1, 2]' },
+    ],
+  },
+  'febrile-neutropenia-stop': {
+    id: 'febrile-neutropenia-stop', title: 'Febrile Neutropenia: Do NOT', subtitle: 'Critical pitfalls',
+    citations: fnpReferences,
+    sections: [
+      { heading: '🛑 Do NOT wait for the ANC to start antibiotics', body: 'Give them within 1 hour of triage. [2] [First step](#/node/fnp-start)' },
+      { heading: '🛑 Do NOT take a rectal temperature or do a rectal exam', body: 'Either can seed gut organisms. [1] [Workup](#/node/fnp-first-hour)' },
+      { heading: '🛑 Do NOT trust a normal temperature in a sick patient', body: 'Treat signs of sepsis or a focus as infection. [1] [Afebrile patient](#/node/fnp-afebrile)' },
+      { heading: '🛑 Do NOT add vancomycin by reflex', body: 'It needs a specific indication. [1] [Antibiotics](#/node/fnp-abx)' },
+      { heading: '🛑 Do NOT treat with a fluoroquinolone after fluoroquinolone prophylaxis', body: 'Use IV therapy. [2] [Outpatient criteria](#/node/fnp-low)' },
+      { heading: '🛑 Do NOT discharge on the MASCC score alone', body: 'Check the exclusions, social support and oncology follow-up. [2] [Risk](#/node/fnp-risk)' },
+    ],
+  },
+  'spinal-epidural-abscess-steps': {
+    id: 'spinal-epidural-abscess-steps', title: 'Spinal Epidural Abscess: Steps', subtitle: 'Cultures, MRI, antibiotics, surgery',
+    citations: seaReferences,
+    sections: [
+      { heading: '1. Examine', body: '[Risk factors and full neuro exam](#/node/sea-start). [1]' },
+      { heading: '2. Deficit or sepsis', body: '[Cultures, antibiotics, spine surgery, MRI](#/node/sea-emergent). [2]' },
+      { heading: '3. Stable patient', body: '[Cultures, ESR and CRP](#/node/sea-labs). [1, 2]' },
+      { heading: '4. Image', body: '[MRI with and without contrast](#/node/sea-mri). [1, 2]' },
+      { heading: '5. Treat', body: '[Abscess](#/node/sea-abscess) or [osteomyelitis and discitis](#/node/sea-nvo). [1, 2, 3]' },
+    ],
+  },
+  'spinal-epidural-abscess-stop': {
+    id: 'spinal-epidural-abscess-stop', title: 'Spinal Epidural Abscess: Do NOT', subtitle: 'Critical pitfalls',
+    citations: seaReferences,
+    sections: [
+      { heading: '🛑 Do NOT require fever or the triad', body: 'The triad is present in only 10% to 13%. [1] [Recognize](#/node/sea-start)' },
+      { heading: '🛑 Do NOT be reassured by a normal white count', body: 'Get ESR and CRP. [1] [Labs](#/node/sea-labs)' },
+      { heading: '🛑 Do NOT wait for weakness', body: 'Recovery is less likely once weakness has lasted more than 24 to 36 hours. [1] [Act now](#/node/sea-emergent)' },
+      { heading: '🛑 Do NOT give antibiotics before blood cultures', body: 'Draw two sets first, without delaying treatment in a septic patient. [2] [Labs](#/node/sea-labs)' },
+      { heading: '🛑 Do NOT rely on plain films or CT to exclude it', body: 'MRI is the test. [1, 2] [MRI](#/node/sea-mri)' },
+      { heading: '🛑 Do NOT discharge an epidural abscess', body: 'Every one needs spine surgery and admission. [1] [Management](#/node/sea-abscess)' },
+    ],
+  },
+  'cellulitis-stop': {
+    id: 'cellulitis-stop', title: 'Cellulitis & Abscess: Do NOT', subtitle: 'Critical pitfalls',
+    citations: cellulitisReferences,
+    sections: [
+      { heading: '🛑 Do NOT miss a necrotizing infection', body: 'Pain out of proportion, bullae or rapid spread needs surgery now. [1] [Sort](#/node/cel-start)' },
+      { heading: '🛑 Do NOT treat an abscess with antibiotics alone', body: 'Incise and drain. [1] [Abscess](#/node/cel-abscess)' },
+      { heading: '🛑 Do NOT use TMP-SMX or doxycycline alone for cellulitis', body: 'Streptococcal coverage is unreliable. [1] [MRSA risk](#/node/cel-mrsa)' },
+      { heading: '🛑 Do NOT add MRSA coverage without a reason', body: 'Uncomplicated cellulitis is usually streptococcal. [1] [No pus](#/node/cel-nonpurulent)' },
+      { heading: '🛑 Do NOT forget the other diagnoses', body: 'DVT, septic joint, gout and bursitis look similar. [1] [Sort](#/node/cel-start)' },
+    ],
+  },
+  'influenza-covid-steps': {
+    id: 'influenza-covid-steps',
+    title: 'Influenza & COVID-19: Steps',
+    subtitle: 'One-screen pathway',
+    sections: [
+      { heading: '1. Sick check', body: 'Oxygen, blood pressure, mentation. [Start](#/node/flu-start). Critically ill: [treat before results](#/node/flu-severe). [1]' },
+      { heading: '2. Test both viruses', body: '[Molecular test](#/node/flu-test); do not hold treatment in high-risk or admitted patients. [1]' },
+      { heading: '3. Influenza', body: '[Admitted, severe or high risk](#/node/flu-risk): oseltamivir now. [Dosing](#/node/flu-dosing). [1]' },
+      { heading: '4. COVID-19 oxygen need', body: '[Sort by oxygen](#/node/flu-covid-oxygen): dexamethasone only if oxygen is needed. [4]' },
+      { heading: '5. COVID-19 outpatient', body: '[Risk and timing](#/node/flu-covid-risk): nirmatrelvir-ritonavir within 5 days or remdesivir within 7. [5]' },
+      { heading: '6. Disposition', body: '[Admit or discharge](#/node/flu-dispo) with return precautions.' },
+    ],
+    citations: INFLUENZA_COVID_CITATIONS,
+  },
+  'influenza-covid-stop': {
+    id: 'influenza-covid-stop',
+    title: 'Influenza & COVID-19: Do NOT',
+    subtitle: 'Avoid preventable harm and delay',
+    sections: [
+      { heading: '🛑 Do NOT wait for the test to treat high-risk influenza', body: 'Start oseltamivir when suspected. [1] [Who](#/node/flu-risk)' },
+      { heading: '🛑 Do NOT withhold oseltamivir from an admitted patient past 48 hours', body: 'It is still recommended. [1] [Admitted](#/node/flu-flu-admit)' },
+      { heading: '🛑 Do NOT give steroids for influenza itself', body: 'IDSA advises against unless there is another indication. [2] [Admitted](#/node/flu-flu-admit)' },
+      { heading: '🛑 Do NOT give dexamethasone for COVID-19 without an oxygen need', body: 'IDSA suggests against it. [4] [Supportive care](#/node/flu-covid-supportive)' },
+      { heading: '🛑 Do NOT prescribe nirmatrelvir-ritonavir without a medication check', body: 'Ritonavir causes serious interactions. [6] [Contraindications](#/node/flu-covid-nirmatrelvir)' },
+      { heading: '🛑 Do NOT use baloxavir in pregnancy or severe immunosuppression', body: 'Use oseltamivir. [1] [High risk](#/node/flu-flu-highrisk)' },
+      { heading: '🛑 Do NOT miss bacterial coinfection', body: 'Severe at presentation, or worse after improving: add antibiotics. [2] [Critically ill](#/node/flu-severe)' },
+      { heading: '🛑 Do NOT give aspirin to children or teenagers', body: 'Use acetaminophen or ibuprofen. [Supportive care](#/node/flu-flu-supportive)' },
+    ],
+    citations: INFLUENZA_COVID_CITATIONS,
+  },
+  'tickborne-rickettsial-steps': {
+    id: 'tickborne-rickettsial-steps',
+    title: 'Tickborne Rickettsial Disease: Steps',
+    subtitle: 'One-screen pathway',
+    sections: [
+      { heading: '1. Suspect', body: 'Fever, headache, exposure; bite and rash not required. [Start](#/node/tbr-start). [1]' },
+      { heading: '2. Doxycycline now', body: '[Any age, do not wait](#/node/tbr-treat-now). [1]' },
+      { heading: '3. Labs', body: '[CBC, sodium, LFTs, smear, serology, PCR](#/node/tbr-labs). [1]' },
+      { heading: '4. Sort the pattern', body: '[RMSF, ehrlichia, anaplasma, Lyme, babesia](#/node/tbr-pattern). [1]' },
+      { heading: '5. Disposition', body: '[Admit or recheck in 24 to 48 hours](#/node/tbr-dispo). [1]' },
+    ],
+    citations: TICKBORNE_RICKETTSIAL_CITATIONS,
+  },
+  'tickborne-rickettsial-stop': {
+    id: 'tickborne-rickettsial-stop',
+    title: 'Tickborne Rickettsial Disease: Do NOT',
+    subtitle: 'Avoid preventable harm and delay',
+    sections: [
+      { heading: '🛑 Do NOT wait for serology or PCR', body: 'Delay is the main cause of death. [1] [Treat now](#/node/tbr-treat-now)' },
+      { heading: '🛑 Do NOT require a tick bite or rash', body: 'Both are often absent early. [1] [Start](#/node/tbr-start)' },
+      { heading: '🛑 Do NOT withhold doxycycline from children under 8', body: 'It is the drug of choice at every age. [1] [Dose](#/node/tbr-treat-now)' },
+      { heading: '🛑 Do NOT give sulfonamides', body: 'They can worsen rickettsial disease. [1] [Treat now](#/node/tbr-treat-now)' },
+      { heading: '🛑 Do NOT rely on penicillins, cephalosporins, macrolides or fluoroquinolones', body: 'They are not effective treatment. [1] [RMSF](#/node/tbr-rmsf)' },
+      { heading: '🛑 Do NOT use rifampin unless RMSF is excluded', body: 'Rifampin does not treat RMSF. [1] [Anaplasmosis](#/node/tbr-ehrlichia)' },
+      { heading: '🛑 Do NOT give antibiotic prophylaxis for rickettsia after a bite', body: 'Not recommended. [1] [Bite only](#/node/tbr-bite-only)' },
+    ],
+    citations: TICKBORNE_RICKETTSIAL_CITATIONS,
+  },
+  'diverticulitis-steps': {
+    id: 'diverticulitis-steps',
+    title: 'Diverticulitis: Steps',
+    subtitle: 'One-screen pathway',
+    sections: [
+      { heading: '1. Sick check', body: '[Sepsis or peritonitis](#/node/divert-unstable): fluids, antibiotics, surgery. [1,5]' },
+      { heading: '2. CT with IV contrast', body: '[Confirm and stage](#/node/divert-dx). [1]' },
+      { heading: '3. Read the CT', body: '[Uncomplicated, abscess, free air, fistula](#/node/divert-ct). [1]' },
+      { heading: '4. Uncomplicated', body: '[Antibiotics only with a risk feature](#/node/divert-uncomp). [2,3]' },
+      { heading: '5. Complicated', body: '[Small abscess](#/node/divert-small), [large abscess](#/node/divert-large), [perforation](#/node/divert-perforation). [1]' },
+      { heading: '6. Follow-up', body: '[Recheck and colonoscopy](#/node/divert-followup). [2]' },
+    ],
+    citations: DIVERTICULITIS_CITATIONS,
+  },
+  'diverticulitis-stop': {
+    id: 'diverticulitis-stop',
+    title: 'Diverticulitis: Do NOT',
+    subtitle: 'Avoid preventable harm and delay',
+    sections: [
+      { heading: '🛑 Do NOT anchor on diverticulitis in an older patient with sudden pain', body: 'Exclude ruptured aneurysm. [Start](#/node/divert-start)' },
+      { heading: '🛑 Do NOT delay surgery for imaging in an unstable patient with peritonitis', body: 'Resuscitate and call surgery. [Unstable](#/node/divert-unstable)' },
+      { heading: '🛑 Do NOT be reassured by a mild exam when immunocompromised', body: 'Image, treat and consult early. [2] [High risk](#/node/divert-admit)' },
+      { heading: '🛑 Do NOT give every uncomplicated case antibiotics', body: 'Use them selectively. [2,3] [Criteria](#/node/divert-uncomp)' },
+      { heading: '🛑 Do NOT leave a large abscess on antibiotics alone if it can be drained', body: '4 to 5 cm or larger: drainage. [1] [Large abscess](#/node/divert-large)' },
+      { heading: '🛑 Do NOT skip follow-up colonoscopy after complicated disease', body: 'Cancer can mimic it. [2] [Follow-up](#/node/divert-followup)' },
+    ],
+    citations: DIVERTICULITIS_CITATIONS,
+  },
+  'epiglottitis-steps': EPIGLOTTITIS_STEPS,
+  'epiglottitis-stop': EPIGLOTTITIS_STOP,
+  'ovarian-torsion-steps': OVARIAN_TORSION_STEPS,
+  'ovarian-torsion-stop': OVARIAN_TORSION_STOP,
+  'peripartum-infection-steps': PERIPARTUM_INFECTION_STEPS,
+  'peripartum-infection-stop': PERIPARTUM_INFECTION_STOP,
+  'fever-hub-stop': FEVER_HUB_STOP,
+  'fever-steps': FEVER_HUB_STEPS,
+  'st-steps': ST_STEPS_PAGE,
+  'st-stop': ST_STOP_PAGE,
 };
 
 /** Get a single info page by ID (hardcoded fallback) */

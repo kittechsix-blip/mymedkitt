@@ -75,6 +75,18 @@ function jsonbValOrNull(obj) {
 // Cross-listing: which consults appear in multiple categories
 // Map of treeId → array of { categoryId, displayTitle?, displaySubtitle?, entryNodeId? }
 const CROSS_LISTINGS = {
+  'fever-hub': [{ categoryId: 'infectious-disease', displayTitle: null, displaySubtitle: null, entryNodeId: 'fev-start' }],
+  'endophthalmitis': [{ categoryId: 'infectious-disease' }],
+  'hyphema': [{ categoryId: 'trauma-surg' }],
+  'febrile-neutropenia': [{ categoryId: 'heme-onc' }],
+  'spinal-epidural-abscess': [{ categoryId: 'neurology' }],
+  'cellulitis': [{ categoryId: 'dermatology' }],
+  'influenza-covid': [{ categoryId: 'critical-care' }],
+  'tickborne-rickettsial': [{ categoryId: 'dermatology' }],
+  'diverticulitis': [{ categoryId: 'trauma-surg' }],
+  'epiglottitis': [{ categoryId: 'anesthesia-airway' }, { categoryId: 'pediatrics' }, { categoryId: 'infectious-disease' }],
+  'ovarian-torsion': [{ categoryId: 'emergency-medicine' }],
+  'peripartum-infection': [{ categoryId: 'infectious-disease' }],
   'hyperglycemia-ed': [{ categoryId: 'nephro-rheum-endo' }],
   'hypertension': [{ categoryId: 'cardiology' }],
   // Headache Hub (Phase 7) — canonical EM; cross-list into Neurology per PLAN.md R5.

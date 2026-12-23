@@ -46,6 +46,20 @@ export const CONSULT_TITLE_ALIASES = {
         'lumbar radiculopathy', 'sacral radiculopathy', 'lumbosacral radiculopathy',
         'coccygeal radiculopathy', 'sciatica', 'dermatomes', 'myotomes',
     ],
+    'endophthalmitis': ['endophthalmitis', 'hypopyon', 'infection inside the eye', 'post cataract eye infection', 'pain after eye injection', 'endogenous endophthalmitis', 'Candida eye', 'bleb infection', 'vitreous tap'],
+    'retinal-detachment': ['retinal detachment', 'retinal tear', 'flashes', 'floaters', 'curtain over vision', 'posterior vitreous detachment', 'PVD', 'vitreous hemorrhage', 'macula on', 'macula off'],
+    'anterior-uveitis': ['uveitis', 'iritis', 'iridocyclitis', 'ciliary flush', 'cell and flare', 'HLA-B27'],
+    'hyphema': ['hyphema', 'microhyphema', 'eight ball hyphema', 'blood in the eye', 'sickle hyphema'],
+    'febrile-neutropenia': ['neutropenic fever', 'neutropenic sepsis', 'chemo fever', 'fever after chemotherapy', 'low ANC', 'MASCC', 'CISNE'],
+    'spinal-epidural-abscess': ['SEA', 'epidural abscess', 'vertebral osteomyelitis', 'discitis', 'spondylodiscitis', 'spine infection'],
+    'cellulitis': ['skin abscess', 'erysipelas', 'SSTI', 'boil', 'furuncle', 'carbuncle', 'I&D', 'MRSA skin infection'],
+    'influenza-covid': ['influenza', 'flu', 'covid', 'covid-19', 'coronavirus', 'sars-cov-2', 'tamiflu', 'oseltamivir', 'baloxavir', 'paxlovid', 'nirmatrelvir', 'remdesivir'],
+    'tickborne-rickettsial': ['rmsf', 'rocky mountain spotted fever', 'ehrlichiosis', 'anaplasmosis', 'rickettsia', 'tick fever', 'tick bite fever', 'babesia', 'eschar'],
+    'diverticulitis': ['diverticulitis', 'diverticular abscess', 'hinchey', 'perforated diverticulum'],
+    'epiglottitis': ['epiglottitis', 'supraglottitis', 'thumb sign', 'drooling', 'tripod position', 'hot potato voice'],
+    'ovarian-torsion': ['ovarian torsion', 'adnexal torsion', 'twisted ovary', 'ovarian Doppler'],
+    'peripartum-infection': ['chorioamnionitis', 'chorio', 'intraamniotic infection', 'endometritis', 'postpartum fever', 'maternal fever', 'septic pelvic thrombophlebitis', 'puerperal infection'],
+    'fever-hub': ['fever', 'febrile', 'pyrexia', 'fever differential', 'fever workup', 'fever in adult', 'fever of unclear source', 'rigors', 'fever and rash', 'fever returned traveler'],
 };
 /** Clinical synonyms for common queries */
 export const CLINICAL_SYNONYMS = {
@@ -130,6 +144,20 @@ export const CLINICAL_SYNONYMS = {
     'nat-screening': ['sentinel injury', 'sentinel injuries'],
     'syphilis': ['neurosyphilis', 'treponemal', 'rpr', 'vdrl'],
     'status-epilepticus': ['seizure', 'convulsion', 'epilepsy', 'benzodiazepine'],
+    'endophthalmitis': [...CONSULT_TITLE_ALIASES['endophthalmitis']],
+    'retinal-detachment': [...CONSULT_TITLE_ALIASES['retinal-detachment']],
+    'anterior-uveitis': [...CONSULT_TITLE_ALIASES['anterior-uveitis']],
+    'hyphema': [...CONSULT_TITLE_ALIASES['hyphema']],
+    'febrile-neutropenia': [...CONSULT_TITLE_ALIASES['febrile-neutropenia']],
+    'spinal-epidural-abscess': [...CONSULT_TITLE_ALIASES['spinal-epidural-abscess']],
+    'cellulitis': [...CONSULT_TITLE_ALIASES['cellulitis']],
+    'influenza-covid': [...CONSULT_TITLE_ALIASES['influenza-covid']],
+    'tickborne-rickettsial': [...CONSULT_TITLE_ALIASES['tickborne-rickettsial']],
+    'diverticulitis': [...CONSULT_TITLE_ALIASES['diverticulitis']],
+    'epiglottitis': [...CONSULT_TITLE_ALIASES['epiglottitis']],
+    'ovarian-torsion': [...CONSULT_TITLE_ALIASES['ovarian-torsion']],
+    'peripartum-infection': [...CONSULT_TITLE_ALIASES['peripartum-infection']],
+    'fever-hub': [...CONSULT_TITLE_ALIASES['fever-hub']],
 };
 /** Drug synonyms */
 export const DRUG_SYNONYMS = {

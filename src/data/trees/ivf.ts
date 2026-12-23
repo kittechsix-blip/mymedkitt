@@ -324,7 +324,9 @@ ACOG (adolescent opinion, applied to adults here by extrapolation): "Adnexal tor
 Menopur label: torsion has been reported with gonadotropins and may relate to OHSS, pregnancy, prior abdominal surgery, prior torsion, ovarian cysts or polycystic ovaries. [48] RCOG: risk of torsion or rupture appears increased in OHSS, especially with pregnancy. [2] Per cycle, 0.13% after an hCG trigger in fresh cycles versus 0.018% after a GnRH agonist trigger with freeze-all (15,577 cycles, one center). [28]
 
 **Handle with care**
-Enlarged OHSS ovaries are friable and vascular. RCOG says paracentesis should avoid trauma to them. [2]`,
+Enlarged OHSS ovaries are friable and vascular. RCOG says paracentesis should avoid trauma to them. [2]
+
+See [Ovarian Torsion](#/tree/ovarian-torsion)`,
     recommendation: 'Keep torsion on the list even with normal Doppler flow in stimulated ovaries. Call gynecology early: torsion is a surgical diagnosis.',
     confidence: 'recommended',
     citation: [2, 24, 25, 26, 27, 28, 48],

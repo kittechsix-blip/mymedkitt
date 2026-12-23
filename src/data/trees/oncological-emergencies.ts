@@ -116,7 +116,7 @@ export const ONCOLOGICAL_EMERGENCIES_NODES: DecisionNode[] = [
     type: 'question',
     module: 2,
     title: 'Febrile Neutropenia — Definition',
-    body: '**IDSA/NCCN Definition:** [3][4]\n\n* **Fever:** Single oral temp **≥38.3°C (101°F)** OR sustained **≥38.0°C (100.4°F)** for ≥1 hour\n* **Neutropenia:** ANC **<500 cells/mm³** OR ANC <1000 with predicted decline to <500 within 48h\n\n**Profound neutropenia:** ANC <100 — highest infection risk\n\n**Key principle:** Up to 50% of febrile neutropenic patients have an established or occult infection. Bacteremia present in 10-25%. **Mortality without treatment exceeds 70%; with prompt antibiotics drops to <10%.** [3]\n\n**Time to antibiotics:** within **60 minutes of triage**. Every hour of delay increases mortality. [4]\n\nIs the patient febrile + neutropenic by these criteria?',
+    body: '**IDSA/NCCN Definition:** [3][4]\n\n* **Fever:** Single oral temp **≥38.3°C (101°F)** OR sustained **≥38.0°C (100.4°F)** for ≥1 hour\n* **Neutropenia:** ANC **<500 cells/mm³** OR ANC <1000 with predicted decline to <500 within 48h\n\n**Profound neutropenia:** ANC <100 — highest infection risk\n\n**Key principle:** Up to 50% of febrile neutropenic patients have an established or occult infection. Bacteremia present in 10-25%. **Mortality without treatment exceeds 70%; with prompt antibiotics drops to <10%.** [3]\n\n**Time to antibiotics:** within **60 minutes of triage**. Every hour of delay increases mortality. [4]\n\nFull consult: [Febrile Neutropenia](#/tree/febrile-neutropenia)\n\nIs the patient febrile + neutropenic by these criteria?',
     citation: [3, 4],
     options: [
       {

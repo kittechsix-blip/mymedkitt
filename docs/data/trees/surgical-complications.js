@@ -909,7 +909,7 @@ export const SURGICAL_COMPLICATIONS_NODES = [
         type: "result",
         module: 3,
         title: "Endometritis or wound infection",
-        body: "**When to suspect it**\nFever, uterine tenderness and malodorous lochia suggest endometritis. Examine the incision for erythema, drainage, collection or fascial separation.\n\n**Workup and interpretation**\nEndometritis is a clinical diagnosis. Check perfusion, CBC and cultures if septic; image for retained tissue, abscess or other source if persistent fever or poor response. Normal ultrasound does not exclude infection.",
+        body: "**When to suspect it**\nFever, uterine tenderness and malodorous lochia suggest endometritis. Examine the incision for erythema, drainage, collection or fascial separation.\n\n**Workup and interpretation**\nEndometritis is a clinical diagnosis. Check perfusion, CBC and cultures if septic; image for retained tissue, abscess or other source if persistent fever or poor response. Normal ultrasound does not exclude infection.\n\nDoses and persistent fever: [Pregnancy & Postpartum Infection](#/tree/peripartum-infection/node/ppi-endo)",
         recommendation: "Call obstetrics. Start broad IV antibiotics for endometritis (e.g., clindamycin plus gentamicin per local protocol, adjusted for renal function). Drain wound abscesses; fascial disruption or rapidly progressive infection needs emergency surgery.",
         citation: [
             23,
@@ -2067,7 +2067,7 @@ export const SURGICAL_COMPLICATIONS_NODES = [
         type: "result",
         module: 3,
         title: "Acute postoperative endophthalmitis · sight-threatening",
-        body: "**When to suspect it**\nWorsening vision after initial improvement, redness, photophobia, pain, hypopyon or poor red reflex, often in the first postoperative week. Pain and hypopyon can both be absent.\n\n**Workup and interpretation**\nRecord monocular acuity including hand motion/light perception, pupils and slit-lamp findings. Immediate ophthalmology for dilated exam, assessment of vitritis and specialist B-scan if the fundus is obscured. Sterile toxic anterior segment syndrome can overlap; timing alone is unsafe.",
+        body: "**When to suspect it**\nWorsening vision after initial improvement, redness, photophobia, pain, hypopyon or poor red reflex, often in the first postoperative week. Pain and hypopyon can both be absent.\n\n**Workup and interpretation**\nRecord monocular acuity including hand motion/light perception, pupils and slit-lamp findings. Immediate ophthalmology for dilated exam, assessment of vitritis and specialist B-scan if the fundus is obscured. Sterile toxic anterior segment syndrome can overlap; timing alone is unsafe.\n\nSee [Endophthalmitis](#/tree/endophthalmitis).",
         recommendation: "Call ophthalmology/retina now for intraocular sampling and prompt intravitreal antibiotics, with vitrectomy selected by the surgeon. Topical therapy alone is inadequate. Avoid empiric steroid escalation before infection is assessed.",
         citation: [
             70,
@@ -2092,7 +2092,7 @@ export const SURGICAL_COMPLICATIONS_NODES = [
         type: "result",
         module: 3,
         title: "Retinal tear or detachment",
-        body: "**When to suspect it**\nNew flashes, shower of floaters, curtain or field loss, often painless. Central acuity can remain good while the macula is attached.\n\n**Workup and interpretation**\nAssess each eye, fields and pupils. Same-day dilated peripheral retinal examination. If globe integrity is secure, B-scan can help in an obscured view; a negative ED scan cannot exclude a peripheral tear.",
+        body: "**When to suspect it**\nNew flashes, shower of floaters, curtain or field loss, often painless. Central acuity can remain good while the macula is attached.\n\n**Workup and interpretation**\nAssess each eye, fields and pupils. Same-day dilated peripheral retinal examination. If globe integrity is secure, B-scan can help in an obscured view; a negative ED scan cannot exclude a peripheral tear.\n\nSee [Retinal Detachment & Vitreous Hemorrhage](#/tree/retinal-detachment).",
         recommendation: "Contact ophthalmology immediately for acute field loss and arrange same-day retinal assessment for new flashes/floaters. A tear may need retinopexy; detachment requires surgeon-directed repair.",
         citation: [
             70,
@@ -2182,7 +2182,7 @@ export const SURGICAL_COMPLICATIONS_NODES = [
         type: "result",
         module: 3,
         title: "Post-vitrectomy endophthalmitis",
-        body: "**When to suspect it**\nIncreasing redness, pain or unexpected visual decline after surgery. Gas can make posterior examination difficult.\n\n**Workup and interpretation**\nDocument baseline with gas, acuity and anterior chamber inflammation; immediate ophthalmologic exam and specialist posterior assessment. Expected bubble-related blur does not account for progressive inflammatory signs.",
+        body: "**When to suspect it**\nIncreasing redness, pain or unexpected visual decline after surgery. Gas can make posterior examination difficult.\n\n**Workup and interpretation**\nDocument baseline with gas, acuity and anterior chamber inflammation; immediate ophthalmologic exam and specialist posterior assessment. Expected bubble-related blur does not account for progressive inflammatory signs.\n\nSee [Endophthalmitis](#/tree/endophthalmitis).",
         recommendation: "Emergency retina consultation for intraocular sampling, intravitreal antibiotics and possible surgical washout. Avoid delaying transfer for routine imaging or a trial of drops.",
         citation: [
             72,
@@ -2235,7 +2235,7 @@ export const SURGICAL_COMPLICATIONS_NODES = [
         type: "result",
         module: 3,
         title: "Bleb infection or bleb-related endophthalmitis · emergency",
-        body: "**When to suspect it**\nRed painful eye, discharge, white/infiltrated bleb, photophobia or decreased vision, even years after an initially successful operation.\n\n**Workup and interpretation**\nAssess acuity, bleb, anterior chamber and vitreous with ophthalmology. Vitritis or marked visual loss suggests intraocular extension. Lack of hypopyon cannot exclude early endophthalmitis.",
+        body: "**When to suspect it**\nRed painful eye, discharge, white/infiltrated bleb, photophobia or decreased vision, even years after an initially successful operation.\n\n**Workup and interpretation**\nAssess acuity, bleb, anterior chamber and vitreous with ophthalmology. Vitritis or marked visual loss suggests intraocular extension. Lack of hypopyon cannot exclude early endophthalmitis.\n\nSee [Endophthalmitis](#/tree/endophthalmitis).",
         recommendation: "Contact ophthalmology immediately. Isolated blebitis requires intensive specialist-directed topical antibiotics and close review. Intraocular extension requires urgent intraocular sampling and intravitreal therapy.",
         citation: [
             74,

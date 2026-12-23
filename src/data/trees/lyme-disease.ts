@@ -273,7 +273,7 @@ export const LYME_DISEASE_NODES: DecisionNode[] = [
     type: 'info',
     module: 5,
     title: 'Special Populations and Coinfection',
-    body: 'Pregnancy: amoxicillin or cefuroxime; doxycycline individualized. Children: doxycycline doses by weight; CDC lists any age for prophylaxis and neurologic disease. Doxycycline allergy: amoxicillin or cefuroxime; azithromycin as a fallback. [1,3]\n\nCoinfection: anaplasmosis (low white count or platelets; doxycycline covers it); babesiosis (fever and hemolytic anemia; needs different drugs). [1,9]',
+    body: 'Pregnancy: amoxicillin or cefuroxime; doxycycline individualized. Children: doxycycline doses by weight; CDC lists any age for prophylaxis and neurologic disease. Doxycycline allergy: amoxicillin or cefuroxime; azithromycin as a fallback. [1,3]\n\nCoinfection: anaplasmosis (low white count or platelets; doxycycline covers it); babesiosis (fever and hemolytic anemia; needs different drugs). [1,9]\n\nFever with rash or low counts: [Tickborne Rickettsial Disease](#/tree/tickborne-rickettsial).',
     citation: [1, 3, 9],
     next: 'lyme-disposition',
     summary: 'Pregnancy and young children: amoxicillin or cefuroxime. Watch for anaplasma and babesia.',

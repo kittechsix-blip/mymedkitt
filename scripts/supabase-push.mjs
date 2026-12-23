@@ -89,6 +89,18 @@ const infoPageIds = getArgList('--info-pages');
 
 
 const CROSS_LISTINGS = {
+  'fever-hub': [{ categoryId: 'infectious-disease', displayTitle: null, displaySubtitle: null, entryNodeId: 'fev-start' }],
+  'endophthalmitis': [{ categoryId: 'infectious-disease' }],
+  'hyphema': [{ categoryId: 'trauma-surg' }],
+  'febrile-neutropenia': [{ categoryId: 'heme-onc' }],
+  'spinal-epidural-abscess': [{ categoryId: 'neurology' }],
+  'cellulitis': [{ categoryId: 'dermatology' }],
+  'influenza-covid': [{ categoryId: 'critical-care' }],
+  'tickborne-rickettsial': [{ categoryId: 'dermatology' }],
+  'diverticulitis': [{ categoryId: 'trauma-surg' }],
+  'epiglottitis': [{ categoryId: 'anesthesia-airway' }, { categoryId: 'pediatrics' }, { categoryId: 'infectious-disease' }],
+  'ovarian-torsion': [{ categoryId: 'emergency-medicine' }],
+  'peripartum-infection': [{ categoryId: 'infectious-disease' }],
   'facial-swelling-hub': [{ categoryId: 'ent', displayTitle: null, displaySubtitle: null, entryNodeId: 'fs-start' }],
   'mucormycosis': [{ categoryId: 'ent', displayTitle: null, displaySubtitle: null, entryNodeId: 'mucor-start' }],
   'facial-fractures': [{ categoryId: 'ent', displayTitle: null, displaySubtitle: null, entryNodeId: 'ffx-start' }],

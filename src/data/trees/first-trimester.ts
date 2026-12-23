@@ -435,7 +435,7 @@ export const FIRST_TRIMESTER_NODES: DecisionNode[] = [
     type: 'result',
     module: 3,
     title: 'Septic Abortion',
-    body: '**Intrauterine infection** in the setting of miscarriage or therapeutic abortion.\n\n**Presentation:** fever, uterine tenderness, purulent cervical discharge.\n\n**EMERGENT management:**\n• Large-bore IV access, fluid resuscitation\n• Blood cultures\n• Broad-spectrum IV antibiotics (gentamicin + clindamycin + ampicillin)\n• **Emergent OB consult for surgical evacuation**\n• May progress rapidly to sepsis/septic shock\n\nDo not delay surgical evacuation for antibiotic therapy to take effect.',
+    body: '**Intrauterine infection** in the setting of miscarriage or therapeutic abortion.\n\n**Presentation:** fever, uterine tenderness, purulent cervical discharge.\n\n**EMERGENT management:**\n• Large-bore IV access, fluid resuscitation\n• Blood cultures\n• Broad-spectrum IV antibiotics (gentamicin + clindamycin + ampicillin)\n• **Emergent OB consult for surgical evacuation**\n• May progress rapidly to sepsis/septic shock\n\nDo not delay surgical evacuation for antibiotic therapy to take effect.\n\nSee [Pregnancy & Postpartum Infection](#/tree/peripartum-infection)',
     recommendation: 'Emergent OB consult. IV broad-spectrum antibiotics and surgical evacuation. ICU admission if septic.',
     confidence: 'definitive',
     citation: [1],

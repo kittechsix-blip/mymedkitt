@@ -31,7 +31,7 @@ In the ED, first decide whether the mother or fetus needs immediate action. If s
         type: 'question',
         module: 1,
         title: 'Immediate Maternal or Fetal Threat?',
-        body: 'Look for **maternal instability, heavy bleeding or suspected abruption, umbilical cord prolapse, nonreassuring fetal status, suspected intra-amniotic infection, active labor, or imminent delivery**. Do not delay an emergency response to complete a ROM test.',
+        body: 'Look for **maternal instability, heavy bleeding or suspected abruption, umbilical cord prolapse, nonreassuring fetal status, suspected intra-amniotic infection, active labor, or imminent delivery**. Do not delay an emergency response to complete a ROM test.\n\n[Intraamniotic infection](#/tree/peripartum-infection/node/ppi-iai)',
         citation: [1, 6],
         options: [
             {

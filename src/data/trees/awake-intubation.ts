@@ -158,7 +158,9 @@ Awake techniques require **15-30 minutes** of preparation. If you don't have thi
 - Agitate patient with multiple exams
 - Insert tongue depressor (may trigger complete obstruction)
 
-**Proceed to topicalization protocol →** [1][6]`,
+**Proceed to topicalization protocol →** [1][6]
+
+See [Epiglottitis](#/tree/epiglottitis)`,
     citation: [1, 6],
     next: 'awake-contraindications',
 

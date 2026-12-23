@@ -70,6 +70,25 @@ const LOCAL_TREE_OVERRIDES = new Set([
   'palpitations-hub',
   'headache-hub',
   'gi-bleed-hub',
+  'endophthalmitis',
+  'retinal-detachment',
+  'anterior-uveitis',
+  'hyphema',
+  'febrile-neutropenia',
+  'spinal-epidural-abscess',
+  'cellulitis',
+  'influenza-covid',
+  'tickborne-rickettsial',
+  'diverticulitis',
+  'epiglottitis',
+  'ovarian-torsion',
+  'peripartum-infection',
+  'fever-hub',
+  'monocular-vision-loss-hub',
+  'sore-throat-hub',
+  'pelvic-pain-female-hub',
+  'neck-pain-hub',
+  'crying-infant-hub',
 ]);
 
 // Supabase row types
@@ -2002,6 +2021,62 @@ async function loadHardcodedFallback(treeId: string): Promise<TreeConfig | null>
     'abnormal-bleeding-bruising-hub': async () => {
       const m = await import('../data/trees/abnormal-bleeding-bruising-hub.js');
       return { nodes: m.ABNORMAL_BLEEDING_BRUISING_HUB_NODES, entryNodeId: 'abb-start', categoryId: 'emergency-medicine', moduleLabels: m.ABNORMAL_BLEEDING_BRUISING_HUB_MODULE_LABELS, citations: m.ABNORMAL_BLEEDING_BRUISING_HUB_CITATIONS, criticalActions: m.ABNORMAL_BLEEDING_BRUISING_HUB_CRITICAL_ACTIONS, type: 'hub' };
+    },
+    'endophthalmitis': async () => {
+      const m = await import('../data/trees/endophthalmitis.js');
+      return { nodes: m.ENDOPHTHALMITIS_NODES, entryNodeId: 'endo-start', categoryId: 'ophthalmology', moduleLabels: m.ENDOPHTHALMITIS_MODULE_LABELS, citations: m.ENDOPHTHALMITIS_CITATIONS, criticalActions: m.ENDOPHTHALMITIS_CRITICAL_ACTIONS };
+    },
+    'retinal-detachment': async () => {
+      const m = await import('../data/trees/retinal-detachment.js');
+      return { nodes: m.RETINAL_DETACHMENT_NODES, entryNodeId: 'rd-start', categoryId: 'ophthalmology', moduleLabels: m.RETINAL_DETACHMENT_MODULE_LABELS, citations: m.RETINAL_DETACHMENT_CITATIONS, criticalActions: m.RETINAL_DETACHMENT_CRITICAL_ACTIONS };
+    },
+    'anterior-uveitis': async () => {
+      const m = await import('../data/trees/anterior-uveitis.js');
+      return { nodes: m.ANTERIOR_UVEITIS_NODES, entryNodeId: 'uv-start', categoryId: 'ophthalmology', moduleLabels: m.ANTERIOR_UVEITIS_MODULE_LABELS, citations: m.ANTERIOR_UVEITIS_CITATIONS, criticalActions: m.ANTERIOR_UVEITIS_CRITICAL_ACTIONS };
+    },
+    'hyphema': async () => {
+      const m = await import('../data/trees/hyphema.js');
+      return { nodes: m.HYPHEMA_NODES, entryNodeId: 'hy-start', categoryId: 'ophthalmology', moduleLabels: m.HYPHEMA_MODULE_LABELS, citations: m.HYPHEMA_CITATIONS, criticalActions: m.HYPHEMA_CRITICAL_ACTIONS };
+    },
+    'febrile-neutropenia': async () => {
+      const m = await import('../data/trees/febrile-neutropenia.js');
+      return { nodes: m.FEBRILE_NEUTROPENIA_NODES, entryNodeId: 'fnp-start', categoryId: 'infectious-disease', moduleLabels: m.FEBRILE_NEUTROPENIA_MODULE_LABELS, citations: m.FEBRILE_NEUTROPENIA_CITATIONS, criticalActions: m.FEBRILE_NEUTROPENIA_CRITICAL_ACTIONS };
+    },
+    'spinal-epidural-abscess': async () => {
+      const m = await import('../data/trees/spinal-epidural-abscess.js');
+      return { nodes: m.SPINAL_EPIDURAL_ABSCESS_NODES, entryNodeId: 'sea-start', categoryId: 'infectious-disease', moduleLabels: m.SPINAL_EPIDURAL_ABSCESS_MODULE_LABELS, citations: m.SPINAL_EPIDURAL_ABSCESS_CITATIONS, criticalActions: m.SPINAL_EPIDURAL_ABSCESS_CRITICAL_ACTIONS };
+    },
+    'cellulitis': async () => {
+      const m = await import('../data/trees/cellulitis.js');
+      return { nodes: m.CELLULITIS_NODES, entryNodeId: 'cel-start', categoryId: 'infectious-disease', moduleLabels: m.CELLULITIS_MODULE_LABELS, citations: m.CELLULITIS_CITATIONS, criticalActions: m.CELLULITIS_CRITICAL_ACTIONS };
+    },
+    'influenza-covid': async () => {
+      const m = await import('../data/trees/influenza-covid.js');
+      return { nodes: m.INFLUENZA_COVID_NODES, entryNodeId: 'flu-start', categoryId: 'infectious-disease', moduleLabels: m.INFLUENZA_COVID_MODULE_LABELS, citations: m.INFLUENZA_COVID_CITATIONS, criticalActions: m.INFLUENZA_COVID_CRITICAL_ACTIONS };
+    },
+    'tickborne-rickettsial': async () => {
+      const m = await import('../data/trees/tickborne-rickettsial.js');
+      return { nodes: m.TICKBORNE_RICKETTSIAL_NODES, entryNodeId: 'tbr-start', categoryId: 'infectious-disease', moduleLabels: m.TICKBORNE_RICKETTSIAL_MODULE_LABELS, citations: m.TICKBORNE_RICKETTSIAL_CITATIONS, criticalActions: m.TICKBORNE_RICKETTSIAL_CRITICAL_ACTIONS };
+    },
+    'diverticulitis': async () => {
+      const m = await import('../data/trees/diverticulitis.js');
+      return { nodes: m.DIVERTICULITIS_NODES, entryNodeId: 'divert-start', categoryId: 'gastroenterology', moduleLabels: m.DIVERTICULITIS_MODULE_LABELS, citations: m.DIVERTICULITIS_CITATIONS, criticalActions: m.DIVERTICULITIS_CRITICAL_ACTIONS };
+    },
+    'epiglottitis': async () => {
+      const m = await import('../data/trees/epiglottitis.js');
+      return { nodes: m.EPIGLOTTITIS_NODES, entryNodeId: 'epg-start', categoryId: 'ent', moduleLabels: m.EPIGLOTTITIS_MODULE_LABELS, citations: m.EPIGLOTTITIS_CITATIONS, criticalActions: m.EPIGLOTTITIS_CRITICAL_ACTIONS };
+    },
+    'ovarian-torsion': async () => {
+      const m = await import('../data/trees/ovarian-torsion.js');
+      return { nodes: m.OVARIAN_TORSION_NODES, entryNodeId: 'ovt-start', categoryId: 'ob-gyn', moduleLabels: m.OVARIAN_TORSION_MODULE_LABELS, citations: m.OVARIAN_TORSION_CITATIONS, criticalActions: m.OVARIAN_TORSION_CRITICAL_ACTIONS };
+    },
+    'peripartum-infection': async () => {
+      const m = await import('../data/trees/peripartum-infection.js');
+      return { nodes: m.PERIPARTUM_INFECTION_NODES, entryNodeId: 'ppi-start', categoryId: 'ob-gyn', moduleLabels: m.PERIPARTUM_INFECTION_MODULE_LABELS, citations: m.PERIPARTUM_INFECTION_CITATIONS, criticalActions: m.PERIPARTUM_INFECTION_CRITICAL_ACTIONS };
+    },
+    'fever-hub': async () => {
+      const m = await import('../data/trees/fever-hub.js');
+      return { nodes: m.FEVER_HUB_NODES, entryNodeId: 'fev-start', categoryId: 'emergency-medicine', moduleLabels: m.FEVER_HUB_MODULE_LABELS, citations: m.FEVER_HUB_CITATIONS, criticalActions: m.FEVER_HUB_CRITICAL_ACTIONS, type: 'hub' };
     },
   };
 

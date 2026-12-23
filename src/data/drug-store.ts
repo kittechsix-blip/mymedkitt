@@ -338,7 +338,7 @@ const AMOXICILLIN_CLAVULANATE: DrugEntry = {
   genericName: 'Amoxicillin / Clavulanic acid',
   drugClass: 'Aminopenicillin + beta-lactamase inhibitor',
   route: 'PO',
-  indications: ['Pediatric UTI (alternative outpatient)', 'Otitis media', 'Sinusitis', 'Bite wounds', 'Adult UTI / cystitis', 'Peritonsillar abscess (adult)', 'Suppurative sialadenitis (adult)'],
+  indications: ['Pediatric UTI (alternative outpatient)', 'Otitis media', 'Sinusitis', 'Bite wounds', 'Adult UTI / cystitis', 'Peritonsillar abscess (adult)', 'Suppurative sialadenitis (adult)', 'Diverticulitis (adult)'],
   dosing: [
     {
       indication: 'Pediatric UTI',
@@ -361,6 +361,7 @@ const AMOXICILLIN_CLAVULANATE: DrugEntry = {
       indication: 'Hidradenitis suppurativa — perianal / perineal / gluteal secondary infection (adult)',
       regimen: '875/125 mg PO BID for 5–7 days for spreading cellulitis or secondary infection of perineal HS lesions (adds anaerobic and gram-negative coverage). Not disease-modifying — pair with the 8–12-week HS regimen and dermatology referral. Reduce for CrCl <30; diarrhea common.',
     },
+    { indication: 'Diverticulitis (adult)', regimen: '875/125 mg PO every 12 hours. Do not use the 875 mg tablet if GFR is below 30. Duration by clinical response.' },
   ],
   contraindications: [
     'IgE-mediated penicillin allergy',
@@ -1545,7 +1546,7 @@ const CEFAZOLIN: DrugEntry = {
   genericName: 'Cefazolin sodium',
   drugClass: 'First-generation cephalosporin',
   route: 'IV',
-  indications: ['Pediatric UTI (inpatient first-line)', 'Surgical prophylaxis'],
+  indications: ['Pediatric UTI (inpatient first-line)', 'Surgical prophylaxis', 'Nonpurulent cellulitis (adult, IV)'],
   dosing: [
     {
       indication: 'Pediatric UTI (inpatient)',
@@ -1566,6 +1567,7 @@ const CEFAZOLIN: DrugEntry = {
       regimen: 'Adult: 2 g IV q8h (IDSA lists 1 g q8h; 2 g q8h is standard for serious or bacteremic MSSA).\nPediatric: 33 mg/kg/dose IV q8h (max 2 g/dose).\n\nAlways combine with clindamycin for toxin suppression until hemodynamically stable. Poor CNS penetration: use nafcillin/oxacillin if CNS infection.',
       weightCalc: { dosePerKg: 33, unit: 'mg', maxDose: 2000, label: 'Pediatric TSS dose, q8h' },
     },
+    { indication: 'Nonpurulent cellulitis (adult, IV)', regimen: '1 g IV every 8 hours (IDSA 2014, methicillin-susceptible skin infection). Reduce the dose in renal impairment. Does not cover MRSA.' },
   ],
   contraindications: [
     'IgE-mediated cephalosporin allergy',
@@ -2060,7 +2062,7 @@ const DEXAMETHASONE: DrugEntry = {
   genericName: 'Dexamethasone',
   drugClass: 'Corticosteroid (glucocorticoid)',
   route: 'PO/IM/IV',
-  indications: ['Occipital nerve block (steroid adjunct)', 'Croup (standard of care)', 'Cerebral edema', 'Antiemetic (chemotherapy)', 'Bacterial meningitis (adjunctive)', 'Airway edema', 'Adrenal crisis (alternative)', 'Adrenal maintenance (alternative)', 'Anaphylaxis (adjunctive)', 'Migraine — recurrence prevention', 'Status Migrainosus (anti-recurrence)'],
+  indications: ['Occipital nerve block (steroid adjunct)', 'Croup (standard of care)', 'Cerebral edema', 'Antiemetic (chemotherapy)', 'Bacterial meningitis (adjunctive)', 'Airway edema', 'Adrenal crisis (alternative)', 'Adrenal maintenance (alternative)', 'Anaphylaxis (adjunctive)', 'Migraine — recurrence prevention', 'Status Migrainosus (anti-recurrence)', 'COVID-19 with oxygen requirement (adult)'],
   dosing: [
     {
       indication: 'Occipital Nerve Block — steroid adjunct',
@@ -2105,6 +2107,7 @@ const DEXAMETHASONE: DrugEntry = {
       indication: 'Migraine — recurrence prevention',
       regimen: '10 mg IV/IM × 1 dose at end of acute migraine treatment. Reduces 24-72h headache recurrence by ~25% (Colman 2008 meta-analysis, NNT ~9). Single-dose use, no taper. Can also be given as 4-8 mg if 10 mg unavailable.',
     },
+    { indication: 'COVID-19 with oxygen requirement (adult)', regimen: '6 mg IV or PO daily for 10 days or until discharge. Not for patients who do not need oxygen (IDSA).' },
   ],
   contraindications: [
     'Systemic fungal infections',
@@ -2345,7 +2348,7 @@ const CIPROFLOXACIN: DrugEntry = {
   genericName: 'Ciprofloxacin',
   drugClass: 'Fluoroquinolone',
   route: 'PO/IV',
-  indications: ['Pyelonephritis', 'Complicated UTI', 'Pediatric UTI (IgE-mediated allergy to penicillins AND cephalosporins)', 'Acute infectious diarrhea (adults)', 'Traveler\'s diarrhea (adults)'],
+  indications: ['Pyelonephritis', 'Complicated UTI', 'Pediatric UTI (IgE-mediated allergy to penicillins AND cephalosporins)', 'Acute infectious diarrhea (adults)', 'Traveler\'s diarrhea (adults)', 'Diverticulitis (adult)'],
   dosing: [
     {
       indication: 'Pyelonephritis',
@@ -2372,6 +2375,7 @@ const CIPROFLOXACIN: DrugEntry = {
       indication: 'Meningococcal Postexposure Prophylaxis',
       regimen: '500 mg PO x 1 dose. Single-dose alternative to ceftriaxone IM or rifampin for close contacts of confirmed N. meningitidis cases.',
     },
+    { indication: 'Diverticulitis (adult)', regimen: '500 mg PO every 12 hours, with metronidazole. Duration by clinical response.' },
   ],
   contraindications: [
     'Myasthenia gravis (may exacerbate weakness)',
@@ -2967,7 +2971,7 @@ const DOXYCYCLINE: DrugEntry = {
   genericName: 'Doxycycline',
   drugClass: 'Tetracycline antibiotic',
   route: 'PO',
-  indications: ['Syphilis (PCN allergy alternative)', 'Chlamydia', 'Tick-borne diseases', 'Acne', 'Malaria prophylaxis', 'Community-acquired pneumonia atypical coverage', 'Sexual assault STI prophylaxis', 'Early Lyme disease', 'Lyme prophylaxis after high-risk tick bite', 'Lyme facial palsy / meningitis (oral)', 'Lyme carditis (mild or oral step-down)', 'Lyme arthritis'],
+  indications: ['Syphilis (PCN allergy alternative)', 'Chlamydia', 'Tick-borne diseases', 'Acne', 'Malaria prophylaxis', 'Community-acquired pneumonia atypical coverage', 'Sexual assault STI prophylaxis', 'Early Lyme disease', 'Lyme prophylaxis after high-risk tick bite', 'Lyme facial palsy / meningitis (oral)', 'Lyme carditis (mild or oral step-down)', 'Lyme arthritis', 'Tickborne rickettsial disease', 'Skin abscess / purulent cellulitis, MRSA (adult)'],
   dosing: [
     { indication: "Uterine aspiration for confirmed early pregnancy loss", regimen: "200 mg PO once 1 hour before suction aspiration as an ACOG-described prophylaxis regimen. Follow procedural-service protocol, allergies and local guidance. Prophylaxis is not treatment for suspected septic miscarriage, which requires broad-spectrum IV antibiotics and source control." },
     {
@@ -3018,6 +3022,8 @@ const DOXYCYCLINE: DrugEntry = {
       indication: 'Hidradenitis suppurativa — mild to moderate (Hurley I–II), adult and adolescent ≥12 yr',
       regimen: '100 mg PO daily to BID for 8–12 weeks; may be repeated intermittently. Anti-inflammatory course, not a 7-day infection course — prescribe the full duration or a bridge to the dermatology visit. Contraindicated in pregnancy, breastfeeding, and age <8 yr. Photosensitivity; take upright with water to avoid esophagitis.',
     },
+    { indication: 'Tickborne rickettsial disease', regimen: '**Adult:** 100 mg PO or IV twice daily.\n**Weight below 45 kg (all ages):** 2.2 mg/kg PO or IV twice daily (max 100 mg per dose).\nUsual minimum course 5 to 7 days: continue 3 or more days past defervescence with clinical improvement. Anaplasmosis: 10 days (CDC MMWR 2016). Drug of choice at every age, including under 8 years. Pregnancy: the general caution below does not rule it out here; see the consult and decide with obstetrics without delaying treatment (CDC MMWR 2016).', weightCalc: { dosePerKg: 2.2, unit: 'mg', maxDose: 100, label: 'Child under 45 kg, each dose' } },
+    { indication: 'Skin abscess / purulent cellulitis, MRSA (adult)', regimen: '100 mg PO twice daily for 5 to 10 days (IDSA 2014). Does not reliably cover streptococci.' },
   ],
   contraindications: [
     'Pregnancy \u2014 avoid for treatment courses; single-dose Lyme prophylaxis is individualized (CDC)',
@@ -4976,7 +4982,7 @@ const METRONIDAZOLE: DrugEntry = {
   genericName: 'Metronidazole',
   drugClass: 'Nitroimidazole antibiotic / antiprotozoal',
   route: 'PO/IV',
-  indications: ['C. difficile infection (alternative)', 'Persistent diarrhea (Giardia coverage)', 'Diarrhea in pregnancy (after first trimester)', 'Sexual assault STI prophylaxis'],
+  indications: ['C. difficile infection (alternative)', 'Persistent diarrhea (Giardia coverage)', 'Diarrhea in pregnancy (after first trimester)', 'Sexual assault STI prophylaxis', 'Diverticulitis (adult)'],
   dosing: [
     {
       indication: 'C difficile',
@@ -4994,6 +5000,7 @@ const METRONIDAZOLE: DrugEntry = {
       indication: 'Sexual assault STI prophylaxis',
       regimen: '2 g PO \u00D7 1 dose. Empiric trichomoniasis prophylaxis post-sexual assault. Administer in ED. Take with food to reduce nausea. Safe in pregnancy (CDC category B). CDC STI Guidelines 2021.',
     },
+    { indication: 'Diverticulitis (adult)', regimen: '500 mg PO or IV every 8 hours, with ciprofloxacin or ceftriaxone. Duration by clinical response.' },
   ],
   contraindications: [
     'First trimester of pregnancy (relative)',

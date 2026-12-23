@@ -150,7 +150,7 @@ export const BACK_PAIN_HUB_NODES = [
         type: 'result',
         module: 3,
         title: 'Spinal Epidural Abscess / Vertebral Osteomyelitis',
-        body: 'Open [Low Back Pain Decision Support](#/tree/low-back-pain) and work up for spine infection.\n\n**Next 5 minutes:** neuro exam, ESR/CRP, two sets of blood cultures [67], MRI spine with and without contrast; consider whole-spine MRI when symptoms do not localize or risk is high. Antibiotics after cultures when stable; do not delay antibiotics for sepsis or neurologic deficit.\n\n**Pitfall:** the classic triad is insensitive. No fever does not clear SEA.\n\nWhen every ordered test is normal and the patient is well, go to the [negative workup](#/node/bp-negative).',
+        body: 'Open [Low Back Pain Decision Support](#/tree/low-back-pain) and work up for spine infection.\n\n**Next 5 minutes:** neuro exam, ESR/CRP, two sets of blood cultures [67], MRI spine with and without contrast; consider whole-spine MRI when symptoms do not localize or risk is high. Antibiotics after cultures when stable; do not delay antibiotics for sepsis or neurologic deficit.\n\n**Pitfall:** the classic triad is insensitive. No fever does not clear SEA.\n\nWhen every ordered test is normal and the patient is well, go to the [negative workup](#/node/bp-negative).\n\nFull consult: [Spinal Epidural Abscess & Osteomyelitis](#/tree/spinal-epidural-abscess).',
         recommendation: 'MRI is the key diagnostic test when spine infection is plausible.',
         citation: [1, 6, 7, 12, 67],
         safetyLevel: 'critical',
