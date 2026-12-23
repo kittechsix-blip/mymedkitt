@@ -3730,6 +3730,15 @@ export const DEFAULT_CATEGORIES = [
                 entryNodeId: 'agit-start',
             },
             {
+                id: 'extrapyramidal-symptoms',
+                title: 'Extrapyramidal Symptoms (EPS)',
+                subtitle: 'Adult dystonia, akathisia, drug-induced parkinsonism and tardive dyskinesia',
+                categoryId: 'psychiatry',
+                version: '1.0',
+                nodeCount: 32,
+                entryNodeId: 'eps-start',
+            },
+            {
                 id: 'dystonic-reaction',
                 title: 'Acute Dystonic Reaction',
                 subtitle: 'Airway Screen → Culprit Meds/Incidence → Presentations → Differential → Anticholinergic Rx → Disposition',

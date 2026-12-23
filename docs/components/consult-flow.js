@@ -1,3 +1,4 @@
+import { mountEpsTools } from './eps.js';
 import { mountPegTool, resetPegTool } from './peg-tube.js';
 import { obPanel } from './ob-patient.js';
 // myMedKitt — Consult Flow (replaces tree-wizard.ts)
@@ -841,6 +842,9 @@ function renderFlow(container) {
                 router.navigate('/');
             },
         });
+        if (currentTreeId === 'extrapyramidal-symptoms' && currentConfig) {
+            mountEpsTools(activeCard, currentNode, currentConfig.nodes);
+        }
         if (currentTreeId === 'peg-g-tube') {
             mountPegTool(activeCard, currentNode.id, controller, target => {
                 trackedJump(target);

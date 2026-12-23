@@ -13046,3 +13046,8 @@ body:has(> .contextual-toolbar) footer.legal-footer {
 .peg-tool .peg-ready { background:#ebf6ed; border-color:#246646; }
 .peg-tool :is(h3,p,li,details) { margin:10px 0; }
 .peg-tool ol { padding-left:22px; }
+
+/* EPS onset bands on native navigation keys */
+.eps-time { display:block; flex:1 0 100%; width:100%; font-size:14px; }
+.eps-time::after { content:''; display:block; height:6px; border-radius:6px; margin:5px 0 0 var(--start); width:var(--span); background:currentColor; }
+.eps-filter { box-sizing:border-box; width:100%; padding:12px; font:inherit; border:1px solid #8A3324; border-radius:10px; margin-bottom:8px; }
