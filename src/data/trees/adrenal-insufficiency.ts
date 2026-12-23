@@ -334,7 +334,7 @@ export const ADRENAL_INSUFFICIENCY_NODES: DecisionNode[] = [
         next: 'ai-stim-normal',
       },
       {
-        label: 'Peak <18 μg/dL — Abnormal',
+        label: 'Peak below lab cut-off (<18 μg/dL older assays; <14-15 μg/dL newer assays) — Abnormal',
         description: 'Adrenal insufficiency confirmed — classify type',
         next: 'ai-type-classify',
       },
