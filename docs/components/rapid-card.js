@@ -484,19 +484,19 @@ function appendExcerpts(list, lines) {
         list.appendChild(li);
     }
 }
-// Keep the opt-in artwork comparison separate from the approved strip and node data.
+// Reviewed RAPID plates. Match each illustration to its original clinical step.
 const shoulderPlates = {
     'mcroberts-suprapubic': {
         node: 'sd-mcroberts', file: 'mcroberts-maneuver', alt: 'Hip flexion and suprapubic pressure',
-        caution: 'The embedded opening claim is misleading. Pelvic orientation changes, not pelvic dimensions.',
+        excerpts: [1, 2],
     },
     'woods-screw': {
         node: 'sd-rotational', file: 'rotational-maneuver', alt: 'Two views of internal shoulder rotation',
-        caution: 'Disregard the high abdominal arrow. Never apply fundal pressure.',
+        excerpts: [0],
     },
     'posterior-arm': {
         node: 'sd-posterior-arm', file: 'posterior-arm-delivery', alt: 'Flexed arm and delivery of the wrist',
-        caution: 'The compound presentation label needs correction. This plate omits steps.',
+        excerpts: [2, 3],
     },
 };
 function appendShoulderArt(s, tile, exp) {
@@ -506,29 +506,22 @@ function appendShoulderArt(s, tile, exp) {
     if (!plateInfo || !tile.nodeIds.includes(plateInfo.node))
         return;
     const id = plateInfo.node;
-    const review = new URLSearchParams(window.location.search).get('sd-art') === '22';
-    const jpg = review || id === 'sd-posterior-arm';
-    const src = 'images/shoulder-dystocia/' + plateInfo.file + (jpg ? '.jpg' : '.svg');
-    const original = s.opts.config.nodes.find(n => n.id === id)?.images?.find(i => i.src === src);
-    if (!review && !original)
+    const path = 'images/shoulder-dystocia/' + plateInfo.file;
+    const node = s.opts.config.nodes.find(n => n.id === id);
+    if (!node?.images?.some(i => i.src === path + '.svg' || i.src === path + '.jpg'))
         return;
-    const caption = review ? 'Art review only · Not for clinical use. ' + plateInfo.caution
-        : jpg ? plateInfo.caution : original?.caption ?? tile.action;
+    const src = path + '.jpg';
+    const caption = plateInfo.excerpts.map(i => tile.lines[i]?.text).filter(Boolean).join(' ');
     const wrap = el('div', 'sd-art');
-    if (review || jpg)
-        wrap.append(el('small', undefined, caption));
-    const link = jpg ? el('button', 'sd-view', 'View illustration') : el('a', 'sd-view', 'View illustration');
-    if (link instanceof HTMLAnchorElement)
-        link.href = src;
-    else
-        link.type = 'button';
+    const link = el('button', 'sd-view', 'View illustration');
+    link.type = 'button';
     link.setAttribute('aria-label', 'View illustration · ' + tile.action);
     const source = new Image();
     source.src = src;
-    source.alt = review ? plateInfo.alt : original?.alt ?? tile.action;
+    source.alt = plateInfo.alt;
     makeFigureFullSize(source, caption, link);
     wrap.append(link);
-    if (review && id !== 'sd-mcroberts') {
+    if (id !== 'sd-mcroberts') {
         const woods = id === 'sd-rotational';
         const play = el('button', 'sd-play', 'Play sequence');
         play.type = 'button';

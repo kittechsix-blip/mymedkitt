@@ -13052,10 +13052,9 @@ body:has(> .contextual-toolbar) footer.legal-footer {
 .eps-time::after { content:''; display:block; height:6px; border-radius:6px; margin:5px 0 0 var(--start); width:var(--span); background:currentColor; }
 .eps-filter { box-sizing:border-box; width:100%; padding:12px; font:inherit; border:1px solid #8A3324; border-radius:10px; margin-bottom:8px; }
 
-/* Shoulder dystocia · RAPID illustration links and optional Batch 22 review */
+/* Shoulder dystocia · RAPID maneuver illustrations */
 .rapid-overlay .sd-art { display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; margin:8px 0 12px; }
 .sd-art .sd-view, .sd-art button { display:inline-flex; align-items:center; min-height:44px; padding:0; font:700 15px var(--rapid-ui); color:var(--rapid-umber); background:none; border:0; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
-.sd-art small { flex-basis:100%; color:var(--rapid-danger-ink); font:500 14px/1.35 var(--rapid-ui); }
 .sd-art [hidden] { display:none; }
 .sd-panel { width:100%; max-width:440px; overflow:hidden; position:relative; border-radius:10px; }
 .sd-panel img { position:absolute; left:0; top:0; max-width:none; max-height:none; height:auto; }
@@ -13063,15 +13062,33 @@ body:has(> .contextual-toolbar) footer.legal-footer {
 .sd-arm img { width:200%; }
 .sd-arm.sd-second img { left:-100%; }
 /* Crop the external arrow out of both Woods panels. */
-.sd-woods { aspect-ratio:510/490; }
-.sd-woods img { width:156.863%; left:-50.98%; top:0; }
+.sd-woods { aspect-ratio:455/490; }
+.sd-woods img { width:175.824%; left:-72.528%; top:0; }
 .sd-woods.sd-second img { top:-105%; }
 .sd-focus { position:absolute; width:20%; aspect-ratio:1; border:3px solid #00625e; box-shadow:0 0 0 2px white; border-radius:50%; transform:translate(-50%,-50%); }
-.sd-woods .sd-focus { left:45%; top:78%; }
-.sd-woods.sd-second .sd-focus { left:46%; top:64%; }
+.sd-woods .sd-focus { left:35%; top:78%; }
+.sd-woods.sd-second .sd-focus { left:36%; top:64%; }
 .sd-arm .sd-focus { left:54%; top:72%; }
 .sd-arm.sd-second .sd-focus { left:75%; top:68%; }
 @media (prefers-reduced-motion:no-preference) {
   .sd-playing .sd-focus { animation:sd-contact 1.4s ease-in-out 4; }
   @keyframes sd-contact { 50% { transform:translate(-50%,-50%) scale(1.22); } }
+}
+
+/* Fit to the actual JPEG bounds so the masks track the original labels during zoom.
+   Leave out the abdominal arrows in Woods and the two inaccurate text boxes. */
+.figure-viewer-box:has(.figure-viewer-img[src*="/shoulder-dystocia/"][src$=".jpg"]) {
+  display:flex; align-items:center; justify-content:center;
+}
+.figure-viewer-img[src*="/shoulder-dystocia/"][src$=".jpg"] {
+  width:auto; height:auto; max-width:100%; max-height:100%; flex:none; object-fit:fill;
+}
+.figure-viewer-img[src$="/shoulder-dystocia/rotational-maneuver.jpg"] {
+  clip-path:inset(0 0 0 41.25%); transform:translateX(-20.625%);
+}
+.figure-viewer-img[src$="/shoulder-dystocia/mcroberts-maneuver.jpg"] {
+  clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 47%,54% 47%,54% 20%,0 20%);
+}
+.figure-viewer-img[src$="/shoulder-dystocia/posterior-arm-delivery.jpg"], .sd-arm img {
+  clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 88%,23% 88%,23% 73%,0 73%);
 }
