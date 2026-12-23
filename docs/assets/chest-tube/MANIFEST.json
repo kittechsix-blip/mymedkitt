@@ -1,0 +1,29 @@
+{
+  "wall.webp": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-23T00:00:00Z",
+    "andy_approval_commit": "Andy, ship press 2026-12-23, batch-23 d02",
+    "notes": "Cross-section of the chest wall. AI-generated, not yet reviewed.",
+    "sha256": "cccd2b082e1b1c0e71564398c5545ebafb548bfac95500048625f0d5a8a5771c"
+  },
+  "kelly.webp": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-23T00:00:00Z",
+    "andy_approval_commit": "Andy, ship press 2026-12-23, batch-23 d02",
+    "notes": "Curved Kelly clamp. AI-generated, not yet reviewed.",
+    "sha256": "ba77bd1291425e6044c6154bcbdfbcf21cab059d238aab64c42aadf04f5a2219"
+  },
+  "finger.webp": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-23T00:00:00Z",
+    "andy_approval_commit": "Andy, ship press 2026-12-23, batch-23 d02",
+    "notes": "Gloved finger. AI-generated, not yet reviewed.",
+    "sha256": "98109c7a8f95470e1cef8ce24790d35f7408748b23dfc7e0e8d4d600e764b840"
+  }
+}

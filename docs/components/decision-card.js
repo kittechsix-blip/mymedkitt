@@ -14,6 +14,7 @@ import { drawThenStages } from './then-stages.js';
 import { drawDispositionLanes } from './disposition-lanes.js';
 import { drawClassLadders } from './class-ladders.js';
 import { drawOrderSets } from './order-sets.js';
+import { drawDissectionPicture } from './dissection-picture.js';
 import { isDoseCalcOptedOut } from '../data/dose-calc-optout.js';
 import { renderInlineCitations } from './reference-table.js';
 import { create3DButton } from './button-3d.js';
@@ -266,6 +267,11 @@ function renderActiveInfo(card, node, opts) {
     title.className = 'decision-card__title';
     title.textContent = node.title;
     card.appendChild(title);
+    // Chest tube Blunt Dissection picture: directly under the title; no-op on every other card.
+    try {
+        drawDissectionPicture(card, node, opts.treeId);
+    }
+    catch { /* the card's own text stands */ }
     // Safety banner (always visible, above everything)
     renderSafetyBanner(card, node);
     // Branching options (Flow Rider FLAG fix 2026-05-06):

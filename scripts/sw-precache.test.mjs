@@ -41,6 +41,8 @@ test('infographics and skill are LAZY; procedure apps are CORE (offline from ins
   for (const id of ['chest-tube', 'thoracotomy-procedure', 'arterial-line']) {
     assert.ok(coreSet.has(`./procedures/${id}/index.html`), id);
   }
+  // the Blunt Dissection picture: all three saved at install, though wall.webp is over the size limit
+  for (const f of ['wall', 'kelly', 'finger']) assert.ok(coreSet.has(`./assets/chest-tube/${f}.webp`), f);
 });
 
 test('no path appears in both lists', () => {

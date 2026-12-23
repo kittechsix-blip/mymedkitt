@@ -11974,6 +11974,19 @@ body:has(> .contextual-toolbar) footer.legal-footer {
 .decision-card.decision-card--point-first.decision-card--point-first.decision-card--point-first.decision-card--active > .decision-card__options + * { margin-top: 18px; }
 .decision-card.decision-card--point-first.decision-card--point-first.decision-card--point-first.decision-card--active > .safety-banner:not(.mse-summary-banner) { margin-top: 0; }
 
+/* chest tube Blunt Dissection picture (components/dissection-picture.ts) */
+.dissect-picture { scroll-margin-top: 190px; margin: 0 0 14px; border: 1px solid rgba(138,51,36,.22); border-radius: 12px; background: #fff; overflow: hidden; }
+.dissect-picture__stage { position: relative; background: radial-gradient(circle at 50% 40%, #fffdf9, #efe6da); }
+.dissect-picture__stage svg { display: block; width: 100%; height: clamp(230px, 33vh, 330px); touch-action: manipulation; }
+.dissect-picture__say { margin: 0; padding: 8px 12px; min-height: 62px; font: 500 17px/1.32 'EB Garamond', Georgia, serif; color: #2a1b14; border-top: 1px solid rgba(138,51,36,.18); }
+.dissect-picture__keys { display: grid; gap: 5px; padding: 7px 7px 9px; grid-auto-flow: column; grid-auto-columns: 1fr; }
+.dissect-picture__keys button { min-width: 0; min-height: 46px; border: 1px solid rgba(138,51,36,.3); border-radius: 10px; background: linear-gradient(#fff, #f7efe4); box-shadow: 0 2px 0 rgba(84,40,20,.28); font: 600 14px var(--font-sans); color: #5a2316; }
+.dissect-picture__keys button[aria-pressed="true"] { background: var(--color-primary); color: #fff; box-shadow: none; transform: translateY(2px); }
+.dissect-picture__credit { margin: 0; padding: 6px 12px 8px; font: 11px/1.35 var(--font-sans); color: #6b5a50; border-top: 1px solid rgba(138,51,36,.12); }
+.dissect-picture__tag { font: 700 var(--fs, 27px) var(--font-sans); fill: #2a1b14; paint-order: stroke; stroke: #fffaf3; stroke-width: .34em; stroke-linejoin: round; }
+@media (max-width: 359px) { .dissect-picture__keys { gap: 3px; padding-left: 3px; padding-right: 3px; } .dissect-picture__keys button { padding-left: 0; padding-right: 0; font-size: 12px; } }
+@media (prefers-reduced-motion: reduce) { .dissect-picture * { transition: none !important; animation: none !important; } }
+
 /* ---------- safety points as warning plates (f05) ----------
    A safety banner may be restyled, never quieted. The label is a raised plate in the banner's colour (red critical,
    amber consideration) with a drawn symbol; the emoji stays in the DOM at font-size 0, so the accessible name is unchanged.
