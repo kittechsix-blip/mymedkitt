@@ -44,5 +44,23 @@
     "retrieval_timestamp": "2026-12-09T00:00:00Z",
     "andy_approval_commit": "Andy, 2026-12-09: \"Shoot, I am frustrated with all the images which where removed. We needed to go thru each one, one at a time, so reverse all the ones you removed recently\"",
     "sha256": "c44d79911ec6996a05db0e40b3a9201ef04516561bdd07b7d401570cc6219168"
+  },
+  "head-and-shoulders.jpg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-23T22:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-23: \"everything else is approved and can be pushed to main\"",
+    "notes": "AI-generated illustration (Google Gemini), reviewed by owner in local preview",
+    "sha256": "9eaf30cc93956764e0e162842ea91070feff516cd26d3fedf579d2944763cb74"
+  },
+  "placenta-delivery.jpg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-23T22:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-23: \"everything else is approved and can be pushed to main\"",
+    "notes": "AI-generated illustration (Google Gemini), reviewed by owner in local preview",
+    "sha256": "4439599035bea38ab95a24deb0b17a7ca41c1c4cdc0c282c43cd8b951a9bafb8"
   }
 }

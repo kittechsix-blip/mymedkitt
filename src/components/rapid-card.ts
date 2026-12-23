@@ -578,8 +578,36 @@ function appendShoulderArt(s: CardState, tile: RapidStepsTile, exp: HTMLElement)
   exp.append(wrap);
 }
 
+// Owner-approved illustrations, one per step, keyed "consult/step".
+const stepArt: Record<string, { file: string; alt: string }> = {
+  'precip-delivery/head-cord': { file: 'precip-delivery/head-and-shoulders', alt: 'Delivering the head and shoulders' },
+  'precip-delivery/shoulders': { file: 'precip-delivery/head-and-shoulders', alt: 'Delivering the head and shoulders' },
+  'precip-delivery/placenta': { file: 'precip-delivery/placenta-delivery', alt: 'Delivering the placenta with counter-traction' },
+  'cord-emergencies/position': { file: 'cord-emergencies/cord-prolapse-positions', alt: 'Cord prolapse: lift the head, knee-chest position, fill the bladder' },
+  'cord-emergencies/elevate': { file: 'cord-emergencies/cord-prolapse-positions', alt: 'Cord prolapse: lift the head, knee-chest position, fill the bladder' },
+  'cord-emergencies/bladder-fill': { file: 'cord-emergencies/cord-prolapse-positions', alt: 'Cord prolapse: lift the head, knee-chest position, fill the bladder' },
+  'pph/fundal-massage': { file: 'pph/uterine-massage-compression', alt: 'Uterine massage and bimanual compression' },
+  'pph/four-ts': { file: 'pph/uterine-inversion-replacement', alt: 'Replacing an inverted uterus' },
+  'pph/bakri': { file: 'pph/bakri-balloon', alt: 'Bakri balloon tamponade' },
+};
+
+function appendStepArt(s: CardState, tile: RapidTile, exp: HTMLElement): void {
+  const key = s.opts.treeId + '/' + tile.id;
+  const art = stepArt[key];
+  if (!art || s.mismatch.has(tile.id)) return;
+  const fig = el('figure', 'rapid-art');
+  const img = el('img');
+  img.src = 'images/' + art.file + '.jpg';
+  img.alt = art.alt;
+  img.loading = 'lazy';
+  makeFigureFullSize(img, art.alt);
+  fig.append(img);
+  exp.append(fig);
+}
+
 function buildSteps(s: CardState, tile: RapidStepsTile, exp: HTMLElement): void {
   appendShoulderArt(s, tile, exp);
+  appendStepArt(s, tile, exp);
   const ol = el('ol', 'rapid-lines');
   appendExcerpts(ol, tile.lines);
   exp.appendChild(ol);

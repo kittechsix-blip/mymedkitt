@@ -94,5 +94,14 @@
     "retrieval_timestamp": "2026-12-08T20:00:00Z",
     "andy_approval_commit": "Andy approved image audit fix batch 4, 2026-12-08",
     "sha256": "c8fa1452582baf428844184098e8f5b5b232a907b59cf84ff037c41a7ef827a6"
+  },
+  "cord-prolapse-positions.jpg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-23T22:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-23: \"everything else is approved and can be pushed to main\"",
+    "notes": "AI-generated illustration (Google Gemini), reviewed by owner in local preview",
+    "sha256": "4cc66d42289bdc3edd87edfaa21355be06dbc5a77f2a6dd5e7e21f1e57cd992c"
   }
 }

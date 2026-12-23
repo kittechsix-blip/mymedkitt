@@ -1,0 +1,29 @@
+{
+  "uterine-massage-compression.jpg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-23T22:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-23: \"everything else is approved and can be pushed to main\"",
+    "notes": "AI-generated illustration (Google Gemini), reviewed by owner in local preview",
+    "sha256": "47275537da48b2deeb526bda3ee0112090846e124458dc0917afcf60e5528644"
+  },
+  "bakri-balloon.jpg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-23T22:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-23: \"everything else is approved and can be pushed to main\"",
+    "notes": "AI-generated illustration (Google Gemini), reviewed by owner in local preview",
+    "sha256": "204ca934db612fd785465cb96b5cb5d1dc5550a4f7927c56f5c93750ae9bb174"
+  },
+  "uterine-inversion-replacement.jpg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-23T22:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-23: \"everything else is approved and can be pushed to main\"",
+    "notes": "AI-generated illustration (Google Gemini), reviewed by owner in local preview",
+    "sha256": "6a3fcf08ea9f465c78c5a0e891a4163d43dfc1e0aac995d83fe0ab5a0a1020d3"
+  }
+}

@@ -13120,3 +13120,7 @@ body:has(> .contextual-toolbar) footer.legal-footer {
 .figure-viewer-img[src$="/shoulder-dystocia/posterior-arm-delivery.jpg"], .sd-arm img {
   clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 88%,23% 88%,23% 73%,0 73%);
 }
+
+/* RAPID illustrations: a thumbnail that opens full size. */
+.rapid-overlay .rapid-art { margin:8px 0 12px; }
+.rapid-overlay .rapid-art img { display:block; width:100%; height:auto; border-radius:6px; cursor:zoom-in; }
