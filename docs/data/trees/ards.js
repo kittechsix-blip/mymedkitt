@@ -248,7 +248,7 @@ In the ARDSNet trial, 6 mL/kg PBW reduced mortality against 12 mL/kg PBW (31.0% 
 
 The protocol lists these as incremental options, not a requirement. The higher-PEEP / lower-FiO2 table is not transcribed here.
 
-**Caution:** a higher PEEP is not automatically better. Trials of higher vs lower PEEP did not show a clear mortality difference. [14] Recheck plateau after every PEEP change.`,
+**Higher vs lower PEEP (guidelines differ):** ATS 2024 suggests higher PEEP without lung recruitment maneuvers over lower PEEP in moderate to severe ARDS (conditional, low to moderate certainty) and recommends against prolonged recruitment maneuvers (PEEP ≥35 cmH2O for more than 60 s; strong, moderate certainty). [8] ESICM 2023 makes no recommendation for or against a higher PEEP strategy and also recommends against prolonged high-pressure recruitment maneuvers. [7] The 2004 higher vs lower PEEP trial did not show a clear mortality difference. [14] A higher PEEP is not automatically better: watch hemodynamics and recheck plateau after every PEEP change.`,
         citation: [4, 14],
         next: 'ards-fluids',
         summary: 'Pair PEEP and FiO2 from the table; recheck plateau after each change.',
@@ -290,7 +290,7 @@ The protocol lists these as incremental options, not a requirement. The higher-P
 This screening list is expert practice, not taken from a cited trial. Confirm it against the unit protocol before use.`,
         citation: [6, 7, 8],
         options: [
-            { label: 'Severe ARDS (P/F <150, FiO2 ≥0.6, PEEP ≥5), invasive ventilation', description: 'Meets prone entry criteria', next: 'ards-prone-result', urgency: 'critical' },
+            { label: 'Moderate to severe ARDS (P/F <150, FiO2 ≥0.6, PEEP ≥5), invasive ventilation', description: 'Meets prone entry criteria', next: 'ards-prone-result', urgency: 'critical' },
             { label: 'Not severe enough, or screening fails', description: 'Continue protective ventilation', next: 'ards-nmb-check', urgency: 'routine' },
         ],
         summary: 'Prone for severe ARDS meeting the PROSEVA entry ratio on high FiO2 and PEEP.',

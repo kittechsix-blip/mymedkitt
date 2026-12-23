@@ -80,7 +80,7 @@ export const ANORECTAL_BLEEDING_HUB_NODES = [
         type: 'result',
         module: 2,
         title: 'Brisk LGIB — Ruled Out (Stable, Self-Limited)',
-        body: 'Bleeding has stopped, vitals are stable, and volume was minor \u2014 this is not an active brisk hemorrhage right now. **Risk-stratify with the Oakland score** (toolbar): a score **\u226410** identifies low-risk patients who may be considered for safe outpatient management. Any recurrence, hemodynamic change, or dropping Hb re-opens the emergency pathway.\n\nGo back to Rule In / Rule Out and work the next diagnosis.',
+        body: 'Bleeding has stopped, vitals are stable, and volume was minor \u2014 this is not an active brisk hemorrhage right now. **Risk-stratify with the Oakland score** (toolbar): a score **\u22648** is the guideline threshold (BSG 2019) for low-risk patients who may be considered for safe outpatient management. A US validation supports extending it to \u226410, with sensitivity for safe discharge falling from 98.4% to 96.0%. Any recurrence, hemodynamic change, or dropping Hb re-opens the emergency pathway.\n\nGo back to Rule In / Rule Out and work the next diagnosis.',
         recommendation: 'Self-limited + stable; use Oakland score (\u226410 = low risk) to guide discharge vs admission. Re-escalate if it recurs.',
         citation: [3, 9, 10, 11],
         next: 'arb-triage',
