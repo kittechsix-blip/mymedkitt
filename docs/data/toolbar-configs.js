@@ -887,8 +887,11 @@ export const TOOLBAR_CONFIGS = {
         { id: 'stop', label: 'Stop', icon: '🛑', action: 'overlay', target: 'tn-stop' },
     ],
     'headache-hub': [
-        { id: 'hh-ottawa', label: 'Ottawa SAH', icon: '🧮', action: 'calculator', target: 'ottawa-sah', pinned: true },
-        { id: 'hh-cchr', label: 'Canadian CT Head', icon: '🧮', action: 'calculator', target: 'canadian-ct-head', pinned: true },
+        { id: 'hh-ottawa', label: 'Ottawa SAH', icon: '🧮', action: 'calculator', target: 'ottawa-sah' },
+        { id: 'hh-cchr', label: 'Canadian CT Head', icon: '🧮', action: 'calculator', target: 'canadian-ct-head' },
+        { id: 'hh-ask-btn', label: 'Ask', icon: '❓', action: 'jump', target: 'hh-ask' },
+        { id: 'hh-ddx-btn', label: 'Differential', icon: '🔀', action: 'jump', target: 'hh-ddx' },
+        { id: 'hh-workup-btn', label: 'Workup', icon: '🧪', action: 'jump', target: 'hh-workup' },
         { id: 'hh-triage', label: 'Rule In/Out', icon: '🚩', action: 'jump', target: 'hh-triage' },
         { id: 'hh-rescue-btn', label: 'Rescue', icon: '💉', action: 'jump', target: 'hh-rescue' },
         { id: 'hh-imaging-btn', label: 'Imaging', icon: '🔬', action: 'jump', target: 'hh-imaging' },
@@ -1102,6 +1105,9 @@ export const TOOLBAR_CONFIGS = {
         { id: 'rescue', label: 'Rescue', icon: '💉', action: 'jump', target: 'gw-rescue' },
         { id: 'imaging', label: 'Imaging', icon: '🔬', action: 'jump', target: 'gw-imaging' },
         { id: 'stop', label: 'Stop', icon: '🛑', action: 'overlay', target: 'gw-stop' },
+        { id: 'gw-ask-btn', label: 'Ask', icon: '❓', action: 'jump', target: 'gw-ask' },
+        { id: 'gw-ddx-btn', label: 'Differential', icon: '🔀', action: 'jump', target: 'gw-ddx' },
+        { id: 'gw-workup-btn', label: 'Workup', icon: '🧪', action: 'jump', target: 'gw-workup' },
     ],
     'dizziness-hub': [
         { id: 'steps', label: 'Steps', icon: '📋', action: 'overlay', target: 'diz-steps' },
@@ -1110,6 +1116,9 @@ export const TOOLBAR_CONFIGS = {
         { id: 'syncope', label: 'Syncope', icon: '💓', action: 'route', target: 'syncope' },
         { id: 'imaging', label: 'Imaging', icon: '🔬', action: 'jump', target: 'diz-imaging' },
         { id: 'stop', label: 'Stop', icon: '🛑', action: 'overlay', target: 'diz-stop' },
+        { id: 'diz-ask-btn', label: 'Ask', icon: '❓', action: 'jump', target: 'diz-ask' },
+        { id: 'diz-ddx-btn', label: 'Differential', icon: '🔀', action: 'jump', target: 'diz-ddx' },
+        { id: 'diz-workup-btn', label: 'Workup', icon: '🧪', action: 'jump', target: 'diz-workup' },
     ],
     'hyperthermia-hub': [
         { id: 'steps', label: 'Steps', icon: '📋', action: 'overlay', target: 'hyper-steps' },
@@ -1134,6 +1143,9 @@ export const TOOLBAR_CONFIGS = {
         { id: 'rescue', label: 'Rescue', icon: '💉', action: 'jump', target: 'bp-rescue' },
         { id: 'imaging', label: 'Imaging', icon: '🔬', action: 'jump', target: 'bp-imaging' },
         { id: 'stop', label: 'Stop', icon: '🛑', action: 'overlay', target: 'bp-stop' },
+        { id: 'bp-ask-btn', label: 'Ask', icon: '❓', action: 'jump', target: 'bp-ask' },
+        { id: 'bp-ddx-btn', label: 'Differential', icon: '🔀', action: 'jump', target: 'bp-ddx' },
+        { id: 'bp-workup-btn', label: 'Workup', icon: '🧪', action: 'jump', target: 'bp-workup' },
     ],
     'monocular-vision-loss-hub': [
         { id: 'steps', label: 'Steps', icon: '📋', action: 'overlay', target: 'mvl-steps' },
@@ -1194,6 +1206,9 @@ export const TOOLBAR_CONFIGS = {
         { id: 'rescue', label: 'Rescue', icon: '💉', action: 'jump', target: 'vb-rescue' },
         { id: 'imaging', label: 'Imaging', icon: '🔬', action: 'jump', target: 'vb-imaging' },
         { id: 'stop', label: 'Stop', icon: '🛑', action: 'overlay', target: 'vb-stop' },
+        { id: 'vb-ask-btn', label: 'Ask', icon: '❓', action: 'jump', target: 'vb-ask' },
+        { id: 'vb-ddx-btn', label: 'Differential', icon: '🔀', action: 'jump', target: 'vb-ddx' },
+        { id: 'vb-workup-btn', label: 'Workup', icon: '🧪', action: 'jump', target: 'vb-workup' },
     ],
     'crying-infant-hub': [
         { id: 'steps', label: 'Steps', icon: '📋', action: 'overlay', target: 'ci-steps' },
@@ -3278,6 +3293,11 @@ export const TOOLBAR_CONFIGS = {
         { id: 'sz-ask-btn', label: 'Ask', icon: '❓', action: 'jump', target: 'sz-ask' },
         { id: 'sz-ddx-btn', label: 'Differential', icon: '🔀', action: 'jump', target: 'sz-ddx' },
         { id: 'sz-workup-btn', label: 'Workup', icon: '🧪', action: 'jump', target: 'sz-workup' },
+    ],
+    'palpitations-hub': [
+        { id: 'palp-ask-btn', label: 'Ask', icon: '❓', action: 'jump', target: 'palp-ask' },
+        { id: 'palp-ddx-btn', label: 'Differential', icon: '🔀', action: 'jump', target: 'palp-ddx' },
+        { id: 'palp-workup-btn', label: 'Workup', icon: '🧪', action: 'jump', target: 'palp-workup' },
     ],
 };
 // Stop button appended automatically to every consult

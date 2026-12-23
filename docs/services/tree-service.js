@@ -33,6 +33,12 @@ const LOCAL_TREE_OVERRIDES = new Set([
     'dyspnea-hub',
     'seizure-hub',
     'chest-pain-hub',
+    'back-pain-hub',
+    'generalized-weakness-hub',
+    'vaginal-bleeding-hub',
+    'dizziness-hub',
+    'palpitations-hub',
+    'headache-hub',
 ]);
 // Re-attach summaryHook flags that aren't stored in Supabase. Keyed by node ID
 // so it survives DB round-trips. Add new entries here when a node needs to
