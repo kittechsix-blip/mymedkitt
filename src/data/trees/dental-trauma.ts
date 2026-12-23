@@ -311,7 +311,7 @@ export const DENTAL_TRAUMA_NODES: DecisionNode[] = [
     module: 3,
     title: 'Lateral Luxation',
     body: '**Tooth displaced forward or backward — reposition carefully:** [1][6]\n\n**Exam findings:**\n• Tooth angled forward (labially) or backward (palatally/lingually)\n• Usually locked in position due to alveolar bone impaction\n• Occlusion disturbed\n• High-pitched percussion sound\n\n**ED Management:**\n1. **Reposition first** (before bone reduction if fractured)\n2. Firm digital pressure to unlock and guide back\n3. May need to disengage from bony lock\n4. **Flexible splint × 4 weeks** (additional 4 weeks if marginal bone or socket wall is fractured)\n\n**Imaging:** Periapical + occlusal X-rays to rule out root/alveolar fracture\n\n**High risk for pulp necrosis (~77%)** — prepare patient for likely root canal\n\n**Consider antibiotics** if alveolar fracture suspected\n\n**Follow-up:** Dental within 24 hours',
-    recommendation: 'Reposition and flexible splint × 2 weeks. High necrosis risk. Dental follow-up within 24h.',
+    recommendation: 'Reposition and flexible splint × 4 weeks. High necrosis risk. Dental follow-up within 24h.',
     confidence: 'definitive',
     citation: [1, 6],
   
