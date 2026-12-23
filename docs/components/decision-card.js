@@ -16,6 +16,7 @@ import { drawClassLadders } from './class-ladders.js';
 import { drawOrderSets } from './order-sets.js';
 import { drawDissectionPicture } from './dissection-picture.js';
 import { drawSitePicture } from './site-picture.js';
+import { drawAimPicture } from './aim-picture.js';
 import { isDoseCalcOptedOut } from '../data/dose-calc-optout.js';
 import { renderInlineCitations } from './reference-table.js';
 import { create3DButton } from './button-3d.js';
@@ -302,6 +303,11 @@ function renderActiveInfo(card, node, opts) {
                 onClick: () => opts.onContinue?.(),
             }));
         }
+        // Chest tube Tube Insertion picture: after Continue, before More Details; no-op on every other card.
+        try {
+            drawAimPicture(card, node, opts.treeId);
+        }
+        catch { /* the card's own text stands */ }
         appendSupporting(card, node, opts, buildMoreDetails(node));
         return;
     }

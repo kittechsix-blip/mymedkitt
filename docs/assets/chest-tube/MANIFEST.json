@@ -151,5 +151,41 @@
     "andy_approval_commit": "Andy, ship press 2026-12-23, batch-23 d01",
     "notes": "Insertion Site picture, diaphragm layer, patient's right. Our render from commit 6c7f901, arm raised by moving the model. Not yet reviewed.",
     "sha256": "eb4dfa774956e3844150033423f94161128b46d54058f51a086e4d2093147198"
+  },
+  "aim-bone.webp": {
+    "source_url": "https://github.com/Z-Anatomy",
+    "license_tag": "CC BY-SA 4.0",
+    "author": "Z-Anatomy, built on BodyParts3D (c) DBCLS",
+    "retrieval_timestamp": "2026-12-23T00:00:00Z",
+    "andy_approval_commit": "Andy, ship press 2026-12-23, batch-21 c03",
+    "notes": "Tube Insertion picture, bone layer, right side. Our render from commit 6c7f901, arm down in the atlas. Not yet reviewed.",
+    "sha256": "cf90878b19f91efd784f8b42d21613d988ee1aba18387335f420c147e1eb51c8"
+  },
+  "aim-lung.webp": {
+    "source_url": "https://github.com/Z-Anatomy",
+    "license_tag": "CC BY-SA 4.0",
+    "author": "Z-Anatomy, built on BodyParts3D (c) DBCLS",
+    "retrieval_timestamp": "2026-12-23T00:00:00Z",
+    "andy_approval_commit": "Andy, ship press 2026-12-23, batch-21 c03",
+    "notes": "Tube Insertion picture, lung layer, right side. Our render from commit 6c7f901, arm down in the atlas. Not yet reviewed.",
+    "sha256": "1bfc538a780b3b15132a54415bcfa67fe03109f114ec71fc62e0c60188914181"
+  },
+  "aim-liver.webp": {
+    "source_url": "https://github.com/Z-Anatomy",
+    "license_tag": "CC BY-SA 4.0",
+    "author": "Z-Anatomy, built on BodyParts3D (c) DBCLS",
+    "retrieval_timestamp": "2026-12-23T00:00:00Z",
+    "andy_approval_commit": "Andy, ship press 2026-12-23, batch-21 c03",
+    "notes": "Tube Insertion picture, liver layer, right side. Our render from commit 6c7f901, arm down in the atlas. Not yet reviewed.",
+    "sha256": "8d6deb70eb89336735daadb53779318cd934d74b06c95f5ca1ba37e6ad32d535"
+  },
+  "aim-dia.webp": {
+    "source_url": "https://github.com/Z-Anatomy",
+    "license_tag": "CC BY-SA 4.0",
+    "author": "Z-Anatomy, built on BodyParts3D (c) DBCLS",
+    "retrieval_timestamp": "2026-12-23T00:00:00Z",
+    "andy_approval_commit": "Andy, ship press 2026-12-23, batch-21 c03",
+    "notes": "Tube Insertion picture, diaphragm layer, right side. Our render from commit 6c7f901, arm down in the atlas. Not yet reviewed.",
+    "sha256": "01058fbc71f84df1983039c79bbed122c0bbb664b4222db595ced8e84a04ee97"
   }
 }

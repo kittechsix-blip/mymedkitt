@@ -20,7 +20,8 @@ const CODE_OR_DATA = /\.(js|json|css|html)$/i;
 const LAZY_DIRS = ['infographics/', 'skill/'];
 // Procedure apps (chest tube, thoracotomy, arterial line) are consults rendered in an iframe:
 // they must work offline from install, media included. assets/chest-tube/ is the Blunt Dissection picture
-// (wall.webp is over LAZY_SIZE_BYTES) and the Insertion Site picture (p-{left,right}-*.webp).
+// (wall.webp is over LAZY_SIZE_BYTES) and the Insertion Site picture (p-{left,right}-*.webp)
+// and the Tube Insertion picture (aim-*.webp).
 const CORE_DIRS = ['procedures/', 'assets/calciphylaxis/', 'assets/chest-tube/'];
 // Small-enough rule would push these to LAZY, but the splash screen and home header
 // paint them on every cold start, so they must work offline from install.

@@ -47,6 +47,8 @@ test('infographics and skill are LAZY; procedure apps are CORE (offline from ins
   for (const s of ['left', 'right']) for (const l of ['skin', 'ribs', 'muscle', 'ics', 'lung', 'organ', 'dia']) {
     assert.ok(coreSet.has(`./assets/chest-tube/p-${s}-${l}.webp`), `p-${s}-${l}`);
   }
+  // the Tube Insertion picture
+  for (const f of ['bone', 'lung', 'liver', 'dia']) assert.ok(coreSet.has(`./assets/chest-tube/aim-${f}.webp`), `aim-${f}`);
 });
 
 test('no path appears in both lists', () => {

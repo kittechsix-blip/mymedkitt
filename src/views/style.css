@@ -11998,6 +11998,9 @@ body:has(> .contextual-toolbar) footer.legal-footer {
 .site-picture__disc { r: calc(var(--fs, 27px) * .72); fill: #fffaf3; stroke: #8A3324; stroke-width: 3; }
 .site-picture__num { font: 700 var(--fs, 27px) var(--font-sans); fill: #2a1b14; text-anchor: middle; }
 @media (max-width: 359px) { .site-picture .dissect-picture__keys button { padding: 0 3px; font-size: 12px; } }
+/* Tube Insertion picture: the same frame, between Continue and More Details, so it is spaced from both */
+.aim-picture { margin: 16px 0; }
+.aim-picture .dissect-picture__credit a { color: var(--color-primary); }
 
 /* ---------- safety points as warning plates (f05) ----------
    A safety banner may be restyled, never quieted. The label is a raised plate in the banner's colour (red critical,
