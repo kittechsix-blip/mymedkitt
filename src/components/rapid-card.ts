@@ -589,6 +589,7 @@ const stepArt: Record<string, { file: string; alt: string }> = {
   'precip-delivery/placenta': { file: 'precip-delivery/placenta-delivery', alt: 'Delivering the placenta with counter-traction' },
   'cord-emergencies/position': { file: 'cord-emergencies/cord-prolapse-positions', alt: 'Cord prolapse: lift the head, knee-chest position, fill the bladder' },
   'cord-emergencies/elevate': { file: 'cord-emergencies/cord-prolapse-positions', alt: 'Cord prolapse: lift the head, knee-chest position, fill the bladder' },
+  'cord-emergencies/somersault': { file: 'cord-emergencies/somersault-maneuver', alt: 'Somersault maneuver: head stays at the perineum while the body rolls away' },
   'cord-emergencies/bladder-fill': { file: 'cord-emergencies/cord-prolapse-positions', alt: 'Cord prolapse: lift the head, knee-chest position, fill the bladder' },
   'pph/fundal-massage': { file: 'pph/uterine-massage-compression', alt: 'Uterine massage and bimanual compression' },
   'pph/four-ts': { file: 'pph/uterine-inversion-replacement', alt: 'Replacing an inverted uterus' },

@@ -103,5 +103,14 @@
     "andy_approval_commit": "Andy, 2026-12-23: \"everything else is approved and can be pushed to main\"",
     "notes": "AI-generated illustration (Google Gemini), reviewed by owner in local preview",
     "sha256": "4cc66d42289bdc3edd87edfaa21355be06dbc5a77f2a6dd5e7e21f1e57cd992c"
+  },
+  "somersault-maneuver.jpg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-23T23:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-23: \"yes I approve, now push all to main\"",
+    "notes": "AI-generated illustration (Google Gemini), reviewed by owner in local preview",
+    "sha256": "69565f61a13b92349380c8c5f483bd58250f31adcacb9f7f2af681291efcc131"
   }
 }
