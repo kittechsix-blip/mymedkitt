@@ -76,7 +76,7 @@ export const DENTAL_TRAUMA_NODES: DecisionNode[] = [
     type: 'info',
     module: 1,
     title: 'Primary Tooth Trauma — Key Principles',
-    body: '**Primary teeth management is CONSERVATIVE:** [1][3]\n\n**Avulsion:**\n• NEVER reimplant — risk of damaging permanent tooth bud\n• Control bleeding with pressure\n• Soft diet 2-3 days\n• Dental follow-up 1-2 weeks\n\n**Luxation:**\n• Observation usually sufficient\n• Extract only if severely mobile and aspiration risk\n• Monitor for infection, color change\n\n**Intrusion:**\n• Allow spontaneous re-eruption (5-8 weeks)\n• Do NOT attempt to pull out\n• Refer if no eruption by 8 weeks\n\n**Fractures:**\n• Ellis I-II: Smooth edges, dental follow-up\n• Ellis III: Calcium hydroxide if accessible, dental referral\n\n**Main concern:** Damage to underlying permanent tooth bud (20-30% risk with severe trauma) [3]',
+    body: '**Primary teeth management is CONSERVATIVE:** [1][3]\n\n**Avulsion:**\n• NEVER reimplant — risk of damaging permanent tooth bud\n• Control bleeding with pressure\n• Soft diet 2-3 days\n• Dental follow-up 1-2 weeks\n\n**Luxation:**\n• Observation usually sufficient\n• Extract only if severely mobile and aspiration risk\n• Monitor for infection, color change\n\n**Intrusion:**\n• Allow spontaneous re-eruption (5-8 weeks)\n• Do NOT attempt to pull out\n• Refer to a pediatric dental team within a couple of days (IADT 2020); do not wait for re-eruption\n\n**Fractures:**\n• Ellis I-II: Smooth edges, dental follow-up\n• Ellis III: Calcium hydroxide if accessible, dental referral\n\n**Main concern:** Damage to underlying permanent tooth bud (20-30% risk with severe trauma) [3]',
     citation: [1, 3],
     next: 'dental-injury-type',
   
