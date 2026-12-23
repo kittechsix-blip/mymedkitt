@@ -231,3 +231,32 @@ for (const width of [320, 390, 1280]) {
     await ctx.close();
   });
 }
+
+// The atlas pictures face one way: spine and scapula left (Back), costal cartilage right (Front).
+test('no layer is mirrored, the lung is down only on Air, air sits front and top, blood back and bottom', async () => {
+  const { ctx, page, errs } = await open();
+  for (const i of [0, 1]) {
+    await page.locator(KEY).nth(i).click();
+    const d = await page.locator(`${PIC} svg[role="img"]`).evaluate(async (svg) => {
+      const inv = svg.getScreenCTM().inverse(), shown = (e) => e.getClientRects().length > 0;
+      const images = [...svg.querySelectorAll('image')].filter(shown).map((e) => { const m = inv.multiply(e.getScreenCTM()); return { href: e.getAttribute('href').split('/').pop(), a: m.a, b: m.b, d: m.d }; });
+      const mid = (q) => { const e = svg.querySelector(q); if (!shown(e)) return null; const r = e.getBoundingClientRect(), p = new DOMPoint(r.x + r.width / 2, r.y + r.height / 2).matrixTransform(inv); return [p.x, p.y]; };
+      const im = new Image(); im.src = svg.querySelector('image[href*="aim-bone"]').getAttribute('href'); await im.decode();
+      const c = document.createElement('canvas'); c.width = 900; c.height = 1100; const g = c.getContext('2d'); g.drawImage(im, 0, 0);
+      // costal cartilage is the only blue-grey part of the bone layer
+      const px = g.getImageData(0, 0, 900, 1100).data; let sum = 0, n = 0;
+      for (let k = 0; k < px.length; k += 4) if (px[k + 3] > 200 && px[k + 2] > px[k] + 8) { sum += (k / 4) % 900; n++; }
+      return { images, air: mid('[data-air] ellipse'), blood: mid('[data-blood]'), cartilage: n > 500 ? sum / n : null };
+    });
+    assert.deepEqual(d.images.map((m) => m.href).sort(), ['aim-bone.webp', 'aim-dia.webp', 'aim-liver.webp', 'aim-lung.webp']);
+    for (const m of d.images) {
+      const want = m.href === 'aim-lung.webp' && i === 0 ? 0.78 : 1;
+      assert.ok(Math.abs(m.a - want) < 0.01 && Math.abs(m.d - want) < 0.01 && Math.abs(m.b) < 0.01, `key ${i}: ${JSON.stringify(m)}`);
+    }
+    assert.ok(d.cartilage > 520, `costal cartilage is on the front (right) side: ${d.cartilage}`);
+    if (i === 0) { assert.ok(d.air[0] > 446 && d.air[1] < 514, String(d.air)); assert.equal(d.blood, null); }
+    else { assert.ok(d.blood[0] < 446 && d.blood[1] > 514, String(d.blood)); assert.equal(d.air, null); }
+  }
+  assert.deepEqual(errs, []);
+  await ctx.close();
+});
