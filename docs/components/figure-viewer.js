@@ -16,7 +16,16 @@ if (typeof window !== 'undefined')
         current.dismiss();
     }, true);
 /** Make a figure's img open the full-size viewer on tap, Enter or Space. `caption` is shown verbatim under the picture. */
-export function makeFigureFullSize(img, caption) {
+export function makeFigureFullSize(img, caption, link) {
+    if (link) {
+        link.addEventListener('click', e => {
+            if (link instanceof HTMLAnchorElement && e instanceof MouseEvent && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey))
+                return;
+            e.preventDefault();
+            openViewer(img, caption, link);
+        });
+        return;
+    }
     img.setAttribute('role', 'button');
     img.setAttribute('tabindex', '0');
     img.setAttribute('aria-label', 'Open full size image: ' + img.alt);
@@ -29,7 +38,7 @@ export function makeFigureFullSize(img, caption) {
         openViewer(img, caption);
     });
 }
-function openViewer(img, caption) {
+function openViewer(img, caption, opener = img) {
     if (current || document.querySelector('.image-lightbox-overlay'))
         return;
     const under = document.querySelector(UNDER) !== null;
@@ -195,15 +204,15 @@ function openViewer(img, caption) {
         overlay.remove();
         current = null;
         try {
-            if (img.isConnected)
-                img.focus({ preventScroll: true });
+            if (opener.isConnected)
+                opener.focus({ preventScroll: true });
         }
         catch { /* not focusable */ }
     };
     close.addEventListener('click', dismiss);
     window.addEventListener('hashchange', dismiss); // a route change, or the overlay-history Back when nothing is beneath
     document.addEventListener('keydown', onKey, true);
-    current = { overlay, opener: img, under, dismiss };
+    current = { overlay, opener, under, dismiss };
     apply();
     close.focus({ preventScroll: true });
 }

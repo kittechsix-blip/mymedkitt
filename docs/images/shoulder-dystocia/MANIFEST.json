@@ -19,9 +19,22 @@
   },
   "posterior-arm-delivery.jpg": {
     "source_url": "unknown (restored as it was)",
-    "license_tag": "RESTORED-ANDY-2026-12-09",
+    "license_tag": "Owner-confirmed publishing rights, 2026-12-23",
     "retrieval_timestamp": "2026-12-09T00:00:00Z",
     "andy_approval_commit": "Andy, 2026-12-09: \"Shoot, I am frustrated with all the images which where removed. We needed to go thru each one, one at a time, so reverse all the ones you removed recently\"",
-    "sha256": "3241f64d034d5e7bd03deeea984042e291f029b5d960d21803be3813df14226e"
+    "sha256": "3241f64d034d5e7bd03deeea984042e291f029b5d960d21803be3813df14226e",
+    "notes": "Andy confirmed ownership and requested production RAPID testing on 2026-12-23. Batch 22 artwork review."
+  },
+  "mcroberts-maneuver.jpg": {
+    "source_url": "myMedKitt 86e3d9f0, RSI Batch 22 local comparison",
+    "license_tag": "Owner-confirmed publishing rights, 2026-12-23",
+    "notes": "Andy confirmed ownership and requested production RAPID testing on 2026-12-23. Batch 22 artwork review.",
+    "sha256": "fa25e07e9d24345e51d7781b30e3f9328a1aace69b3dd39256c9ca2ad508a2a6"
+  },
+  "rotational-maneuver.jpg": {
+    "source_url": "myMedKitt 86e3d9f0, RSI Batch 22 local comparison",
+    "license_tag": "Owner-confirmed publishing rights, 2026-12-23",
+    "notes": "Andy confirmed ownership and requested production RAPID testing on 2026-12-23. Batch 22 artwork review.",
+    "sha256": "10a2ac56cf8f7f1f2dd78d4bbe8c67e3187a97f6d391771c19ebd6c4c57a490d"
   }
 }

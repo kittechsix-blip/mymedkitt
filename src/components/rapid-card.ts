@@ -11,6 +11,7 @@ import { getDrug } from '../services/drug-service.js';
 import type { TreeConfig } from '../services/tree-service.js';
 import { calcDose, fmtNum } from './drug-store.js';
 import { typesetRapidRegimen } from './rapid-dose-steps.js';
+import { makeFigureFullSize } from './figure-viewer.js';
 import { renderInlineCitations } from './reference-table.js';
 import { claimOverlayEntry } from '../services/consult-history.js';
 import { openCriticalActionsModal } from './critical-actions.js';
@@ -117,6 +118,7 @@ export function closeRapidCard(): void {
   window.removeEventListener('resize', s.syncTop);
   s.bannerObserver?.disconnect();
   window.removeEventListener('hashchange', s.navHandler);
+  s.overlay.querySelectorAll('.sd-art').forEach(a => a.parentElement?.dispatchEvent(new Event('sd-stop')));
   s.overlay.remove();
   document.body.classList.remove('rapid-open');
   if (s.opener && s.opener.isConnected) {
@@ -340,6 +342,7 @@ function setTileOpen(s: CardState, tileId: string, open: boolean): void {
     const tile = currentTiles(s).find((t) => t.id === tileId);
     if (tile) buildExpansion(s, tile, exp);
   }
+  if (!open) exp.dispatchEvent(new Event('sd-stop'));
   exp.hidden = !open;
 }
 
@@ -386,7 +389,7 @@ function onOverlayClick(e: Event): void {
 
 function trapTab(e: KeyboardEvent): void {
   if (e.key !== 'Tab' || !state) return;
-  const focusables = Array.from(state.overlay.querySelectorAll<HTMLElement>('button, input, summary, [tabindex]:not([tabindex="-1"])'))
+  const focusables = Array.from(state.overlay.querySelectorAll<HTMLElement>('button, a[href], input, summary, [tabindex]:not([tabindex="-1"])'))
     .filter((n) => !n.hasAttribute('disabled') && n.offsetParent !== null);
   if (focusables.length === 0) return;
   const first = focusables[0];
@@ -495,7 +498,92 @@ function appendExcerpts(list: HTMLElement, lines: readonly RapidExcerpt[]): void
   }
 }
 
+// Keep the opt-in artwork comparison separate from the approved strip and node data.
+const shoulderPlates: Record<string, { node: string; file: string; alt: string; caution: string }> = {
+  'mcroberts-suprapubic': {
+    node: 'sd-mcroberts', file: 'mcroberts-maneuver', alt: 'Hip flexion and suprapubic pressure',
+    caution: 'The embedded opening claim is misleading. Pelvic orientation changes, not pelvic dimensions.',
+  },
+  'woods-screw': {
+    node: 'sd-rotational', file: 'rotational-maneuver', alt: 'Two views of internal shoulder rotation',
+    caution: 'Disregard the high abdominal arrow. Never apply fundal pressure.',
+  },
+  'posterior-arm': {
+    node: 'sd-posterior-arm', file: 'posterior-arm-delivery', alt: 'Flexed arm and delivery of the wrist',
+    caution: 'The compound presentation label needs correction. This plate omits steps.',
+  },
+};
+
+function appendShoulderArt(s: CardState, tile: RapidStepsTile, exp: HTMLElement): void {
+  if (s.opts.treeId !== 'shoulder-dystocia' || s.mismatch.has(tile.id)) return;
+  const plateInfo = shoulderPlates[tile.id];
+  if (!plateInfo || !tile.nodeIds.includes(plateInfo.node)) return;
+  const id = plateInfo.node;
+  const review = new URLSearchParams(window.location.search).get('sd-art') === '22';
+  const jpg = review || id === 'sd-posterior-arm';
+  const src = 'images/shoulder-dystocia/' + plateInfo.file + (jpg ? '.jpg' : '.svg');
+  const original = s.opts.config.nodes.find(n => n.id === id)?.images?.find(i => i.src === src);
+  if (!review && !original) return;
+  const caption = review ? 'Art review only · Not for clinical use. ' + plateInfo.caution
+    : jpg ? plateInfo.caution : original?.caption ?? tile.action;
+  const wrap = el('div', 'sd-art');
+  if (review || jpg) wrap.append(el('small', undefined, caption));
+  const link = jpg ? el('button', 'sd-view', 'View illustration') : el('a', 'sd-view', 'View illustration');
+  if (link instanceof HTMLAnchorElement) link.href = src;
+  else link.type = 'button';
+  link.setAttribute('aria-label', 'View illustration · ' + tile.action);
+  const source = new Image();
+  source.src = src;
+  source.alt = review ? plateInfo.alt : original?.alt ?? tile.action;
+  makeFigureFullSize(source, caption, link);
+  wrap.append(link);
+  if (review && id !== 'sd-mcroberts') {
+    const woods = id === 'sd-rotational';
+    const play = el('button', 'sd-play', 'Play sequence');
+    play.type = 'button';
+    const frame = el('div', woods ? 'sd-panel sd-woods' : 'sd-panel sd-arm');
+    frame.hidden = true;
+    const plate = el('img');
+    plate.src = src;
+    plate.alt = plateInfo.alt;
+    const marker = el('span', 'sd-focus');
+    marker.setAttribute('aria-hidden', 'true');
+    frame.append(plate, marker);
+    const step = el('button', 'sd-step');
+    step.type = 'button';
+    step.hidden = true;
+    let timer: number | undefined;
+    const pause = () => {
+      window.clearTimeout(timer);
+      timer = undefined;
+      play.textContent = 'Play sequence';
+      frame.classList.remove('sd-playing');
+    };
+    const show = (second: boolean) => {
+      frame.hidden = step.hidden = false;
+      frame.classList.toggle('sd-second', second);
+      step.textContent = second ? '2 / 2 · Previous' : '1 / 2 · Next';
+    };
+    play.onclick = () => {
+      if (timer !== undefined) { pause(); return; }
+      show(false);
+      play.textContent = 'Pause';
+      frame.classList.add('sd-playing');
+      timer = window.setTimeout(() => {
+        show(true);
+        timer = window.setTimeout(pause, 2800);
+      }, 2800);
+    };
+    step.onclick = () => { pause(); show(!frame.classList.contains('sd-second')); };
+    exp.addEventListener('sd-stop', () => { pause(); frame.hidden = step.hidden = true; });
+    link.addEventListener('click', pause);
+    wrap.append(play, step, frame);
+  }
+  exp.append(wrap);
+}
+
 function buildSteps(s: CardState, tile: RapidStepsTile, exp: HTMLElement): void {
+  appendShoulderArt(s, tile, exp);
   const ol = el('ol', 'rapid-lines');
   appendExcerpts(ol, tile.lines);
   exp.appendChild(ol);

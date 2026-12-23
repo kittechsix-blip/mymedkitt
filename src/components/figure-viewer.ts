@@ -3,7 +3,7 @@
 // The overlay carries the shipped class image-lightbox-overlay so consult-history gives it a history entry.
 import { OVERLAY_CLOSE_FLAG, OVERLAY_SELECTOR } from '../services/consult-history.js';
 
-interface Current { overlay: HTMLElement; opener: HTMLImageElement; under: boolean; dismiss: () => void }
+interface Current { overlay: HTMLElement; opener: HTMLElement; under: boolean; dismiss: () => void }
 let current: Current | null = null;
 
 // Body-level overlays that can sit beneath the viewer (same list as consult-history, minus the lightbox).
@@ -19,7 +19,15 @@ if (typeof window !== 'undefined') window.addEventListener('hashchange', (e) => 
 }, true);
 
 /** Make a figure's img open the full-size viewer on tap, Enter or Space. `caption` is shown verbatim under the picture. */
-export function makeFigureFullSize(img: HTMLImageElement, caption: string): void {
+export function makeFigureFullSize(img: HTMLImageElement, caption: string, link?: HTMLAnchorElement | HTMLButtonElement): void {
+  if (link) {
+    link.addEventListener('click', e => {
+      if (link instanceof HTMLAnchorElement && e instanceof MouseEvent && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) return;
+      e.preventDefault();
+      openViewer(img, caption, link);
+    });
+    return;
+  }
   img.setAttribute('role', 'button');
   img.setAttribute('tabindex', '0');
   img.setAttribute('aria-label', 'Open full size image: ' + img.alt);
@@ -32,7 +40,7 @@ export function makeFigureFullSize(img: HTMLImageElement, caption: string): void
   });
 }
 
-function openViewer(img: HTMLImageElement, caption: string): void {
+function openViewer(img: HTMLImageElement, caption: string, opener: HTMLElement = img): void {
   if (current || document.querySelector('.image-lightbox-overlay')) return;
   const under = document.querySelector(UNDER) !== null;
 
@@ -139,12 +147,12 @@ function openViewer(img: HTMLImageElement, caption: string): void {
     document.removeEventListener('keydown', onKey, true);
     overlay.remove();
     current = null;
-    try { if (img.isConnected) img.focus({ preventScroll: true }); } catch { /* not focusable */ }
+    try { if (opener.isConnected) opener.focus({ preventScroll: true }); } catch { /* not focusable */ }
   };
   close.addEventListener('click', dismiss);
   window.addEventListener('hashchange', dismiss); // a route change, or the overlay-history Back when nothing is beneath
   document.addEventListener('keydown', onKey, true);
-  current = { overlay, opener: img, under, dismiss };
+  current = { overlay, opener, under, dismiss };
   apply();
   close.focus({ preventScroll: true });
 }
