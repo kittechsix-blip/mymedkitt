@@ -111,7 +111,7 @@ export const ADRENAL_INSUFFICIENCY_NODES: DecisionNode[] = [
         dose: '4 mg',
         route: 'IV',
         frequency: 'Once',
-        duration: 'Single dose if hydrocortisone unavailable',
+        duration: 'Every 24 hours until hydrocortisone is available',
         notes: 'Does NOT interfere with cortisol assay. Alternative: Methylprednisolone 40 mg IV',
       },
       monitoring: 'Hemodynamics q15-30 min until stable. Glucose q1-2h. Electrolytes q4-6h. Expected BP improvement within 1-2 hours.',
