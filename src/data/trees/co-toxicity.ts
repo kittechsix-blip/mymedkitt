@@ -246,7 +246,7 @@ export const CO_TOXICITY_NODES: DecisionNode[] = [
     type: 'question',
     module: 5,
     title: 'HBO Criteria — Does Patient Qualify?',
-    body: '**HBO Criteria Overview**\n\n**HBO accelerates CO elimination** (half-life ~20-30 min at 2.5-3 ATA) and may reduce delayed neurologic sequelae (DNS). [3][4]\n\n**Indications for HBO (ANY ONE of the following):**\n\n✓ **Loss of consciousness** at any time (even transient)\n✓ **COHb >25%** (some sources say >25-40%)\n✓ **Pregnancy** with COHb >15% or any fetal distress\n✓ **Neurologic symptoms:** confusion, ataxia, seizure, focal deficits\n✓ **Cardiac ischemia or arrhythmia:** chest pain, troponin elevation, ECG changes\n✓ **Persistent symptoms** despite 4-6 hours of NBO\n✓ **Severe metabolic acidosis** (pH <7.1)\n\n**Weiss Criteria (commonly used):** [4]\n• LOC\n• COHb >25%\n• Metabolic acidosis (base deficit >2)\n• Age >36 years',
+    body: '**HBO Criteria Overview**\n\n**HBO accelerates CO elimination** (half-life ~20-30 min at 2.5-3 ATA) and may reduce delayed neurologic sequelae (DNS). [3][4]\n\n**Indications for HBO (ANY ONE of the following):**\n\n✓ **Loss of consciousness** at any time (even transient)\n✓ **COHb >25%** (some sources say >25-40%)\n✓ **Pregnancy** with CO poisoning, regardless of COHb level or symptoms\n✓ **Neurologic symptoms:** confusion, ataxia, seizure, focal deficits\n✓ **Cardiac ischemia or arrhythmia:** chest pain, troponin elevation, ECG changes\n✓ **Persistent symptoms** despite 4-6 hours of NBO\n✓ **Severe metabolic acidosis** (pH <7.1)\n\n**Weiss Criteria (commonly used):** [4]\n• LOC\n• COHb >25%\n• Metabolic acidosis (base deficit >2)\n• Age >36 years',
     citation: [3, 4],
     calculatorLinks: [
       { id: 'co-hbo', label: 'HBO Criteria Checker' },
