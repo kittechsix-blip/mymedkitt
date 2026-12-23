@@ -409,7 +409,7 @@ If you must change the plan for the airway: [Difficult airway, bougie first](#/t
       {
         src: 'images/etco2/etco2-schem-not-in-trachea.svg',
         alt: 'Three schematic capnograph screens. First, a flat line at zero. Second, breaths that get smaller each time and fall under a dashed 7.5 mmHg line. Third, seven or more breaths of equal height well above the 7.5 mmHg line.',
-        caption: 'Top screen: no waveform. Middle: fading, not sustained. Bottom: sustained. Image: schematic traces drawn for myMedKitt from AAGBI 2021 and PUMA 2022 (7 breaths, 7.5 mmHg). Not a patient recording.',
+        caption: 'Top screen: no waveform. Middle: fading, not sustained. Bottom: sustained. Image: schematic traces drawn for myMedKitt from Association of Anaesthetists 2021 and PUMA 2022 (7 breaths, 7.5 mmHg). Not a patient recording.',
       },
     ],
   },
