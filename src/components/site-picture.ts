@@ -25,7 +25,7 @@ const FLOOR: readonly Point[] = [[424, 675], [449, 664], [473, 653], [498, 639],
 const ZONE: readonly Point[] = [...PEC, ...FLOOR.slice(1), ...[...LAT].reverse().slice(1)];
 const LABELS: ReadonlyArray<{ text: string[]; at: Point; anchor: Anchor; to: Point }> = [
   { text: ['Axilla'], at: [470, 205], anchor: 'end', to: [598, 392] },
-  { text: ['Lateral border of', 'latissimus dorsi'], at: [890, 690], anchor: 'end', to: [630, 505] },
+  { text: ['Anterior border of', 'latissimus dorsi'], at: [890, 690], anchor: 'end', to: [630, 505] },
   { text: ['5th ICS'], at: [650, 868], anchor: 'middle', to: [545, 612] },
   { text: ['Lateral border of', 'pectoralis major'], at: [152, 790], anchor: 'start', to: [481, 545] },
 ];

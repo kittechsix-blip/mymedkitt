@@ -18,7 +18,7 @@ const FLOOR = [[424, 675], [449, 664], [473, 653], [498, 639], [523, 626], [547,
 const ZONE = [...PEC, ...FLOOR.slice(1), ...[...LAT].reverse().slice(1)];
 const LABELS = [
     { text: ['Axilla'], at: [470, 205], anchor: 'end', to: [598, 392] },
-    { text: ['Lateral border of', 'latissimus dorsi'], at: [890, 690], anchor: 'end', to: [630, 505] },
+    { text: ['Anterior border of', 'latissimus dorsi'], at: [890, 690], anchor: 'end', to: [630, 505] },
     { text: ['5th ICS'], at: [650, 868], anchor: 'middle', to: [545, 612] },
     { text: ['Lateral border of', 'pectoralis major'], at: [152, 790], anchor: 'start', to: [481, 545] },
 ];
