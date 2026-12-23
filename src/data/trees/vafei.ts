@@ -177,7 +177,7 @@ export const VAFEI_NODES: DecisionNode[] = [
     type: 'info',
     module: 2,
     title: 'Antisialagogue & Drying',
-    body: '**DRY THE AIRWAY FIRST:** [3,7,8]\n\nTopical anesthesia works better on dry mucosa.\n\n**GLYCOPYRROLATE (preferred):**\n• Dose: 0.2 mg IV or 0.4 mg IM\n• Give 10-20 minutes before procedure\n• Does not cross blood-brain barrier\n• Less tachycardia than atropine\n\n**ATROPINE (alternative):**\n• Dose: 0.5-1.0 mg IV or IM\n• Faster onset than glycopyrrolate\n• More tachycardia, can cause confusion\n\n**MECHANICAL DRYING:**\n• Gauze to physically dry tongue and oropharynx\n• Suction oral secretions\n• Patient can spit into basin\n\n**TIMING:**\nIf possible, give antisialagogue 10-20 min before starting topicalization for maximum effect.',
+    body: '**DRY THE AIRWAY FIRST:** [3,7,8]\n\nTopical anesthesia works better on dry mucosa.\n\n**GLYCOPYRROLATE (preferred):**\n• Dose: 0.2 mg IV or 0.4 mg IM\n• IM: give 30-60 minutes before the procedure (DAS 2020; FDA label)\n• IV: onset within about 1 minute (FDA label); DAS states no IV lead time\n• Does not cross blood-brain barrier\n• Less tachycardia than atropine\n\n**ATROPINE (alternative):**\n• Dose: 0.5-1.0 mg IV or IM\n• Faster onset than glycopyrrolate\n• More tachycardia, can cause confusion\n\n**MECHANICAL DRYING:**\n• Gauze to physically dry tongue and oropharynx\n• Suction oral secretions\n• Patient can spit into basin\n\n**TIMING:**\nIf possible, give antisialagogue 10-20 min before starting topicalization for maximum effect.',
     citation: [3, 7, 8],
     next: 'vafei-topical',
     summary: 'Glycopyrrolate 0.2mg IV or 0.4mg IM; give 10-20 min before; dry mucosa enhances lidocaine effect',
