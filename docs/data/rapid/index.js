@@ -11,6 +11,7 @@ import { RAPID_AUB } from './aub.js';
 import { RAPID_BETA_BLOCKER_OD } from './beta-blocker-od.js';
 import { RAPID_BRADYCARDIC_ARREST } from './bradycardic-arrest.js';
 import { RAPID_BRAIN_HERNIATION } from './brain-herniation.js';
+import { RAPID_BREECH_DELIVERY } from './breech-delivery.js';
 import { RAPID_CARDIOGENIC_SHOCK } from './cardiogenic-shock.js';
 import { RAPID_CCB_OD } from './ccb-od.js';
 import { RAPID_CORD_EMERGENCIES } from './cord-emergencies.js';
@@ -56,6 +57,7 @@ export const RAPID_STRIPS = {
     [RAPID_BETA_BLOCKER_OD.treeId]: RAPID_BETA_BLOCKER_OD,
     [RAPID_BRADYCARDIC_ARREST.treeId]: RAPID_BRADYCARDIC_ARREST,
     [RAPID_BRAIN_HERNIATION.treeId]: RAPID_BRAIN_HERNIATION,
+    [RAPID_BREECH_DELIVERY.treeId]: RAPID_BREECH_DELIVERY,
     [RAPID_CARDIOGENIC_SHOCK.treeId]: RAPID_CARDIOGENIC_SHOCK,
     [RAPID_CCB_OD.treeId]: RAPID_CCB_OD,
     [RAPID_CORD_EMERGENCIES.treeId]: RAPID_CORD_EMERGENCIES,

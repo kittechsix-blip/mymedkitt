@@ -1,0 +1,27 @@
+[
+  {
+    "kind": "other",
+    "nodeIds": [
+      "breech-csection",
+      "breech-hands-off",
+      "breech-back-anterior"
+    ],
+    "text": "Not given their own tile: transfer to the OR if cesarean is possible, and no traction until the scapulae are visible. Back-anterior appears as the condition on the Hands off tile."
+  },
+  {
+    "kind": "other",
+    "tileId": "msv",
+    "nodeIds": [
+      "breech-msv"
+    ],
+    "text": "The consult places a finger in the fetal mouth on the maxilla; MSF places the fingers on the maxilla without entering the mouth. The illustration shows external cheek support."
+  },
+  {
+    "kind": "other",
+    "tileId": "head-entrapment",
+    "nodeIds": [
+      "breech-head-entrapment"
+    ],
+    "text": "The consult gives 5-10 minutes; MSF asks for delivery within 3 minutes of the umbilicus."
+  }
+]

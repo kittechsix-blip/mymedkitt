@@ -12,6 +12,7 @@ import { makeFigureFullSize } from './figure-viewer.js';
 import { renderInlineCitations } from './reference-table.js';
 import { claimOverlayEntry } from '../services/consult-history.js';
 import { openCriticalActionsModal } from './critical-actions.js';
+import { mountPinard } from './pinard-player.js';
 /** Owner decision: drug-wide contraindications and cautions are always shown on drug tiles (verbatim from the live
  *  entry, headed as drug-wide). Set to false to hide them. */
 export const RAPID_SHOW_DRUG_WARNINGS = true;
@@ -570,6 +571,9 @@ function appendShoulderArt(s, tile, exp) {
 }
 // Owner-approved illustrations, one per step, keyed "consult/step".
 const stepArt = {
+    'breech-delivery/pinard': { file: 'breech-delivery/pinard-maneuver', alt: 'Pinard maneuver: fingers behind the knee, thigh out, foot delivered' },
+    'breech-delivery/lovset': { file: 'breech-delivery/lovset-maneuver', alt: 'Lovset maneuver: grip, rotate and sweep the arm' },
+    'breech-delivery/msv': { file: 'breech-delivery/mauriceau-maneuver', alt: 'Mauriceau-Smellie-Veit maneuver for the aftercoming head' },
     'precip-delivery/head-cord': { file: 'precip-delivery/head-and-shoulders', alt: 'Delivering the head and shoulders' },
     'precip-delivery/shoulders': { file: 'precip-delivery/head-and-shoulders', alt: 'Delivering the head and shoulders' },
     'precip-delivery/placenta': { file: 'precip-delivery/placenta-delivery', alt: 'Delivering the placenta with counter-traction' },
@@ -585,6 +589,12 @@ function appendStepArt(s, tile, exp) {
     const art = stepArt[key];
     if (!art || s.mismatch.has(tile.id))
         return;
+    if (key === 'breech-delivery/pinard') {
+        const panel = el('div');
+        exp.append(panel);
+        const player = mountPinard(panel);
+        exp.addEventListener('sd-stop', player.stop);
+    }
     const fig = el('figure', 'rapid-art');
     const img = el('img');
     img.src = 'images/' + art.file + '.jpg';

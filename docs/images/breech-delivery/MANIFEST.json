@@ -112,5 +112,50 @@
     "retrieval_timestamp": "2026-12-09T00:00:00Z",
     "andy_approval_commit": "Andy, 2026-12-09: \"Shoot, I am frustrated with all the images which where removed. We needed to go thru each one, one at a time, so reverse all the ones you removed recently\"",
     "sha256": "9273a24a07725baca309a91f9a648f7497ce7eea0f5cf819e7b496063e464894"
+  },
+  "pinard-maneuver.jpg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-23T22:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-23: \"everything else is approved and can be pushed to main\"",
+    "notes": "AI-generated illustration (Google Gemini), reviewed by owner in local preview",
+    "sha256": "e92080bf56a1e9b05f8ec3aecf7a2825c199e9d677dc5ee256b0efa221c59f70"
+  },
+  "lovset-maneuver.jpg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-23T22:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-23: \"everything else is approved and can be pushed to main\"",
+    "notes": "AI-generated illustration (Google Gemini), reviewed by owner in local preview",
+    "sha256": "153f072f3fc91c345f68b46eff7c32db94b239647520e5de07ebb730d17424a4"
+  },
+  "mauriceau-maneuver.jpg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-23T22:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-23: \"everything else is approved and can be pushed to main\"",
+    "notes": "AI-generated illustration (Google Gemini), reviewed by owner in local preview",
+    "sha256": "421eb46faee43c89a47fa541f811152ad71f3919ff61d8afba396482808abdc2"
+  },
+  "pinard-stages.png": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-23T22:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-23: \"everything else is approved and can be pushed to main\"",
+    "notes": "AI-generated atlas illustration for the Pinard animation, approved by owner",
+    "sha256": "9998e4a2c3c6d73e0e8bd4c4c8895e7189a6d830cb863b02bdfbe4f70fe9f903"
+  },
+  "pinard-poster.webp": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "retrieval_timestamp": "2026-12-23T22:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-23: \"everything else is approved and can be pushed to main\"",
+    "notes": "AI-generated atlas illustration for the Pinard animation, approved by owner",
+    "sha256": "3fe07e737497efb0ad7dc0115bd8693110ac9473056a92569627d54a7f8abfce"
   }
 }
