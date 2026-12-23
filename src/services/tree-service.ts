@@ -639,6 +639,10 @@ async function loadHardcodedFallback(treeId: string): Promise<TreeConfig | null>
       const m = await import('../data/trees/calcium-disorders.js');
       return { nodes: m.CALCIUM_DISORDERS_NODES, entryNodeId: 'ca-start', categoryId: 'nephro-rheum-endo', moduleLabels: m.CALCIUM_DISORDERS_MODULE_LABELS, citations: m.CALCIUM_DISORDERS_CITATIONS, criticalActions: m.CALCIUM_DISORDERS_CRITICAL_ACTIONS };
     },
+    'extrapyramidal-symptoms': async () => {
+      const m = await import('../data/trees/extrapyramidal-symptoms.js');
+      return { nodes: m.EPS_NODES, entryNodeId: 'eps-start', categoryId: 'psychiatry', moduleLabels: m.EPS_MODULE_LABELS, citations: m.EPS_CITATIONS, criticalActions: m.EPS_CRITICAL_ACTIONS };
+    },
     'peg-g-tube': async () => {
       const m = await import('../data/trees/peg-g-tube.js');
       return { nodes: m.PEG_G_TUBE_NODES, entryNodeId: 'peg-start', categoryId: 'gastroenterology', moduleLabels: m.PEG_G_TUBE_MODULE_LABELS, citations: m.PEG_G_TUBE_CITATIONS, criticalActions: m.PEG_G_TUBE_CRITICAL_ACTIONS };

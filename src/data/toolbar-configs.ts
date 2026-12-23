@@ -202,6 +202,13 @@ export const TOOLBAR_CONFIGS: Record<string, ToolbarItem[]> = {
     { id: 'rhythm', label: 'Rhythm', icon: '💓', action: 'jump', target: 'hcm-rhythm' },
     { id: 'dispo', label: 'Dispo', icon: '✓', action: 'jump', target: 'hcm-dispo' },
   ],
+  'extrapyramidal-symptoms': [
+    { id: 'eps-start', label: 'Steps', icon: '📋', action: 'jump', target: 'eps-start', pinned: true },
+    { id: 'eps-patterns', label: 'Patterns', icon: '⏱', action: 'jump', target: 'eps-patterns', pinned: true },
+    { id: 'eps-culprits', label: 'Culprits', icon: '💊', action: 'jump', target: 'eps-culprits', pinned: true },
+    { id: 'eps-rx', label: 'Rx', icon: '💉', action: 'jump', target: 'eps-rx', pinned: true },
+    { id: 'eps-mimics', label: 'Mimics', icon: '🔍', action: 'jump', target: 'eps-mimics', pinned: true },
+  ],
   'peg-g-tube': [
     { id: 'peg-start', label: 'Steps', icon: '📋', action: 'jump', target: 'peg-start', pinned: true },
     { id: 'peg-out', label: 'Tube Out', icon: '⏱', action: 'jump', target: 'peg-out', pinned: true },
