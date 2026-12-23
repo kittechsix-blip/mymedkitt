@@ -39,8 +39,8 @@ const NODE = 'tree/chest-tube/node/ctube-dissection';
 const FILES = ['finger.webp', 'kelly.webp', 'wall.webp'];
 
 // off = true replaces the drawing with a no-op, so the same card can be read as the app drew it before.
-async function open(route = NODE, { off = false, width = 390, height = 780, missing = null } = {}) {
-  const ctx = await browser.newContext({ viewport: { width, height }, serviceWorkers: 'block', reducedMotion: 'reduce' });
+async function open(route = NODE, { off = false, width = 390, height = 780, missing = null, motion = 'reduce' } = {}) {
+  const ctx = await browser.newContext({ viewport: { width, height }, serviceWorkers: 'block', reducedMotion: motion });
   await ctx.addInitScript(() => {
     localStorage.setItem('medkitt-legal-acknowledged', 'true'); localStorage.setItem('medkitt-legal-acknowledged-date', new Date().toISOString()); localStorage.setItem('medkitt-banner-dismissed', 'true');
     window.__csp = []; document.addEventListener('securitypolicyviolation', (e) => window.__csp.push(e.violatedDirective + ' ' + e.blockedURI));
@@ -113,6 +113,44 @@ test('each step: pressed state, caption from the card text, clamp, glove and jaw
     assert.equal(s.glove, i === 4 ? '1' : '0', 'glove at step ' + (i + 1));
     assert.deepEqual(s.jaws, i === 3 ? ['rotate(-14deg)', 'rotate(12deg)'] : ['rotate(0deg)', 'rotate(0deg)'], 'jaws at step ' + (i + 1));
   }
+  assert.deepEqual(errs, []);
+  await ctx.close();
+});
+
+// Picture units are pixels of wall.webp: the lower rib runs from y=750 to y=1000 around x=465, the pleura is near x=565.
+test('the clamp and its path go over the top of the rib, with the curve turned the right way', async () => {
+  const { ctx, page, errs } = await open();
+  const pose = () => page.locator(`${PIC} svg[role="img"]`).evaluate((svg) => {
+    const m = svg.getScreenCTM().inverse().multiply(svg.querySelector('[data-kelly] image').getScreenCTM());
+    const at = (x, y) => { const p = new DOMPoint(x, y).matrixTransform(m); return [p.x, p.y]; };
+    const t = svg.querySelector('[data-track]'), n = t.getTotalLength();
+    const path = Array.from({ length: 201 }, (_, k) => t.getPointAtLength((n * k) / 200)).map((p) => [p.x, p.y]);
+    return { tip: at(895, 135), hinge: at(619, 211), turned: m.a * m.d - m.b * m.c < 0, path };
+  });
+  for (const i of [2, 3]) {
+    await page.locator(KEY).nth(i).click();
+    const p = await pose();
+    assert.ok(p.turned, 'the clamp picture is turned over at step ' + (i + 1));
+    assert.ok(p.tip[1] < 740, `tip above the rib at step ${i + 1}: ${p.tip}`);
+    assert.ok(p.hinge[0] < 400 && p.hinge[1] > p.tip[1], `handle side is outside and below at step ${i + 1}: ${p.hinge}`);
+    assert.ok(p.path[0][1] > 1000 && p.path[0][0] < 70, 'path starts at the skin, below the rib');
+    assert.ok(p.path.at(-1)[0] > 565, 'path ends inside the pleura');
+    const overRib = p.path.filter(([x]) => x > 415 && x < 515);
+    assert.ok(overRib.length > 5 && overRib.every(([, y]) => y < 750 && y > 500), 'path passes over the top of the rib, clear of the bundle above');
+  }
+  assert.ok((await pose()).tip[0] > 565, 'the clamp is through the pleura at Spread');
+  assert.deepEqual(errs, []);
+  await ctx.close();
+});
+
+test('with motion on: quick taps settle on the last step, no errors', async () => {
+  const { ctx, page, errs } = await open(NODE, { motion: 'no-preference' });
+  for (const i of [3, 4, 0, 3, 4, 2, 3, 4]) await page.locator(KEY).nth(i).click();
+  await page.waitForTimeout(1200);
+  assert.equal(await page.locator(KEY).nth(4).getAttribute('aria-pressed'), 'true');
+  const op = (q) => page.locator(`${PIC} ${q}`).evaluate((e) => getComputedStyle(e).opacity);
+  assert.equal(await op('[data-kelly]'), '0');
+  assert.equal(await op('[data-finger]'), '1');
   assert.deepEqual(errs, []);
   await ctx.close();
 });
