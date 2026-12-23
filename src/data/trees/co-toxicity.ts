@@ -374,7 +374,7 @@ export const CO_TOXICITY_NODES: DecisionNode[] = [
     type: 'question',
     module: 8,
     title: 'Disposition Decision',
-    body: '**Assess for safe discharge vs admission:**\n\n**Discharge criteria (ALL must be met):**\n• Asymptomatic\n• COHb <5%\n• Normal ECG\n• Normal troponin\n• No history of LOC\n• No neurologic symptoms\n• CO source identified and eliminated\n• Safe environment to return to\n\n**Admit if:**\n• Persistent symptoms\n• Any cardiac involvement (troponin elevation, ECG changes)\n• Pregnancy\n• LOC at any time (even if now resolved)\n• Social concerns (intentional exposure, unsafe home)\n• Unable to confirm CO source eliminated\n\n**HBO referral:**\n• If HBO indicated, patient goes to hyperbaric center\n• Post-HBO: typically observe 4-6 hours, then reassess',
+    body: '**Assess for safe discharge vs admission:**\n\n**Discharge criteria (ALL must be met):**\n• Asymptomatic\n• COHb <3% (and at least 6 hours of 100% O2 if the patient was symptomatic)\n• Normal ECG\n• Normal troponin\n• No history of LOC\n• No neurologic symptoms\n• CO source identified and eliminated\n• Safe environment to return to\n\n**Admit if:**\n• Persistent symptoms\n• Any cardiac involvement (troponin elevation, ECG changes)\n• Pregnancy\n• LOC at any time (even if now resolved)\n• Social concerns (intentional exposure, unsafe home)\n• Unable to confirm CO source eliminated\n\n**HBO referral:**\n• If HBO indicated, patient goes to hyperbaric center\n• Post-HBO: typically observe 4-6 hours, then reassess',
     citation: [1, 3],
     options: [
       {
