@@ -11986,6 +11986,18 @@ body:has(> .contextual-toolbar) footer.legal-footer {
 .dissect-picture__tag { font: 700 var(--fs, 27px) var(--font-sans); fill: #2a1b14; paint-order: stroke; stroke: #fffaf3; stroke-width: .34em; stroke-linejoin: round; }
 @media (max-width: 359px) { .dissect-picture__keys { gap: 3px; padding-left: 3px; padding-right: 3px; } .dissect-picture__keys button { padding-left: 0; padding-right: 0; font-size: 12px; } }
 @media (prefers-reduced-motion: reduce) { .dissect-picture * { transition: none !important; animation: none !important; } }
+/* Insertion Site picture: the same frame as above, with a side switch and a taller drawing */
+.site-picture .dissect-picture__stage svg { height: clamp(270px, 42vh, 400px); }
+.site-picture .dissect-picture__keys { grid-auto-columns: auto; }
+.site-picture .dissect-picture__keys button { min-width: 44px; padding: 0 5px; font-size: 13px; }
+.site-picture__sides { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; padding: 0 7px 7px; }
+.site-picture__sides button { min-width: 0; min-height: 44px; border: 1px solid rgba(138,51,36,.3); border-radius: 10px; background: #fff; font: 600 14px var(--font-sans); color: #5a2316; }
+.site-picture__sides button[aria-pressed="true"] { background: #f4e3da; border: 2px solid var(--color-primary); }
+.site-picture__layer { transition: opacity .45s; }
+.site-picture .dissect-picture__credit a { color: var(--color-primary); }
+.site-picture__disc { r: calc(var(--fs, 27px) * .72); fill: #fffaf3; stroke: #8A3324; stroke-width: 3; }
+.site-picture__num { font: 700 var(--fs, 27px) var(--font-sans); fill: #2a1b14; text-anchor: middle; }
+@media (max-width: 359px) { .site-picture .dissect-picture__keys button { padding: 0 3px; font-size: 12px; } }
 
 /* ---------- safety points as warning plates (f05) ----------
    A safety banner may be restyled, never quieted. The label is a raised plate in the banner's colour (red critical,

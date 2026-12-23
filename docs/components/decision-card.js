@@ -15,6 +15,7 @@ import { drawDispositionLanes } from './disposition-lanes.js';
 import { drawClassLadders } from './class-ladders.js';
 import { drawOrderSets } from './order-sets.js';
 import { drawDissectionPicture } from './dissection-picture.js';
+import { drawSitePicture } from './site-picture.js';
 import { isDoseCalcOptedOut } from '../data/dose-calc-optout.js';
 import { renderInlineCitations } from './reference-table.js';
 import { create3DButton } from './button-3d.js';
@@ -270,6 +271,11 @@ function renderActiveInfo(card, node, opts) {
     // Chest tube Blunt Dissection picture: directly under the title; no-op on every other card.
     try {
         drawDissectionPicture(card, node, opts.treeId);
+    }
+    catch { /* the card's own text stands */ }
+    // Chest tube Insertion Site picture: same place; no-op on every other card.
+    try {
+        drawSitePicture(card, node, opts.treeId);
     }
     catch { /* the card's own text stands */ }
     // Safety banner (always visible, above everything)

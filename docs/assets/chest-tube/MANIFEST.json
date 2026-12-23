@@ -25,5 +25,131 @@
     "andy_approval_commit": "Andy, ship press 2026-12-23, batch-23 d02",
     "notes": "Gloved finger. AI-generated, not yet reviewed.",
     "sha256": "98109c7a8f95470e1cef8ce24790d35f7408748b23dfc7e0e8d4d600e764b840"
+  },
+  "p-left-skin.webp": {
+    "source_url": "https://github.com/Z-Anatomy",
+    "license_tag": "CC BY-SA 4.0",
+    "author": "Z-Anatomy, built on BodyParts3D (c) DBCLS",
+    "retrieval_timestamp": "2026-12-23T00:00:00Z",
+    "andy_approval_commit": "Andy, ship press 2026-12-23, batch-23 d01",
+    "notes": "Insertion Site picture, skin layer, patient's left. Our render from commit 6c7f901, arm raised by moving the model. Not yet reviewed.",
+    "sha256": "16ba9340c0bfd0618f3d7ad374f1946fd05a77fae3462c3b022c875a6000bdcc"
+  },
+  "p-left-ribs.webp": {
+    "source_url": "https://github.com/Z-Anatomy",
+    "license_tag": "CC BY-SA 4.0",
+    "author": "Z-Anatomy, built on BodyParts3D (c) DBCLS",
+    "retrieval_timestamp": "2026-12-23T00:00:00Z",
+    "andy_approval_commit": "Andy, ship press 2026-12-23, batch-23 d01",
+    "notes": "Insertion Site picture, ribs layer, patient's left. Our render from commit 6c7f901, arm raised by moving the model. Not yet reviewed.",
+    "sha256": "d2d2c05721e05d1b528ec2d9386a419cf0ff21b8003df94c8f35a0d0f62b61ed"
+  },
+  "p-left-muscle.webp": {
+    "source_url": "https://github.com/Z-Anatomy",
+    "license_tag": "CC BY-SA 4.0",
+    "author": "Z-Anatomy, built on BodyParts3D (c) DBCLS",
+    "retrieval_timestamp": "2026-12-23T00:00:00Z",
+    "andy_approval_commit": "Andy, ship press 2026-12-23, batch-23 d01",
+    "notes": "Insertion Site picture, muscle layer, patient's left. Our render from commit 6c7f901, arm raised by moving the model. Not yet reviewed.",
+    "sha256": "87238c6d7461955200e9d78212bfd7b943e1aedcab5767e4ee8e6ccdc0e465b2"
+  },
+  "p-left-ics.webp": {
+    "source_url": "https://github.com/Z-Anatomy",
+    "license_tag": "CC BY-SA 4.0",
+    "author": "Z-Anatomy, built on BodyParts3D (c) DBCLS",
+    "retrieval_timestamp": "2026-12-23T00:00:00Z",
+    "andy_approval_commit": "Andy, ship press 2026-12-23, batch-23 d01",
+    "notes": "Insertion Site picture, intercostal spaces layer, patient's left. Our render from commit 6c7f901, arm raised by moving the model. Not yet reviewed.",
+    "sha256": "4f5b151b9a824232bcfa2ac9ecae3340b38ca6d0dcdc5d6b5bf6cc82eebce639"
+  },
+  "p-left-lung.webp": {
+    "source_url": "https://github.com/Z-Anatomy",
+    "license_tag": "CC BY-SA 4.0",
+    "author": "Z-Anatomy, built on BodyParts3D (c) DBCLS",
+    "retrieval_timestamp": "2026-12-23T00:00:00Z",
+    "andy_approval_commit": "Andy, ship press 2026-12-23, batch-23 d01",
+    "notes": "Insertion Site picture, lung layer, patient's left. Our render from commit 6c7f901, arm raised by moving the model. Not yet reviewed.",
+    "sha256": "e0cfcf0d5053093145793da8a70aaee715d237dae1eb0978bf371788c99c2ff6"
+  },
+  "p-left-organ.webp": {
+    "source_url": "https://github.com/Z-Anatomy",
+    "license_tag": "CC BY-SA 4.0",
+    "author": "Z-Anatomy, built on BodyParts3D (c) DBCLS",
+    "retrieval_timestamp": "2026-12-23T00:00:00Z",
+    "andy_approval_commit": "Andy, ship press 2026-12-23, batch-23 d01",
+    "notes": "Insertion Site picture, abdominal organ layer, patient's left. Our render from commit 6c7f901, arm raised by moving the model. Not yet reviewed.",
+    "sha256": "670fde06002102fdc907bc58c35d19ef714692046d70aa0c3bb1904cc90dfe82"
+  },
+  "p-left-dia.webp": {
+    "source_url": "https://github.com/Z-Anatomy",
+    "license_tag": "CC BY-SA 4.0",
+    "author": "Z-Anatomy, built on BodyParts3D (c) DBCLS",
+    "retrieval_timestamp": "2026-12-23T00:00:00Z",
+    "andy_approval_commit": "Andy, ship press 2026-12-23, batch-23 d01",
+    "notes": "Insertion Site picture, diaphragm layer, patient's left. Our render from commit 6c7f901, arm raised by moving the model. Not yet reviewed.",
+    "sha256": "6c42a8f21d3aa4fe1ac4f921eb0726bf94a68c3f17f899b39245a51d510e2277"
+  },
+  "p-right-skin.webp": {
+    "source_url": "https://github.com/Z-Anatomy",
+    "license_tag": "CC BY-SA 4.0",
+    "author": "Z-Anatomy, built on BodyParts3D (c) DBCLS",
+    "retrieval_timestamp": "2026-12-23T00:00:00Z",
+    "andy_approval_commit": "Andy, ship press 2026-12-23, batch-23 d01",
+    "notes": "Insertion Site picture, skin layer, patient's right. Our render from commit 6c7f901, arm raised by moving the model. Not yet reviewed.",
+    "sha256": "aff8cd6ddb40e18dd1765abe5f84e214a06445e21a61d88c6beb3399d4bbbb7e"
+  },
+  "p-right-ribs.webp": {
+    "source_url": "https://github.com/Z-Anatomy",
+    "license_tag": "CC BY-SA 4.0",
+    "author": "Z-Anatomy, built on BodyParts3D (c) DBCLS",
+    "retrieval_timestamp": "2026-12-23T00:00:00Z",
+    "andy_approval_commit": "Andy, ship press 2026-12-23, batch-23 d01",
+    "notes": "Insertion Site picture, ribs layer, patient's right. Our render from commit 6c7f901, arm raised by moving the model. Not yet reviewed.",
+    "sha256": "a51ef755f68f08861fd40d5663611a18fea1d847c5357388c87602dd9a892948"
+  },
+  "p-right-muscle.webp": {
+    "source_url": "https://github.com/Z-Anatomy",
+    "license_tag": "CC BY-SA 4.0",
+    "author": "Z-Anatomy, built on BodyParts3D (c) DBCLS",
+    "retrieval_timestamp": "2026-12-23T00:00:00Z",
+    "andy_approval_commit": "Andy, ship press 2026-12-23, batch-23 d01",
+    "notes": "Insertion Site picture, muscle layer, patient's right. Our render from commit 6c7f901, arm raised by moving the model. Not yet reviewed.",
+    "sha256": "6208340648126bb5ea61d99e8772c3dd6071e1729cd283f4e9501d413ce03f65"
+  },
+  "p-right-ics.webp": {
+    "source_url": "https://github.com/Z-Anatomy",
+    "license_tag": "CC BY-SA 4.0",
+    "author": "Z-Anatomy, built on BodyParts3D (c) DBCLS",
+    "retrieval_timestamp": "2026-12-23T00:00:00Z",
+    "andy_approval_commit": "Andy, ship press 2026-12-23, batch-23 d01",
+    "notes": "Insertion Site picture, intercostal spaces layer, patient's right. Our render from commit 6c7f901, arm raised by moving the model. Not yet reviewed.",
+    "sha256": "213f63e728d4b70a3a07da8d6f82a1cb75fc43f6f9d2ca95b4fd71512db8fa8e"
+  },
+  "p-right-lung.webp": {
+    "source_url": "https://github.com/Z-Anatomy",
+    "license_tag": "CC BY-SA 4.0",
+    "author": "Z-Anatomy, built on BodyParts3D (c) DBCLS",
+    "retrieval_timestamp": "2026-12-23T00:00:00Z",
+    "andy_approval_commit": "Andy, ship press 2026-12-23, batch-23 d01",
+    "notes": "Insertion Site picture, lung layer, patient's right. Our render from commit 6c7f901, arm raised by moving the model. Not yet reviewed.",
+    "sha256": "f79ba4d3b3d8b6b8111e9ef8761b64b17ea694760f506a6670a53bf9d4fadee9"
+  },
+  "p-right-organ.webp": {
+    "source_url": "https://github.com/Z-Anatomy",
+    "license_tag": "CC BY-SA 4.0",
+    "author": "Z-Anatomy, built on BodyParts3D (c) DBCLS",
+    "retrieval_timestamp": "2026-12-23T00:00:00Z",
+    "andy_approval_commit": "Andy, ship press 2026-12-23, batch-23 d01",
+    "notes": "Insertion Site picture, abdominal organ layer, patient's right. Our render from commit 6c7f901, arm raised by moving the model. Not yet reviewed.",
+    "sha256": "7a9a26acbffc2bcd40b748ec40e8930fa992ab5327530af95774c8ff2438edc6"
+  },
+  "p-right-dia.webp": {
+    "source_url": "https://github.com/Z-Anatomy",
+    "license_tag": "CC BY-SA 4.0",
+    "author": "Z-Anatomy, built on BodyParts3D (c) DBCLS",
+    "retrieval_timestamp": "2026-12-23T00:00:00Z",
+    "andy_approval_commit": "Andy, ship press 2026-12-23, batch-23 d01",
+    "notes": "Insertion Site picture, diaphragm layer, patient's right. Our render from commit 6c7f901, arm raised by moving the model. Not yet reviewed.",
+    "sha256": "eb4dfa774956e3844150033423f94161128b46d54058f51a086e4d2093147198"
   }
 }
