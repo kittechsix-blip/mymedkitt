@@ -175,16 +175,12 @@ for (const view of VIEWS) {
   });
 }
 
-test('hop-killers: Visual and RSI Card are different infographic keys', async () => {
+test('hop-killers: the RSI Card opens; no Visual key on the rail', async () => {
   const { ctx, page, errors } = await open(VIEWS[1], 'hop-killers');
+  assert.equal(await rail(page, 'Visual').count(), 0, 'the Visual button was removed 2026-12-23');
   await rail(page, 'RSI Card').click();
   await page.waitForSelector('.infographic-overlay');
   assert.deepEqual(await lit(page), ['RSI Card|true|true']);
-  await page.keyboard.press('Escape');
-  assert.deepEqual(await lit(page), []);
-  await rail(page, 'Visual').click();
-  await page.waitForSelector('.infographic-overlay');
-  assert.deepEqual(await lit(page), ['Visual|true|true']);
   await page.keyboard.press('Escape');
   assert.deepEqual(await lit(page), []);
   assert.deepEqual(errors, []);

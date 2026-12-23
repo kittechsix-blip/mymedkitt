@@ -44,6 +44,10 @@ All agent reports consolidated through me — Andy hears from one source. Treat 
 
 ---
 
+## No "Visual" infographic tool (Andy, 2026-12-23)
+
+Removed from every consult as useless. Never add a "Visual" toolbar button, a `docs/infographics/<consult>.html` page, or an infographic step to a consult build.
+
 ## Project Overview
 
 **What:** Complete UI/UX redesign of MedKitt — a mobile-first PWA for EM clinical decision trees. Pure frontend overhaul; backend, clinical content, and data models are unchanged.

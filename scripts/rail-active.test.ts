@@ -36,3 +36,11 @@ for (const id of ['brugada-syndrome', 'dka']) {
     }
   });
 }
+
+test('no consult has a "Visual" infographic button (removed 2026-12-23)', () => {
+  const ids = Object.keys(TOOLBAR_CONFIGS);
+  assert.ok(ids.length > 100, `only ${ids.length} toolbars loaded`);
+  const bad = [...ids, 'a-consult-with-no-toolbar'].filter((id) =>
+    getToolbarConfig(id).tools.some((t) => t.id === 'infographic' || t.label === 'Visual'));
+  assert.deepEqual(bad, []);
+});
