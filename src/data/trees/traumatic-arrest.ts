@@ -286,7 +286,7 @@ export const TRAUMATIC_ARREST_CRITICAL_ACTIONS = [
 
 export const TRAUMATIC_ARREST_CITATIONS: Citation[] = [
   { num: 1, text: 'Lott C, Truhlar A, Alfonzo A, et al. European Resuscitation Council Guidelines 2021: Cardiac arrest in special circumstances. Resuscitation. 2021;161:152-219.' },
-  { num: 2, text: 'Seamon MJ, Haut ER, Van Arendonk K, et al. An evidence-based approach to patient selection for emergency department thoracotomy: EAST practice management guideline. J Trauma Acute Care Surg. 2015;79(1):159-173.' },
+  { num: 2, text: 'Seamon MJ, Haut ER, Van Arendonk K, et al. An evidence-based approach to patient selection for emergency department thoracotomy: EAST practice management guideline. J Trauma Acute Care Surg. 2015;79(1):159-173. PMID: 26091330' },
   { num: 3, text: 'Burlew CC, Moore EE, Moore FA, et al. Western Trauma Association Critical Decisions in Trauma: Resuscitative thoracotomy. J Trauma Acute Care Surg. 2012;73(6):1359-1363.' },
   { num: 4, text: 'American College of Surgeons Committee on Trauma. ATLS: Advanced Trauma Life Support Student Course Manual. 10th ed. Chicago, IL: American College of Surgeons; 2018.' },
   { num: 5, text: 'Aseni P, Rizzetto F, Grande AM, Bini R, Sammartano F, Vezzulli F, Vertemati M. Emergency department resuscitative thoracotomy: Indications, surgical procedure and outcome. A narrative review. Am J Surg. 2021;221(5):1082-1092.' },
