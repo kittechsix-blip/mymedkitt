@@ -4,12 +4,10 @@
 // carry a large mortality signal; atypical sepsis, silent MI, stroke, and metabolic crisis all
 // hide here. This is the textbook geriatric front door.
 //
-// 5-Module rule-in/rule-out skeleton:
-//   1. Sick Check
-//   2. Rule In / Rule Out — per-system source hunt: entry -> gate(s) -> verdict
-//   3. Rescue / Reassess (initial bundle)
-//   4. Imaging / workup breadth
-//   5. Disposition
+// Six-step chief-complaint hub:
+//   1. Sick Check and can't-miss list
+//   2. Sorting questions, grouped (never ranked) differential, workup, negative workup
+//   3. Per-system pathways   4. Initial bundle / reassess   5. Imaging   6. Disposition
 //
 // EBM-only citations. Decision instruments (qSOFA, HEART, NIHSS) live in the toolbar, are named in the
 // nodes, and are traced to their primary derivation/validation papers in the citations export
@@ -50,6 +48,104 @@
 // ("measured boluses ... rather than a fixed 30 mL/kg blindly") sits against SSC 2026, which retains
 // the >=30 mL/kg suggestion, and against sepsis.ts, which carries 30 mL/kg. SSC 2026's position was
 // added ALONGSIDE the existing text; the directive itself was left untouched pending Andy's decision.
+const c = (id) => `[Consult](#/tree/${id})`;
+const at = (id, node) => `[Consult](#/tree/${id}/node/${node})`;
+const up = (node) => `[Work it up](#/node/${node})`;
+const dx = (name, clue, ruleOut, link) => `- **${name}** \u2014 Clue: ${clue} \u00B7 Rule out: ${ruleOut} \u00B7 ${link}`;
+const dnm = (n, name, clue, ruleOut, link) => `${n}. **${name}** \u2014 Clue: ${clue} \u00B7 Rule out: ${ruleOut} \u00B7 ${link}`;
+const START_BODY = [
+    '**\u26A0\uFE0F \u201CWeak, off, not right\u201D in an elder is high-risk. Do not accept a vague label without looking for the cause.** Atypical presentation is the rule after about 75: sepsis without fever, MI without chest pain, an acute abdomen with a soft belly, stroke as \u201Cconfusion.\u201D',
+    '',
+    '**First minutes:**',
+    '- Airway, breathing, circulation, and full vital signs **including glucose, temperature, SpO\u2082 and orthostatics** if able. A beta-blocker can blunt the heart rate, so read trends, not single numbers.',
+    '- Mental status against baseline: ask family or the facility whether this is new and fluctuating.',
+    '- ECG, medication list (new drug, dose change), last oral intake, fall history.',
+    '- **Unstable, septic, ischemic ECG or severe metabolic derangement:** resuscitate while you work up. [Sepsis](#/tree/sepsis)',
+    '- No fever does not exclude infection. One normal ECG or troponin does not exclude MI: repeat both.',
+    '',
+    '**\u26A0\uFE0F DO NOT MISS**',
+    dnm(1, 'Aortic aneurysm, ruptured', 'back, flank or abdominal pain, syncope, hypotension', 'bedside aortic ultrasound; CT angiography if stable', c('aortic-aneurysm')),
+    dnm(2, 'Carbon monoxide', 'headache, nausea or confusion, others at home ill, fuel-burning heater', 'co-oximetry; a standard pulse oximeter does not show it', c('co-toxicity')),
+    dnm(3, 'High or low potassium', 'weakness, kidney disease, diuretics, ACE inhibitor, digoxin', 'potassium and ECG', c('potassium')),
+    dnm(4, 'Hip or pelvic fracture', 'off their feet after a fall, groin pain, short or rotated leg', 'films; CT or MRI if still suspected', c('hip-fracture')),
+    dnm(5, 'Medicine toxicity', 'new, stopped or doubled medicine; anticoagulant, insulin, opioid, digoxin, lithium', 'full reconciliation, drug levels', up('unwell-meds-entry')),
+    dnm(6, 'Mesenteric ischemia', 'abdominal pain out of proportion to the exam, atrial fibrillation', 'CT angiography; a soft abdomen does not exclude it', c('mesenteric-ischemia')),
+    dnm(7, 'Metabolic crisis', 'glucose, sodium, calcium or adrenal disturbance; long-term steroids', 'glucose, electrolytes, calcium, cortisol if suspected', up('unwell-metabolic-entry')),
+    dnm(8, 'Perforated viscus', 'belly pain that may be mild, steroids, NSAIDs', 'CT; a soft abdomen does not exclude it', c('perforated-viscus')),
+    dnm(9, 'Sepsis', 'tachypnea, delirium, low-grade temperature change, leukocytosis or bandemia, even without fever', 'lactate, cultures, source search; no single score excludes it', c('sepsis')),
+    dnm(10, 'Silent MI', 'dyspnea, fatigue, delirium, nausea or syncope without chest pain', 'ECG and repeat troponin', c('nstemi')),
+    dnm(11, 'Stroke', 'new weakness, speech, vision or gait change, or sudden confusion', 'glucose, last known well, neuro exam, CT', c('stroke')),
+    dnm(12, 'Subdural hematoma', 'fall or anticoagulant with new confusion; fall may not be recalled', 'non-contrast head CT', c('head-trauma')),
+    dnm(13, 'Temperature illness', 'hypothermia that looks like sepsis or stroke; hyperthermia in heat', 'core temperature', up('unwell-trauma-temp')),
+    '',
+    '**How high-risk, in numbers (Basel BANC cohort, ED patients presenting with nonspecific complaints):** a **serious condition** \u2014 life-threatening or requiring early intervention \u2014 was identified in **59%** within 30 days, and **30-day mortality was 6%**, comparable to patients admitted with community-acquired pneumonia. Roughly **half of nonspecific presentations are reclassified to a specific diagnosis** once the workup completes. "Nonspecific" is a triage artifact, not a diagnosis, and not a reassurance. [2]',
+].join('\n');
+const DDX_BODY = [
+    'Grouped by body system and what you find. Alphabetical within each group, not ranked. A patient can belong to more than one group.',
+    '',
+    '## Infection',
+    dx('Cellulitis or skin infection', 'red warm skin, pressure sore, wound', 'full skin exam including back and heels', c('cellulitis')),
+    dx('Endocarditis', 'fever or decline with a new murmur, prosthetic valve or device', 'blood cultures, echocardiogram', c('infectious-endocarditis')),
+    dx('Influenza or COVID-19', 'cough, myalgia, facility outbreak', 'viral testing, SpO\u2082', c('influenza-covid')),
+    dx('Meningitis', 'fever, neck stiffness, new confusion', 'blood cultures and lumbar puncture; never delay antibiotics', c('meningitis')),
+    dx('Pneumonia', 'tachypnea, hypoxia, new confusion, cough may be absent', 'chest film or lung ultrasound', c('pneumonia')),
+    dx('Sepsis', 'tachypnea, delirium, falls, not eating', 'lactate, cultures, source search', c('sepsis')),
+    dx('Urinary infection (only with symptoms)', 'urinary symptoms, flank pain or fever', 'urinalysis and culture; bacteriuria alone is not the answer', c('adult-uti')),
+    '',
+    '## Heart or lung',
+    dx('Atrial fibrillation', 'irregular pulse, palpitations, falls', 'ECG and monitor', c('afib-rvr')),
+    dx('Heart failure', 'dyspnea, edema, crackles, weight gain', 'BNP, chest film, ultrasound', c('chf-exacerbation')),
+    dx('NSTEMI', 'fatigue, dyspnea or nausea without chest pain', 'repeat ECG and serial troponin', c('nstemi')),
+    dx('Pulmonary embolism', 'dyspnea, tachycardia, syncope, leg swelling', 'pretest probability, D-dimer or CT angiography', c('pe-treatment')),
+    dx('STEMI', 'ST elevation, with or without pain', 'ECG', c('stemi')),
+    '',
+    '## Brain',
+    dx('Delirium', 'acute, fluctuating inattention', 'validated screen, then find the cause', c('delirium')),
+    dx('Dementia', 'slow decline over months or years', 'collateral history; exclude delirium first', c('dementia')),
+    dx('Stroke', 'new focal deficit, gait or speech change', 'glucose, neuro exam, CT and CT angiography', c('stroke')),
+    dx('Subdural hematoma or head injury', 'fall, anticoagulant, headache, new confusion', 'non-contrast head CT', c('head-trauma')),
+    '',
+    '## Metabolic or kidney',
+    dx('Acute kidney injury', 'poor intake, vomiting, new diuretic or NSAID, low urine', 'creatinine against baseline, bladder scan', c('acute-kidney-injury')),
+    dx('Adrenal insufficiency', 'long-term steroids, hypotension, low sodium, weight loss', 'cortisol, but treat without waiting if unstable', c('adrenal-insufficiency')),
+    dx('DKA or hyperosmolar crisis', 'thirst, polyuria, dehydration, drowsiness', 'glucose, ketones, osmolality', at('diabetes-management', 'dm-hhs-management')),
+    dx('High calcium', 'confusion, constipation, thirst, cancer', 'total and ionized calcium', c('calcium-disorders')),
+    dx('High or low potassium', 'weakness, palpitations, kidney disease', 'potassium and ECG', c('potassium')),
+    dx('High or low sodium', 'confusion, falls, seizure, new diuretic or antidepressant', 'sodium and volume status', c('sodium')),
+    dx('Hypoglycemia', 'insulin or sulfonylurea, odd behavior, sweating', 'bedside glucose', c('hypoglycemia')),
+    dx('Myxedema or thyroid storm', 'cold and slow, or fast, hot and agitated', 'TSH and free T4', c('thyroid')),
+    '',
+    '## Abdomen or bleeding',
+    dx('Aortic aneurysm, ruptured', 'back, flank or abdominal pain, syncope, hypotension', 'bedside aortic ultrasound; CT angiography if stable', c('aortic-aneurysm')),
+    dx('Bowel obstruction', 'vomiting, distension, no stool or gas', 'CT abdomen and pelvis', c('bowel-obstruction-volvulus')),
+    dx('Constipation or impaction', 'no stool, overflow diarrhea, agitation', 'rectal exam', at('constipation', 'const-impaction-assess')),
+    dx('GI bleed', 'black or bloody stool, pallor, syncope', 'rectal exam, hemoglobin', c('gi-bleed-hub')),
+    dx('Mesenteric ischemia', 'pain out of proportion, atrial fibrillation', 'CT angiography', c('mesenteric-ischemia')),
+    dx('Perforated viscus', 'pain may be mild and the belly soft; steroids, NSAIDs', 'CT abdomen and pelvis', c('perforated-viscus')),
+    dx('Urinary retention', 'agitation, suprapubic fullness, dribbling', 'bladder scan', c('urinary-retention')),
+    '',
+    '## Injury, temperature or safety',
+    dx('Abuse or neglect', 'story does not fit, unexplained bruises, pressure sores, delay in care', 'examine and interview the patient alone', c('elder-mistreatment')),
+    dx('Carbon monoxide', 'headache, confusion, others at home ill', 'co-oximetry', c('co-toxicity')),
+    dx('Heat stroke', 'hot home, altered mentation', 'core temperature; cool first', c('heat-stroke')),
+    dx('Hip fracture', 'cannot bear weight, groin pain after a fall', 'films, then CT or MRI if still suspected', c('hip-fracture')),
+    dx('Hypothermia', 'cold home, found down, slow', 'core temperature', c('hypothermia')),
+    dx('Pelvic fracture', 'pelvic or groin pain after a fall', 'pelvic films or CT', c('pelvic-fracture')),
+    dx('Spinal epidural abscess or compression fracture', 'new back pain, leg weakness, fever or steroids', 'neuro exam, MRI', c('spinal-epidural-abscess')),
+    '',
+    '## Medicine',
+    dx('Anticholinergic toxicity', 'dry hot skin, large pupils, retention, delirium', 'medication list, ECG', c('anticholinergic-toxicity')),
+    dx('Bleeding on a blood thinner', 'anticoagulant with a fall, pallor or new confusion', 'CBC, coagulation tests, head CT if any head concern', c('anticoag-reversal')),
+    dx('Digoxin toxicity', 'nausea, confusion, visual change, slow or odd rhythm', 'level, potassium, ECG', c('digoxin-toxicity')),
+    dx('Lithium toxicity', 'tremor, ataxia, confusion, new NSAID or diuretic', 'lithium level, kidney function', c('lithium-toxicity')),
+    dx('Opioid or sedative excess', 'sleepy, slow breathing, new dose or patch', 'medication and patch check, capnography', c('opioid-toxicity')),
+    dx('Salicylate toxicity', 'tinnitus, tachypnea, confusion', 'salicylate level, blood gas', c('salicylate')),
+    dx('Serotonin syndrome', 'clonus, hyperreflexia, serotonergic drugs', 'medication history and exam', c('serotonin-syndrome')),
+    '',
+    '## After dangerous causes are excluded',
+    dx('Depression or self-neglect', 'withdrawn, not eating, poor hygiene', 'medical causes first', 'No consult yet \u2014 first steps: screen for suicide risk ([Suicidal Patient](#/tree/suicidal-patient)), social work'),
+    dx('Frailty and deconditioning', 'gradual loss of strength and mobility', 'medical causes first', 'No consult yet \u2014 first steps: walk test, therapy and home support before discharge'),
+].join('\n');
 export const NONSPECIFIC_UNWELL_ELDERLY_HUB_NODES = [
     // ============================================================
     // Module 1 — Sick Check
@@ -58,20 +154,61 @@ export const NONSPECIFIC_UNWELL_ELDERLY_HUB_NODES = [
         id: 'unwell-start',
         type: 'info',
         module: 1,
-        title: 'The Generally Unwell Elder — Sick Check First',
-        body: '**\u26A0\uFE0F "Weak / off / not right" in an elder is high-risk. Do NOT accept a vague label without a source hunt.** Atypical presentation is the rule after ~75: sepsis without fever, MI without chest pain, "acute abdomen" with a soft belly, stroke as "confusion."\n\n**How high-risk, in numbers (Basel BANC cohort, ED patients presenting with nonspecific complaints):** a **serious condition** \u2014 life-threatening or requiring early intervention \u2014 was identified in **59%** within 30 days, and **30-day mortality was 6%**, comparable to patients admitted with community-acquired pneumonia. Roughly **half of nonspecific presentations are reclassified to a specific diagnosis** once the workup completes. "Nonspecific" is a triage artifact, not a diagnosis, and not a reassurance. [2]\n\n**5 DO NOT MISS behind a nonspecific complaint:**\n1. **Occult sepsis** \u2014 may be afebrile / normotensive early; look for tachypnea, delirium, low-grade temp change, leukocytosis or bandemia.\n2. **Silent / atypical ACS** \u2014 dyspnea, fatigue, delirium, nausea; **get an ECG + troponin.**\n3. **Stroke presenting as confusion / weakness** \u2014 do a focused neuro exam + glucose.\n4. **Metabolic crisis** \u2014 hypo/hyperglycemia, hyponatremia, adrenal crisis, hypercalcemia.\n5. **Occult trauma / environmental** \u2014 unwitnessed fall (head bleed on anticoagulation, hip/pelvic fracture), hypo/hyperthermia.\n\n**First 60 seconds:**\n- **ABCs + vitals INCLUDING glucose, temperature, and a full set of orthostatics if able.** A "normal" HR may be blunted by beta-blockers \u2014 interpret trends, not single numbers.\n- **Mental status vs baseline** \u2014 ask family / facility: is this delirium (acute, fluctuating) off baseline?\n- **Screen:** ECG, POC glucose, temp, SpO2, medication list (polypharmacy / new drug), last oral intake, fall history.\n\n**If unstable / septic / ischemic ECG / profound metabolic derangement:** resuscitate in parallel. **If stable:** go to Rule In / Rule Out.',
-        citation: [1, 2],
-        next: 'unwell-triage',
-        summary: 'Atypical is normal in elders. Full vitals incl glucose/temp/orthostatics + ECG + mental status vs baseline. Resuscitate in parallel if unstable.',
+        title: 'The Generally Unwell Elder \u2014 Sick or Not Sick',
+        body: START_BODY,
+        citation: [1, 2, 30, 31],
+        calculatorLinks: [{ kind: 'tree', id: 'nonspecific-unwell-elderly-hub', node: 'unwell-triage', label: 'Skip to the diagnosis list' }],
         safetyLevel: 'critical',
+        next: 'unwell-ask',
     },
     // ============================================================
-    // Module 2 — Rule In / Rule Out (Source Hunt)
+    // Module 2 \u2014 Ask, Differential, Workup
+    // ============================================================
+    {
+        id: 'unwell-ask',
+        type: 'info',
+        module: 2,
+        title: 'The Unwell Elder \u2014 Five Questions',
+        body: '1. **What changed from usual, and since when?**\n- New confusion, weakness, or speech or gait change \u2192 **Brain**\n- Gradual decline, off food or drink, less mobile \u2192 **Metabolic or kidney**\n- Low mood or not coping, and dangerous causes already excluded \u2192 **After dangerous causes are excluded**\n\n2. **Any fall, even a small one, off their feet, a cold or hot home, or concern about care?**\n- Yes \u2192 **Injury, temperature or safety**\n\n3. **What medicines are new, stopped or doubled?**\n- Any change, anticoagulant, insulin, sedative or opioid \u2192 **Medicine**\n\n4. **Fever, low temperature, fast breathing or abdominal pain?**\n- Fever, low temperature, fast breathing, wound or urinary symptoms \u2192 **Infection**\n- Abdominal pain, vomiting, no stool or urine, black or bloody stool \u2192 **Abdomen or bleeding**\n\n5. **Chest discomfort, breathlessness, fainting or palpitations?**\n- Yes, or no clear answer to the questions above: get the ECG anyway \u2192 **Heart or lung**',
+        citation: [1, 2],
+        next: 'unwell-ddx',
+    },
+    {
+        id: 'unwell-ddx',
+        type: 'info',
+        module: 2,
+        title: 'The Unwell Elder \u2014 Differential',
+        body: DDX_BODY,
+        citation: [1, 2, 9, 22, 28, 30, 31],
+        next: 'unwell-workup',
+    },
+    {
+        id: 'unwell-workup',
+        type: 'info',
+        module: 2,
+        title: 'The Unwell Elder \u2014 Workup',
+        body: '**For everyone**\n- Vital signs with glucose, temperature and SpO\u2082; orthostatics if able.\n- ECG and troponin. CBC, chemistry with sodium, calcium, potassium and kidney function, lactate, urinalysis.\n- Medication reconciliation, collateral history, full skin exam, bladder and rectal check.\n\n**By group**\n\n| Concern | Add |\n|---|---|\n| Infection | Blood cultures, chest film, urine culture if symptoms |\n| Heart or lung | Serial troponin, repeat ECG, BNP, chest film |\n| Brain | Delirium screen, head CT for a fall, anticoagulant or focal deficit |\n| Metabolic or kidney | TSH, cortisol, magnesium, phosphate, VBG |\n| Abdomen or bleeding | CT abdomen and pelvis, type and screen |\n| Injury or safety | Hip and pelvis films, CK if found down, examine alone |\n| Medicine | Drug levels, coagulation tests |\n\n**What results mean**\n- No fever does not exclude infection.\n- One normal ECG or troponin does not exclude MI. Repeat both.\n- Bacteria in the urine is not a diagnosis. Keep looking [28].\n- Normal tests do not explain a patient who is not back to baseline.\n- Nothing found and the patient is well: [negative workup](#/node/unwell-negative).',
+        citation: [1, 2, 28],
+        next: 'unwell-triage',
+    },
+    {
+        id: 'unwell-negative',
+        type: 'result',
+        module: 2,
+        title: 'Negative Workup \u2014 Observe or Discharge',
+        body: '**Observe or admit**\n- Not back to functional baseline, even with normal tests.\n- Abnormal vital sign or lab trend, high-risk medicine concern, unsafe at home, or suspected abuse or neglect.\n\n**Discharge only when**\n- The patient is back to baseline and can eat, drink, toilet and walk as usual.\n- Collateral history confirms baseline and there are capable supports.\n- Medicines are reconciled and fall safety is addressed.\n- Follow-up is booked within 48 to 72 hours.\n\n**Return precautions**\nReturn for worsening confusion, fever, chest pressure or breathlessness, weakness on one side, a new fall, not eating or drinking, black or bloody stool, or getting worse instead of better.',
+        recommendation: 'Discharge only the elder who is back to baseline, has safe support and has follow-up booked within 48 to 72 hours.',
+        citation: [1, 2, 10],
+        safetyLevel: 'warning',
+        confidence: 'recommended',
+    },
+    // ============================================================
+    // Module 3 — Rule In / Rule Out (Source Hunt)
     // ============================================================
     {
         id: 'unwell-triage',
         type: 'question',
-        module: 2,
+        module: 3,
         title: 'Rule In / Rule Out — Systematic Source Hunt',
         body: 'The vague elder needs a broad, structured search. Start with the most dangerous cause that fits and work through each body system. For each one, reach one of three answers: **ruled out**, **needs more testing**, or **confirmed: treat**. If it is ruled out, come back here and work the next one. **Cast a wide net early; anchoring is the enemy.**\n\n**Related hubs \u2014 use the one that matches the dominant finding:** if the leading problem is a **change in mental status**, work [Altered Mental Status Hub](#/tree/altered-mental-status-hub). If it is **true motor weakness** rather than global "off," work [Generalized Weakness Hub](#/tree/generalized-weakness-hub). This hub is for the elder whose complaint refuses to localize at all.',
         options: [
@@ -81,7 +218,8 @@ export const NONSPECIFIC_UNWELL_ELDERLY_HUB_NODES = [
             { label: 'Metabolic / endocrine crisis', description: 'Glucose, Na, Ca, adrenal, thyroid', next: 'unwell-metabolic-entry', urgency: 'urgent' },
             { label: 'Occult trauma / environmental', description: 'Unwitnessed fall, head bleed, hip fx, temp derangement', next: 'unwell-trauma-entry', urgency: 'urgent' },
             { label: 'Medication / polypharmacy adverse event', description: 'New drug, interaction, over-anticoagulation, toxicity', next: 'unwell-meds-entry', urgency: 'urgent' },
-            { label: 'None fit — broad screen negative, stable', description: 'Initial bundle + reassess', next: 'unwell-rescue' },
+            { label: 'No cause yet, stable: send the broad screen', description: 'Initial bundle + reassess', next: 'unwell-rescue' },
+            { label: 'None of these fit, stable: well-appearing, no red flags', description: 'Observe or discharge criteria', next: 'unwell-negative' },
         ],
         citation: [1, 2],
         summary: 'Start with the most dangerous cause that fits. Rule it out, keep testing, or confirm and treat. Anchoring is the enemy.',
@@ -91,7 +229,7 @@ export const NONSPECIFIC_UNWELL_ELDERLY_HUB_NODES = [
     {
         id: 'unwell-sepsis-entry',
         type: 'question',
-        module: 2,
+        module: 3,
         title: 'Occult Sepsis — Source & Physiology',
         body: '**Elders septic without classic signs:** delirium, functional decline, falls, or anorexia may be the ONLY presentation. Fever can be absent (or hypothermia present). Hunt every source: **urine (but do NOT anchor on asymptomatic bacteriuria), lungs, skin/soft tissue, intra-abdominal, CNS, lines/devices.** Use **qSOFA** (RR\u226522, SBP\u2264100, altered) as a bedside prompt \u2014 a low qSOFA does NOT exclude sepsis.\n\n**Screening-tool basis note (SSC 2021 and 2026):** the Surviving Sepsis Campaign recommends **against qSOFA as a *single* screening tool** and favors **NEWS, NEWS2, MEWS or SIRS**, which are more sensitive. In the Sepsis-3 derivation only ~24% of infected patients scored qSOFA \u22652, yet that minority carried ~70% of the poor outcomes \u2014 qSOFA is a **specific alarm, not a sensitive filter**. Sepsis remains a clinical diagnosis; no single score or biomarker rules it in or out. [15][3][20]\n\n**Why the urine misleads \u2014 asymptomatic bacteriuria prevalence in elders:** community-dwelling **15\u201350%**, nursing-home residents **25\u201350%**, chronically catheterized **up to 100%**. IDSA recommends against screening for or treating ASB outside pregnancy and pre-urologic procedures that breach mucosa. A positive UA in a vague elder is more likely background noise than the answer. [28]',
         options: [
@@ -105,9 +243,9 @@ export const NONSPECIFIC_UNWELL_ELDERLY_HUB_NODES = [
     {
         id: 'unwell-sepsis-verdict',
         type: 'result',
-        module: 2,
+        module: 3,
         title: 'Sepsis / Serious Infection — Treat',
-        body: 'Open [Sepsis](#/tree/sepsis). Route to the source consult as it declares: [Adult UTI](#/tree/adult-uti) \u00B7 [Pneumonia](#/tree/pneumonia) \u00B7 [Meningitis](#/tree/meningitis).\n\n**Next hour (source-directed):**\n- **Cultures before antibiotics** (blood \u00D7 2, urine, sputum, CSF if CNS concern) \u2014 do not delay antibiotics for LP in a toxic patient.\n- **Broad-spectrum antibiotics within 1 h**, narrowed to the suspected source and local antibiogram.\n- **Balanced-crystalloid resuscitation** with cardiac/renal caution in elders \u2014 give measured boluses and reassess (lung exam, POCUS) rather than a fixed 30 mL/kg blindly.\n- Lactate, CBC, CMP, cultures; source control (drain/catheter) as needed.\n- **Do not treat asymptomatic bacteriuria** \u2014 a positive UA in a vague elder does not close the workup; keep hunting other sources.\n\n**Guideline currency (Surviving Sepsis Campaign 2026):** antimicrobials **immediately, ideally within 1 h**, for possible, probable or definite **septic shock** and for **probable or definite sepsis without shock**. For **possible sepsis without shock**, a conditional recommendation permits **rapid assessment first, with antimicrobials within 3 h** if infection remains the leading explanation \u2014 which is exactly the vague elder in front of you. On volume, SSC 2026 **retains the suggestion of at least 30 mL/kg IV crystalloid within the first 3 h** for sepsis-induced hypoperfusion or shock (conditional recommendation, low certainty), dosed on **actual body weight** \u2014 adjusted or ideal body weight if BMI >30. The measured-bolus method above is the safe *way to deliver* that volume in a frail elder with fixed cardiac output; it is **not** a license to under-resuscitate. See [Sepsis](#/tree/sepsis) for the full fluid and pressor sequence. [3][20]',
+        body: 'Open [Sepsis](#/tree/sepsis). Once the source is clear, open its consult: [Adult UTI](#/tree/adult-uti) \u00B7 [Pneumonia](#/tree/pneumonia) \u00B7 [Meningitis](#/tree/meningitis).\n\n**Next hour (source-directed):**\n- **Cultures before antibiotics** (blood \u00D7 2, urine, sputum, CSF if CNS concern) \u2014 do not delay antibiotics for LP in a toxic patient.\n- **Broad-spectrum antibiotics within 1 h**, narrowed to the suspected source and local antibiogram.\n- **Balanced-crystalloid resuscitation** with cardiac/renal caution in elders \u2014 give measured boluses and reassess (lung exam, POCUS) rather than a fixed 30 mL/kg blindly.\n- Lactate, CBC, CMP, cultures; source control (drain/catheter) as needed.\n- **Do not treat asymptomatic bacteriuria** \u2014 a positive UA in a vague elder does not close the workup; keep hunting other sources.\n\n**Guideline currency (Surviving Sepsis Campaign 2026):** antimicrobials **immediately, ideally within 1 h**, for possible, probable or definite **septic shock** and for **probable or definite sepsis without shock**. For **possible sepsis without shock**, a conditional recommendation permits **rapid assessment first, with antimicrobials within 3 h** if infection remains the leading explanation \u2014 which is exactly the vague elder in front of you. On volume, SSC 2026 **retains the suggestion of at least 30 mL/kg IV crystalloid within the first 3 h** for sepsis-induced hypoperfusion or shock (conditional recommendation, low certainty), dosed on **actual body weight** \u2014 adjusted or ideal body weight if BMI >30. The measured-bolus method above is the safe *way to deliver* that volume in a frail elder with fixed cardiac output; it is **not** a license to under-resuscitate. See [Sepsis](#/tree/sepsis) for the full fluid and pressor sequence. [3][20]',
         recommendation: 'Cultures then broad-spectrum abx within 1 h; measured crystalloid with cardiopulmonary reassessment; source control. Never anchor on asymptomatic bacteriuria.',
         citation: [3, 20],
         safetyLevel: 'critical',
@@ -116,7 +254,7 @@ export const NONSPECIFIC_UNWELL_ELDERLY_HUB_NODES = [
     {
         id: 'unwell-sepsis-excluded',
         type: 'result',
-        module: 2,
+        module: 3,
         title: 'Sepsis — Unlikely (Beware Bacteriuria Anchoring)',
         body: 'No sepsis physiology and no convincing source make serious infection less likely now. **The classic geriatric error is stopping at a positive urinalysis** \u2014 asymptomatic bacteriuria is common in elders and treating it does not explain a vague decline. Keep the source hunt open.\n\n**Re-image / reassess** if delirium worsens, temperature trends, or lactate rises. Go back to Rule In / Rule Out and work the next cause.',
         recommendation: 'Sepsis unlikely now; do NOT treat asymptomatic bacteriuria as the cause; keep hunting and reassess if delirium/temp/lactate worsen.',
@@ -129,7 +267,7 @@ export const NONSPECIFIC_UNWELL_ELDERLY_HUB_NODES = [
     {
         id: 'unwell-cardiac-entry',
         type: 'question',
-        module: 2,
+        module: 3,
         title: 'Silent / Atypical Cardiac — ECG',
         body: 'Painless MI is not a rarity in this population, and the usual "about a third" figure **understates the risk in the oldest patients.** In the National Registry of Myocardial Infarction (434,877 confirmed MIs), **33% presented without chest pain overall** \u2014 but the proportion is steeply age-dependent: in patients **over 85, only ~40% report chest pain at all**, meaning roughly **60% of MIs in the very old are painless.** [22][23]\n\n**What they present with instead:** dyspnea (~49%), diaphoresis (~26%), nausea/vomiting (~24%), syncope or near-syncope (~19%), plus fatigue, weakness and new confusion. Patients without chest pain wait longer to present, are **less likely to receive reperfusion, aspirin, beta-blockers or heparin**, and carry substantially higher adjusted in-hospital mortality (23.3% vs 9.3% in NRMI). The penalty for missing it is paid twice \u2014 once in the miss, again in the withheld therapy.\n\n**Get an ECG + troponin on every unwell elder.** Also screen for new arrhythmia (rapid AF, complete heart block) and decompensated heart failure as the "generally unwell" driver.',
         options: [
@@ -143,7 +281,7 @@ export const NONSPECIFIC_UNWELL_ELDERLY_HUB_NODES = [
     {
         id: 'unwell-cardiac-verdict',
         type: 'result',
-        module: 2,
+        module: 3,
         title: 'Cardiac Cause — Treat',
         body: '**ACS:** open [STEMI](#/tree/stemi) or [NSTEMI](#/tree/nstemi). Aspirin, ECG-driven pathway, serial troponin; use HEART/GRACE to risk-stratify NSTE presentations.\n\n**Unstable arrhythmia** (rapid AF with instability, high-grade AV block): rate/rhythm control or pacing per ACLS.\n\n**Decompensated heart failure:** treat congestion (diuresis, NIV for pulmonary edema) and hunt the trigger (ischemia, arrhythmia, infection, non-adherence).\n\nAdmit for monitoring; cardiology involvement per severity.',
         recommendation: 'ACS \u2192 ASA + ECG pathway + serial troponin; unstable arrhythmia \u2192 ACLS; decompensated HF \u2192 treat congestion + find trigger.',
@@ -154,7 +292,7 @@ export const NONSPECIFIC_UNWELL_ELDERLY_HUB_NODES = [
     {
         id: 'unwell-cardiac-excluded',
         type: 'result',
-        module: 2,
+        module: 3,
         title: 'Cardiac Cause — Unlikely',
         body: 'A non-ischemic ECG with a flat troponin and no arrhythmia or heart-failure signs makes an acute cardiac cause less likely. **In elders, use serial troponin + repeat ECG** if the story is at all concerning \u2014 a single set does not clear silent ischemia.\n\nGo back to Rule In / Rule Out and work the next cause.',
         recommendation: 'Cardiac cause unlikely now; serial troponin + repeat ECG if the presentation stays concerning.',
@@ -167,7 +305,7 @@ export const NONSPECIFIC_UNWELL_ELDERLY_HUB_NODES = [
     {
         id: 'unwell-neuro-entry',
         type: 'question',
-        module: 2,
+        module: 3,
         title: 'Neurologic — Stroke vs Delirium',
         body: '**Check a glucose first** (hypoglycemia mimics stroke). Then distinguish an **acute focal deficit** (stroke \u2014 time-critical) from **delirium** (acute, fluctuating global inattention off baseline). A posterior stroke can present as isolated vertigo, ataxia, or "confusion" without obvious weakness \u2014 examine gait, eye movements, and coordination.',
         options: [
@@ -182,7 +320,7 @@ export const NONSPECIFIC_UNWELL_ELDERLY_HUB_NODES = [
     {
         id: 'unwell-neuro-stroke',
         type: 'result',
-        module: 2,
+        module: 3,
         title: 'Acute Stroke Syndrome — Treat',
         body: 'Open [Stroke](#/tree/stroke).\n\n**Next minutes:** confirm glucose, establish last-known-well, **NIHSS**, emergent non-contrast head CT \u00B1 CTA/perfusion, activate stroke pathway for thrombolysis / thrombectomy eligibility. Do not let "the patient is just confused" delay the clock \u2014 posterior and "confusion-predominant" strokes are missed this way.',
         recommendation: 'Glucose + last-known-well + NIHSS + emergent CT/CTA; activate stroke pathway. Beware confusion-predominant/posterior strokes.',
@@ -193,9 +331,9 @@ export const NONSPECIFIC_UNWELL_ELDERLY_HUB_NODES = [
     {
         id: 'unwell-neuro-delirium',
         type: 'result',
-        module: 2,
+        module: 3,
         title: 'Delirium — Find the Cause',
-        body: 'Open [Delirium](#/tree/delirium). **Delirium is a symptom, not a diagnosis** \u2014 it demands a cause hunt (infection, drugs, metabolic, hypoxia, pain, urinary retention/constipation, stroke, cardiac).\n\n**Prevalence and detection \u2014 the numbers you should hold:** pooled prevalence of delirium in older ED patients is **15.2% (95% CI 12.5\u201318.0%)** across 30 studies and 19,534 patients \u2014 not the 20\u201330% often quoted. That is one in seven, which is common enough to screen for and uncommon enough that you will not find it by gestalt alone. **Emergency clinicians miss 57\u201383% of delirium when no structured screen is used**, and hypoactive delirium \u2014 the quiet, withdrawn, "just tired" elder \u2014 is the subtype most often missed and the one with the worse outcome. [21][26]\n\n**Use a validated tool, not impression.** The 2026 GRADE-based ED delirium guideline (Geriatric ED Guidelines 2.0 work group) suggests, all as **conditional recommendations on very low certainty evidence**:\n- **To rule delirium IN or OUT:** 4AT, bCAM, CAM-ICU, mCAM-ED, AMT-4, or RASS \u2014 any one of these, chosen for your workflow.\n- **To rule delirium OUT only:** the **Delirium Triage Screen (DTS)** \u2014 it is a sensitive triage filter, not a confirmatory test. A positive DTS must be followed by a confirmatory tool.\n- **Screen at-risk older patients**, do not wait for the nurse to flag agitation. Agitation-triggered screening finds hyperactive delirium and misses the hypoactive majority.\n\n**Who to screen \u2014 high-certainty risk factors (GEDG 2.0):** pre-existing **cognitive impairment (OR 4.46)** \u00B7 **nursing-home residence (OR 3.45)** \u00B7 **prior stroke (OR 3.20)** \u00B7 **hearing impairment (OR 2.57)** \u00B7 **ED length of stay over 10 h (OR 2.23)**. The last one is the only one you control. Prevalence rises to roughly **40% in elders arriving from a nursing home.**\n\n- Full workup: vitals incl. glucose + SpO2, medication review, CBC, CMP, UA (interpret cautiously), ECG, consider CT head (esp. anticoagulated, focal signs, fall).\n- **Non-pharmacologic first:** reorient, hydrate, mobilize, treat pain, restore sleep-wake, remove tethers.\n- Reserve low-dose antipsychotics for dangerous agitation; **avoid benzodiazepines** (except alcohol/benzo withdrawal) \u2014 they worsen delirium.\n\n**Where the "avoid benzodiazepines" default inverts \u2014 three exceptions, not one.** The rule above is correct as a default and dangerously wrong in three settings, where a benzodiazepine is the drug of **choice**, not the drug to avoid:\n1. **Alcohol or sedative-hypnotic withdrawal** \u2014 GABA-ergic replacement is the treatment; an antipsychotic lowers the seizure threshold and treats nothing.\n2. **Sympathomimetic toxicity** (cocaine, methamphetamine, synthetic cathinones) \u2014 a benzodiazepine addresses the catecholamine surge, hyperthermia and tachycardia; an antipsychotic worsens hyperthermia and QT.\n3. **Catatonia** \u2014 responds to lorazepam and is worsened by antipsychotics, which can precipitate neuroleptic malignant syndrome.\nThis mirrors the carve-out already carried in [Organic vs Psychiatric](#/tree/organic-vs-psych). Note that the ACEP 2024 severe-agitation clinical policy explicitly **excludes patients over 65** from its recommendations \u2014 there is no society-endorsed agitation regimen for this exact population, which is another reason to exhaust non-pharmacologic measures first. [29]',
+        body: 'Open [Delirium](#/tree/delirium). **Delirium is a symptom, not a diagnosis** \u2014 it demands a cause hunt (infection, drugs, metabolic, hypoxia, pain, urinary retention/constipation, stroke, cardiac).\n\n**Prevalence and detection \u2014 the numbers you should hold:** pooled prevalence of delirium in older ED patients is **15.2% (95% CI 12.5\u201318.0%)** across 30 studies and 19,534 patients \u2014 not the 20\u201330% often quoted. That is one in seven, which is common enough to screen for and uncommon enough that you will not find it by gestalt alone. **Emergency clinicians miss 57\u201383% of delirium when no structured screen is used**, and hypoactive delirium \u2014 the quiet, withdrawn, "just tired" elder \u2014 is the subtype most often missed and the one with the worse outcome. [21][26]\n\n**Use a validated tool, not impression.** The 2026 GRADE-based ED delirium guideline (Geriatric ED Guidelines 2.0 work group) suggests, all as **conditional recommendations on very low certainty evidence**:\n- **To rule delirium IN or OUT:** 4AT, bCAM, CAM-ICU, mCAM-ED, AMT-4, or RASS \u2014 any one of these, chosen for your setting.\n- **To rule delirium OUT only:** the **Delirium Triage Screen (DTS)** \u2014 it is a sensitive triage filter, not a confirmatory test. A positive DTS must be followed by a confirmatory tool.\n- **Screen at-risk older patients**, do not wait for the nurse to flag agitation. Agitation-triggered screening finds hyperactive delirium and misses the hypoactive majority.\n\n**Who to screen \u2014 high-certainty risk factors (GEDG 2.0):** pre-existing **cognitive impairment (OR 4.46)** \u00B7 **nursing-home residence (OR 3.45)** \u00B7 **prior stroke (OR 3.20)** \u00B7 **hearing impairment (OR 2.57)** \u00B7 **ED length of stay over 10 h (OR 2.23)**. The last one is the only one you control. Prevalence rises to roughly **40% in elders arriving from a nursing home.**\n\n- Full workup: vitals incl. glucose + SpO2, medication review, CBC, CMP, UA (interpret cautiously), ECG, consider CT head (esp. anticoagulated, focal signs, fall).\n- **Non-pharmacologic first:** reorient, hydrate, mobilize, treat pain, restore sleep-wake, remove tethers.\n- Reserve low-dose antipsychotics for dangerous agitation; **avoid benzodiazepines** (except alcohol/benzo withdrawal) \u2014 they worsen delirium.\n\n**Where the "avoid benzodiazepines" default inverts \u2014 three exceptions, not one.** The rule above is correct as a default and dangerously wrong in three settings, where a benzodiazepine is the drug of **choice**, not the drug to avoid:\n1. **Alcohol or sedative-hypnotic withdrawal** \u2014 GABA-ergic replacement is the treatment; an antipsychotic lowers the seizure threshold and treats nothing.\n2. **Sympathomimetic toxicity** (cocaine, methamphetamine, synthetic cathinones) \u2014 a benzodiazepine addresses the catecholamine surge, hyperthermia and tachycardia; an antipsychotic worsens hyperthermia and QT.\n3. **Catatonia** \u2014 responds to lorazepam and is worsened by antipsychotics, which can precipitate neuroleptic malignant syndrome.\nThis mirrors the carve-out already carried in [Organic vs Psychiatric](#/tree/organic-vs-psych). Note that the ACEP 2024 severe-agitation clinical policy explicitly **excludes patients over 65** from its recommendations \u2014 there is no society-endorsed agitation regimen for this exact population, which is another reason to exhaust non-pharmacologic measures first. [29]',
         recommendation: 'Screen with a validated tool (4AT/bCAM/CAM-ICU/mCAM-ED/AMT-4/RASS; DTS to rule out only). Delirium = cause hunt (infection/drugs/metabolic/hypoxia/retention/stroke). Non-pharm first; avoid benzodiazepines.',
         citation: [6, 10, 11, 21, 26, 29],
         safetyLevel: 'warning',
@@ -204,7 +342,7 @@ export const NONSPECIFIC_UNWELL_ELDERLY_HUB_NODES = [
     {
         id: 'unwell-neuro-excluded',
         type: 'result',
-        module: 2,
+        module: 3,
         title: 'Acute Neurologic Cause — Unlikely',
         body: 'No acute focal deficit and no change from cognitive baseline make an acute neurologic cause less likely. **Confirm baseline with a collateral history** \u2014 families often normalize slow decline. If there is any doubt about acuity, image and reassess.\n\nGo back to Rule In / Rule Out and work the next cause.',
         recommendation: 'Acute neuro cause unlikely; confirm baseline via collateral history; image if acuity is uncertain.',
@@ -217,7 +355,7 @@ export const NONSPECIFIC_UNWELL_ELDERLY_HUB_NODES = [
     {
         id: 'unwell-metabolic-entry',
         type: 'question',
-        module: 2,
+        module: 3,
         title: 'Metabolic / Endocrine — Panel',
         body: 'Send a broad panel: **glucose, sodium, calcium, potassium, renal function, TSH, and (if suggestive) cortisol.** Hyponatremia, hyper/hypoglycemia, hypercalcemia, uremia, thyroid storm/myxedema, and adrenal crisis all present as nonspecific decline in elders.',
         options: [
@@ -231,7 +369,7 @@ export const NONSPECIFIC_UNWELL_ELDERLY_HUB_NODES = [
     {
         id: 'unwell-metabolic-verdict',
         type: 'result',
-        module: 2,
+        module: 3,
         title: 'Metabolic / Endocrine Crisis — Treat',
         body: '- **Hypoglycemia:** open [Hypoglycemia](#/tree/hypoglycemia) \u2014 treat immediately (D50 / glucagon), then find the cause (sulfonylurea, insulin, sepsis, renal, adrenal); admit sulfonylurea/long-acting insulin events for recurrence.\n- **Hyperglycemic crisis:** open [DKA](#/tree/dka) (or HHS pathway) \u2014 fluids, electrolytes (K+ before insulin), insulin, treat trigger.\n- **Adrenal crisis:** open [Adrenal Insufficiency](#/tree/adrenal-insufficiency) \u2014 **hydrocortisone 100 mg IV** + fluids; do not wait for cortisol result if the picture fits.\n- **Hyponatremia:** correct at a **safe rate (\u22648 mEq/L per 24 h)** to avoid osmotic demyelination; treat by volume status + acuity.\n- **Hypercalcemia:** IV fluids first, then calcitonin / bisphosphonate; hunt malignancy / hyperparathyroidism.\n- **Thyroid:** myxedema coma (levothyroxine + hydrocortisone) or thyroid storm per pathway.',
         recommendation: 'Correct the derangement by acuity: hypoglycemia now; adrenal crisis \u2192 hydrocortisone empirically; hyponatremia \u2264 8 mEq/L/24 h; treat the underlying cause.',
@@ -242,7 +380,7 @@ export const NONSPECIFIC_UNWELL_ELDERLY_HUB_NODES = [
     {
         id: 'unwell-metabolic-excluded',
         type: 'result',
-        module: 2,
+        module: 3,
         title: 'Metabolic Cause — Unlikely',
         body: 'A normal broad metabolic/endocrine panel makes a metabolic crisis unlikely as the driver. Recheck if the clinical picture evolves or if a targeted test (e.g., random cortisol, ionized calcium) was not yet sent.\n\nGo back to Rule In / Rule Out and work the next cause.',
         recommendation: 'Metabolic cause unlikely on a normal panel; send targeted tests (cortisol, ionized Ca) if suggested and reassess.',
@@ -255,7 +393,7 @@ export const NONSPECIFIC_UNWELL_ELDERLY_HUB_NODES = [
     {
         id: 'unwell-trauma-entry',
         type: 'question',
-        module: 2,
+        module: 3,
         title: 'Occult Trauma / Environmental Causes',
         body: 'Ask about **unwitnessed falls** (a "found down" elder is trauma until proven otherwise). On anticoagulation, an intracranial bleed can present as isolated confusion. Screen for hip/pelvic fracture (pain, inability to bear weight, leg shortening/rotation) and temperature extremes (hypothermia can look like sepsis or stroke; hyperthermia/heat illness in summer).',
         options: [
@@ -271,7 +409,7 @@ export const NONSPECIFIC_UNWELL_ELDERLY_HUB_NODES = [
     {
         id: 'unwell-trauma-head',
         type: 'result',
-        module: 2,
+        module: 3,
         title: 'Suspected Intracranial Injury — Image',
         body: '**Non-contrast head CT now** for any anticoagulated / antiplatelet elder with a fall or head strike, or any focal deficit / decreased GCS \u2014 delayed bleeds occur; consider a period of observation \u00B1 repeat CT for anticoagulated patients even with an initially normal scan.\n\n**If bleed:** reverse anticoagulation emergently (per agent \u2014 e.g., 4-factor PCC + vitamin K for warfarin, 4-factor PCC for factor-Xa inhibitors (andexanet alfa no longer marketed in the US), idarucizumab for dabigatran), neurosurgery consult, BP control, admit.\n\n**Calibrate the delayed-bleed fear \u2014 it is real but small.** In a multicentre cohort of 1,596 anticoagulated patients with mild head injury (median age 84), delayed intracranial haemorrhage occurred in **1.8% on DOACs and 2.6% on vitamin K antagonists**, and **none required neurosurgery.** A meta-analysis of blunt head trauma on DOACs found pooled delayed ICH of **~2.4% (vs ~2.3% on warfarin)**, with **86% clinically inconsequential** and crude mortality **0.36%**. [24][25]\n\n**What that should change:** blanket 24-hour observation with routine repeat CT for every anticoagulated elder with a normal initial scan is **not** supported by these numbers. Target the repeat scan and the observation period at the patients who actually declare risk \u2014 **vomiting, new or evolving neurologic symptoms, loss of consciousness or amnesia, supratherapeutic INR (>3), concurrent antiplatelet therapy, or a poor social/observation situation at home.** A well, neurologically intact elder with a normal CT and a competent observer is a defensible discharge with explicit return precautions.',
         recommendation: 'Non-contrast head CT for anticoagulated fall / focal deficit; reverse anticoagulation emergently if bleed + neurosurgery; delayed ICH ~1.8-2.6% so target repeat imaging/observation selectively rather than universally.',
@@ -282,9 +420,9 @@ export const NONSPECIFIC_UNWELL_ELDERLY_HUB_NODES = [
     {
         id: 'unwell-trauma-fracture',
         type: 'result',
-        module: 2,
+        module: 3,
         title: 'Suspected Fracture — Image',
-        body: 'Inability to bear weight, hip/groin pain, or leg shortening/external rotation after a fall \u2192 **plain films; if negative but clinical suspicion persists, MRI (or CT)** for occult hip fracture. Pelvic fractures in elders can bleed significantly \u2014 open [Pelvic Fracture](#/tree/pelvic-fracture) if pelvic mechanism / instability. Analgesia (fascia-iliaca block is excellent for hip fractures), orthopedics, and admission.',
+        body: 'Inability to bear weight, hip/groin pain, or leg shortening/external rotation after a fall \u2192 **plain films; if negative but clinical suspicion persists, MRI (or CT)** for occult hip fracture. Pelvic fractures in elders can bleed significantly \u2014 open [Pelvic Fracture](#/tree/pelvic-fracture) if pelvic mechanism / instability. See [Hip Fracture](#/tree/hip-fracture). Analgesia (fascia-iliaca block is excellent for hip fractures), orthopedics, and admission.',
         recommendation: 'Plain films \u2192 MRI/CT for occult hip fracture; pelvic fracture pathway if pelvic mechanism; regional analgesia + orthopedics.',
         citation: [8, 12],
         safetyLevel: 'warning',
@@ -293,7 +431,7 @@ export const NONSPECIFIC_UNWELL_ELDERLY_HUB_NODES = [
     {
         id: 'unwell-trauma-temp',
         type: 'result',
-        module: 2,
+        module: 3,
         title: 'Environmental Temperature Illness — Treat',
         body: '- **Hypothermia** (core <35\u00B0C): open [Hypothermia](#/tree/hypothermia) \u2014 handle gently (arrhythmia risk), active rewarming by severity, and hunt a precipitant (sepsis, hypothyroid, hypoglycemia, intoxication, occult fall).\n- **Heat illness / hyperthermia:** open [Heat Stroke](#/tree/heat-stroke) \u2014 rapid cooling, organ-support; elders on anticholinergics/diuretics are high-risk.\n\nTemperature derangement in an elder is often a **clue to another illness**, not the whole story \u2014 keep the source hunt open.',
         recommendation: 'Rewarm/cool by severity AND hunt the precipitant; temperature derangement is a clue, not the full diagnosis.',
@@ -304,7 +442,7 @@ export const NONSPECIFIC_UNWELL_ELDERLY_HUB_NODES = [
     {
         id: 'unwell-trauma-excluded',
         type: 'result',
-        module: 2,
+        module: 3,
         title: 'Occult Trauma / Environmental — Unlikely',
         body: 'No trauma history and a normal temperature make occult injury / environmental illness less likely. **Collateral history matters** \u2014 an elder may not recall or report a fall. If bruising, anticoagulation, or an unclear timeline raises concern, image the head.\n\nGo back to Rule In / Rule Out and work the next cause.',
         recommendation: 'Occult trauma unlikely; confirm with collateral history; image head if anticoagulated with any concern.',
@@ -317,7 +455,7 @@ export const NONSPECIFIC_UNWELL_ELDERLY_HUB_NODES = [
     {
         id: 'unwell-meds-entry',
         type: 'question',
-        module: 2,
+        module: 3,
         title: 'Medication / Polypharmacy — Review',
         body: '**Reconcile every medication.** In elders, an adverse drug event is a leading cause of nonspecific decline: new drug started, dose change, interaction, or accumulation with worsening renal function. High-yield culprits: anticoagulants (bleeding), sedatives/opioids/anticholinergics (delirium, falls), diuretics/ACEi (electrolytes, AKI), sulfonylureas/insulin (hypoglycemia), digoxin/lithium (toxicity), and serotonergic combinations.\n\n**How much of your ED census this is (NEISS-CADES national surveillance, 2013\u20132014):** adults **65 and older account for 34.5% of all adverse-drug-event ED visits** despite being a much smaller share of the population, and they have by far the highest hospitalization rate from those visits \u2014 **43.6%.** Three drug classes drive **59.9%** of ADE visits in this age group: **anticoagulants, diabetes agents, and opioid analgesics.** [27]\n\n**The counter-intuitive part:** drugs on the Beers "always avoid" list accounted for only **1.8%** of ADE ED visits. **The medications that actually put elders in your department are the ones they are supposed to be taking.** Do not limit the review to a Beers scan \u2014 reconcile the warfarin, the DOAC, the insulin, the sulfonylurea and the opioid first, and check whether renal function has drifted under a dose that used to be right.',
         options: [
@@ -331,9 +469,9 @@ export const NONSPECIFIC_UNWELL_ELDERLY_HUB_NODES = [
     {
         id: 'unwell-meds-verdict',
         type: 'result',
-        module: 2,
+        module: 3,
         title: 'Adverse Drug Event — Address',
-        body: '- Stop or hold the offending agent; check **drug levels** where relevant (digoxin, lithium, valproate, phenytoin).\n- **Specific management:** digoxin toxicity \u2192 Digibind for life-threatening features; serotonin syndrome \u2192 stop serotonergics + supportive \u00B1 cyproheptadine; anticholinergic toxicity \u2192 supportive; benzodiazepine/opioid excess \u2192 support airway (flumazenil generally avoided in chronic users; naloxone titrated for opioids).\n- Correct downstream effects (electrolytes, glucose, AKI); adjust renally-cleared drugs to current GFR.\n- **Deprescribe** and communicate changes clearly to the patient/facility/PCP; a medication error is a diagnosis worth documenting.',
+        body: '- Stop or hold the offending agent; check **drug levels** where relevant (digoxin, lithium, valproate, phenytoin).\n- **Specific management:** digoxin toxicity \u2192 [digoxin immune Fab](#/tree/digoxin-toxicity) for life-threatening features; serotonin syndrome \u2192 stop serotonergics + supportive \u00B1 cyproheptadine; anticholinergic toxicity \u2192 supportive; benzodiazepine/opioid excess \u2192 support airway (flumazenil generally avoided in chronic users; naloxone titrated for opioids).\n- Correct downstream effects (electrolytes, glucose, AKI); adjust renally-cleared drugs to current GFR.\n- **Deprescribe** and communicate changes clearly to the patient/facility/PCP; a medication error is a diagnosis worth documenting.',
         recommendation: 'Hold the culprit, check levels, give the specific antidote where indicated, correct downstream effects, deprescribe + communicate.',
         citation: [9, 19],
         safetyLevel: 'warning',
@@ -342,7 +480,7 @@ export const NONSPECIFIC_UNWELL_ELDERLY_HUB_NODES = [
     {
         id: 'unwell-meds-excluded',
         type: 'result',
-        module: 2,
+        module: 3,
         title: 'Medication Cause — Unlikely',
         body: 'A careful reconciliation without a plausible culprit makes an adverse drug event less likely. **Recheck adherence and OTC/supplement use** (elders under-report these), and re-screen if renal function changes make a previously safe dose toxic.\n\nGo back to Rule In / Rule Out and work the next cause.',
         recommendation: 'Drug cause unlikely on reconciliation; recheck OTC/supplement use + adherence + renal-dose accumulation.',
@@ -352,14 +490,14 @@ export const NONSPECIFIC_UNWELL_ELDERLY_HUB_NODES = [
         confidence: 'recommended',
     },
     // ============================================================
-    // Module 3 — Rescue / Reassess (Initial Bundle)
+    // Module 4 — Rescue / Reassess (Initial Bundle)
     // ============================================================
     {
         id: 'unwell-rescue',
         type: 'info',
-        module: 3,
+        module: 4,
         title: 'Initial Bundle — Broad Screen for the Vague Elder',
-        body: 'No single life-threat ruled in yet. Because the miss rate is high, the vague elder earns a **broad initial screen** rather than a narrow one:\n\n- **Bedside now:** ECG, POC glucose, temperature, SpO2, orthostatic vitals if feasible.\n- **Labs:** CBC with differential, CMP (Na, Ca, renal, glucose), **troponin**, lactate, **VBG**, **urinalysis + culture** (interpret cautiously), and per story: TSH, cortisol, LFTs, ammonia, drug levels, blood cultures, magnesium/phosphate.\n- **The under-ordered high-yield tests:** troponin, lactate, and a careful medication reconciliation catch a large share of "occult" causes.\n- **Fundamentals:** IV access, treat pain, review the anticoagulation status, gentle isotonic fluids if dehydrated (reassess lungs), skin/pressure exam, look for urinary retention / fecal impaction.\n- **Collateral history** from family/facility: baseline function, timeline, recent changes, falls, new meds.\n\n**Reassess** with results + a repeat exam \u2014 the diagnosis often declares on the second look.',
+        body: 'No single life-threat ruled in yet. Because the miss rate is high, the vague elder earns a **broad initial screen** rather than a narrow one:\n\n- **Bedside now:** ECG, POC glucose, temperature, SpO2, orthostatic vitals if feasible.\n- **Labs:** CBC with differential, CMP (Na, Ca, renal, glucose), **troponin**, lactate, **VBG**, **urinalysis + culture** (interpret cautiously), and per story: TSH, cortisol, LFTs, ammonia, drug levels, blood cultures, magnesium/phosphate.\n- **The under-ordered high-yield tests:** troponin, lactate, and a careful medication reconciliation catch a large share of "occult" causes.\n- **Fundamentals:** IV access, treat pain, review the anticoagulation status, gentle isotonic fluids if dehydrated (reassess lungs), skin/pressure exam, look for urinary retention / fecal impaction.\n- **Collateral history** from family/facility: baseline function, timeline, recent changes, falls, new meds.\n\n**Reassess** with results + a repeat exam \u2014 the diagnosis is often clear on the second look.',
         citation: [1, 2],
         next: 'unwell-reassess',
         summary: 'Broad screen: ECG + glucose + temp + orthostatics; CBC/CMP/troponin/lactate/VBG/UA + targeted tests; collateral history. Reassess on results.',
@@ -368,26 +506,26 @@ export const NONSPECIFIC_UNWELL_ELDERLY_HUB_NODES = [
     {
         id: 'unwell-reassess',
         type: 'question',
-        module: 3,
+        module: 4,
         title: 'Reassess — Results & Second Look',
         body: 'Integrate results, collateral history, and a repeat exam. Decide the next step.',
         options: [
-            { label: 'A source declared \u2014 route to that pathway', description: 'Leave the hub, work the deep-dive', next: 'unwell-triage' },
+            { label: 'A source is found \u2014 work that pathway', description: 'Back to the pathways, then its consult', next: 'unwell-triage' },
             { label: 'Undifferentiated \u2014 needs broader imaging before deciding', description: 'Imaging / workup breadth', next: 'unwell-imaging' },
             { label: 'Still undifferentiated but well + safe home', description: 'Consider discharge with tight follow-up', next: 'unwell-disposition' },
             { label: 'Still undifferentiated + not safe / not at baseline', description: 'Admit / observe for workup', next: 'unwell-disposition', urgency: 'urgent' },
             { label: 'Deteriorating / new red flag', description: 'STOP \u2014 return to the source hunt / resuscitate', next: 'unwell-triage', urgency: 'critical' },
         ],
         citation: [1, 2],
-        summary: 'Source declared = route out; undifferentiated + safe = discharge w/ follow-up; not at baseline = admit; deteriorating = STOP.',
+        summary: 'Source found = treat it; no source and safe = discharge with follow-up; not at baseline = admit; worse = resuscitate.',
     },
     // ============================================================
-    // Module 4 — Imaging / Workup Breadth
+    // Module 5 — Imaging / Workup Breadth
     // ============================================================
     {
         id: 'unwell-imaging',
         type: 'info',
-        module: 4,
+        module: 5,
         title: 'Imaging & Workup Breadth',
         body: 'Image by the leading hypothesis \u2014 but the vague elder often justifies broader imaging than a younger patient with the same complaint:\n\n- **Non-contrast head CT:** any focal deficit, decreased GCS, fall/anticoagulation, or unexplained delirium.\n- **CXR:** occult pneumonia, heart failure, effusion.\n- **CT abdomen/pelvis with contrast:** unexplained sepsis source, abdominal tenderness, suspected obstruction/ischemia (elders under-report abdominal pain).\n- **Bedside US / POCUS:** volume status (IVC/lungs) to guide cautious resuscitation, bladder (retention), aorta.\n- **Plain films / MRI:** occult hip / pelvic fracture after a fall.\n- **ECG (repeat) + serial troponin:** silent ischemia.\n\n**Principle:** in a high-miss population, a lower threshold to image an unexplained decline is appropriate \u2014 balanced against contrast/renal risk and goals of care.\n\n**Honesty about the head CT in delirium:** the 2026 ED delirium guideline could make **no recommendation for or against routine brain imaging in delirium without focal findings** \u2014 the evidence is very low certainty. The observed yield in undifferentiated delirium **without focal deficit, without head trauma and without anticoagulation is only ~5%.** Scan for a *reason* \u2014 focal deficit, decreased GCS, fall or head strike, anticoagulation, new seizure, or delirium that does not resolve as the metabolic/infectious cause is corrected \u2014 not reflexively because the patient is confused. [21]',
         citation: [10, 18, 12, 21],
@@ -395,12 +533,12 @@ export const NONSPECIFIC_UNWELL_ELDERLY_HUB_NODES = [
         summary: 'Image by leading hypothesis with a lower threshold than in the young: head CT (fall/delirium), CXR, CT A/P for occult source, POCUS for volume/retention.',
     },
     // ============================================================
-    // Module 5 — Disposition
+    // Module 6 — Disposition
     // ============================================================
     {
         id: 'unwell-disposition',
         type: 'question',
-        module: 5,
+        module: 6,
         title: 'Disposition',
         body: 'Disposition in the vague elder is as much about **safety and function** as about a single diagnosis. Weigh baseline, supports, and reversibility.\n\n**Document frailty explicitly \u2014 it is the variable that predicts what happens after you decide.** The **Clinical Frailty Scale (CFS, 1\u20139)** is the tool the Geriatric ED Guidelines framework uses; scores in the **vulnerable-to-frail range (CFS \u22654)** carry roughly **1.8\u00D7 the adjusted odds of functional decline** and about **2.5\u00D7 the odds of institutionalisation** after an ED visit, independent of the diagnosis. Record the CFS score, the baseline functional level and the collateral source in your note.\n\n**Do not use a frailty score by itself to admit or discharge.** There is no validated CFS cut-point that decides disposition in an undifferentiated elder. Frailty is a risk multiplier applied to your clinical judgement and to the intensity of the safety net \u2014 it is not the decision. [18]',
         options: [
@@ -413,9 +551,9 @@ export const NONSPECIFIC_UNWELL_ELDERLY_HUB_NODES = [
     {
         id: 'unwell-dispo-admit',
         type: 'result',
-        module: 5,
+        module: 6,
         title: 'Admit / Observe',
-        body: 'Admit (or place in observation) when: a serious diagnosis is found or strongly suspected, the patient is **not back to functional baseline**, cannot safely self-care / lacks supports, has an abnormal vital sign or lab trend, is on high-risk medications with an unresolved concern, or has an unexplained decline that is not yet safe to send home.\n\n**Do NOT discharge a "weak/off" elder purely because the tests are normal** \u2014 an unexplained functional decline is itself an admission-level problem in a frail patient. Involve geriatrics / hospitalist; document baseline, function, and goals of care; screen for elder abuse/neglect if the story does not fit.\n\n**Handoff:** baseline function + timeline, collateral source, vitals/lab trends, ECG + troponin, imaging, medications reconciled + changes, working differential + pending tests, code status / goals of care.',
+        body: 'Admit (or place in observation) when: a serious diagnosis is found or strongly suspected, the patient is **not back to functional baseline**, cannot safely self-care / lacks supports, has an abnormal vital sign or lab trend, is on high-risk medications with an unresolved concern, or has an unexplained decline that is not yet safe to send home.\n\n**Do NOT discharge a "weak/off" elder purely because the tests are normal** \u2014 an unexplained functional decline is itself an admission-level problem in a frail patient. Involve geriatrics / hospitalist; document baseline, function, and goals of care; screen for [elder abuse or neglect](#/tree/elder-mistreatment) if the story does not fit.\n\n**Handoff:** baseline function + timeline, collateral source, vitals/lab trends, ECG + troponin, imaging, medications reconciled + changes, working differential + pending tests, code status / goals of care.',
         recommendation: 'Admit for a found or high-risk undifferentiated cause OR any elder not at functional baseline; don\u2019t discharge on "normal labs" alone; screen for abuse; carry baseline + goals in handoff.',
         citation: [1, 2, 10],
         safetyLevel: 'warning',
@@ -424,11 +562,12 @@ export const NONSPECIFIC_UNWELL_ELDERLY_HUB_NODES = [
     {
         id: 'unwell-dispo-discharge',
         type: 'result',
-        module: 5,
+        module: 6,
         title: 'Discharge — Only With a Tight Safety Net',
         body: 'Discharge is reasonable ONLY when: a plausible benign/reversible cause was addressed (or a broad screen is reassuring), the patient is **back to functional baseline**, can safely eat/drink/toilet/ambulate to baseline, has capable supports, and has **reliable, prompt follow-up**.\n\n**Before discharge:** (1) confirm baseline with collateral, (2) reconcile medications + deprescribe culprits, (3) ensure gait/fall safety (PT eval or fall precautions), (4) arrange **48\u201372 h follow-up** (booked), (5) written return precautions in large print, (6) address social supports / home safety, (7) document capacity and goals.\n\n**Return precautions:** worsening confusion, fever, chest pressure or breathlessness, weakness/one-sided symptoms, new falls, inability to eat/drink, black or bloody stool, or "getting worse instead of better." Counsel the family: "A vague decline can be the first sign of a serious illness \u2014 if they are not clearly back to their usual self, or get worse, bring them back."\n\n**The safety net is not a formality \u2014 it measurably changes outcomes.** In a controlled ED evaluation of structured geriatric assessment for older patients with nonspecific complaints, **72-hour revisits fell from 4.6% to 2.3%** and **30-day revisits from ~16% to ~10%** in the assessed group. In the same population roughly **half of "nonspecific" presentations were reclassified to a specific diagnosis** once structured assessment and follow-up occurred \u2014 which is another way of saying that the diagnosis you did not make in the ED often exists and is found later. Booked follow-up, medication reconciliation and a written precaution sheet are the mechanism by which that later diagnosis gets made safely instead of catastrophically. [2][18]',
         recommendation: 'Discharge only if back to baseline + safe supports + booked 48-72 h follow-up; reconcile meds, ensure fall safety, large-print precautions, involve family.',
         citation: [1, 2, 9, 10, 18],
+        next: 'unwell-negative',
         confidence: 'recommended',
     },
 ];
@@ -469,10 +608,13 @@ export const NONSPECIFIC_UNWELL_ELDERLY_HUB_CITATIONS = [
     { num: 27, text: 'Shehab N, Lovegrove MC, Geller AI, et al. US Emergency Department Visits for Outpatient Adverse Drug Events, 2013-2014. JAMA. 2016;316(20):2115-2125. doi:10.1001/jama.2016.16201. PMID: 27893129 \u2014 NEISS-CADES national surveillance; source for the age-65+ adverse-drug-event proportions.' },
     { num: 28, text: 'Nicolle LE, Gupta K, Bradley SF, et al. Clinical Practice Guideline for the Management of Asymptomatic Bacteriuria: 2019 Update by the Infectious Diseases Society of America. Clin Infect Dis. 2019;68(10):e83-e110. doi:10.1093/cid/ciy1121. PMID: 30895288' },
     { num: 29, text: 'American College of Emergency Physicians Clinical Policies Subcommittee. Clinical Policy: Critical Issues in the Evaluation and Management of Adult Out-of-Hospital or Emergency Department Patients Presenting With Severe Agitation. Ann Emerg Med. 2024;83(1):e1-e30. doi:10.1016/j.annemergmed.2023.09.010. PMID: 38105109 \u2014 Board-approved October 6, 2023. Note the stated population exclusions: pediatric patients, age >65, pregnancy, and out-of-hospital-only settings.' },
+    { num: 30, text: 'Rubano E, Mehta N, Caputo W, Paladino L, Sinert R. Systematic review: emergency department bedside ultrasonography for diagnosing suspected abdominal aortic aneurysm. Acad Emerg Med. 2013;20(2):128-138. PMID: 23406071.' },
+    { num: 31, text: 'Isselbacher EM, Preventza O, Hamilton Black J, et al. 2022 ACC/AHA Guideline for the Diagnosis and Management of Aortic Disease. Circulation. 2022;146(24):e334-e482. PMID: 36322642.' },
 ];
 export const NONSPECIFIC_UNWELL_ELDERLY_HUB_NODE_COUNT = NONSPECIFIC_UNWELL_ELDERLY_HUB_NODES.length;
 export const NONSPECIFIC_UNWELL_ELDERLY_HUB_MODULE_LABELS = [
     'Sick Check',
+    'Ask & Workup',
     'Source Hunt',
     'Initial Bundle',
     'Imaging',

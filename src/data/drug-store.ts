@@ -19,6 +19,18 @@ import { DRUGS_MUCORMYCOSIS, ADDITIONS_MUCORMYCOSIS } from './new-content/mucorm
 import { DRUGS_SINUSITIS_COMPLICATIONS, ADDITIONS_SINUSITIS_COMPLICATIONS } from './new-content/sinusitis-complications-drugs.js';
 import { DRUGS_FACIAL_FRACTURES, ADDITIONS_FACIAL_FRACTURES } from './new-content/facial-fractures-drugs.js';
 import { DRUGS_ODONTOGENIC_INFECTION, ADDITIONS_ODONTOGENIC_INFECTION } from './new-content/odontogenic-infection-drugs.js';
+import { DRUGS_ECZEMA_CONTACT_DERMATITIS, ADDITIONS_ECZEMA_CONTACT_DERMATITIS } from './new-content/eczema-contact-dermatitis-drugs.js';
+import { ADDITIONS_ESOPHAGEAL_RUPTURE } from './new-content/esophageal-rupture-drugs.js';
+import { DRUGS_HERPES_ZOSTER, ADDITIONS_HERPES_ZOSTER } from './new-content/herpes-zoster-drugs.js';
+import { ADDITIONS_NEONATAL_JAUNDICE } from './new-content/neonatal-jaundice-drugs.js';
+import { ADDITIONS_PEPTIC_ULCER_DISEASE } from './new-content/peptic-ulcer-disease-drugs.js';
+import { ADDITIONS_PERFORATED_VISCUS } from './new-content/perforated-viscus-drugs.js';
+import { DRUGS_PREGNANCY_LIVER_DISEASE, ADDITIONS_PREGNANCY_LIVER_DISEASE } from './new-content/pregnancy-liver-disease-drugs.js';
+import { DRUGS_SCABIES_LICE, ADDITIONS_SCABIES_LICE } from './new-content/scabies-lice-drugs.js';
+import { ADDITIONS_STIMULANT_TOXICITY } from './new-content/stimulant-toxicity-drugs.js';
+import { DRUGS_TMJ_DISORDER, ADDITIONS_TMJ_DISORDER } from './new-content/tmj-disorder-drugs.js';
+import { DRUGS_URTICARIA, ADDITIONS_URTICARIA } from './new-content/urticaria-drugs.js';
+import { DRUGS_VAGINITIS, ADDITIONS_VAGINITIS } from './new-content/vaginitis-drugs.js';
 import { DRUGS_PAROTITIS_MUMPS, ADDITIONS_PAROTITIS_MUMPS } from './new-content/parotitis-mumps-drugs.js';
 
 export interface WeightCalc {
@@ -12649,7 +12661,7 @@ const VALACYCLOVIR: DrugEntry = {
     },
     {
       indication: 'Herpes zoster (shingles)',
-      regimen: '**Valacyclovir 1 g PO TID × 7 days.** Start within 72 hr of rash onset for maximum benefit. Add gabapentin/lidocaine for acute pain control.',
+      regimen: '**Valacyclovir 1 g PO TID × 7 days.** Start within 72 hr of rash onset for maximum benefit. Add gabapentin/lidocaine for acute pain control. CrCl 30–49: 1 g every 12 hours. CrCl 10–29: 1 g every 24 hours. CrCl below 10: 500 mg every 24 hours. Give after hemodialysis on dialysis days.',
     },
   ],
   contraindications: ['Known hypersensitivity to valacyclovir or acyclovir'],
@@ -15840,10 +15852,17 @@ export const ALL_DRUGS: DrugEntry[] = [
   ...DRUGS_FACIAL_FRACTURES,
   ...DRUGS_ODONTOGENIC_INFECTION,
   ...DRUGS_PAROTITIS_MUMPS,
+  ...DRUGS_ECZEMA_CONTACT_DERMATITIS,
+  ...DRUGS_HERPES_ZOSTER,
+  ...DRUGS_PREGNANCY_LIVER_DISEASE,
+  ...DRUGS_SCABIES_LICE,
+  ...DRUGS_TMJ_DISORDER,
+  ...DRUGS_URTICARIA,
+  ...DRUGS_VAGINITIS,
 ];
 
 // Additive dosing rows from the new-content modules. Existing doses are never edited or removed.
-for (const add of [...ADDITIONS_HTN_PHEO, ...ADDITIONS_ARDS_BCT, ...ADDITIONS_SBO_SCAD, ...ADDITIONS_FACIAL_SWELLING, ...ADDITIONS_MUCORMYCOSIS, ...ADDITIONS_SINUSITIS_COMPLICATIONS, ...ADDITIONS_FACIAL_FRACTURES, ...ADDITIONS_ODONTOGENIC_INFECTION, ...ADDITIONS_PAROTITIS_MUMPS]) {
+for (const add of [...ADDITIONS_HTN_PHEO, ...ADDITIONS_ARDS_BCT, ...ADDITIONS_SBO_SCAD, ...ADDITIONS_FACIAL_SWELLING, ...ADDITIONS_MUCORMYCOSIS, ...ADDITIONS_SINUSITIS_COMPLICATIONS, ...ADDITIONS_FACIAL_FRACTURES, ...ADDITIONS_ODONTOGENIC_INFECTION, ...ADDITIONS_PAROTITIS_MUMPS, ...ADDITIONS_ECZEMA_CONTACT_DERMATITIS, ...ADDITIONS_ESOPHAGEAL_RUPTURE, ...ADDITIONS_HERPES_ZOSTER, ...ADDITIONS_NEONATAL_JAUNDICE, ...ADDITIONS_PEPTIC_ULCER_DISEASE, ...ADDITIONS_PERFORATED_VISCUS, ...ADDITIONS_PREGNANCY_LIVER_DISEASE, ...ADDITIONS_SCABIES_LICE, ...ADDITIONS_STIMULANT_TOXICITY, ...ADDITIONS_TMJ_DISORDER, ...ADDITIONS_URTICARIA, ...ADDITIONS_VAGINITIS]) {
   const target = ALL_DRUGS.find(d => d.id === add.drugId);
   if (!target) throw new Error(`new-content dosing addition targets unknown drug id: ${add.drugId}`);
   target.dosing.push(...add.dosing);
@@ -16298,6 +16317,8 @@ function entryFitsRow(id: string, rowText: string, routeField?: string): boolean
   const fieldRoutes = routeFieldTags(routeField);
   // the row's route field only ever removes a link here: a special route the entry does not carry
   for (const r of fieldRoutes) if (SPECIAL_ROUTES.has(r) && !entryHasRoute(f.routes, r)) return false;
+  // and an entry given only by a special route (a topical steroid) never takes a row ordered IV, IM or PO
+  if (/\b(?:IV|IM|PO)\b/.test(routeField ?? '') && !/nebuli|inhal|topical|ophth|vaginal/i.test(routeField ?? '') && f.routes.has('topical') && [...f.routes].every((r) => SPECIAL_ROUTES.has(r))) return false;
   const rowRoutes = tagsOf(q, ROUTE_WORDS);
   if (rowRoutes.size && ![...rowRoutes].some((r) => f.routes.has(r))) return false;
   for (const s of tagsOf(q, SALT_WORDS)) if (!f.salts.has(s)) return false;

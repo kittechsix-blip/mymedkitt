@@ -91,6 +91,34 @@ const LOCAL_TREE_OVERRIDES = new Set([
   'pelvic-pain-female-hub',
   'neck-pain-hub',
   'crying-infant-hub',
+  'acute-kidney-injury',
+  'decompensated-cirrhosis',
+  'eczema-contact-dermatitis',
+  'elder-mistreatment',
+  'esophageal-rupture',
+  'herpes-zoster',
+  'hip-fracture',
+  'neonatal-jaundice',
+  'peptic-ulcer-disease',
+  'perforated-viscus',
+  'pregnancy-liver-disease',
+  'scabies-lice',
+  'stimulant-toxicity',
+  'tmj-disorder',
+  'urticaria',
+  'vaginitis',
+  'acute-cyanosis-hypoxemia-hub',
+  'acute-dyspepsia-epigastric-hub',
+  'acute-jaundice-hub',
+  'acute-monoarthritis-hub',
+  'behavior-change-hub',
+  'dental-pain-hub',
+  'dysuria-hub',
+  'generalized-pruritus-hub',
+  'nonspecific-unwell-elderly-hub',
+  'unilateral-facial-pain-hub',
+  'otalgia-hub',
+  'hip-pain-hub',
 ]);
 
 // Supabase row types
@@ -410,7 +438,7 @@ async function loadHardcodedFallback(treeId: string): Promise<TreeConfig | null>
     },
     'acute-dyspepsia-epigastric-hub': async () => {
       const m = await import('../data/trees/acute-dyspepsia-epigastric-hub.js');
-      return { nodes: m.ACUTE_DYSPEPSIA_EPIGASTRIC_HUB_NODES, entryNodeId: 'dysp-start', categoryId: 'emergency-medicine', moduleLabels: m.ACUTE_DYSPEPSIA_EPIGASTRIC_HUB_MODULE_LABELS, citations: m.ACUTE_DYSPEPSIA_EPIGASTRIC_HUB_CITATIONS, criticalActions: m.ACUTE_DYSPEPSIA_EPIGASTRIC_HUB_CRITICAL_ACTIONS, type: 'hub' };
+      return { nodes: m.ACUTE_DYSPEPSIA_EPIGASTRIC_HUB_NODES, entryNodeId: 'epig-start', categoryId: 'emergency-medicine', moduleLabels: m.ACUTE_DYSPEPSIA_EPIGASTRIC_HUB_MODULE_LABELS, citations: m.ACUTE_DYSPEPSIA_EPIGASTRIC_HUB_CITATIONS, criticalActions: m.ACUTE_DYSPEPSIA_EPIGASTRIC_HUB_CRITICAL_ACTIONS, type: 'hub' };
     },
     'lymphadenopathy-hub': async () => {
       const m = await import('../data/trees/lymphadenopathy-hub.js');
@@ -446,7 +474,7 @@ async function loadHardcodedFallback(treeId: string): Promise<TreeConfig | null>
     },
     'generalized-pruritus-hub': async () => {
       const m = await import('../data/trees/generalized-pruritus-hub.js');
-      return { nodes: m.GENERALIZED_PRURITUS_HUB_NODES, entryNodeId: 'prur-sick-check', categoryId: 'emergency-medicine', moduleLabels: m.GENERALIZED_PRURITUS_HUB_MODULE_LABELS, citations: m.GENERALIZED_PRURITUS_HUB_CITATIONS, criticalActions: m.GENERALIZED_PRURITUS_HUB_CRITICAL_ACTIONS, type: 'hub' };
+      return { nodes: m.GENERALIZED_PRURITUS_HUB_NODES, entryNodeId: 'prur-start', categoryId: 'emergency-medicine', moduleLabels: m.GENERALIZED_PRURITUS_HUB_MODULE_LABELS, citations: m.GENERALIZED_PRURITUS_HUB_CITATIONS, criticalActions: m.GENERALIZED_PRURITUS_HUB_CRITICAL_ACTIONS, type: 'hub' };
     },
     'proximal-weakness-hub': async () => {
       const m = await import('../data/trees/proximal-weakness-hub.js');
@@ -454,7 +482,7 @@ async function loadHardcodedFallback(treeId: string): Promise<TreeConfig | null>
     },
     'behavior-change-hub': async () => {
       const m = await import('../data/trees/behavior-change-hub.js');
-      return { nodes: m.BEHAVIOR_CHANGE_HUB_NODES, entryNodeId: 'beh-sick-check', categoryId: 'emergency-medicine', moduleLabels: m.BEHAVIOR_CHANGE_HUB_MODULE_LABELS, citations: m.BEHAVIOR_CHANGE_HUB_CITATIONS, criticalActions: m.BEHAVIOR_CHANGE_HUB_CRITICAL_ACTIONS, type: 'hub' };
+      return { nodes: m.BEHAVIOR_CHANGE_HUB_NODES, entryNodeId: 'beh-start', categoryId: 'emergency-medicine', moduleLabels: m.BEHAVIOR_CHANGE_HUB_MODULE_LABELS, citations: m.BEHAVIOR_CHANGE_HUB_CITATIONS, criticalActions: m.BEHAVIOR_CHANGE_HUB_CRITICAL_ACTIONS, type: 'hub' };
     },
     'otalgia-hub': async () => {
       const m = await import('../data/trees/otalgia-hub.js');
@@ -2087,6 +2115,70 @@ async function loadHardcodedFallback(treeId: string): Promise<TreeConfig | null>
     'fever-hub': async () => {
       const m = await import('../data/trees/fever-hub.js');
       return { nodes: m.FEVER_HUB_NODES, entryNodeId: 'fev-start', categoryId: 'emergency-medicine', moduleLabels: m.FEVER_HUB_MODULE_LABELS, citations: m.FEVER_HUB_CITATIONS, criticalActions: m.FEVER_HUB_CRITICAL_ACTIONS, type: 'hub' };
+    },
+    'acute-kidney-injury': async () => {
+      const m = await import('../data/trees/acute-kidney-injury.js');
+      return { nodes: m.ACUTE_KIDNEY_INJURY_NODES, entryNodeId: 'aki-start', categoryId: 'nephro-rheum-endo', moduleLabels: m.ACUTE_KIDNEY_INJURY_MODULE_LABELS, citations: m.ACUTE_KIDNEY_INJURY_CITATIONS, criticalActions: m.ACUTE_KIDNEY_INJURY_CRITICAL_ACTIONS };
+    },
+    'decompensated-cirrhosis': async () => {
+      const m = await import('../data/trees/decompensated-cirrhosis.js');
+      return { nodes: m.DECOMPENSATED_CIRRHOSIS_NODES, entryNodeId: 'cirr-start', categoryId: 'gastroenterology', moduleLabels: m.DECOMPENSATED_CIRRHOSIS_MODULE_LABELS, citations: m.DECOMPENSATED_CIRRHOSIS_CITATIONS, criticalActions: m.DECOMPENSATED_CIRRHOSIS_CRITICAL_ACTIONS };
+    },
+    'eczema-contact-dermatitis': async () => {
+      const m = await import('../data/trees/eczema-contact-dermatitis.js');
+      return { nodes: m.ECZEMA_CONTACT_DERMATITIS_NODES, entryNodeId: 'ecz-start', categoryId: 'dermatology', moduleLabels: m.ECZEMA_CONTACT_DERMATITIS_MODULE_LABELS, citations: m.ECZEMA_CONTACT_DERMATITIS_CITATIONS, criticalActions: m.ECZEMA_CONTACT_DERMATITIS_CRITICAL_ACTIONS };
+    },
+    'elder-mistreatment': async () => {
+      const m = await import('../data/trees/elder-mistreatment.js');
+      return { nodes: m.ELDER_MISTREATMENT_NODES, entryNodeId: 'elm-start', categoryId: 'emergency-medicine', moduleLabels: m.ELDER_MISTREATMENT_MODULE_LABELS, citations: m.ELDER_MISTREATMENT_CITATIONS, criticalActions: m.ELDER_MISTREATMENT_CRITICAL_ACTIONS };
+    },
+    'esophageal-rupture': async () => {
+      const m = await import('../data/trees/esophageal-rupture.js');
+      return { nodes: m.ESOPHAGEAL_RUPTURE_NODES, entryNodeId: 'esr-start', categoryId: 'gastroenterology', moduleLabels: m.ESOPHAGEAL_RUPTURE_MODULE_LABELS, citations: m.ESOPHAGEAL_RUPTURE_CITATIONS, criticalActions: m.ESOPHAGEAL_RUPTURE_CRITICAL_ACTIONS };
+    },
+    'herpes-zoster': async () => {
+      const m = await import('../data/trees/herpes-zoster.js');
+      return { nodes: m.HERPES_ZOSTER_NODES, entryNodeId: 'zos-start', categoryId: 'infectious-disease', moduleLabels: m.HERPES_ZOSTER_MODULE_LABELS, citations: m.HERPES_ZOSTER_CITATIONS, criticalActions: m.HERPES_ZOSTER_CRITICAL_ACTIONS };
+    },
+    'hip-fracture': async () => {
+      const m = await import('../data/trees/hip-fracture.js');
+      return { nodes: m.HIP_FRACTURE_NODES, entryNodeId: 'hfx-start', categoryId: 'orthopedics', moduleLabels: m.HIP_FRACTURE_MODULE_LABELS, citations: m.HIP_FRACTURE_CITATIONS, criticalActions: m.HIP_FRACTURE_CRITICAL_ACTIONS };
+    },
+    'neonatal-jaundice': async () => {
+      const m = await import('../data/trees/neonatal-jaundice.js');
+      return { nodes: m.NEONATAL_JAUNDICE_NODES, entryNodeId: 'nnj-start', categoryId: 'pediatrics', moduleLabels: m.NEONATAL_JAUNDICE_MODULE_LABELS, citations: m.NEONATAL_JAUNDICE_CITATIONS, criticalActions: m.NEONATAL_JAUNDICE_CRITICAL_ACTIONS };
+    },
+    'peptic-ulcer-disease': async () => {
+      const m = await import('../data/trees/peptic-ulcer-disease.js');
+      return { nodes: m.PEPTIC_ULCER_DISEASE_NODES, entryNodeId: 'pud-start', categoryId: 'gastroenterology', moduleLabels: m.PEPTIC_ULCER_DISEASE_MODULE_LABELS, citations: m.PEPTIC_ULCER_DISEASE_CITATIONS, criticalActions: m.PEPTIC_ULCER_DISEASE_CRITICAL_ACTIONS };
+    },
+    'perforated-viscus': async () => {
+      const m = await import('../data/trees/perforated-viscus.js');
+      return { nodes: m.PERFORATED_VISCUS_NODES, entryNodeId: 'perf-start', categoryId: 'gastroenterology', moduleLabels: m.PERFORATED_VISCUS_MODULE_LABELS, citations: m.PERFORATED_VISCUS_CITATIONS, criticalActions: m.PERFORATED_VISCUS_CRITICAL_ACTIONS };
+    },
+    'pregnancy-liver-disease': async () => {
+      const m = await import('../data/trees/pregnancy-liver-disease.js');
+      return { nodes: m.PREGNANCY_LIVER_DISEASE_NODES, entryNodeId: 'pld-start', categoryId: 'ob-gyn', moduleLabels: m.PREGNANCY_LIVER_DISEASE_MODULE_LABELS, citations: m.PREGNANCY_LIVER_DISEASE_CITATIONS, criticalActions: m.PREGNANCY_LIVER_DISEASE_CRITICAL_ACTIONS };
+    },
+    'scabies-lice': async () => {
+      const m = await import('../data/trees/scabies-lice.js');
+      return { nodes: m.SCABIES_LICE_NODES, entryNodeId: 'scab-start', categoryId: 'dermatology', moduleLabels: m.SCABIES_LICE_MODULE_LABELS, citations: m.SCABIES_LICE_CITATIONS, criticalActions: m.SCABIES_LICE_CRITICAL_ACTIONS };
+    },
+    'stimulant-toxicity': async () => {
+      const m = await import('../data/trees/stimulant-toxicity.js');
+      return { nodes: m.STIMULANT_TOXICITY_NODES, entryNodeId: 'stm-start', categoryId: 'toxicology', moduleLabels: m.STIMULANT_TOXICITY_MODULE_LABELS, citations: m.STIMULANT_TOXICITY_CITATIONS, criticalActions: m.STIMULANT_TOXICITY_CRITICAL_ACTIONS };
+    },
+    'tmj-disorder': async () => {
+      const m = await import('../data/trees/tmj-disorder.js');
+      return { nodes: m.TMJ_DISORDER_NODES, entryNodeId: 'tmj-start', categoryId: 'ent', moduleLabels: m.TMJ_DISORDER_MODULE_LABELS, citations: m.TMJ_DISORDER_CITATIONS, criticalActions: m.TMJ_DISORDER_CRITICAL_ACTIONS };
+    },
+    'urticaria': async () => {
+      const m = await import('../data/trees/urticaria.js');
+      return { nodes: m.URTICARIA_NODES, entryNodeId: 'urt-start', categoryId: 'dermatology', moduleLabels: m.URTICARIA_MODULE_LABELS, citations: m.URTICARIA_CITATIONS, criticalActions: m.URTICARIA_CRITICAL_ACTIONS };
+    },
+    'vaginitis': async () => {
+      const m = await import('../data/trees/vaginitis.js');
+      return { nodes: m.VAGINITIS_NODES, entryNodeId: 'vgn-start', categoryId: 'ob-gyn', moduleLabels: m.VAGINITIS_MODULE_LABELS, citations: m.VAGINITIS_CITATIONS, criticalActions: m.VAGINITIS_CRITICAL_ACTIONS };
     },
   };
 

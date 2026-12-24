@@ -25,6 +25,22 @@ import { HCM_CITATIONS as hcmReferences } from './trees/hypertrophic-cardiomyopa
 import { DRUG_PACKER_STUFFER_CITATIONS as packetReferences } from './trees/drug-packer-stuffer.js';
 import { FIRST_TRIMESTER_LOSS_INFO_PAGES } from './new-content/first-trimester-loss-info.js';
 import { RENAL_COLIC_INFO_PAGES } from './new-content/renal-colic-info.js';
+import { ACUTE_KIDNEY_INJURY_INFO_PAGES } from './new-content/acute-kidney-injury-info.js';
+import { DECOMPENSATED_CIRRHOSIS_INFO_PAGES } from './new-content/decompensated-cirrhosis-info.js';
+import { ECZEMA_CONTACT_DERMATITIS_INFO_PAGES } from './new-content/eczema-contact-dermatitis-info.js';
+import { ELDER_MISTREATMENT_INFO_PAGES } from './new-content/elder-mistreatment-info.js';
+import { ESOPHAGEAL_RUPTURE_INFO_PAGES } from './new-content/esophageal-rupture-info.js';
+import { HERPES_ZOSTER_INFO_PAGES } from './new-content/herpes-zoster-info.js';
+import { HIP_FRACTURE_INFO_PAGES } from './new-content/hip-fracture-info.js';
+import { NEONATAL_JAUNDICE_INFO_PAGES } from './new-content/neonatal-jaundice-info.js';
+import { PEPTIC_ULCER_DISEASE_INFO_PAGES } from './new-content/peptic-ulcer-disease-info.js';
+import { PERFORATED_VISCUS_INFO_PAGES } from './new-content/perforated-viscus-info.js';
+import { PREGNANCY_LIVER_DISEASE_INFO_PAGES } from './new-content/pregnancy-liver-disease-info.js';
+import { SCABIES_LICE_INFO_PAGES } from './new-content/scabies-lice-info.js';
+import { STIMULANT_TOXICITY_INFO_PAGES } from './new-content/stimulant-toxicity-info.js';
+import { TMJ_DISORDER_INFO_PAGES } from './new-content/tmj-disorder-info.js';
+import { URTICARIA_INFO_PAGES } from './new-content/urticaria-info.js';
+import { VAGINITIS_INFO_PAGES } from './new-content/vaginitis-info.js';
 import { BELL_PALSY_INFO_PAGES } from './new-content/bell-palsy-info.js';
 import { DRESS_SYNDROME_INFO_PAGES } from './new-content/dress-syndrome-info.js';
 import { LYME_DISEASE_INFO_PAGES } from './new-content/lyme-disease-info.js';
@@ -10892,7 +10908,7 @@ const UFP_STEPS_PAGE = {
         },
         {
             heading: '3. Branch by first red flag',
-            body: 'Red painful eye, neurologic/vascular symptoms, deep infection signs, age >50 GCA symptoms, or dermatomal zoster signs should move directly to the relevant urgent lane before calling the pain sinus, dental, TMJ, migraine, cluster, or trigeminal neuralgia.',
+            body: 'Red painful eye, neurologic/vascular symptoms, deep infection signs, age >50 GCA symptoms, or dermatomal zoster signs should move directly to the relevant urgent pathway before calling the pain sinus, dental, TMJ, migraine, cluster, or trigeminal neuralgia.',
         },
         {
             heading: '4. Then use pain behavior',
@@ -10938,7 +10954,7 @@ const UFP_RED_FLAGS_GUIDE = {
     citations: [
         { num: 1, text: 'ACR Appropriateness Criteria. Headache.' },
         { num: 2, text: 'American Heart Association Scientific Statement. Treatment and Outcomes of Cervical Artery Dissection in Adults.' },
-        { num: 3, text: 'American Academy of Ophthalmology EyeWiki. Herpes Zoster Ophthalmicus.' },
+        { num: 3, text: 'Dworkin RH, et al. Recommendations for the management of herpes zoster. Clin Infect Dis. 2007;44(Suppl 1):S1-S26. PMID: 17143845.' },
     ],
 };
 const UFP_DIFFERENTIAL_GUIDE = {
@@ -10972,7 +10988,7 @@ const UFP_DIFFERENTIAL_GUIDE = {
 const UFP_TESTING_GUIDE = {
     id: 'ufp-testing-guide',
     title: 'Facial Pain Testing',
-    subtitle: 'Match tests to the dangerous lane',
+    subtitle: 'Match tests to the dangerous cause',
     sections: [
         {
             heading: 'Eye and orbit testing',
@@ -25322,10 +25338,10 @@ const MVL_STOP_PAGE = {
 const DP_STEPS_PAGE = {
     id: 'dp-steps',
     title: 'Dental Pain Hub - Steps Summary',
-    subtitle: 'Deep infection, trauma, abscess, pulpitis, analgesia, follow-up',
+    subtitle: 'Stabilize → do not miss → ask → differential → workup → rule in or out → disposition',
     sections: [
         {
-            body: '1. **Sick check first.** Airway/voice/drooling/stridor, floor of mouth, neck swelling, fever/toxicity, trismus/dysphagia, immune risk, trauma/missing fragments, and pain control.\n2. **Time-critical exclusions:**\n   - Floor-of-mouth elevation, tongue elevation, drooling, stridor, muffled voice, severe neck swelling -> [Deep Neck Infection](#/tree/deep-neck-infection). Airway plan first.\n   - Fever/cellulitis/trismus/dysphagia/toxicity/immunocompromise -> spreading odontogenic infection. Antibiotics plus source control.\n   - Avulsion/fracture/luxation/missing fragment -> [Dental Trauma](#/tree/dental-trauma), [Dental Avulsion](#/tree/dental-avulsion).\n   - Local fluctuance/vestibular swelling -> drain/source control when appropriate; antibiotics selectively.\n   - Toothache/cold sensitivity/caries without swelling/systemic signs -> pulpitis. Analgesia and dental care, not automatic antibiotics.\n   - Pericoronitis/dry socket -> local care, analgesia, dental follow-up; antibiotics only with spread/systemic risk.\n3. **Rescue:** oral exam, percuss culprit tooth, vitals, NSAID plus acetaminophen when safe, dental block, selective antibiotics, concrete dental referral.\n4. **Imaging:** CT neck/face contrast for deep infection; CT face for trauma; CXR if missing tooth/aspiration concern; dental films when available.\n5. **Disposition:** admit airway/deep/systemic danger. Urgent dental/OMFS for abscess/source control. Discharge only low-risk, pain controlled, and follow-up realistic.',
+            body: '1. **Stabilize.** Airway, voice, drooling, floor of mouth, neck swelling, fever, trismus, dysphagia, immune risk and trauma. Treat pain early. [Sick or not sick](#/node/dp-start)\n2. **Do not miss.** Ludwig angina or deep neck infection, acute coronary syndrome felt in the jaw and the other dangerous causes on the [first screen](#/node/dp-start).\n3. **Ask.** [Five questions](#/node/dp-ask): breathing, swallowing or mouth opening; swelling or pus; injury or extraction; pain from one tooth; no tooth that explains it.\n4. **Differential.** [Causes grouped by findings](#/node/dp-ddx), with the clue, the test and the consult for each.\n5. **Workup.** Examine the mouth and neck. A well adult with a simple toothache needs no blood tests or CT. [Workup by group](#/node/dp-workup)\n6. **Rule in or out.** Start with the most dangerous diagnosis that fits. Rule it out, keep testing, or confirm and treat. If ruled out, come back and work the next one. [What fits best](#/node/dp-triage)\n7. **Treat and reassess.** NSAID plus acetaminophen when safe, a dental block, and antibiotics only for spreading or systemic infection. [Initial care](#/node/dp-rescue) · [Reassess](#/node/dp-reassess)\n8. **Disposition.** Admit for airway, deep space or systemic danger. Urgent dental or oral surgery follow-up for an abscess. Discharge only with pain controlled and dental follow-up arranged. [Disposition](#/node/dp-disposition) · [Negative workup](#/node/dp-negative)',
         },
     ],
     citations: [
@@ -25357,6 +25373,10 @@ const DP_STOP_PAGE = {
         {
             heading: 'Do NOT ignore missing tooth fragments',
             body: 'If a tooth or fragment is unaccounted for after trauma, consider aspiration or embedded soft-tissue fragment.',
+        },
+        {
+            heading: 'Do NOT call jaw pain dental when no tooth explains it',
+            body: 'Exertional jaw pain with dyspnea, sweating or nausea needs an ECG and troponin. Age 50 or older with jaw claudication, new headache or vision change needs ESR and CRP for giant cell arteritis. [Mimics](#/node/dp-mimics)',
         },
     ],
     citations: [
@@ -25685,18 +25705,17 @@ const CSNT_IMAGING_DECISION_PAGE = {
 const AJ_STEPS_PAGE = {
     id: 'aj-steps',
     title: 'Acute Jaundice Hub — Steps Summary',
-    subtitle: 'Sick check → time-critical exclusions → initial bundle → imaging → dispo',
+    subtitle: 'Stabilize → do not miss → ask → differential → workup → rule in or out → disposition',
     sections: [
         {
-            body: '1. **Sick check first.** West Haven grade + 4-question screen (APAP exposure, Charcot triad, encephalopathy, recent shock state). If unstable, encephalopathic, or coagulopathic: resus parallel to workup, transplant center on the line early.\n2. **Time-critical exclusions** — anchor on the lab + exam pivot:\n   - **Charcot triad (fever + RUQ pain + jaundice) ± Reynolds pentad** → [Gallbladder Disease](#/tree/gallbladder). Blood cultures → antibiotics within 1 hour ([pip-tazo](#/drug/piperacillin-tazobactam/cholangitis) OR ceftriaxone + metronidazole). RUQ US. Tokyo TG18 grade drives ERCP timing. Use [qSOFA](#/calculator/qsofa) to flag sepsis physiology.\n   - **Any APAP exposure in 72 h** → [Acetaminophen Toxicity](#/tree/acetaminophen). Send APAP level mandatory. [Rumack-Matthew](#/calculator/rumack-matthew) for acute single ingestion. [NAC](#/calculator/nac-dosing) empirically for any clinical concern; do NOT trust a low level in delayed presentation.\n   - **Encephalopathy + INR ≥1.5 + no cirrhosis = ALF.** [Kings College](#/calculator/kings-college) from arrival. NAC for ALL ALF (Lee 2009 NEJM — improves transplant-free survival in non-APAP). Transplant center within 1 hour of recognition.\n   - **Indirect hyperbili + ↓Hgb + ↑LDH + ↓haptoglobin + smear findings** → massive hemolysis. Coombs, type and CROSS, hematology consult. PEX for TTP, steroids for AIHA.\n   - **AST/ALT >1000 + recent shock state** → ischemic hepatitis ("shock liver"). Fix upstream perfusion. APAP level still mandatory. Repeat LFTs at 12-24 h — rapid fall confirms.\n   - **Painless jaundice + weight loss + age ≥50** → malignant biliary obstruction until proven otherwise. RUQ US + CT pancreatic protocol + GI for ERCP with brushings.\n   - **Young + ALF + low alk phos + Coombs-neg hemolysis** → Wilson disease. Ceruloplasmin + 24-h urine copper + slit-lamp from ED. Transplant is definitive therapy.\n   - **Abdominal pain + ascites + hepatomegaly + hypercoag state** → Budd-Chiari. Hepatic vein Doppler US + CT/MR venogram. Heparin + hepatology + IR (TIPS).\n   - **Young female + AST/ALT very high + ↑IgG + ANA/SMA+** → autoimmune hepatitis flare. Send full autoimmune panel from ED. Hepatology drives steroid timing.\n3. **Initial bundle:** IV + NPO + ondansetron + APAP-free analgesia + broad lab stack (CBC, CMP with fractionated bili, GGT, alk phos, AST/ALT, INR/PT/PTT/fibrinogen, lipase, ammonia, lactate, ABG, type and screen, blood cultures if febrile, **APAP level always**, hepatitis panel, autoimmune panel, ceruloplasmin if <40, LDH/haptoglobin/retic/smear if hemolysis, β-hCG).\n4. **Reassess at 60-90 minutes.** Pivot identified → exclusions branch. Equivocal → image/observe. New encephalopathy or INR climbing → STOP, ALF pathway. Benign Gilbert pattern → discharge bundle.\n5. **Imaging strategy:**\n   - RUQ US first in nearly every patient (obstruction screen).\n   - MRCP for biliary tree mapping when ERCP not imminent.\n   - CT abd/pelvis with IV contrast for mass / pancreatitis overlay / abscess.\n   - CTA / MR venogram for Budd-Chiari, portal vein thrombosis.\n   - HIDA for clinical cholecystitis with non-diagnostic US.\n   - Head CT then MRI for Grade III-IV encephalopathy (cerebral edema).\n6. **Disposition:** Transplant center NOW if ALF / King\'s College met / Wilsonian ALF. ICU for cholangitic shock, shock liver, progressing ALF. Floor for stable obstruction / hepatitis workup / post-transfusion hemolysis. Discharge ONLY for Gilbert pattern, stable known cirrhosis at baseline, or very mild non-progressive pattern with reliable hepatology / PCP follow-up within 48-72 h.',
+            body: '1. **Stabilize.** Mental status, vital signs, glucose, bleeding and the abdomen. West Haven grade 2 or higher, INR 1.5 or higher with altered mental status, Reynolds pentad, hypotension or coagulopathic bleeding: resuscitate alongside the workup and call the transplant center early. [Sick or not sick](#/node/aj-start)\n2. **Do not miss.** Acetaminophen hepatotoxicity, acute cholangitis and the other dangerous causes on the [first screen](#/node/aj-start).\n3. **Ask.** [Five questions](#/node/aj-ask): liver failure signs, fever or right upper quadrant pain, indirect bilirubin, liver cell or bile duct pattern, newborn or pregnancy.\n4. **Differential.** [Causes grouped by findings](#/node/aj-ddx), with the clue, the test and the consult for each.\n5. **Workup.** Fractionated bilirubin, CBC, chemistry, liver tests, INR, an acetaminophen level in everyone and right upper quadrant ultrasound. [Workup by group](#/node/aj-workup)\n6. **Rule in or out.** Start with the most dangerous diagnosis that fits. Rule it out, keep testing, or confirm and treat. If ruled out, come back and work the next one. [What fits best](#/node/aj-triage)\n7. **Disposition.** Transplant center for acute liver failure. ICU for septic cholangitis or ischemic hepatitis with shock. Floor for stable obstruction or an unfinished workup. Discharge only the well patient with follow-up in 48 to 72 hours. [Disposition](#/node/aj-dispo) · [Negative workup](#/node/aj-negative)',
         },
     ],
     citations: [
         { num: 1, text: 'Fargo MV, Grogan SP, Saguil A. Evaluation of jaundice in adults. Am Fam Physician. 2017;95(3):164-168.' },
-        { num: 2, text: 'AASLD Practice Guidance — Acute Liver Failure 2023. Hepatology. 2023;77(3):1036-1065.' },
+        { num: 2, text: 'Shingina A, et al. Acute Liver Failure Guidelines. Am J Gastroenterol. 2023;118(7):1128-1153. PMID: 37377263.' },
         { num: 3, text: 'Kiriyama S, et al. Tokyo Guidelines 2018: acute cholangitis diagnostic criteria and severity grading. J Hepatobiliary Pancreat Sci. 2018;25(1):17-30.' },
-        { num: 4, text: 'Lee WM, et al. IV N-acetylcysteine improves transplant-free survival in non-APAP ALF. Gastroenterology. 2009;137(3):856-864.' },
-        { num: 5, text: 'EMCrit Podcast 386 — Acute Liver Failure (Pirani H). 2025.' },
+        { num: 4, text: 'Lee WM, et al. IV N-acetylcysteine improves transplant-free survival in non-APAP ALF. Gastroenterology. 2009;137(3):856-864. PMID: 19524577.' },
     ],
 };
 const AJ_STOP_PAGE = {
@@ -25714,11 +25733,11 @@ const AJ_STOP_PAGE = {
         },
         {
             heading: '🛑 Do NOT delay antibiotics for the ERCP slot in cholangitis',
-            body: 'Charcot triad → blood cultures × 2 → antibiotics within 1 hour. ERCP source control comes later. Reynolds pentad (Charcot + hypotension + AMS) = Tokyo Grade III = emergent ERCP / PTBD within 24 h, ICU level care, vasopressors, lactate-guided resuscitation.',
+            body: 'Charcot triad: two sets of blood cultures, then antibiotics within 1 hour. Severe cholangitis needs urgent ERCP or PTBD as soon as the patient is resuscitated, within 12 hours in septic shock [6]. Add ICU care and vasopressors as needed. [Cholangitis](#/node/aj-exc-cholangitis)',
         },
         {
             heading: '🛑 Do NOT mistake Reynolds pentad for ALF encephalopathy',
-            body: 'Septic shock from cholangitis presents with AMS + jaundice + hypotension + fever. Looks like ALF on first glance but the source is biliary, not hepatocellular. Source control via ERCP / PTBD changes the trajectory. Differential is driven by RUQ US showing dilation + recent fever pattern.',
+            body: 'Septic shock from cholangitis presents with AMS + jaundice + hypotension + fever. Looks like ALF on first glance but the source is biliary, not hepatocellular. Source control via ERCP / PTBD changes the trajectory. Right upper quadrant ultrasound showing duct dilation and a recent fever point to the bile duct.',
         },
         {
             heading: '🛑 Do NOT discharge "painless jaundice in age ≥50" as viral hepatitis',
@@ -25737,8 +25756,8 @@ const AJ_STOP_PAGE = {
             body: 'TTP pentad (MAHA + thrombocytopenia + fever + AMS + renal failure) — platelets fuel microthrombi and worsen end-organ ischemia. Reserve for catastrophic bleeding. Emergency plasma exchange is the therapy; steroids while waiting.',
         },
         {
-            heading: '🛑 Do NOT use the hub as a treatment playbook',
-            body: 'The hub is a triage map. Once you commit to a phenotype (APAP, cholangitis, ALF, hemolysis), leave the hub and work the deep-dive consult — that consult holds the dosing, monitoring, and disposition criteria specific to the diagnosis.',
+            heading: '🛑 Do NOT treat from this hub alone',
+            body: 'Once you have a working diagnosis (acetaminophen, cholangitis, acute liver failure, hemolysis), open that consult for doses, monitoring and disposition. [Differential](#/node/aj-ddx)',
         },
         {
             heading: '🛑 Do NOT discharge without written return precautions and a booked 48-72 h recheck',
@@ -25747,10 +25766,11 @@ const AJ_STOP_PAGE = {
     ],
     citations: [
         { num: 1, text: 'Fargo MV, et al. Am Fam Physician. 2017;95(3):164-168.' },
-        { num: 2, text: 'AASLD Practice Guidance — Acute Liver Failure 2023. Hepatology. 2023;77(3):1036-1065.' },
+        { num: 2, text: 'Shingina A, et al. Acute Liver Failure Guidelines. Am J Gastroenterol. 2023;118(7):1128-1153. PMID: 37377263.' },
         { num: 3, text: 'Heard KJ. Acetylcysteine for acetaminophen poisoning. N Engl J Med. 2008;359(3):285-292.' },
         { num: 4, text: 'Kiriyama S, et al. Tokyo Guidelines 2018. J Hepatobiliary Pancreat Sci. 2018;25(1):17-30.' },
         { num: 5, text: 'Schilsky ML, et al. AASLD Wilson Disease 2022. Hepatology. 2023;77(4):1428-1455.' },
+        { num: 6, text: 'Manes G, et al. Endoscopic management of common bile duct stones: European Society of Gastrointestinal Endoscopy (ESGE) guideline. Endoscopy. 2019;51(5):472-491.' },
     ],
 };
 // =====================================================================
@@ -29454,7 +29474,7 @@ const DYSURIA_HUB_STOP_PAGE = {
         },
         {
             heading: "🛑 Do NOT call it uncomplicated cystitis when a red flag is present",
-            body: "Fever, flank pain, pregnancy, a male patient, discharge, or obstruction risk means this is no longer simple cystitis. Do not hand out a short antibiotic course — re-triage to the upper-tract, STI, prostatitis, or retention branch. [Re-triage the complicated patient](#/node/dys-cystitis-excluded).",
+            body: "Fever, flank pain, pregnancy, a male patient, discharge, or obstruction risk means this is no longer simple cystitis. Do not hand out a short antibiotic course — go back and work up upper-tract infection, STI, prostatitis or retention. [Reconsider the complicated patient](#/node/dys-cystitis-excluded).",
         },
     ],
 };
@@ -29542,7 +29562,7 @@ const UNILATERAL_FACIAL_PAIN_HUB_STOP_PAGE = {
     sections: [
         {
             heading: "🛑 Do NOT anchor on \"sinus\" or \"TMJ\"",
-            body: "Unilateral facial pain alone does **not** diagnose bacterial rhinosinusitis — dental disease, migraine, trigeminal neuralgia, cluster/TAC, HZO, and eye emergencies all masquerade as \"sinus\" pain. Bacterial sinusitis requires >10 days without improvement, double-worsening, or severe purulence with fever before you label it. Screen the dangerous lanes first in the [sinus/ear pattern](#/node/ufp-sinus-ear-lane).",
+            body: "Unilateral facial pain alone does **not** diagnose bacterial rhinosinusitis — dental disease, migraine, trigeminal neuralgia, cluster/TAC, HZO, and eye emergencies all masquerade as \"sinus\" pain. Bacterial sinusitis requires >10 days without improvement, double-worsening, or severe purulence with fever before you label it. Screen the dangerous causes first in the [sinus/ear pattern](#/node/ufp-sinus-ear-lane).",
         },
         {
             heading: "🛑 Do NOT wait for biopsy or ultrasound before steroids in suspected GCA",
@@ -31510,6 +31530,22 @@ export const INFO_PAGES = {
     ...FACIAL_FRACTURES_INFO_PAGES,
     ...ODONTOGENIC_INFECTION_INFO_PAGES,
     ...PAROTITIS_MUMPS_INFO_PAGES,
+    ...ACUTE_KIDNEY_INJURY_INFO_PAGES,
+    ...DECOMPENSATED_CIRRHOSIS_INFO_PAGES,
+    ...ECZEMA_CONTACT_DERMATITIS_INFO_PAGES,
+    ...ELDER_MISTREATMENT_INFO_PAGES,
+    ...ESOPHAGEAL_RUPTURE_INFO_PAGES,
+    ...HERPES_ZOSTER_INFO_PAGES,
+    ...HIP_FRACTURE_INFO_PAGES,
+    ...NEONATAL_JAUNDICE_INFO_PAGES,
+    ...PEPTIC_ULCER_DISEASE_INFO_PAGES,
+    ...PERFORATED_VISCUS_INFO_PAGES,
+    ...PREGNANCY_LIVER_DISEASE_INFO_PAGES,
+    ...SCABIES_LICE_INFO_PAGES,
+    ...STIMULANT_TOXICITY_INFO_PAGES,
+    ...TMJ_DISORDER_INFO_PAGES,
+    ...URTICARIA_INFO_PAGES,
+    ...VAGINITIS_INFO_PAGES,
     ...ALPHA_GAL_INFO_PAGES,
     ...POLYDIPSIA_INFO_PAGES,
     ...HEMORRHOIDS_INFO_PAGES,

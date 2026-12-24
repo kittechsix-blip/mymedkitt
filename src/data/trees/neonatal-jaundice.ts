@@ -1,0 +1,200 @@
+// MedKitt — Neonatal Jaundice (35 weeks of gestation or more)
+// 4 modules: Danger signs → Bilirubin → Treatment → Disposition
+// No bilirubin threshold calculator: thresholds are read from the AAP 2022 curves (linked).
+
+import type { DecisionNode } from '../../models/types.js';
+import type { Citation } from './neurosyphilis.js';
+
+export const NEONATAL_JAUNDICE_CRITICAL_ACTIONS = [
+  { text: 'Hypertonia, arching, high-pitched cry or apnea: urgent exchange transfusion', nodeId: 'nnj-exchange' },
+  { text: 'Jaundice in the first 24 hours: measure bilirubin now and think hemolysis', nodeId: 'nnj-labs' },
+  { text: 'Compare total bilirubin with the AAP 2022 curve for gestational age and hour of life', nodeId: 'nnj-threshold' },
+  { text: 'Pale stool or direct bilirubin above 1.0 mg/dL: work up biliary atresia', nodeId: 'nnj-cholestasis' },
+];
+
+export const NEONATAL_JAUNDICE_NODES: DecisionNode[] = [
+  {
+    id: 'nnj-start',
+    type: 'info',
+    module: 1,
+    title: 'Neonatal Jaundice',
+    body: '[Neonatal Jaundice Steps Summary](#/info/neonatal-jaundice-steps)\n\n**First minutes**\n\n• Age in hours, gestational age at birth, weight and birth weight\n• Look for hypertonia, arching, retrocollis, opisthotonos, high-pitched cry, recurrent apnea [1]\n• Total and direct bilirubin now. Do not estimate the level by eye [1]\n• Fever, low temperature, poor feeding, lethargy or poor perfusion: [Sick Neonate](#/tree/misfits-peds)\n\nThis pathway applies to infants born at 35 weeks or later. Younger infants need neonatology. [1]',
+    citation: [1],
+    next: 'nnj-screen',
+    summary: 'Look for bilirubin encephalopathy first, then measure total and direct bilirubin',
+    safetyLevel: 'critical',
+  },
+  {
+    id: 'nnj-screen',
+    type: 'question',
+    module: 1,
+    title: 'Any danger sign?',
+    body: '**Encephalopathy (intermediate or advanced)** [1]\n\n• Hypertonia, arching, retrocollis, opisthotonos\n• High-pitched cry\n• Recurrent apnea',
+    citation: [1],
+    options: [
+      { label: 'Signs of encephalopathy', description: 'Exchange transfusion, whatever the number', next: 'nnj-exchange', urgency: 'critical' },
+      { label: 'Ill appearing, no encephalopathy', description: 'Treat as sepsis and get bilirubin with the sepsis workup', next: 'nnj-sick', urgency: 'critical' },
+      { label: 'Well appearing', next: 'nnj-labs' },
+    ],
+    summary: 'Encephalopathy means exchange transfusion without waiting',
+  },
+  {
+    id: 'nnj-sick',
+    type: 'info',
+    module: 1,
+    title: 'Ill and Yellow',
+    body: '**Run the resuscitation and the bilirubin together**\n\n• Sepsis workup and antibiotics: [Sick Neonate](#/tree/misfits-peds)\n• Sepsis and clinical instability in the last 24 hours lower the treatment thresholds [1]\n• Direct bilirubin high: think urinary tract infection, sepsis, inborn errors of metabolism [1]\n• Check glucose',
+    citation: [1],
+    next: 'nnj-labs',
+    summary: 'Sepsis lowers the bilirubin level at which you treat',
+    safetyLevel: 'critical',
+  },
+  {
+    id: 'nnj-labs',
+    type: 'info',
+    module: 2,
+    title: 'What to Send',
+    body: '**Everyone**\n\n• Total serum bilirubin. It is the value that guides treatment [1]\n• Direct or conjugated bilirubin\n• Do not subtract direct bilirubin from the total [1]\n\n**If phototherapy is needed** [1]\n\n• CBC or hemoglobin and hematocrit\n• Direct antiglobulin test if the mother is group O, Rh(D) negative or had a positive antibody screen\n• G6PD activity if the cause is unknown and bilirubin rises despite phototherapy, jumps suddenly, rises after falling, or needs escalation\n\n**Jaundice before 24 hours of age** is likely hemolysis when it is at or above the treatment level. [1]\n\nA rise of 0.3 mg/dL per hour or more in the first 24 hours, or 0.2 mg/dL per hour or more later, suggests hemolysis: send a direct antiglobulin test. [1]',
+    citation: [1],
+    next: 'nnj-direct',
+    summary: 'Total and direct bilirubin on every jaundiced infant',
+  },
+  {
+    id: 'nnj-direct',
+    type: 'question',
+    module: 2,
+    title: 'Pale stool, high direct bilirubin, or jaundice that persists?',
+    body: '**Pathologic cholestasis until shown otherwise**\n\n• Pale or clay-colored stool [3]\n• Direct bilirubin above 1.0 mg/dL (17 µmol/L) [1][2]\n\n**Persisting jaundice** [1]\n\n• Formula fed: still yellow at 2 weeks\n• Breastfed: still yellow at 3 to 4 weeks\n\nCheck total and direct bilirubin and review the newborn screen. [1]',
+    citation: [1, 2, 3],
+    options: [
+      { label: 'Pale stool or direct above 1.0 mg/dL', next: 'nnj-cholestasis', urgency: 'urgent' },
+      { label: 'Direct bilirubin normal, stool color normal', next: 'nnj-risk' },
+    ],
+    summary: 'Direct bilirubin above 1.0 mg/dL is never physiologic jaundice',
+  },
+  {
+    id: 'nnj-cholestasis',
+    type: 'result',
+    module: 4,
+    title: 'Cholestasis: Think Biliary Atresia',
+    body: '**Today**\n\n• Call pediatric gastroenterology or hepatology [2]\n• Look for urinary tract infection, sepsis, hemolysis and inborn errors of metabolism, which need early treatment [1]\n• Review the newborn screen for galactosemia, hypothyroidism and tyrosinemia [1]\n\n**Why time matters**\n\nBiliary atresia is treated with the Kasai operation. Results are better before 60 days of age [3], and native liver survival falls steadily as age at surgery rises. [4]\n\nOne high direct value is usually not biliary atresia. Repeating it within days to 2 weeks improves the prediction. [1] A well infant with a mild rise and normal stool can have that repeat arranged with the specialist; do not let it drop.\n\nA high direct bilirubin does not cancel phototherapy. If direct is more than half of the total, call gastroenterology or neonatology. [1]',
+    recommendation: 'Refer to pediatric gastroenterology or hepatology now. Admit if ill or if follow-up cannot be guaranteed.',
+    citation: [1, 2, 3, 4],
+    confidence: 'recommended',
+    safetyLevel: 'warning',
+  },
+  {
+    id: 'nnj-risk',
+    type: 'info',
+    module: 2,
+    title: 'Risk Factors',
+    body: '**Neurotoxicity risk factors (these choose the lower curve)** [1]\n\n• Gestational age under 38 weeks\n• Albumin below 3.0 g/dL\n• Isoimmune hemolytic disease (positive direct antiglobulin test), G6PD deficiency or other hemolysis\n• Sepsis\n• Significant clinical instability in the previous 24 hours\n\n**Risk of a high level later** [1]\n\n• Gestational age below 40 weeks\n• Jaundice in the first 24 hours\n• Level already close to the treatment threshold, or prior phototherapy\n• Parent or sibling who needed phototherapy or exchange\n• Family history or ancestry suggesting red cell disorders, including G6PD\n• Exclusive breastfeeding with poor intake\n• Scalp hematoma or bruising\n• Down syndrome\n• Large infant of a diabetic mother\n\nA normal G6PD level during hemolysis does not exclude deficiency; repeat at 3 months or later if suspected. [1]',
+    citation: [1],
+    next: 'nnj-threshold',
+    summary: 'Any neurotoxicity risk factor moves you to the lower treatment curve',
+  },
+  {
+    id: 'nnj-threshold',
+    type: 'question',
+    module: 2,
+    title: 'Where is the total bilirubin?',
+    body: '**Read the level from the AAP 2022 curves** [1]\n\n[Open the AAP 2022 guideline thresholds](https://doi.org/10.1542/peds.2022-058859)\n\n| Need | Figure without risk factors | Figure with risk factors |\n|---|---|---|\n| Phototherapy | Figure 2 | Figure 3 |\n| Exchange transfusion | Figure 5 | Figure 6 |\n\n• Use gestational age and age in hours\n• Figures 3 and 6 are for infants with a neurotoxicity risk factor other than gestational age\n• Use Figure 6 also when the level is rising despite phototherapy\n• Escalation level = 2 mg/dL below the exchange level',
+    citation: [1],
+    options: [
+      { label: 'At or above the exchange level', next: 'nnj-exchange', urgency: 'critical' },
+      { label: 'Within 2 mg/dL of exchange, or above', description: 'Escalation level', next: 'nnj-escalate', urgency: 'critical' },
+      { label: 'At or above phototherapy level', next: 'nnj-phototherapy', urgency: 'urgent' },
+      { label: 'Below phototherapy level', next: 'nnj-home' },
+    ],
+    summary: 'Use the AAP curve for gestational age, hour of life and risk factors',
+  },
+  {
+    id: 'nnj-escalate',
+    type: 'info',
+    module: 3,
+    title: 'Escalation of Care',
+    body: '**Medical emergency. Level within 2 mg/dL of exchange, or higher.** [1]\n\n• Intensive phototherapy now\n• IV hydration\n• Call neonatology about urgent transfer to a NICU that can exchange; keep phototherapy and fluids running in transit\n• Admit straight to the NICU when possible\n\n**Send stat** [1]\n\n• Total and direct bilirubin, CBC, albumin, chemistries, type and crossmatch\n• Total bilirubin at least every 2 hours\n\n**Positive direct antiglobulin test (isoimmune hemolysis)** [1]\n\n• [IVIG](#/drug/ivig/neonatal) 0.5 to 1 g/kg over 2 hours is an option; may repeat in 12 hours\n• Benefit is unclear and observational studies link it to necrotizing enterocolitis\n\n**Bilirubin to albumin ratio** may also support exchange. [1]\n\n| Gestation | No risk factor | With risk factor |\n|---|---|---|\n| 38 weeks or more | 8.0 or higher | 7.2 or higher |\n| 35 to 37 weeks | 7.2 or higher | 6.8 or higher |',
+    citation: [1],
+    next: 'nnj-escalate-q',
+    summary: 'Phototherapy, IV fluids, neonatology and bilirubin every 2 hours',
+    safetyLevel: 'critical',
+  },
+  {
+    id: 'nnj-escalate-q',
+    type: 'question',
+    module: 3,
+    title: 'Repeat level and exam',
+    body: 'Recheck the infant and the total bilirubin every 2 hours. [1]',
+    citation: [1],
+    options: [
+      { label: 'At or above exchange level, or encephalopathy', next: 'nnj-exchange', urgency: 'critical' },
+      { label: 'Below exchange level, no encephalopathy', next: 'nnj-nicu', urgency: 'urgent' },
+    ],
+    summary: 'Exchange level or encephalopathy means exchange transfusion',
+  },
+  {
+    id: 'nnj-exchange',
+    type: 'result',
+    module: 4,
+    title: 'Urgent Exchange Transfusion',
+    body: '**Indications** [1]\n\n• Intermediate or advanced acute bilirubin encephalopathy\n• Total bilirubin at or above the exchange level\n\nIf the level falls below the exchange level before the exchange starts and there is no encephalopathy, it may be deferred while phototherapy continues and bilirubin is checked every 2 hours. [1]\n\n**While arranging**\n\n• Intensive phototherapy and IV fluids, including during transfer [1]\n• Type and crossmatch, albumin, CBC [1]\n• Blood product: washed red cells mixed with thawed plasma, hematocrit about 40% [1]',
+    recommendation: 'Call neonatology now for urgent exchange transfusion in a NICU. Continue intensive phototherapy and IV fluids during transfer.',
+    citation: [1],
+    confidence: 'definitive',
+    safetyLevel: 'critical',
+  },
+  {
+    id: 'nnj-nicu',
+    type: 'result',
+    module: 4,
+    title: 'NICU Admission',
+    body: '• Intensive phototherapy and IV hydration [1]\n• Total bilirubin at least every 2 hours until below the escalation level [1]\n• Watch for arching, high-pitched cry, apnea: these call for exchange [1]',
+    recommendation: 'Admit to a NICU that can perform exchange transfusion.',
+    treatment: {
+      firstLine: {
+        drug: 'IVIG (only with positive direct antiglobulin test)',
+        dose: '0.5-1 g/kg',
+        route: 'IV',
+        frequency: 'Over 2 hours; may repeat once in 12 hours',
+        duration: '1 to 2 doses',
+        notes: 'Optional. Phototherapy is the treatment; IVIG does not replace exchange.',
+      },
+      monitoring: 'Total bilirubin at least every 2 hours. Watch the abdomen for necrotizing enterocolitis.',
+    },
+    citation: [1],
+    confidence: 'recommended',
+    safetyLevel: 'critical',
+  },
+  {
+    id: 'nnj-phototherapy',
+    type: 'result',
+    module: 4,
+    title: 'Phototherapy',
+    body: '**Intensive phototherapy** [1]\n\n• Blue LED, about 475 nm, at least 30 µW/cm² per nm, as much skin as possible\n• Keep feeding, at least 8 times a day. Short breaks to breastfeed are fine\n• No water or dextrose water\n• IV fluid only for dehydration that feeding cannot correct, or at escalation level\n\n**Follow** [1]\n\n• Total bilirubin within 12 hours of starting; sooner when young, high or rising fast\n• CBC and the hemolysis workup\n• Stopping is an option once bilirubin is 2 mg/dL or more below the level that applied when it was started\n• Expect rebound if started under 48 hours of age, hemolysis, or under 38 weeks\n\n**Home phototherapy** is an option only after discharge when all apply: 38 weeks or more, 48 hours old or more, well and feeding, no neurotoxicity risk factor, no earlier phototherapy, no more than 1 mg/dL above the level, LED device available without delay, daily bilirubin possible. [1]',
+    recommendation: 'Admit for intensive phototherapy. Home phototherapy only if every home criterion is met.',
+    citation: [1],
+    confidence: 'recommended',
+    safetyLevel: 'warning',
+  },
+  {
+    id: 'nnj-home',
+    type: 'result',
+    module: 4,
+    title: 'Below Treatment Level',
+    body: '**Before discharge**\n\n• Note how far the level is below the phototherapy curve; the closer it is, the sooner the recheck [1]\n• Set the date, time and place of the next bilirubin check [1]\n• If that cannot be arranged, delay discharge [1]\n• Feeding at least 8 times in 24 hours, with a weight check [1]\n\n**Return now** for poor feeding, sleepiness that is hard to wake, high-pitched cry, arching, fever, pale stool, or worsening yellow color. [1][3]\n\nStill yellow at 2 weeks (formula) or 3 to 4 weeks (breast): repeat total and direct bilirubin. [1]',
+    recommendation: 'Discharge with a booked bilirubin recheck and clear return precautions.',
+    citation: [1, 3],
+    confidence: 'recommended',
+  },
+];
+
+export const NEONATAL_JAUNDICE_NODE_COUNT = NEONATAL_JAUNDICE_NODES.length;
+
+export const NEONATAL_JAUNDICE_MODULE_LABELS = ['Danger Signs', 'Bilirubin', 'Treatment', 'Disposition'];
+
+export const NEONATAL_JAUNDICE_CITATIONS: Citation[] = [
+  { num: 1, text: 'Kemper AR, Newman TB, Slaughter JL, et al. Clinical Practice Guideline Revision: Management of Hyperbilirubinemia in the Newborn Infant 35 or More Weeks of Gestation. Pediatrics. 2022;150(3):e2022058859. https://doi.org/10.1542/peds.2022-058859' },
+  { num: 2, text: 'Fawaz R, Baumann U, Ekong U, et al. Guideline for the Evaluation of Cholestatic Jaundice in Infants: Joint Recommendations of NASPGHAN and ESPGHAN. J Pediatr Gastroenterol Nutr. 2017;64(1):154-168. Abstract. https://pubmed.ncbi.nlm.nih.gov/27429428/' },
+  { num: 3, text: 'Hsiao CH, Chang MH, Chen HL, et al. Universal screening for biliary atresia using an infant stool color card in Taiwan. Hepatology. 2008;47(4):1233-1240. https://pubmed.ncbi.nlm.nih.gov/18306391/' },
+  { num: 4, text: 'Serinet MO, Wildhaber BE, Broué P, et al. Impact of age at Kasai operation on its results in late childhood and adolescence: a rational basis for biliary atresia screening. Pediatrics. 2009;123(5):1280-1286. https://pubmed.ncbi.nlm.nih.gov/19403492/' },
+];

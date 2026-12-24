@@ -51,6 +51,8 @@ import { INH_PYRIDOXINE_CALCULATOR } from '../data/inh-pyridoxine.js';
 import { VPA_L_CARNITINE_CALCULATOR, VPA_EXTRIP_CALCULATOR } from '../data/vpa-calculators.js';
 import { BURSAL_FLUID_CALCULATOR } from '../data/bursitis-calculators.js';
 import { CS_DELTA_P_CALCULATOR } from '../data/compartment-calculators.js';
+import { AKI_KDIGO_CALCULATOR } from '../data/acute-kidney-injury-calculators.js';
+import { CHILD_PUGH_CALCULATOR, MELD_3_CALCULATOR } from '../data/decompensated-cirrhosis-calculators.js';
 import { PS_FLUIDS_CALCULATOR, PS_PREOP_CALCULATOR } from '../data/pyloric-calculators.js';
 import { FPIES_DOSES_CALCULATOR, FPIES_CRITERIA_CALCULATOR } from '../data/fpies-calculators.js';
 import { STROKE_REPERFUSION_CALCULATOR } from '../data/stroke-reperfusion.js';
@@ -47121,6 +47123,9 @@ const CALCULATORS: Record<string, CalculatorDefinition> = {
   'odi-airway-risk': ODONTOGENIC_INFECTION_CALCULATORS['odi-airway-risk'],
   'paro-mumps-clock': PAROTITIS_MUMPS_CALCULATORS['paro-mumps-clock'],
   'paro-which-swelling': PAROTITIS_MUMPS_CALCULATORS['paro-which-swelling'],
+  'aki-kdigo': AKI_KDIGO_CALCULATOR,
+  'child-pugh': CHILD_PUGH_CALCULATOR,
+  'meld-3': MELD_3_CALCULATOR,
   'ags-timeline': AGS_TIMELINE,
   'ags-discharge': AGS_DISCHARGE,
   'polydipsia-labs': POLYDIPSIA_LABS,
