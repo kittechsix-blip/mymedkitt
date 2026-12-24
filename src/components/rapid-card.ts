@@ -9,7 +9,7 @@ import { getRapidStrip, isRapidPreview, rapidApproved, rapidLive, rapidLiveResul
 import { numberSpans } from '../services/rapid-verify.js';
 import { getDrug } from '../services/drug-service.js';
 import type { TreeConfig } from '../services/tree-service.js';
-import { calcDose, fmtNum } from './drug-store.js';
+import { calcDose, NO_MAX_TEXT, fmtNum } from './drug-store.js';
 import { typesetRapidRegimen } from './rapid-dose-steps.js';
 import { makeFigureFullSize } from './figure-viewer.js';
 import { renderInlineCitations } from './reference-table.js';
@@ -774,6 +774,7 @@ function refreshWeightOutput(s: CardState, box: HTMLElement): void {
     line.appendChild(el('strong', 'rapid-num', `${fmtNum(dose)} ${wc.unit}`));
   }
   out.appendChild(line);
+  if (!wc.maxDose && !wc.localAnestheticPercents) out.appendChild(el('p', 'dose-calc-no-max', NO_MAX_TEXT));
   if (wc.concentration && wc.concentration.amount > 0) {
     const ml = dose / wc.concentration.amount;
     out.appendChild(el('p', 'rapid-weight__note', `${fmtNum(dose)} ${wc.unit} = ${fmtNum(Math.round(ml * 100) / 100)} mL of ${wc.concentration.displayName}`));

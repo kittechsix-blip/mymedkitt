@@ -111,7 +111,7 @@ function textNodesOf(root: Node): Text[] {
   return out;
 }
 
-function plateTextNode(node: Text, allowOther: boolean, opts: AnswerOpts, full: string): void {
+function plateTextNode(node: Text, allowOther: boolean, opts: AnswerOpts, full: string, base: number): void {
   const T = node.nodeValue ?? '';
   const { weight, other } = spansOf(T);
   // IU doses: only the ones iu-dose-keys.ts lists for this card
@@ -132,7 +132,7 @@ function plateTextNode(node: Text, allowOther: boolean, opts: AnswerOpts, full: 
       el.className += ' answer-plate answer-plate--calc';
     } else if (s.weight && s.m && !s.threshold && !opts.noDoseCalc) {
       const unit = s.m[2] === 'U' ? 'units' : s.m[2];
-      el = makeDoseCalcButton(text, parseFloat(s.m[1]), unit, s.m[3]);
+      el = makeDoseCalcButton(text, parseFloat(s.m[1]), unit, s.m[3], { line: full, at: base + s.m.index });
       // the calculator keeps the parsed weight dose; the visible text is the whole span
       el.className += ' answer-plate answer-plate--calc';
     } else {
@@ -230,7 +230,10 @@ export function setAnswerLines(answerEl: HTMLElement, opts: AnswerOpts): void {
   const allowOther = other.length >= 1 && other.length <= MAX_PLATES;
   if (cuts.length && !applyCuts(unit, cuts)) cuts = [];
 
-  textNodesOf(unit).filter((n) => !n.parentElement?.closest(LINK_SEL)).forEach((n) => plateTextNode(n, allowOther, opts, T));
+  // where each text node starts in the whole line, so a stated maximum is read from the line and not from the fragment
+  let start = 0;
+  const placed = textNodesOf(unit).map((n) => { const base = start; start += n.length; return { n, base }; });
+  placed.filter(({ n }) => !n.parentElement?.closest(LINK_SEL)).forEach(({ n, base }) => plateTextNode(n, allowOther, opts, T, base));
   // existing weight-dose buttons (body rendered by renderBodyText) wear the plate too
   if (!opts.noDoseCalc) unit.querySelectorAll<HTMLElement>('.dose-calc-link:not(.answer-plate)').forEach(plateExistingButton);
 

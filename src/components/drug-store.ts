@@ -677,6 +677,20 @@ function setDoseValue(el: HTMLElement, prefix: string, num: string, suffix: stri
   el.append(prefix, span, suffix);
 }
 
+export const NO_MAX_TEXT = 'No maximum applied. Check the maximum before giving.';
+
+/** The warning under a dose that no maximum was applied to, with the line's own words when it mentions one. */
+export function buildNoMaxNote(line?: string): HTMLElement[] {
+  const warn = document.createElement('div');
+  warn.className = 'dose-calc-no-max';
+  warn.textContent = NO_MAX_TEXT;
+  if (!line) return [warn];
+  const quote = document.createElement('div');
+  quote.className = 'dose-calc-result-detail dose-calc-max-line';
+  quote.textContent = `As written: ${line}`;
+  return [warn, quote];
+}
+
 /** Build the dose result display for all WeightCalc entries */
 function renderDoseResults(
   resultsEl: HTMLElement,
@@ -745,11 +759,16 @@ function renderDoseResults(
 
       const detail = document.createElement('div');
       detail.className = 'dose-calc-result-detail';
-      let detailText = `${fmtNum(wc.dosePerKg)} ${wc.unit}/kg \u00D7 ${fmtNum(weightKg)} kg = ${fmtNum(rawDose)} ${wc.unit}`;
-      if (capped) detailText += ` \u2192 max ${fmtNum(wc.maxDose!)} ${wc.unit}`;
-      detail.textContent = detailText;
+      const sum = `${fmtNum(wc.dosePerKg)} ${wc.unit}/kg \u00D7 ${fmtNum(weightKg)} kg = ${fmtNum(rawDose)} ${wc.unit}`;
+      detail.textContent = capped ? `Maximum ${fmtNum(wc.maxDose!)} ${wc.unit} applied (${sum})` : sum;
       if (capped) detail.classList.add('dose-calc-result-detail--cap');
       row.appendChild(detail);
+      if (wc.maxDose && !capped) {
+        const under = document.createElement('div');
+        under.className = 'dose-calc-result-detail';
+        under.textContent = `Below the ${fmtNum(wc.maxDose)} ${wc.unit} maximum.`;
+        row.appendChild(under);
+      }
 
       // Volume line for concentration-based drugs
       if (wc.concentration) {
@@ -759,6 +778,13 @@ function renderDoseResults(
         volLine.textContent = `\u2192 Draw up ${fmtNum(vol)} mL of ${wc.concentration.displayName}`;
         row.appendChild(volLine);
       }
+    }
+
+    // right under the number and its arithmetic, ahead of any volume to draw up
+    if (!wc.maxDose && !wc.localAnestheticPercents) {
+      const warn = buildNoMaxNote(wc.maxNotRead);
+      const volume = row.querySelector(':scope > .dose-calc-result-volume');
+      if (volume) volume.before(...warn); else row.append(...warn);
     }
 
     if (wc.localAnestheticPercents) {

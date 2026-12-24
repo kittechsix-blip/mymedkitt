@@ -25,6 +25,7 @@ export interface WeightCalc {
   dosePerKg: number;       // dose per kg (e.g., 0.6 for 0.6 mg/kg)
   unit: string;            // "mg", "mcg", "units", etc.
   maxDose?: number;        // max single dose cap
+  maxNotRead?: string;     // a line that mentions a maximum the app did not apply; shown with the result
   dailyDivided?: number;   // if /day dose, number of divisions (e.g., 3 for q8h)
   label?: string;          // optional label override (e.g., "Low-dose alternative")
   localAnestheticPercents?: number[]; // injectable strengths; ceiling, never an injection target
@@ -5123,9 +5124,9 @@ const N_ACETYLCYSTEINE: DrugEntry = {
       indication: 'Acetaminophen toxicity (IV — 21-hour protocol)',
       regimen: '**3-Bag IV Protocol (Preferred):**\n**Bag 1:** 150 mg/kg IV in 200 mL D5W over **60 minutes**\n**Bag 2:** 50 mg/kg IV in 500 mL D5W over **4 hours** (12.5 mg/kg/hr)\n**Bag 3:** 100 mg/kg IV in 1000 mL D5W over **16 hours** (6.25 mg/kg/hr)\n**Total:** 300 mg/kg over 21 hours\n\n**Cap dose at 100 kg** for morbid obesity.\n\nAnaphylactoid reactions (flushing, urticaria, bronchospasm) most common during Bag 1. Slow or pause infusion; treat with antihistamines. Do NOT permanently stop NAC.',
       weightCalc: [
-        { dosePerKg: 150, unit: 'mg', label: 'Bag 1 — Loading (60 min)' },
-        { dosePerKg: 50, unit: 'mg', label: 'Bag 2 — (4 hours)' },
-        { dosePerKg: 100, unit: 'mg', label: 'Bag 3 — (16 hours)' },
+        { dosePerKg: 150, unit: 'mg', maxDose: 15000, label: 'Bag 1 — Loading (60 min)' },
+        { dosePerKg: 50, unit: 'mg', maxDose: 5000, label: 'Bag 2 — (4 hours)' },
+        { dosePerKg: 100, unit: 'mg', maxDose: 10000, label: 'Bag 3 — (16 hours)' },
       ],
     },
     {
@@ -6528,7 +6529,7 @@ const REGULAR_INSULIN: DrugEntry = {
     {
       indication: 'DKA — IV infusion',
       regimen: '0.1 U/kg/hr IV infusion (max 15 U/hr). Prepare: 100 units in 100 mL NS = 1 U/mL.\n\nTitration:\n• Goal glucose drop: 50-70 mg/dL/hr\n• If dropping too slowly (<50/hr): increase to 0.15 U/kg/hr\n• If dropping too fast (>100/hr): decrease rate, increase dextrose\n• When glucose ~250: reduce to 0.05 U/kg/hr (holding rate)\n\nCRITICAL: NEVER stop insulin even if glucose <100 — give more dextrose instead. Continue until acidosis resolved (BHB <0.6 mmol/L plus pH ≥7.3 or bicarbonate ≥18 mmol/L).',
-      weightCalc: { dosePerKg: 0.1, unit: 'units', label: 'DKA drip (per hour)' },
+      weightCalc: { dosePerKg: 0.1, unit: 'units', maxDose: 15, label: 'DKA drip (per hour)' },
     },
     {
       indication: 'DKA — optional IV bolus',
@@ -11559,8 +11560,8 @@ const PRALIDOXIME: DrugEntry = {
       indication: 'Nerve agent — IM / autoinjector',
       regimen: '**DuoDote / ATNAA:** atropine 2.1 mg + pralidoxime chloride 600 mg per injector, IM into the mid-lateral thigh (injects through clothing). **Mark I NAAK:** atropine 2 mg + pralidoxime 600 mg as two separate injectors.\n\n**MILD symptoms (two or more):** give ONE injection, then wait 10–15 minutes. If mild symptoms persist, give a second; if they still persist after another 15 minutes, a third may be given. Maximum 3 injections = 1,800 mg pralidoxime.\n\n**SEVERE symptoms: give THREE injections in RAPID SUCCESSION — do NOT space them 15 minutes apart.** If severe symptoms appear at any point after a first mild-symptom dose, immediately give two more in rapid succession.\n\n**PERSISTENT symptoms:** the 3-injection course may be repeated beginning about 1 hour after the last injection.\n\n**PEDIATRIC IM (Protopam vials, not the autoinjector):** under 40 kg → **15 mg/kg per injection**, maximum **45 mg/kg per 3-injection course**. At or above 40 kg → adult dosing (600 mg per injection, 1,800 mg per course). Inject into the anterolateral thigh. **DuoDote safety and effectiveness have not been established at or below 41 kg (90 lb).**\n\nExpect moderate injection-site pain 40–60 minutes after IM administration.',
       weightCalc: [
-        { dosePerKg: 15, unit: 'mg', label: 'Pediatric IM under 40 kg — dose per injection' },
-        { dosePerKg: 45, unit: 'mg', label: 'Pediatric IM under 40 kg — maximum per 3-injection course' },
+        { dosePerKg: 15, unit: 'mg', maxDose: 600, label: 'Pediatric IM under 40 kg — dose per injection' },
+        { dosePerKg: 45, unit: 'mg', maxDose: 1800, label: 'Pediatric IM under 40 kg — maximum per 3-injection course' },
       ],
     },
     {
