@@ -9,7 +9,7 @@ import { router } from '../services/router.js';
 import { finishEntries } from '../services/open-entry.js';
 import { markStepRuns } from './step-rail.js';
 import { drawPipeTables } from './pipe-tables.js';
-import { statedMax, plainLine } from '../services/stated-max.js';
+import { statedMax, plainLine, dosePeriod } from '../services/stated-max.js';
 import { lightCitation } from './reference-table.js';
 
 /** Append text to a parent element, converting **bold** markers to <strong> elements. */
@@ -48,6 +48,8 @@ export function makeDoseCalcButton(
   const calc: WeightCalc = { dosePerKg, unit: u, label };
   if (read.max !== undefined) calc.maxDose = read.max;
   else if (read.unread) calc.maxNotRead = plainLine(source.line).text;
+  const per = dosePeriod(source.line, source.at);
+  if (per) calc.per = per;
   const btn = makeCalcsButton(doseText, label, [calc]);
   btn.dataset.max = read.max === undefined ? '' : String(read.max);
   btn.dataset.maxWhy = read.why;

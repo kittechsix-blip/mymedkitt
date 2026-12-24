@@ -4289,6 +4289,17 @@ img[data-full-size]:focus-visible { outline: 3px solid var(--color-primary, #8A3
   margin-top: 2px;
 }
 
+/* no maximum was applied to the number above it */
+.dose-calc-no-max,
+.dose-popup-panel .dose-calc-no-max,
+.drug-window .dose-calc-no-max {
+  margin: 8px 12px 0; padding: 7px 10px; font-size: 14px; font-weight: 700; line-height: 1.35;
+  color: #39434B; background: #F6EBDD; border-left: 4px solid #8A3324; border-radius: 0 4px 4px 0;
+}
+.dose-calc-result-row > .dose-calc-no-max:last-child,
+.dose-calc-result-row > .dose-calc-max-line:last-child { margin-bottom: 10px; }
+.dose-popup-panel .dose-calc-max-line, .drug-window .dose-calc-max-line { font-size: 13px; overflow-wrap: anywhere; }
+
 .dose-calc-result-volume {
   font-size: 15px;
   font-weight: 700;

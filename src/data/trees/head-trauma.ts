@@ -703,7 +703,7 @@ Full page: [BTF targets](#/info/ht-btf-targets).`,
 **FOR ICH:** give the PCC immediately without waiting for the INR. Follow the INR every 3 to 6 hours [15]. The fixed-dose option was tested without intracranial bleeding and is not for ICH [15].
 
 Dose tool: [PCC dosing](#/calculator/pcc-dosing).`,
-    recommendation: 'Vitamin K 10 mg IV plus 4-factor PCC by INR and weight (INR 2 to 4: 25 units/kg); give the PCC without waiting for the INR in intracranial hemorrhage.',
+    recommendation: 'Vitamin K 10 mg IV plus 4-factor PCC by INR and weight (INR 2 to 4: 25 units/kg, max 2,500 units); give the PCC without waiting for the INR in intracranial hemorrhage.',
     confidence: 'recommended',
     citation: [15],
     next: 'ht-dispo',

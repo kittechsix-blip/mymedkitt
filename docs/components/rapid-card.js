@@ -6,7 +6,7 @@
 import { getRapidStrip, isRapidPreview, rapidApproved, rapidLive, rapidLiveResult } from '../services/rapid-service.js';
 import { numberSpans } from '../services/rapid-verify.js';
 import { getDrug } from '../services/drug-service.js';
-import { calcDose, fmtNum } from './drug-store.js';
+import { calcDose, DAILY_TOTAL_TEXT, NO_MAX_TEXT, fmtNum, periodSuffix } from './drug-store.js';
 import { typesetRapidRegimen } from './rapid-dose-steps.js';
 import { makeFigureFullSize } from './figure-viewer.js';
 import { renderInlineCitations } from './reference-table.js';
@@ -753,22 +753,27 @@ function refreshWeightOutput(s, box) {
     }
     const { dose, capped, rawDose } = calcDose(wc, parsed);
     out.textContent = '';
+    const period = periodSuffix(wc);
     const per = wc.dailyDivided ? `${fmtNum(wc.dosePerKg)} ${wc.unit}/kg/day / ${wc.dailyDivided}` : `${fmtNum(wc.dosePerKg)} ${wc.unit}/kg`;
     const line = el('p', 'rapid-weight__formula');
-    line.appendChild(document.createTextNode(`${per} \u00D7 ${fmtNum(parsed)} kg = ${fmtNum(rawDose)} ${wc.unit}`));
+    line.appendChild(document.createTextNode(`${per} \u00D7 ${fmtNum(parsed)} kg = ${fmtNum(rawDose)} ${wc.unit}${period}`));
     if (capped && wc.maxDose !== undefined) {
         line.appendChild(document.createTextNode(' \u2192 capped at max '));
-        line.appendChild(el('strong', 'rapid-num', `${fmtNum(wc.maxDose)} ${wc.unit}`));
+        line.appendChild(el('strong', 'rapid-num', `${fmtNum(wc.maxDose)} ${wc.unit}${period}`));
     }
     else {
         // uncapped: the product is the dose
         line.textContent = '';
         line.appendChild(document.createTextNode(`${per} \u00D7 ${fmtNum(parsed)} kg = `));
-        line.appendChild(el('strong', 'rapid-num', `${fmtNum(dose)} ${wc.unit}`));
+        line.appendChild(el('strong', 'rapid-num', `${fmtNum(dose)} ${wc.unit}${period}`));
     }
     out.appendChild(line);
+    if (period === ' per day')
+        out.appendChild(el('p', 'rapid-weight__note', DAILY_TOTAL_TEXT));
+    if (!wc.maxDose && !wc.localAnestheticPercents)
+        out.appendChild(el('p', 'dose-calc-no-max', NO_MAX_TEXT));
     if (wc.concentration && wc.concentration.amount > 0) {
         const ml = dose / wc.concentration.amount;
-        out.appendChild(el('p', 'rapid-weight__note', `${fmtNum(dose)} ${wc.unit} = ${fmtNum(Math.round(ml * 100) / 100)} mL of ${wc.concentration.displayName}`));
+        out.appendChild(el('p', 'rapid-weight__note', `${fmtNum(dose)} ${wc.unit} = ${fmtNum(Math.round(ml * 100) / 100)} mL${period} of ${wc.concentration.displayName}`));
     }
 }

@@ -7,6 +7,7 @@ import { router } from '../services/router.js';
 import { finishEntries } from '../services/open-entry.js';
 import { markStepRuns } from './step-rail.js';
 import { drawPipeTables } from './pipe-tables.js';
+import { statedMax, plainLine, dosePeriod } from '../services/stated-max.js';
 import { lightCitation } from './reference-table.js';
 /** Append text to a parent element, converting **bold** markers to <strong> elements. */
 export function appendBoldAware(parent, text) {
@@ -32,11 +33,24 @@ export function appendBoldAware(parent, text) {
 /** Weight-dose token: number[-range] unit/kg[/day|hr|h|min|dose]. Capture groups: 1 = number, 2 = unit, 3 = time suffix.
  *  Shared by the inline renderer here and by the answer line (answer-lines.ts) so both find the same doses. */
 export const WEIGHT_DOSE_SOURCE = '(\\d+\\.?\\d*(?:\\s*[-\u2013]\\s*\\d+\\.?\\d*)?)\\s*(mg|mcg|units?|U|mL|mEq|g)\\/kg(?:\\/(day|hr?|min|dose))?';
-/** The tap-to-calculate weight-dose button (class dose-calc-link). `doseText` is the visible text, e.g. "0.1 U/kg/hr". */
-export function makeDoseCalcButton(doseText, dosePerKg, unit, timeSuffix) {
+/** The tap-to-calculate weight-dose button (class dose-calc-link). `doseText` is the visible text, e.g. "0.1 U/kg/hr".
+ *  `source` is the whole line the dose was written on and where its number starts: the only place a maximum is read from. */
+export function makeDoseCalcButton(doseText, dosePerKg, unit, timeSuffix, source) {
     const u = unit === 'U' ? 'units' : unit;
     const label = timeSuffix ? `${dosePerKg} ${u}/kg/${timeSuffix}` : `${dosePerKg} ${u}/kg`;
-    return makeCalcsButton(doseText, label, [{ dosePerKg, unit: u, label }]);
+    const read = statedMax(source.line, source.at);
+    const calc = { dosePerKg, unit: u, label };
+    if (read.max !== undefined)
+        calc.maxDose = read.max;
+    else if (read.unread)
+        calc.maxNotRead = plainLine(source.line).text;
+    const per = dosePeriod(source.line, source.at);
+    if (per)
+        calc.per = per;
+    const btn = makeCalcsButton(doseText, label, [calc]);
+    btn.dataset.max = read.max === undefined ? '' : String(read.max);
+    btn.dataset.maxWhy = read.why;
+    return btn;
 }
 /** The same button for calculator rows chosen in advance (iu-dose-keys.ts), with their own labels and maximums. */
 export function makeCalcsButton(doseText, title, calcs) {
@@ -83,7 +97,7 @@ let suppressDoseCalc = false;
 /** The card and whole line being rendered: an IU dose becomes a key only if iu-dose-keys.ts lists it for that card. */
 let iuContext = { line: '' };
 /** Parse a single line for markdown links [text](url), citation refs [N], and weight-dose patterns (e.g. 0.5 mg/kg/hr). */
-function renderLineWithLinksAndCitations(container, line) {
+function renderLineWithLinksAndCitations(container, line, base = 0) {
     // Four-way combined pattern (in priority order — leftmost-longest wins per JS regex semantics):
     //   1) Bold span:        **inner**                                → groups 1
     //   2) Markdown links:   [text](url)                              → groups 2,3
@@ -107,7 +121,7 @@ function renderLineWithLinksAndCitations(container, line) {
             const strong = document.createElement('strong');
             // Guard: only recurse if inner contains tokens we'd parse. Otherwise just set text.
             if (/\[|\*\*|\d/.test(inner)) {
-                renderLineWithLinksAndCitations(strong, inner);
+                renderLineWithLinksAndCitations(strong, inner, base + match.index + 2);
             }
             else {
                 strong.textContent = inner;
@@ -170,7 +184,8 @@ function renderLineWithLinksAndCitations(container, line) {
             const dosePerKg = parseFloat(match[7]);
             const unit = match[8] === 'U' ? 'units' : match[8]; // normalize U → units
             const timeSuffix = match[9]; // day, hr, h, min, dose — or undefined
-            const btn = makeDoseCalcButton(doseText, dosePerKg, unit, timeSuffix);
+            const at = base + match.index + match[0].indexOf(match[7]);
+            const btn = makeDoseCalcButton(doseText, dosePerKg, unit, timeSuffix, { line: iuContext.line, at });
             if (boldOpen && boldClose) {
                 const strong = document.createElement('strong');
                 strong.appendChild(btn);

@@ -7,7 +7,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
-import { statedMax } from '../src/services/stated-max.ts';
+import { statedMax, dosePeriod, labelPeriod } from '../src/services/stated-max.ts';
 
 const { calcDose } = await import('../docs/components/drug-store.js') as any;
 const { getDrug } = await import('../docs/data/drug-store.js') as any;
@@ -60,6 +60,9 @@ const DECLINED: [string, string][] = [
   ['a sum of two drugs', 'bupivacaine 1 mg/kg + lidocaine 2 mg/kg (max 300 mg)'],
   ['loading and maintenance share a day limit', 'Loading dose 15 mg/kg IV, then 7.5 mg/kg every 6 hours. Maximum 4 g in 24 hours.'],
   ['no maximum', 'Ketamine 1 mg/kg IV.'],
+  ['another figure after the bracket', 'Give 0.2 mg/kg IV (max 10 mg) or 5 mg if elderly'],
+  ['patient group after the bracket', 'Give 0.2 mg/kg IV (max 10 mg) in adults'],
+  ['exception after the bracket', 'Give 0.2 mg/kg IV (max 10 mg), unless frail'],
 ];
 
 test('the maximum written directly after a dose is read', () => {
@@ -68,6 +71,21 @@ test('the maximum written directly after a dose is read', () => {
 
 test('every doubtful case applies nothing', () => {
   for (const [name, line] of DECLINED) assert.ok(read(line).every((m) => m === null), `${name}: ${read(line)}`);
+});
+
+test('a daily, hourly or per-minute dose says so', () => {
+  const at = (line: string) => dosePeriod(line, line.search(/\d[\d.]*(?:[-–][\d.]+)? ?[A-Za-z]+\/kg/));
+  for (const [line, want] of [
+    ['vancomycin 60 mg/kg/day IV divided q6h', 'day'], ['20 mg/kg once daily for 4 days', 'day'], ['7 mg/kg/d', 'day'],
+    ['1 mg/kg/24 h', 'day'], ['1 mg/kg per day', 'day'], ['11 mg/kg PO daily', 'day'], ['**0.1 units/kg/hr**', 'hour'],
+    ['4 mg/kg/h', 'hour'], ['2 mL/kg/hour', 'hour'], ['0.5 mcg/kg/min', 'minute'], ['15 mg/kg/dose daily', undefined],
+    ['4 mg/kg IM', undefined], ['100 mg/kg every 24 hours', undefined],
+  ] as const) assert.equal(at(line), want, line);
+  assert.equal(labelPeriod('DKA drip (per hour)', 'units'), 'hour');
+  assert.equal(labelPeriod('Pulse, 30 mg/kg/day (max 1 g)', 'mg'), 'day');
+  assert.equal(labelPeriod('Per dose, q8h (max 6 g/day)', 'mg'), undefined);
+  assert.equal(labelPeriod('Pediatric infusion (max 6 g/24 hr)', 'mg'), undefined);
+  assert.equal(labelPeriod('Infusion (18 units/kg/hr)', 'units/hr'), undefined);
 });
 
 test('a maximum written on the line but not applied is reported, so the pop-up can quote the line', () => {

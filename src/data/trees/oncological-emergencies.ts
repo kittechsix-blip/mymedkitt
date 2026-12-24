@@ -634,7 +634,7 @@ export const ONCOLOGICAL_EMERGENCIES_NODES: DecisionNode[] = [
       { id: 'crs-grade', label: 'CRS Grade (ASTCT)' },
     ],
     next: 'onc-crs-disposition',
-    summary: 'CRS: pan-culture + empiric abx always; G2 toci 8 mg/kg; G3 add dex 10 mg q6h + ICU; G4 high-dose methylpred + anakinra',
+    summary: 'CRS: pan-culture + empiric abx always; G2 toci 8 mg/kg (max 800 mg); G3 add dex 10 mg q6h + ICU; G4 high-dose methylpred + anakinra',
     safetyLevel: 'critical',
   },
 

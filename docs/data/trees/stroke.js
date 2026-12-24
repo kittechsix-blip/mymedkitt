@@ -152,7 +152,7 @@ export const STROKE_NODES = [
             monitoring: 'BP <180/105 x 24h. Neuro checks q15min x 2h, then q30min x 6h, then q1h x 16h. Any decline = emergent NCCT.',
         },
         next: 'stroke-lvo-check',
-        summary: 'Tenecteplase 0.25 mg/kg preferred single bolus — BP <180/105 x24h, no antithrombotics x24h, neuro checks q15min',
+        summary: 'Tenecteplase 0.25 mg/kg (max 25 mg) preferred single bolus — BP <180/105 x24h, no antithrombotics x24h, neuro checks q15min',
         safetyLevel: 'critical',
     },
     {

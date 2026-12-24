@@ -6,6 +6,7 @@ import { linkRheumTerms } from './rheum-terms.js';
 import { pickIndicationCard } from './dose-match.js';
 import { localAnestheticVolume } from './la-combo-calculators.js';
 import { getAllDrugs, getDrug } from '../services/drug-service.js';
+import { labelPeriod } from '../services/stated-max.js';
 import type { WeightCalc } from '../data/drug-store.js';
 import { router } from '../services/router.js';
 import { buildShelfSummary } from './reference-table.js';
@@ -677,6 +678,15 @@ function setDoseValue(el: HTMLElement, prefix: string, num: string, suffix: stri
   el.append(prefix, span, suffix);
 }
 
+/** " per day", " per hour", " per minute" or nothing, to follow the amount of a calculator row. */
+export function periodSuffix(wc: WeightCalc): string {
+  if (wc.dailyDivided) return '';
+  const per = wc.per ?? labelPeriod(wc.label, wc.unit);
+  return per ? ` per ${per}` : '';
+}
+
+export const DAILY_TOTAL_TEXT = 'Total for 24 hours. Divide only as written.';
+
 export const NO_MAX_TEXT = 'No maximum applied. Check the maximum before giving.';
 
 /** The warning under a dose that no maximum was applied to, with the line's own words when it mentions one. */
@@ -713,7 +723,8 @@ function renderDoseResults(
     row.className = 'dose-calc-result-row';
 
     const { dose, capped, rawDose } = calcDose(wc, weightKg);
-    const doseStr = `${fmtNum(dose)} ${wc.unit}`;
+    const per = periodSuffix(wc);
+    const doseStr = `${fmtNum(dose)} ${wc.unit}${per}`;
 
     // Label (if multiple calcs)
     if (wc.label) {
@@ -754,19 +765,25 @@ function renderDoseResults(
         row.appendChild(volLine);
       }
     } else {
-      setDoseValue(doseEl, wc.localAnestheticPercents ? 'Dose ceiling: ' : 'Give ', doseStr, '');
+      setDoseValue(doseEl, wc.localAnestheticPercents ? 'Dose ceiling: ' : 'Give ', `${fmtNum(dose)} ${wc.unit}`, per);
       row.appendChild(doseEl);
+      if (per === ' per day') {
+        const total = document.createElement('div');
+        total.className = 'dose-calc-result-detail';
+        total.textContent = DAILY_TOTAL_TEXT;
+        row.appendChild(total);
+      }
 
       const detail = document.createElement('div');
       detail.className = 'dose-calc-result-detail';
       const sum = `${fmtNum(wc.dosePerKg)} ${wc.unit}/kg \u00D7 ${fmtNum(weightKg)} kg = ${fmtNum(rawDose)} ${wc.unit}`;
-      detail.textContent = capped ? `Maximum ${fmtNum(wc.maxDose!)} ${wc.unit} applied (${sum})` : sum;
+      detail.textContent = capped ? `Maximum ${fmtNum(wc.maxDose!)} ${wc.unit}${per} applied (${sum})` : sum;
       if (capped) detail.classList.add('dose-calc-result-detail--cap');
       row.appendChild(detail);
       if (wc.maxDose && !capped) {
         const under = document.createElement('div');
         under.className = 'dose-calc-result-detail';
-        under.textContent = `Below the ${fmtNum(wc.maxDose)} ${wc.unit} maximum.`;
+        under.textContent = `Below the ${fmtNum(wc.maxDose)} ${wc.unit}${per} maximum.`;
         row.appendChild(under);
       }
 
@@ -775,7 +792,7 @@ function renderDoseResults(
         const vol = dose / wc.concentration.amount;
         const volLine = document.createElement('div');
         volLine.className = 'dose-calc-result-volume';
-        volLine.textContent = `\u2192 Draw up ${fmtNum(vol)} mL of ${wc.concentration.displayName}`;
+        volLine.textContent = `\u2192 Draw up ${fmtNum(vol)} mL${per} of ${wc.concentration.displayName}`;
         row.appendChild(volLine);
       }
     }

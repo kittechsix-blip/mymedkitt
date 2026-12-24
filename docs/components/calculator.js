@@ -36117,12 +36117,12 @@ const CRS_GRADE_CALCULATOR = {
         else if (grade === 3) {
             label = 'CRS Grade 3';
             colorVar = '--color-danger';
-            mgmt = '**ICU admission.** Tocilizumab 8 mg/kg IV + **Dexamethasone 10 mg IV q6h** (or methylprednisolone 1 mg/kg IV q12h). Vasopressor for hypotension. High-flow O2/NRB. Pan-culture + broad-spectrum abx. Echocardiogram, troponin, BNP. Cardiology consult for new dysfunction.';
+            mgmt = '**ICU admission.** Tocilizumab 8 mg/kg IV (max 800 mg) + **Dexamethasone 10 mg IV q6h** (or methylprednisolone 1 mg/kg IV q12h). Vasopressor for hypotension. High-flow O2/NRB. Pan-culture + broad-spectrum abx. Echocardiogram, troponin, BNP. Cardiology consult for new dysfunction.';
         }
         else {
             label = 'CRS Grade 4 \u2014 Life-Threatening';
             colorVar = '--color-danger';
-            mgmt = '**ICU.** Tocilizumab 8 mg/kg IV + **Methylprednisolone 1000 mg IV daily** (high-dose pulse) \u00d7 3 days, then taper. Multiple vasopressors, mechanical ventilation as needed. Anakinra 100 mg SC daily as add-on if refractory (off-label for tocilizumab-refractory CRS). Pan-culture + abx. ECMO consult if cardiogenic shock.';
+            mgmt = '**ICU.** Tocilizumab 8 mg/kg IV (max 800 mg) + **Methylprednisolone 1000 mg IV daily** (high-dose pulse) \u00d7 3 days, then taper. Multiple vasopressors, mechanical ventilation as needed. Anakinra 100 mg SC daily as add-on if refractory (off-label for tocilizumab-refractory CRS). Pan-culture + abx. ECMO consult if cardiogenic shock.';
         }
         return { value: `Grade ${grade}`, label, description: `**Fever:** YES (\u226538.0\u00b0C)\n**Hypotension:** ${['None', 'Fluid-responsive', 'Single low-dose pressor', 'Multiple/high-dose pressors'][bp]}\n**Hypoxia:** ${['None', 'Low-flow O2', 'High-flow/NRB', 'Positive pressure'][o2]}\n\n**ASTCT GRADE: ${grade}**\n\n**MANAGEMENT:** ${mgmt}\n\n**Always:** Rule out concurrent sepsis (CRS and infection look identical \u2014 treat both).`, colorVar };
     },

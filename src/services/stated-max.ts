@@ -39,6 +39,15 @@ const BARE_END = new RegExp(
 /** After the closing bracket: words that turn the figure into a daily or total one. */
 const NOT_SINGLE_AFTER = /^[ \t]*(?:\/|per day|a day|daily|total|cumulative|in 24|divided)/i;
 
+/** After the closing bracket: a second figure or a patient group that changes which maximum applies, as in
+ *  "(max 10 mg) or 5 mg if elderly". "or midazolam ..." and "for anxiolysis" do not change it. */
+const PATIENT = '(?:adults?|child(?:ren)?|p(?:a)?ediatrics?|peds|elderly|older (?:adults?|patients?)|patients|those|renal|hepatic)\\b';
+const QUALIFIED_AFTER = new RegExp(
+  '^(?:[ \\t]*\\[\\d+(?:, ?\\d+)*\\])*[ \\t]*(?:[,;\u2014\u2013][ \\t]*)?(?:(?:unless|except|but|some)\\b|<|>|\u2264|\u2265|\\d+(?![\\d.]*%)|' + PATIENT +
+  `|(?:for|in)[ \\t]+(?:the[ \\t]+)?(?:${PATIENT}|<|>|\u2264|\u2265|\\d)` +
+  '|(?:or|and)[ \\t]+(?:a[ \\t]+)?(?:lower|smaller|reduced|half)\\b' +
+  `|(?:or|and)[ \\t]+\\d[^.;|]*?(?:\\b(?:if|when|for|in)\\b|${PATIENT}))`, 'i');
+
 /** A maximum is written somewhere on the line (shown to the clinician when none was applied). */
 const MENTIONS_MAX = /\b(?:max(?:imum|imal)?|not to exceed|do not exceed|up to|cap(?:ped)?|ceiling)\b/i;
 
@@ -75,6 +84,35 @@ function convert(value: number, from: string, to: string): number | null {
 /** The dose token at the start of `rest` (same shape as the renderer's WEIGHT_DOSE_SOURCE). */
 const DOSE = /^(\d+\.?\d*(?:\s*[-\u2013]\s*\d+\.?\d*)?)\s*(mg|mcg|units?|U|mL|mEq|g)\/kg(?:\/(day|hr?|min|dose))?/;
 
+export type Period = 'day' | 'hour' | 'minute';
+
+const DAY = '(?:day|d|24[ \\t]?h(?:ours?|rs?)?)';
+/** What is written straight after a per-kg dose to say it is a daily, hourly or per-minute figure. */
+const PERIOD_AFTER = new RegExp(
+  `^(?:[ \\t]*\\/[ \\t]*(?:(${DAY})|(h|hr|hour)|(min|minute))` +
+  `|(?:[ \\t]+(?:IV|IM|IO|PO|PR|SC|SQ|orally|base))?[ \\t]+(?:(?:per|a|each)[ \\t]+(?:(${DAY})|(hour)|(minute))|((?:once[ \\t]+)?daily|every[ \\t]+day)))(?![A-Za-z0-9])`, 'i');
+
+/** The period of the per-kg dose whose number starts at `at` on the source line `raw`. */
+export function dosePeriod(raw: string, at: number): Period | undefined {
+  const line = plainLine(raw, at);
+  const rest = line.text.slice(line.at);
+  const token = /^\d+\.?\d*(?:\s*[-\u2013]\s*\d+\.?\d*)?\s*(?:mg|mcg|units?|U|mL|mEq|g)\/kg/.exec(rest);
+  const m = token && PERIOD_AFTER.exec(rest.slice(token[0].length));
+  if (!m) return undefined;
+  return m[1] || m[4] || m[7] ? 'day' : m[2] || m[5] ? 'hour' : 'minute';
+}
+
+/** The same for a drug-card calculator row, read from its label. A unit such as "mcg/min" already names it. */
+export function labelPeriod(label: string | undefined, unit: string): Period | undefined {
+  if (!label || unit.includes('/')) return undefined;
+  if (/\b(?:per|each) dose\b/i.test(label)) return undefined;
+  // "(max 6 g/day)" and "(total 40 mg/kg/day)" describe a limit, not this dose
+  const own = label.replace(/\([^()]*\b(?:max(?:imum)?|total)\b[^()]*\)/gi, '');
+  if (/kg\/min\b|\bper minute\b/i.test(own)) return 'minute';
+  if (/kg\/(?:h|hr|hour)\b|\bper hour\b/i.test(own)) return 'hour';
+  return /kg\/(?:day|d)\b|\bper day\b|\ba day\b|\bdaily\b|\/24 ?h/i.test(own) ? 'day' : undefined;
+}
+
 /** `raw` is the whole source line; `at` is where the tapped dose's number starts in it. */
 export function statedMax(raw: string, at: number): StatedMax {
   const line = plainLine(raw, at);
@@ -104,7 +142,9 @@ export function statedMax(raw: string, at: number): StatedMax {
   if (opener === '(') {
     const end = BRACKET_END.exec(tail);
     if (!end) return no('the maximum carries a condition');
-    if (NOT_SINGLE_AFTER.test(tail.slice(end[0].length))) return no('the maximum is a daily or total figure');
+    const beyond = tail.slice(end[0].length);
+    if (NOT_SINGLE_AFTER.test(beyond)) return no('the maximum is a daily or total figure');
+    if (QUALIFIED_AFTER.test(beyond)) return no('the maximum carries a condition');
   } else if (!BARE_END.test(tail)) return no('the maximum carries a condition');
   if (/\bdivided\b|\u00f7/i.test(tail.split(/\.\s|\||\bthen\b/)[0])) return no('the amount is divided into several doses');
 

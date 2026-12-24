@@ -255,7 +255,7 @@ export const DKA_NODES: DecisionNode[] = [
       },
       monitoring: 'Glucose q1-2h. K+ before each dose (hold if ≤3.5). BMP q2-4h. Escalate to IV if not improving.',
     },
-    summary: 'Lispro/aspart: 0.3 U/kg initial → 0.2 U/kg q2h (or 0.1 U/kg q1h). Same K+ rules as IV.',
+    summary: 'Lispro/aspart: 0.3 U/kg SC (max 30 units) → 0.2 U/kg q2h (or 0.1 U/kg q1h). Same K+ rules as IV.',
     safetyLevel: 'warning',
   },
 

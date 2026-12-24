@@ -28,6 +28,7 @@ export interface WeightCalc {
   maxNotRead?: string;     // a line that mentions a maximum the app did not apply; shown with the result
   dailyDivided?: number;   // if /day dose, number of divisions (e.g., 3 for q8h)
   label?: string;          // optional label override (e.g., "Low-dose alternative")
+  per?: 'day' | 'hour' | 'minute';  // the dose is a daily, hourly or per-minute figure (read from its line)
   localAnestheticPercents?: number[]; // injectable strengths; ceiling, never an injection target
   concentration?: {        // drug concentration for volume calc (e.g., epinephrine)
     amount: number;        // mg or mcg per mL (matches unit field)

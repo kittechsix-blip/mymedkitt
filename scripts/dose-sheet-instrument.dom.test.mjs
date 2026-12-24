@@ -71,14 +71,14 @@ test('80 kg: answer text unchanged, number+unit in one span; 5000 shows a note, 
   await input.fill('80');
   await page.locator('.dose-popup-panel button.dose-calc-go-btn').first().click();
   const v = page.locator('.dose-popup-panel .dose-calc-result-value');
-  assert.equal(await v.textContent(), 'Give 8 units');
+  assert.equal(await v.textContent(), 'Give 8 units per hour');
   assert.equal(await v.locator('.dose-calc-result-num').textContent(), '8 units');
   assert.equal(await page.locator('.dose-calc-range-note').count(), 0);
 
   await input.fill('5000');
   assert.equal(await page.locator('.dose-calc-range-note').textContent(), "Outside this field's limits: 0.1 to 300 kg");
   await page.locator('.dose-popup-panel button.dose-calc-go-btn').first().click();
-  assert.equal(await v.textContent(), 'Give 500 units');
+  assert.equal(await v.textContent(), 'Give 500 units per hour');
   await input.fill('80');
   assert.equal(await page.locator('.dose-calc-range-note').count(), 0);
   await close();
