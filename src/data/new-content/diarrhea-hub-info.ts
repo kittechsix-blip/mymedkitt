@@ -17,6 +17,9 @@ const DIARRHEA_HUB_CITATIONS = [
   {"num":10,"text":"Centers for Disease Control and Prevention. CDC Yellow Book: Food Poisoning from Marine Toxins. https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/food-poisoning-from-marine-toxins.html"},
   {"num":11,"text":"Centers for Disease Control and Prevention. CDC Yellow Book: Malaria. https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/malaria.html"},
   {"num":12,"text":"Gorschlüter M, Mey U, Strehl J, et al. Neutropenic enterocolitis in adults: systematic analysis of evidence quality. Eur J Haematol. 2005;75(1):1-13. doi:10.1111/j.1600-0609.2005.00442.x."},
+  {"num":13,"text":"Costa AP, Pereira CL, Garção A, Rodrigues A. Transfusion practices in gastrointestinal bleeding: a tertiary care single-centre analysis. Clin Appl Thromb Hemost. 2022;28:10760296221087219. doi:10.1177/10760296221087219"},
+  {"num":14,"text":"Horwitz JR, Gursoy M, Jaksic T, Lally KP. Importance of diarrhea as a presenting symptom of appendicitis in very young children. Am J Surg. 1997;173(2):80-82. PMID: 9074368."},
+  {"num":15,"text":"Cardona V, Ansotegui IJ, Ebisawa M, et al. World Allergy Organization anaphylaxis guidance 2020. World Allergy Organ J. 2020;13(10):100472. doi:10.1016/j.waojou.2020.100472"},
 ];
 
 export const DIARRHEA_HUB_INFO_PAGES: Record<string, InfoPage> = {

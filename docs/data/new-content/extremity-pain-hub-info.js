@@ -18,6 +18,11 @@ const EXTREMITY_PAIN_HUB_CITATIONS = [
     { "num": 13, "text": "Dinh MT, Abad CL, Safdar N. Diagnostic accuracy of the physical examination and imaging tests for osteomyelitis underlying diabetic foot ulcers: meta-analysis. Clin Infect Dis. 2008;47(4):519-527." },
     { "num": 14, "text": "Rutherford RB, Baker JD, Ernst C, et al. Recommended standards for reports dealing with lower extremity ischemia: revised version. J Vasc Surg. 1997;26(3):517-538." },
     { "num": 15, "text": "Jones OY, Spencer CH, Bowyer SL, et al. A multicenter case-control study on predictive factors distinguishing childhood leukemia from juvenile rheumatoid arthritis. Pediatrics. 2006;117(5):e840-e844." },
+    { "num": 16, "text": "NHS. Symptoms of ectopic pregnancy. https://www.nhs.uk/conditions/ectopic-pregnancy/symptoms/" },
+    { "num": 17, "text": "Chinsakchai K, Ten Duis K, Moll FL, de Borst GJ. Trends in management of phlegmasia cerulea dolens. Vasc Endovascular Surg. 2011;45(1):5-14. PMID: 21193462." },
+    { "num": 18, "text": "Alheti OTA. Asymptomatic Charcot foot in longstanding diabetes. Surg Pract Sci. 2026;26:100356. doi:10.1016/j.sipas.2026.100356" },
+    { "num": 19, "text": "Dasgupta B, Cimmino MA, Maradit-Kremers H, et al. 2012 provisional classification criteria for polymyalgia rheumatica: a EULAR/ACR collaborative initiative. Ann Rheum Dis. 2012;71(4):484-492. PMID: 22388996." },
+    { "num": 20, "text": "Lavonas EJ, Ruha AM, Banner W, et al. Unified treatment algorithm for the management of crotaline snakebite in the United States: results of an evidence-informed consensus workshop. BMC Emerg Med. 2011;11:2. PMID: 21291549." },
 ];
 const pick = (...nums) => EXTREMITY_PAIN_HUB_CITATIONS.filter((c) => nums.includes(c.num));
 export const EXTREMITY_PAIN_HUB_INFO_PAGES = {

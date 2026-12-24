@@ -13,7 +13,7 @@ export const LUNG_MASS_NODES = [
         type: 'info',
         module: 1,
         title: 'Lung Cancer and Lung Nodule',
-        body: '[Lung Cancer & Lung Nodule Steps Summary](#/info/lung-mass-steps)\n\n**Act now**\n\n• Vital signs, oxygen saturation, work of breathing, voice and stridor\n• Coughing up more than streaks of blood: [Massive Hemoptysis](#/tree/massive-hemoptysis)\n• New leg weakness, numbness or bladder change: [Spinal cord compression](#/tree/oncological-emergencies/node/onc-mscc-recognize)\n• Fever, night sweats or TB exposure: isolate and see [Tuberculosis](#/tree/tuberculosis)\n\nTwo different patients use this consult: one with symptoms or a mass, and one with a small nodule found by chance on CT.',
+        body: '[Lung Cancer & Lung Nodule Steps Summary](#/info/lung-mass-steps)\n\n**Act now**\n\n• Vital signs, oxygen saturation, work of breathing, voice and stridor\n• Coughing up more than streaks of blood: [Massive Hemoptysis](#/tree/massive-hemoptysis)\n• New leg weakness, numbness or bladder change: [Spinal cord compression](#/tree/oncological-emergencies/node/onc-mscc-recognize)\n• Fever, night sweats or TB exposure: isolate and see [Tuberculosis](#/tree/tuberculosis)\n\nThis covers two patients: one with symptoms or a mass, and one with a small nodule found by chance on CT.',
         citation: [1],
         next: 'lmass-emergency',
         summary: 'Rule out the emergencies first, then sort mass from nodule',

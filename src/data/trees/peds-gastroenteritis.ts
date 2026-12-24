@@ -7,7 +7,7 @@ import type { Citation } from './neurosyphilis.js';
 
 export const PEDS_GASTROENTERITIS_CRITICAL_ACTIONS = [
   { text: 'Bile-stained vomit or severe belly pain: it is not gastroenteritis until proven', nodeId: 'pge-mimics' },
-  { text: 'Shock: 10 mL/kg normal saline rapidly, then reassess', nodeId: 'pge-iv' },
+  { text: 'Shock: normal saline 10 mL/kg rapidly (NICE) or 20 mL/kg (PALS); reassess and repeat', nodeId: 'pge-iv' },
   { text: 'Oral or tube rehydration before IV when not in shock', nodeId: 'pge-ors' },
   { text: 'Bloody stool: stool testing, watch for HUS', nodeId: 'pge-blood' },
 ];
@@ -78,10 +78,10 @@ export const PEDS_GASTROENTERITIS_NODES: DecisionNode[] = [
     type: 'info',
     module: 3,
     title: 'IV Fluids',
-    body: '**Use IV fluid for** shock, deterioration with warning signs despite oral fluids, or persistent vomiting of oral or tube fluids. [1]\n\n**Shock** [1]\n\n1. 0.9% sodium chloride 10 mL/kg rapidly\n2. Still shocked: give another 10 mL/kg at once and look for another cause\n3. Still shocked after two: call pediatric intensive care\n\n**Rehydration** (sodium not high) [1]\n\n| Situation | Fluid | Volume |\n|---|---|---|\n| Was shocked | 0.9% sodium chloride, with or without 5% glucose | 100 mL/kg deficit plus maintenance |\n| Not shocked | 0.9% sodium chloride, with or without 5% glucose | 50 mL/kg deficit plus maintenance |\n\n**Stable child who failed oral fluids:** 20 mL/kg of 0.9% saline over 1 hour is a usual start. 60 mL/kg gave no benefit in 226 children. [9]\n\n**Maintenance per day:** 100 mL/kg for the first 10 kg, 50 mL/kg for the next 10 kg, 20 mL/kg above 20 kg. Over 24 hours males rarely need more than 2500 mL, females 2000 mL. [11]\n\n• Sodium, potassium, urea, creatinine and glucose at the start, then repeat [1]\n• Add potassium once the level is known [1]\n• Low glucose: [age-based dextrose](#/tree/peds-electrolyte-emergencies/node/pee-hypoglycemia)\n• Go back to oral fluid early [1]',
-    citation: [1, 9, 11],
+    body: '**Use IV fluid for** shock, deterioration with warning signs despite oral fluids, or persistent vomiting of oral or tube fluids. [1]\n\n**Shock** [1][12]\n\n1. 0.9% sodium chloride 10 mL/kg rapidly (NICE) or 20 mL/kg (PALS); reassess and repeat [1][12]\n2. Still shocked: repeat the bolus at once and look for another cause\n3. Still shocked after two: call pediatric intensive care\n\n**Rehydration** (sodium not high) [1]\n\n| Situation | Fluid | Volume |\n|---|---|---|\n| Was shocked | 0.9% sodium chloride, with or without 5% glucose | 100 mL/kg deficit plus maintenance |\n| Not shocked | 0.9% sodium chloride, with or without 5% glucose | 50 mL/kg deficit plus maintenance |\n\n**Stable child who failed oral fluids:** 20 mL/kg of 0.9% saline over 1 hour is a usual start. 60 mL/kg gave no benefit in 226 children. [9]\n\n**Maintenance per day:** 100 mL/kg for the first 10 kg, 50 mL/kg for the next 10 kg, 20 mL/kg above 20 kg. Over 24 hours males rarely need more than 2500 mL, females 2000 mL. [11]\n\n• Sodium, potassium, urea, creatinine and glucose at the start, then repeat [1]\n• Add potassium once the level is known [1]\n• Low glucose: [age-based dextrose](#/tree/peds-electrolyte-emergencies/node/pee-hypoglycemia)\n• Go back to oral fluid early [1]',
+    citation: [1, 9, 11, 12],
     next: 'pge-dispo',
-    summary: 'Shock: 10 mL/kg normal saline rapidly, reassess, repeat',
+    summary: 'Shock: 10 mL/kg rapidly (NICE) or 20 mL/kg (PALS); reassess and repeat',
     safetyLevel: 'critical',
   },
   {
@@ -172,4 +172,5 @@ export const PEDS_GASTROENTERITIS_CITATIONS: Citation[] = [
   { num: 9, text: 'Freedman SB, Parkin PC, Willan AR, Schuh S. Rapid versus standard intravenous rehydration in paediatric gastroenteritis: pragmatic blinded randomised clinical trial. BMJ. 2011;343:d6976. https://pubmed.ncbi.nlm.nih.gov/22094316/' },
   { num: 10, text: 'Schnadower D, Tarr PI, Casper TC, et al. Lactobacillus rhamnosus GG versus placebo for acute gastroenteritis in children. N Engl J Med. 2018;379(21):2002-2014. https://pubmed.ncbi.nlm.nih.gov/30462938/' },
   { num: 11, text: 'National Institute for Health and Care Excellence. Intravenous fluid therapy in children and young people in hospital. NICE guideline NG29. https://www.nice.org.uk/guidance/ng29/chapter/Recommendations' },
+  { num: 12, text: 'American Heart Association. 2020 PALS Science Summary Table (initial bolus 20 mL/kg for shock; 10 or 20 mL/kg aliquots with frequent reassessment in septic shock). https://cpr.heartandstroke.ca/resource/PALS2020ScienceSummaryTableEN Guideline: Topjian AA, et al. Circulation. 2020;142(16 suppl 2):S469-S523. doi:10.1161/CIR.0000000000000901' },
 ];

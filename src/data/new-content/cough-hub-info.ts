@@ -22,6 +22,9 @@ const COUGH_HUB_CITATIONS = [
   {"num":15,"text":"Siegel JD, Rhinehart E, Jackson M, et al. 2007 Guideline for Isolation Precautions, Appendix A: Type and Duration of Precautions. Centers for Disease Control and Prevention. https://www.cdc.gov/infection-control/hcp/isolation-precautions/appendix-a-type-duration.html"},
   {"num":16,"text":"Evans ME, Twentyman E, Click ES, et al. Update: Interim Guidance for Health Care Professionals Evaluating and Caring for Patients with Suspected E-cigarette, or Vaping, Product Use-Associated Lung Injury. MMWR Morb Mortal Wkly Rep. 2020;68(5152):1189-1194. doi:10.15585/mmwr.mm685152e2. PMID: 31895915."},
   {"num":17,"text":"Morice AH, Millqvist E, Bieksiene K, et al. ERS guidelines on the diagnosis and treatment of chronic cough in adults and children. Eur Respir J. 2020;55(1):1901136. doi:10.1183/13993003.01136-2019. PMID: 31515408."},
+  {"num":18,"text":"Anghelescu DL, Burgoyne LL, Liu T, et al. Clinical and diagnostic imaging findings predict anesthetic complications in children presenting with malignant mediastinal masses. Paediatr Anaesth. 2007;17(11):1090-1098. PMID: 17897276."},
+  {"num":19,"text":"Shrinath V, Tyagi R, Marwah V, et al. \"Scorched air\": a narrative review of inhalational injuries in fire onboard ships. Lung India. 2026;43(5):583-589. PMID: 42671417."},
+  {"num":20,"text":"Chang AB, Oppenheimer JJ, Irwin RS; CHEST Expert Cough Panel. Managing chronic cough as a symptom in children and management algorithms: CHEST guideline and expert panel report. Chest. 2020;158(1):303-329. PMID: 32179109."},
 ];
 
 const pick = (...nums: number[]) => COUGH_HUB_CITATIONS.filter((c) => nums.includes(c.num));

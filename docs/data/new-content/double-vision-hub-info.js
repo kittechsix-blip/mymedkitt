@@ -18,6 +18,13 @@ const DOUBLE_VISION_HUB_CITATIONS = [
     { "num": 13, "text": "Saposnik G, Bushnell C, Coutinho JM, Field TS, Furie KL, Galadanci N, et al. Diagnosis and Management of Cerebral Venous Thrombosis: A Scientific Statement From the American Heart Association. Stroke. 2024;55(3):e77-e90. PMID: 38284265. doi:10.1161/STR.0000000000000456" },
     { "num": 14, "text": "Sato S, Toyoda K, Uehara T, Toratani N, Yokota C, Moriwaki H, et al. Baseline NIH Stroke Scale score predicting outcome in anterior and posterior circulation strokes. Neurology. 2008;70(24 Pt 2):2371-2377. PMID: 18434640. doi:10.1212/01.wnl.0000304346.14354.0b" },
     { "num": 15, "text": "Roberts DM, Yates C, Megarbane B, Winchester JF, Maclaren R, Gosselin S, et al. Recommendations for the role of extracorporeal treatments in the management of acute methanol poisoning: a systematic review and consensus statement. Crit Care Med. 2015;43(2):461-472. PMID: 25493973. doi:10.1097/CCM.0000000000000708" },
+    { "num": 16, "text": "Park KA, Oh SY, Min JH, Kim BJ, Kim Y. Cause of acquired onset of diplopia due to isolated third, fourth, and sixth cranial nerve palsies in patients aged 20 to 50 years in Korea: a high resolution magnetic resonance imaging study. J Neurol Sci. 2019;407:116546. PMID: 31669731." },
+    { "num": 17, "text": "Zorn M, Liekfeld A, Bode-Hofmann M, Gabel-Pfisterer A. Orbital trauma. Klin Monbl Augenheilkd. 2021;238(12):1345-1360. PMID: 34798667." },
+    { "num": 18, "text": "U.S. Food and Drug Administration. Lamotrigine (Lamictal) prescribing information. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=003663e5-c0c7-4fc1-a64d-313f2a5b10d2" },
+    { "num": 19, "text": "Grattan-Smith PJ, Morris JG, Johnston HM, et al. Clinical and neurophysiological features of tick paralysis. Brain. 1997;120(Pt 11):1975-1987. PMID: 9397015." },
+    { "num": 20, "text": "Bijlsma MW, Brouwer MC, Kasanmoentalib ES, et al. Community-acquired bacterial meningitis in adults in the Netherlands, 2006-14: a prospective cohort study. Lancet Infect Dis. 2016;16(3):339-347. PMID: 26652862." },
+    { "num": 21, "text": "Perry JJ, Stiell IG, Sivilotti ML, et al. Sensitivity of computed tomography performed within six hours of onset of headache for diagnosis of subarachnoid haemorrhage: prospective cohort study. BMJ. 2011;343:d4277. PMID: 21768192." },
+    { "num": 22, "text": "National Institute of Diabetes and Digestive and Kidney Diseases. Symptoms and Causes of Diabetes. https://www.niddk.nih.gov/health-information/diabetes/overview/symptoms-causes" },
 ];
 const pick = (...nums) => DOUBLE_VISION_HUB_CITATIONS.filter((c) => nums.includes(c.num));
 export const DOUBLE_VISION_HUB_INFO_PAGES = {
@@ -46,7 +53,7 @@ export const DOUBLE_VISION_HUB_INFO_PAGES = {
             { heading: '🛑 Do NOT assume diabetes explains a nerve palsy', body: 'Other causes were found in patients 50 or older who had vascular risk factors. [4] [Workup](#/node/dblv-workup)' },
             { heading: '🛑 Do NOT exclude giant cell arteritis on a normal ESR and CRP', body: 'Some biopsy-positive patients have both normal. [6] [Both eyes](#/node/dblv-both)' },
             { heading: '🛑 Do NOT call loss in both eyes functional without imaging', body: 'Stroke and PRES can leave the eyes looking normal. [Both eyes](#/node/dblv-both)' },
-            { heading: '🛑 Do NOT wait for toxin tests in suspected botulism', body: 'Antitoxin does not reverse paralysis, so decide on the clinical picture. [10] [Weakness](#/node/dblv-weak)' },
+            { heading: '🛑 Do NOT wait for toxin tests in suspected botulism', body: 'Antitoxin stops progression but does not reverse paralysis, so give it on the clinical picture. [10] [Weakness](#/node/dblv-weak)' },
             { heading: '🛑 Do NOT trust the oxygen saturation in a weak patient', body: 'Measure breathing strength and repeat it. [Weakness](#/node/dblv-weak)' },
         ],
         citations: pick(1, 2, 3, 4, 6, 10),

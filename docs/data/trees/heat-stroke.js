@@ -209,7 +209,7 @@ export const HEAT_STROKE_NODES = [
         body: '**Stop active cooling at core temp 39°C (102.2°F)** [1][2]\n\n**Why 39°C?**\n• Temperature will continue to drift down after cooling stops (afterdrop)\n• Overcooling → shivering → heat generation → rebound hyperthermia\n• Hypothermia (<35°C) causes coagulopathy and arrhythmias\n\n**After reaching 39°C:**\n• Remove from ice bath / stop misting\n• Dry patient\n• Cover with light sheet\n• Continue rectal temp monitoring every 5-15 min\n\n**If temp rebounds >39°C:** Resume cooling. [1]',
         citation: [1, 2],
         next: 'hs-resuscitation',
-        summary: 'Stop cooling at 38.5-39°C to prevent overshoot hypothermia — continue core temp monitoring',
+        summary: 'Stop cooling at 39°C to prevent overshoot hypothermia — continue core temp monitoring',
         safetyLevel: 'warning',
     },
     // =====================================================================
@@ -494,7 +494,7 @@ export const HEAT_STROKE_MODULE_LABELS = [
 export const HEAT_STROKE_CRITICAL_ACTIONS = [
     { text: 'Aggressive cooling: target core temp <39°C within 30 min (prevents end-organ damage)', nodeId: 'hs-cooling-endpoint' },
     { text: 'Evaporative cooling: mist + fans (practical ED method if immersion unavailable, ~0.1°C/min)', nodeId: 'hs-evaporative' },
-    { text: 'Ice water immersion if available (gold standard, ~0.2°C/min) - stop at 38.5-39°C', nodeId: 'hs-immersion' },
+    { text: 'Ice water immersion if available (gold standard, ~0.2°C/min) - stop at 39°C', nodeId: 'hs-immersion' },
     { text: 'Cold IV saline 500-1000 mL (4°C) + ice packs to groin/axillae/neck', nodeId: 'hs-ice-packs' },
     { text: 'Benzodiazepines for seizures (lorazepam 0.1 mg/kg IV, max 4 mg)', nodeId: 'hs-seizure-rx' },
     { text: 'Avoid antipyretics (acetaminophen/NSAIDs) - ineffective, thermoregulatory setpoint is normal', nodeId: 'hs-ice-packs' },

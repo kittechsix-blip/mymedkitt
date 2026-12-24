@@ -44,6 +44,8 @@ export function mhDantrolene(weightKg: number, mgPerKg: number): MhDantroleneRes
 }
 
 const n = (v: number) => v.toLocaleString('en-US', { maximumFractionDigits: 1 });
+// Ryanodex volumes are small (1 kg at 1 mg/kg is 0.02 mL), so they print to 2 decimals.
+const n2 = (v: number) => v.toLocaleString('en-US', { maximumFractionDigits: 2 });
 
 export const MH_DANTROLENE_CALCULATOR = {
   id: 'mh-dantrolene',
@@ -84,7 +86,7 @@ export const MH_DANTROLENE_CALCULATOR = {
       colorVar: '--color-danger',
       description: [
         `**DANTRIUM OR REVONTO (20 mg vial):** ${r.twenty.vials} ${r.twenty.vials === 1 ? 'vial' : 'vials'}. Add 60 mL sterile water to each vial (${n(r.twenty.mixMl)} mL of water in all) and shake until clear. Give ${n(r.twenty.giveMl)} mL of the mixed solution.`,
-        `**RYANODEX (250 mg vial):** ${r.ryanodex.vials} ${r.ryanodex.vials === 1 ? 'vial' : 'vials'}. Add 5 mL sterile water to each vial (50 mg/mL, orange suspension) and shake. Give ${n(r.ryanodex.giveMl)} mL.`,
+        `**RYANODEX (250 mg vial):** ${r.ryanodex.vials} ${r.ryanodex.vials === 1 ? 'vial' : 'vials'}. Add 5 mL sterile water to each vial (50 mg/mL, orange suspension) and shake. Give ${n2(r.ryanodex.giveMl)} mL.`,
         `**REPEAT:** as often as needed until CO2 falls, rigidity eases or the heart rate drops. Total dose to date up to **${n(r.cumulativeMaxMg)} mg** (10 mg/kg). Beyond that, look for another diagnosis.`,
         `**AFTER THE CRISIS:** ${n(r.maintenanceMg)} mg (1 mg/kg) every 4 to 6 hours for at least 24 hours (MHAUS).`,
         '**MIXING:** sterile water for injection only, no saline or dextrose. Use within 6 hours. Protect from light. Watch the IV site: the mixture burns tissue if it leaks.',

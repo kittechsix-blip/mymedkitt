@@ -12,6 +12,8 @@ const SUPERFICIAL_VEIN_THROMBOSIS_CITATIONS = [
   {"num":4,"text":"Di Nisio M, Wichers IM, Middeldorp S. Treatment for superficial thrombophlebitis of the leg. Cochrane Database Syst Rev. 2018;2:CD004982. https://pubmed.ncbi.nlm.nih.gov/29478266/"},
   {"num":5,"text":"Mermel LA, Allon M, Bouza E, et al. Clinical practice guidelines for the diagnosis and management of intravascular catheter-related infection: 2009 update by the Infectious Diseases Society of America. Clin Infect Dis. 2009;49(1):1-45. https://pubmed.ncbi.nlm.nih.gov/19489710/"},
   {"num":6,"text":"Fondaparinux sodium injection prescribing information (Mylan Institutional), DailyMed set id 4b65f642-87f7-4da5-a9c9-02cd1f8d9d16. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4b65f642-87f7-4da5-a9c9-02cd1f8d9d16"},
+  {"num":7,"text":"Bates SM, Greer IA, Middeldorp S, et al. VTE, thrombophilia, antithrombotic therapy, and pregnancy: Antithrombotic Therapy and Prevention of Thrombosis, 9th ed: American College of Chest Physicians guidelines. Chest. 2012;141(2 Suppl):e691S-e736S (low molecular weight heparin in pregnancy; no oral direct factor Xa inhibitor while breastfeeding). https://pmc.ncbi.nlm.nih.gov/articles/PMC3278054/"},
+  {"num":8,"text":"XARELTO (rivaroxaban) prescribing information, Janssen, DailyMed set id 10db92f9-2300-4a80-836b-673e1ae91610 (pregnancy and lactation). https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610"},
 ];
 
 const pick = (...nums: number[]) => SUPERFICIAL_VEIN_THROMBOSIS_CITATIONS.filter((c) => nums.includes(c.num));

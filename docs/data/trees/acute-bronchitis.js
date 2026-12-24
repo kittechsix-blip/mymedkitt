@@ -41,7 +41,7 @@ export const ACUTE_BRONCHITIS_NODES = [
         body: '**Get a chest film.** [3][4]\n\n• Pneumonia on film: [Pneumonia](#/tree/pneumonia) for severity, antibiotic and disposition. CURB-65 is for confirmed pneumonia, not for cough\n• Film clear but the patient looks ill: consider influenza, COVID-19, pulmonary embolism and heart failure: [PE](#/tree/pe-treatment), [Heart Failure](#/tree/chf-exacerbation)\n• Film clear and patient well: treat as acute bronchitis: [Treatment](#/node/bron-treat)',
         citation: [3, 4],
         next: 'bron-dispo',
-        summary: 'Pneumonia on film leaves this consult; a clear film needs a second look',
+        summary: 'Pneumonia on film: treat as pneumonia. Clear film in a sick patient: look for another cause',
     },
     {
         id: 'bron-treat',

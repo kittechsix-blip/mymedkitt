@@ -17,6 +17,7 @@ const PEDS_GASTROENTERITIS_CITATIONS = [
   {"num":9,"text":"Freedman SB, Parkin PC, Willan AR, Schuh S. Rapid versus standard intravenous rehydration in paediatric gastroenteritis: pragmatic blinded randomised clinical trial. BMJ. 2011;343:d6976. https://pubmed.ncbi.nlm.nih.gov/22094316/"},
   {"num":10,"text":"Schnadower D, Tarr PI, Casper TC, et al. Lactobacillus rhamnosus GG versus placebo for acute gastroenteritis in children. N Engl J Med. 2018;379(21):2002-2014. https://pubmed.ncbi.nlm.nih.gov/30462938/"},
   {"num":11,"text":"National Institute for Health and Care Excellence. Intravenous fluid therapy in children and young people in hospital. NICE guideline NG29. https://www.nice.org.uk/guidance/ng29/chapter/Recommendations"},
+  {"num":12,"text":"American Heart Association. 2020 PALS Science Summary Table (initial bolus 20 mL/kg for shock; 10 or 20 mL/kg aliquots with frequent reassessment in septic shock). https://cpr.heartandstroke.ca/resource/PALS2020ScienceSummaryTableEN Guideline: Topjian AA, et al. Circulation. 2020;142(16 suppl 2):S469-S523. doi:10.1161/CIR.0000000000000901"},
 ];
 
 const pick = (...nums: number[]) => PEDS_GASTROENTERITIS_CITATIONS.filter((c) => nums.includes(c.num));
@@ -27,14 +28,14 @@ export const PEDS_GASTROENTERITIS_INFO_PAGES: Record<string, InfoPage> = {
     title: 'Gastroenteritis in Children: Steps Summary',
     subtitle: 'Shock, mimics, dehydration, fluids, disposition',
     sections: [
-      { heading: '1 · Shock first', body: 'Mottled skin, cold extremities, weak pulses, slow refill or decreased consciousness. [1] Open [Start](#/node/pge-start) and [IV fluids](#/node/pge-iv).' },
+      { heading: '1 · Shock first', body: 'Mottled skin, cold extremities, weak pulses, slow refill or decreased consciousness. [1] Bolus 10 mL/kg rapidly (NICE) or 20 mL/kg (PALS); reassess and repeat. [1][12] Open [Start](#/node/pge-start) and [IV fluids](#/node/pge-iv).' },
       { heading: '2 · Be sure of the diagnosis', body: 'Green vomit, severe pain, high fever, fast breathing or altered mental status point elsewhere. [1] Open [Is it really gastroenteritis](#/node/pge-mimics).' },
       { heading: '3 · Grade dehydration', body: 'Four signs, score 0 to 8. [5] Tool: [Dehydration Scale](#/calculator/peds-dehydration-scale). Open [How dry](#/node/pge-grade).' },
       { heading: '4 · Ondansetron, then drink', body: 'One oral dose from 6 months, fluids 15 to 30 minutes later. [3] 50 mL/kg over 4 hours plus maintenance, by tube if needed. [1] Open [Ondansetron](#/node/pge-ondansetron) and [Oral rehydration](#/node/pge-ors).' },
       { heading: '5 · Special cases', body: '[High or low sodium](#/node/pge-sodium), [blood in the stool](#/node/pge-blood), [young infant](#/node/pge-infant).' },
       { heading: '6 · Disposition', body: '[Home or stay](#/node/pge-dispo): [admit](#/node/pge-admit) or [discharge](#/node/pge-home).' },
     ],
-    citations: pick(1, 3, 5),
+    citations: pick(1, 3, 5, 12),
   },
 
   'peds-gastroenteritis-stop': {

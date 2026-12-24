@@ -77,9 +77,9 @@ export const SUPERFICIAL_VEIN_THROMBOSIS_NODES = [
         type: 'result',
         module: 3,
         title: 'Close to the Deep Vein: Full Anticoagulation',
-        body: 'Choose the drug and dose as for deep vein thrombosis: [anticoagulant choice](#/tree/dvt/node/dvt-treatment-selection). [1]\n\n• Check bleeding risk, platelets, kidney function, liver disease and pregnancy before the first dose\n• Contraindication to anticoagulation: discuss with vascular surgery or hematology\n• Acute surgery or ablation on the superficial vein is not recommended [1]\n\nArrange follow-up to set the duration. Return now for chest pain, shortness of breath, fainting, whole-leg swelling or bleeding.',
+        body: 'Choose the drug and dose as for deep vein thrombosis: [anticoagulant choice](#/tree/dvt/node/dvt-treatment-selection). [1]\n\n• Check bleeding risk, platelets, kidney function, liver disease and pregnancy before the first dose\n• **Pregnant or breastfeeding:** not rivaroxaban. Use low molecular weight heparin with obstetrics. [7][8]\n• Contraindication to anticoagulation: discuss with vascular surgery or hematology\n• Acute surgery or ablation on the superficial vein is not recommended [1]\n\nArrange follow-up to set the duration. Return now for chest pain, shortness of breath, fainting, whole-leg swelling or bleeding.',
         recommendation: 'Give therapeutic-dose anticoagulation when the clot is 3 cm or less from the junction with a deep vein.',
-        citation: [1],
+        citation: [1, 7, 8],
         confidence: 'recommended',
         safetyLevel: 'warning',
     },
@@ -88,9 +88,9 @@ export const SUPERFICIAL_VEIN_THROMBOSIS_NODES = [
         type: 'result',
         module: 3,
         title: 'Fondaparinux for 45 Days',
-        body: 'In 3,002 patients with leg clots at least 5 cm long, fondaparinux cut the combined outcome from 5.9% to 0.9% compared with placebo, with one major bleed in each group. [2]\n\n**Clot under 5 cm with high-risk features:** the guideline allows anticoagulation instead of watching, with little evidence. [1]\n\n**Very high-risk anatomy or history:** a three-month course may be considered. [1]\n\n**Return now** for chest pain, shortness of breath, fainting, leg swelling, a cord moving up the thigh or bleeding.\n\nAfter at least three months, refer varicose veins for ablation. [1]',
+        body: 'In 3,002 patients with leg clots at least 5 cm long, fondaparinux cut the combined outcome from 5.9% to 0.9% compared with placebo, with one major bleed in each group. [2]\n\n**Pregnant or breastfeeding:** not rivaroxaban. Use low molecular weight heparin with obstetrics. [7][8]\n\n**Clot under 5 cm with high-risk features:** the guideline allows anticoagulation instead of watching, with little evidence. [1]\n\n**Very high-risk anatomy or history:** a three-month course may be considered. [1]\n\n**Return now** for chest pain, shortness of breath, fainting, leg swelling, a cord moving up the thigh or bleeding.\n\nAfter at least three months, refer varicose veins for ablation. [1]',
         recommendation: 'Fondaparinux 2.5 mg subcutaneously once daily for 45 days. Rivaroxaban 10 mg daily for 45 days is the oral alternative (off-label).',
-        citation: [1, 2, 3, 6],
+        citation: [1, 2, 3, 6, 7, 8],
         confidence: 'recommended',
         treatment: {
             firstLine: {
@@ -99,7 +99,7 @@ export const SUPERFICIAL_VEIN_THROMBOSIS_NODES = [
                 route: 'Subcutaneous',
                 frequency: 'Once daily',
                 duration: '45 days',
-                notes: 'Do not give with creatinine clearance under 30 mL/min, active major bleeding, bacterial endocarditis or body weight under 50 kg. [6] [Dose card](#/drug/fondaparinux/superficial-vein)',
+                notes: 'Do not give with creatinine clearance under 30 mL/min, active major bleeding, bacterial endocarditis or body weight under 50 kg. [6] [Dosing](#/drug/fondaparinux/superficial-vein)',
             },
             alternative: {
                 drug: 'Rivaroxaban (off-label)',
@@ -107,7 +107,7 @@ export const SUPERFICIAL_VEIN_THROMBOSIS_NODES = [
                 route: 'Oral',
                 frequency: 'Once daily',
                 duration: '45 days',
-                notes: 'Non-inferior to fondaparinux in 472 higher-risk patients. The trial excluded significant kidney or liver impairment. [3] [Dose card](#/drug/rivaroxaban/superficial-vein)',
+                notes: 'Non-inferior to fondaparinux in 472 higher-risk patients. The trial excluded significant kidney or liver impairment. [3] [Dosing](#/drug/rivaroxaban/superficial-vein)',
             },
             otherOption: {
                 drug: 'Low molecular weight heparin',
@@ -207,4 +207,6 @@ export const SUPERFICIAL_VEIN_THROMBOSIS_CITATIONS = [
     { num: 4, text: 'Di Nisio M, Wichers IM, Middeldorp S. Treatment for superficial thrombophlebitis of the leg. Cochrane Database Syst Rev. 2018;2:CD004982. https://pubmed.ncbi.nlm.nih.gov/29478266/' },
     { num: 5, text: 'Mermel LA, Allon M, Bouza E, et al. Clinical practice guidelines for the diagnosis and management of intravascular catheter-related infection: 2009 update by the Infectious Diseases Society of America. Clin Infect Dis. 2009;49(1):1-45. https://pubmed.ncbi.nlm.nih.gov/19489710/' },
     { num: 6, text: 'Fondaparinux sodium injection prescribing information (Mylan Institutional), DailyMed set id 4b65f642-87f7-4da5-a9c9-02cd1f8d9d16. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4b65f642-87f7-4da5-a9c9-02cd1f8d9d16' },
+    { num: 7, text: 'Bates SM, Greer IA, Middeldorp S, et al. VTE, thrombophilia, antithrombotic therapy, and pregnancy: Antithrombotic Therapy and Prevention of Thrombosis, 9th ed: American College of Chest Physicians guidelines. Chest. 2012;141(2 Suppl):e691S-e736S (low molecular weight heparin in pregnancy; no oral direct factor Xa inhibitor while breastfeeding). https://pmc.ncbi.nlm.nih.gov/articles/PMC3278054/' },
+    { num: 8, text: 'XARELTO (rivaroxaban) prescribing information, Janssen, DailyMed set id 10db92f9-2300-4a80-836b-673e1ae91610 (pregnancy and lactation). https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610' },
 ];

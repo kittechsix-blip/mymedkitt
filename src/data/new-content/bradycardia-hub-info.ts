@@ -11,6 +11,7 @@ const BRADYCARDIA_HUB_CITATIONS = [
   {"num":4,"text":"Vaid RA, Shakeri S, Conners GP. Pediatric clonidine toxicity: a review. Pediatr Emerg Care. 2025;41(12):969-975. PMID 41292070."},
   {"num":5,"text":"Duong C, Lovett C, Downes MA, Isbister GK. Reality of clonidine poisoning in children and adolescents. J Paediatr Child Health. 2023;59(6):827-832. PMID 37036115."},
   {"num":6,"text":"Huang Y, Deng J, Liu J, et al. Autoimmune congenital heart block: a case report and review of the literature related to pathogenesis and pregnancy management. Arthritis Res Ther. 2024;26(1):8. PMID 38167489."},
+  {"num":7,"text":"Topjian AA, Raymond TT, Atkins D, et al. Part 4: Pediatric Basic and Advanced Life Support: 2020 American Heart Association Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care. Circulation. 2020;142(16_suppl_2):S469-S523. doi:10.1161/CIR.0000000000000901"},
 ];
 
 const pick = (...nums: number[]) => BRADYCARDIA_HUB_CITATIONS.filter((c) => nums.includes(c.num));
@@ -35,8 +36,8 @@ export const BRADYCARDIA_HUB_INFO_PAGES: Record<string, InfoPage> = {
       { heading: '🛑 Do NOT dismiss a mildly high potassium', body: 'With an AV nodal blocker and kidney injury it can cause profound bradycardia. [Potassium or BRASH](#/node/brdy-potassium) [2][3]' },
       { heading: '🛑 Do NOT discharge Mobitz II or complete block because the patient feels well', body: 'These need monitoring and a pacemaker decision. [Workup](#/node/brdy-workup) [1]' },
       { heading: '🛑 Do NOT commit to a permanent pacemaker before treating a reversible cause', body: 'Lyme carditis and drug toxicity get temporary support first. [Differential](#/node/brdy-ddx) [1]' },
-      { heading: '🛑 Do NOT push atropine in a hypoxic child instead of ventilating', body: 'Fix the airway and breathing first. [Child](#/node/brdy-child) [1]' },
+      { heading: '🛑 Do NOT push atropine in a hypoxic child instead of ventilating', body: 'Fix the airway and breathing first. [Child](#/node/brdy-child) [7]' },
     ],
-    citations: pick(1, 2, 3),
+    citations: pick(1, 2, 3, 7),
   },
 };

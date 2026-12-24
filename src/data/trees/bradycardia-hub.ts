@@ -18,7 +18,7 @@ const DDX_BODY = [
   'Grouped by what you find. Alphabetical within each group, not ranked. More than one can be true.',
   '',
   '## Heart: conduction, ischemia or device',
-  dx('Atrial fibrillation with a slow rate', 'irregular slow rhythm with no P waves', '12-lead ECG; review rate-slowing drugs and digoxin', c('heart-block')),
+  dx('Atrial fibrillation with a slow rate', 'irregular slow rhythm with no P waves', '12-lead ECG; review rate-slowing drugs and digoxin', at('heart-block', 'hb-af')),
   dx('Heart block (Mobitz II, high grade or complete)', 'dropped or unrelated P waves, fainting', '12-lead ECG with a long rhythm strip [1]', at('heart-block', 'hb-ecg')),
   dx('Heart transplant recipient', 'denervated heart; rejection or graft problem', 'ECG and call the transplant team; no atropine without reinnervation [1]', at('transplant-patient-ed', 'tpe-heart-brady')),
   dx('Inferior myocardial infarction', 'chest pain, nausea, ST changes in II, III, aVF [1]', 'serial ECGs with right-sided leads, troponin', c('stemi')),
@@ -66,7 +66,7 @@ const DDX_BODY = [
   '',
   '## Healthy slow pulse',
   dx('Athlete, sleep or normal variant', 'fit or asleep, no symptoms, normal ECG apart from the rate [1]', 'history and 12-lead ECG [1]', '[Work it up](#/node/brdy-negative)'),
-  dx('Sleep apnea with night pauses', 'snoring, obesity, pauses only during sleep [1]', 'symptom screen, then sleep study [1]', 'No consult yet \u2014 first steps: no pacing for night-time pauses alone; refer for a sleep study [1]'),
+  dx('Sleep apnea with night pauses', 'snoring, obesity, pauses only during sleep [1]', 'symptom screen, then sleep study [1]', at('heart-block', 'hb-sinus')),
 ].join('\n');
 
 export const BRADYCARDIA_HUB_NODES: DecisionNode[] = [
@@ -188,9 +188,9 @@ export const BRADYCARDIA_HUB_NODES: DecisionNode[] = [
     type: 'result',
     module: 3,
     title: 'Slow Pulse in a Child \u2014 Breathe for Them First',
-    body: '- In a child, think low oxygen and poor ventilation first. Open the airway and ventilate.\n- Check perfusion, glucose and temperature.\n- Newborn: [Neonatal Resuscitation](#/tree/neonatal-resus).\n- Poor perfusion or weight-based numbers: [Pediatric Resuscitation Numbers](#/tree/pedi-resus-numbers).\n- Think about swallowed pills, head injury (including inflicted) and congenital heart block: [abuse screen](#/tree/nat-screening).',
+    body: '- In a child, think low oxygen and poor ventilation first. Open the airway and ventilate.\n- Heart rate still below 60 with poor perfusion after oxygen and ventilation: start chest compressions, then epinephrine. Atropine is for a vagal cause or primary AV block. [7]\n- Check perfusion, glucose and temperature.\n- Newborn: [Neonatal Resuscitation](#/tree/neonatal-resus).\n- Poor perfusion or weight-based numbers: [Pediatric Resuscitation Numbers](#/tree/pedi-resus-numbers).\n- Think about swallowed pills, head injury (including inflicted) and congenital heart block: [abuse screen](#/tree/nat-screening).',
     recommendation: 'Oxygenate and ventilate first, then look for the cause; use pediatric weight-based numbers.',
-    citation: [1],
+    citation: [7],
     safetyLevel: 'critical',
     confidence: 'recommended',
     next: 'brdy-ddx',
@@ -215,4 +215,5 @@ export const BRADYCARDIA_HUB_CITATIONS: Citation[] = [
   { num: 4, text: 'Vaid RA, Shakeri S, Conners GP. Pediatric clonidine toxicity: a review. Pediatr Emerg Care. 2025;41(12):969-975. PMID 41292070.' },
   { num: 5, text: 'Duong C, Lovett C, Downes MA, Isbister GK. Reality of clonidine poisoning in children and adolescents. J Paediatr Child Health. 2023;59(6):827-832. PMID 37036115.' },
   { num: 6, text: 'Huang Y, Deng J, Liu J, et al. Autoimmune congenital heart block: a case report and review of the literature related to pathogenesis and pregnancy management. Arthritis Res Ther. 2024;26(1):8. PMID 38167489.' },
+  { num: 7, text: 'Topjian AA, Raymond TT, Atkins D, et al. Part 4: Pediatric Basic and Advanced Life Support: 2020 American Heart Association Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care. Circulation. 2020;142(16_suppl_2):S469-S523. doi:10.1161/CIR.0000000000000901' },
 ];

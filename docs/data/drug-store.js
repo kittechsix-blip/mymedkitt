@@ -959,7 +959,7 @@ const ATROPINE = {
         },
         {
             indication: 'Organophosphate/carbamate poisoning',
-            regimen: 'Initial: 2-4 mg IV. Double dose every 5 minutes until secretions dry (may require 10-20+ mg). Goal: dry secretions, HR >80, SBP >90. No maximum dose in cholinergic crisis.',
+            regimen: 'Initial: 2-4 mg IV. Double dose every 5 minutes until secretions dry (may require 10-20+ mg). Goal: dry secretions, HR >80, SBP >80. No maximum dose in cholinergic crisis.',
         },
         {
             indication: 'Cholinergic crisis — myasthenia gravis / over-medication',
