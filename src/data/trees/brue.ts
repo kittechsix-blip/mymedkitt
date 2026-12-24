@@ -54,7 +54,7 @@ export const BRUE_NODES: DecisionNode[] = [
     type: 'result',
     module: 1,
     title: 'Not a BRUE — Explained Event',
-    body: '**Cause identified — manage underlying condition:**\n\n| Cause | Management |\n|-------|------------|\n| **Fever** | [Peds Fever Pathway](#/tree/peds-fever) |\n| **Bronchiolitis/URI** | [Bronchiolitis Pathway](#/tree/bronchiolitis) |\n| **GER with event** | Feeding modifications, positioning, consider GI referral |\n| **Choking** | Feeding evaluation, consider swallow study |\n| **Seizure** | Neurology referral, consider EEG |\n| **Pertussis** | Test + treat per guidelines |\n\n**Document** the identified cause and manage accordingly.',
+    body: '**Cause identified — manage underlying condition:**\n\n| Cause | Management |\n|-------|------------|\n| **Fever** | [Peds Fever Pathway](#/tree/peds-fever) |\n| **Bronchiolitis/URI** | [Bronchiolitis Pathway](#/tree/bronchiolitis) |\n| **GER with event** | Feeding modifications, positioning, consider GI referral |\n| **Choking** | Feeding evaluation, consider swallow study |\n| **Seizure** | Neurology referral, consider EEG |\n| **Pertussis** | Test + treat per guidelines |\n\n**Document** the identified cause and manage accordingly.\n\nRelated: [Pale, limp and vomiting after a food: FPIES](#/tree/fpies)',
     recommendation: 'This is NOT a BRUE. Manage the identified cause per appropriate pathway. BRUE terminology only applies when no cause is found after thorough H&P.',
     confidence: 'definitive',
     citation: [1, 2],

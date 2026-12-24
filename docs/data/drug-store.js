@@ -5425,6 +5425,11 @@ const ONDANSETRON = {
             weightCalc: { dosePerKg: 0.15, unit: 'mg', maxDose: 4 },
         },
         {
+            indication: 'Acute FPIES reaction (6 months and older)',
+            regimen: '0.15 mg/kg IV or IM once. Max 8 mg/dose; the 2017 consensus allows 16 mg. Avoid in congenital long QT.',
+            weightCalc: { dosePerKg: 0.15, unit: 'mg', maxDose: 8 },
+        },
+        {
             indication: 'Opioid withdrawal — nausea/vomiting',
             regimen: '**IV/PO:** 4 mg every 6\u20138 hours PRN nausea. ODT (orally disintegrating tablet) preferred if patient is actively vomiting. **QT risk:** Use caution when combining with methadone and loperamide \u2014 all prolong QT interval. Check ECG and electrolytes (hypoK, hypoMg from vomiting/diarrhea worsen QT risk).',
         },
@@ -5455,6 +5460,8 @@ const ONDANSETRON = {
         'Danielsson B, Noor AH, Hoog A, et al. Association of ondansetron use in early pregnancy with congenital malformations. JAMA. 2018;320(23):2429-2437.',
         'Freedman SB, et al. Oral Ondansetron for Gastroenteritis in a Pediatric Emergency Department. N Engl J Med. 2006;354(16):1698-1705.',
         'Burg MD, Hovanessian HC. Diarrhea: Identifying Serious Illness and Providing Relief. Emergency Medicine Practice. 2004;6(7):1-24.',
+        'Jubin V, et al. Oral food challenges in FPIES: a narrative review and proposals for emergency and home-based management of acute FPIES reaction. Pediatr Allergy Immunol. 2026;37:e70402. PMID 42473072.',
+        'Leonard SA, et al. Food protein-induced enterocolitis syndrome: a review of the new guidelines. World Allergy Organ J. 2018;11:4. PMC5804009.',
     ],
 };
 const OXYMETAZOLINE = {

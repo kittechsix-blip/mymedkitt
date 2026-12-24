@@ -52,6 +52,7 @@ const LOCAL_TREE_OVERRIDES = new Set([
     'diverticulitis',
     'epiglottitis',
     'ovarian-torsion',
+    'fpies',
     'peripartum-infection',
     'fever-hub',
     'monocular-vision-loss-hub',
@@ -1095,6 +1096,10 @@ async function loadHardcodedFallback(treeId) {
         'pulmonary-hypertension': async () => {
             const m = await import('../data/trees/pulmonary-hypertension.js');
             return { nodes: m.PULMONARY_HYPERTENSION_NODES, entryNodeId: 'ph-start', categoryId: 'critical-care', moduleLabels: m.PULMONARY_HYPERTENSION_MODULE_LABELS, citations: m.PULMONARY_HYPERTENSION_CITATIONS, criticalActions: m.PULMONARY_HYPERTENSION_CRITICAL_ACTIONS };
+        },
+        'fpies': async () => {
+            const m = await import('../data/trees/fpies.js');
+            return { nodes: m.FPIES_NODES, entryNodeId: 'fpies-start', categoryId: 'pediatrics', moduleLabels: m.FPIES_MODULE_LABELS, citations: m.FPIES_CITATIONS, criticalActions: m.FPIES_CRITICAL_ACTIONS };
         },
         'pyloric-stenosis': async () => {
             const m = await import('../data/trees/pyloric-stenosis.js');

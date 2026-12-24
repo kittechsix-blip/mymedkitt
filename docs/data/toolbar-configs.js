@@ -1717,6 +1717,14 @@ export const TOOLBAR_CONFIGS = {
         { id: 'ph-inhaled', label: 'Inhaled Vasodilators', icon: '🌬️', action: 'overlay', target: 'rhf-inhaled-vasodilators' },
         { id: 'ph-steps', label: 'Steps', icon: '📋', action: 'overlay', target: 'ph-summary' },
     ],
+    'fpies': [
+        { id: 'fpies-doses', label: 'Doses', icon: '💉', action: 'calculator', target: 'fpies-doses', pinned: true },
+        { id: 'fpies-criteria', label: 'Criteria', icon: '🧮', action: 'calculator', target: 'fpies-criteria', pinned: true },
+        { id: 'fpies-lookalikes', label: 'Look-alikes', icon: '🔀', action: 'overlay', target: 'fpies-lookalikes', pinned: true },
+        { id: 'fpies-home', label: 'Home Plan', icon: '🏠', action: 'overlay', target: 'fpies-home', pinned: true },
+        { id: 'fpies-steps', label: 'Steps', icon: '📋', action: 'overlay', target: 'fpies-steps' },
+        { id: 'fpies-stop', label: 'Stop', icon: '🛑', action: 'overlay', target: 'fpies-stop' },
+    ],
     'pyloric-stenosis': [
         { id: 'ps-fluids', label: 'Fluids', icon: '💧', action: 'calculator', target: 'ps-fluids', pinned: true },
         { id: 'ps-preop', label: 'Pre-op', icon: '🧪', action: 'calculator', target: 'ps-preop-ready', pinned: true },

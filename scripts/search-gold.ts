@@ -81,6 +81,13 @@ export const GOLD: GoldQuestion[] = [
   { q: 'penile fracture', expect: ['tree:penile-emergencies', 'node:penile-emergencies/pen-fx-entry', 'node:penile-emergencies/pen-fx-repair', 'info:pen-fracture-check'] },
   { q: 'ring stuck on penis', expect: ['tree:penile-emergencies', 'node:penile-emergencies/pen-strang-ladder', 'info:pen-ring-removal'] },
   { q: 'max lidocaine penile block', expect: ['tree:penile-emergencies', 'info:pen-block', 'calc:pen-la-max'] },
+  // Peds: FPIES
+  { q: 'FPIES', expect: ['tree:fpies'] },
+  { q: 'food protein induced enterocolitis', expect: ['tree:fpies'] },
+  { q: 'vomiting after oat cereal', expect: ['tree:fpies', 'node:fpies/fpies-history', 'node:fpies/fpies-start'] },
+  { q: 'pale limp infant vomiting', expect: ['tree:fpies', 'node:fpies/fpies-severe', 'node:fpies/fpies-start'] },
+  { q: 'FPIES acute reaction first line treatment', expect: ['tree:fpies', 'node:fpies/fpies-severe', 'node:fpies/fpies-well'] },
+  { q: 'acute FPIES first line treatment', expect: ['tree:fpies', 'node:fpies/fpies-severe', 'node:fpies/fpies-well'] },
   // Peds: pyloric stenosis
   { q: 'projectile vomiting infant', expect: ['tree:pyloric-stenosis', 'node:pyloric-stenosis/ps-presentation'] },
   { q: 'pyloric stenosis electrolytes', expect: ['tree:pyloric-stenosis', 'node:pyloric-stenosis/ps-labs'] },

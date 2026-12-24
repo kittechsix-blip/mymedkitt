@@ -264,6 +264,7 @@ export const TREE_REGISTRY = {
   'cvst':             { prefix: 'CVST',                entryNodeId: 'cvst-start',         categoryId: 'emergency-medicine' },
   'shoulder-dislocation': { prefix: 'SHOULDER_DISLOCATION', entryNodeId: 'shoulder-start',     categoryId: 'orthopedics' },
   'wrist-injuries':   { prefix: 'WRIST_INJURIES',      entryNodeId: 'wrist-start',           categoryId: 'orthopedics' },
+  'fpies': { prefix: 'FPIES', entryNodeId: 'fpies-start', categoryId: 'pediatrics' },
   'pyloric-stenosis': { prefix: 'PYLORIC_STENOSIS', entryNodeId: 'ps-start', categoryId: 'pediatrics' },
   'penile-emergencies': { prefix: 'PENILE_EMERGENCIES', entryNodeId: 'pen-start', categoryId: 'urology' },
   'pituitary-emergencies': { prefix: 'PITUITARY_EMERGENCIES', entryNodeId: 'pit-start', categoryId: 'nephro-rheum-endo' },

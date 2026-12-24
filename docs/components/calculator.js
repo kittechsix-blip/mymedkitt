@@ -50,6 +50,7 @@ import { VPA_L_CARNITINE_CALCULATOR, VPA_EXTRIP_CALCULATOR } from '../data/vpa-c
 import { BURSAL_FLUID_CALCULATOR } from '../data/bursitis-calculators.js';
 import { CS_DELTA_P_CALCULATOR } from '../data/compartment-calculators.js';
 import { PS_FLUIDS_CALCULATOR, PS_PREOP_CALCULATOR } from '../data/pyloric-calculators.js';
+import { FPIES_DOSES_CALCULATOR, FPIES_CRITERIA_CALCULATOR } from '../data/fpies-calculators.js';
 import { STROKE_REPERFUSION_CALCULATOR } from '../data/stroke-reperfusion.js';
 import { PEN_LA_MAX_CALCULATOR } from '../data/penile-calculators.js';
 import { PIT_APOPLEXY_CHECK_CALCULATOR } from '../data/pituitary-calculators.js';
@@ -45097,6 +45098,8 @@ const CALCULATORS = {
     'cs-delta-p': CS_DELTA_P_CALCULATOR,
     'ps-fluids': PS_FLUIDS_CALCULATOR,
     'ps-preop-ready': PS_PREOP_CALCULATOR,
+    'fpies-doses': FPIES_DOSES_CALCULATOR,
+    'fpies-criteria': FPIES_CRITERIA_CALCULATOR,
     'pen-la-max': PEN_LA_MAX_CALCULATOR,
     'pit-apoplexy-check': PIT_APOPLEXY_CHECK_CALCULATOR,
     'ht-new-orleans': NEW_ORLEANS_CALCULATOR,

@@ -91,7 +91,9 @@ export const PYLORIC_STENOSIS_NODES = [
 
 **NOT TYPICAL:** hypotension or lethargy [6]. If either is present, see [red flags](#/info/ps-red-flags).
 
-**WHY NOT WAIT FOR AN OLIVE:** when a thickened muscle is not palpable the clinical diagnosis can be delayed, leading to emaciation and electrolyte imbalance and a suboptimal surgical candidate [26].`,
+**WHY NOT WAIT FOR AN OLIVE:** when a thickened muscle is not palpable the clinical diagnosis can be delayed, leading to emaciation and electrolyte imbalance and a suboptimal surgical candidate [26].
+
+Related: [Vomiting after a new food: FPIES](#/tree/fpies)`,
         images: [
             {
                 src: 'images/pyloric-stenosis/pyloric-anatomy.png',

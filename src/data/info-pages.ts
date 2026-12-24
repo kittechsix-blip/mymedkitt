@@ -24739,6 +24739,79 @@ const PS_MONITOR_PAGE: InfoPage = {
   ],
 };
 
+// ── FPIES (pediatrics) ─────────────────────────────────────────────
+const FPIES_REFS = [
+  { num: 1, text: 'Nowak-Węgrzyn A, et al. International consensus guidelines for FPIES. J Allergy Clin Immunol. 2017;139(4):1111-1126. PMID 28167094. Abstract read.' },
+  { num: 2, text: 'Leonard SA, Pecora V, Fiocchi A, Nowak-Węgrzyn A. Food protein-induced enterocolitis syndrome: a review of the new guidelines. World Allergy Organ J. 2018;11:4. PMID 29441147.' },
+  { num: 3, text: 'Canadian Paediatric Society. Non-IgE-mediated food allergy: evaluation and management. https://cps.ca/en/documents/position/non-ige-mediated-food-allergy-evaluation-and-management' },
+  { num: 4, text: 'Jubin V, et al. Pediatr Allergy Immunol. 2026;37:e70402. PMID 42473072.' },
+  { num: 8, text: 'Royal Children\'s Hospital Melbourne. Intussusception guideline. https://www.rch.org.au/clinicalguide/guideline_index/Intussusception/' },
+  { num: 10, text: 'Royal Children\'s Hospital Melbourne. Pyloric stenosis guideline. https://www.rch.org.au/clinicalguide/guideline_index/Pyloric_Stenosis/' },
+  { num: 11, text: 'Midgut malrotation with volvulus: an ultrasound-first imaging pathway. Pediatr Radiol. 2024;54:2099-2111. PMID 39404889. Abstract.' },
+  { num: 12, text: 'Jenny C, et al. Analysis of missed cases of abusive head trauma. JAMA. 1999;281(7):621-626. PMID 10029123. Abstract.' },
+  { num: 13, text: 'Freedman SB, et al. Pediatric myocarditis: emergency department clinical findings and diagnostic evaluation. Pediatrics. 2007;120(6):1278-1285. PMID 18055677. Abstract.' },
+];
+
+const FPIES_STEPS_PAGE: InfoPage = {
+  id: 'fpies-steps',
+  title: 'FPIES Steps Summary',
+  subtitle: 'Vomiting 1 to 4 hours after a food',
+  sections: [
+    { heading: '1. Rule out the emergencies', body: '[Green vomit: surgery](#/node/fpies-bilious). [Fever or doubt: sepsis care](#/node/fpies-sepsis). [Hives or wheeze: anaphylaxis](#/node/fpies-anaphylaxis). [2, 11]' },
+    { heading: '2. Resuscitate the sick infant', body: '[Bolus 10 to 20 mL/kg, repeat, plus ondansetron from 6 months](#/node/fpies-severe). [2, 3]' },
+    { heading: '3. Ask about sepsis again', body: '[Not clearly better, or unsure: culture and give antibiotics](#/node/fpies-sepsis-check). [2]' },
+    { heading: '4. Confirm the story', body: '[Food, delay, earlier episode](#/node/fpies-history). [2, 3]' },
+    { heading: '5. Observe, then decide', body: '[4 to 6 hours](#/node/fpies-observe): [home](#/node/fpies-discharge) or [admit](#/node/fpies-admit). [2, 4]' },
+  ],
+  citations: FPIES_REFS,
+  shareable: true,
+};
+
+const FPIES_STOP_PAGE: InfoPage = {
+  id: 'fpies-stop',
+  title: 'FPIES: Do NOT',
+  subtitle: 'Critical pitfalls',
+  sections: [
+    { heading: '🛑 Do NOT let an FPIES history delay sepsis care', body: 'A raised white count and acidosis fit both. [Sepsis check](#/node/fpies-sepsis-check). [2]' },
+    { heading: '🛑 Do NOT call green vomit FPIES', body: '[Call surgery](#/node/fpies-bilious). [11]' },
+    { heading: '🛑 Do NOT treat with epinephrine or antihistamines alone', body: 'They do not stop FPIES vomiting. Fluid and ondansetron do the work. Hives or wheeze change this: [anaphylaxis](#/node/fpies-anaphylaxis). [2, 4]' },
+    { heading: '🛑 Do NOT rely on oral fluids in a lethargic infant', body: '[Resuscitate](#/node/fpies-severe). [2]' },
+    { heading: '🛑 Do NOT retry the food in the ED or at home', body: '[Discharge](#/node/fpies-discharge). [2, 3]' },
+  ],
+  citations: FPIES_REFS,
+  shareable: true,
+};
+
+const FPIES_LOOKALIKES_PAGE: InfoPage = {
+  id: 'fpies-lookalikes',
+  title: 'FPIES Look-alikes',
+  subtitle: 'What else gives a pale, vomiting infant',
+  sections: [
+    {
+      body: '| Condition | What points to it | Do this |\n|---|---|---|\n| Sepsis | Fever or hypothermia, no food link, fluid alone not enough [2] | Cultures, antibiotics |\n| Anaphylaxis | Minutes to 2 hours, hives, swelling, wheeze [2] | IM epinephrine |\n| Intussusception | 3 months to 2 years, colicky episodes, lethargy; blood and bile are late [8] | Ultrasound |\n| Volvulus | Bilious vomiting [11] | Surgery now |\n| Pyloric stenosis | 2 to 6 weeks, rare after 12; projectile, progressive [10] | Ultrasound |\n| Gastroenteritis | Fever, sick contacts, lasts days [2] | Hydrate, recheck |\n| Metabolic disease | Developmental delay, neurologic signs, large liver [2] | Glucose, gas, ammonia |\n| Myocarditis | Breathing hard, poor perfusion; vomiting can lead [13] | ECG, echo |\n| Abusive head injury | Very young infant, nonspecific signs, often no seizure [12] | Full exam, head imaging |',
+    },
+    { heading: 'Open the consult', body: '[Intussusception](#/tree/intussusception) · [Pyloric Stenosis](#/tree/pyloric-stenosis) · [Anaphylaxis](#/tree/anaphylaxis) · [Child abuse screening](#/tree/nat-screening) · [Congenital heart disease](#/tree/chd-peds) · [Crying Infant Hub](#/tree/crying-infant-hub)' },
+  ],
+  citations: FPIES_REFS,
+  shareable: true,
+};
+
+const FPIES_HOME_PAGE: InfoPage = {
+  id: 'fpies-home',
+  title: 'Trigger Foods and Going Home',
+  subtitle: 'FPIES: what to avoid and what to do next time',
+  sections: [
+    { heading: 'Common triggers', body: 'Cow\'s milk, soy, rice, oat, wheat, corn, barley, egg, fish and meats (chicken first), vegetables (sweet potato, pea), fruits (banana), peanut. Any food can do it. [3]' },
+    { heading: 'What to avoid', body: '• The trigger food\n• Rice or oat reaction: avoid both [3]\n• Cow\'s milk reaction: also goat and sheep milk [2]\n• "May contain" labels need not be avoided, and a breastfeeding mother usually need not change her diet [3]\n• Do not hold back other common allergens without a reason [3]' },
+    { heading: 'Feeding', body: 'Keep breastfeeding. For cow\'s milk FPIES on formula: extensively hydrolyzed formula; soy may be tried after 6 months; a few need amino acid formula. [2, 3]' },
+    { heading: 'Next reaction', body: '• 1 to 2 vomits, little or no lethargy: oral fluids and call the doctor\n• Repeated vomiting with lethargy: call 911\n• Past severe reaction and the food was definitely eaten: go to the ED, even without symptoms [2]\n• Some allergists prescribe oral ondansetron for home (6 months and older, 8 kg and over, no heart disease; 2 mg for 8 to 15 kg, 4 mg for 15 to 30 kg, 8 mg over 30 kg, maximum 8 mg) [4]' },
+    { heading: 'Trying the food again', body: '**Never at home on your own.** An allergist decides when and where, usually 12 to 18 months after the last reaction. [1, 3] A French group and the 2024 algorithm update allow a home challenge for selected low-risk children, on the allergist\'s plan. [4]' },
+    { heading: 'Outlook', body: 'Outgrown by age 2 in about 35%, by 3 in 70%, by 5 in 85%. Solid foods can take longer. [3]' },
+  ],
+  citations: FPIES_REFS,
+  shareable: true,
+};
+
 const PS_STOP_PAGE: InfoPage = {
   id: 'ps-stop',
   title: 'Sedation Stop / Escalate',
@@ -32987,6 +33060,10 @@ export const INFO_PAGES: Record<string, InfoPage> = {
   'ps-agents': PS_AGENTS_PAGE,
   'ps-monitor': PS_MONITOR_PAGE,
   'ps-stop': PS_STOP_PAGE,
+  'fpies-steps': FPIES_STEPS_PAGE,
+  'fpies-stop': FPIES_STOP_PAGE,
+  'fpies-lookalikes': FPIES_LOOKALIKES_PAGE,
+  'fpies-home': FPIES_HOME_PAGE,
   'arth-steps': ARTH_STEPS_PAGE,
   'arth-contra': ARTH_CONTRA_PAGE,
   'arth-tap': ARTH_TAP_PAGE,

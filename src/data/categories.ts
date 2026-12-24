@@ -3324,6 +3324,15 @@ export const DEFAULT_CATEGORIES: Category[] = [
         entryNodeId: 'ps-start',
       },
       {
+        id: 'fpies',
+        title: 'Food Protein-Induced Enterocolitis (FPIES)',
+        subtitle: 'Sick check → Fluids and ondansetron → Confirm → Disposition',
+        categoryId: 'pediatrics',
+        version: '1.0',
+        nodeCount: 13,
+        entryNodeId: 'fpies-start',
+      },
+      {
         id: 'uti-peds',
         title: 'UTI (First Febrile) / Neonatal',
         subtitle: 'Age → Screening → Antibiotics → Imaging → Disposition',

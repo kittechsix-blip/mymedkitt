@@ -428,6 +428,7 @@
  "Isosorbide [route: PO]": null,
  "Isotonic Sodium Bicarbonate [route: IV infusion]": "sodium-bicarbonate",
  "Isotonic Sodium Bicarbonate [route: IV]": "sodium-bicarbonate",
+ "Isotonic crystalloid and ondansetron [route: IV or IO; ondansetron IM if no IV]": null,
  "Ketamine (for RSI) [route: IV push]": "ketamine",
  "Ketamine (induction) [route: IV push]": "ketamine",
  "Ketamine + Midazolam [route: IV]": "ketamine",
