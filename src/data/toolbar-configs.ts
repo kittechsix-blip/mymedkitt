@@ -1754,6 +1754,16 @@ export const TOOLBAR_CONFIGS: Record<string, ToolbarItem[]> = {
     { id: 'ph-inhaled', label: 'Inhaled Vasodilators', icon: '🌬️', action: 'overlay', target: 'rhf-inhaled-vasodilators' },
     { id: 'ph-steps', label: 'Steps', icon: '📋', action: 'overlay', target: 'ph-summary' },
   ],
+  'autonomic-dysreflexia': [
+    { id: 'ad-triggers', label: 'Triggers', icon: '🔎', action: 'overlay', target: 'ad-triggers', pinned: true },
+    { id: 'ad-catheter', label: 'Catheter', icon: '💧', action: 'overlay', target: 'ad-catheter', pinned: true },
+    { id: 'ad-drugs', label: 'BP Drugs', icon: '💊', action: 'calculator', target: 'ad-nitrate-check', pinned: true },
+    { id: 'ad-bp', label: 'BP Check', icon: '🧮', action: 'calculator', target: 'ad-pressure', pinned: true },
+    { id: 'ad-lookalikes', label: 'Look-alikes', icon: '🔀', action: 'overlay', target: 'ad-lookalikes' },
+    { id: 'ad-wallet', label: 'Wallet Card', icon: '🪪', action: 'overlay', target: 'ad-wallet' },
+    { id: 'ad-steps', label: 'Steps', icon: '📋', action: 'overlay', target: 'ad-steps' },
+    { id: 'ad-stop', label: 'Stop', icon: '🛑', action: 'overlay', target: 'ad-stop' },
+  ],
   'fpies': [
     { id: 'fpies-doses', label: 'Doses', icon: '💉', action: 'calculator', target: 'fpies-doses', pinned: true },
     { id: 'fpies-criteria', label: 'Criteria', icon: '🧮', action: 'calculator', target: 'fpies-criteria', pinned: true },

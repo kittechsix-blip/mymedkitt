@@ -822,7 +822,7 @@ export const DEFAULT_CATEGORIES: Category[] = [
         subtitle: 'Sick Check → Time-Critical Exclusions → Rescue Cocktail → Imaging → Dispo',
         categoryId: 'emergency-medicine',
         version: '1.1',
-        nodeCount: 48,
+        nodeCount: 50,
         entryNodeId: 'hh-start',
         type: 'hub',
         displayCategoryId: 'neurology',
@@ -2435,6 +2435,15 @@ export const DEFAULT_CATEGORIES: Category[] = [
     name: 'Neurology/Neurosurgery',
     icon: 'neurology.png',
     decisionTrees: [
+      {
+        id: 'autonomic-dysreflexia',
+        title: 'Autonomic Dysreflexia',
+        subtitle: 'Sit up → Bladder → Bowel → BP drug → Watch',
+        categoryId: 'neurology',
+        version: '1.0',
+        nodeCount: 20,
+        entryNodeId: 'ad-start',
+      },
       { id: 'bell-palsy', title: 'Bell Palsy', subtitle: 'Facial weakness · Early steroids · Eye protection · Lyme and central mimics', categoryId: 'neurology', version: '1.0', nodeCount: 29, entryNodeId: 'bell-palsy-start' },
       {
         id: 'radiculopathies',
@@ -2559,7 +2568,7 @@ export const DEFAULT_CATEGORIES: Category[] = [
         subtitle: 'Sick Check → Time-Critical Exclusions → Rescue Cocktail → Imaging → Dispo',
         categoryId: 'emergency-medicine',
         version: '1.1',
-        nodeCount: 48,
+        nodeCount: 50,
         entryNodeId: 'hh-start',
         type: 'hub',
         displayCategoryId: 'neurology',

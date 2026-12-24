@@ -53,6 +53,7 @@ const LOCAL_TREE_OVERRIDES = new Set([
     'epiglottitis',
     'ovarian-torsion',
     'fpies',
+    'autonomic-dysreflexia',
     'peripartum-infection',
     'fever-hub',
     'monocular-vision-loss-hub',
@@ -1096,6 +1097,10 @@ async function loadHardcodedFallback(treeId) {
         'pulmonary-hypertension': async () => {
             const m = await import('../data/trees/pulmonary-hypertension.js');
             return { nodes: m.PULMONARY_HYPERTENSION_NODES, entryNodeId: 'ph-start', categoryId: 'critical-care', moduleLabels: m.PULMONARY_HYPERTENSION_MODULE_LABELS, citations: m.PULMONARY_HYPERTENSION_CITATIONS, criticalActions: m.PULMONARY_HYPERTENSION_CRITICAL_ACTIONS };
+        },
+        'autonomic-dysreflexia': async () => {
+            const m = await import('../data/trees/autonomic-dysreflexia.js');
+            return { nodes: m.AUTONOMIC_DYSREFLEXIA_NODES, entryNodeId: 'ad-start', categoryId: 'neurology', moduleLabels: m.AUTONOMIC_DYSREFLEXIA_MODULE_LABELS, citations: m.AUTONOMIC_DYSREFLEXIA_CITATIONS, criticalActions: m.AUTONOMIC_DYSREFLEXIA_CRITICAL_ACTIONS };
         },
         'fpies': async () => {
             const m = await import('../data/trees/fpies.js');

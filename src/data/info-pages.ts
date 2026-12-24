@@ -24812,6 +24812,110 @@ const FPIES_HOME_PAGE: InfoPage = {
   shareable: true,
 };
 
+// ── Autonomic Dysreflexia (neurology) ───────────────────────────────
+const AD_REFS = [
+  { num: 1, text: 'Consortium for Spinal Cord Medicine. Evaluation and Management of Autonomic Dysreflexia and Other Autonomic Dysfunctions, 2020. PMID 34270391.' },
+  { num: 2, text: 'Consortium for Spinal Cord Medicine. Acute Management of Autonomic Dysreflexia, 2nd ed, 2001.' },
+  { num: 3, text: 'Queensland Spinal Cord Injuries Service. Autonomic Dysreflexia facilitator resource kit.' },
+  { num: 4, text: 'Royal National Orthopaedic Hospital. Autonomic Dysreflexia. https://www.rnoh.nhs.uk/services/spinal-cord-injury-centre/clinical-resources-advice/autonomic-dysreflexia' },
+  { num: 13, text: 'Hickey KJ, et al. Autonomic dysreflexia in children with spinal cord injuries. J Spinal Cord Med. 2004;27:S54. PMID 15503704.' },
+  { num: 18, text: 'Baclofen injection (intrathecal) prescribing information, FDA.' },
+  { num: 24, text: 'Hubbard ME, et al. PRES secondary to autonomic dysreflexia. J Spinal Cord Med. 2021;44:606. PMID 31140946.' },
+  { num: 25, text: 'Fugate JE, Rabinstein AA. Posterior reversible encephalopathy syndrome. Lancet Neurol. 2015;14:914. PMID 26184985.' },
+  { num: 26, text: 'Lenders JW, et al. Pheochromocytoma and paraganglioma: Endocrine Society guideline. J Clin Endocrinol Metab. 2014;99:1915. PMID 24893135.' },
+  { num: 27, text: 'Dunkley EJ, et al. Hunter Serotonin Toxicity Criteria. QJM. 2003;96:635. PMID 12925718.' },
+];
+
+const AD_TRIGGERS_PAGE: InfoPage = {
+  id: 'ad-triggers',
+  title: 'Trigger Search, in Order',
+  subtitle: 'Stop when the pressure settles; keep watching',
+  sections: [
+    { heading: '1. Position and clothing', body: 'Sit up, legs down. Binder, stockings, leg straps, shoes, tight clothing, anything they sit on. [1]' },
+    { heading: '2. Bladder', body: '• [Catheter: kinks, bag, position, then irrigate 10 to 15 mL](#/node/ad-cath-check)\n• [No catheter: catheterize](#/node/ad-cath-place)\n• Later: infection, stones [1]' },
+    { heading: '3. Bowel', body: '• [Treat systolic 150 or higher first, then lidocaine jelly](#/node/ad-bowel) [1]\n• Also hemorrhoids, fissure [1]' },
+    { heading: '4. Skin and feet', body: 'Pressure injury, burn, frostbite, blister, ingrown toenail, bite. Roll the patient. [1]' },
+    { heading: '5. Limbs and clot', body: 'Fracture, dislocation, heterotopic bone, DVT, pulmonary embolism. [1]' },
+    { heading: '6. Abdomen and pelvis', body: 'Appendicitis, gallstones, ulcer. Pregnancy or labor, menstruation, mastitis. Epididymitis, torsion or scrotal compression, priapism. [1][3]' },
+    { heading: '7. Everything else', body: 'Recent procedure, sexual activity, stimulants, deliberate self-induced episode, syrinx. [1]' },
+  ],
+  citations: AD_REFS,
+  shareable: true,
+};
+
+const AD_CATHETER_PAGE: InfoPage = {
+  id: 'ad-catheter',
+  title: 'Blocked Catheter',
+  subtitle: 'Urethral or suprapubic',
+  sections: [
+    { heading: 'In order', body: '1. Trace the tubing: kinks, folds, clamps, straps [1]\n2. Empty an overfull bag; keep it below the bladder [1]\n3. Confirm the catheter is in place [1]\n4. Irrigate gently with 10 to 15 mL normal saline at body temperature [1]\n5. Nothing drains back: stop irrigating [1]\n6. Systolic 150 or higher: consider [a drug](#/node/ad-drug) [1]\n7. Lidocaine 2% jelly into urethra or suprapubic tract; wait 3 to 5 minutes [1]\n8. Remove and replace [1]\n9. No urine: flush 5 mL of air, sterile water or saline [1]\n10. Check BP while it drains [1]' },
+    { heading: 'Volumes', body: '| Patient | Irrigate with |\n|---|---|\n| Adult and older child | 10–15 mL [1][2] |\n| Under 2 years | 5–10 mL [1] |' },
+    { heading: 'Avoid', body: '• Pressing on the bladder or tapping over the pubis [1]\n• Large or cold irrigation [1]\n• Flushing again when fluid does not return [1]\n• Forcing out an encrusted catheter: call urology [1]' },
+  ],
+  citations: AD_REFS,
+  shareable: true,
+};
+
+const AD_LOOKALIKES_PAGE: InfoPage = {
+  id: 'ad-lookalikes',
+  title: 'Dysreflexia Look-alikes',
+  subtitle: 'When the story or the response does not fit',
+  sections: [
+    { body: '| Condition | What points to it | Do this |\n|---|---|---|\n| Intracranial hemorrhage | New deficit, reduced alertness, vomiting, anticoagulant; can also result from dysreflexia [1] | CT head now |\n| Posterior reversible encephalopathy | Seizure, confusion, vision loss; can result from dysreflexia [24][25] | MRI brain |\n| Hypertensive emergency | No cord lesion at risk, or pressure stays high with no trigger | ECG, creatinine, imaging by organ |\n| Intrathecal baclofen withdrawal | Itching, spasticity back, fever, confusion, rigidity; pump refill or alarm [18] | Restore baclofen, check the pump |\n| Serotonin or stimulant toxicity | New serotonergic drug or stimulant; clonus, agitation, tremor, temperature [27] | Stop the agent, benzodiazepine |\n| Pheochromocytoma | Repeated spells with no trigger [26] | Plasma free or urine metanephrines |\n| Preeclampsia | After 20 weeks or postpartum; pressure stays high; proteinuria [1] | Obstetrics, magnesium if severe |\n| Neurogenic shock | Acute injury with low pressure and slow pulse: the opposite problem | Fluids and pressor |\n\nReflexes, clonus and sweating can already be abnormal after cord injury: compare with their usual.' },
+    { heading: 'Open the consult', body: '[Intracerebral Hemorrhage](#/tree/ich) · [Hypertensive Emergency](#/tree/hypertensive-emergency-adult) · [Serotonin Syndrome](#/tree/serotonin-syndrome) · [Multiple Sclerosis](#/tree/multiple-sclerosis) · [Pregnancy Hypertension](#/tree/htn-pregnancy) · [Neurogenic Shock](#/tree/neurogenic-shock)' },
+  ],
+  citations: AD_REFS,
+  shareable: true,
+};
+
+const AD_WALLET_PAGE: InfoPage = {
+  id: 'ad-wallet',
+  title: 'Teaching and Wallet Card',
+  subtitle: 'For the patient and caregiver',
+  sections: [
+    { heading: 'Wallet card', body: '**I CAN GET AUTONOMIC DYSREFLEXIA. It is an emergency.**\n\n• My spinal cord injury level: ______\n• My usual blood pressure: ______\n• My usual trigger: ______\n• Sildenafil-type drug, and last dose: ______\n• My doctor or spinal unit: ______' },
+    { heading: 'Signs', body: 'Pounding headache, flushing or sweating above the injury, stuffy nose, blurred vision, anxiety, slow or fast pulse. Sometimes there are no symptoms, only high blood pressure. [1]' },
+    { heading: 'What to do', body: '1. Sit up, legs down [1]\n2. Loosen everything tight [1]\n3. Check BP every few minutes [1][3]\n4. Bladder first: catheter or tubing [1]\n5. Then bowel, skin and the rest [1]\n6. Use only the medicine your doctor prescribed for this\n7. **Call 911** if the pressure stays high, you cannot find the cause, or you feel confused, weak, or cannot see [1][3]' },
+    { heading: 'Never', body: '• Never take a nitrate (nitroglycerin) after sildenafil or vardenafil within 24 hours, or tadalafil within 48 hours [1]\n• Never bring on dysreflexia on purpose to boost athletic performance [1]' },
+    { heading: 'Prevention', body: '• Keep to the catheter and bowel schedule [1]\n• Check skin and feet daily; loose clothing; pressure relief [1]\n• Keep a BP monitor and a small kit: catheter supplies and any prescribed medicine [1]\n• Check BP during sex; stop if symptoms start and recheck within 5 minutes [1]\n• Tell every clinician before a procedure, and pregnancy care early [1]\n• Children: give the school a written plan with the usual pressure [1]' },
+  ],
+  citations: AD_REFS,
+  shareable: true,
+};
+
+const AD_STEPS_PAGE: InfoPage = {
+  id: 'ad-steps',
+  title: 'Dysreflexia Steps Summary',
+  subtitle: 'High pressure with a cord lesion at or above T6',
+  sections: [
+    { heading: '1. Position', body: '[Sit up, legs down, loosen everything; BP every 1 to 2 minutes](#/node/ad-start) [1]' },
+    { heading: '2. Bladder', body: '[Check how it is drained](#/node/ad-bladder); unblock, replace or catheterize. [1]' },
+    { heading: '3. Pressure still 150 or higher', body: '[Ask about sildenafil-type drugs, then choose](#/node/ad-drug) [1]' },
+    { heading: '4. Bowel', body: '[Lidocaine jelly, then gentle disimpaction](#/node/ad-bowel) [1]' },
+    { heading: '5. Everything else', body: '[Skin to toes](#/node/ad-other); [admit if not controlled](#/node/ad-refractory) [1]' },
+    { heading: '6. After', body: '[Watch 2 hours or more for low pressure and recurrence](#/node/ad-resolved) [1]' },
+  ],
+  citations: AD_REFS,
+  shareable: true,
+};
+
+const AD_STOP_PAGE: InfoPage = {
+  id: 'ad-stop',
+  title: 'Dysreflexia: Do NOT',
+  subtitle: 'Critical pitfalls',
+  sections: [
+    { heading: '🛑 Do NOT lay them flat while the pressure is high', body: '[Sit up, legs down](#/node/ad-start). Lay flat for hypotension. [1]' },
+    { heading: '🛑 Do NOT give a nitrate without asking about sildenafil-type drugs', body: '[Check first](#/node/ad-drug) [1]' },
+    { heading: '🛑 Do NOT send to CT or rely on drugs while the bladder is full', body: '[Bladder first](#/node/ad-bladder). A new deficit still needs imaging. [1]' },
+    { heading: '🛑 Do NOT press on the bladder or keep flushing a blocked catheter', body: '[Replace it](#/node/ad-cath-change) [1]' },
+    { heading: '🛑 Do NOT disimpact first with a systolic of 150 or higher', body: '[Treat the pressure, then jelly](#/node/ad-bowel) [1]' },
+    { heading: '🛑 Do NOT read 130 systolic as normal', body: 'Compare with [their usual](#/calculator/ad-pressure) [1]' },
+    { heading: '🛑 Do NOT send them out as soon as the number falls', body: '[Watch for rebound and recurrence](#/node/ad-resolved) [1]' },
+  ],
+  citations: AD_REFS,
+  shareable: true,
+};
+
 const PS_STOP_PAGE: InfoPage = {
   id: 'ps-stop',
   title: 'Sedation Stop / Escalate',
@@ -33060,6 +33164,12 @@ export const INFO_PAGES: Record<string, InfoPage> = {
   'ps-agents': PS_AGENTS_PAGE,
   'ps-monitor': PS_MONITOR_PAGE,
   'ps-stop': PS_STOP_PAGE,
+  'ad-triggers': AD_TRIGGERS_PAGE,
+  'ad-catheter': AD_CATHETER_PAGE,
+  'ad-lookalikes': AD_LOOKALIKES_PAGE,
+  'ad-wallet': AD_WALLET_PAGE,
+  'ad-steps': AD_STEPS_PAGE,
+  'ad-stop': AD_STOP_PAGE,
   'fpies-steps': FPIES_STEPS_PAGE,
   'fpies-stop': FPIES_STOP_PAGE,
   'fpies-lookalikes': FPIES_LOOKALIKES_PAGE,

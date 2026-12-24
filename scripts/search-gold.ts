@@ -81,6 +81,13 @@ export const GOLD: GoldQuestion[] = [
   { q: 'penile fracture', expect: ['tree:penile-emergencies', 'node:penile-emergencies/pen-fx-entry', 'node:penile-emergencies/pen-fx-repair', 'info:pen-fracture-check'] },
   { q: 'ring stuck on penis', expect: ['tree:penile-emergencies', 'node:penile-emergencies/pen-strang-ladder', 'info:pen-ring-removal'] },
   { q: 'max lidocaine penile block', expect: ['tree:penile-emergencies', 'info:pen-block', 'calc:pen-la-max'] },
+  // Neurology: autonomic dysreflexia
+  { q: 'autonomic dysreflexia', expect: ['tree:autonomic-dysreflexia'] },
+  { q: 'autonomic dysreflexia next step after positioning', expect: ['tree:autonomic-dysreflexia', 'node:autonomic-dysreflexia/ad-bladder', 'node:autonomic-dysreflexia/ad-start', 'info:ad-steps'] },
+  { q: 'spinal cord injury headache high blood pressure', expect: ['tree:autonomic-dysreflexia', 'node:autonomic-dysreflexia/ad-start', 'node:headache-hub/hh-ad-entry'] },
+  { q: 'blocked catheter spinal cord injury', expect: ['tree:autonomic-dysreflexia', 'node:autonomic-dysreflexia/ad-cath-check', 'node:autonomic-dysreflexia/ad-cath-change', 'info:ad-catheter'] },
+  { q: 'T6 injury hypertension', expect: ['tree:autonomic-dysreflexia'] },
+  { q: 'AD nitropaste tadalafil', expect: ['tree:autonomic-dysreflexia', 'node:autonomic-dysreflexia/ad-drug', 'calc:ad-nitrate-check'] },
   // Peds: FPIES
   { q: 'FPIES', expect: ['tree:fpies'] },
   { q: 'food protein induced enterocolitis', expect: ['tree:fpies'] },

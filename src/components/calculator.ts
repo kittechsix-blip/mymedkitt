@@ -54,6 +54,7 @@ import { CS_DELTA_P_CALCULATOR } from '../data/compartment-calculators.js';
 import { PS_FLUIDS_CALCULATOR, PS_PREOP_CALCULATOR } from '../data/pyloric-calculators.js';
 import { FPIES_DOSES_CALCULATOR, FPIES_CRITERIA_CALCULATOR } from '../data/fpies-calculators.js';
 import { STROKE_REPERFUSION_CALCULATOR } from '../data/stroke-reperfusion.js';
+import { AD_NITRATE_CALCULATOR, AD_PRESSURE_CALCULATOR } from '../data/ad-calculators.js';
 import { PEN_LA_MAX_CALCULATOR } from '../data/penile-calculators.js';
 import { PIT_APOPLEXY_CHECK_CALCULATOR } from '../data/pituitary-calculators.js';
 import { NEW_ORLEANS_CALCULATOR, GCS_CALCULATOR } from '../data/head-trauma-calculators.js';
@@ -46715,6 +46716,8 @@ const CALCULATORS: Record<string, CalculatorDefinition> = {
   'ps-preop-ready': PS_PREOP_CALCULATOR,
   'fpies-doses': FPIES_DOSES_CALCULATOR,
   'fpies-criteria': FPIES_CRITERIA_CALCULATOR,
+  'ad-nitrate-check': AD_NITRATE_CALCULATOR,
+  'ad-pressure': AD_PRESSURE_CALCULATOR,
   'pen-la-max': PEN_LA_MAX_CALCULATOR,
   'pit-apoplexy-check': PIT_APOPLEXY_CHECK_CALCULATOR,
   'ht-new-orleans': NEW_ORLEANS_CALCULATOR,

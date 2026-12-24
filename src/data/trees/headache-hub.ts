@@ -46,6 +46,8 @@ export const HEADACHE_HUB_NODES: DecisionNode[] = [
       '',
       '**If stable + protecting airway:** continue to Ask.',
       '',
+      '**Spinal cord injury at T6 or above with a pounding headache:** compare the BP with their usual. If it is up, sit them up, loosen everything and check the bladder: [Autonomic Dysreflexia](#/tree/autonomic-dysreflexia) [90]',
+      '',
       '**⚠️ DO NOT MISS**',
       '1. **Subarachnoid hemorrhage** — Clue: thunderclap or exertional onset, neck pain or stiffness, witnessed loss of consciousness [31] · Rule out: negative Ottawa SAH Rule in an eligible patient, or normal CT within 6 hours read by a qualified radiologist. Head CT normal but done more than 6 hours after onset: do a lumbar puncture before you exclude SAH (CT angiography is the alternative if lumbar puncture cannot be done). [32] [33] [7] · [Consult](#/tree/sah)',
       '2. **Intracerebral hemorrhage** — Clue: headache with vomiting, falling alertness or a new focal deficit, often with high BP or an anticoagulant [34] · Rule out: immediate non-contrast CT head (or MRI); the exam alone cannot exclude it [34] · [Consult](#/tree/ich)',
@@ -61,8 +63,9 @@ export const HEADACHE_HUB_NODES: DecisionNode[] = [
       '12. **Traumatic intracranial hemorrhage** — Clue: head injury with GCS below 15, repeated vomiting, skull fracture signs, amnesia, older age or anticoagulant use [47] · Rule out: non-contrast CT head, or a negative Canadian CT Head Rule when the rule applies [47] · [Consult](#/tree/head-trauma)',
       '13. **Acute ischemic stroke** — Clue: sudden focal deficit with a known last-normal time; headache is more typical of posterior strokes [66] · Rule out: immediate non-contrast CT head and CT angiography of the head and neck, with MRI diffusion if still unclear [67] [68] · [Consult](#/tree/stroke)',
       '14. **Hypertensive emergency with PRES** — Clue: severe hypertension with headache plus seizure, confusion or vision loss; also seen with transplant drugs or eclampsia [50] · Rule out: MRI brain without posterior vasogenic edema; CT can be normal [50] · [Consult](#/tree/hypertensive-emergency-adult)',
+      '15. **Autonomic dysreflexia** — Clue: spinal cord injury at T6 or above with sudden headache, flushing or sweating above the injury, and BP above their usual, often with a slow pulse [90] · Rule out: systolic not more than 20 mmHg above their usual on repeat checks; a normal-looking number can still be high for them [90] · [Consult](#/tree/autonomic-dysreflexia)',
     ].join('\n'),
-    citation: [1, 7, 8, 10, 13, 22, 23, 31, 32, 33, 34, 35, 36, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 50, 61, 62, 65, 66, 67, 68],
+    citation: [1, 7, 8, 10, 13, 22, 23, 31, 32, 33, 34, 35, 36, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 50, 61, 62, 65, 66, 67, 68, 90],
     next: 'hh-ask',
     calculatorLinks: [{ kind: 'tree', id: 'headache-hub', node: 'hh-triage', label: 'Skip to the diagnosis list' }],
     safetyLevel: 'critical',
@@ -96,6 +99,7 @@ export const HEADACHE_HUB_NODES: DecisionNode[] = [
       '- Electric shocks in the face set off by touch or chewing [55] → **Eye, face or temple pain**',
       '',
       '4. **Any exposure, pregnancy, injury or illness outside the head?**',
+      '- Old or new spinal cord injury at T6 or above, with BP above their usual [90] → **Causes outside the head**: sit up and check the bladder now',
       '- Comes on with exertion and eases with rest, or comes with sweating, in a patient with cardiac risk [1] → **Causes outside the head**: get an ECG now',
       '- On waking, with loud snoring, daytime sleepiness, obesity or lung disease [1] → **Causes outside the head**',
       '- Nausea, confusion or unsteadiness on a thiazide or SSRI [89] → **Causes outside the head**',
@@ -110,7 +114,7 @@ export const HEADACHE_HUB_NODES: DecisionNode[] = [
       '- Yes, same pattern, normal exam, no red flags [80] → **Recurrent, same as before**',
       '- Yes, but this one is sudden or far worse [60] → **Sudden or thunderclap onset**',
     ].join('\n'),
-    citation: [1, 31, 34, 35, 38, 42, 43, 44, 46, 47, 52, 53, 54, 55, 60, 61, 69, 71, 73, 76, 80, 88, 89],
+    citation: [1, 31, 34, 35, 38, 42, 43, 44, 46, 47, 52, 53, 54, 55, 60, 61, 69, 71, 73, 76, 80, 88, 89, 90],
     next: 'hh-ddx',
   },
   {
@@ -159,6 +163,7 @@ export const HEADACHE_HUB_NODES: DecisionNode[] = [
       '- **Spontaneous intracranial hypotension** — Clue: headache worse upright and better lying flat, with no dural puncture [52] · Rule out: MRI brain with contrast plus whole spine; a normal opening pressure does not exclude it [52] · No consult yet — first steps: MRI brain with contrast and spine, look for subdural collections, and refer to neurology [52].',
       '',
       '## Causes outside the head',
+      '- **Autonomic dysreflexia** — Clue: spinal cord injury at T6 or above, pounding headache, BP above their usual, often a slow pulse, flushing above the injury [90] · Rule out: systolic not more than 20 mmHg above their usual on repeat checks [90] · [Consult](#/tree/autonomic-dysreflexia)',
       '- **Cardiac ischemia presenting as headache** — Clue: headache brought on by exertion and eased by rest, or with sweating or nausea in a patient with cardiac risk, even without chest pain [1] · Rule out: 12-lead ECG now and serial troponins; do not give a triptan [1] · [Consult](#/tree/nstemi) · [ST elevation: STEMI](#/tree/stemi)',
       '- **High carbon dioxide or sleep apnea** — Clue: headache on waking that clears within hours, with loud snoring, daytime sleepiness, obesity, COPD or low oxygen [1] · Rule out: venous or arterial blood gas; refer for a sleep study if it is normal [1] · [Consult](#/tree/hypercapnic-respiratory-failure)',
       '- **Hyponatremia** — Clue: headache with nausea, confusion, unsteady gait or a seizure, often on a thiazide or SSRI [89] · Rule out: basic metabolic panel (serum sodium) [89] · [Consult](#/tree/sodium)',
@@ -184,7 +189,7 @@ export const HEADACHE_HUB_NODES: DecisionNode[] = [
       '- **Primary cough headache** — Clue: sudden brief pain only with coughing, sneezing or straining, usually after age 40 [1] · Rule out: MRI brain, since a Chiari malformation or mass can look the same [1] · [Work it up](#/node/hh-workup)',
       '- **Tension-type headache** — Clue: mild to moderate pressing pain on both sides, without vomiting and not worse with activity [80] [1] · Rule out: clinical pattern with a normal exam and no red flags [80] · [Work it up](#/node/hh-rescue)',
     ].join('\n'),
-    citation: [1, 7, 8, 10, 13, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 58, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 85, 87, 88, 89],
+    citation: [1, 7, 8, 10, 13, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 58, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 85, 87, 88, 89, 90],
     next: 'hh-workup',
   },
   {
@@ -214,6 +219,7 @@ export const HEADACHE_HUB_NODES: DecisionNode[] = [
       '- **Eye, face or temple pain:** visual acuity, pupils and intraocular pressure; ESR, CRP and platelets if age is 50 or older; do not delay steroids for biopsy if GCA is likely; then temporal artery biopsy or vascular imaging; gonioscopy to confirm a closed angle; MRI for a first or atypical cluster attack and for trigeminal neuralgia. [1] [13] [42] [55] [62]',
       '- **Exposure, low sugar, altitude or posture:** oxygen by non-rebreather, and a venous or arterial blood gas with laboratory co-oximetry, if CO is possible; ECG and troponin if CO poisoning is significant; descent for altitude illness, with ataxia or confusion treated as cerebral edema; contrast MRI brain and spine for postural headache with no dural puncture; after a dural puncture, image if the headache stops being postural or there is fever, a deficit or seizure. [9] [21] [44] [52] [53] [73] [74]',
       '- **Possible idiopathic intracranial hypertension** (brief visual blackouts, a whooshing sound in time with the pulse, or papilledema): look at the optic discs, order MRI brain with MR or CT venography, then a lumbar puncture with opening pressure. Open [Idiopathic Intracranial Hypertension](#/tree/iih). [30] [51]',
+      '- **Spinal cord injury at T6 or above with BP above usual:** no tests first. Sit up, loosen, check the bladder or catheter: [Autonomic Dysreflexia](#/tree/autonomic-dysreflexia). [90]',
       '- **Causes outside the head:** 12-lead ECG and serial troponins for headache with exertion, sweating or cardiac risk, then [NSTEMI](#/tree/nstemi) or [STEMI](#/tree/stemi); chest X-ray for fever with cough, fast breathing, low oxygen or crackles, then [Pneumonia](#/tree/pneumonia); influenza and COVID-19 testing in season; TSH and free T4 for a constant headache with tiredness, cold intolerance or a slow pulse, then [Thyroid Disorders](#/tree/thyroid); basic metabolic panel for headache with nausea, confusion or unsteadiness, or on a thiazide or SSRI, then [Sodium Disorders](#/tree/sodium); venous or arterial blood gas for morning headache with sleepiness, obesity, COPD or low oxygen, then [Hypercapnic Respiratory Failure](#/tree/hypercapnic-respiratory-failure). [1] [89]',
       '- **Headache only with coughing, sneezing or straining:** MRI brain to look for a Chiari malformation or a mass in the back of the brain. If it is normal and the patient is well, go to [negative workup](#/node/hh-negative). [1]',
       '- **Pregnant or postpartum:** repeat BP within 15 minutes if systolic is 160 or higher or diastolic is 110 or higher, and treat promptly if it persists; urine protein, CBC, creatinine and liver enzymes; call obstetrics early, and give magnesium for severe features or seizure; MR or CT venography for a progressive, prolonged or changed headache or papilledema (if it is normal, BP is normal and the pattern is migraine, treat with the pregnancy regimen in [Rescue Cocktail](#/node/hh-rescue) and use the [discharge checklist](#/node/hh-negative)), and venography with vessel imaging if there is a deficit, seizure or thunderclap onset, even with normal BP; CT or MRI with venography also for an atypical course or poor recovery after eclampsia. [8] [46] [76]',
@@ -231,7 +237,7 @@ export const HEADACHE_HUB_NODES: DecisionNode[] = [
       '- Relief after migraine treatment does not exclude a dangerous cause. [7]',
       '- Every ordered test normal, patient well and repeat neurologic exam normal: go to [negative workup](#/node/hh-negative).',
     ].join('\n'),
-    citation: [1, 7, 8, 9, 10, 11, 13, 15, 21, 30, 32, 33, 36, 37, 39, 40, 41, 42, 44, 46, 47, 48, 49, 50, 51, 52, 53, 55, 58, 59, 60, 61, 62, 63, 64, 65, 67, 68, 70, 72, 73, 74, 76, 80, 85, 89],
+    citation: [1, 7, 8, 9, 10, 11, 13, 15, 21, 30, 32, 33, 36, 37, 39, 40, 41, 42, 44, 46, 47, 48, 49, 50, 51, 52, 53, 55, 58, 59, 60, 61, 62, 63, 64, 65, 67, 68, 70, 72, 73, 74, 76, 80, 85, 89, 90],
     next: 'hh-triage',
   },
   {
@@ -273,6 +279,12 @@ export const HEADACHE_HUB_NODES: DecisionNode[] = [
     title: 'Rule In / Rule Out — Pick the Diagnosis',
     body: 'Take the history first. Start with the most dangerous headache that fits. Use its validated rule, exam or test to reach one of three answers: **ruled out**, **needs more testing**, or **confirmed: treat**. If it is ruled out, come back here and work the next one. When every dangerous cause is ruled out and the pattern matches a prior benign headache \u2192 Rescue.',
     options: [
+      {
+        label: 'Spinal cord injury at T6 or above, pounding headache and BP above their usual',
+        description: 'Autonomic dysreflexia: sit up, then bladder',
+        next: 'hh-ad-entry',
+        urgency: 'critical',
+      },
       {
         label: 'First-ever / worst-of-life / thunderclap (peak within 1 hour)',
         description: 'SAH \u2014 apply the Ottawa SAH Rule, then CT \u00b1 LP',
@@ -367,6 +379,29 @@ export const HEADACHE_HUB_NODES: DecisionNode[] = [
   },
 
   // -------- SAH chain: Ottawa SAH Rule --------
+  {
+    id: 'hh-ad-entry',
+    type: 'question',
+    module: 3,
+    title: 'Spinal Cord Injury: Is the BP Up?',
+    body: 'Compare with their usual systolic, often 90 to 110 with a lesion at or above T6. A rise of more than 20 mmHg counts. [90]',
+    options: [
+      { label: 'Yes, or usual BP unknown and it looks high', description: 'Treat as dysreflexia', next: 'hh-ad-verdict', urgency: 'critical' },
+      { label: 'No', description: 'Work the next cause', next: 'hh-triage' },
+    ],
+    citation: [90],
+  },
+  {
+    id: 'hh-ad-verdict',
+    type: 'result',
+    module: 3,
+    title: 'Autonomic Dysreflexia: Act Now',
+    body: 'Sit fully upright, lower the legs, loosen everything, then check the bladder or catheter. [90]\n\n**Open now:** [Autonomic Dysreflexia](#/tree/autonomic-dysreflexia)\n\nNew deficit, confusion, seizure, or headache that stays after the BP is down: CT head. [91]',
+    recommendation: 'Sit up, loosen, drain the bladder. Open the Autonomic Dysreflexia consult.',
+    citation: [90, 91],
+    confidence: 'recommended',
+    safetyLevel: 'critical',
+  },
   {
     id: 'hh-sah-entry',
     type: 'question',
@@ -1150,6 +1185,8 @@ export const HEADACHE_HUB_CITATIONS: Citation[] = [
   { num: 87, text: 'Chronic subdural hematoma in the elderly. https://pubmed.ncbi.nlm.nih.gov/1868412/' },
   { num: 88, text: 'Case report: Insulinoma masquerades as epilepsy - quantitative EEG analysis. https://pubmed.ncbi.nlm.nih.gov/38595852/' },
   { num: 89, text: 'SOCIETY FOR ENDOCRINOLOGY ENDOCRINE EMERGENCY GUIDANCE: Emergency management of severe symptomatic hyponatraemia in adult patients. https://pmc.ncbi.nlm.nih.gov/articles/PMC5314809/' },
+  { num: 90, text: 'Consortium for Spinal Cord Medicine. Evaluation and Management of Autonomic Dysreflexia and Other Autonomic Dysfunctions, 2020. PMID 34270391.' },
+  { num: 91, text: 'Wan D, Krassioukov AV. Life-threatening outcomes associated with autonomic dysreflexia. J Spinal Cord Med. 2014;37:2-10. PMID 24090418.' },
 ];
 
 export const HEADACHE_HUB_NODE_COUNT = HEADACHE_HUB_NODES.length;
