@@ -1,0 +1,14 @@
+{
+  "napqi-metabolism.jpg": {
+    "title": "Acetaminophen metabolism.jpg",
+    "author": "Samir",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Acetaminophen_metabolism.jpg",
+    "license_tag": "CC-BY-SA-3.0",
+    "license_evidence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "modifications": "None (byte-identical to Commons, sha1 4d5ca9e1d7349d86dbd9053b60e41a638a531abf)",
+    "placement": "acetaminophen, node apap-start",
+    "retrieval_timestamp": "2026-12-24T11:33:19Z",
+    "andy_approval_commit": "Andy 2026-12-24: approved once credited (image license review)",
+    "sha256": "00ce39ad0eb248d774975b123fcfe18f5a530282a7074d037108e3d573673b2e"
+  }
+}

@@ -8785,6 +8785,10 @@ const APAP_SUMMARY: InfoPage = {
       heading: 'Hepatic Failure & Disposition',
       body: '• [Established hepatic failure — continue NAC indefinitely](#/node/apap-hepatic-failure)\n• [King\'s College Criteria — transplant referral](#/node/apap-kings)\n• [Supportive care — coagulopathy, cerebral edema, hypoglycemia, renal failure](#/node/apap-hepatic-support)\n• [Disposition — admit vs ICU vs discharge criteria](#/node/apap-dispo-discharge)',
     },
+    {
+      heading: 'Image Credits',
+      body: '\u2022 **Acetaminophen metabolism diagram:** Samir, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Acetaminophen_metabolism.jpg). [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Unmodified.',
+    },
   ],
   citations: [
     { num: 1, text: 'Dart RC, et al. Management of Acetaminophen Poisoning in the US and Canada: A Consensus Statement. JAMA Netw Open. 2023;6(8):e2327739. PMID 37552484' },
