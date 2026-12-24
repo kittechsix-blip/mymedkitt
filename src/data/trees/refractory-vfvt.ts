@@ -1,5 +1,5 @@
 // MedKitt — Refractory VF/VT
-// DOSE-VF Protocol: Optimize Basics → Vector Change → DSD → Pharmacology → ECPR → Emerging
+// DOSE-VF Protocol: Optimize Basics → DSD (or Vector Change if no second defibrillator) → Pharmacology → ECPR → Emerging
 // 6 modules: Recognition → Optimize Basics → Advanced Defibrillation → Pharmacology → ECPR → Emerging Therapies
 // 22 nodes total.
 
@@ -7,8 +7,7 @@ import type { DecisionNode } from '../../models/types.js';
 import type { Citation } from './neurosyphilis.js';
 
 export const REFRACTORY_VFVT_CRITICAL_ACTIONS = [
-  { text: 'Change pad position to AP after 3 failed shocks', nodeId: 'rvf-vector-change' },
-  { text: 'Double sequential defibrillation with 2 defibrillators', nodeId: 'rvf-dsd-setup' },
+  { text: 'After 3 failed shocks. Second defibrillator ready: double sequential now. If not, change pad position to AP.', nodeId: 'rvf-dsd-decision' },
   { text: 'Amiodarone 300 mg IV or lidocaine 1-1.5 mg/kg', nodeId: 'rvf-antiarrhythmic-dose' },
   { text: 'Esmolol 500 mcg/kg if refractory after standard therapy', nodeId: 'rvf-esmolol-dose' },
   { text: 'Activate ECPR if criteria met (<60 min to flow)', nodeId: 'rvf-ecpr-activate' },
@@ -52,11 +51,11 @@ export const REFRACTORY_VFVT_NODES: DecisionNode[] = [
     type: 'info',
     module: 2,
     title: 'Optimize Basics (Before Escalation)',
-    body: '**Pad Placement Check:**\n• Standard: Anterolateral (AL) — right infraclavicular + left lateral chest\n• Vector change: Anterior-Posterior (AP) — left parasternal + left infrascapular\n• **After 3 failed shocks → switch to AP position** [1][3]\n\n**CPR Quality:**\n• Rate: 100-120/min\n• Depth: ≥2 inches (5 cm)\n• Full chest recoil\n• Minimize interruptions (<10 sec for shocks)\n• Consider mechanical CPR (LUCAS, AutoPulse) for prolonged resuscitation [2]',
+    body: '**Pad Placement Check:**\n• Standard: Anterolateral (AL) — right infraclavicular + left lateral chest\n• Vector change: Anterior-Posterior (AP) — left parasternal + left infrascapular\n• **After 3 failed shocks.** Second defibrillator ready: double sequential now. If not, change pad position to AP. [1][3]\n\n**CPR Quality:**\n• Rate: 100-120/min\n• Depth: ≥2 inches (5 cm)\n• Full chest recoil\n• Minimize interruptions (<10 sec for shocks)\n• Consider mechanical CPR (LUCAS, AutoPulse) for prolonged resuscitation [2]',
     citation: [1, 2, 3],
     next: 'rvf-epi-timing',
 
-    summary: 'Switch pads to AP position after 3 failed shocks, ensure CPR quality 100-120/min and full recoil',
+    summary: 'After 3 failed shocks. Second defibrillator ready: double sequential now. If not, change pad position to AP. CPR 100-120/min, full recoil',
   },
 
   {
@@ -107,7 +106,7 @@ export const REFRACTORY_VFVT_NODES: DecisionNode[] = [
       },
       {
         label: 'No clear reversible cause — escalate',
-        next: 'rvf-vector-change',
+        next: 'rvf-dsd-decision',
       },
     ],
 
@@ -121,7 +120,7 @@ export const REFRACTORY_VFVT_NODES: DecisionNode[] = [
     title: 'Hyperkalemia Treatment Stack',
     body: '**During cardiac arrest:**\n\n1. **[Calcium chloride](#/drug/calcium-chloride/hyperK)** 1g IV (or Calcium gluconate 3g IV) — membrane stabilization\n2. **[Regular insulin](#/drug/regular-insulin/hyperK)** + **D50** 50 mL (25 g dextrose) IV unless glucose >250 mg/dL — intracellular shift\n  - **5 units** (or 0.1 units/kg, max 10) — eGFR <60, dialysis-dependent, pre-treatment glucose <150 mg/dL, weight <60 kg, or no diabetes\n  - **10 units** — normal renal function AND adequate glucose\n  - Check glucose at 30, 60, 120 and 240 min after the dose\n3. **[Albuterol](#/drug/albuterol-neb/hyperK)** 10-20 mg nebulized — intracellular shift\n4. **[Sodium bicarbonate](#/drug/sodium-bicarbonate/hyperK)** 50-100 mEq IV if acidotic\n5. **Dialysis** if refractory\n\n**Continue ACLS** while treating hyperkalemia [2]',
     citation: [2],
-    next: 'rvf-vector-change',
+    next: 'rvf-dsd-decision',
     treatment: {
       firstLine: {
         drug: 'Calcium chloride',
@@ -153,7 +152,7 @@ export const REFRACTORY_VFVT_NODES: DecisionNode[] = [
     title: 'Toxin-Induced VF/VT',
     body: '**Key antidotes during arrest:**\n\n| Toxin | Treatment |\n|-------|----------|\n| TCA | [NaHCO₃](#/drug/sodium-bicarbonate/tca) 1-2 mEq/kg IV, target pH 7.5 |\n| Beta-blocker | [Glucagon](#/drug/glucagon/bb) 5-10 mg IV, high-dose insulin |\n| CCB | [Calcium chloride](#/drug/calcium-chloride/ccb) 1-3g IV, high-dose insulin |\n| Digoxin | [DigiFab](#/drug/digifab/dig) |\n| Local anesthetic (LAST) | [Intralipid](#/drug/lipid-emulsion/last) 20% 1.5 mL/kg bolus |\n| Cocaine | Benzodiazepines, avoid beta-blockers |\n\n**Continue ACLS** while administering antidotes [2]',
     citation: [2],
-    next: 'rvf-vector-change',
+    next: 'rvf-dsd-decision',
 
     summary: 'Match antidote to toxin — NaHCO3 for TCA, glucagon for BB, calcium for CCB, Intralipid for LAST',
     safetyLevel: 'critical',
@@ -166,7 +165,7 @@ export const REFRACTORY_VFVT_NODES: DecisionNode[] = [
     title: 'PE-Induced Cardiac Arrest',
     body: '**Massive PE with arrest:**\n\n• **[tPA](#/drug/alteplase/pe)** 50 mg IV bolus (half the systemic lysis dose)\n• Continue CPR for 60-90 minutes after thrombolytic\n• Consider ECPR if available\n\n**Relative contraindications may be overridden** in arrest setting — PE is a reversible cause [2]\n\n**Alternative:** Mechanical thrombectomy if ECMO available',
     citation: [2],
-    next: 'rvf-vector-change',
+    next: 'rvf-dsd-decision',
     treatment: {
       firstLine: {
         drug: 'Alteplase (tPA)',
@@ -188,37 +187,25 @@ export const REFRACTORY_VFVT_NODES: DecisionNode[] = [
   // =====================================================================
 
   {
-    id: 'rvf-vector-change',
-    type: 'info',
-    module: 3,
-    title: 'Vector Change Defibrillation',
-    body: '**After 3 failed standard shocks → change vector:**\n\nMove pads to **AP position:**\n• Anterior: left parasternal\n• Posterior: left infrascapular\n\n**DOSE-VF Trial evidence:**\n• Vector change alone: 21.7% survival (vs 13.3% standard) [3]\n\n**Perform vector change BEFORE adding second defibrillator** — it\'s faster and may be sufficient',
-    citation: [3],
-    next: 'rvf-dsd-decision',
-
-    summary: 'Move pads to AP position after 3 failed shocks — DOSE-VF showed 21.7% vs 13.3% survival',
-  },
-
-  {
     id: 'rvf-dsd-decision',
     type: 'question',
     module: 3,
-    title: 'Double Sequential Defibrillation (DSD)',
-    body: '**DOSE-VF Trial:** DSD showed 30.4% survival to discharge (vs 13.3% standard) [3]\n\n**2025 AHA: Class 2b.** The usefulness of DSD and of vector change after ≥3 consecutive shocks has not been established. Consider them; do not delay CPR, standard shocks or drugs [2]\n\n**Setup requires:**\n• Two defibrillators\n• Four defibrillation pads\n• Two operators (for near-simultaneous shock)\n\nIs a second defibrillator available?',
+    title: 'After 3 Failed Shocks: DSD or Pad Change',
+    body: '**After 3 failed shocks.** Second defibrillator ready: double sequential now. If not, change pad position to AP.\n\n**DOSE-VF Trial:** DSD showed 30.4% survival to discharge (vs 13.3% standard) [3]\n\n**2025 AHA: Class 2b.** The usefulness of DSD and of vector change after ≥3 consecutive shocks has not been established. Consider them; do not delay CPR, standard shocks or drugs [2]\n\n**Setup requires:**\n• Two defibrillators\n• Four defibrillation pads\n• Two operators (for near-simultaneous shock)',
     citation: [3],
     options: [
       {
-        label: 'Yes — proceed with DSD',
+        label: 'Second defibrillator ready: double sequential now',
         next: 'rvf-dsd-setup',
         urgency: 'critical',
       },
       {
-        label: 'No — continue with pharmacology',
-        next: 'rvf-amio-lido',
+        label: 'No second defibrillator: change pads to AP',
+        next: 'rvf-vector-change',
       },
     ],
 
-    summary: 'DSD showed 30.4% survival — requires two defibrillators, four pads, two operators',
+    summary: 'Second defibrillator ready: double sequential now. If not, change pad position to AP. AHA 2025 (Class 2b): usefulness of both not established; do not delay CPR, standard shocks or drugs',
   },
 
   {
@@ -231,6 +218,28 @@ export const REFRACTORY_VFVT_NODES: DecisionNode[] = [
     next: 'rvf-amio-lido',
 
     summary: 'Defib 1 in AL position, Defib 2 in AP — max energy, shocks <1 second apart with countdown',
+  },
+
+  {
+    id: 'rvf-vector-change',
+    type: 'question',
+    module: 3,
+    title: 'Vector Change Defibrillation',
+    body: '**After 3 failed standard shocks → change vector:**\n\nMove pads to **AP position:**\n• Anterior: left parasternal\n• Posterior: left infrascapular\n\n**DOSE-VF Trial evidence:**\n• Vector change alone: 21.7% survival (vs 13.3% standard) [3]',
+    citation: [3],
+    options: [
+      {
+        label: 'Continue to antiarrhythmic',
+        next: 'rvf-amio-lido',
+      },
+      {
+        label: 'Second defibrillator now ready: double sequential',
+        next: 'rvf-dsd-setup',
+        urgency: 'critical',
+      },
+    ],
+
+    summary: 'No second defibrillator ready: change pad position to AP — DOSE-VF showed 21.7% vs 13.3% survival',
   },
 
   // =====================================================================

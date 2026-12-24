@@ -5,8 +5,8 @@ export const STOP_PAGES_09 = {
         subtitle: 'Critical pitfalls to avoid',
         sections: [
             {
-                heading: '🛑 Do NOT skip vector change after 3 failed shocks',
-                body: 'Standard anterolateral pad position may deliver insufficient energy through scar or obesity. Switch to AP position (left parasternal + left infrascapular) before escalating to a second defibrillator — it\'s faster and may be sufficient alone. [See vector change node](#/node/rvf-vector-change).',
+                heading: '🛑 Do NOT change pads first when a second defibrillator is ready',
+                body: 'After 3 failed shocks. Second defibrillator ready: double sequential now. If not, change pad position to AP (left parasternal + left infrascapular). 2025 AHA Class 2b: the usefulness of both has not been established; do not delay CPR, standard shocks or drugs. [See the decision after 3 failed shocks](#/node/rvf-dsd-decision).',
             },
             {
                 heading: '🛑 Do NOT use high-dose epinephrine routinely',

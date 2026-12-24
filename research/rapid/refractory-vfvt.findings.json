@@ -79,7 +79,7 @@
       "rvf-hs-ts",
       "rvf-vector-change"
     ],
-    "text": "Tile order follows the consult's node flow (epinephrine, reversible causes, pads, double sequential defibrillation, amiodarone, lidocaine, esmolol). The critical-action list puts pads first and epinephrine last."
+    "text": "Tile order follows the consult's node flow (epinephrine, reversible causes, double sequential defibrillation, pads, amiodarone, lidocaine, esmolol). The critical-action list puts the double sequential or pad change line first and epinephrine last."
   },
   {
     "kind": "gap",

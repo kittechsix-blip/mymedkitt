@@ -41,26 +41,11 @@ export const RAPID_REFRACTORY_VFVT = {
                     ],
                 },
                 {
-                    id: 'pads-ap',
-                    layout: 'steps',
-                    action: 'Pads to AP',
-                    figure: 'After 3 failed shocks',
-                    condition: 'BEFORE adding second defibrillator',
-                    nodeIds: ['rvf-vector-change'],
-                    lines: [
-                        { nodeId: 'rvf-vector-change', text: 'After 3 failed standard shocks → change vector:' },
-                        { nodeId: 'rvf-vector-change', text: 'Move pads to AP position:' },
-                        { nodeId: 'rvf-vector-change', text: 'Anterior: left parasternal' },
-                        { nodeId: 'rvf-vector-change', text: 'Posterior: left infrascapular' },
-                        { nodeId: 'rvf-vector-change', text: 'Perform vector change BEFORE adding second defibrillator — it\'s faster and may be sufficient' },
-                    ],
-                },
-                {
                     id: 'dsd',
                     layout: 'steps',
                     action: 'Double sequential defib',
                     figure: 'Two defibrillators',
-                    condition: 'Second defibrillator available',
+                    condition: '3 failed shocks, second defib ready: now',
                     nodeIds: ['rvf-dsd-decision', 'rvf-dsd-setup'],
                     lines: [
                         { nodeId: 'rvf-dsd-decision', text: 'Setup requires:' },
@@ -71,6 +56,20 @@ export const RAPID_REFRACTORY_VFVT = {
                         { nodeId: 'rvf-dsd-setup', text: 'Charge both defibrillators' },
                         { nodeId: 'rvf-dsd-setup', text: 'One operator per defibrillator' },
                         { nodeId: 'rvf-dsd-setup', text: 'Energy: Use maximum energy on both devices' },
+                    ],
+                },
+                {
+                    id: 'pads-ap',
+                    layout: 'steps',
+                    action: 'Pads to AP',
+                    figure: 'After 3 failed shocks',
+                    condition: 'No second defibrillator',
+                    nodeIds: ['rvf-vector-change'],
+                    lines: [
+                        { nodeId: 'rvf-vector-change', text: 'After 3 failed standard shocks → change vector:' },
+                        { nodeId: 'rvf-vector-change', text: 'Move pads to AP position:' },
+                        { nodeId: 'rvf-vector-change', text: 'Anterior: left parasternal' },
+                        { nodeId: 'rvf-vector-change', text: 'Posterior: left infrascapular' },
                     ],
                 },
                 {
