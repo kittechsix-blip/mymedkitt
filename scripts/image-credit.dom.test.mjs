@@ -98,3 +98,25 @@ test('a link that is not https is refused', async () => {
   for (const r of out) assert.deepEqual([r.links, r.markup, r.has], [0, 0, false], r.bad);
   await page.close();
 });
+
+test('a picture opened from a text link shows its caption and links', async () => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 780 }, serviceWorkers: 'block' });
+  await ctx.route(/supabase\.co/, r => r.abort());
+  const page = await ctx.newPage();
+  await page.goto(base + 'app.html');
+  const open = (id, text) => page.evaluate(async ([id, text]) => {
+    const { handleInlineLinkClick } = await import('/components/text-renderer.js');
+    document.querySelector('.image-lightbox-overlay')?.remove();
+    const b = document.createElement('button');
+    b.setAttribute('data-link-type', 'image'); b.setAttribute('data-link-id', id); b.textContent = text;
+    handleInlineLinkClick({ target: b, preventDefault() {}, stopPropagation() {} });
+    const c = document.querySelector('.image-lightbox-caption');
+    return { text: c.querySelector('.image-credit-text')?.textContent ?? c.textContent, links: [...c.querySelectorAll('a')].map(a => a.href) };
+  }, [id, text]);
+  assert.deepEqual(await open('ugib/egd-endoscopy.jpg', 'link words'), {
+    text: 'Duodenal ulcer with visible vessel (Forrest IIa). Jmarchn, Wikimedia Commons, CC BY-SA 3.0.',
+    links: ['https://commons.wikimedia.org/wiki/File:Duodenal_ulcer.jpg', 'https://creativecommons.org/licenses/by-sa/3.0/'],
+  });
+  assert.deepEqual(await open('ugib/blakemore-placement.svg', 'link words'), { text: 'link words', links: [] });
+  await ctx.close();
+});

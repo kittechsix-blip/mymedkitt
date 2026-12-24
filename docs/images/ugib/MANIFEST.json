@@ -1,0 +1,14 @@
+{
+  "egd-endoscopy.jpg": {
+    "title": "Duodenal ulcer.jpg",
+    "author": "Jmarchn",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Duodenal_ulcer.jpg",
+    "license_tag": "CC-BY-SA-3.0",
+    "license_evidence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "modifications": "None (byte-identical to Commons, sha1 ff17861490465df71d450a34a4c2938a1c6eee21)",
+    "placement": "upper-gi-bleed, node ugib-egd-timing (opened from a text link)",
+    "retrieval_timestamp": "2026-12-24T00:00:00Z",
+    "andy_approval_commit": "Andy 2026-12-24: approved once credited (image license review)",
+    "sha256": "e91c90e30c549058e8e804f266e6db8affb27258e0cf8158a2046ab78da0d2f2"
+  }
+}

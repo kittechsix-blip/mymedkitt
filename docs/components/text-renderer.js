@@ -1,6 +1,6 @@
 // myMedKitt — Shared Text Rendering Utilities
 // Extracted from tree-wizard.ts. Renders body text with markdown links, bold, and line breaks.
-import { fillImageCaption } from './image-credit.js';
+import { fillImageCaption, LINKED_IMAGE_CREDITS } from './image-credit.js';
 import { showInfoModal } from './info-page.js';
 import { showDrugModal, buildWeightCalcPanel } from './drug-store.js';
 import { IU_DOSE_SOURCE, iuDoseCalcs } from '../data/iu-dose-keys.js';
@@ -304,7 +304,8 @@ export function handleInlineLinkClick(e, onNodeJump) {
     }
     else if (linkType === 'image') {
         const caption = target.textContent || '';
-        showImageLightbox('images/' + linkId, caption);
+        const record = LINKED_IMAGE_CREDITS[linkId];
+        showImageLightbox('images/' + linkId, record?.caption ?? caption, record);
     }
     else {
         // Surface dead info links instead of swallowing them. A missing id used to

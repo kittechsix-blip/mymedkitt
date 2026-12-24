@@ -10,6 +10,16 @@ export interface ImageCredit {
   licenseUrl?: string;
 }
 
+/** Pictures opened from a text link have no image record on the card. Their caption and links are kept here,
+ *  keyed by the path written in the link. A linked picture not listed here keeps the link text as its caption. */
+export const LINKED_IMAGE_CREDITS: Record<string, ImageCredit & { caption: string }> = {
+  'ugib/egd-endoscopy.jpg': {
+    caption: 'Duodenal ulcer with visible vessel (Forrest IIa). Jmarchn, Wikimedia Commons, CC BY-SA 3.0.',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Duodenal_ulcer.jpg',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+  },
+};
+
 /** The URL if it is a well-formed https address, otherwise null. */
 export function httpsUrl(value: unknown): string | null {
   if (typeof value !== 'string' || !value.startsWith('https://')) return null;

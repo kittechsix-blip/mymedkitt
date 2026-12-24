@@ -1,7 +1,7 @@
 // myMedKitt — Shared Text Rendering Utilities
 // Extracted from tree-wizard.ts. Renders body text with markdown links, bold, and line breaks.
 
-import { fillImageCaption, type ImageCredit } from './image-credit.js';
+import { fillImageCaption, LINKED_IMAGE_CREDITS, type ImageCredit } from './image-credit.js';
 import { showInfoModal } from './info-page.js';
 import { showDrugModal, buildWeightCalcPanel } from './drug-store.js';
 import type { WeightCalc } from '../data/drug-store.js';
@@ -297,7 +297,8 @@ export function handleInlineLinkClick(e: Event, onNodeJump?: (nodeId: string) =>
     }
   } else if (linkType === 'image') {
     const caption = target.textContent || '';
-    showImageLightbox('images/' + linkId, caption);
+    const record = LINKED_IMAGE_CREDITS[linkId];
+    showImageLightbox('images/' + linkId, record?.caption ?? caption, record);
   } else {
     // Surface dead info links instead of swallowing them. A missing id used to
     // be a completely silent no-op, which is why 75 broken #/info/ refs stayed

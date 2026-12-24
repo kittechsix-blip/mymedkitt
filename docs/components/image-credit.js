@@ -1,5 +1,14 @@
 // Optional extras shown with a figure's caption: a plain clinical note, a source-page link and a license link.
 // Images without these fields are drawn exactly as before. Links are https only and built with DOM calls.
+/** Pictures opened from a text link have no image record on the card. Their caption and links are kept here,
+ *  keyed by the path written in the link. A linked picture not listed here keeps the link text as its caption. */
+export const LINKED_IMAGE_CREDITS = {
+    'ugib/egd-endoscopy.jpg': {
+        caption: 'Duodenal ulcer with visible vessel (Forrest IIa). Jmarchn, Wikimedia Commons, CC BY-SA 3.0.',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Duodenal_ulcer.jpg',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+    },
+};
 /** The URL if it is a well-formed https address, otherwise null. */
 export function httpsUrl(value) {
     if (typeof value !== 'string' || !value.startsWith('https://'))

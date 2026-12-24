@@ -3814,6 +3814,10 @@ const UGIB_SUMMARY = {
             heading: '7. Disposition',
             body: '• [GBS 0-1](#/node/ugib-low-risk): Outpatient EGD 24-48h\n• [Floor](#/node/ugib-floor-admit): GBS ≥2, stable after resuscitation\n• [ICU](#/node/ugib-icu-admit): AIMS65 ≥2, unstable, cirrhosis + varices, intubated',
         },
+        {
+            heading: 'Image Credits',
+            body: '\u2022 **Duodenal ulcer, endoscopic view:** Jmarchn, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Duodenal_ulcer.jpg). [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Unmodified.',
+        },
     ],
     citations: [
         { num: 1, text: 'Laine L, et al. ACG Clinical Guideline: Upper Gastrointestinal and Ulcer Bleeding. Am J Gastroenterol. 2021.' },
