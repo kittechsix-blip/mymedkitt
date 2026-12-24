@@ -105,7 +105,7 @@ export const UNKNOWN_INGESTION_HUB_NODES = [
         type: 'result',
         module: 3,
         title: 'Cholinergic / Organophosphate',
-        body: '**Next 5 minutes:** decontaminate (remove clothes, wash skin - protect yourself with PPE). [Atropine](#/drug/atropine/cholinergic) 2-5 mg IV, DOUBLE every 5 min until tracheobronchial secretions dry (HR/BP secondary). Add [pralidoxime](#/drug/pralidoxime/dosing) 1-2 g IV over 30 min for organophosphate, then infusion. Seizures: [lorazepam](#/drug/lorazepam/seizure). Plan for prolonged ventilation; intermediate syndrome appears 24-96 h post-exposure.',
+        body: '**Next 5 minutes:** decontaminate (remove clothes, wash skin - protect yourself with PPE). [Atropine](#/drug/atropine/cholinergic) 2-5 mg IV, DOUBLE every 5 min until tracheobronchial secretions dry (HR/BP secondary). Add [pralidoxime](#/drug/pralidoxime/dosing) 1-2 g IV over 30 min for [organophosphate](#/tree/cholinergic-toxicity), then infusion. Seizures: [lorazepam](#/drug/lorazepam/seizure). Plan for prolonged ventilation; intermediate syndrome appears 24-96 h post-exposure.',
         recommendation: 'Atropine endpoint is dry secretions, not heart rate. Decontaminate the patient AND the staff.',
         citation: [2, 9, 13],
         safetyLevel: 'critical',

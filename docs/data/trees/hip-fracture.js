@@ -61,7 +61,7 @@ export const HIP_FRACTURE_NODES = [
         type: 'info',
         module: 2,
         title: 'Pathologic and Atypical Fractures',
-        body: '**Bone lesion**\n\n• Do not assume it is a metastasis, even with a known cancer. A single lesion may be a sarcoma [12]\n• Call orthopedics before any fixation. A single lesion needs a biopsy first [12]\n• Image the whole femur. Check calcium. [Oncologic Emergencies](#/tree/oncological-emergencies)\n\n**Atypical femur fracture** [13]\n\n• Below the lesser trochanter or in the shaft\n• Transverse or short oblique, little or no trauma, not comminuted\n• Often thigh or groin pain beforehand, can be on both sides\n• Ask about bisphosphonates, denosumab and steroids\n• Image the other femur',
+        body: '**Bone lesion**\n\n• Do not assume it is a metastasis, even with a known cancer. A single lesion may be a sarcoma [12]\n• Call orthopedics before any fixation. A single lesion needs a biopsy first [12]\n• Image the whole femur. Check calcium. [Bone Metastasis](#/tree/bone-metastasis) · [Oncologic Emergencies](#/tree/oncological-emergencies)\n\n**Atypical femur fracture** [13]\n\n• Below the lesser trochanter or in the shaft\n• Transverse or short oblique, little or no trauma, not comminuted\n• Often thigh or groin pain beforehand, can be on both sides\n• Ask about bisphosphonates, denosumab and steroids\n• Image the other femur',
         citation: [12, 13],
         next: 'hfx-type',
         summary: 'Call orthopedics before fixing abnormal bone; image both femurs if atypical',

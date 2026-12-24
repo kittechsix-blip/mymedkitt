@@ -52,6 +52,30 @@ import { MUCORMYCOSIS_INFO_PAGES } from './new-content/mucormycosis-info.js';
 import { SINUSITIS_COMPLICATIONS_INFO_PAGES } from './new-content/sinusitis-complications-info.js';
 import { FACIAL_FRACTURES_INFO_PAGES } from './new-content/facial-fractures-info.js';
 import { ODONTOGENIC_INFECTION_INFO_PAGES } from './new-content/odontogenic-infection-info.js';
+import { HEART_BLOCK_INFO_PAGES } from './new-content/heart-block-info.js';
+import { BRASH_SYNDROME_INFO_PAGES } from './new-content/brash-syndrome-info.js';
+import { CHOLINERGIC_TOXICITY_INFO_PAGES } from './new-content/cholinergic-toxicity-info.js';
+import { MALIGNANT_HYPERTHERMIA_INFO_PAGES } from './new-content/malignant-hyperthermia-info.js';
+import { PERTUSSIS_INFO_PAGES } from './new-content/pertussis-info.js';
+import { ACUTE_BRONCHITIS_INFO_PAGES } from './new-content/acute-bronchitis-info.js';
+import { PEDS_GASTROENTERITIS_INFO_PAGES } from './new-content/peds-gastroenteritis-info.js';
+import { ISCHEMIC_COLITIS_INFO_PAGES } from './new-content/ischemic-colitis-info.js';
+import { PRES_INFO_PAGES } from './new-content/pres-info.js';
+import { BASILAR_OCCLUSION_INFO_PAGES } from './new-content/basilar-occlusion-info.js';
+import { SUPERFICIAL_VEIN_THROMBOSIS_INFO_PAGES } from './new-content/superficial-vein-thrombosis-info.js';
+import { PSOAS_ABSCESS_INFO_PAGES } from './new-content/psoas-abscess-info.js';
+import { SCFE_INFO_PAGES } from './new-content/scfe-info.js';
+import { BONE_METASTASIS_INFO_PAGES } from './new-content/bone-metastasis-info.js';
+import { ACUTE_LYMPHADENITIS_INFO_PAGES } from './new-content/acute-lymphadenitis-info.js';
+import { NEW_LEUKEMIA_LYMPHOMA_INFO_PAGES } from './new-content/new-leukemia-lymphoma-info.js';
+import { POSTPARTUM_PSYCHOSIS_INFO_PAGES } from './new-content/postpartum-psychosis-info.js';
+import { LUNG_MASS_INFO_PAGES } from './new-content/lung-mass-info.js';
+import { BRADYCARDIA_HUB_INFO_PAGES } from './new-content/bradycardia-hub-info.js';
+import { COUGH_HUB_INFO_PAGES } from './new-content/cough-hub-info.js';
+import { DIARRHEA_HUB_INFO_PAGES } from './new-content/diarrhea-hub-info.js';
+import { DOUBLE_VISION_HUB_INFO_PAGES } from './new-content/double-vision-hub-info.js';
+import { EXTREMITY_PAIN_HUB_INFO_PAGES } from './new-content/extremity-pain-hub-info.js';
+import { HYPERTHERMIA_HUB_INFO_PAGES } from './new-content/hyperthermia-hub-info.js';
 import { PAROTITIS_MUMPS_INFO_PAGES } from './new-content/parotitis-mumps-info.js';
 import { ALPHA_GAL_INFO_PAGES } from './new-content/alpha-gal-syndrome-info.js';
 import { POLYDIPSIA_INFO_PAGES } from './new-content/psychogenic-polydipsia-info.js';
@@ -26015,52 +26039,7 @@ const DIZ_STOP_PAGE: InfoPage = {
   ],
 };
 
-const HYPER_STEPS_PAGE: InfoPage = {
-  id: 'hyper-steps',
-  title: 'Hyperthermia Hub - Steps Summary',
-  subtitle: 'Core temp, cause triage, active cooling, disposition',
-  sections: [
-    {
-      body: '1. **Core temp first.** Get a rectal/esophageal/bladder temperature - peripheral temps underestimate. Distinguish **fever** (raised set point, antipyretics work) from **true hyperthermia** (normal set point, failed heat dissipation, antipyretics fail).\n2. **If core >40C with altered mental status, start active cooling NOW** while you work the cause.\n3. **Pick the dominant cause:**\n   - Exertion/heat exposure -> [Heat Stroke](#/tree/heat-stroke).\n   - Serotonergic drug + clonus/hyperreflexia/mydriasis, rapid onset -> [Serotonin Syndrome](#/tree/serotonin-syndrome).\n   - Antipsychotic + lead-pipe rigidity, slow onset, bradyreflexia -> [NMS](#/tree/nms).\n   - Hyperthyroid history, AF, agitation -> [Thyroid Storm](#/tree/thyroid).\n   - Dry/flushed skin, mydriasis, urinary retention -> anticholinergic toxidrome.\n   - Tinnitus, hyperpnea, mixed acid-base -> [Salicylate](#/tree/salicylate).\n   - Infection source, rigors, hypotension -> [Sepsis](#/tree/sepsis).\n4. **Cooling principles (all causes):** immersion for exertional heat stroke, evaporative + ice packs otherwise; cold IV fluids; benzodiazepines to cut shivering/thermogenesis; target ~38.5C then stop; paralysis for intractable >41C (avoid succinylcholine with rhabdo). Antipyretics do not work.\n5. **Disposition:** ICU for >40C, AMS, rigidity, rhabdo/AKI, DIC, or instability. Cause-specific consult drives definitive therapy.',
-    },
-  ],
-  citations: [
-    { num: 1, text: 'Walter EJ, Carraretto M. Neurological and cognitive consequences of hyperthermia. Crit Care. 2016;20:199.' },
-    { num: 2, text: 'EMCrit/IBCC. Hyperthermia and the differential of the hot patient. https://emcrit.org/ibcc/' },
-  ],
-};
 
-const HYPER_STOP_PAGE: InfoPage = {
-  id: 'hyper-stop',
-  title: 'Hyperthermia Hub - Do NOT',
-  subtitle: 'Critical pitfalls in the hot patient',
-  sections: [
-    {
-      heading: 'Do NOT rely on antipyretics in true hyperthermia',
-      body: 'Acetaminophen and NSAIDs target a raised set point. In heat illness, toxidromes, NMS, and thyroid storm the set point is normal - they do not work, and NSAIDs add renal/GI/coagulopathy risk. Active cooling is the treatment.',
-    },
-    {
-      heading: 'Do NOT trust a peripheral temperature',
-      body: 'Oral and axillary temps underestimate core. A normal peripheral reading does not exclude life-threatening core hyperthermia. Measure rectal/esophageal/bladder temp.',
-    },
-    {
-      heading: 'Do NOT wait for the diagnosis to start cooling',
-      body: 'Core >40C with AMS is a cooling emergency. Begin active cooling within minutes while the cause-specific workup runs.',
-    },
-    {
-      heading: 'Do NOT give succinylcholine when rhabdomyolysis is likely',
-      body: 'If paralysis is needed for intractable hyperthermia with rigidity, use rocuronium/vecuronium. Succinylcholine risks lethal hyperkalemia in rhabdo.',
-    },
-    {
-      heading: 'Do NOT interchange cause-specific antidotes',
-      body: 'Cyproheptadine (serotonin syndrome), dantrolene/bromocriptine (NMS), and thionamide+beta-blocker+iodine (thyroid storm) are not interchangeable. Bromocriptine is contraindicated in serotonin syndrome. Confirm the diagnosis first.',
-    },
-  ],
-  citations: [
-    { num: 1, text: 'Walter EJ, Carraretto M. Neurological and cognitive consequences of hyperthermia. Crit Care. 2016;20:199.' },
-    { num: 2, text: 'EMCrit/IBCC. Hyperthermia and the differential of the hot patient. https://emcrit.org/ibcc/' },
-  ],
-};
 
 const NP_STEPS_PAGE: InfoPage = {
   id: 'np-steps',
@@ -26518,7 +26497,7 @@ const NOP_STEPS_PAGE: InfoPage = {
   subtitle: 'Safety, medical red flags, neuro/autoimmune, catatonia, workup, disposition',
   sections: [
     {
-      body: '1. **Sick check first.** Safety, agitation, SI/HI, vitals/temp, glucose, oxygenation, trauma, toxidrome/withdrawal, pregnancy/postpartum, attention/orientation/fluctuation, neuro exam.\n2. **Time-critical exclusions:**\n   - Violent agitation -> [Acute Agitation](#/tree/acute-agitation), [Combative Patient](#/tree/combative-patient), while checking glucose/vitals/tox.\n   - Abnormal vitals, glucose, AMS, fluctuating attention, visual hallucinations, intoxication/withdrawal -> [Psych Medical Stability](#/tree/medical-clearance-psych), [Delirium](#/tree/delirium), [AMS Hub](#/tree/altered-mental-status-hub).\n   - Seizure, decreased consciousness, dyskinesia, autonomic instability, rapid polymorphic symptoms -> autoimmune encephalitis concern, neurology/MRI/EEG/LP.\n   - Fever/meningismus/severe HA/immunocompromise -> [Meningitis](#/tree/meningitis).\n   - Catatonia/mutism/rigidity/posturing -> [Catatonia](#/tree/catatonia).\n   - Postpartum, mania, severe depression with psychosis -> high-risk psych/OB safety pathway.\n   - Normal vitals/attention, no red flags -> [Acute Psychosis](#/tree/acute-psychosis), [MSE Dictation](#/tree/psychiatry-assessment).\n3. **Initial bundle:** targeted testing based on history/exam, collateral, ECG before QT-risk meds, pregnancy when applicable, safety assessment.\n4. **Imaging/LP/EEG:** for focal neuro, seizure, headache, trauma, late onset, decreased consciousness, autoimmune/CNS infection signs, atypical or persistent symptoms.\n5. **Disposition:** medical admission for red flags; psych admission/hold for danger/grave disability/severe disorganization; discharge only rare low-risk cases with reliable support and rapid follow-up.',
+      body: '1. **Sick check first.** Safety, agitation, SI/HI, vitals/temp, glucose, oxygenation, trauma, toxidrome/withdrawal, pregnancy/postpartum, attention/orientation/fluctuation, neuro exam.\n2. **Time-critical exclusions:**\n   - Violent agitation -> [Acute Agitation](#/tree/acute-agitation), [Combative Patient](#/tree/combative-patient), while checking glucose/vitals/tox.\n   - Abnormal vitals, glucose, AMS, fluctuating attention, visual hallucinations, intoxication/withdrawal -> [Psych Medical Stability](#/tree/medical-clearance-psych), [Delirium](#/tree/delirium), [AMS Hub](#/tree/altered-mental-status-hub).\n   - Seizure, decreased consciousness, dyskinesia, autonomic instability, rapid polymorphic symptoms -> [Autoimmune Encephalitis](#/tree/autoimmune-encephalitis) concern, neurology/MRI/EEG/LP.\n   - Fever/meningismus/severe HA/immunocompromise -> [Meningitis](#/tree/meningitis).\n   - Catatonia/mutism/rigidity/posturing -> [Catatonia](#/tree/catatonia).\n   - Postpartum, mania, severe depression with psychosis -> [Postpartum Psychosis](#/tree/postpartum-psychosis).\n   - Normal vitals/attention, no red flags -> [Acute Psychosis](#/tree/acute-psychosis), [MSE Dictation](#/tree/psychiatry-assessment).\n3. **Initial bundle:** targeted testing based on history/exam, collateral, ECG before QT-risk meds, pregnancy when applicable, safety assessment.\n4. **Imaging/LP/EEG:** for focal neuro, seizure, headache, trauma, late onset, decreased consciousness, autoimmune/CNS infection signs, atypical or persistent symptoms.\n5. **Disposition:** medical admission for red flags; psych admission/hold for danger/grave disability/severe disorganization; discharge only rare low-risk cases with reliable support and rapid follow-up.',
     },
   ],
   citations: [
@@ -30571,11 +30550,11 @@ const HIP_PAIN_HUB_STOP_PAGE: InfoPage = {
   sections: [
     {
       heading: "🛑 Do NOT clear a hip on a normal X-ray when the patient cannot bear weight",
-      body: "A **normal or subtle plain film does NOT rule out an occult or insufficiency fracture** in the elderly/osteoporotic patient with groin pain who cannot walk. Missed fractures displace with continued weight-bearing and lead to AVN and immobility — get **MRI (detects within hours) or CT** before calling it safe. [Occult fracture — advanced imaging](#/node/hip-occult-verdict).",
+      body: "A **normal or subtle plain film does NOT rule out an occult or insufficiency fracture** in the elderly/osteoporotic patient with groin pain who cannot walk. Missed fractures displace with continued weight-bearing and lead to AVN and immobility — get **MRI, or CT if MRI is not available** before calling it safe. [Occult fracture — advanced imaging](#/node/hip-occult-verdict).",
     },
     {
       heading: "🛑 Do NOT dismiss an adolescent's knee or thigh pain",
-      body: "**Up to a quarter of SCFE cases present with knee/thigh pain and NO hip complaint** — the classic trap. An obese teen 8-15 with out-toeing and obligate external rotation on passive flexion needs a frog-leg lateral of both hips, not a knee workup. [SCFE — adolescent gate](#/node/hip-scfe-entry).",
+      body: "**In one series 15% of SCFE cases came in with thigh or knee pain as the main complaint** — the classic trap. An obese teen 8-15 with out-toeing and obligate external rotation on passive flexion needs a frog-leg lateral of both hips, not a knee workup. [SCFE in a teenager](#/node/hip-scfe-entry).",
     },
     {
       heading: "🛑 Do NOT let a suspected SCFE keep bearing weight",
@@ -30583,7 +30562,7 @@ const HIP_PAIN_HUB_STOP_PAGE: InfoPage = {
     },
     {
       heading: "🛑 Do NOT delay antibiotics in a septic-looking hip",
-      body: "Arthrocentesis before antibiotics is ideal, but a hip usually needs image-guided aspiration — **do NOT let that delay abx in a toxic/septic-appearing patient**. The joint is destroyed within ~24-48 h; give empiric vancomycin + gram-negative coverage and get emergent ortho for washout. [Septic hip — aspirate + treat](#/node/hip-septic-verdict).",
+      body: "Arthrocentesis before antibiotics is ideal, but a hip usually needs image-guided aspiration — **do NOT let that delay abx in a toxic/septic-appearing patient**. In sepsis or shock give antibiotics as soon as possible: give empiric vancomycin + gram-negative coverage and get emergent ortho for washout. [Septic hip — aspirate + treat](#/node/hip-septic-verdict).",
     },
     {
       heading: "🛑 Do NOT wait for imaging to call surgery in necrotizing infection",
@@ -30595,7 +30574,7 @@ const HIP_PAIN_HUB_STOP_PAGE: InfoPage = {
     },
     {
       heading: "🛑 Do NOT exclude AVN on a normal early X-ray",
-      body: "In a patient with **steroids, alcohol, sickle cell, or SLE**, plain films are often normal before subchondral collapse — **a normal X-ray does NOT exclude osteonecrosis**. MRI is the most sensitive test; outcome is stage-dependent, so early diagnosis and referral matter. [AVN — risk gate](#/node/hip-avn-entry).",
+      body: "In a patient with **steroids, alcohol, sickle cell, or SLE**, plain films are often normal before subchondral collapse — **a normal X-ray does NOT exclude osteonecrosis**. MRI is the most sensitive test; outcome is stage-dependent, so early diagnosis and referral matter. [AVN risk factors](#/node/hip-avn-entry).",
     },
     {
       heading: "🛑 Do NOT discharge a patient who cannot bear weight without advanced imaging",
@@ -32847,6 +32826,30 @@ export const INFO_PAGES: Record<string, InfoPage> = {
   ...SINUSITIS_COMPLICATIONS_INFO_PAGES,
   ...FACIAL_FRACTURES_INFO_PAGES,
   ...ODONTOGENIC_INFECTION_INFO_PAGES,
+  ...HEART_BLOCK_INFO_PAGES,
+  ...BRASH_SYNDROME_INFO_PAGES,
+  ...CHOLINERGIC_TOXICITY_INFO_PAGES,
+  ...MALIGNANT_HYPERTHERMIA_INFO_PAGES,
+  ...PERTUSSIS_INFO_PAGES,
+  ...ACUTE_BRONCHITIS_INFO_PAGES,
+  ...PEDS_GASTROENTERITIS_INFO_PAGES,
+  ...ISCHEMIC_COLITIS_INFO_PAGES,
+  ...PRES_INFO_PAGES,
+  ...BASILAR_OCCLUSION_INFO_PAGES,
+  ...SUPERFICIAL_VEIN_THROMBOSIS_INFO_PAGES,
+  ...PSOAS_ABSCESS_INFO_PAGES,
+  ...SCFE_INFO_PAGES,
+  ...BONE_METASTASIS_INFO_PAGES,
+  ...ACUTE_LYMPHADENITIS_INFO_PAGES,
+  ...NEW_LEUKEMIA_LYMPHOMA_INFO_PAGES,
+  ...POSTPARTUM_PSYCHOSIS_INFO_PAGES,
+  ...LUNG_MASS_INFO_PAGES,
+  ...BRADYCARDIA_HUB_INFO_PAGES,
+  ...COUGH_HUB_INFO_PAGES,
+  ...DIARRHEA_HUB_INFO_PAGES,
+  ...DOUBLE_VISION_HUB_INFO_PAGES,
+  ...EXTREMITY_PAIN_HUB_INFO_PAGES,
+  ...HYPERTHERMIA_HUB_INFO_PAGES,
   ...PAROTITIS_MUMPS_INFO_PAGES,
   ...ACUTE_KIDNEY_INJURY_INFO_PAGES,
   ...DECOMPENSATED_CIRRHOSIS_INFO_PAGES,
@@ -33277,8 +33280,6 @@ export const INFO_PAGES: Record<string, InfoPage> = {
   'gw-stop': GW_STOP_PAGE,
   'diz-steps': DIZ_STEPS_PAGE,
   'diz-stop': DIZ_STOP_PAGE,
-  'hyper-steps': HYPER_STEPS_PAGE,
-  'hyper-stop': HYPER_STOP_PAGE,
   'np-steps': NP_STEPS_PAGE,
   'np-stop': NP_STOP_PAGE,
   'bp-steps': BP_STEPS_PAGE,

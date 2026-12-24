@@ -186,7 +186,7 @@ export const NMS_NODES: DecisionNode[] = [
     type: 'info',
     module: 3,
     title: 'Differential Diagnosis',
-    body: '**Other hyperthermic emergencies:**\n\n* **Serotonin syndrome** - serotonergic drugs, clonus, hyperreflexia\n* **Malignant hyperthermia** - post-anesthesia, genetic, succinylcholine/inhalational agents\n* **Anticholinergic toxicity** - dry skin, urinary retention, absent bowel sounds\n* **Lethal catatonia** - psychiatric history, may precede NMS\n* **Infections** - meningitis, encephalitis, sepsis\n* **Thyroid storm** - thyroid history, goiter\n* **Heat stroke** - environmental, dry skin\n* **Illicit drugs** - cocaine, amphetamines, MDMA',
+    body: '**Other hyperthermic emergencies:**\n\n* **Serotonin syndrome** - serotonergic drugs, clonus, hyperreflexia\n* **[Malignant hyperthermia](#/tree/malignant-hyperthermia)** - post-anesthesia, genetic, succinylcholine/inhalational agents\n* **Anticholinergic toxicity** - dry skin, urinary retention, absent bowel sounds\n* **Lethal catatonia** - psychiatric history, may precede NMS\n* **Infections** - meningitis, encephalitis, sepsis\n* **Thyroid storm** - thyroid history, goiter\n* **Heat stroke** - environmental, dry skin\n* **Illicit drugs** - cocaine, amphetamines, MDMA',
     citation: [1],
     next: 'nms-monitoring',
     summary: 'DDx: SS, malignant hyperthermia, anticholinergic, catatonia, infection, thyroid storm.',

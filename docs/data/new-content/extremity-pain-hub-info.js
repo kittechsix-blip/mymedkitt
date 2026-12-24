@@ -1,0 +1,39 @@
+// myMedKitt: Extremity Pain (No Injury) Hub info page: Stop.
+// Citation numbers match EXTREMITY_PAIN_HUB_CITATIONS.
+// A copy of EXTREMITY_PAIN_HUB_CITATIONS, not an import: importing the consult file here adds one more file to every first consult open.
+// scripts/cchub4-info-citations.test.ts fails if the two lists differ.
+const EXTREMITY_PAIN_HUB_CITATIONS = [
+    { "num": 1, "text": "British Orthopaedic Association. BOASt: Diagnosis and Management of Compartment Syndrome of the Extremities (updated July 2025). https://www.boa.ac.uk/resource/boast-10-pdf.html" },
+    { "num": 2, "text": "Ulmer T. The clinical diagnosis of compartment syndrome of the lower leg: are clinical findings predictive of the disorder? J Orthop Trauma. 2002;16(8):572-577." },
+    { "num": 3, "text": "Fernando SM, Tran A, Cheng W, et al. Necrotizing soft tissue infection: diagnostic accuracy of physical examination, imaging, and LRINEC score: a systematic review and meta-analysis. Ann Surg. 2019;269(1):58-65." },
+    { "num": 4, "text": "Ravn C, Neyt J, Benito N, et al. Guideline for management of septic arthritis in native joints (SANJO). J Bone Jt Infect. 2023;8(1):29-37. doi:10.5194/jbji-8-29-2023" },
+    { "num": 5, "text": "National Institute for Health and Care Excellence. Venous thromboembolic diseases: diagnosis, management and thrombophilia testing (NG158). https://www.nice.org.uk/guidance/ng158" },
+    { "num": 6, "text": "Wells PS, Anderson DR, Rodger M, et al. Evaluation of D-dimer in the diagnosis of suspected deep-vein thrombosis. N Engl J Med. 2003;349(13):1227-1235." },
+    { "num": 7, "text": "Swap CJ, Nagurney JT. Value and limitations of chest pain history in the evaluation of patients with suspected acute coronary syndromes. JAMA. 2005;294(20):2623-2629." },
+    { "num": 8, "text": "Isselbacher EM, Preventza O, Hamilton Black J 3rd, et al. 2022 ACC/AHA Guideline for the Diagnosis and Management of Aortic Disease. Circulation. 2022;146(24):e334-e482. doi:10.1161/CIR.0000000000001106" },
+    { "num": 9, "text": "Davis DP, Wold RM, Patel RJ, et al. The clinical presentation and impact of diagnostic delays on emergency department patients with spinal epidural abscess. J Emerg Med. 2004;26(3):285-291." },
+    { "num": 10, "text": "Davis DP, Salazar A, Chan TC, Vilke GM. Prospective evaluation of a clinical decision guideline to diagnose spinal epidural abscess in patients who present to the emergency department with spine pain. J Neurosurg Spine. 2011;14(6):765-770." },
+    { "num": 11, "text": "Expert Panel on Musculoskeletal Imaging; Morrison WB, Deely D, Fox MG, et al. ACR Appropriateness Criteria: Stress (Fatigue-Insufficiency) Fracture Including Sacrum, 2024 Update. J Am Coll Radiol. 2024;21(11S):S490-S503." },
+    { "num": 12, "text": "Sode J, Obel N, Hallas J, Lassen A. Use of fluroquinolone and risk of Achilles tendon rupture: a population-based cohort study. Eur J Clin Pharmacol. 2007;63(5):499-503." },
+    { "num": 13, "text": "Dinh MT, Abad CL, Safdar N. Diagnostic accuracy of the physical examination and imaging tests for osteomyelitis underlying diabetic foot ulcers: meta-analysis. Clin Infect Dis. 2008;47(4):519-527." },
+    { "num": 14, "text": "Rutherford RB, Baker JD, Ernst C, et al. Recommended standards for reports dealing with lower extremity ischemia: revised version. J Vasc Surg. 1997;26(3):517-538." },
+    { "num": 15, "text": "Jones OY, Spencer CH, Bowyer SL, et al. A multicenter case-control study on predictive factors distinguishing childhood leukemia from juvenile rheumatoid arthritis. Pediatrics. 2006;117(5):e840-e844." },
+];
+const pick = (...nums) => EXTREMITY_PAIN_HUB_CITATIONS.filter((c) => nums.includes(c.num));
+export const EXTREMITY_PAIN_HUB_INFO_PAGES = {
+    'limb-stop': {
+        id: 'limb-stop',
+        title: 'Limb Pain: Do NOT',
+        subtitle: 'Critical pitfalls to avoid',
+        sections: [
+            { heading: '🛑 Do NOT wait for a lost pulse to suspect compartment syndrome', body: 'Pain out of proportion and pain on passive stretch are the key findings. Measure pressure when the exam is unclear. [1][2] [Compartment syndrome](#/node/limb-compartment)' },
+            { heading: '🛑 Do NOT use a normal CT or a low LRINEC score to exclude necrotizing infection', body: 'LRINEC of 6 or more was only 68% sensitive and CT 88.5%. High suspicion means early surgical consultation. [3] [Infection or clot](#/node/limb-infection)' },
+            { heading: '🛑 Do NOT give antibiotics before tapping a suspected septic joint in a stable patient', body: 'Aspirate and draw blood cultures first. In sepsis or septic shock, give antibiotics as soon as possible. [4] [Infection or clot](#/node/limb-infection)' },
+            { heading: '🛑 Do NOT call arm pain musculoskeletal without thinking of the heart and aorta', body: 'Pain spreading to the arms raises the chance of acute coronary syndrome. A pulse deficit with abrupt pain points to dissection. [7][8] [Arm pain with chest or back symptoms](#/node/limb-chest)' },
+            { heading: '🛑 Do NOT wait for fever and weakness to suspect an epidural abscess', body: 'Spine pain, fever and deficit together were present in only 13% at the first visit. Use risk factors, ESR, CRP and MRI. [9][10] [Weakness or nerve pain](#/node/limb-nerve)' },
+            { heading: '🛑 Do NOT accept a normal film as the end of persistent bone pain', body: 'Early stress fracture and osteomyelitis can be missed on plain films. Get MRI. [11][13] [Workup](#/node/limb-workup)' },
+            { heading: '🛑 Do NOT call it growing pains with fever, a limp, night pain that wakes with pallor, or abnormal counts', body: 'Leukemia can present as limb pain with no blasts on the smear. [15] [Child with limb pain](#/node/limb-child)' },
+        ],
+        citations: pick(1, 2, 3, 4, 7, 8, 9, 10, 11, 13, 15),
+    },
+};

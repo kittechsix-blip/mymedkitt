@@ -52,7 +52,7 @@ test('eligible set size', async () => {
   const { criteriaFirstIds } = await import('../docs/components/calculator.js');
   const ids = criteriaFirstIds();
   assert.ok(ids.includes('hemorrhoids-72h'), 'The 72 h selector uses categorical inputs only');
-  assert.equal(ids.length, 357); // 354 + revised-trauma-score (three selects, no image) + fpies-criteria (ten toggles) + child-pugh
+  assert.equal(ids.length, 359); // 354 + revised-trauma-score (three selects, no image) + fpies-criteria (ten toggles) + child-pugh + mirels + peds-dehydration-scale
 });
 
 test('curb-65 on a phone: questions first, dock waits, taps drive it, click scrolls to the result', async () => {

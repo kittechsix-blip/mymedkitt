@@ -1,18 +1,11 @@
 // MedKitt — Acute Lymphadenopathy / Swollen Glands Hub (type: 'hub')
 //
-// Enlarged nodes span benign reactive adenitis to hematologic malignancy, deep-space infection
-// with airway risk, and HIV seroconversion. Localized vs generalized + B-symptoms drives the split.
+// Six-step chief complaint hub: sick check, sorting questions, grouped (never ranked)
+// differential, workup, negative workup; then the diagnosis pathways, reassess,
+// imaging and disposition. Reference numbers 1-4 were retired on rebuild.
 //
-// 5-Module rule-in/rule-out skeleton:
-//   1. Sick Check
-//   2. Rule In / Rule Out — per-pattern chains: entry -> gate(s) -> verdict
-//   3. Rescue / Reassess (initial workup bundle)
-//   4. Imaging
-//   5. Disposition
-//
-// EBM-only citations. NOTE: malignancy (lymphoma/leukemia), Kawasaki, EBV mono, and cat-scratch
-// do not yet have deep-dive consults; those verdicts route to explicit plain-text guidance and are
-// logged as consult gaps for /build-consult.
+// BASIS DISCLOSURE (FDA CDS Prong 4): recommendation nodes carry citation[] into
+// LYMPHADENOPATHY_HUB_CITATIONS. This hub does not analyze patient-specific images or signals.
 
 import type { DecisionNode } from '../../models/types.js';
 import type { Citation } from './neurosyphilis.js';
@@ -26,131 +19,167 @@ export const LYMPHADENOPATHY_HUB_NODES: DecisionNode[] = [
     type: 'info',
     module: 1,
     title: 'Acute Lymphadenopathy — Sick Check First',
-    body: '**\u26A0\uFE0F Most swollen glands are benign reactive nodes. But screen for the dangerous ones:**\n1. **Airway-threatening deep-space infection** \u2014 suppurative node + trismus, drooling, stridor, "hot-potato" voice, neck swelling / torticollis.\n2. **Sepsis from a suppurative source** \u2014 fever + toxic appearance + fluctuant node.\n3. **New hematologic malignancy** \u2014 hard / fixed / matted / painless nodes + B-symptoms (fever, drenching night sweats, >10% weight loss); a rapidly enlarging node with SVC features (facial swelling, distended neck veins) is an oncologic emergency.\n4. **Acute HIV (retroviral syndrome)** \u2014 generalized adenopathy + fever + rash + pharyngitis + risk exposure.\n\n**First 60 seconds:**\n- **Airway / breathing** \u2014 stridor, voice change, trismus, drool? If yes, protect the airway and treat as deep-neck space infection immediately.\n- **Vitals** \u2014 fever, tachycardia, hypotension (sepsis)?\n- **The node itself** \u2014 solitary vs generalized; tender/mobile (reactive/infective) vs hard/fixed/matted/painless (malignant); overlying erythema + fluctuance (abscess); supraclavicular (always concerning \u2014 high malignancy yield).\n\n**If airway threat or sepsis physiology:** resuscitate / secure the airway in parallel \u2014 do not funnel down a "swollen gland" pathway.\n\n**If stable:** go to Rule In / Rule Out.',
-    citation: [1, 2],
-    next: 'lad-triage',
-    summary: 'Sick check: airway (deep-space infection), sepsis, malignancy red flags, acute HIV. Resuscitate/secure airway in parallel if unstable.',
+    body: '[Skip to the diagnosis list](#/node/lad-triage)\n\nMost swollen glands are benign reactive nodes. Screen for the dangerous causes first.\n\n**First 60 seconds:**\n- **Airway and breathing:** stridor, voice change, trismus, drooling. If present, protect the airway and treat as a deep neck space infection at once.\n- **Vitals:** fever, tachycardia, hypotension (sepsis).\n- **The node itself:** solitary or generalized; tender and mobile (reactive or infective) or hard, fixed, matted and painless (malignant); overlying redness and fluctuance (abscess); supraclavicular (always concerning) [14].\n\nWith airway threat or septic physiology, resuscitate and secure the airway in parallel. Do not work it up as a swollen gland.\n\n**⚠️ DO NOT MISS**\n- **Deep neck infection** — Clue: suppurative node with trismus, drooling, stridor, muffled "hot-potato" voice, neck swelling or torticollis · Rule out: airway first, then CT neck with contrast · [Consult](#/tree/deep-neck-infection)\n- **Sepsis from a suppurative node** — Clue: fever, toxic appearance, fluctuant node · Rule out: vitals, lactate, blood cultures; no single value excludes it · [Consult](#/tree/sepsis)\n- **New leukemia or lymphoma** — Clue: hard, fixed, matted or painless nodes; fever, drenching night sweats, weight loss over 10% [23] · Rule out: CBC with differential and smear, then tissue; a normal CBC does not exclude lymphoma · [Consult](#/tree/new-leukemia-lymphoma)\n- **Superior vena cava syndrome** — Clue: facial or neck swelling, distended veins, dyspnea, rapidly enlarging node or mass · Rule out: CT chest with contrast · [Consult](#/tree/oncological-emergencies/node/onc-svc-recognize)\n- **Acute HIV** — Clue: generalized adenopathy with fever, rash, pharyngitis, risk exposure · Rule out: HIV antigen/antibody test with HIV RNA [5] · [Consult](#/tree/hiv/node/hiv-seroconversion)\n- **Kawasaki disease** — Clue: child with persistent fever, red eyes, lip or tongue changes, rash, hand or foot changes · Rule out: clinical criteria, inflammatory markers, echocardiogram [17] · [Consult](#/tree/kawasaki)\n- **DRESS** — Clue: new drug in recent weeks with fever, rash, facial swelling · Rule out: eosinophils, liver and kidney tests · [Consult](#/tree/dress-syndrome)\n- **Tuberculosis** — Clue: weeks of fever, night sweats, weight loss, cough, firm neck node, exposure · Rule out: isolate if pulmonary features, chest film, sputum or node testing [6] · [Consult](#/tree/tuberculosis)',
+    citation: [5, 6, 14, 17, 23],
+    calculatorLinks: [{ kind: 'tree', id: 'lymphadenopathy-hub', node: 'lad-triage', label: 'Skip to the diagnosis list' }],
     safetyLevel: 'critical',
+    next: 'lad-ask',
   },
-
   // ============================================================
-  // Module 2 — Rule In / Rule Out
+  // Module 2 — Ask, Differential, Workup
+  // ============================================================
+  {
+    id: 'lad-ask',
+    type: 'info',
+    module: 2,
+    title: 'Swollen Glands — Four Questions',
+    body: '1. **Trouble breathing, swallowing or opening the mouth, or a hot fluctuant lump?**\n- Yes → **Airway threat or pus**\n\n2. **One area or many?**\n- One area, with a tooth, throat, skin, scratch or genital source → **One area with a nearby cause**\n- Two or more areas, or fever with a rash → **Many areas, or fever and rash**\n\n3. **Hard, fixed, above the collarbone, growing for weeks, or with sweats and weight loss?**\n- Yes → **Hard, fixed or not going away**\n\n4. **Is it really a lymph node?**\n- Moves with swallowing, sits in the parotid, pulses, or comes and goes in the groin → **Not a lymph node**',
+    citation: [8, 14],
+    next: 'lad-ddx',
+  },
+  {
+    id: 'lad-ddx',
+    type: 'info',
+    module: 2,
+    title: 'Swollen Glands — Differential',
+    body: 'Grouped by what you find. Alphabetical within each group, not ranked. A patient can belong to more than one group.\n\n## Airway threat or pus\n- **Deep neck infection** — Clue: trismus, drooling, neck swelling, pain with neck movement · Rule out: airway first, CT neck with contrast · [Consult](#/tree/deep-neck-infection)\n- **Infected lymph node with an abscess** — Clue: hot, tender, fluctuant node · Rule out: ultrasound for a collection · [Consult](#/tree/acute-lymphadenitis/node/lnad-drain)\n- **Lemierre syndrome** — Clue: sore throat followed by rigors, neck pain along the jugular vein, lung symptoms · Rule out: blood cultures, CT neck with contrast · [Consult](#/tree/deep-neck-infection/node/dni-lemierre)\n- **Peritonsillar abscess** — Clue: one-sided throat pain, trismus, uvula pushed aside · Rule out: exam, ultrasound or CT · [Consult](#/tree/peritonsillar-abscess)\n\n## One area with a nearby cause\n- **Cat-scratch disease** — Clue: kitten or cat contact, papule at the scratch, regional node · Rule out: history and exam; Bartonella serology · [Consult](#/tree/acute-lymphadenitis/node/lnad-cat)\n- **Cellulitis or a skin wound** — Clue: red warm skin or a wound in the area the node drains · Rule out: full skin and scalp exam · [Consult](#/tree/cellulitis)\n- **Chancroid or lymphogranuloma venereum (groin)** — Clue: painful groin nodes, genital or rectal lesion or discharge · Rule out: genital exam, ulcer and STI testing · [Consult](#/tree/sti-comprehensive/node/sti-ulcer-ddx)\n- **Dental infection** — Clue: tooth pain, gum or facial swelling, submandibular node · Rule out: oral exam; floor of mouth and airway · [Consult](#/tree/odontogenic-infection)\n- **Ear infection** — Clue: ear pain or discharge, node in front of or behind the ear · Rule out: otoscopy and mastoid exam · [Consult](#/tree/ear-infection)\n- **Infected lymph node (bacterial)** — Clue: one hot, tender, enlarged node or a red streak · Rule out: exam; ultrasound if pus is possible · [Consult](#/tree/acute-lymphadenitis)\n- **Pharyngitis** — Clue: sore throat with tender anterior neck nodes · Rule out: clinical score, strep testing · [Consult](#/tree/adult-pharyngitis)\n- **Tularemia, plague or rat-bite illness** — Clue: tick, rabbit, flea or rodent exposure, travel, ulcer with a regional node · Rule out: history; tell the laboratory before sending cultures · No consult yet — first steps: ask about ticks, rabbits, fleas and travel; tell the laboratory before sending cultures; infectious disease and public health\n\n## Many areas, or fever and rash\n- **Acute HIV** — Clue: fever, rash, pharyngitis, risk exposure · Rule out: HIV antigen/antibody test with HIV RNA [5] · [Consult](#/tree/hiv/node/hiv-seroconversion)\n- **CMV or toxoplasmosis** — Clue: mononucleosis-like illness, pregnancy or low immunity raises the stakes · Rule out: serology · No consult yet — first steps: serology with a pregnancy test and HIV test, supportive care if well, infectious disease if pregnant or immunocompromised\n- **DRESS** — Clue: new drug, facial swelling, rash · Rule out: eosinophils, liver and kidney tests · [Consult](#/tree/dress-syndrome)\n- **Kawasaki disease** — Clue: child with persistent fever and mucosa, eye, skin or hand changes · Rule out: clinical criteria and echocardiogram [17] · [Consult](#/tree/kawasaki)\n- **Lupus** — Clue: arthritis, rash, cytopenias, urine abnormalities · Rule out: antibodies, complement, urinalysis · [Consult](#/tree/systemic-lupus-erythematosus)\n- **Measles** — Clue: cough, coryza, conjunctivitis, then rash · Rule out: airborne isolation, public health testing · [Consult](#/tree/measles)\n- **Mononucleosis (EBV)** — Clue: young patient, sore throat, fatigue, posterior neck nodes, large spleen · Rule out: monospot or EBV serology; an early negative does not exclude it · [Consult](#/tree/adult-pharyngitis/node/ap-mono)\n- **Mpox** — Clue: painful or umbilicated lesions with nodes, sexual or close contact · Rule out: lesion swab PCR, isolation · [Consult](#/tree/sti-comprehensive/node/sti-mpox-ddx)\n- **Secondary syphilis** — Clue: rash on palms and soles, generalized nodes · Rule out: syphilis serology · [Consult](#/tree/syphilis)\n\n## Hard, fixed or not going away\n- **Kikuchi disease** — Clue: young adult with tender neck nodes and fever [20] · Rule out: biopsy; exclude lymphoma and lupus · No consult yet — first steps: young adult with tender neck nodes and fever, a biopsy diagnosis; exclude lymphoma and lupus, hematology or rheumatology referral\n- **Leukemia or lymphoma** — Clue: painless enlarging nodes, sweats, weight loss, cytopenias · Rule out: smear, then excisional biopsy [9] · [Consult](#/tree/new-leukemia-lymphoma)\n- **Lymphoproliferative disease after transplant** — Clue: transplant recipient with new nodes or fever · Rule out: call the transplant team; imaging and biopsy · [Consult](#/tree/transplant-patient-ed/node/tpe-ptld-diagnosis)\n- **Nontuberculous mycobacteria in a child** — Clue: painless purple neck node for weeks in a well young child · Rule out: do not incise it; ENT or surgery · [Consult](#/tree/acute-lymphadenitis/node/lnad-ntm)\n- **Sarcoidosis** — Clue: chest, eye or skin symptoms, nodes in several areas · Rule out: chest film, then biopsy · No consult yet — first steps: chest film, calcium, eye exam and ECG [21]; avoid steroids before a biopsy unless organ threatening; pulmonary referral\n- **Spread from a solid cancer** — Clue: hard fixed node in an older adult; left supraclavicular node points to the abdomen · Rule out: imaging and tissue · No consult yet — first steps: examine breast, skin, mouth and abdomen, contrast CT of the drained area, urgent tissue diagnosis; left supraclavicular node means look in the abdomen\n- **Superior vena cava syndrome** — Clue: face and arm swelling, distended veins · Rule out: CT chest with contrast · [Consult](#/tree/oncological-emergencies/node/onc-svc-recognize)\n- **Tuberculosis** — Clue: firm neck node, sweats, weight loss, exposure or HIV · Rule out: chest film, sputum or node AFB, culture and NAAT [6] · [Consult](#/tree/tuberculosis)\n\n## Not a lymph node\n- **Groin hernia** — Clue: groin lump that comes and goes or has a cough impulse · Rule out: exam; ultrasound or CT if stuck or painful · [Consult](#/tree/bowel-obstruction-volvulus/node/bowel-obstruction-volvulus-hernia)\n- **Hidradenitis** — Clue: recurrent painful lumps with tracts in the armpit or groin · Rule out: history and skin exam · [Consult](#/tree/hidradenitis-suppurativa)\n- **Parotitis or mumps** — Clue: swelling in front of the ear that lifts the earlobe · Rule out: duct exam, isolation if viral · [Consult](#/tree/parotitis-mumps)\n- **Pulsatile groin or neck mass (aneurysm)** — Clue: pulse or bruit, recent arterial puncture or injection drug use · Rule out: ultrasound before any incision or needle · No consult yet — first steps: do not cut or needle it; ultrasound first, vascular surgery\n- **Salivary stone** — Clue: swelling under the jaw that worsens with meals · Rule out: palpate the duct; imaging · [Consult](#/tree/sialolithiasis)\n- **Thyroglossal or branchial cyst** — Clue: midline lump that moves with swallowing, or a smooth lateral neck cyst · Rule out: ultrasound; in an adult treat a cystic neck mass as possible cancer until proven otherwise [8] · No consult yet — first steps: ultrasound, treat infection, avoid incision if possible, ENT follow-up',
+    citation: [5, 6, 8, 9, 17, 20, 21],
+    next: 'lad-workup',
+  },
+  {
+    id: 'lad-workup',
+    type: 'info',
+    module: 2,
+    title: 'Swollen Glands — Workup',
+    body: '**For everyone**\n- Size, number, tenderness and mobility. Examine every node region and the spleen.\n- Throat, teeth, skin, scalp and genital exam in the area the node drains.\n- A tender node with an obvious local source in a well patient may need no tests.\n\n**By group**\n\n| Group | Add |\n|---|---|\n| Airway threat or pus | Airway first; ultrasound for pus; CT neck with contrast |\n| Many areas, or fever and rash | CBC with smear, HIV antigen/antibody with RNA [5], monospot or EBV serology, syphilis test |\n| Hard, fixed or not going away | CBC with smear, LDH, HIV, chest film; contrast CT; biopsy referral [8][9] |\n| Possible tuberculosis | Isolation, chest film, sputum or node AFB, culture and NAAT [6] |\n\n**What results mean**\n- A negative early monospot or HIV antibody test does not exclude infection.\n- A normal CBC does not exclude lymphoma.\n- Needle aspiration alone may miss lymphoma: plan a core or excisional biopsy [9].\n- Do not give antibiotics for an adult neck mass without signs of bacterial infection [8].\n- Nothing found and the patient is well: [negative workup](#/node/lad-negative).',
+    citation: [5, 6, 8, 9],
+    next: 'lad-triage',
+  },
+  {
+    id: 'lad-negative',
+    type: 'result',
+    module: 2,
+    title: 'Negative Workup — Observe or Discharge',
+    body: '**Observe or admit**\n- Airway symptoms, fever with a toxic appearance, or abnormal vital signs that do not correct.\n- Cytopenias, blasts, high LDH or uric acid, a mediastinal mass, or unreliable follow-up with a worrying node.\n\n**Discharge only when**\n- Well-appearing, vital signs normal or explained, no airway, septic or cancer emergency features.\n- A plausible benign cause, or a stable workup with someone named to follow the results.\n- Node size, site and character are written down.\n\n**Return precautions**\nReturn for a node that grows or gets hard, drenching night sweats, fever, weight loss, easy bruising or bleeding, face or neck swelling, trouble breathing, trismus or drooling.\n\n**Follow-up**\nRecheck in 2 to 4 weeks. Biopsy referral if the node has not gone down. An adult neck mass 2 weeks old or more without an infection to explain it, firm, fixed, over 1.5 cm or ulcerating, needs contrast CT and ENT now rather than waiting [8].',
+    recommendation: 'Discharge the well patient with a documented node, clear return precautions and a recheck in 2 to 4 weeks.',
+    citation: [8, 9],
+    safetyLevel: 'warning',
+    confidence: 'recommended',
+  },
+  // ============================================================
+  // Module 3 — Next Step
   // ============================================================
   {
     id: 'lad-triage',
     type: 'question',
-    module: 2,
+    module: 3,
     title: 'Rule In / Rule Out — Pattern & Danger First',
-    body: 'Describe the node pattern first. Then start with the most dangerous cause that fits. Use its test or imaging to reach one of three answers: **ruled out**, **needs more testing**, or **confirmed: treat**. If it is ruled out, come back here and work the next one.\n\n**Key discriminators:** localized vs generalized \u00B7 tender/mobile vs hard/fixed/matted \u00B7 B-symptoms present? \u00B7 supraclavicular (concerning) \u00B7 duration (>2\u20134 wk persistent = workup) \u00B7 age (new persistent adenopathy in >40 raises malignancy pretest).',
+    body: 'Describe the node pattern first. Then start with the most dangerous cause that fits. Use its test or imaging to reach one of three answers: **ruled out**, **needs more testing**, or **confirmed: treat**. If it is ruled out, come back here and work the next one.\n\n**Key discriminators:** localized vs generalized · tender/mobile vs hard/fixed/matted · B-symptoms present? · supraclavicular (concerning) · duration (>2–4 wk persistent = workup) · age (new persistent adenopathy in >40 raises malignancy pretest).',
     options: [
-      { label: 'Suppurative node + airway / deep-space features', description: 'Trismus, stridor, neck swelling \u2014 airway first', next: 'lad-deepneck-entry', urgency: 'critical' },
+      { label: 'Suppurative node + airway / deep-space features', description: 'Trismus, stridor, neck swelling — airway first', next: 'lad-deepneck-entry', urgency: 'critical' },
       { label: 'Malignancy phenotype (hard/fixed/matted + B-symptoms or supraclav)', description: 'Lymphoma / leukemia / metastasis workup', next: 'lad-malignancy-entry', urgency: 'urgent' },
       { label: 'Acute HIV / generalized adenopathy + risk', description: 'Fever + rash + pharyngitis + exposure', next: 'lad-hiv-entry', urgency: 'urgent' },
       { label: 'Subacute constitutional (TB / chronic)', description: 'Weeks of fever, sweats, weight loss, cough', next: 'lad-tb-entry', urgency: 'urgent' },
       { label: 'Reactive to local infection (pharyngitis / skin)', description: 'Tender mobile node + obvious local source', next: 'lad-reactive-entry', urgency: 'routine' },
-      { label: 'Pediatric suppurative adenitis / Kawasaki phenotype', description: 'Child: unilateral tender node vs \u22655-day fever criteria', next: 'lad-peds-entry', urgency: 'urgent' },
-      { label: 'None fit — well-appearing, undifferentiated', description: 'Initial workup bundle + reassess', next: 'lad-rescue' },
+      { label: 'Pediatric suppurative adenitis / Kawasaki phenotype', description: 'Child: unilateral tender node vs ≥5-day fever criteria', next: 'lad-peds-entry', urgency: 'urgent' },
+      { label: 'Cause unclear: start the first workup', description: 'Initial workup bundle + reassess', next: 'lad-rescue' },
+      { label: 'Pick a diagnosis from the list', description: 'Differential by findings, with consult links', next: 'lad-ddx' },
+      { label: 'None of these fit, stable: well-appearing, no red flags', description: 'Observe or discharge criteria', next: 'lad-negative' },
     ],
-    citation: [1, 2],
+    citation: [8, 9, 14],
     summary: 'Describe the node pattern, then start with the most dangerous cause that fits. Rule it out, keep testing, or confirm and treat.',
     safetyLevel: 'warning',
   },
-
-  // -------------------- DEEP NECK / SUPPURATIVE --------------------
   {
     id: 'lad-deepneck-entry',
     type: 'question',
-    module: 2,
+    module: 3,
     title: 'Suppurative Node — Airway / Deep-Space',
     body: 'A fluctuant, rapidly enlarging, or hot tender node with **trismus, dysphagia, drooling, stridor, torticollis, or "hot-potato" voice** is a deep-neck-space infection until proven otherwise (peritonsillar, retropharyngeal, submandibular / Ludwig angina).',
     options: [
       { label: 'Airway signs, trismus, or systemic toxicity', description: 'Deep-space infection \u2014 airway + antibiotics now', next: 'lad-deepneck-verdict', urgency: 'critical' },
       { label: 'Small fluctuant node, no airway threat, well', description: 'Simple abscess / adenitis \u2014 drain + antibiotics, move on', next: 'lad-deepneck-excluded', urgency: 'routine' },
     ],
-    citation: [3],
+    citation: [11],
     summary: 'Airway signs / trismus / toxicity = deep-space emergency; small fluctuant node no airway threat = simple.',
     safetyLevel: 'critical',
   },
   {
     id: 'lad-deepneck-verdict',
     type: 'result',
-    module: 2,
+    module: 3,
     title: 'Deep Neck Space Infection — Treat',
-    body: 'Open [Deep Neck Infection](#/tree/deep-neck-infection).\n\n**Next 5 minutes:**\n- **Protect the airway first** \u2014 anticipate a difficult airway; involve anesthesia / ENT early; have a surgical-airway plan.\n- **Broad-spectrum IV antibiotics** covering oral flora: ampicillin-sulbactam 3 g IV, or clindamycin; add MRSA coverage (vancomycin) if risk.\n- CT neck with IV contrast once the airway is safe \u2014 defines abscess vs phlegmon for surgical drainage.\n- ENT / OMFS consult for incision and drainage; keep the patient upright, NPO.',
+    body: 'Open [Deep Neck Infection](#/tree/deep-neck-infection).\n\n**Next 5 minutes:**\n- **Protect the airway first** \u2014 anticipate a difficult airway; involve anesthesia / ENT early; have a surgical-airway plan.\n- **Broad-spectrum IV antibiotics** covering oral flora: ampicillin-sulbactam 3 g IV (label range 1.5 to 3 g every 6 h [10]), or clindamycin; add MRSA coverage (vancomycin) if risk.\n- CT neck with IV contrast once the airway is safe \u2014 defines abscess vs phlegmon for surgical drainage.\n- ENT / OMFS consult for incision and drainage; keep the patient upright, NPO.',
     recommendation: 'Airway first, broad-spectrum IV abx, CT neck with contrast, urgent ENT/OMFS for drainage.',
-    citation: [3],
+    citation: [10, 11],
     safetyLevel: 'critical',
     confidence: 'definitive',
   },
   {
     id: 'lad-deepneck-excluded',
     type: 'result',
-    module: 2,
+    module: 3,
     title: 'Simple Suppurative Adenitis',
-    body: 'A small fluctuant node without airway threat or toxicity is a simple suppurative lymphadenitis. Incision and drainage if fluctuant; empiric antibiotics covering staph/strep (and MRSA per local rates); warm compresses; close follow-up. **Reassess for airway progression** \u2014 if trismus, voice change, or neck swelling develops, return to the deep-space pathway.\n\nGo back to Rule In / Rule Out if another pattern is still open.',
+    body: 'A small fluctuant node without airway threat or toxicity is a simple suppurative lymphadenitis. Incision and drainage if fluctuant; empiric antibiotics covering staph/strep (and MRSA per local rates); warm compresses; close follow-up. **Reassess for airway progression** \u2014 if trismus, voice change, or neck swelling develops, return to the deep-space pathway.\n\nAntibiotics and drainage: [Infected Lymph Node](#/tree/acute-lymphadenitis/node/lnad-drain).\n\nGo back to Rule In / Rule Out if another pattern is still open.',
     recommendation: 'I&D if fluctuant + staph/strep (\u00B1 MRSA) antibiotics; return precautions for airway progression.',
-    citation: [3],
+    citation: [13],
     next: 'lad-triage',
     safetyLevel: 'warning',
     confidence: 'recommended',
   },
-
-  // -------------------- MALIGNANCY --------------------
   {
     id: 'lad-malignancy-entry',
     type: 'question',
-    module: 2,
+    module: 3,
     title: 'Malignancy Phenotype — Red-Flag',
-    body: '**Nodes that raise malignancy pretest probability:** hard, fixed, matted, painless, >2 cm, persistently enlarging over weeks, supraclavicular location, or accompanied by **B-symptoms** (fever, drenching night sweats, >10% weight loss). A rapidly enlarging mediastinal/nodal mass with SVC syndrome (facial/neck swelling, distended veins, dyspnea) is an oncologic emergency.',
+    body: '**Nodes that raise malignancy pretest probability:** hard, fixed, matted, painless, >2 cm (in an adult neck, >1.5 cm already counts [8]), persistently enlarging over weeks, supraclavicular location, or accompanied by **B-symptoms** (fever, drenching night sweats, >10% weight loss). A rapidly enlarging mediastinal/nodal mass with SVC syndrome (facial/neck swelling, distended veins, dyspnea) is an oncologic emergency.',
     options: [
       { label: 'SVC syndrome, tumor lysis, or airway compromise from mass', description: 'Oncologic emergency \u2014 stabilize + urgent onc/heme', next: 'lad-malignancy-emergency', urgency: 'critical' },
       { label: 'Hard/fixed/matted or supraclavicular + B-symptoms, stable', description: 'Malignancy workup \u2014 labs + imaging + biopsy referral', next: 'lad-malignancy-verdict', urgency: 'urgent' },
       { label: 'Soft, mobile, tender, no B-symptoms', description: 'Malignancy unlikely \u2014 move on', next: 'lad-malignancy-excluded', urgency: 'routine' },
     ],
-    citation: [4],
+    citation: [8, 14, 23],
     summary: 'SVC/tumor lysis = emergency; hard/fixed/supraclav + B-symptoms = malignancy workup + biopsy; soft mobile = unlikely.',
     safetyLevel: 'warning',
   },
   {
     id: 'lad-malignancy-emergency',
     type: 'result',
-    module: 2,
+    module: 3,
     title: 'Oncologic Emergency — Stabilize',
-    body: '**A new hematologic malignancy can present in extremis.** \u26A0\uFE0F No dedicated deep-dive consult yet \u2014 manage here and escalate.\n\n- **SVC syndrome:** elevate head of bed, oxygen, avoid upper-extremity IVs, urgent CT chest with contrast, emergent oncology / radiation-oncology consult. Airway and hemodynamic support as needed.\n- **Tumor lysis (high-grade lymphoma / leukemia):** check K+, phosphate, calcium, uric acid, creatinine; aggressive IV fluids; rasburicase / allopurinol per oncology; treat hyperkalemia.\n- **Leukostasis / blast crisis** (very high WBC, hypoxia, altered): urgent heme, avoid transfusing RBCs before cytoreduction if hyperviscous.\n- CBC with differential + smear, LDH, uric acid, LFTs, coags/DIC screen. **Admit; urgent heme/onc.**',
+    body: '**A new hematologic malignancy can present in extremis.** Open [New Leukemia or Lymphoma](#/tree/new-leukemia-lymphoma); treatment of each emergency is in [Oncologic Emergencies](#/tree/oncological-emergencies).\n\n- **SVC syndrome:** elevate head of bed, oxygen, avoid upper-extremity IVs, urgent CT chest with contrast, emergent oncology / radiation-oncology consult. Airway and hemodynamic support as needed.\n- **Tumor lysis (high-grade lymphoma / leukemia):** check K+, phosphate, calcium, uric acid, creatinine; aggressive IV fluids; rasburicase / allopurinol per oncology; treat hyperkalemia.\n- **Leukostasis / blast crisis** (very high WBC, hypoxia, altered): urgent heme, avoid transfusing RBCs before cytoreduction if hyperviscous.\n- CBC with differential + smear, LDH, uric acid, LFTs, coags/DIC screen. **Admit; urgent heme/onc.**',
     recommendation: 'Treat SVC syndrome / tumor lysis / leukostasis; CBC+smear, LDH, uric acid; admit + urgent heme-onc.',
-    citation: [4],
+    citation: [19],
     safetyLevel: 'critical',
     confidence: 'recommended',
   },
   {
     id: 'lad-malignancy-verdict',
     type: 'result',
-    module: 2,
+    module: 3,
     title: 'Suspected Nodal Malignancy — Workup Pathway',
-    body: '\u26A0\uFE0F No deep-dive consult yet \u2014 initiate the ED workup and arrange definitive diagnosis.\n\n- **Labs:** CBC with differential + peripheral smear, LDH, uric acid, LFTs, ESR/CRP, HIV, and (per exposure) EBV / CMV serologies.\n- **Imaging:** CT neck/chest/abdomen/pelvis with contrast (or CXR + node US in the ED) to map nodal burden and find a mediastinal mass.\n- **Tissue is the answer:** an **excisional lymph-node biopsy** (not FNA) is preferred for lymphoma architecture \u2014 arrange urgent hematology/oncology or surgical referral.\n- **Do not steroid-treat an undiagnosed node** \u2014 empiric steroids can obscure lymphoma histology.\n\nAdmit if B-symptoms with systemic illness, cytopenias, high LDH/uric acid, or unreliable follow-up; otherwise expedited outpatient heme-onc.',
-    recommendation: 'CBC+smear, LDH, uric acid, HIV; CT staging; expedited EXCISIONAL biopsy + heme-onc. Avoid empiric steroids.',
-    citation: [4],
+    body: 'Open [New Leukemia or Lymphoma](#/tree/new-leukemia-lymphoma). Start the ED workup and arrange a tissue diagnosis.\n\n- **Labs:** CBC with differential + peripheral smear, LDH, uric acid, LFTs, ESR/CRP, HIV, and (per exposure) EBV / CMV serologies.\n- **Imaging:** CT neck/chest/abdomen/pelvis with contrast (or CXR + node US in the ED) to map nodal burden and find a mediastinal mass.\n- **Tissue is the answer:** an **excisional lymph-node biopsy** (not FNA) is preferred for lymphoma architecture; a core biopsy is acceptable if excision is impractical, too risky or too slow [9]. Arrange urgent hematology/oncology or surgical referral.\n- **Adult neck mass that could be head and neck cancer:** ENT, with fine needle aspiration before any open biopsy [8].\n- **Do not steroid-treat an undiagnosed node** \u2014 empiric steroids can obscure lymphoma histology [18].\n\nAdmit if B-symptoms with systemic illness, cytopenias, high LDH/uric acid, or unreliable follow-up; otherwise expedited outpatient heme-onc.',
+    recommendation: 'CBC+smear, LDH, uric acid, HIV; CT staging; expedited EXCISIONAL biopsy + heme-onc (adult neck mass that could be head and neck cancer: ENT and needle aspiration first). Avoid empiric steroids.',
+    citation: [8, 9, 18],
     safetyLevel: 'warning',
     confidence: 'recommended',
   },
   {
     id: 'lad-malignancy-excluded',
     type: 'result',
-    module: 2,
+    module: 3,
     title: 'Malignancy — Lower Probability',
     body: 'Soft, mobile, tender nodes without B-symptoms, in a well patient, favor a reactive/infective cause. **But persistence matters:** any node that persists >2\u20134 weeks, keeps enlarging, is supraclavicular, or develops B-symptoms needs referral for biopsy regardless of initial reassurance.\n\nGo back to Rule In / Rule Out and work the next pattern.',
     recommendation: 'Malignancy lower probability now; refer for biopsy if node persists >2-4 wk, enlarges, is supraclavicular, or B-symptoms appear.',
-    citation: [4],
+    citation: [8, 14],
     next: 'lad-triage',
     safetyLevel: 'warning',
     confidence: 'recommended',
   },
-
-  // -------------------- ACUTE HIV --------------------
   {
     id: 'lad-hiv-entry',
     type: 'question',
-    module: 2,
+    module: 3,
     title: 'Acute HIV — Retroviral Syndrome',
     body: 'Acute (primary) HIV presents as **generalized tender lymphadenopathy + fever + maculopapular rash + pharyngitis + myalgias**, typically 2\u20134 weeks after exposure. A 4th-generation Ag/Ab test can be negative in the earliest window \u2014 **HIV RNA (viral load) is the test for suspected acute infection.**',
     options: [
@@ -164,18 +193,18 @@ export const LYMPHADENOPATHY_HUB_NODES: DecisionNode[] = [
   {
     id: 'lad-hiv-verdict',
     type: 'result',
-    module: 2,
+    module: 3,
     title: 'Suspected Acute HIV — Treat',
     body: 'Open [HIV](#/tree/hiv).\n\n**Next steps:**\n- **4th-generation HIV Ag/Ab AND HIV-1 RNA (viral load)** \u2014 RNA detects infection before antibody seroconversion.\n- Counsel + link to care urgently; early ART reduces transmission and reservoir.\n- Screen for co-infections (syphilis, gonorrhea/chlamydia, hepatitis B/C, TB).\n- If a source-exposure is <72 h and ongoing risk, consider PEP; discuss PrEP for future risk.',
     recommendation: '4th-gen Ag/Ab + HIV RNA (viral load); urgent linkage to care + co-infection screen.',
-    citation: [5],
+    citation: [5, 24],
     safetyLevel: 'warning',
     confidence: 'definitive',
   },
   {
     id: 'lad-hiv-excluded',
     type: 'result',
-    module: 2,
+    module: 3,
     title: 'Acute HIV — Unlikely',
     body: 'Without a compatible syndrome or risk exposure, acute HIV is unlikely. **Still send an HIV test as part of any unexplained persistent lymphadenopathy workup** \u2014 it is cheap, high-yield, and part of standard adenopathy evaluation.\n\nGo back to Rule In / Rule Out and work the next pattern.',
     recommendation: 'Acute HIV unlikely; still include HIV testing in any unexplained persistent adenopathy workup.',
@@ -184,12 +213,10 @@ export const LYMPHADENOPATHY_HUB_NODES: DecisionNode[] = [
     safetyLevel: 'warning',
     confidence: 'recommended',
   },
-
-  // -------------------- TB / SUBACUTE --------------------
   {
     id: 'lad-tb-entry',
     type: 'question',
-    module: 2,
+    module: 3,
     title: 'TB / Subacute Constitutional Illness',
     body: 'Weeks of fever, drenching **night sweats**, weight loss, and cough \u2014 with a firm cervical/supraclavicular node (scrofula = TB lymphadenitis) \u2014 point to TB, especially with risk factors (endemic exposure, HIV, immunosuppression, incarceration, homelessness).',
     options: [
@@ -203,7 +230,7 @@ export const LYMPHADENOPATHY_HUB_NODES: DecisionNode[] = [
   {
     id: 'lad-tb-verdict',
     type: 'result',
-    module: 2,
+    module: 3,
     title: 'Suspected TB — Treat',
     body: 'Open [Tuberculosis](#/tree/tuberculosis).\n\n**Next steps:**\n- **Airborne isolation** if any pulmonary features (cough, infiltrate) until active pulmonary TB is excluded.\n- CXR; sputum for AFB smear \u00D7 3 + culture + NAAT if pulmonary; **IGRA or TST**.\n- For isolated TB lymphadenitis (scrofula): node FNA/excisional biopsy with AFB stain, culture, and NAAT.\n- HIV testing (co-infection); notify public health; involve ID for treatment.',
     recommendation: 'Airborne isolation if pulmonary features; CXR + sputum AFB/NAAT + IGRA/TST; node biopsy for scrofula; HIV test + ID/public health.',
@@ -214,7 +241,7 @@ export const LYMPHADENOPATHY_HUB_NODES: DecisionNode[] = [
   {
     id: 'lad-tb-excluded',
     type: 'result',
-    module: 2,
+    module: 3,
     title: 'TB — Unlikely',
     body: 'Absence of constitutional symptoms and TB risk makes TB unlikely. Keep it on the differential for any persistent firm node with night sweats, especially in higher-risk patients \u2014 subacute presentations are easy to miss.\n\nGo back to Rule In / Rule Out and work the next pattern.',
     recommendation: 'TB unlikely now; reconsider for persistent firm node + night sweats or new risk exposure.',
@@ -223,88 +250,83 @@ export const LYMPHADENOPATHY_HUB_NODES: DecisionNode[] = [
     safetyLevel: 'warning',
     confidence: 'recommended',
   },
-
-  // -------------------- REACTIVE --------------------
   {
     id: 'lad-reactive-entry',
     type: 'question',
-    module: 2,
+    module: 3,
     title: 'Reactive Adenopathy — Local Source',
-    body: 'A tender, mobile, soft node with an obvious adjacent infection (pharyngitis, dental, skin/soft-tissue, conjunctivitis, scalp) is most often reactive. Treat the source and reassess. **EBV mononucleosis** (posterior cervical adenopathy + exudative pharyngitis + fatigue \u00B1 splenomegaly) and **cat-scratch** (regional node + cat exposure/papule) are common benign causes without dedicated consults yet.',
+    body: 'A tender, mobile, soft node with an obvious adjacent infection (pharyngitis, dental, skin/soft-tissue, conjunctivitis, scalp) is most often reactive. Treat the source and reassess. **EBV mononucleosis** (posterior cervical adenopathy + exudative pharyngitis + fatigue \u00B1 splenomegaly) and **cat-scratch** (regional node + cat exposure/papule) are common benign causes: see [Mononucleosis](#/tree/adult-pharyngitis/node/ap-mono) and [Cat-scratch Disease](#/tree/acute-lymphadenitis/node/lnad-cat).',
     options: [
       { label: 'Clear local infective source (e.g., pharyngitis)', description: 'Treat the source \u2014 reactive node', next: 'lad-reactive-verdict', urgency: 'routine' },
       { label: 'No source found, node persists', description: 'Undifferentiated \u2014 workup bundle', next: 'lad-rescue', urgency: 'routine' },
     ],
-    citation: [1, 2],
+    citation: [8, 13],
     summary: 'Tender mobile node + local source = reactive; treat source. No source + persistence = workup bundle.',
   },
   {
     id: 'lad-reactive-verdict',
     type: 'result',
-    module: 2,
+    module: 3,
     title: 'Reactive Lymphadenopathy — Treat the Source',
-    body: 'Treat the driving infection and let the node follow:\n\n- **Streptococcal / bacterial pharyngitis** with tender anterior cervical nodes \u2192 open [Adult Pharyngitis](#/tree/adult-pharyngitis).\n- **EBV mononucleosis** (no deep-dive yet): supportive care, avoid amoxicillin (rash), **counsel splenic-precaution / no contact sports \u00D7 3\u20134 weeks** for splenomegaly; monofocal heterophile / EBV serologies.\n- **Cat-scratch (Bartonella)** (no deep-dive yet): usually self-limited; azithromycin for large/symptomatic nodes or immunocompromised.\n- **Skin / dental / scalp source** \u2192 treat the primary infection.\n\n**Safety net:** any node that fails to regress over 2\u20134 weeks, keeps enlarging, or develops B-symptoms needs re-evaluation for biopsy.',
+    body: 'Treat the driving infection and let the node follow:\n\n- **Streptococcal / bacterial pharyngitis** with tender anterior cervical nodes \u2192 open [Adult Pharyngitis](#/tree/adult-pharyngitis).\n- **EBV mononucleosis** ([Mononucleosis](#/tree/adult-pharyngitis/node/ap-mono)): supportive care, avoid amoxicillin (rash), **counsel splenic-precaution / no contact sports \u00D7 4\u20136 weeks** for splenomegaly [15]; heterophile (monospot) or EBV serologies.\n- **Cat-scratch (Bartonella)** ([Cat-scratch Disease](#/tree/acute-lymphadenitis/node/lnad-cat)): usually self-limited, but azithromycin is recommended [13]; in a small trial it shrank nodes faster in the first month, with no difference after that [12].\n- **Skin / dental / scalp source** \u2192 treat the primary infection.\n\n**Safety net:** any node that fails to regress over 2\u20134 weeks, keeps enlarging, or develops B-symptoms needs re-evaluation for biopsy.',
     recommendation: 'Treat the driving infection; EBV \u2192 splenic precautions + avoid amoxicillin; re-evaluate/biopsy if node persists >2-4 wk.',
-    citation: [1, 2],
+    citation: [8, 12, 13, 15, 16],
     confidence: 'recommended',
   },
-
-  // -------------------- PEDIATRIC --------------------
   {
     id: 'lad-peds-entry',
     type: 'question',
-    module: 2,
+    module: 3,
     title: 'Pediatric — Adenitis vs Kawasaki',
-    body: 'In a child, distinguish **acute bacterial cervical adenitis** (unilateral, tender, warm, often staph/strep \u2014 may suppurate) from **Kawasaki disease**, where cervical lymphadenopathy (\u22651.5 cm, usually unilateral) is one of the principal criteria alongside \u22655 days of fever, conjunctivitis, oral changes, rash, and extremity changes.',
+    body: 'In a child, distinguish **acute bacterial cervical adenitis** (unilateral, tender, warm, often staph/strep \u2014 may suppurate) from **Kawasaki disease**, where cervical lymphadenopathy (\u22651.5 cm, usually unilateral) is one of the principal criteria alongside \u22655 days of fever, conjunctivitis, oral changes, rash, and extremity changes. With 4 or more of these features, the diagnosis can be made on day 4 of fever [17]. Prolonged unexplained fever with fewer features can be incomplete Kawasaki disease.',
     options: [
-      { label: '\u22655 days fever + \u22652 Kawasaki features', description: 'Kawasaki suspected \u2014 urgent evaluation', next: 'lad-peds-kawasaki', urgency: 'urgent' },
+      { label: 'Fever with Kawasaki features', description: '\u22655 days with 2 or more features, or fewer days with 4 or more', next: 'lad-peds-kawasaki', urgency: 'urgent' },
       { label: 'Unilateral tender warm node, no Kawasaki criteria', description: 'Bacterial adenitis \u2014 antibiotics \u00B1 I&D', next: 'lad-peds-adenitis', urgency: 'routine' },
     ],
-    citation: [7],
-    summary: '\u22655-day fever + Kawasaki features = urgent (echo, IVIG); unilateral tender node alone = bacterial adenitis.',
+    citation: [7, 17],
+    summary: 'Fever with Kawasaki features = urgent (echo, IVIG); unilateral tender node alone = bacterial adenitis.',
     safetyLevel: 'warning',
   },
   {
     id: 'lad-peds-kawasaki',
     type: 'result',
-    module: 2,
+    module: 3,
     title: 'Kawasaki Disease Suspected — Urgent',
-    body: '\u26A0\uFE0F Full workup in the [Kawasaki Disease consult](#/tree/kawasaki) (incomplete Kawasaki algorithm, steroids, infliximab). **Untreated Kawasaki risks coronary artery aneurysms.**\n\n- **Criteria:** \u22655 days of fever PLUS \u22654 of \u2014 bilateral non-exudative conjunctivitis, oral mucosal changes (strawberry tongue, cracked lips), polymorphous rash, extremity changes (edema/erythema, later periungual peeling), cervical lymphadenopathy \u22651.5 cm. Consider **incomplete Kawasaki** in prolonged unexplained fever with fewer features.\n- **Workup:** CBC, CRP/ESR, LFTs, albumin, urinalysis (sterile pyuria); **urgent echocardiogram**.\n- **Treatment (with pediatrics/cardiology):** **IVIG 2 g/kg** + aspirin; treat within 10 days of fever onset to reduce aneurysm risk. **Admit.**',
+    body: '\u26A0\uFE0F Full workup in the [Kawasaki Disease consult](#/tree/kawasaki) (incomplete Kawasaki algorithm, steroids, infliximab). **Untreated Kawasaki risks coronary artery aneurysms.**\n\n- **Criteria:** \u22655 days of fever PLUS \u22654 of \u2014 bilateral non-exudative conjunctivitis, oral mucosal changes (strawberry tongue, cracked lips), polymorphous rash, extremity changes (edema/erythema, later periungual peeling), cervical lymphadenopathy \u22651.5 cm. With 4 or more features, day 4 of fever is enough [17]. Consider **incomplete Kawasaki** in prolonged unexplained fever with fewer features.\n- **Workup:** CBC, CRP/ESR, LFTs, albumin, urinalysis (sterile pyuria); **urgent echocardiogram**.\n- **Treatment (with pediatrics/cardiology):** **IVIG 2 g/kg** + aspirin; treat within 10 days of fever onset to reduce aneurysm risk. Treat as soon as the diagnosis is made; do not wait for day 10 [17]. **Admit.**',
     recommendation: 'Apply Kawasaki criteria (incl. incomplete); labs + urgent echo; IVIG 2 g/kg + aspirin within 10 days; admit + peds/cardiology.',
-    citation: [7],
+    citation: [7, 17, 22],
     safetyLevel: 'warning',
     confidence: 'recommended',
   },
   {
     id: 'lad-peds-adenitis',
     type: 'result',
-    module: 2,
+    module: 3,
     title: 'Pediatric Bacterial Adenitis — Treat',
-    body: 'Acute unilateral bacterial cervical adenitis (staph/strep) in a child: empiric antibiotics covering staph/strep (and MRSA per local rates) \u2014 e.g., clindamycin or cephalexin; warm compresses; **ultrasound + I&D if fluctuant/abscessed**; close follow-up.\n\n**Return precautions:** airway signs, spreading erythema, worsening fever/toxicity, or failure to improve in 48\u201372 h \u2192 re-image (US/CT), consider IV antibiotics and ENT.\n\nGo back to Rule In / Rule Out if another pattern is still open.',
+    body: 'Acute unilateral bacterial cervical adenitis (staph/strep) in a child: empiric antibiotics covering staph/strep (and MRSA per local rates) \u2014 e.g., clindamycin or cephalexin; warm compresses; **ultrasound + I&D if fluctuant/abscessed**; close follow-up.\n\n**Return precautions:** airway signs, spreading erythema, worsening fever/toxicity, or failure to improve in 48\u201372 h \u2192 re-image (US/CT), consider IV antibiotics and ENT.\n\nOpen [Infected Lymph Node](#/tree/acute-lymphadenitis/node/lnad-abx).\n\nGo back to Rule In / Rule Out if another pattern is still open.',
     recommendation: 'Empiric staph/strep (\u00B1 MRSA) antibiotics; US + I&D if fluctuant; 48-72 h follow-up with airway/spread precautions.',
-    citation: [1, 2],
+    citation: [13],
     next: 'lad-triage',
     safetyLevel: 'warning',
     confidence: 'recommended',
   },
-
   // ============================================================
-  // Module 3 — Rescue / Reassess (Workup Bundle)
+  // Module 4 — Reassess
   // ============================================================
   {
     id: 'lad-rescue',
     type: 'info',
-    module: 3,
+    module: 4,
     title: 'Initial Workup Bundle — Undifferentiated Adenopathy',
-    body: 'No emergency ruled in; the node is undifferentiated. Base the ED workup on pattern and duration:\n\n- **History:** duration, growth rate, B-symptoms (fever, night sweats, weight loss), exposures (cats, TB contacts, travel, sexual history, tick), medications (phenytoin, allopurinol \u2192 drug-induced), constitutional symptoms.\n- **Exam:** localized vs generalized, size, consistency (soft/firm/hard), mobility (mobile vs fixed/matted), supraclavicular check, hepatosplenomegaly.\n- **Labs (targeted):** CBC with differential + peripheral smear, LDH, ESR/CRP, **HIV**, monospot / EBV & CMV serologies per story, and RPR if sexual-risk. Consider Bartonella serology with cat exposure.\n- **The 2\u20134 week rule:** unexplained localized adenopathy that persists beyond 2\u20134 weeks, generalized adenopathy without a clear infective cause, supraclavicular nodes, or hard/fixed/matted nodes \u2192 **refer for excisional biopsy.**\n\n**Reassess** based on results + clinical trajectory.',
-    citation: [1, 2],
+    body: 'No emergency ruled in; the node is undifferentiated. Base the ED workup on pattern and duration:\n\n- **History:** duration, growth rate, B-symptoms (fever, night sweats, weight loss), exposures (cats, TB contacts, travel, sexual history, tick), medications (phenytoin, allopurinol \u2192 drug-induced), constitutional symptoms.\n- **Exam:** localized vs generalized, size, consistency (soft/firm/hard), mobility (mobile vs fixed/matted), supraclavicular check, hepatosplenomegaly.\n- **Labs (targeted):** CBC with differential + peripheral smear, LDH, ESR/CRP, **HIV**, monospot / EBV & CMV serologies per story, and RPR if sexual-risk. Consider Bartonella serology with cat exposure.\n- **The 2\u20134 week rule:** unexplained localized adenopathy that persists beyond 2\u20134 weeks, generalized adenopathy without a clear infective cause, supraclavicular nodes, or hard/fixed/matted nodes \u2192 **refer for excisional biopsy.** In an adult, a neck mass present 2 weeks or more with no infection to explain it is already higher risk: contrast CT and ENT [8].\n\n**Reassess** based on results + clinical trajectory.',
+    citation: [8, 9, 14],
     next: 'lad-reassess',
     summary: 'History (B-symptoms, exposures, drugs) + exam (localized/generalized, consistency, supraclav) + targeted labs. 2-4 wk persistence = biopsy referral.',
   },
   {
     id: 'lad-reassess',
     type: 'question',
-    module: 3,
+    module: 4,
     title: 'Reassess — Results & Trajectory',
     body: 'Integrate history, exam, and available labs. Decide the next step.',
     options: [
@@ -313,85 +335,91 @@ export const LYMPHADENOPATHY_HUB_NODES: DecisionNode[] = [
       { label: 'Airway / toxic features developing', description: 'STOP \u2014 deep-space / sepsis pathway', next: 'lad-deepneck-entry', urgency: 'critical' },
       { label: 'Undifferentiated but well \u2014 needs imaging or time', description: 'Imaging + outpatient plan', next: 'lad-imaging' },
     ],
-    citation: [1, 2],
+    citation: [8, 9],
     summary: 'Benign = discharge; red flags = malignancy pathway; airway/toxic = deep-space; undifferentiated well = image + outpatient.',
   },
-
   // ============================================================
-  // Module 4 — Imaging
+  // Module 5 — Imaging
   // ============================================================
   {
     id: 'lad-imaging',
     type: 'info',
-    module: 4,
+    module: 5,
     title: 'Imaging Decision Cheat-Sheet',
     body: 'Image by the question you are asking:\n\n**Ultrasound (first-line for a discrete node):** characterizes size, shape, hilum (benign reactive nodes keep a fatty hilum; loss of hilum + round shape favors malignancy), and guides FNA/biopsy. Good for pediatric and cervical nodes.\n\n**CT neck with IV contrast:** suspected deep-space infection / abscess (define drainable collection, airway).\n\n**CT chest/abdomen/pelvis with contrast:** malignancy staging, mediastinal mass, generalized adenopathy \u2014 maps nodal burden and finds a primary.\n\n**CXR:** quick screen for mediastinal/hilar adenopathy (lymphoma, TB, sarcoid) and pulmonary TB.\n\n**Tissue beats imaging for diagnosis:** imaging localizes and stratifies, but an **excisional lymph-node biopsy** (not FNA) is the definitive test when lymphoma is suspected.',
-    citation: [1, 4],
+    citation: [8, 9, 11],
     next: 'lad-disposition',
     summary: 'US first for a discrete node; CT neck for deep-space; CT C/A/P for staging; CXR screen. Excisional biopsy is definitive for lymphoma.',
   },
-
   // ============================================================
-  // Module 5 — Disposition
+  // Module 6 — Disposition
   // ============================================================
   {
     id: 'lad-disposition',
     type: 'question',
-    module: 5,
+    module: 6,
     title: 'Disposition',
     body: 'Match disposition to the dominant pattern.',
     options: [
       { label: 'Admit \u2014 deep-space infection, sepsis, oncologic emergency, systemic illness', description: 'Admit per pathway', next: 'lad-dispo-admit', urgency: 'urgent' },
       { label: 'Discharge \u2014 benign/reactive or stable workup with reliable follow-up', description: 'Discharge + biopsy safety net', next: 'lad-dispo-discharge' },
     ],
-    citation: [1, 2],
+    citation: [8, 9],
     summary: 'Admit for infection/sepsis/oncologic emergency/systemic illness; discharge benign with structured follow-up.',
   },
   {
     id: 'lad-dispo-admit',
     type: 'result',
-    module: 5,
+    module: 6,
     title: 'Admit',
     body: 'Admit for: deep-neck-space infection / airway concern, sepsis from a suppurative source, oncologic emergency (SVC syndrome, tumor lysis, leukostasis, symptomatic cytopenias), Kawasaki disease, active TB needing isolation, or any systemically ill patient.\n\n**Service:** ENT / OMFS (deep-space infection); Heme-Onc + Medicine (new malignancy, cytopenias, tumor lysis); Pediatrics + Cardiology (Kawasaki); ID / Medicine (TB, disseminated infection); ICU for airway compromise or shock.\n\n**Handoff:** node characteristics + timeline, B-symptoms, vitals trend, airway status, CBC/smear + LDH/uric acid, imaging findings, antibiotics/IVIG given (drug + time), isolation status, HIV/TB testing pending, biopsy plan.',
     recommendation: 'Admit per dominant pattern; match service; ICU for airway/shock; carry the biopsy + isolation plan in handoff.',
-    citation: [1, 2],
+    citation: [9, 11, 17],
     safetyLevel: 'warning',
     confidence: 'recommended',
   },
   {
     id: 'lad-dispo-discharge',
     type: 'result',
-    module: 5,
+    module: 6,
     title: 'Discharge — With a Biopsy Safety Net',
     body: 'Discharge when: well-appearing, no airway/sepsis/oncologic-emergency features, a plausible benign/reactive cause or a stable workup in progress, and **reliable follow-up secured**.\n\n**Before discharge:** (1) document node size / character / location, (2) send / plan the targeted labs (incl. HIV), (3) treat any local source, (4) **written return precautions**, (5) **explicit follow-up with a hard 2\u20134 week re-evaluation**, and (6) referral pathway for excisional biopsy if the node does not regress.\n\n**Return precautions:** rapidly enlarging node, hard/fixed node, drenching night sweats / fevers / weight loss, easy bruising or bleeding, facial/neck swelling or breathing difficulty (SVC / airway), or trismus / drooling. Counsel: "Most swollen glands settle in a couple of weeks. If this one keeps growing, gets hard, or you get night sweats or weight loss, you need to be seen again for a biopsy."',
     recommendation: 'Discharge only if well + reliable follow-up; document node, send HIV + targeted labs, mandatory 2-4 wk recheck + biopsy pathway.',
-    citation: [1, 2],
+    citation: [8, 9],
     confidence: 'recommended',
+    next: 'lad-negative',
   },
 ];
 
 export const LYMPHADENOPATHY_HUB_CRITICAL_ACTIONS = [
   { text: 'Airway first: suppurative node + trismus / stridor / neck swelling = deep-neck-space infection \u2014 secure airway + IV antibiotics before CT.', nodeId: 'lad-deepneck-entry' },
-  { text: 'Hard/fixed/matted or supraclavicular node + B-symptoms \u2192 malignancy workup; arrange EXCISIONAL biopsy (not FNA). Avoid empiric steroids on an undiagnosed node.', nodeId: 'lad-malignancy-entry' },
+  { text: 'Hard/fixed/matted or supraclavicular node + B-symptoms \u2192 malignancy workup; for lymphoma arrange EXCISIONAL biopsy (not FNA). Avoid empiric steroids on an undiagnosed node.', nodeId: 'lad-malignancy-entry' },
   { text: 'Suspected acute HIV: send 4th-gen Ag/Ab AND HIV RNA \u2014 RNA detects infection before antibody seroconversion.', nodeId: 'lad-hiv-entry' },
   { text: 'The 2\u20134 week rule: any node that persists, enlarges, is supraclavicular, or brings B-symptoms needs biopsy referral \u2014 never discharge without a hard recheck.', nodeId: 'lad-dispo-discharge' },
 ];
 
 export const LYMPHADENOPATHY_HUB_CITATIONS: Citation[] = [
-  { num: 1, text: 'Gaddey HL, Riegel AM. Unexplained Lymphadenopathy: Evaluation and Differential Diagnosis. Am Fam Physician. 2016;94(11):896-903.' },
-  { num: 2, text: 'Freeman AM, Matto P. Adenopathy. In: StatPearls. Treasure Island (FL): StatPearls Publishing; 2023.' },
-  { num: 3, text: 'Brook I. Microbiology and management of deep neck infections. Curr Infect Dis Rep. 2015;17(11):47.' },
-  { num: 4, text: 'Zelenetz AD, Gordon LI, Abramson JS, et al. NCCN Clinical Practice Guidelines in Oncology: B-Cell Lymphomas. J Natl Compr Canc Netw. 2019;17(6):650-661.' },
-  { num: 5, text: 'DHHS Panel on Antiretroviral Guidelines for Adults and Adolescents. Guidelines for the Use of Antiretroviral Agents in Adults and Adolescents with HIV. 2023.' },
+  { num: 5, text: 'Panel on Antiretroviral Guidelines for Adults and Adolescents. Guidelines for the Use of Antiretroviral Agents in Adults and Adolescents With HIV: Acute and Recent (Early) HIV Infection. US Department of Health and Human Services. https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/acute-and-recent-early-hiv-infection' },
   { num: 6, text: 'Lewinsohn DM, Leonard MK, LoBue PA, et al. Official ATS/IDSA/CDC Clinical Practice Guidelines: Diagnosis of Tuberculosis in Adults and Children. Clin Infect Dis. 2017;64(2):e1-e33.' },
   { num: 7, text: 'McCrindle BW, Rowley AH, Newburger JW, et al. Diagnosis, Treatment, and Long-Term Management of Kawasaki Disease: AHA Scientific Statement. Circulation. 2017;135(17):e927-e999.' },
+  { num: 8, text: 'Pynnonen MA, Gillespie MB, Roman B, et al. Clinical Practice Guideline: Evaluation of the Neck Mass in Adults. Otolaryngol Head Neck Surg. 2017;157(2_suppl):S1-S30. doi:10.1177/0194599817722550.' },
+  { num: 9, text: 'Fox CP, Chaganti S, McIlroy G, et al. The management of newly diagnosed large B-cell lymphoma: A British Society for Haematology Guideline. Br J Haematol. 2024. doi:10.1111/bjh.19273.' },
+  { num: 10, text: 'UNASYN (ampicillin sodium and sulbactam sodium) US prescribing information. https://www.accessdata.fda.gov/drugsatfda_docs/label/2008/050608s029lbl.pdf' },
+  { num: 11, text: 'Huang TT, Liu TC, Chen PR, et al. Deep neck infection: analysis of 185 cases. Head Neck. 2004;26(10):854-860. doi:10.1002/hed.20014.' },
+  { num: 12, text: 'Bass JW, Freitas BC, Freitas AD, et al. Prospective randomized double blind placebo-controlled evaluation of azithromycin for treatment of cat-scratch disease. Pediatr Infect Dis J. 1998;17(6):447-452.' },
+  { num: 13, text: 'Stevens DL, Bisno AL, Chambers HF, et al. Practice Guidelines for the Diagnosis and Management of Skin and Soft Tissue Infections: 2014 Update by the IDSA. Clin Infect Dis. 2014;59(2):e10-e52.' },
+  { num: 14, text: 'Fijten GH, Blijham GH. Unexplained lymphadenopathy in family practice. J Fam Pract. 1988;27(4):373-376. PMID: 3049914.' },
+  { num: 15, text: 'Toti JMA, Gatti B, Hunjan I, et al. Splenic rupture or infarction associated with Epstein-Barr virus infectious mononucleosis: a systematic literature review. Swiss Med Wkly. 2023;153:40081. doi:10.57187/smw.2023.40081.' },
+  { num: 16, text: 'Chovel-Sella A, Ben Tov A, Lahav E, et al. Incidence of rash after amoxicillin treatment in children with infectious mononucleosis. Pediatrics. 2013;131(5):e1424-e1427. doi:10.1542/peds.2012-1575.' },
+  { num: 17, text: 'Gorelik M, Chung SA, Ardalan K, et al. 2021 American College of Rheumatology/Vasculitis Foundation Guideline for the Management of Kawasaki Disease. Arthritis Care Res. 2022;74(4):538-548. doi:10.1002/acr.24838.' },
+  { num: 18, text: 'Borenstein SH, Gerstle T, Malkin D, et al. The effects of prebiopsy corticosteroid treatment on the diagnosis of mediastinal lymphoma. J Pediatr Surg. 2000;35(6):973-976. doi:10.1053/jpsu.2000.6945.' },
+  { num: 19, text: 'Coiffier B, Altman A, Pui CH, et al. Guidelines for the management of pediatric and adult tumor lysis syndrome: an evidence-based review. J Clin Oncol. 2008;26(16):2767-2778. doi:10.1200/JCO.2007.15.0177.' },
+  { num: 20, text: 'Kucukardali Y, Solmazgul E, Kunter E, et al. Kikuchi-Fujimoto Disease: analysis of 244 cases. Clin Rheumatol. 2007;26(1):50-54. doi:10.1007/s10067-006-0230-5.' },
+  { num: 21, text: 'Crouser ED, Maier LA, Wilson KC, et al. Diagnosis and Detection of Sarcoidosis. An Official American Thoracic Society Clinical Practice Guideline. Am J Respir Crit Care Med. 2020;201(8):e26-e51.' },
+  { num: 22, text: 'Centers for Disease Control and Prevention. Clinical Overview of Kawasaki Disease. https://www.cdc.gov/kawasaki/hcp/clinical-overview/index.html' },
+  { num: 23, text: 'National Cancer Institute. Adult Hodgkin Lymphoma Treatment (PDQ), Health Professional Version. https://www.cancer.gov/types/lymphoma/hp/adult-hodgkin-treatment-pdq' },
+  { num: 24, text: 'Centers for Disease Control and Prevention. Antiretroviral Postexposure Prophylaxis After Sexual, Injection Drug Use, or Other Nonoccupational Exposure to HIV: CDC Recommendations, United States, 2025. MMWR Recomm Rep. 2025.' },
 ];
 
 export const LYMPHADENOPATHY_HUB_NODE_COUNT = LYMPHADENOPATHY_HUB_NODES.length;
-export const LYMPHADENOPATHY_HUB_MODULE_LABELS = [
-  'Sick Check',
-  'Rule In / Rule Out',
-  'Workup Bundle',
-  'Imaging',
-  'Disposition',
-];
+export const LYMPHADENOPATHY_HUB_MODULE_LABELS = ['Sick Check', 'Ask & Workup', 'Next Step', 'Reassess', 'Imaging', 'Disposition'];

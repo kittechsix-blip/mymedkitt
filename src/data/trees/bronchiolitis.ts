@@ -52,7 +52,7 @@ export const BRONCHIOLITIS_NODES: DecisionNode[] = [
     type: 'result',
     module: 1,
     title: 'Not Eligible for Standard Pathway',
-    body: 'This pathway applies to previously healthy infants with first-episode bronchiolitis. Patients with significant comorbidities require **individualized evaluation and management**.\n\nConsider:\n\u2022 Subspecialty consultation\n\u2022 Alternative diagnoses (reactive airway disease, pertussis, foreign body)\n\u2022 Management guided by underlying condition',
+    body: 'This pathway applies to previously healthy infants with first-episode bronchiolitis. Patients with significant comorbidities require **individualized evaluation and management**.\n\nConsider:\n\u2022 Subspecialty consultation\n\u2022 Alternative diagnoses (reactive airway disease, [pertussis](#/tree/pertussis), foreign body)\n\u2022 Management guided by underlying condition',
     recommendation: 'Individualized management required. Consider subspecialty consult.',
     confidence: 'recommended',
     citation: [1],

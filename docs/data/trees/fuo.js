@@ -248,7 +248,7 @@ export const FUO_NODES = [
         type: 'info',
         module: 4,
         title: 'Lymphadenopathy/Splenomegaly Workup',
-        body: '**DIFFERENTIAL:**\n• Lymphoma (Hodgkin, Non-Hodgkin)\n• Tuberculosis\n• Castleman disease\n• Kikuchi disease\n• Sarcoidosis\n• Infectious mononucleosis (EBV, CMV)\n• HIV\n• Systemic lupus erythematosus\n\n**DIRECTED WORKUP:**\n• **Lymph node biopsy** — excisional preferred over FNA\n• CT chest/abdomen/pelvis with contrast\n• EBV/CMV serologies\n• HIV serology\n• Quantiferon/PPD\n• LDH (lymphoma marker)\n• ACE level (sarcoidosis)\n• ANA, dsDNA (SLE)\n\n**TISSUE IS THE ISSUE:**\nIf accessible adenopathy present, proceed to biopsy early.',
+        body: '**DIFFERENTIAL:**\n• [Lymphoma](#/tree/new-leukemia-lymphoma) (Hodgkin, Non-Hodgkin)\n• Tuberculosis\n• Castleman disease\n• Kikuchi disease\n• Sarcoidosis\n• Infectious mononucleosis (EBV, CMV)\n• HIV\n• Systemic lupus erythematosus\n\n**DIRECTED WORKUP:**\n• **Lymph node biopsy** — excisional preferred over FNA\n• CT chest/abdomen/pelvis with contrast\n• EBV/CMV serologies\n• HIV serology\n• Quantiferon/PPD\n• LDH (lymphoma marker)\n• ACE level (sarcoidosis)\n• ANA, dsDNA (SLE)\n\n**TISSUE IS THE ISSUE:**\nIf accessible adenopathy present, proceed to biopsy early.',
         citation: [1, 2, 6],
         next: 'fuo-advanced',
         summary: 'Adenopathy/splenomegaly: lymphoma, TB, Castleman, EBV/CMV, HIV, sarcoid, SLE; excisional lymph node biopsy is key diagnostic step',

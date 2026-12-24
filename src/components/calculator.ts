@@ -13,6 +13,10 @@ import { MUCORMYCOSIS_CALCULATORS } from '../data/mucormycosis-calculators.js';
 import { SINUSITIS_COMPLICATIONS_CALCULATORS } from '../data/sinusitis-complications-calculators.js';
 import { FACIAL_FRACTURES_CALCULATORS } from '../data/facial-fractures-calculators.js';
 import { ODONTOGENIC_INFECTION_CALCULATORS } from '../data/odontogenic-infection-calculators.js';
+import { MH_DANTROLENE_CALCULATOR } from '../data/malignant-hyperthermia-calculators.js';
+import { PEDS_DEHYDRATION_SCALE_CALCULATOR } from '../data/peds-gastroenteritis-calculators.js';
+import { MIRELS_CALCULATOR } from '../data/bone-metastasis-calculators.js';
+import { FLEISCHNER_NODULE_CALCULATOR } from '../data/lung-mass-calculators.js';
 import { PAROTITIS_MUMPS_CALCULATORS } from '../data/parotitis-mumps-calculators.js';
 import { AGS_TIMELINE, AGS_DISCHARGE } from '../data/alpha-gal-calculators.js';
 import { POLYDIPSIA_LABS, POLYDIPSIA_TREND } from '../data/polydipsia-calculators.js';
@@ -46688,6 +46692,10 @@ const HS_COMORBIDITY_SCREEN_CALCULATOR: CalculatorDefinition = {
 
 import { IV_KPHOS } from './iv-potassium-phosphate.js';
 const CALCULATORS: Record<string, CalculatorDefinition> = {
+  'mh-dantrolene': MH_DANTROLENE_CALCULATOR,
+  'peds-dehydration-scale': PEDS_DEHYDRATION_SCALE_CALCULATOR,
+  'mirels': MIRELS_CALCULATOR,
+  'fleischner-nodule': FLEISCHNER_NODULE_CALCULATOR,
   'iv-potassium-phosphate': IV_KPHOS,
   'ft-loss-assessment': FIRST_TRIMESTER_LOSS_ASSESSMENT_CALCULATOR,
   'renal-colic-disposition': RENAL_COLIC_DISPOSITION_CALCULATOR,

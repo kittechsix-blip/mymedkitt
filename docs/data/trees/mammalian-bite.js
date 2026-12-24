@@ -41,7 +41,7 @@ export const MAMMALIAN_BITE_NODES = [
         type: 'info',
         module: 2,
         title: 'Cat Bite',
-        body: '**Cat Bites — Highest Infection Risk:**\n\n**Why more dangerous than dog bites:**\n• Sharp teeth cause deep puncture wounds\n• Inoculate bacteria deep into tissue\n• Cannot adequately irrigate puncture wounds\n• Infection rate: 30-50% (vs 5-20% dog)\n\n**Microbiology:**\n• Pasteurella multocida (75%) — rapid onset cellulitis\n• Staphylococcus, Streptococcus\n• Bartonella henselae (cat scratch disease)\n• Anaerobes\n\n**Clinical pearls:**\n• Pasteurella causes rapid infection (<24h)\n• Cat bites to hand very high risk\n• Tenosynovitis, septic arthritis common\n• Consider admission for hand bites\n\n**ALL cat bites should receive prophylactic antibiotics.** [1][2][3]',
+        body: '**Cat Bites — Highest Infection Risk:**\n\n**Why more dangerous than dog bites:**\n• Sharp teeth cause deep puncture wounds\n• Inoculate bacteria deep into tissue\n• Cannot adequately irrigate puncture wounds\n• Infection rate: 30-50% (vs 5-20% dog)\n\n**Microbiology:**\n• Pasteurella multocida (75%) — rapid onset cellulitis\n• Staphylococcus, Streptococcus\n• Bartonella henselae ([cat scratch disease](#/tree/acute-lymphadenitis))\n• Anaerobes\n\n**Clinical pearls:**\n• Pasteurella causes rapid infection (<24h)\n• Cat bites to hand very high risk\n• Tenosynovitis, septic arthritis common\n• Consider admission for hand bites\n\n**ALL cat bites should receive prophylactic antibiotics.** [1][2][3]',
         next: 'mb-wound-assessment',
         citation: [1, 2, 3],
         safetyLevel: 'warning',

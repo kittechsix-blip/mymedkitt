@@ -295,4 +295,73 @@ export const GOLD: GoldQuestion[] = [
   { q: 'next step pneumothorax', expect: ['tree:pneumothorax', 'info:ptx-summary'] },
   { q: 'dka next step in management', expect: ['tree:dka'] },
   { q: 'workup syncope', expect: ['tree:syncope', 'info:syncope-summary'] },
+  // Heart Block & Slow Sinus Rhythm
+  { q: 'mobitz 2 does it need a pacemaker', expect: ['node:heart-block/hb-high', 'tree:heart-block', 'node:pacemaker/pm-indications'] },
+  { q: 'symptomatic bradycardia drip after atropine', expect: ['node:heart-block/hb-drugs', 'tree:heart-block'] },
+  { q: 'first degree av block can they go home', expect: ['tree:heart-block'] },
+  // BRASH Syndrome
+  { q: 'brash syndrome', expect: ['tree:brash-syndrome'] },
+  { q: 'bradycardic on metoprolol with AKI and potassium 6', expect: ['node:brash-syndrome/brash-recognize', 'tree:brash-syndrome'] },
+  { q: 'brash atropine not working what drip', expect: ['node:brash-syndrome/brash-drips', 'tree:brash-syndrome'] },
+  // Organophosphate & Cholinergic Toxicity
+  { q: 'organophosphate poisoning atropine endpoint', expect: ['node:cholinergic-toxicity/chol-atropine', 'tree:cholinergic-toxicity'] },
+  { q: 'pralidoxime carbamate', expect: ['node:cholinergic-toxicity/chol-oxime', 'tree:cholinergic-toxicity', 'drug:pralidoxime'] },
+  { q: 'nerve agent vapor exposure discharge', expect: ['node:cholinergic-toxicity/chol-mild', 'tree:cholinergic-toxicity'] },
+  // Malignant Hyperthermia
+  { q: 'dantrolene dose malignant hyperthermia', expect: ['node:malignant-hyperthermia/mh-dantrolene', 'tree:malignant-hyperthermia', 'calc:mh-dantrolene', 'drug:dantrolene'] },
+  { q: 'masseter spasm after succinylcholine', expect: ['node:malignant-hyperthermia/mh-masseter', 'tree:malignant-hyperthermia'] },
+  { q: 'dantrolene 20 mg vial how much water', expect: ['node:malignant-hyperthermia/mh-dantrolene', 'tree:malignant-hyperthermia', 'calc:mh-dantrolene'] },
+  // Pertussis (Whooping Cough)
+  { q: 'whooping cough azithromycin dose infant', expect: ['tree:pertussis'] },
+  { q: 'who needs prophylaxis after pertussis exposure', expect: ['node:pertussis/pert-contacts', 'tree:pertussis'] },
+  // Acute Bronchitis & Lingering Cough
+  { q: 'does bronchitis need antibiotics', expect: ['node:acute-bronchitis/bron-treat', 'tree:acute-bronchitis', 'info:acute-bronchitis-steps'] },
+  { q: 'lisinopril cough how long to resolve', expect: ['node:acute-bronchitis/bron-ace', 'tree:acute-bronchitis'] },
+  // Gastroenteritis & Dehydration in Children
+  { q: 'how much oral rehydration for a dehydrated child', expect: ['tree:peds-gastroenteritis'] },
+  { q: 'ondansetron dose by weight child vomiting', expect: ['tree:peds-gastroenteritis', 'drug:ondansetron'] },
+  { q: 'clinical dehydration scale', expect: ['tree:peds-gastroenteritis', 'calc:peds-dehydration-scale'] },
+  // Ischemic Colitis
+  { q: 'ischemic colitis antibiotics', expect: ['tree:ischemic-colitis'] },
+  { q: 'crampy pain then maroon stool older patient colon ischemia', expect: ['tree:ischemic-colitis'] },
+  { q: 'when does colon ischemia need surgery', expect: ['tree:ischemic-colitis'] },
+  // PRES (Posterior Reversible Encephalopathy)
+  { q: 'seizure and blurred vision on tacrolimus', expect: ['tree:pres'] },
+  { q: 'what triggers PRES', expect: ['node:pres/pres-trigger', 'tree:pres', 'info:pres-steps'] },
+  // Basilar & Posterior Circulation Stroke
+  { q: 'basilar occlusion thrombectomy time window', expect: ['node:basilar-occlusion/bao-evt', 'tree:basilar-occlusion'] },
+  { q: 'cerebellar stroke getting drowsy', expect: ['node:basilar-occlusion/bao-cerebellar', 'tree:basilar-occlusion'] },
+  { q: 'NIHSS 0 can it still be a stroke ataxia', expect: ['tree:basilar-occlusion'] },
+  // Superficial & Arm Vein Thrombosis
+  { q: 'superficial thrombophlebitis in the leg do I anticoagulate', expect: ['tree:superficial-vein-thrombosis'] },
+  { q: 'PICC line arm clot do I pull the line', expect: ['tree:superficial-vein-thrombosis'] },
+  { q: 'fondaparinux dose superficial vein clot', expect: ['tree:superficial-vein-thrombosis', 'drug:fondaparinux'] },
+  // Psoas Abscess & Pyomyositis
+  { q: 'fever flank pain pain on hip extension', expect: ['tree:psoas-abscess'] },
+  { q: 'psoas abscess empiric antibiotics', expect: ['node:psoas-abscess/psoas-abx', 'tree:psoas-abscess'] },
+  { q: 'does a small iliopsoas abscess need drainage', expect: ['node:psoas-abscess/psoas-drain', 'tree:psoas-abscess'] },
+  // SCFE & Perthes Disease
+  { q: 'teenager with knee pain and normal knee exam', expect: ['tree:scfe'] },
+  { q: 'which xray views for slipped capital femoral epiphysis', expect: ['node:scfe/scfe-films', 'tree:scfe'] },
+  { q: 'child 6 with limp for weeks perthes', expect: ['tree:scfe'] },
+  // Bone Metastasis & Pathologic Fracture
+  { q: 'lytic lesion femur will it break', expect: ['tree:bone-metastasis'] },
+  { q: 'new lytic bone lesion no known cancer', expect: ['node:bone-metastasis/bmet-unknown', 'tree:bone-metastasis'] },
+  { q: 'mirels score', expect: ['tree:bone-metastasis', 'calc:mirels'] },
+  // Infected Lymph Node & Cat-Scratch Disease
+  { q: 'cat scratch azithromycin dose child', expect: ['node:acute-lymphadenitis/lnad-cat', 'tree:acute-lymphadenitis', 'drug:azithromycin'] },
+  { q: 'red streak up arm with tender node', expect: ['node:acute-lymphadenitis/lnad-streak', 'tree:acute-lymphadenitis'] },
+  { q: 'child painless purple neck node for weeks', expect: ['node:acute-lymphadenitis/lnad-ntm', 'tree:acute-lymphadenitis'] },
+  // New Leukemia or Lymphoma
+  { q: 'blasts on smear new patient what do I do', expect: ['tree:new-leukemia-lymphoma'] },
+  { q: 'when to start ATRA', expect: ['node:new-leukemia-lymphoma/leuk-apl', 'tree:new-leukemia-lymphoma', 'info:new-leukemia-lymphoma-steps', 'info:new-leukemia-lymphoma-stop', 'drug:atra'] },
+  { q: 'steroids before lymph node biopsy lymphoma', expect: ['node:new-leukemia-lymphoma/leuk-nodes', 'tree:new-leukemia-lymphoma'] },
+  // Postpartum Psychosis & Mania
+  { q: 'new mom not sleeping and saying strange things about the baby', expect: ['tree:postpartum-psychosis'] },
+  { q: 'can she breastfeed on lithium', expect: ['node:postpartum-psychosis/ppp-medicines', 'tree:postpartum-psychosis'] },
+  { q: 'thoughts of harming her baby', expect: ['tree:postpartum-psychosis'] },
+  // Lung Cancer & Lung Nodule
+  { q: '7 mm lung nodule on CT what follow up', expect: ['tree:lung-mass'] },
+  { q: 'new lung mass in smoker what to order', expect: ['tree:lung-mass'] },
+  { q: 'Fleischner guidelines', expect: ['tree:lung-mass'] },
 ];

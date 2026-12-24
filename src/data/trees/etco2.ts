@@ -818,7 +818,7 @@ Compare each reading with this patient's own earlier readings and with a blood g
 | Return of circulation in arrest | An abrupt and sustained rise [6] |
 | Sodium bicarbonate | Median peak 21 to 41 mmHg within about 35 seconds; lasted a median 420 seconds [12] |
 | Tourniquet release (9 patients) | ETCO2 and PaCO2 rose within 1 minute; ETCO2 took a mean of 13 minutes 7 seconds to return to baseline [47] |
-| Malignant hyperthermia | Increased ETCO2 with signs of increased CO2 production in a case report. A rising minute ventilation need and a negative arterial to end-tidal gradient were suggested as clues [48] |`,
+| [Malignant hyperthermia](#/tree/malignant-hyperthermia) | Increased ETCO2 with signs of increased CO2 production in a case report. A rising minute ventilation need and a negative arterial to end-tidal gradient were suggested as clues [48] |`,
     recommendation: 'A rise means more CO2 is coming back than is being cleared. Check the breathing rate and what was just given or released, and think of malignant hyperthermia if it comes with other signs of high CO2 production.',
     confidence: 'recommended',
     citation: [6, 12, 43, 47, 48],

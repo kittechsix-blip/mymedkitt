@@ -1,0 +1,171 @@
+// myMedKitt: Infected Lymph Node & Cat-Scratch Disease
+// 4 modules: Assess → Identify → Treat → Disposition
+
+import type { DecisionNode } from '../../models/types.js';
+import type { Citation } from './neurosyphilis.js';
+
+export const ACUTE_LYMPHADENITIS_CRITICAL_ACTIONS = [
+  { text: 'Check the airway and look for deep neck spread', nodeId: 'lnad-start' },
+  { text: 'Ultrasound a fluctuant or doubtful node before cutting', nodeId: 'lnad-drain' },
+  { text: 'Purple node for weeks in a child: do not incise it', nodeId: 'lnad-ntm' },
+  { text: 'A node that does not settle needs a biopsy plan', nodeId: 'lnad-persist' },
+];
+
+export const ACUTE_LYMPHADENITIS_NODES: DecisionNode[] = [
+  {
+    id: 'lnad-start',
+    type: 'info',
+    module: 1,
+    title: 'Infected Lymph Node',
+    body: '[Lymph Node Infection Steps Summary](#/info/acute-lymphadenitis-steps)\n\n**Act now**\n\n• Drooling, stridor, muffled voice, trismus, neck stiffness or swelling of the floor of mouth: [Deep Neck Infection](#/tree/deep-neck-infection)\n• Hypotension or looks septic: [Sepsis](#/tree/sepsis)\n• Pain out of proportion, dusky or blistered skin: [Necrotizing Fasciitis](#/tree/necrotizing-fasciitis)\n• Groin node with a genital ulcer: [STI](#/tree/sti-comprehensive)\n• Child with days of fever plus red eyes, red lips, rash or swollen hands: [Kawasaki](#/tree/kawasaki)\n\n**Ask:** how long, cat or kitten, bite or scratch, tick or animal handling, sore tooth or throat, TB risk, HIV risk, night sweats and weight loss.',
+    citation: [1],
+    next: 'lnad-type',
+    summary: 'Rule out an airway or deep neck problem, then find the source',
+    safetyLevel: 'warning',
+  },
+  {
+    id: 'lnad-type',
+    type: 'question',
+    module: 2,
+    title: 'What Are You Looking At?',
+    body: 'Examine the whole area the node drains: scalp, teeth, throat, hands, feet and skin.',
+    citation: [1],
+    options: [
+      { label: 'Hot, tender, enlarged node', next: 'lnad-drain' },
+      { label: 'Red streak up a limb', next: 'lnad-streak', urgency: 'urgent' },
+      { label: 'Cat or kitten exposure, papule, late node', next: 'lnad-cat' },
+      { label: 'Child, painless or purple node for weeks', next: 'lnad-ntm' },
+      { label: 'Hard, not tender, or not settling', next: 'lnad-persist', urgency: 'urgent' },
+    ],
+    summary: 'Sort by look and time course before choosing an antibiotic',
+  },
+  {
+    id: 'lnad-drain',
+    type: 'question',
+    module: 3,
+    title: 'Ultrasound: Is There Pus?',
+    body: 'Scan any node that is fluctuant, very swollen or not responding.\n\nIn children with skin and soft tissue infection, point-of-care ultrasound found abscess with sensitivity 90% and specificity 80%, against 84% and 69% for exam alone. [3] These studies were of skin infection, not lymph nodes.',
+    citation: [3],
+    options: [
+      { label: 'No drainable collection', next: 'lnad-abx' },
+      { label: 'Liquid collection', next: 'lnad-pus', urgency: 'urgent' },
+      { label: 'Looks like mycobacterial infection', description: 'Child, weeks of painless or purple swelling', next: 'lnad-ntm' },
+    ],
+    summary: 'Scan before you cut: pus changes the plan',
+  },
+  {
+    id: 'lnad-pus',
+    type: 'info',
+    module: 3,
+    title: 'Drain or Needle',
+    body: '**Before you touch it**\n\n• Neck: know where the vessels and nerves are. Deep, parotid or submandibular collections go to ENT\n• Weeks of painless or purple swelling in a child: stop, [do not incise](#/node/lnad-ntm)\n\n**Choices**\n\n• **Skin abscess:** incision and drainage. In a trial of skin abscesses, not nodes, ultrasound-guided needle aspiration worked in only 25% [1]\n• **Suppurative neck node in a child:** needle aspiration is an option. In a series of 38 children, one puncture each, 2 re-accumulated [4]\n• **Stable child, small collection:** IV antibiotics first worked as well as surgery in a matched series of 20 pairs; aspirate with image guidance if not improving [5]\n\nSend pus for Gram stain and culture. Ask for mycobacterial stain and culture if the story is slow.',
+    citation: [1, 4, 5],
+    next: 'lnad-abx',
+    summary: 'Drain skin abscesses; a child with a pus-filled node can be aspirated',
+  },
+  {
+    id: 'lnad-abx',
+    type: 'info',
+    module: 3,
+    title: 'Antibiotics',
+    body: 'Cover **streptococci and S. aureus** for a hot, tender node with a skin or throat source. [1]\n\n| Situation | What to do |\n|---|---|\n| Skin or scalp source | Cephalexin: [adult](#/drug/cephalexin/cellulitis), [Cellulitis](#/tree/cellulitis) |\n| Child | Dose from [Pediatric Skin Infection](#/tree/peds-ssti) |\n| MRSA risk or SIRS | Add MRSA cover: [Cellulitis](#/tree/cellulitis) [1] |\n| Tooth source | [Dental Infection](#/tree/odontogenic-infection) |\n| Sore throat source | [Pharyngitis](#/tree/adult-pharyngitis) |\n| Cat or dog bite | Amoxicillin-clavulanate: [Bites](#/tree/mammalian-bite) [1] |\n| Cat scratch disease | [Azithromycin](#/node/lnad-cat) [1] |\n\n**MRSA risk** [1]: penetrating trauma, MRSA elsewhere or nasal carriage, injection drug use, SIRS.\n\n**After drainage of a skin abscess** add an antibiotic when there is SIRS. [1]\n\nArrange a recheck. A node that is no better needs a scan, a new look for pus and a second thought about the cause.',
+    citation: [1],
+    next: 'lnad-dispo',
+    summary: 'Cover strep and staph, and add MRSA cover when the risks are there',
+  },
+  {
+    id: 'lnad-streak',
+    type: 'info',
+    module: 3,
+    title: 'Red Streak Up the Limb',
+    body: 'Lymphangitis with a tender node often travels with cellulitis. [1]\n\n**Do**\n\n• Find the portal: web space, nail fold, puncture, bite\n• Mark the edge of the redness and the top of the streak with the time\n• Check temperature, pulse, breathing rate and mental status for sepsis\n• Treat as cellulitis with streptococcal cover: [Cellulitis](#/tree/cellulitis) [1]\n• After a cat or dog bite, think of Pasteurella: [Bites](#/tree/mammalian-bite) [1]\n• Hand source: look for tendon sheath and deep space infection: [Hand Infections](#/tree/hand-infections)\n\n**Admit** for concern about a deeper or necrotizing infection, severe immune compromise, poor ability to take treatment, or failure as an outpatient. [1]',
+    citation: [1],
+    next: 'lnad-dispo',
+    summary: 'Find the entry point, mark it, and treat for strep',
+    safetyLevel: 'warning',
+  },
+  {
+    id: 'lnad-cat',
+    type: 'info',
+    module: 3,
+    title: 'Cat-Scratch Disease',
+    body: '**Picture** [1]\n\n• Papule or pustule 3 to 30 days after a scratch or bite\n• Draining node enlarges about 3 weeks after inoculation\n• About 10% of nodes suppurate\n• Usually settles in 1 to 6 months\n\n**Test:** Bartonella serology supports the diagnosis but cross-reacts. PCR is an option. [1]\n\n**Treat with azithromycin** [1]: [dosing](#/drug/azithromycin/cat-scratch)\n\n| Weight | Day 1 | Days 2 to 5 |\n|---|---|---|\n| Over 45 kg | 500 mg | 250 mg daily |\n| Under 45 kg | 10 mg/kg | 5 mg/kg daily |\n\nIn a placebo-controlled trial of 29 patients, the node shrank by 80% within 30 days in 7 of 14 treated and 1 of 15 untreated. After 30 days there was no difference. [2]\n\n**Look further** for fever that persists, eye, brain, liver, spleen, bone or lung findings. These occur in 2% or fewer. [1]\n\n**Immunocompromised:** think of bacillary angiomatosis and call infectious disease. [1]',
+    citation: [1, 2],
+    next: 'lnad-dispo',
+    summary: 'Azithromycin for 5 days shrinks the node faster',
+  },
+  {
+    id: 'lnad-ntm',
+    type: 'info',
+    module: 3,
+    title: 'Child With a Slow, Painless Node',
+    body: '**Think of nontuberculous mycobacteria** [6][7]\n\n• Painless, one-sided swelling, usually without fever [7]\n• Skin turns violet, becomes fluctuant and may open to the surface [6]\n\n**Do not do a simple incision and drainage.** Without curettage it was followed by prolonged wound discharge and thick scarring. [8]\n\n**Do**\n\n• Refer to pediatric ENT or surgery and infectious disease\n• Consider TB and test for it: [Tuberculosis](#/tree/tuberculosis)\n• Ultrasound is the usual first imaging [6]\n\n**What the specialists weigh**\n\n• Complete excision cured 96%, against 66% with 12 weeks of antibiotics, in a trial of 100 children [9]\n• Surgery carried wound infection and facial nerve risk [9]\n• Watchful waiting healed about as fast as antibiotics (40 and 36 weeks) in advanced disease [10]',
+    citation: [6, 7, 8, 9, 10],
+    next: 'lnad-dispo',
+    summary: 'Do not incise it: refer for excision or observation',
+    safetyLevel: 'warning',
+  },
+  {
+    id: 'lnad-persist',
+    type: 'info',
+    module: 2,
+    title: 'Node That Does Not Settle',
+    body: '**Treat as possible cancer** in an adult with a persistent neck mass and no clear infection. Most persistent adult neck masses are neoplasms. [11]\n\n**Get biopsy arranged**\n\n• Excisional biopsy is preferred when lymphoma is possible. Core needle if excision is not possible [12]\n• Fine needle aspiration is not enough to diagnose lymphoma [12]\n• For a suspected head and neck cancer, ENT decides the biopsy\n• Hold steroids unless hematology asks for them: [why](#/tree/new-leukemia-lymphoma/node/leuk-nodes)\n\n**Also consider**\n\n• [Tuberculosis](#/tree/tuberculosis), [HIV](#/tree/hiv)\n• Tick or animal handling with an ulcer: tularemia. Serology, and warn the laboratory [1]\n• Sweats, weight loss or abnormal counts: [New Leukemia or Lymphoma](#/tree/new-leukemia-lymphoma)\n• Full differential: [Lymphadenopathy](#/tree/lymphadenopathy-hub)',
+    citation: [1, 11, 12],
+    next: 'lnad-dispo',
+    summary: 'Arrange a tissue diagnosis instead of another antibiotic course',
+    safetyLevel: 'warning',
+  },
+  {
+    id: 'lnad-dispo',
+    type: 'question',
+    module: 4,
+    title: 'Home or Admit?',
+    body: 'Admit for airway or deep neck concern, sepsis, altered mental status, suspected necrotizing infection, severe immune compromise, inability to take oral antibiotics, or failure of outpatient treatment. [1]',
+    citation: [1],
+    options: [
+      { label: 'Well, can take medicine, follow-up possible', next: 'lnad-home' },
+      { label: 'Any admission reason', next: 'lnad-admit', urgency: 'urgent' },
+    ],
+    summary: 'Admit the septic, the airway worry and the outpatient failure',
+  },
+  {
+    id: 'lnad-home',
+    type: 'result',
+    module: 4,
+    title: 'Home With a Recheck',
+    body: '**Return now** for trouble breathing or swallowing, drooling, stiff neck, spreading redness, fever that continues, or a node that grows.\n\n**Follow-up**\n\n• Recheck within a few days if on an antibiotic for a hot node or streak\n• Cat-scratch node: recheck within a few weeks\n• Any node that has not gone down when the infection has cleared needs a biopsy plan: [persistent node](#/node/lnad-persist)',
+    recommendation: 'Discharge with the source treated, return precautions and a booked recheck.',
+    citation: [1],
+    confidence: 'recommended',
+  },
+  {
+    id: 'lnad-admit',
+    type: 'result',
+    module: 4,
+    title: 'Admit',
+    body: '• Blood cultures if septic or immunocompromised\n• IV antibiotic by source, with MRSA cover for the risks listed under [Antibiotics](#/node/lnad-abx)\n• ENT or surgery for any collection\n• Repeat imaging if not improving',
+    recommendation: 'Admit for IV antibiotics and surgical review of any collection.',
+    citation: [1],
+    confidence: 'recommended',
+  },
+];
+
+export const ACUTE_LYMPHADENITIS_NODE_COUNT = ACUTE_LYMPHADENITIS_NODES.length;
+
+export const ACUTE_LYMPHADENITIS_MODULE_LABELS = ['Assess', 'Identify', 'Treat', 'Disposition'];
+
+export const ACUTE_LYMPHADENITIS_CITATIONS: Citation[] = [
+  { num: 1, text: 'Stevens DL, Bisno AL, Chambers HF, et al. Practice guidelines for the diagnosis and management of skin and soft tissue infections: 2014 update by the Infectious Diseases Society of America. Clin Infect Dis. 2014;59(2):e10-e52. https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/' },
+  { num: 2, text: 'Bass JW, Freitas BC, Freitas AD, et al. Prospective randomized double blind placebo-controlled evaluation of azithromycin for treatment of cat-scratch disease. Pediatr Infect Dis J. 1998;17(6):447-452. https://pubmed.ncbi.nlm.nih.gov/9655532/' },
+  { num: 3, text: 'Wu J, Ge L, Wang X, Jin Y. Role of point-of-care ultrasound in the diagnosis of an abscess in paediatric skin and soft tissue infections: a systematic review and meta-analysis. Med Ultrason. 2022;24(3):339-347. https://pubmed.ncbi.nlm.nih.gov/34379709/' },
+  { num: 4, text: 'Baek MY, Park KH, We JH, Park SE. Needle aspiration as therapeutic management for suppurative cervical lymphadenitis in children. Korean J Pediatr. 2010;53(8):801-804. https://pubmed.ncbi.nlm.nih.gov/21189978/' },
+  { num: 5, text: 'Kwon M, Seo JH, Cho KJ, et al. Suggested protocol for managing acute suppurative cervical lymphadenitis in children to reduce unnecessary surgical interventions. Ann Otol Rhinol Laryngol. 2016;125(12):953-958. https://pubmed.ncbi.nlm.nih.gov/27553593/' },
+  { num: 6, text: 'Redaelli de Zinis LO, Bazzana T, Migliorati S, et al. Complete surgical excision of cervicofacial nontuberculous mycobacterial lymphadenitis in children. Children (Basel). 2026;13(11):1480. https://pubmed.ncbi.nlm.nih.gov/43089613/' },
+  { num: 7, text: 'Roohani C, Evans AS, Chorney SR, Liu CC. Observation-only management of cervicofacial nontuberculous mycobacterial lymphadenitis in children. Laryngoscope. 2026;136(2):977-982. https://pubmed.ncbi.nlm.nih.gov/40787804/' },
+  { num: 8, text: 'Mandell DL, Wald ER, Michaels MG, Dohar JE. Management of nontuberculous mycobacterial cervical lymphadenitis. Arch Otolaryngol Head Neck Surg. 2003;129(3):341-344. https://pubmed.ncbi.nlm.nih.gov/12622546/' },
+  { num: 9, text: 'Lindeboom JA, Kuijper EJ, Bruijnesteijn van Coppenraet ES, et al. Surgical excision versus antibiotic treatment for nontuberculous mycobacterial cervicofacial lymphadenitis in children: a multicenter, randomized, controlled trial. Clin Infect Dis. 2007;44(8):1057-1064. https://pubmed.ncbi.nlm.nih.gov/17366449/' },
+  { num: 10, text: 'Lindeboom JA. Conservative wait-and-see therapy versus antibiotic treatment for nontuberculous mycobacterial cervicofacial lymphadenitis in children. Clin Infect Dis. 2011;52(2):180-184. https://pubmed.ncbi.nlm.nih.gov/21288841/' },
+  { num: 11, text: 'Pynnonen MA, Gillespie MB, Roman B, et al. Clinical practice guideline: evaluation of the neck mass in adults. Otolaryngol Head Neck Surg. 2017;157(2 Suppl):S1-S30. https://pubmed.ncbi.nlm.nih.gov/28891406/' },
+  { num: 12, text: 'Cheson BD, Fisher RI, Barrington SF, et al. Recommendations for initial evaluation, staging, and response assessment of Hodgkin and non-Hodgkin lymphoma: the Lugano classification. J Clin Oncol. 2014;32(27):3059-3068. https://pmc.ncbi.nlm.nih.gov/articles/PMC4979083/' },
+];

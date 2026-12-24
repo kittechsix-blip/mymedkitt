@@ -249,7 +249,7 @@ export const THROMBOCYTOPENIA_NODES: DecisionNode[] = [
     type: 'info',
     module: 4,
     title: 'Who to Call Now',
-    body: '**Call hematology urgently for:**\n- Suspected TTP/TMA or PLASMIC intermediate/high.\n- Suspected HIT with thrombosis or need for alternative anticoagulation.\n- DIC with bleeding/thrombosis, unclear trigger, or possible APL.\n- Platelets <10k, severe mucosal bleeding, wet purpura, critical bleeding, or urgent procedure.\n- Blasts, pancytopenia, suspected leukemia/marrow failure.\n- Severe thrombocytopenia in pregnancy/postpartum with HELLP/TMA/DIC concern.\n\n**Other calls by phenotype:** OB/MFM, ICU, transfusion medicine/blood bank, pharmacy, surgery/IR/GI/ENT/neurosurgery, oncology.',
+    body: '**Call hematology urgently for:**\n- Suspected TTP/TMA or PLASMIC intermediate/high.\n- Suspected HIT with thrombosis or need for alternative anticoagulation.\n- DIC with bleeding/thrombosis, unclear trigger, or possible APL.\n- Platelets <10k, severe mucosal bleeding, wet purpura, critical bleeding, or urgent procedure.\n- Blasts, pancytopenia, suspected [leukemia](#/tree/new-leukemia-lymphoma)/marrow failure.\n- Severe thrombocytopenia in pregnancy/postpartum with HELLP/TMA/DIC concern.\n\n**Other calls by phenotype:** OB/MFM, ICU, transfusion medicine/blood bank, pharmacy, surgery/IR/GI/ENT/neurosurgery, oncology.',
     citation: [2, 3, 5, 6, 7],
     next: 'thrombo-disposition',
     summary: 'Call hematology for TTP/TMA, HIT, DIC, severe ITP/bleeding, blasts/pancytopenia, or pregnancy danger patterns.',

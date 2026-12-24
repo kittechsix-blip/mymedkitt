@@ -119,6 +119,52 @@ const LOCAL_TREE_OVERRIDES = new Set([
   'unilateral-facial-pain-hub',
   'otalgia-hub',
   'hip-pain-hub',
+  'heart-block',
+  'brash-syndrome',
+  'cholinergic-toxicity',
+  'malignant-hyperthermia',
+  'pertussis',
+  'acute-bronchitis',
+  'peds-gastroenteritis',
+  'ischemic-colitis',
+  'pres',
+  'basilar-occlusion',
+  'superficial-vein-thrombosis',
+  'psoas-abscess',
+  'scfe',
+  'bone-metastasis',
+  'acute-lymphadenitis',
+  'new-leukemia-lymphoma',
+  'postpartum-psychosis',
+  'lung-mass',
+  'diarrhea',
+  'optic-neuropathy-hub',
+  'pediatric-arthritis',
+  'bradycardia-hub',
+  'cough-hub',
+  'diarrhea-hub',
+  'double-vision-hub',
+  'extremity-pain-hub',
+  'hemoptysis-hub',
+  'hyperthermia-hub',
+  'lymphadenopathy-hub',
+  'new-onset-psychosis-hub',
+  'acetaminophen',
+  'anorectal-bleeding-hub',
+  'bronchiolitis',
+  'brue',
+  'diplopia',
+  'etco2',
+  'fuo',
+  'mammalian-bite',
+  'nms',
+  'serotonin-syndrome',
+  'status-epilepticus',
+  'stroke',
+  'syncope',
+  'thrombocytopenia',
+  'unilateral-leg-swelling-hub',
+  'unknown-ingestion-hub',
 ]);
 
 // Supabase row types
@@ -2179,6 +2225,98 @@ async function loadHardcodedFallback(treeId: string): Promise<TreeConfig | null>
     'vaginitis': async () => {
       const m = await import('../data/trees/vaginitis.js');
       return { nodes: m.VAGINITIS_NODES, entryNodeId: 'vgn-start', categoryId: 'ob-gyn', moduleLabels: m.VAGINITIS_MODULE_LABELS, citations: m.VAGINITIS_CITATIONS, criticalActions: m.VAGINITIS_CRITICAL_ACTIONS };
+    },
+    'heart-block': async () => {
+      const m = await import('../data/trees/heart-block.js');
+      return { nodes: m.HEART_BLOCK_NODES, entryNodeId: 'hb-start', categoryId: 'cardiology', moduleLabels: m.HEART_BLOCK_MODULE_LABELS, citations: m.HEART_BLOCK_CITATIONS, criticalActions: m.HEART_BLOCK_CRITICAL_ACTIONS };
+    },
+    'brash-syndrome': async () => {
+      const m = await import('../data/trees/brash-syndrome.js');
+      return { nodes: m.BRASH_SYNDROME_NODES, entryNodeId: 'brash-start', categoryId: 'cardiology', moduleLabels: m.BRASH_SYNDROME_MODULE_LABELS, citations: m.BRASH_SYNDROME_CITATIONS, criticalActions: m.BRASH_SYNDROME_CRITICAL_ACTIONS };
+    },
+    'cholinergic-toxicity': async () => {
+      const m = await import('../data/trees/cholinergic-toxicity.js');
+      return { nodes: m.CHOLINERGIC_TOXICITY_NODES, entryNodeId: 'chol-start', categoryId: 'toxicology', moduleLabels: m.CHOLINERGIC_TOXICITY_MODULE_LABELS, citations: m.CHOLINERGIC_TOXICITY_CITATIONS, criticalActions: m.CHOLINERGIC_TOXICITY_CRITICAL_ACTIONS };
+    },
+    'malignant-hyperthermia': async () => {
+      const m = await import('../data/trees/malignant-hyperthermia.js');
+      return { nodes: m.MALIGNANT_HYPERTHERMIA_NODES, entryNodeId: 'mh-start', categoryId: 'anesthesia-airway', moduleLabels: m.MALIGNANT_HYPERTHERMIA_MODULE_LABELS, citations: m.MALIGNANT_HYPERTHERMIA_CITATIONS, criticalActions: m.MALIGNANT_HYPERTHERMIA_CRITICAL_ACTIONS };
+    },
+    'pertussis': async () => {
+      const m = await import('../data/trees/pertussis.js');
+      return { nodes: m.PERTUSSIS_NODES, entryNodeId: 'pert-start', categoryId: 'infectious-disease', moduleLabels: m.PERTUSSIS_MODULE_LABELS, citations: m.PERTUSSIS_CITATIONS, criticalActions: m.PERTUSSIS_CRITICAL_ACTIONS };
+    },
+    'acute-bronchitis': async () => {
+      const m = await import('../data/trees/acute-bronchitis.js');
+      return { nodes: m.ACUTE_BRONCHITIS_NODES, entryNodeId: 'bron-start', categoryId: 'critical-care', moduleLabels: m.ACUTE_BRONCHITIS_MODULE_LABELS, citations: m.ACUTE_BRONCHITIS_CITATIONS, criticalActions: m.ACUTE_BRONCHITIS_CRITICAL_ACTIONS };
+    },
+    'peds-gastroenteritis': async () => {
+      const m = await import('../data/trees/peds-gastroenteritis.js');
+      return { nodes: m.PEDS_GASTROENTERITIS_NODES, entryNodeId: 'pge-start', categoryId: 'pediatrics', moduleLabels: m.PEDS_GASTROENTERITIS_MODULE_LABELS, citations: m.PEDS_GASTROENTERITIS_CITATIONS, criticalActions: m.PEDS_GASTROENTERITIS_CRITICAL_ACTIONS };
+    },
+    'ischemic-colitis': async () => {
+      const m = await import('../data/trees/ischemic-colitis.js');
+      return { nodes: m.ISCHEMIC_COLITIS_NODES, entryNodeId: 'isc-start', categoryId: 'gastroenterology', moduleLabels: m.ISCHEMIC_COLITIS_MODULE_LABELS, citations: m.ISCHEMIC_COLITIS_CITATIONS, criticalActions: m.ISCHEMIC_COLITIS_CRITICAL_ACTIONS };
+    },
+    'pres': async () => {
+      const m = await import('../data/trees/pres.js');
+      return { nodes: m.PRES_NODES, entryNodeId: 'pres-start', categoryId: 'neurology', moduleLabels: m.PRES_MODULE_LABELS, citations: m.PRES_CITATIONS, criticalActions: m.PRES_CRITICAL_ACTIONS };
+    },
+    'basilar-occlusion': async () => {
+      const m = await import('../data/trees/basilar-occlusion.js');
+      return { nodes: m.BASILAR_OCCLUSION_NODES, entryNodeId: 'bao-start', categoryId: 'neurology', moduleLabels: m.BASILAR_OCCLUSION_MODULE_LABELS, citations: m.BASILAR_OCCLUSION_CITATIONS, criticalActions: m.BASILAR_OCCLUSION_CRITICAL_ACTIONS };
+    },
+    'superficial-vein-thrombosis': async () => {
+      const m = await import('../data/trees/superficial-vein-thrombosis.js');
+      return { nodes: m.SUPERFICIAL_VEIN_THROMBOSIS_NODES, entryNodeId: 'supv-start', categoryId: 'cardiology', moduleLabels: m.SUPERFICIAL_VEIN_THROMBOSIS_MODULE_LABELS, citations: m.SUPERFICIAL_VEIN_THROMBOSIS_CITATIONS, criticalActions: m.SUPERFICIAL_VEIN_THROMBOSIS_CRITICAL_ACTIONS };
+    },
+    'psoas-abscess': async () => {
+      const m = await import('../data/trees/psoas-abscess.js');
+      return { nodes: m.PSOAS_ABSCESS_NODES, entryNodeId: 'psoas-start', categoryId: 'infectious-disease', moduleLabels: m.PSOAS_ABSCESS_MODULE_LABELS, citations: m.PSOAS_ABSCESS_CITATIONS, criticalActions: m.PSOAS_ABSCESS_CRITICAL_ACTIONS };
+    },
+    'scfe': async () => {
+      const m = await import('../data/trees/scfe.js');
+      return { nodes: m.SCFE_NODES, entryNodeId: 'scfe-start', categoryId: 'orthopedics', moduleLabels: m.SCFE_MODULE_LABELS, citations: m.SCFE_CITATIONS, criticalActions: m.SCFE_CRITICAL_ACTIONS };
+    },
+    'bone-metastasis': async () => {
+      const m = await import('../data/trees/bone-metastasis.js');
+      return { nodes: m.BONE_METASTASIS_NODES, entryNodeId: 'bmet-start', categoryId: 'heme-onc', moduleLabels: m.BONE_METASTASIS_MODULE_LABELS, citations: m.BONE_METASTASIS_CITATIONS, criticalActions: m.BONE_METASTASIS_CRITICAL_ACTIONS };
+    },
+    'acute-lymphadenitis': async () => {
+      const m = await import('../data/trees/acute-lymphadenitis.js');
+      return { nodes: m.ACUTE_LYMPHADENITIS_NODES, entryNodeId: 'lnad-start', categoryId: 'infectious-disease', moduleLabels: m.ACUTE_LYMPHADENITIS_MODULE_LABELS, citations: m.ACUTE_LYMPHADENITIS_CITATIONS, criticalActions: m.ACUTE_LYMPHADENITIS_CRITICAL_ACTIONS };
+    },
+    'new-leukemia-lymphoma': async () => {
+      const m = await import('../data/trees/new-leukemia-lymphoma.js');
+      return { nodes: m.NEW_LEUKEMIA_LYMPHOMA_NODES, entryNodeId: 'leuk-start', categoryId: 'heme-onc', moduleLabels: m.NEW_LEUKEMIA_LYMPHOMA_MODULE_LABELS, citations: m.NEW_LEUKEMIA_LYMPHOMA_CITATIONS, criticalActions: m.NEW_LEUKEMIA_LYMPHOMA_CRITICAL_ACTIONS };
+    },
+    'postpartum-psychosis': async () => {
+      const m = await import('../data/trees/postpartum-psychosis.js');
+      return { nodes: m.POSTPARTUM_PSYCHOSIS_NODES, entryNodeId: 'ppp-start', categoryId: 'psychiatry', moduleLabels: m.POSTPARTUM_PSYCHOSIS_MODULE_LABELS, citations: m.POSTPARTUM_PSYCHOSIS_CITATIONS, criticalActions: m.POSTPARTUM_PSYCHOSIS_CRITICAL_ACTIONS };
+    },
+    'lung-mass': async () => {
+      const m = await import('../data/trees/lung-mass.js');
+      return { nodes: m.LUNG_MASS_NODES, entryNodeId: 'lmass-start', categoryId: 'critical-care', moduleLabels: m.LUNG_MASS_MODULE_LABELS, citations: m.LUNG_MASS_CITATIONS, criticalActions: m.LUNG_MASS_CRITICAL_ACTIONS };
+    },
+    'bradycardia-hub': async () => {
+      const m = await import('../data/trees/bradycardia-hub.js');
+      return { nodes: m.BRADYCARDIA_HUB_NODES, entryNodeId: 'brdy-start', categoryId: 'emergency-medicine', moduleLabels: m.BRADYCARDIA_HUB_MODULE_LABELS, citations: m.BRADYCARDIA_HUB_CITATIONS, criticalActions: m.BRADYCARDIA_HUB_CRITICAL_ACTIONS, type: 'hub' };
+    },
+    'cough-hub': async () => {
+      const m = await import('../data/trees/cough-hub.js');
+      return { nodes: m.COUGH_HUB_NODES, entryNodeId: 'cough-start', categoryId: 'emergency-medicine', moduleLabels: m.COUGH_HUB_MODULE_LABELS, citations: m.COUGH_HUB_CITATIONS, criticalActions: m.COUGH_HUB_CRITICAL_ACTIONS, type: 'hub' };
+    },
+    'diarrhea-hub': async () => {
+      const m = await import('../data/trees/diarrhea-hub.js');
+      return { nodes: m.DIARRHEA_HUB_NODES, entryNodeId: 'dhub-start', categoryId: 'emergency-medicine', moduleLabels: m.DIARRHEA_HUB_MODULE_LABELS, citations: m.DIARRHEA_HUB_CITATIONS, criticalActions: m.DIARRHEA_HUB_CRITICAL_ACTIONS, type: 'hub' };
+    },
+    'double-vision-hub': async () => {
+      const m = await import('../data/trees/double-vision-hub.js');
+      return { nodes: m.DOUBLE_VISION_HUB_NODES, entryNodeId: 'dblv-start', categoryId: 'emergency-medicine', moduleLabels: m.DOUBLE_VISION_HUB_MODULE_LABELS, citations: m.DOUBLE_VISION_HUB_CITATIONS, criticalActions: m.DOUBLE_VISION_HUB_CRITICAL_ACTIONS, type: 'hub' };
+    },
+    'extremity-pain-hub': async () => {
+      const m = await import('../data/trees/extremity-pain-hub.js');
+      return { nodes: m.EXTREMITY_PAIN_HUB_NODES, entryNodeId: 'limb-start', categoryId: 'emergency-medicine', moduleLabels: m.EXTREMITY_PAIN_HUB_MODULE_LABELS, citations: m.EXTREMITY_PAIN_HUB_CITATIONS, criticalActions: m.EXTREMITY_PAIN_HUB_CRITICAL_ACTIONS, type: 'hub' };
     },
   };
 

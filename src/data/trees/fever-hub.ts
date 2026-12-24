@@ -118,7 +118,7 @@ const DDX_BODY = [
   dx('Anticholinergic toxicity', 'dry hot skin, large pupils, retention, delirium', 'medication list, ECG', c('anticholinergic-toxicity')),
   dx('Excited delirium', 'severe agitation, hyperthermia, stimulant use', 'glucose, temperature, CK, acidosis', c('excited-delirium')),
   dx('Heat stroke', 'heat or exertion with altered mentation', 'core temperature; cool first', c('heat-stroke')),
-  dx('Malignant hyperthermia', 'recent succinylcholine or volatile anesthetic, rigidity, rising CO\u2082', 'stop the trigger, give dantrolene', c('hyperthermia-hub')),
+  dx('Malignant hyperthermia', 'recent succinylcholine or volatile anesthetic, rigidity, rising CO\u2082', 'stop the trigger, give [dantrolene](#/drug/dantrolene/malignant)', c('hyperthermia-hub') + ' \u00B7 [Malignant hyperthermia](#/tree/malignant-hyperthermia)'),
   dx('Neuroleptic malignant syndrome', 'lead-pipe rigidity, dopamine blocker or stopped dopamine agonist', 'medication history, CK', c('nms')),
   dx('Salicylate toxicity', 'tinnitus, tachypnea, confusion', 'salicylate level, blood gas', c('salicylate')),
   dx('Serotonin syndrome', 'clonus, hyperreflexia, serotonergic drugs', 'medication history and exam', c('serotonin-syndrome')),

@@ -118,7 +118,7 @@ export const SEROTONIN_SYNDROME_NODES = [
         type: 'info',
         module: 3,
         title: 'Differential Diagnosis',
-        body: '**Consider these mimics:** [2][5]\n\n• **Neuroleptic Malignant Syndrome (NMS)**\n• **Anticholinergic toxicity**\n• **Malignant hyperthermia**\n• **Sympathomimetic toxicity**\n• **Meningitis/encephalitis**\n• **Sepsis**\n• **Thyroid storm**\n• **Heat stroke**\n\n[SS vs NMS Differentiator](#/calculator/ss-vs-nms)\n\n**Key differentiating features:**\n• Onset timing (SS rapid, NMS slow)\n• Muscle tone (SS hyperkinetic/clonus, NMS rigid/bradyreflexic)\n• Drug class (serotonergic vs dopamine antagonist)\n• Pupils (SS dilated, NMS normal)',
+        body: '**Consider these mimics:** [2][5]\n\n• **Neuroleptic Malignant Syndrome (NMS)**\n• **Anticholinergic toxicity**\n• **[Malignant hyperthermia](#/tree/malignant-hyperthermia)**\n• **Sympathomimetic toxicity**\n• **Meningitis/encephalitis**\n• **Sepsis**\n• **Thyroid storm**\n• **Heat stroke**\n\n[SS vs NMS Differentiator](#/calculator/ss-vs-nms)\n\n**Key differentiating features:**\n• Onset timing (SS rapid, NMS slow)\n• Muscle tone (SS hyperkinetic/clonus, NMS rigid/bradyreflexic)\n• Drug class (serotonergic vs dopamine antagonist)\n• Pupils (SS dilated, NMS normal)',
         citation: [2, 5],
         calculatorLinks: [
             { id: 'ss-vs-nms', label: 'SS vs NMS Differentiator' },

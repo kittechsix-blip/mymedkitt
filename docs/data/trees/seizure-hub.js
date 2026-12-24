@@ -117,7 +117,7 @@ export const SEIZURE_HUB_NODES = [
 - **Hypoglycemia** — Clue: insulin or sulfonylurea, alcohol use or poor intake; can occur with none of these [18][19] · Rule out: immediate bedside glucose [20] [Consult](#/tree/hypoglycemia)
 - **Hypomagnesemia** — Clue: alcohol use, diarrhea, diuretic or proton pump inhibitor use [63][64] · Rule out: serum magnesium, with calcium and potassium [64] [Consult](#/tree/magnesium-disorders)
 - **Hyponatremia** — Clue: vomiting or confusion, thiazide use, endurance exercise or excess water intake [10][32] · Rule out: serum sodium [32] [Consult](#/tree/sodium)
-- **Posterior reversible encephalopathy syndrome** — Clue: headache, visual change or confusion with very high blood pressure, kidney disease or immunosuppressant use [36] · Rule out: MRI brain [36] [Related consult](#/tree/hypertensive-emergency-adult)
+- **Posterior reversible encephalopathy syndrome** — Clue: headache, visual change or confusion with very high blood pressure, kidney disease or immunosuppressant use [36] · Rule out: MRI brain [36] [Related consult](#/tree/hypertensive-emergency-adult) · [PRES](#/tree/pres)
 - **Thrombotic thrombocytopenic purpura** — Clue: seizure with low platelets, anemia, bruising or fluctuating neurologic signs [65][66] · Rule out: CBC, smear for schistocytes, hemolysis labs and ADAMTS13 [66] [Consult](#/tree/ttp)
 - **Uremia or dialysis disequilibrium** — Clue: kidney failure, missed dialysis, or seizure during or soon after dialysis [68] · Rule out: kidney function, electrolytes and dialysis timing; CT if not clearing [67] [Consult](#/tree/hd-emergencies)
 

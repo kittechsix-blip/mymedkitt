@@ -99,7 +99,7 @@ export const BRUE_NODES: DecisionNode[] = [
     type: 'info',
     module: 3,
     title: 'Lower-Risk BRUE — Management',
-    body: '**AAP Strong Recommendations AGAINST:**\n\n❌ Routine CBC, BMP, blood gas\n❌ Chest X-ray\n❌ Echocardiogram\n❌ EEG\n❌ Neuroimaging (CT/MRI)\n❌ Upper GI series\n❌ LP / CSF analysis\n❌ Empiric acid suppression (PPI/H2)\n❌ Admission solely for monitoring\n\n**MAY Consider (weak recommendations):**\n\n✓ **ECG** — to screen for long QT, WPW\n✓ **Pertussis testing** — if underimmunized or outbreak area\n✓ **Brief observation** (1-4 hours) with pulse oximetry\n\n**Education is KEY:**\n• Reassure parents — recurrence rate ~5%, serious underlying condition rare (~1%)\n• Teach infant CPR\n• Safe sleep counseling\n• When to return',
+    body: '**AAP Strong Recommendations AGAINST:**\n\n❌ Routine CBC, BMP, blood gas\n❌ Chest X-ray\n❌ Echocardiogram\n❌ EEG\n❌ Neuroimaging (CT/MRI)\n❌ Upper GI series\n❌ LP / CSF analysis\n❌ Empiric acid suppression (PPI/H2)\n❌ Admission solely for monitoring\n\n**MAY Consider (weak recommendations):**\n\n✓ **ECG** — to screen for long QT, WPW\n✓ **[Pertussis](#/tree/pertussis) testing** — if underimmunized or outbreak area\n✓ **Brief observation** (1-4 hours) with pulse oximetry\n\n**Education is KEY:**\n• Reassure parents — recurrence rate ~5%, serious underlying condition rare (~1%)\n• Teach infant CPR\n• Safe sleep counseling\n• When to return',
     citation: [1, 4, 5],
     next: 'brue-low-risk-workup',
     summary: 'Low-risk BRUE: Avoid routine testing. May do ECG and pertussis test. Observe 1-4 hrs. Educate and reassure.',
