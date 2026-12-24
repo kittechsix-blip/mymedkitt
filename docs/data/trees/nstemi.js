@@ -23,7 +23,7 @@ export const NSTEMI_NODES = [
         type: 'question',
         module: 1,
         title: 'Anticoagulation Selection',
-        body: 'Choose ONE anticoagulation strategy:\n\u2022 [Enoxaparin](#/drug/enoxaparin/nstemi) 1 mg/kg SC q12h \u2014 preferred for most patients\n\u2022 [UFH](#/drug/ufh/nstemi) 60 units/kg bolus (max 4,000), 12 units/kg/hr (max 1,000) \u2014 preferred if CrCl <30 or PCI within 24h\n\u2022 [Fondaparinux](#/drug/fondaparinux/nstemi) 2.5 mg SC daily \u2014 preferred for conservative strategy (lowest bleeding risk per OASIS-5)\n\nDo NOT switch between anticoagulants (increases bleeding risk).',
+        body: 'Choose ONE anticoagulation strategy:\n\u2022 [Enoxaparin](#/drug/enoxaparin/nstemi) 1 mg/kg SC q12h \u2014 preferred for most patients\n\u2022 [UFH](#/drug/ufh/nstemi) 60 units/kg bolus (max 4,000 units), then 12 units/kg/hr (max 1,000 units/hr) \u2014 preferred if CrCl <30 or PCI within 24h\n\u2022 [Fondaparinux](#/drug/fondaparinux/nstemi) 2.5 mg SC daily \u2014 preferred for conservative strategy (lowest bleeding risk per OASIS-5)\n\nDo NOT switch between anticoagulants (increases bleeding risk).',
         citation: [1, 3],
         treatment: {
             firstLine: {
@@ -36,7 +36,7 @@ export const NSTEMI_NODES = [
             },
             alternative: {
                 drug: 'UFH',
-                dose: '60 units/kg bolus (max 4,000), then 12 units/kg/hr (max 1,000)',
+                dose: '60 units/kg bolus (max 4,000 units), then 12 units/kg/hr (max 1,000 units/hr)',
                 route: 'IV',
                 frequency: 'Continuous infusion',
                 duration: 'Until PCI or 48 hours',
@@ -494,7 +494,7 @@ export const NSTEMI_CRITICAL_ACTIONS = [
     { text: 'Aspirin 162-325 mg chewed immediately (mortality benefit)', nodeId: 'nstemi-start' },
     { text: 'Choose ONE anticoagulant and do NOT switch (switching increases bleeding)', nodeId: 'nstemi-initial-anticoag' },
     { text: 'Enoxaparin 1 mg/kg SC q12h preferred (reduce to daily if CrCl 15-30)', nodeId: 'nstemi-initial-anticoag' },
-    { text: 'UFH if CrCl <30 or PCI within 24h (60 units/kg bolus, max 4000; then 12 units/kg/hr, max 1000)', nodeId: 'nstemi-initial-anticoag' },
+    { text: 'UFH if CrCl <30 or PCI within 24h (60 units/kg bolus, max 4000 units; then 12 units/kg/hr, max 1000 units/hr)', nodeId: 'nstemi-initial-anticoag' },
     { text: 'Emergent cath <2h if shock, refractory chest pain, VT/VF, acute MR/VSD, or heart failure', nodeId: 'nstemi-risk-stratify' },
     { text: 'TIMI 4-7 (high risk) = early invasive strategy within 24h; TIMI 3 (intermediate) = delayed invasive strategy in 25-72h', nodeId: 'nstemi-timi-stratify' },
     { text: 'Ticagrelor 180 mg OR prasugrel 60 mg loading (NOT clopidogrel unless contraindications)', nodeId: 'nstemi-early-invasive' },

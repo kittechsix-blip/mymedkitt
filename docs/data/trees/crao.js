@@ -9,7 +9,7 @@ export const CRAO_CRITICAL_ACTIONS = [
     { text: 'Rule out GCA in all patients ≥50 (ESR, CRP, symptoms)', nodeId: 'crao-age-check' },
     { text: 'Give IV methylprednisolone 1000mg if GCA suspected (do NOT wait for biopsy)', nodeId: 'crao-gca-treatment' },
     { text: 'Activate stroke protocol for non-arteritic CRAO', nodeId: 'crao-stroke-protocol' },
-    { text: 'Give IV tPA 0.9mg/kg if <4.5 hours and no contraindications', nodeId: 'crao-tpa-treatment' },
+    { text: 'Consider IV tPA 0.9mg/kg if <4.5 hours and no contraindications (benefit uncertain; shared decision)', nodeId: 'crao-tpa-treatment' },
     { text: 'Admit ALL CRAO patients for stroke workup (MRI, carotid US, echo)', nodeId: 'crao-dispo' },
     { text: 'Initiate secondary prevention: aspirin, statin, BP control', nodeId: 'crao-secondary-prevention' },
 ];
@@ -299,7 +299,7 @@ export const CRAO_NODES = [
         type: 'info',
         module: 4,
         title: 'IV tPA for CRAO',
-        body: '**IV Alteplase (tPA) for Non-Arteritic CRAO:**\n\n**Dose:** Same as stroke protocol\n- 0.9 mg/kg (max 90 mg)\n- 10% as bolus over 1 minute\n- 90% as infusion over 60 minutes\n\n**Evidence (UPDATED 2026):**\n- **2026 AHA/ASA: IV thrombolysis within 4.5h is Class 2b / C-LD** — benefit uncertain (weak rec, low-quality data)\n- **THEIA (n=70, presented Oct 2024):** No significant visual acuity difference between alteplase and 300 mg PO aspirin within 4.5h\n- **TenCRAOS (n=78, 2025):** No benefit of tenecteplase vs aspirin, and serious safety concerns\n- **REVISION (n≈1,400, alteplase vs placebo) results pending (estimated 2026)**\n- Earlier observational "NNT=4 / 50% recovery" claims are not supported by the completed RCTs\n- 300 mg PO aspirin is a reasonable alternative pending REVISION\n\n**If giving tPA (shared decision-making, document equipoise):**\n- Must be ≤4.5h from onset, GCA excluded, CT head negative, no standard stroke contraindications\n- Same post-tPA monitoring as stroke: neuro checks q15min × 2h → q30min × 6h → q1h × 16h\n- BP goal <180/105; no antiplatelet/anticoagulant × 24h\n\n**IA tPA (Interventional):**\n- Some centers offer intra-arterial approach (window up to ~6 hours)\n- Not widely available; same equipoise applies [1][2][5]',
+        body: '**IV Alteplase (tPA) for Non-Arteritic CRAO:**\n\n**Dose:** Same as stroke protocol\n- 0.9 mg/kg (max 90 mg)\n- 10% as bolus over 1 minute\n- 90% as infusion over 60 minutes\n\n**Evidence (UPDATED 2026):**\n- **2026 AHA/ASA: IV thrombolysis within 4.5h is Class 2b / C-LD** — benefit uncertain (weak rec, low-quality data)\n- **THEIA (Lancet Neurol 2025;24:909-919, n=70):** alteplase vs aspirin 300 mg, VA gain 66% vs 48%, p=0.95, not significant, no safety signal\n- **TenCRAOS (NEJM 2026;394:442-450, n=78):** tenecteplase vs aspirin, vision recovery 20% vs 24%, more adverse events incl. one fatal ICH\n- **REVISION (IV alteplase vs placebo)** was stopped after a prespecified interim analysis for futility (ClinicalTrials.gov NCT04965038; 127 enrolled, no results posted)\n- Earlier observational "NNT=4 / 50% recovery" claims are not supported by the completed RCTs\n- Aspirin 300 mg PO was the comparator in both trials; no guideline endorses either as standard.\n\n**If giving tPA (shared decision-making, document equipoise):**\n- Must be ≤4.5h from onset, GCA excluded, CT head negative, no standard stroke contraindications\n- Same post-tPA monitoring as stroke: neuro checks q15min × 2h → q30min × 6h → q1h × 16h\n- BP goal <180/105; no antiplatelet/anticoagulant × 24h\n\n**IA tPA (Interventional):**\n- Some centers offer intra-arterial approach (window up to ~6 hours)\n- Not widely available; same equipoise applies [1][2][5]',
         citation: [1, 2],
         treatment: {
             firstLine: {
@@ -321,7 +321,7 @@ export const CRAO_NODES = [
             monitoring: 'Neuro checks q15min x 2h, then q30min x 6h, then q1h x 16h. BP goal <180/105. No antiplatelet/anticoagulant x 24h. Monitor for signs of ICH.',
         },
         next: 'crao-workup',
-        summary: 'tPA 0.9 mg/kg (max 90mg) within 4.5h — 2026 AHA/ASA Class 2b/C-LD (uncertain benefit); THEIA + TenCRAOS RCTs negative; aspirin 300 mg PO is a reasonable alternative pending REVISION',
+        summary: 'tPA 0.9 mg/kg (max 90mg) within 4.5h — 2026 AHA/ASA Class 2b/C-LD (uncertain benefit); THEIA + TenCRAOS RCTs negative; aspirin 300 mg PO was the comparator, not a proven standard',
         skippable: true,
         safetyLevel: 'critical',
     },
@@ -405,7 +405,7 @@ export const CRAO_NODES = [
                 next: 'crao-start',
             },
         ],
-        summary: 'Untreated: 93% remain ≤20/400; with tPA <4.5h: 50% improve; 5-year mortality 40%',
+        summary: 'Untreated: 93% remain ≤20/400; tPA benefit not shown in THEIA/TenCRAOS; 5-year mortality 40%',
         skippable: true,
     },
 ];
@@ -421,5 +421,5 @@ export const CRAO_CITATIONS = [
     { num: 2, text: 'StatPearls. Central Retinal Artery Occlusion. 2024.' },
     { num: 3, text: 'EyeWiki. Retinal Artery Occlusion. 2024.' },
     { num: 4, text: 'OpenEvidence. Giant Cell Arteritis ED Management. 2024.' },
-    { num: 5, text: '2026 AHA/ASA Guideline: IV thrombolysis for acute CRAO within 4.5h is Class 2b / C-LD (uncertain benefit). Reflects THEIA (alteplase vs ASA, n=70, World Stroke Congress Oct 2024, negative primary outcome) and TenCRAOS (tenecteplase vs ASA, n=78, 2025, no benefit + safety concerns). REVISION trial (alteplase vs placebo, n≈1,400, NCT04965038) pending. See also: Updates in Central Retinal Artery Occlusion. J Neuro-Ophthalmol. 2026 Mar.' },
+    { num: 5, text: '2026 AHA/ASA Guideline: IV thrombolysis for acute CRAO within 4.5h is Class 2b / C-LD (uncertain benefit). Trials: THEIA (alteplase vs ASA, n=70, Lancet Neurol 2025;24:909-919, not significant); TenCRAOS (tenecteplase vs ASA, n=78, NEJM 2026;394:442-450, no benefit, more adverse events); REVISION (alteplase vs placebo, NCT04965038) stopped for futility at interim analysis. See also: Updates in Central Retinal Artery Occlusion. J Neuro-Ophthalmol. 2026 Mar.' },
 ];

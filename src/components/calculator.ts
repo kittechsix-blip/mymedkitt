@@ -10698,13 +10698,13 @@ const CRAO_WINDOW_CALCULATOR: CalculatorDefinition = {
 1. Activate stroke protocol NOW
 2. CT head to rule out hemorrhage
 3. Labs including GCA screen if ≥50
-4. IV tPA if no contraindications
+4. Consider IV tPA if no contraindications (benefit uncertain)
 
 **IV tPA:**
 • 0.9 mg/kg (max 90 mg)
 • 10% bolus, 90% over 1 hour
 
-**NNT = 4** for functional visual recovery.`,
+**Benefit uncertain** (2026 AHA/ASA Class 2b). THEIA and TenCRAOS showed no significant benefit over aspirin 300 mg. Decide with the patient.`,
         colorVar: '--color-danger',
       };
     }
@@ -10742,7 +10742,7 @@ const CRAO_WINDOW_CALCULATOR: CalculatorDefinition = {
 1. Activate stroke protocol
 2. CT head (rule out hemorrhage)
 3. Confirm GCA ruled out
-4. Administer IV tPA
+4. Consider IV tPA after shared decision-making
 
 **IV tPA Dosing:**
 • 0.9 mg/kg (max 90 mg)
@@ -10750,8 +10750,8 @@ const CRAO_WINDOW_CALCULATOR: CalculatorDefinition = {
 • 90% as infusion over 60 min
 
 **Expected outcome:**
-• 50% recovery rate
-• NNT = 4 for functional improvement
+• Benefit uncertain (2026 AHA/ASA Class 2b)
+• THEIA and TenCRAOS: no significant benefit over aspirin 300 mg
 
 **Post-tPA:** Standard stroke monitoring.`,
         colorVar: '--color-warning',

@@ -4,7 +4,7 @@
 // 24 nodes total.
 export const POTASSIUM_CRITICAL_ACTIONS = [
     { text: 'Calcium 3g IV (or CaCl 1g central) over 10 min for ECG changes - onset <5 min', nodeId: 'k-hyper-calcium' },
-    { text: 'Insulin 5 units IV (10 units only if normal renal function AND adequate glucose) + 25 g dextrose - recheck glucose at 30/60/120/240 min', nodeId: 'k-hyper-insulin' },
+    { text: 'Insulin 5 units IV (10 units only if normal renal function AND adequate glucose) + 25 g dextrose - recheck glucose at 30/60/90/120 min, then hourly to 6 h', nodeId: 'k-hyper-insulin' },
     { text: 'Terbutaline 0.5 mg SQ preferred over albuterol (logistically superior)', nodeId: 'k-hyper-beta2' },
     { text: 'Isotonic bicarbonate (3 amp in 1L D5W) AS resuscitative fluid if bicarb <22', nodeId: 'k-hyper-bicarb' },
     { text: 'Diuretic + replace losses with LR - simple, scalable, effective kaliuresis', nodeId: 'k-hyper-step3' },
@@ -158,7 +158,7 @@ export const POTASSIUM_NODES = [
         title: 'Insulin + Dextrose \u2014 K+ Shift',
         body: '**[Regular Insulin](#/drug/regular-insulin) IV \u2014 dose by hypoglycemia risk** (must be IV, NOT subcutaneous). Give WITH **25 g dextrose (D50W 50 mL)** unless glucose >250 mg/dL.\n\n\u2022 **5 units** (or 0.1 units/kg, max 10) \u2014 eGFR <60, dialysis-dependent, pre-treatment glucose <150 mg/dL, weight <60 kg, or no diabetes\n\u2022 **10 units** \u2014 normal renal function AND adequate glucose\n\n**Check glucose at 30, 60, 90 and 120 minutes, then hourly to at least 6 hours (180, 240, 300, 360 min); longer if high risk of late hypoglycemia (kidney disease, low pre-treatment glucose).** If glucose < 70 \u2192 give additional dextrose.\n\n**Dextrose delivery:** D50W 50 mL (25 g) IV is the standard co-administration. **D10W 500 mL over 4 hours** is an acceptable alternative with less rebound hypoglycemia. Glucose > 250 mg/dL \u2192 no dextrose needed.\n\n**Effect:** Onset 15-30 min. K+ reduction: 0.5-1.2 mEq/L. Duration: ~4 hours \u2014 plan for redosing or definitive therapy.',
         citation: [1, 3, 4],
-        summary: 'Insulin 5 units IV (10 units if normal renal function AND adequate glucose) + 25 g dextrose — glucose at 30/60/120/240 min, K+ drops 0.5-1.2',
+        summary: 'Insulin 5 units IV (10 units if normal renal function AND adequate glucose) + 25 g dextrose — glucose at 30/60/90/120 min then hourly to 6 h, K+ drops 0.5-1.2',
         safetyLevel: 'warning',
         treatment: {
             firstLine: {
@@ -177,7 +177,7 @@ export const POTASSIUM_NODES = [
                 duration: '4 hours effect',
                 notes: 'Prolonged dextrose delivery - less rebound hypoglycemia than a single D50W bolus. Skip dextrose if glucose >250.',
             },
-            monitoring: 'Fingerstick glucose at 30, 60, 120 and 240 minutes. Give additional dextrose if glucose <70.',
+            monitoring: 'Fingerstick glucose at 30, 60, 90 and 120 minutes, then hourly to at least 6 hours. Give additional dextrose if glucose <70.',
         },
         next: 'k-hyper-beta2',
     },
@@ -560,7 +560,7 @@ export const POTASSIUM_CITATIONS = [
 // Clinical Notes (for reference table)
 // -------------------------------------------------------------------
 export const POTASSIUM_CLINICAL_NOTES = [
-    'Regular insulin dosing is branch-explicit, not a single number: 5 units IV (or 0.1 units/kg, max 10) when hypoglycemia risk is high — eGFR <60, dialysis-dependent, pre-treatment glucose <150 mg/dL, weight <60 kg, or no diabetes; 10 units when renal function is normal AND glucose is adequate. Give WITH 25 g dextrose (D50W 50 mL) unless glucose >250 mg/dL, and check glucose at 30, 60, 120 and 240 minutes. Evidence: 5 units roughly halves hypoglycemia — 19.5% vs 28.6% (LaRue 2017); pooled OR 0.55, 10 studies, n=3437 (Moussavi 2021) — but does NOT eliminate it. No published series reports a rate under 5%. K-lowering was equal in LaRue and in the Moussavi pooled analysis, but 10 units lowered K+ more in Finder 2022 (-0.9 vs -0.63 mmol/L, p=0.001) and Pierce 2020 (-1.11 vs -0.94 mmol/L, p=0.008). UKKA 2023 specifies 10 units in 25 g glucose with no renal reduction; KDIGO specifies 5 units and concedes the data are limited.',
+    'Regular insulin dosing is branch-explicit, not a single number: 5 units IV (or 0.1 units/kg, max 10) when hypoglycemia risk is high — eGFR <60, dialysis-dependent, pre-treatment glucose <150 mg/dL, weight <60 kg, or no diabetes; 10 units when renal function is normal AND glucose is adequate. Give WITH 25 g dextrose (D50W 50 mL) unless glucose >250 mg/dL, and check glucose at 30, 60, 90 and 120 minutes, then hourly to at least 6 hours. Evidence: 5 units roughly halves hypoglycemia — 19.5% vs 28.6% (LaRue 2017); pooled OR 0.55, 10 studies, n=3437 (Moussavi 2021) — but does NOT eliminate it. No published series reports a rate under 5%. K-lowering was equal in LaRue and in the Moussavi pooled analysis, but 10 units lowered K+ more in Finder 2022 (-0.9 vs -0.63 mmol/L, p=0.001) and Pierce 2020 (-1.11 vs -0.94 mmol/L, p=0.008). UKKA 2023 specifies 10 units in 25 g glucose with no renal reduction; KDIGO specifies 5 units and concedes the data are limited.',
     'Terbutaline 0.5 mg SQ is logistically superior to nebulized albuterol \u2014 single injection vs. 4-8 back-to-back nebs with similar efficacy.',
     'Normal saline worsens hyperkalemia via renal tubular chloride-bicarbonate exchange. Use LR or Plasmalyte.',
     'Kayexalate has NO role in acute hyperkalemia management. Risk of colonic necrosis supersedes any theoretical benefit.',
