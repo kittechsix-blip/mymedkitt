@@ -29,6 +29,12 @@ export interface NodeImage {
   caption?: string;
   /** Opt out of the 170 px inline height cap on option cards (tall/portrait figures only) */
   uncapped?: boolean;
+  /** A clinical warning about how to read the picture, shown above the caption */
+  note?: string;
+  /** https page the picture came from, linked beside the caption */
+  sourceUrl?: string;
+  /** https page of the license terms, linked beside the caption */
+  licenseUrl?: string;
 }
 
 // -------------------------------------------------------------------

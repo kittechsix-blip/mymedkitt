@@ -2,6 +2,7 @@
 // gets role=button and opens one viewer: the same file, larger, pinch / double-tap zoom, its own caption verbatim.
 // The overlay carries the shipped class image-lightbox-overlay so consult-history gives it a history entry.
 import { OVERLAY_CLOSE_FLAG, OVERLAY_SELECTOR } from '../services/consult-history.js';
+import { fillImageCaption, type ImageCredit } from './image-credit.js';
 
 interface Current { overlay: HTMLElement; opener: HTMLElement; under: boolean; dismiss: () => void }
 let current: Current | null = null;
@@ -19,12 +20,12 @@ if (typeof window !== 'undefined') window.addEventListener('hashchange', (e) => 
 }, true);
 
 /** Make a figure's img open the full-size viewer on tap, Enter or Space. `caption` is shown verbatim under the picture. */
-export function makeFigureFullSize(img: HTMLImageElement, caption: string, link?: HTMLAnchorElement | HTMLButtonElement): void {
+export function makeFigureFullSize(img: HTMLImageElement, caption: string, link?: HTMLAnchorElement | HTMLButtonElement, credit?: ImageCredit): void {
   if (link) {
     link.addEventListener('click', e => {
       if (link instanceof HTMLAnchorElement && e instanceof MouseEvent && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) return;
       e.preventDefault();
-      openViewer(img, caption, link);
+      openViewer(img, caption, link, credit);
     });
     return;
   }
@@ -32,15 +33,15 @@ export function makeFigureFullSize(img: HTMLImageElement, caption: string, link?
   img.setAttribute('tabindex', '0');
   img.setAttribute('aria-label', 'Open full size image: ' + img.alt);
   img.setAttribute('data-full-size', '');
-  img.addEventListener('click', (e) => { e.preventDefault(); openViewer(img, caption); });
+  img.addEventListener('click', (e) => { e.preventDefault(); openViewer(img, caption, img, credit); });
   img.addEventListener('keydown', (e) => {
     if ((e.key !== 'Enter' && e.key !== ' ') || e.repeat) return;
     e.preventDefault();
-    openViewer(img, caption);
+    openViewer(img, caption, img, credit);
   });
 }
 
-function openViewer(img: HTMLImageElement, caption: string, opener: HTMLElement = img): void {
+function openViewer(img: HTMLImageElement, caption: string, opener: HTMLElement = img, credit?: ImageCredit): void {
   if (current || document.querySelector('.image-lightbox-overlay')) return;
   const under = document.querySelector(UNDER) !== null;
 
@@ -62,7 +63,8 @@ function openViewer(img: HTMLImageElement, caption: string, opener: HTMLElement 
   big.src = img.currentSrc || img.src; big.alt = img.alt || ''; big.draggable = false;
   box.appendChild(big); stage.appendChild(box);
 
-  const plate = document.createElement('p'); plate.className = 'figure-viewer-caption'; plate.textContent = caption;
+  const plate = document.createElement(credit ? 'div' : 'p'); plate.className = 'figure-viewer-caption';
+  if (credit) fillImageCaption(plate, caption, credit, img.alt); else plate.textContent = caption;
   overlay.append(bar, stage, plate);
   document.body.appendChild(overlay);
 
@@ -140,7 +142,12 @@ function openViewer(img: HTMLImageElement, caption: string, opener: HTMLElement 
       if (e.key === 'ArrowUp') ty += d;
       if (e.key === 'ArrowDown') ty -= d;
       apply();
-    } else if (e.key === 'Tab') { e.preventDefault(); close.focus(); }
+    } else if (e.key === 'Tab') {
+      e.preventDefault(); // focus stays inside the viewer: Close, then any caption links
+      const stops: HTMLElement[] = [close, ...plate.querySelectorAll('a')];
+      const at = stops.indexOf(document.activeElement as HTMLElement);
+      stops[(at + (e.shiftKey ? stops.length - 1 : 1)) % stops.length].focus();
+    }
   };
   const dismiss = (): void => {
     window.removeEventListener('hashchange', dismiss);

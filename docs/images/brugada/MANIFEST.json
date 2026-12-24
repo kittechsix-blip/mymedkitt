@@ -1,0 +1,38 @@
+{
+  "brugada-type1-ecgpedia.png": {
+    "title": "Brugada syndrome type1 example1 (CardioNetworks ECGpedia).png",
+    "author": "P.G. Postema, MD / CardioNetworks ECGpedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Brugada_syndrome_type1_example1_(CardioNetworks_ECGpedia).png",
+    "license_tag": "CC-BY-SA-3.0",
+    "license_evidence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "modifications": "None (byte-identical to Commons, sha1 cc1ab1a93a9a826ea20eaefd5e0fd2a5118df8d8)",
+    "placement": "brugada-syndrome, node brugada-ecg-patterns",
+    "retrieval_timestamp": "2026-12-24T00:00:00Z",
+    "andy_approval_commit": "Andy 2026-12-24: approved once credited (image license review)",
+    "sha256": "e79303db779152f48042c7dff2415105bf720a48ef2569ca514b04f5ecd2d161"
+  },
+  "brugada-type2-ecgpedia.png": {
+    "title": "Brugada syndrome type2 example1 (CardioNetworks ECGpedia).png",
+    "author": "CardioNetworks ECGpedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Brugada_syndrome_type2_example1_(CardioNetworks_ECGpedia).png",
+    "license_tag": "CC-BY-SA-3.0",
+    "license_evidence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "modifications": "None (byte-identical to Commons, sha1 fb5087a46f735c27b304d461bbae4b082aa276c2)",
+    "placement": "brugada-syndrome, node brugada-ecg-patterns",
+    "retrieval_timestamp": "2026-12-24T00:00:00Z",
+    "andy_approval_commit": "PENDING: Andy has not ruled on this image (2026-12-24)",
+    "sha256": "05d9b1cfdb2dcf8e2becfbb8487ef26ddd25f30d330aca1362fde1992ca93268"
+  },
+  "brugada-ecg-patterns.jpg": {
+    "title": "Brugada syndrome ECGs.jpg",
+    "author": "PeaBrainC",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Brugada_syndrome_ECGs.jpg",
+    "license_tag": "CC-BY-SA-4.0",
+    "license_evidence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "modifications": "None (byte-identical to Commons, sha1 ed8bd4bcac06a3549ec04f437ebf85491fa2daf8)",
+    "placement": "brugada-syndrome, node brugada-ecg-patterns",
+    "retrieval_timestamp": "2026-12-24T00:00:00Z",
+    "andy_approval_commit": "PENDING: Andy has not ruled on this image (2026-12-24)",
+    "sha256": "b88db28cf56ad804fa03d804478939bc0798a17d86ddba9aa832f3b5ef6035a6"
+  }
+}

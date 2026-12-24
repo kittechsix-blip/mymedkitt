@@ -2966,6 +2966,13 @@ body.critical-actions-open {
   box-shadow: 0 0 0 1px var(--mb-edge), 0 8px 18px -8px rgba(0,0,0,.7);
 }
 
+/* figure extras (image-credit.ts): clinical note above the caption, source and license links below it */
+.image-note { display: block; margin: 0 0 6px; font-weight: 700; font-size: 15px; line-height: 21px; color: #39434B; }
+.image-credit-text { display: block; }
+.image-credit-links { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.image-credit-link { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; color: var(--color-primary, #8A3324); font-weight: 600; text-decoration: underline; }
+.image-credit-link:focus-visible { outline: 3px solid var(--color-primary, #8A3324); outline-offset: -3px; }
+
 /* every figure opens full size (figure-viewer.ts): invisible on the card, bar / stage / caption in the viewer */
 img[data-full-size] { cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
 img[data-full-size]:focus-visible { outline: 3px solid var(--color-primary, #8A3324); outline-offset: -3px; }

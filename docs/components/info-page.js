@@ -9,6 +9,7 @@ import { drawPipeTables } from './pipe-tables.js';
 import { typesetInfoSheet } from './info-typeset.js';
 import { buildSheetStrip, markRouteStations, dressTrickCard, markListLine } from './info-sheet.js';
 import { makeFigureFullSize } from './figure-viewer.js';
+import { fillImageCaption, hasImageCredit } from './image-credit.js';
 // -------------------------------------------------------------------
 // Body Text with Clickable Footnotes
 // -------------------------------------------------------------------
@@ -129,6 +130,7 @@ function scrollToCitation(num) {
     }
 }
 function renderInfoImage(container, image) {
+    const credit = hasImageCredit(image) ? image : undefined;
     const figure = document.createElement('figure');
     figure.className = 'wizard-image-figure';
     const img = document.createElement('img');
@@ -145,19 +147,22 @@ function renderInfoImage(container, image) {
         zoom.addEventListener('click', async () => {
             const { showImageLightbox } = await import('./text-renderer.js');
             if (zoom.isConnected && !document.querySelector('.image-lightbox-overlay')) {
-                showImageLightbox(img.src, image.caption || image.alt);
+                showImageLightbox(img.src, image.caption || image.alt, credit);
             }
         });
         figure.appendChild(zoom);
     }
     else {
         figure.appendChild(img);
-        makeFigureFullSize(img, image.caption || image.alt);
+        makeFigureFullSize(img, image.caption || image.alt, undefined, credit);
     }
-    if (image.caption) {
+    if (image.caption || credit) {
         const caption = document.createElement('figcaption');
         caption.className = 'wizard-image-caption';
-        caption.textContent = image.caption;
+        if (credit)
+            fillImageCaption(caption, image.caption || '', credit, image.alt);
+        else
+            caption.textContent = image.caption;
         figure.appendChild(caption);
     }
     container.appendChild(figure);

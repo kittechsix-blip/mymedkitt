@@ -6,6 +6,7 @@ import { diagnosisButton, RHEUM_DIAGNOSIS } from './rheum-diagnosis.js';
 
 import { renderBodyText, showImageLightbox } from './text-renderer.js';
 import { makeFigureFullSize } from './figure-viewer.js';
+import { fillImageCaption, hasImageCredit, type ImageCredit } from './image-credit.js';
 import { setAnswerLines } from './answer-lines.js';
 import { markChapters } from './detail-chapters.js';
 import { typesetBlock, typesetInline } from './card-typeset.js';
@@ -724,13 +725,15 @@ function renderNodeImages(container: HTMLElement, node: DecisionNode, openable =
     imgEl.className = 'wizard-image';
     imgEl.loading = 'lazy';
     figure.appendChild(imgEl);
-    if (openable) makeFigureOpenable(imgEl, img.caption || img.alt);
-    else makeFigureFullSize(imgEl, img.caption || img.alt);
+    const credit = hasImageCredit(img) ? img : undefined;
+    if (openable) makeFigureOpenable(imgEl, img.caption || img.alt, credit);
+    else makeFigureFullSize(imgEl, img.caption || img.alt, undefined, credit);
 
-    if (img.caption) {
+    if (img.caption || credit) {
       const caption = document.createElement('figcaption');
       caption.className = 'wizard-image-caption';
-      caption.textContent = img.caption;
+      if (credit) fillImageCaption(caption, img.caption || '', credit, img.alt);
+      else caption.textContent = img.caption!;
       figure.appendChild(caption);
     }
 
@@ -741,14 +744,14 @@ function renderNodeImages(container: HTMLElement, node: DecisionNode, openable =
 }
 
 /** A height-capped card figure opens the app's full-size viewer on tap, Enter or Space. */
-function makeFigureOpenable(imgEl: HTMLImageElement, caption: string): void {
+function makeFigureOpenable(imgEl: HTMLImageElement, caption: string, credit?: ImageCredit): void {
   imgEl.setAttribute('role', 'button');
   imgEl.setAttribute('tabindex', '0');
   imgEl.setAttribute('aria-label', 'Open full size image: ' + imgEl.alt);
   const open = (): void => {
     // one viewer at a time: focus stays on the figure behind it, so a second Enter must not stack another
     if (document.querySelector('.image-lightbox-overlay')) return;
-    showImageLightbox(imgEl.src, caption);
+    showImageLightbox(imgEl.src, caption, credit);
   };
   imgEl.addEventListener('click', open);
   imgEl.addEventListener('keydown', (e) => {

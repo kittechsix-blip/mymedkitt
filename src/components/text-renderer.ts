@@ -1,6 +1,7 @@
 // myMedKitt — Shared Text Rendering Utilities
 // Extracted from tree-wizard.ts. Renders body text with markdown links, bold, and line breaks.
 
+import { fillImageCaption, type ImageCredit } from './image-credit.js';
 import { showInfoModal } from './info-page.js';
 import { showDrugModal, buildWeightCalcPanel } from './drug-store.js';
 import type { WeightCalc } from '../data/drug-store.js';
@@ -224,7 +225,7 @@ function scrollToCardCitation(num: string): void {
 }
 
 /** Show a fullscreen image lightbox. imageSrc is relative to docs/ (e.g. 'images/ugib/blakemore-tube.jpg'). */
-export function showImageLightbox(imageSrc: string, caption: string): void {
+export function showImageLightbox(imageSrc: string, caption: string, credit?: ImageCredit): void {
   const overlay = document.createElement('div');
   overlay.className = 'image-lightbox-overlay';
 
@@ -233,9 +234,10 @@ export function showImageLightbox(imageSrc: string, caption: string): void {
   img.src = imageSrc;
   img.alt = caption;
 
-  const captionEl = document.createElement('p');
+  const captionEl = document.createElement(credit ? 'div' : 'p');
   captionEl.className = 'image-lightbox-caption';
-  captionEl.textContent = caption;
+  if (credit) fillImageCaption(captionEl, caption, credit, caption);
+  else captionEl.textContent = caption;
 
   const closeBtn = document.createElement('button');
   closeBtn.className = 'image-lightbox-close';

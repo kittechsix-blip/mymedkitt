@@ -101,6 +101,9 @@ export interface InfoComparisonTable {
 
 export interface InfoPageImage {
   openable?: boolean;
+  note?: string;
+  sourceUrl?: string;
+  licenseUrl?: string;
   src: string;
   alt: string;
   caption?: string;
