@@ -280,12 +280,12 @@ export const TRAUMATIC_ARREST_CRITICAL_ACTIONS = [
 ];
 export const TRAUMATIC_ARREST_CITATIONS = [
     { num: 1, text: 'Lott C, Truhlar A, Alfonzo A, et al. European Resuscitation Council Guidelines 2021: Cardiac arrest in special circumstances. Resuscitation. 2021;161:152-219.' },
-    { num: 2, text: 'Seamon MJ, Haut ER, Van Arendonk K, et al. An evidence-based approach to patient selection for emergency department thoracotomy: EAST practice management guideline. J Trauma Acute Care Surg. 2015;79(1):159-173.' },
+    { num: 2, text: 'Seamon MJ, Haut ER, Van Arendonk K, et al. An evidence-based approach to patient selection for emergency department thoracotomy: EAST practice management guideline. J Trauma Acute Care Surg. 2015;79(1):159-173. PMID: 26091330' },
     { num: 3, text: 'Burlew CC, Moore EE, Moore FA, et al. Western Trauma Association Critical Decisions in Trauma: Resuscitative thoracotomy. J Trauma Acute Care Surg. 2012;73(6):1359-1363.' },
     { num: 4, text: 'American College of Surgeons Committee on Trauma. ATLS: Advanced Trauma Life Support Student Course Manual. 10th ed. Chicago, IL: American College of Surgeons; 2018.' },
     { num: 5, text: 'Aseni P, Rizzetto F, Grande AM, Bini R, Sammartano F, Vezzulli F, Vertemati M. Emergency department resuscitative thoracotomy: Indications, surgical procedure and outcome. A narrative review. Am J Surg. 2021;221(5):1082-1092.' },
     { num: 6, text: 'Coccolini F, Cremonini C, Moore EE, et al. Thoracic trauma WSES-AAST guidelines. World J Emerg Surg. 2025;20:78.' },
-    { num: 7, text: 'Millin MG, Galvagno SM, Khandker SR, et al. Withholding and termination of resuscitation of adult cardiopulmonary arrest secondary to trauma: NAEMSP/ACS-COT position statements and resource document. J Trauma Acute Care Surg. 2013;75(3):459-467.' },
+    { num: 7, text: 'Breyre AM, et al. Prehospital Management of Adults With Traumatic Out-of-Hospital Circulatory Arrest: A Joint Position Statement and Resource Document of NAEMSP, ACS-COT, and ACEP. Prehosp Emerg Care. 2025. PMID: 40068140' },
 ];
 export const TRAUMATIC_ARREST_NODE_COUNT = TRAUMATIC_ARREST_NODES.length;
 export const TRAUMATIC_ARREST_MODULE_LABELS = ['Recognize', 'HOTT', 'Thoracotomy', 'Source Control', 'ROSC/TOR'];
