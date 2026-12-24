@@ -274,15 +274,15 @@ export const HEADACHE_HUB_NODES = [
         body: 'Take the history first. Start with the most dangerous headache that fits. Use its validated rule, exam or test to reach one of three answers: **ruled out**, **needs more testing**, or **confirmed: treat**. If it is ruled out, come back here and work the next one. When every dangerous cause is ruled out and the pattern matches a prior benign headache \u2192 Rescue.',
         options: [
             {
-                label: 'Spinal cord injury at T6 or above, pounding headache and BP above their usual',
-                description: 'Autonomic dysreflexia: sit up, then bladder',
-                next: 'hh-ad-entry',
-                urgency: 'critical',
-            },
-            {
                 label: 'First-ever / worst-of-life / thunderclap (peak within 1 hour)',
                 description: 'SAH \u2014 apply the Ottawa SAH Rule, then CT \u00b1 LP',
                 next: 'hh-sah-entry',
+                urgency: 'critical',
+            },
+            {
+                label: 'Spinal cord injury at T6 or above, pounding headache and BP above their usual',
+                description: 'Autonomic dysreflexia: sit up, then bladder',
+                next: 'hh-ad-entry',
                 urgency: 'critical',
             },
             {

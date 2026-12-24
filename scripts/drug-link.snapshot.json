@@ -573,7 +573,7 @@
  "Nicardipine [route: IV infusion]": "nicardipine",
  "Nicardipine [route: IV]": "nicardipine",
  "Nifedipine IR [route: PO]": "nifedipine-ir",
- "Nifedipine immediate-release [route: Oral (bite and swallow)]": "nifedipine-ir",
+ "Nifedipine immediate-release [route: Oral, swallowed whole]": "nifedipine-ir",
  "Nimodipine [route: PO (or via NG tube if unable to swallow)]": "nimodipine",
  "Nimodipine [route: PO (or via NG tube)]": "nimodipine",
  "Nimodipine [route: PO or NG]": "nimodipine",

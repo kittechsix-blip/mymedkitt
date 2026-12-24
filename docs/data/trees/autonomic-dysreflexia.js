@@ -63,16 +63,16 @@ export const AUTONOMIC_DYSREFLEXIA_NODES = [
 • Injury level: at or above T6 is the usual rule. In one self-report study symptoms occurred in 77% at or above T6 and 38% below [11]
 • Time since injury: most first episodes are 3–6 months after injury; early episodes do occur (about 6% in the first month above T6) [12]
 • More common with complete lesions [12][13]
-• Not only trauma: multiple sclerosis and neuromyelitis optica cord lesions can cause it [28][29]
+• Not only trauma: multiple sclerosis and neuromyelitis optica cord lesions can cause it [27][28]
 
-**Complications** [1][9][24]
+**Complications** [1][9][23]
 • Intracranial or retinal hemorrhage, retinal detachment
 • Seizure, posterior reversible encephalopathy
 • Arrhythmia, myocardial ischemia, heart failure
 • Pulmonary complications, death
 
 In 32 published life-threatening cases, most were neurologic and 7 patients died [9].`,
-        citation: [1, 4, 9, 11, 12, 13, 24, 28, 29],
+        citation: [1, 4, 9, 11, 12, 13, 23, 27, 28],
         next: 'ad-bladder',
     },
     {
@@ -94,7 +94,7 @@ Both can be present. Headache, clonus and edema occur in both [1]. If unsure, tr
 • Anesthesia for cesarean delivery as well [14]
 • Fetal monitoring; lateral tilt or upright, not flat [1]
 • Labor may be painless or felt as spasm, referred pain or dysreflexia, especially at or above T10 [1][14]
-• Dysreflexia can still occur with neuraxial analgesia: keep monitoring [33]
+• Dysreflexia can still occur with neuraxial analgesia: keep monitoring [32]
 
 **After delivery:** breastfeeding, engorgement and mastitis can trigger it [1]
 
@@ -102,7 +102,7 @@ Both can be present. Headache, clonus and edema occur in both [1]. If unsure, tr
 • Avoid captopril: fetal injury in the second and third trimesters
 • IV hydralazine is the recommended agent for severe preeclampsia pressure (systolic over 160); follow the obstetric protocol
 • Avoid clonidine while breastfeeding`,
-        citation: [1, 14, 21, 33],
+        citation: [1, 14, 21, 32],
         next: 'ad-bladder',
     },
     {
@@ -113,7 +113,7 @@ Both can be present. Headache, clonus and edema occur in both [1]. If unsure, tr
         summary: 'A young child may only be irritable. Compare the pressure with the child’s own usual value.',
         body: `| Age | Rise over | Drug at |
 |---|---|---|
-| Under 5 | 15 | 120 |
+| 5 and under | 15 | 120 |
 | 6–12 | 15 | 130 |
 | Teen | 20 | 140 |
 
@@ -290,7 +290,7 @@ Enter the drug and hours in [the nitrate check](#/calculator/ad-nitrate-check).`
         module: 3,
         title: 'Nitroglycerin Ointment',
         summary: 'Paste above the lesion; wipe it off once the trigger is gone and pressure falls.',
-        body: `• Put it on clean, dry, hairless skin above the lesion: chest or back [1][2]. Some use the forehead [32]
+        body: `• Put it on clean, dry, hairless skin above the lesion: chest or back [1][2]. Some use the forehead [31]
 • Works in about 9–11 minutes, full effect 14–20 minutes in one spinal cord injury unit [5]; the guideline lists 15–30 minutes [1]
 • Avoid with severe anemia or raised intracranial pressure (suspected hemorrhage) [1]
 • Wipe off when systolic is less than 20 above their usual [1]
@@ -323,7 +323,7 @@ Enter the drug and hours in [the nitrate check](#/calculator/ad-nitrate-check).`
             },
             monitoring: 'BP and pulse every 1 to 2 minutes until stable, then watch for hypotension every 2 to 5 minutes.',
         },
-        citation: [1, 2, 3, 4, 5, 32],
+        citation: [1, 2, 3, 4, 5, 31],
         confidence: 'recommended',
         safetyLevel: 'warning',
     },
@@ -342,11 +342,11 @@ Enter the drug and hours in [the nitrate check](#/calculator/ad-nitrate-check).`
 
 Figures from the guideline table [1]; pregnancy from the captopril label [21].
 
-**Nifedipine route:** the guideline table allows oral or sublingual but notes sublingual absorption is unreliable [1]. The 2001 edition preferred bite-and-swallow [2]. A UK service uses sublingual or chewed, repeated every 20–30 minutes [4]. Outside dysreflexia, immediate-release nifedipine can drop the pressure uncontrollably [2].
+**Nifedipine route:** swallow it whole. Sublingual is not recommended: unreliable, with no gain in bioavailability [1]. Outside dysreflexia, immediate-release nifedipine can drop the pressure uncontrollably [2].
 
 **Captopril evidence:** controlled 4 of 5 first episodes in a small study, which used nifedipine 5 mg as rescue at 30 minutes [7].
 
-**Avoid beta blockers:** none is in the guideline [1]; the heart rate is often already slow, labetalol is contraindicated in severe bradycardia or heart block [19], and a case report describes worse hypertension [22].
+**Avoid beta blockers:** none is in the guideline [1]; the heart rate is often already slow, and labetalol is contraindicated in severe bradycardia or heart block [19]. The drive is unopposed vasoconstriction below the lesion, which a beta blocker does not treat.
 
 [Nifedipine](#/drug/nifedipine-ir/dysreflexia) · [Hydralazine](#/drug/hydralazine/dysreflexia) · [Clonidine](#/drug/clonidine/dysreflexia)
 
@@ -368,13 +368,13 @@ Figures from the guideline table [1]; pregnancy from the captopril label [21].
             alternative: {
                 drug: 'Nifedipine immediate-release',
                 dose: '10 mg',
-                route: 'Oral (bite and swallow)',
+                route: 'Oral, swallowed whole',
                 frequency: 'Once, then reassess',
                 duration: 'Up to 8 hours',
             },
             monitoring: 'BP and pulse every 1 to 2 minutes until stable. These cannot be wiped off: expect possible hypotension once the trigger is gone.',
         },
-        citation: [1, 2, 4, 7, 19, 21, 22],
+        citation: [1, 2, 7, 19, 21],
         confidence: 'recommended',
         safetyLevel: 'critical',
     },
@@ -394,13 +394,13 @@ Figures from the guideline table [1]; pregnancy from the captopril label [21].
 5. Pressure climbs or stool will not come: stop. Treat the pressure, add jelly, try again after about 20 minutes [1]
 6. Once systolic is under 150: full bowel program [1]
 
-• Lidocaine evidence is mixed [31]; in a small trial of home bowel care it made dysreflexia worse [30]`,
+• Lidocaine evidence is mixed [30]; in a small trial of home bowel care it made dysreflexia worse [29]`,
         options: [
             { label: 'Stool cleared and pressure falling', description: 'Watch for rebound', next: 'ad-resolved' },
             { label: 'No stool, or pressure still high', description: 'Search skin to toes', next: 'ad-other', urgency: 'urgent' },
             { label: 'Pressure climbing during the examination', description: 'Stop and treat the pressure', next: 'ad-drug', urgency: 'critical' },
         ],
-        citation: [1, 2, 30, 31],
+        citation: [1, 2, 29, 30],
     },
     {
         id: 'ad-other',
@@ -440,7 +440,7 @@ Triggers from the guideline list [1][3].
 
 **IV choices:** the 2020 guideline names none. The 2001 edition supported a monitored nitroprusside drip [2], only with no sildenafil-type drug. A nicardipine infusion (5 mg/h, increase by 2.5 mg/h every 5–15 minutes, maximum 15 mg/h; not with advanced aortic stenosis) is standard elsewhere but unstudied in dysreflexia [20]. Stop it as soon as the trigger is removed. [Nicardipine](#/drug/nicardipine/dysreflexia)
 
-**Head CT now for** new deficit, confusion or reduced alertness, seizure, vision loss, or headache that stays after the pressure is down. Normal CT with these: MRI for posterior reversible encephalopathy [24][25].
+**Head CT now (bedside judgment; the guideline gives no imaging rule) for** new deficit, confusion or reduced alertness, seizure, vision loss, or headache that stays after the pressure is down. Normal CT with these: MRI for posterior reversible encephalopathy [23][24].
 
 **Also check:** ECG and troponin, lungs for edema, fundi [1][9].
 
@@ -450,7 +450,7 @@ Triggers from the guideline list [1][3].
 • [Admit](#/node/ad-admit)
 • [Pressure has now settled](#/node/ad-resolved)`,
         recommendation: 'Admit to a monitored bed, control the pressure with a titratable or short-acting drug, image for complications and reconsider the diagnosis.',
-        citation: [1, 2, 9, 20, 24, 25],
+        citation: [1, 2, 9, 20, 23, 24],
         confidence: 'recommended',
         safetyLevel: 'critical',
     },
@@ -565,16 +565,15 @@ export const AUTONOMIC_DYSREFLEXIA_CITATIONS = [
     { num: 19, text: 'Labetalol hydrochloride injection prescribing information, FDA.' },
     { num: 20, text: 'Nicardipine hydrochloride injection prescribing information, FDA.' },
     { num: 21, text: 'Captopril prescribing information, FDA (boxed warning: fetal toxicity).' },
-    { num: 22, text: 'Beta-blockade exacerbates hypertension in autonomic dysreflexia: a case report. Arch Phys Med Rehabil. 2003 (conference poster; search excerpt only).' },
-    { num: 23, text: 'Pasquina PF, et al. Beta blockade in the treatment of autonomic dysreflexia: a case report and review. Arch Phys Med Rehabil. 1998;79:582-584. PMID 9596403. Abstract.' },
-    { num: 24, text: 'Hubbard ME, et al. Posterior reversible encephalopathy syndrome secondary to autonomic dysreflexia. J Spinal Cord Med. 2021;44:606-612. PMID 31140946. Abstract.' },
-    { num: 25, text: 'Fugate JE, Rabinstein AA. Posterior reversible encephalopathy syndrome. Lancet Neurol. 2015;14:914-925. PMID 26184985. Abstract.' },
-    { num: 26, text: 'Lenders JW, et al. Pheochromocytoma and paraganglioma: an Endocrine Society clinical practice guideline. J Clin Endocrinol Metab. 2014;99:1915-1942. PMID 24893135. Abstract.' },
-    { num: 27, text: 'Dunkley EJ, et al. The Hunter Serotonin Toxicity Criteria. QJM. 2003;96:635-642. PMID 12925718. Abstract.' },
-    { num: 28, text: 'Bateman AM, Goldish GD. Autonomic dysreflexia in multiple sclerosis. J Spinal Cord Med. 2002;25:40-42. PMID 11939465. Abstract.' },
-    { num: 29, text: 'Furlan JC. Autonomic dysreflexia following acute myelitis due to neuromyelitis optica. Mult Scler Relat Disord. 2018;23:1-3. PMID 29689472. Abstract.' },
-    { num: 30, text: 'Lucci VM, et al. Lidocaine lubricant during bowel care after spinal cord injury: randomised trial. Spinal Cord. 2020;58:430-440. PMID 31767947. Abstract.' },
-    { num: 31, text: 'Gray K, et al. Local analgesics to reduce autonomic dysreflexia: a systematic review. Spinal Cord. 2023;61:1-7. PMID 35962043. Abstract.' },
-    { num: 32, text: 'Solinsky R. Autonomic dysreflexia: current pharmacologic management. PM R. 2023;15:1519-1523. PMID 37545115. PMC10841367.' },
-    { num: 33, text: 'Saliba E, et al. Autonomic dysreflexia with neuraxial labor analgesia among women with spinal cord injury. Int J Obstet Anesth. 2026. PMID 43138909. Abstract.' },
+    { num: 22, text: 'Pasquina PF, et al. Beta blockade in the treatment of autonomic dysreflexia: a case report and review. Arch Phys Med Rehabil. 1998;79:582-584. PMID 9596403. Abstract.' },
+    { num: 23, text: 'Hubbard ME, et al. Posterior reversible encephalopathy syndrome secondary to autonomic dysreflexia. J Spinal Cord Med. 2021;44:606-612. PMID 31140946. Abstract.' },
+    { num: 24, text: 'Fugate JE, Rabinstein AA. Posterior reversible encephalopathy syndrome. Lancet Neurol. 2015;14:914-925. PMID 26184985. Abstract.' },
+    { num: 25, text: 'Lenders JW, et al. Pheochromocytoma and paraganglioma: an Endocrine Society clinical practice guideline. J Clin Endocrinol Metab. 2014;99:1915-1942. PMID 24893135. Abstract.' },
+    { num: 26, text: 'Dunkley EJ, et al. The Hunter Serotonin Toxicity Criteria. QJM. 2003;96:635-642. PMID 12925718. Abstract.' },
+    { num: 27, text: 'Bateman AM, Goldish GD. Autonomic dysreflexia in multiple sclerosis. J Spinal Cord Med. 2002;25:40-42. PMID 11939465. Abstract.' },
+    { num: 28, text: 'Furlan JC. Autonomic dysreflexia following acute myelitis due to neuromyelitis optica. Mult Scler Relat Disord. 2018;23:1-3. PMID 29689472. Abstract.' },
+    { num: 29, text: 'Lucci VM, et al. Lidocaine lubricant during bowel care after spinal cord injury: randomised trial. Spinal Cord. 2020;58:430-440. PMID 31767947. Abstract.' },
+    { num: 30, text: 'Gray K, et al. Local analgesics to reduce autonomic dysreflexia: a systematic review. Spinal Cord. 2023;61:1-7. PMID 35962043. Abstract.' },
+    { num: 31, text: 'Solinsky R. Autonomic dysreflexia: current pharmacologic management. PM R. 2023;15:1519-1523. PMID 37545115. PMC10841367.' },
+    { num: 32, text: 'Saliba E, et al. Autonomic dysreflexia with neuraxial labor analgesia among women with spinal cord injury. Int J Obstet Anesth. 2026. PMID 43138909. Abstract.' },
 ];

@@ -23769,10 +23769,10 @@ const AD_REFS = [
     { num: 4, text: 'Royal National Orthopaedic Hospital. Autonomic Dysreflexia. https://www.rnoh.nhs.uk/services/spinal-cord-injury-centre/clinical-resources-advice/autonomic-dysreflexia' },
     { num: 13, text: 'Hickey KJ, et al. Autonomic dysreflexia in children with spinal cord injuries. J Spinal Cord Med. 2004;27:S54. PMID 15503704.' },
     { num: 18, text: 'Baclofen injection (intrathecal) prescribing information, FDA.' },
-    { num: 24, text: 'Hubbard ME, et al. PRES secondary to autonomic dysreflexia. J Spinal Cord Med. 2021;44:606. PMID 31140946.' },
-    { num: 25, text: 'Fugate JE, Rabinstein AA. Posterior reversible encephalopathy syndrome. Lancet Neurol. 2015;14:914. PMID 26184985.' },
-    { num: 26, text: 'Lenders JW, et al. Pheochromocytoma and paraganglioma: Endocrine Society guideline. J Clin Endocrinol Metab. 2014;99:1915. PMID 24893135.' },
-    { num: 27, text: 'Dunkley EJ, et al. Hunter Serotonin Toxicity Criteria. QJM. 2003;96:635. PMID 12925718.' },
+    { num: 23, text: 'Hubbard ME, et al. PRES secondary to autonomic dysreflexia. J Spinal Cord Med. 2021;44:606. PMID 31140946.' },
+    { num: 24, text: 'Fugate JE, Rabinstein AA. Posterior reversible encephalopathy syndrome. Lancet Neurol. 2015;14:914. PMID 26184985.' },
+    { num: 25, text: 'Lenders JW, et al. Pheochromocytoma and paraganglioma: Endocrine Society guideline. J Clin Endocrinol Metab. 2014;99:1915. PMID 24893135.' },
+    { num: 26, text: 'Dunkley EJ, et al. Hunter Serotonin Toxicity Criteria. QJM. 2003;96:635. PMID 12925718.' },
 ];
 const AD_TRIGGERS_PAGE = {
     id: 'ad-triggers',
@@ -23807,7 +23807,7 @@ const AD_LOOKALIKES_PAGE = {
     title: 'Dysreflexia Look-alikes',
     subtitle: 'When the story or the response does not fit',
     sections: [
-        { body: '| Condition | What points to it | Do this |\n|---|---|---|\n| Intracranial hemorrhage | New deficit, reduced alertness, vomiting, anticoagulant; can also result from dysreflexia [1] | CT head now |\n| Posterior reversible encephalopathy | Seizure, confusion, vision loss; can result from dysreflexia [24][25] | MRI brain |\n| Hypertensive emergency | No cord lesion at risk, or pressure stays high with no trigger | ECG, creatinine, imaging by organ |\n| Intrathecal baclofen withdrawal | Itching, spasticity back, fever, confusion, rigidity; pump refill or alarm [18] | Restore baclofen, check the pump |\n| Serotonin or stimulant toxicity | New serotonergic drug or stimulant; clonus, agitation, tremor, temperature [27] | Stop the agent, benzodiazepine |\n| Pheochromocytoma | Repeated spells with no trigger [26] | Plasma free or urine metanephrines |\n| Preeclampsia | After 20 weeks or postpartum; pressure stays high; proteinuria [1] | Obstetrics, magnesium if severe |\n| Neurogenic shock | Acute injury with low pressure and slow pulse: the opposite problem | Fluids and pressor |\n\nReflexes, clonus and sweating can already be abnormal after cord injury: compare with their usual.' },
+        { body: '| Condition | What points to it | Do this |\n|---|---|---|\n| Intracranial hemorrhage | New deficit, reduced alertness, vomiting, anticoagulant; can also result from dysreflexia [1] | CT head now |\n| Posterior reversible encephalopathy | Seizure, confusion, vision loss; can result from dysreflexia [23][24] | MRI brain |\n| Hypertensive emergency | No cord lesion at risk, or pressure stays high with no trigger | ECG, creatinine, imaging by organ |\n| Intrathecal baclofen withdrawal | Itching, spasticity back, fever, confusion, rigidity; pump refill or alarm [18] | Restore baclofen, check the pump |\n| Serotonin or stimulant toxicity | New serotonergic drug or stimulant; clonus, agitation, tremor, temperature [26] | Stop the agent, benzodiazepine |\n| Pheochromocytoma | Repeated spells with no trigger [25] | Plasma free or urine metanephrines |\n| Preeclampsia | After 20 weeks or postpartum; pressure stays high; proteinuria [1] | Obstetrics, magnesium if severe |\n| Neurogenic shock | Acute injury with low pressure and slow pulse: the opposite problem | Fluids and pressor |\n\nReflexes, clonus and sweating can already be abnormal after cord injury: compare with their usual.' },
         { heading: 'Open the consult', body: '[Intracerebral Hemorrhage](#/tree/ich) · [Hypertensive Emergency](#/tree/hypertensive-emergency-adult) · [Serotonin Syndrome](#/tree/serotonin-syndrome) · [Multiple Sclerosis](#/tree/multiple-sclerosis) · [Pregnancy Hypertension](#/tree/htn-pregnancy) · [Neurogenic Shock](#/tree/neurogenic-shock)' },
     ],
     citations: AD_REFS,

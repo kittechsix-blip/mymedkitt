@@ -58,7 +58,7 @@ export const AD_NITRATE_CALCULATOR = {
         }
         if (r.status === 'none') {
             return { value: 'None reported', label: 'No sildenafil-type drug', colorVar: '--color-warning',
-                description: '**NITRATE:** this check does not rule one out. Also avoid with severe anemia or raised intracranial pressure.\n\n**IF USED:** 2% nitroglycerin ointment 0.5 to 2 inches above the lesion.' };
+                description: '**NONE REPORTED:** confirm with the medication list and caregiver before any nitrate. Also avoid with severe anemia or raised intracranial pressure.\n\n**IF USED:** 2% nitroglycerin ointment 0.5 to 2 inches above the lesion.' };
         }
         if (r.status === 'unknown' || r.status === 'need-hours' || r.status === 'out') {
             const why = r.status === 'out'
@@ -76,8 +76,8 @@ export const AD_NITRATE_CALCULATOR = {
                 : r.name === 'Avanafil'
                     ? '**CAUTION:** 12 h comes from the label for a life-threatening need. The dysreflexia guideline does not cover avanafil.'
                     : '**CAUTION:** the window is a minimum.';
-        return { value: `Past ${r.window} h`, label: `${r.name} ${values.sinceDose} h ago`, colorVar: '--color-warning',
-            description: `${caveat}\n\n**IF A NITRATE IS USED:** choose removable ointment, and check BP every 1 to 2 minutes. A non-nitrate is also reasonable.` };
+        return { value: 'Minimum passed', label: `${r.name} ${values.sinceDose} h ago`, colorVar: '--color-warning',
+            description: `${caveat}\n\n**IF A NITRATE IS USED:** choose removable ointment, and check BP every 1 to 2 minutes. Captopril or immediate-release nifedipine avoids the question.` };
     },
 };
 export const AD_AGE_GROUPS = [

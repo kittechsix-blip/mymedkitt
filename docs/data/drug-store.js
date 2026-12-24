@@ -2409,6 +2409,10 @@ const CLONIDINE = {
             indication: 'Precipitated withdrawal — adjunct',
             regimen: '**PO:** 0.1\u20130.3 mg every hour. Same dosing as standard withdrawal. Particularly important for naltrexone-precipitated withdrawal where opioid agonists may be ineffective.',
         },
+        {
+            indication: 'Autonomic dysreflexia (third line)',
+            regimen: '0.1–0.2 mg PO once. Onset 30–60 min, peak 1–3 h. Avoid in severe kidney impairment, cerebrovascular disease, recent MI, severe heart failure; not while breastfeeding.',
+        },
     ],
     contraindications: [
         'Hypotension (SBP < 90 mmHg)',
@@ -2427,6 +2431,7 @@ const CLONIDINE = {
     citations: [
         'Gold MS, Redmond DE Jr, Kleber HD. Clonidine Blocks Acute Opiate-Withdrawal Symptoms. Lancet. 1978;2(8090):599-602.',
         'Gowing L, Farrell MF, Ali R, White JM. Alpha-2 Adrenergic Agonists for the Management of Opioid Withdrawal. Cochrane Database Syst Rev. 2016;(5):CD002024.',
+        'Consortium for Spinal Cord Medicine. Evaluation and Management of Autonomic Dysreflexia and Other Autonomic Dysfunctions, 2020. PMID 34270391.',
     ],
 };
 const CLOPIDOGREL = {
@@ -4633,6 +4638,10 @@ const NIFEDIPINE_IR = {
             indication: 'Postpartum hypertension',
             regimen: 'XL 30–60 mg PO daily. Safe with breastfeeding. Titrate to target BP <140/90. If severe-range BP persists or recurs, escalate with labetalol or add second agent.',
         },
+        {
+            indication: 'Autonomic dysreflexia (nitrate not possible)',
+            regimen: '10 mg immediate-release once, swallowed whole; sublingual not recommended (unreliable, no bioavailability gain). Onset ~20 min, lasts up to 8 h and cannot be removed: watch for hypotension once the trigger clears. Avoid in angina or coronary disease, older adults, liver disease.',
+        },
     ],
     contraindications: [
         'Severe aortic stenosis',
@@ -4652,6 +4661,7 @@ const NIFEDIPINE_IR = {
         'ACOG Committee Opinion No. 767: Emergent Therapy for Acute-Onset, Severe Hypertension During Pregnancy and the Postpartum Period. Obstet Gynecol. 2019;133(2):e174-e180.',
         'Magee LA, Miremadi S, Li J, et al. Therapy with both magnesium sulfate and nifedipine does not increase the risk of serious magnesium-related maternal side effects. Am J Obstet Gynecol. 2005;193(1):153-163.',
         'Tita AT, et al. Treatment for Mild Chronic Hypertension during Pregnancy (CHAP). N Engl J Med. 2022;386(19):1781-1792.',
+        'Consortium for Spinal Cord Medicine. Evaluation and Management of Autonomic Dysreflexia and Other Autonomic Dysfunctions, 2020. PMID 34270391.',
     ],
 };
 const METHADONE = {
@@ -5138,6 +5148,10 @@ const NICARDIPINE = {
             indication: 'SAH blood pressure control (target SBP <160)',
             regimen: '5 mg/hr IV infusion. Titrate by 2.5 mg/hr every 5-15 min. Target SBP <160 mmHg. Max 15 mg/hr. Preferred when beta-blocker contraindicated.',
         },
+        {
+            indication: 'Autonomic dysreflexia, refractory (not studied in dysreflexia)',
+            regimen: '5 mg/h IV, increase 2.5 mg/h every 5–15 min, max 15 mg/h, monitored bed; stop as soon as the trigger is removed; not in advanced aortic stenosis.',
+        },
     ],
     contraindications: [
         'Advanced aortic stenosis',
@@ -5154,6 +5168,7 @@ const NICARDIPINE = {
     citations: [
         'Powers WJ, et al. Guidelines for the Early Management of Acute Ischemic Stroke: 2019 Update. Stroke. 2019;50(12):e344-e418.',
         'Liu-Deryke X, et al. Management of Hypertension in Acute Ischemic Stroke. Ann Pharmacother. 2006;40(12):2234-46.',
+        'CARDENE (nicardipine hydrochloride) injection prescribing information, FDA.',
     ],
 };
 const NIMODIPINE = {
@@ -5288,11 +5303,15 @@ const NITROGLYCERIN = {
             indication: 'Vasopressor extravasation alternative',
             regimen: 'Topical nitroglycerin 2% ointment applied thinly over the ischemic/extravasated area per local protocol when phentolamine is unavailable or ineffective. Evidence is limited to case reports/reviews. Monitor systemic BP closely. Avoid with hypotension, severe anemia/raised ICP concerns, or recent PDE-5 inhibitor exposure.',
         },
+        {
+            indication: 'Autonomic dysreflexia (SBP ≥150, no recent PDE5 inhibitor)',
+            regimen: '2% ointment 0.5–2 in (1.25–5 cm), thin layer on clean, dry, hair-free skin above the lesion (chest or back). Onset 15–30 min, lasts up to 7 h if left on. Wipe off once systolic is under 20 mmHg above their usual, or at any hypotension. Not within 24 h of sildenafil or vardenafil, 48 h of tadalafil, 12 h of avanafil; unknown timing counts as inside. Avoid in severe anemia or raised intracranial pressure. No ointment: spray 400 mcg, 1 spray every 5–10 min, max 3 in 30 min.',
+        },
     ],
     contraindications: [
         'Systolic BP <90 mmHg or ≥30 mmHg below baseline',
         'Right ventricular infarction (preload-dependent)',
-        'Phosphodiesterase-5 inhibitor use within 24h (sildenafil/vardenafil) or 48h (tadalafil)',
+        'Phosphodiesterase-5 inhibitor use within 24h (sildenafil/vardenafil), 48h (tadalafil) or 12h (avanafil)',
         'Severe aortic stenosis',
         'Hypertrophic obstructive cardiomyopathy',
     ],
@@ -5309,6 +5328,8 @@ const NITROGLYCERIN = {
         'Amsterdam EA, et al. 2014 AHA/ACC Guideline for Management of NSTE-ACS. J Am Coll Cardiol. 2014;64(24):e189-e228.',
         'Levy P, et al. Treatment of Severe Decompensated Heart Failure With High-Dose Intravenous Nitroglycerin. Ann Emerg Med. 2007;50(2):144-152.',
         'Thadani U. Nitrate Therapy and Nitrate Tolerance in Patients with Coronary Artery Disease. Curr Pharm Des. 2014;20(25):3966-79.',
+        'Consortium for Spinal Cord Medicine. Evaluation and Management of Autonomic Dysreflexia and Other Autonomic Dysfunctions, 2020. PMID 34270391.',
+        'STENDRA (avanafil) prescribing information, FDA.',
     ],
 };
 const OCTREOTIDE = {
@@ -7917,6 +7938,10 @@ const HYDRALAZINE = {
             indication: 'Hypertensive emergency',
             regimen: '10 mg IV slowly. Maximum initial dose 20 mg. Repeat every 4-6 hours as needed (2025 AHA/ACC Table 26). Onset: 10-20 min IV, 20-30 min PO. Duration: 2-6 hours.',
         },
+        {
+            indication: 'Autonomic dysreflexia (nitrate not possible)',
+            regimen: '10–20 mg PO once. Onset 20–30 min, lasts 2–4 h (up to 12). Avoid in coronary or rheumatic heart disease, acute stroke, heart failure, kidney failure.',
+        },
     ],
     contraindications: [
         'Coronary artery disease (reflex tachycardia worsens ischemia)',
@@ -7935,6 +7960,7 @@ const HYDRALAZINE = {
         'AHA Scientific Statement: Management of Hypertension in Patients with VADs. Circ Heart Fail. 2020;13:e000074.',
         '2025 AHA/ACC High Blood Pressure Guideline, Table 26 (hypertensive emergency; J Am Coll Cardiol, doi:10.1016/j.jacc.2025.05.007; Hypertension, doi:10.1161/HYP.0000000000000249).',
         'HFSA/SAEM/ISHLT Consensus: Emergency Management of VAD Patients. J Heart Lung Transplant. 2019;38(7):677-698.',
+        'Consortium for Spinal Cord Medicine. Evaluation and Management of Autonomic Dysreflexia and Other Autonomic Dysfunctions, 2020. PMID 34270391.',
     ],
 };
 const IBUPROFEN = {
@@ -10776,6 +10802,10 @@ const NOREPINEPHRINE = {
             regimen: '0.05-0.5 mcg/kg/min IV infusion. **First-choice vasopressor in Amniotic Fluid Embolism shock.** Alpha > beta activity supports RV coronary perfusion without excessive pulmonary vasoconstriction. Titrate to MAP ≥65. Add vasopressin 0.04 units/min early rather than escalating to high NE doses. Limit crystalloid — RV failure physiology.',
             weightCalc: { dosePerKg: 0.1, unit: 'mcg/min', label: 'Amniotic Fluid Embolism shock (0.1 mcg/kg/min)' },
         },
+        {
+            indication: 'Rebound hypotension after dysreflexia treatment',
+            regimen: 'First lay flat, legs up, wipe off nitroglycerin, IV fluid. If still symptomatic, infusion in a monitored setting at this card\'s usual starting range, titrated to their own usual systolic (often 90–110), not a textbook MAP.',
+        },
     ],
     contraindications: [
         'Hypovolemia (correct volume deficit first)',
@@ -10792,6 +10822,7 @@ const NOREPINEPHRINE = {
     citations: [
         'Evans L, et al. Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2021. Crit Care Med. 2021;49(11):e1063-e1143.',
         'Farkas J. Sodium Channel Blocker Toxicity. IBCC. 2025.',
+        'Consortium for Spinal Cord Medicine. Evaluation and Management of Autonomic Dysreflexia and Other Autonomic Dysfunctions, 2020. PMID 34270391.',
     ],
 };
 const LIPID_EMULSION = {
