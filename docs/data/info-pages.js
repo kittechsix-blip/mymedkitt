@@ -75,6 +75,7 @@ import { COUGH_HUB_INFO_PAGES } from './new-content/cough-hub-info.js';
 import { DIARRHEA_HUB_INFO_PAGES } from './new-content/diarrhea-hub-info.js';
 import { DOUBLE_VISION_HUB_INFO_PAGES } from './new-content/double-vision-hub-info.js';
 import { EXTREMITY_PAIN_HUB_INFO_PAGES } from './new-content/extremity-pain-hub-info.js';
+import { LYMPHADENOPATHY_HUB_INFO_PAGES } from './new-content/lymphadenopathy-hub-info.js';
 import { HYPERTHERMIA_HUB_INFO_PAGES } from './new-content/hyperthermia-hub-info.js';
 import { PAROTITIS_MUMPS_INFO_PAGES } from './new-content/parotitis-mumps-info.js';
 import { ALPHA_GAL_INFO_PAGES } from './new-content/alpha-gal-syndrome-info.js';
@@ -31533,6 +31534,7 @@ export const INFO_PAGES = {
     ...BRADYCARDIA_HUB_INFO_PAGES,
     ...COUGH_HUB_INFO_PAGES,
     ...DIARRHEA_HUB_INFO_PAGES,
+    ...LYMPHADENOPATHY_HUB_INFO_PAGES,
     ...DOUBLE_VISION_HUB_INFO_PAGES,
     ...EXTREMITY_PAIN_HUB_INFO_PAGES,
     ...HYPERTHERMIA_HUB_INFO_PAGES,

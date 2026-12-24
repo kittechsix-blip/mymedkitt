@@ -103,8 +103,8 @@ export const HYPERTHERMIA_HUB_NODES: DecisionNode[] = [
     type: 'info',
     module: 2,
     title: 'Hyperthermia \u2014 Workup',
-    body: '**For everyone**\n- Core temperature (rectal, bladder or esophageal), repeated. [4]\n- Glucose, sodium, potassium, creatinine, CK, blood gas with lactate, liver tests, INR, ECG.\n- Full medication and substance list, including recent stops and missed doses.\n\n**By group**\n\n| Finding | Add |\n|---|---|\n| Heat exposure | CBC, coagulation studies, urine output; repeat CK and liver tests |\n| Stiff, shaking or clonus | Repeat CK and potassium; end-tidal CO\u2082 after an anesthetic |\n| Drug, poison or withdrawal | Salicylate and acetaminophen levels |\n| Gland or brain | TSH and free T4; CT head for coma or focal signs |\n| Infection possible | Blood cultures; lumbar puncture when the story fits |\n\n**What results mean**\n- Rising CO\u2082 with rigidity after an anesthetic is malignant hyperthermia until proved otherwise. [3]\n- Clonus favors serotonin syndrome; slow lead-pipe rigidity favors neuroleptic malignant syndrome. [5][6]\n- A high CK does not tell these causes apart.\n- A wide QRS changes the drug choice; do not give physostigmine without reviewing it with toxicology. [8]\n- Cause unclear after these and the patient is well: [negative workup](#/node/hyper-negative).',
-    citation: [2, 3, 4, 5, 6, 8],
+    body: '**For everyone**\n- Core temperature (rectal, bladder or esophageal), repeated. [4]\n- Glucose, sodium, potassium, creatinine, CK, blood gas with lactate, liver tests, INR, ECG.\n- Full medication and substance list, including recent stops and missed doses.\n\n**By group**\n\n| Finding | Add |\n|---|---|\n| Heat exposure | CBC, coagulation studies, urine output; repeat CK and liver tests |\n| Stiff, shaking or clonus | Repeat CK and potassium; end-tidal CO\u2082 after an anesthetic |\n| Drug, poison or withdrawal | Salicylate and acetaminophen levels |\n| Gland or brain | TSH and free T4; CT head for coma or focal signs |\n| Infection possible | CBC, blood cultures, lactate, urinalysis (urine culture if it shows white cells), chest film, search for the source; lumbar puncture when the story fits [15][16] |\n\n**What results mean**\n- Rising CO\u2082 with rigidity after an anesthetic is malignant hyperthermia until proved otherwise. [3]\n- Clonus favors serotonin syndrome; slow lead-pipe rigidity favors neuroleptic malignant syndrome. [5][6]\n- A high CK does not tell these causes apart.\n- A wide QRS changes the drug choice; do not give physostigmine without reviewing it with toxicology. [8]\n- Repeated core temperature normal, mental status normal and tests normal: [negative workup](#/node/hyper-negative). Confusion at the scene, or an earlier temperature over 40\u00B0C, still counts even if both are normal now [4].',
+    citation: [2, 3, 4, 5, 6, 8, 15, 16],
     next: 'hyper-triage',
   },
   {
@@ -129,7 +129,7 @@ export const HYPERTHERMIA_HUB_NODES: DecisionNode[] = [
     title: 'Pick the Dominant Clue',
     body: 'Match the strongest feature to the most likely cause. You can return after starting cooling. Use the toolbar to jump directly to any pathway.',
     options: [
-      { label: 'Exertion or hot environment; collapse during/after heat exposure', description: 'Heat exhaustion / heat stroke - hot skin, may be dry or sweating, no offending drug', next: 'hyper-heat', urgency: 'critical' },
+      { label: 'Heat or exertion, with raised core temperature or altered mental status now (or confusion at the scene)', description: 'Heat stroke or heat illness; skin may be dry or sweating; no offending drug', next: 'hyper-heat', urgency: 'critical' },
       { label: 'Serotonergic drug + clonus, hyperreflexia, dilated pupils, rapid onset (hours)', description: 'Serotonin syndrome - hyperkinetic, lower-limb clonus is the hallmark', next: 'hyper-serotonin', urgency: 'critical' },
       { label: 'Dopamine antagonist (antipsychotic) + lead-pipe rigidity, slow onset (days), bradyreflexia', description: 'Neuroleptic malignant syndrome', next: 'hyper-nms', urgency: 'critical' },
       { label: 'Hyperthyroid history, AF/tachycardia, agitation, goiter, recent illness/iodine load', description: 'Thyroid storm', next: 'hyper-thyroid', urgency: 'critical' },
@@ -150,7 +150,7 @@ export const HYPERTHERMIA_HUB_NODES: DecisionNode[] = [
     type: 'result',
     module: 3,
     title: 'Heat Stroke / Heat Illness',
-    body: 'Open [Heat Stroke](#/tree/heat-stroke) for the full pathway.\n\n**Defining feature:** core temp >40C with CNS dysfunction after exertional or environmental heat exposure. Skin may be sweating (exertional) or dry (classic/elderly).\n\n**First minutes:** active cooling immediately - cold-water immersion is fastest for exertional heat stroke; evaporative + ice packs to groin/axillae/neck for classic. Stop cooling at about 39C to avoid overshoot. Cold IV fluids, monitor for rhabdo/AKI/DIC.',
+    body: 'Open [Heat Stroke](#/tree/heat-stroke) for the full pathway.\n\n**Defining feature:** core temp >40C with CNS dysfunction after exertional or environmental heat exposure. Skin may be sweating (exertional) or dry (classic/elderly).\n\n**First minutes:** active cooling immediately - cold-water immersion is fastest for exertional heat stroke; evaporative + ice packs to groin/axillae/neck for classic. Stop cooling at about 39C to avoid overshoot. Cold IV fluids, monitor for rhabdo/AKI/DIC.\n\n**Heat exhaustion** (core temperature under 40\u00B0C, mental status normal): [Heat Exhaustion](#/tree/heat-stroke/node/hs-exhaustion). [4]\n\n**Core temperature normal on repeat, mental status normal and tests normal:** [negative workup](#/node/hyper-negative). Not if there was confusion at the scene or an earlier temperature over 40\u00B0C. [4]',
     recommendation: 'Suspected heat stroke: cool first, stop cooling at about 39C, then manage end-organ injury. Cold-water immersion is the fastest cooling method for exertional cases.',
     citation: [4],
     safetyLevel: 'critical',
@@ -228,12 +228,12 @@ export const HYPERTHERMIA_HUB_NODES: DecisionNode[] = [
     type: 'result',
     module: 3,
     title: 'Sepsis / Fever Physiology',
-    body: 'Open [Sepsis Management](#/tree/sepsis).\n\n**When this is true fever, not hyperthermia:** an infectious source, rigors, the set point is raised so antipyretics help, and skin can still sweat. But fever and true hyperthermia can coexist (e.g., infection precipitating thyroid storm or NMS).\n\n**First minutes:** lactate, cultures (do not delay antibiotics), early broad-spectrum antibiotics, fluids for hypoperfusion, source control, vasopressors for persistent hypotension. Reassess for a second hyperthermic process if temp is disproportionate or rigidity/clonus appears.\n\nFever without a clear cause: [Fever hub](#/tree/fever-hub).',
+    body: 'Open [Sepsis Management](#/tree/sepsis).\n\n**When this is true fever, not hyperthermia:** an infectious source, rigors, the set point is raised so antipyretics help, and skin can still sweat. But fever and true hyperthermia can coexist (e.g., infection precipitating thyroid storm or NMS).\n\n**First minutes:** lactate, cultures (do not delay antibiotics), early broad-spectrum antibiotics, fluids for hypoperfusion, source control, vasopressors for persistent hypotension. Reassess for a second hyperthermic process if temp is disproportionate or rigidity/clonus appears.\n\nFever without a clear cause: [Fever hub](#/tree/fever-hub).\n\nFor fever, go on to disposition. The cooling advice in this hub is for true hyperthermia, not fever.',
     recommendation: 'If infection physiology fits, run the sepsis pathway. Keep a hyperthermic toxidrome/NMS/storm on the differential if temp is disproportionate or neuromuscular signs appear.',
     citation: [10],
     safetyLevel: 'critical',
     confidence: 'recommended',
-    next: 'hyper-cooling',
+    next: 'hyper-dispo',
   },
 
   {
@@ -276,6 +276,7 @@ export const HYPERTHERMIA_HUB_NODES: DecisionNode[] = [
     options: [
       { label: 'Core >40C, AMS, rigidity, rhabdo/AKI, DIC, hemodynamic or respiratory instability', description: 'ICU - and the cause-specific consult drives definitive therapy', next: 'hyper-dispo-icu', urgency: 'critical' },
       { label: 'Resolving with cooling, identified reversible cause, no end-organ injury', description: 'Admit/observe with serial core temp and labs', next: 'hyper-dispo-admit' },
+      { label: 'Core temperature, mental status and tests normal', description: 'Discharge criteria', next: 'hyper-negative' },
     ],
     citation: [1, 2],
     summary: 'ICU for >40C, AMS, rigidity, rhabdo/AKI, DIC, or instability. Admit/observe milder cases with serial monitoring.',
@@ -325,4 +326,6 @@ export const HYPERTHERMIA_HUB_CITATIONS: Citation[] = [
   { num: 12, text: 'Proudfoot AT, Krenzelok EP, Vale JA. Position paper on urine alkalinization. J Toxicol Clin Toxicol. 2004;42(1):1-26. PMID 15083932.' },
   { num: 13, text: 'Potts AJ, Bowman NJ, Seger DL, Thomas SHL. Toxicoepidemiology and predictors of death in 2,4-dinitrophenol (DNP) toxicity. Clin Toxicol (Phila). 2021;59(6):515-520. PMID 33021407.' },
   { num: 14, text: 'Lindeman E, Sommer T, Leffler M, et al. Runaway uncoupling in 2,4-dinitrophenol poisoning: clinical and mitochondrial observations from two cases. Toxicol Rep. 2025;16:102183. PMID 41487961.' },
+  { num: 15, text: 'National Institute for Health and Care Excellence. Suspected sepsis in people aged 16 or over: recognition, assessment and early management (NG253). 2025, updated 2026. https://www.nice.org.uk/guidance/ng253' },
+  { num: 16, text: 'O\'Grady NP, Alexander E, Alhazzani W, et al. Society of Critical Care Medicine and the Infectious Diseases Society of America Guidelines for Evaluating New Fever in Adult Patients in the ICU. Crit Care Med. 2023;51(11):1570-1586. PMID: 37902340.' },
 ];

@@ -26,6 +26,10 @@ const EXTREMITY_PAIN_HUB_CITATIONS = [
   {"num":18,"text":"Alheti OTA. Asymptomatic Charcot foot in longstanding diabetes. Surg Pract Sci. 2026;26:100356. doi:10.1016/j.sipas.2026.100356"},
   {"num":19,"text":"Dasgupta B, Cimmino MA, Maradit-Kremers H, et al. 2012 provisional classification criteria for polymyalgia rheumatica: a EULAR/ACR collaborative initiative. Ann Rheum Dis. 2012;71(4):484-492. PMID: 22388996."},
   {"num":20,"text":"Lavonas EJ, Ruha AM, Banner W, et al. Unified treatment algorithm for the management of crotaline snakebite in the United States: results of an evidence-informed consensus workshop. BMC Emerg Med. 2011;11:2. PMID: 21291549."},
+  {"num":21,"text":"Kontos MC, de Lemos JA, Deitelzweig SB, et al. 2022 ACC Expert Consensus Decision Pathway on the Evaluation and Disposition of Acute Chest Pain in the Emergency Department. J Am Coll Cardiol. 2022;80(20):1925-1960. PMID: 36241466."},
+  {"num":22,"text":"National Institute for Health and Care Excellence. Suspected sepsis in people aged 16 or over: recognition, assessment and early management (NG253). 2025, updated 2026. https://www.nice.org.uk/guidance/ng253"},
+  {"num":23,"text":"Sartelli M, Guirao X, Hardcastle TC, et al. 2018 WSES/SIS-E consensus conference: recommendations for the management of skin and soft-tissue infections. World J Emerg Surg. 2018;13:58."},
+  {"num":24,"text":"Simonart T, Simonart JM, Derdelinckx I, et al. Value of standard laboratory tests for the early recognition of group A beta-hemolytic streptococcal necrotizing fasciitis. Clin Infect Dis. 2001;32(1):E9-E12. PMID: 11202110."},
 ];
 
 const pick = (...nums: number[]) => EXTREMITY_PAIN_HUB_CITATIONS.filter((c) => nums.includes(c.num));
@@ -39,11 +43,11 @@ export const EXTREMITY_PAIN_HUB_INFO_PAGES: Record<string, InfoPage> = {
       { heading: '🛑 Do NOT wait for a lost pulse to suspect compartment syndrome', body: 'Pain out of proportion and pain on passive stretch are the key findings. Measure pressure when the exam is unclear. [1][2] [Compartment syndrome](#/node/limb-compartment)' },
       { heading: '🛑 Do NOT use a normal CT or a low LRINEC score to exclude necrotizing infection', body: 'LRINEC of 6 or more was only 68% sensitive and CT 88.5%. High suspicion means early surgical consultation. [3] [Infection or clot](#/node/limb-infection)' },
       { heading: '🛑 Do NOT give antibiotics before tapping a suspected septic joint in a stable patient', body: 'Aspirate and draw blood cultures first. In sepsis or septic shock, give antibiotics as soon as possible. [4] [Infection or clot](#/node/limb-infection)' },
-      { heading: '🛑 Do NOT call arm pain musculoskeletal without thinking of the heart and aorta', body: 'Pain spreading to the arms raises the chance of acute coronary syndrome. A pulse deficit with abrupt pain points to dissection. [7][8] [Arm pain with chest or back symptoms](#/node/limb-chest)' },
+      { heading: '🛑 Do NOT call arm pain musculoskeletal without thinking of the heart and aorta', body: 'Pain spreading to the arms raises the chance of acute coronary syndrome. A pulse deficit with abrupt pain points to dissection. ST elevation, or an equivalent: call the cath lab now and open [STEMI](#/tree/stemi); otherwise [NSTEMI](#/tree/nstemi). [7][8][21] [Arm pain with chest or back symptoms](#/node/limb-chest)' },
       { heading: '🛑 Do NOT wait for fever and weakness to suspect an epidural abscess', body: 'Spine pain, fever and deficit together were present in only 13% at the first visit. Use risk factors, ESR, CRP and MRI. [9][10] [Weakness or nerve pain](#/node/limb-nerve)' },
       { heading: '🛑 Do NOT accept a normal film as the end of persistent bone pain', body: 'Early stress fracture and osteomyelitis can be missed on plain films. Get MRI. [11][13] [Workup](#/node/limb-workup)' },
       { heading: '🛑 Do NOT call it growing pains with fever, a limp, night pain that wakes with pallor, or abnormal counts', body: 'Leukemia can present as limb pain with no blasts on the smear. [15] [Child with limb pain](#/node/limb-child)' },
     ],
-    citations: pick(1, 2, 3, 4, 7, 8, 9, 10, 11, 13, 15),
+    citations: pick(1, 2, 3, 4, 7, 8, 9, 10, 11, 13, 15, 21),
   },
 };

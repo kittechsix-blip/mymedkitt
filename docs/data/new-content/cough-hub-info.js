@@ -22,6 +22,7 @@ const COUGH_HUB_CITATIONS = [
     { "num": 18, "text": "Anghelescu DL, Burgoyne LL, Liu T, et al. Clinical and diagnostic imaging findings predict anesthetic complications in children presenting with malignant mediastinal masses. Paediatr Anaesth. 2007;17(11):1090-1098. PMID: 17897276." },
     { "num": 19, "text": "Shrinath V, Tyagi R, Marwah V, et al. \"Scorched air\": a narrative review of inhalational injuries in fire onboard ships. Lung India. 2026;43(5):583-589. PMID: 42671417." },
     { "num": 20, "text": "Chang AB, Oppenheimer JJ, Irwin RS; CHEST Expert Cough Panel. Managing chronic cough as a symptom in children and management algorithms: CHEST guideline and expert panel report. Chest. 2020;158(1):303-329. PMID: 32179109." },
+    { "num": 21, "text": "Raja AS, Greenberg JO, Qaseem A, et al. Evaluation of Patients With Suspected Acute Pulmonary Embolism: Best Practice Advice From the Clinical Guidelines Committee of the American College of Physicians. Ann Intern Med. 2015;163(9):701-711. PMID: 26414967." },
 ];
 const pick = (...nums) => COUGH_HUB_CITATIONS.filter((c) => nums.includes(c.num));
 export const COUGH_HUB_INFO_PAGES = {

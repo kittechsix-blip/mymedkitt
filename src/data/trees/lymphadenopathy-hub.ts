@@ -51,8 +51,8 @@ export const LYMPHADENOPATHY_HUB_NODES: DecisionNode[] = [
     type: 'info',
     module: 2,
     title: 'Swollen Glands — Workup',
-    body: '**For everyone**\n- Size, number, tenderness and mobility. Examine every node region and the spleen.\n- Throat, teeth, skin, scalp and genital exam in the area the node drains.\n- A tender node with an obvious local source in a well patient may need no tests.\n\n**By group**\n\n| Group | Add |\n|---|---|\n| Airway threat or pus | Airway first; ultrasound for pus; CT neck with contrast |\n| Many areas, or fever and rash | CBC with smear, HIV antigen/antibody with RNA [5], monospot or EBV serology, syphilis test |\n| Hard, fixed or not going away | CBC with smear, LDH, HIV, chest film; contrast CT; biopsy referral [8][9] |\n| Possible tuberculosis | Isolation, chest film, sputum or node AFB, culture and NAAT [6] |\n\n**What results mean**\n- A negative early monospot or HIV antibody test does not exclude infection.\n- A normal CBC does not exclude lymphoma.\n- Needle aspiration alone may miss lymphoma: plan a core or excisional biopsy [9].\n- Do not give antibiotics for an adult neck mass without signs of bacterial infection [8].\n- Nothing found and the patient is well: [negative workup](#/node/lad-negative).',
-    citation: [5, 6, 8, 9],
+    body: '**For everyone**\n- Size, number, tenderness and mobility. Examine every node region and the spleen.\n- Throat, teeth, skin, scalp and genital exam in the area the node drains.\n- A tender node with an obvious local source in a well patient may need no tests.\n\n**By group**\n\n| Group | Add |\n|---|---|\n| Airway threat or pus | Airway first; ultrasound for pus; CT neck with contrast |\n| Many areas, or fever and rash | CBC with smear, liver tests, creatinine, HIV antigen/antibody with RNA [5], monospot or EBV serology, syphilis test; eosinophils after a new drug [25] |\n| Hard, fixed or not going away | CBC with smear, LDH, HIV, chest film; contrast CT; biopsy referral [8][9] |\n| Possible tuberculosis | Isolation, chest film, sputum or node AFB, culture and NAAT [6] |\n\n**What results mean**\n- A negative early monospot or HIV antibody test does not exclude infection.\n- A normal CBC does not exclude lymphoma.\n- Needle aspiration alone may miss lymphoma: plan a core or excisional biopsy [9].\n- Do not give antibiotics for an adult neck mass without signs of bacterial infection [8].\n- Nothing found and the patient is well: [negative workup](#/node/lad-negative).',
+    citation: [5, 6, 8, 9, 25],
     next: 'lad-triage',
   },
   {
@@ -419,6 +419,7 @@ export const LYMPHADENOPATHY_HUB_CITATIONS: Citation[] = [
   { num: 22, text: 'Centers for Disease Control and Prevention. Clinical Overview of Kawasaki Disease. https://www.cdc.gov/kawasaki/hcp/clinical-overview/index.html' },
   { num: 23, text: 'National Cancer Institute. Adult Hodgkin Lymphoma Treatment (PDQ), Health Professional Version. https://www.cancer.gov/types/lymphoma/hp/adult-hodgkin-treatment-pdq' },
   { num: 24, text: 'Centers for Disease Control and Prevention. Antiretroviral Postexposure Prophylaxis After Sexual, Injection Drug Use, or Other Nonoccupational Exposure to HIV: CDC Recommendations, United States, 2025. MMWR Recomm Rep. 2025.' },
+  { num: 25, text: 'Brüggen MC, Walsh S, Ameri MM, et al. Management of Adult Patients With Drug Reaction With Eosinophilia and Systemic Symptoms: A Delphi-Based International Consensus. JAMA Dermatol. 2024;160(1):37-44. doi:10.1001/jamadermatol.2023.4450' },
 ];
 
 export const LYMPHADENOPATHY_HUB_NODE_COUNT = LYMPHADENOPATHY_HUB_NODES.length;

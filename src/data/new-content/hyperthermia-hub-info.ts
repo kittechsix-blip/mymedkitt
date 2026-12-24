@@ -20,6 +20,8 @@ const HYPERTHERMIA_HUB_CITATIONS = [
   {"num":12,"text":"Proudfoot AT, Krenzelok EP, Vale JA. Position paper on urine alkalinization. J Toxicol Clin Toxicol. 2004;42(1):1-26. PMID 15083932."},
   {"num":13,"text":"Potts AJ, Bowman NJ, Seger DL, Thomas SHL. Toxicoepidemiology and predictors of death in 2,4-dinitrophenol (DNP) toxicity. Clin Toxicol (Phila). 2021;59(6):515-520. PMID 33021407."},
   {"num":14,"text":"Lindeman E, Sommer T, Leffler M, et al. Runaway uncoupling in 2,4-dinitrophenol poisoning: clinical and mitochondrial observations from two cases. Toxicol Rep. 2025;16:102183. PMID 41487961."},
+  {"num":15,"text":"National Institute for Health and Care Excellence. Suspected sepsis in people aged 16 or over: recognition, assessment and early management (NG253). 2025, updated 2026. https://www.nice.org.uk/guidance/ng253"},
+  {"num":16,"text":"O'Grady NP, Alexander E, Alhazzani W, et al. Society of Critical Care Medicine and the Infectious Diseases Society of America Guidelines for Evaluating New Fever in Adult Patients in the ICU. Crit Care Med. 2023;51(11):1570-1586. PMID: 37902340."},
 ];
 
 const pick = (...nums: number[]) => HYPERTHERMIA_HUB_CITATIONS.filter((c) => nums.includes(c.num));

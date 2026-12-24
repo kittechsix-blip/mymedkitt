@@ -28,6 +28,7 @@ const DOUBLE_VISION_HUB_CITATIONS = [
   {"num":20,"text":"Bijlsma MW, Brouwer MC, Kasanmoentalib ES, et al. Community-acquired bacterial meningitis in adults in the Netherlands, 2006-14: a prospective cohort study. Lancet Infect Dis. 2016;16(3):339-347. PMID: 26652862."},
   {"num":21,"text":"Perry JJ, Stiell IG, Sivilotti ML, et al. Sensitivity of computed tomography performed within six hours of onset of headache for diagnosis of subarachnoid haemorrhage: prospective cohort study. BMJ. 2011;343:d4277. PMID: 21768192."},
   {"num":22,"text":"National Institute of Diabetes and Digestive and Kidney Diseases. Symptoms and Causes of Diabetes. https://www.niddk.nih.gov/health-information/diabetes/overview/symptoms-causes"},
+  {"num":23,"text":"National Institute for Health and Care Excellence. Thyroid disease: assessment and management (NG145). https://www.nice.org.uk/guidance/ng145"},
 ];
 
 const pick = (...nums: number[]) => DOUBLE_VISION_HUB_CITATIONS.filter((c) => nums.includes(c.num));

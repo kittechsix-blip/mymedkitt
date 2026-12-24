@@ -20,6 +20,10 @@ const DIARRHEA_HUB_CITATIONS = [
   {"num":13,"text":"Costa AP, Pereira CL, Garção A, Rodrigues A. Transfusion practices in gastrointestinal bleeding: a tertiary care single-centre analysis. Clin Appl Thromb Hemost. 2022;28:10760296221087219. doi:10.1177/10760296221087219"},
   {"num":14,"text":"Horwitz JR, Gursoy M, Jaksic T, Lally KP. Importance of diarrhea as a presenting symptom of appendicitis in very young children. Am J Surg. 1997;173(2):80-82. PMID: 9074368."},
   {"num":15,"text":"Cardona V, Ansotegui IJ, Ebisawa M, et al. World Allergy Organization anaphylaxis guidance 2020. World Allergy Organ J. 2020;13(10):100472. doi:10.1016/j.waojou.2020.100472"},
+  {"num":16,"text":"Strate LL, Gralnek IM. ACG Clinical Guideline: Management of Patients With Acute Lower Gastrointestinal Bleeding. Am J Gastroenterol. 2016;111(4):459-474. PMID: 26925883."},
+  {"num":17,"text":"Brandt LJ, Feuerstadt P, Longstreth GF, Boley SJ. ACG clinical guideline: epidemiology, risk factors, patterns of presentation, diagnosis, and management of colon ischemia. Am J Gastroenterol. 2015;110(1):18-44. PMID: 25559486."},
+  {"num":18,"text":"Lamb CA, Kennedy NA, Raine T, et al. British Society of Gastroenterology consensus guidelines on the management of inflammatory bowel disease in adults. Gut. 2019;68(Suppl 3):s1-s106. PMID: 31562236."},
+  {"num":19,"text":"Arasaradnam RP, Brown S, Forbes A, et al. Guidelines for the investigation of chronic diarrhoea in adults: British Society of Gastroenterology, 3rd edition. Gut. 2018;67(8):1380-1399. PMID: 29653941."},
 ];
 
 export const DIARRHEA_HUB_INFO_PAGES: Record<string, InfoPage> = {
