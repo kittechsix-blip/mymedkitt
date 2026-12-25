@@ -232,7 +232,7 @@ export const DISTAL_RADIUS_NODES: DecisionNode[] = [
       },
       alternative: {
         drug: 'Lidocaine 1-2% or Bupivacaine 0.25-0.5%',
-        dose: '10-20 mL total volume',
+        dose: '10-20 mL total volume. Lidocaine max 4.5 mg/kg, not above 300 mg without epinephrine (15 mL of 2% or 30 mL of 1%)',
         route: 'Perineural injection (US-guided nerve blocks)',
         frequency: 'Once',
         duration: 'Single procedure',
