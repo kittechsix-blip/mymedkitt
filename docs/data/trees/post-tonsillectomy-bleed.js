@@ -145,7 +145,7 @@ export const PTH_NODES = [
         type: 'info',
         module: 2,
         title: 'Grade 2 — Moderate Bleeding',
-        body: '**Active oozing, hemodynamically stable.**\n\n**Initial Management:**\n• NPO, IV access\n• Labs: CBC, type & screen\n• ENT notification (not emergent but urgent)\n• Begin hemostatic measures\n\n**Hemostatic Options:**\n• Ice/cold fluids\n• Suction gently (avoid dislodging clot)\n• Consider silver nitrate if appropriate (see next)\n• TXA (emerging evidence)\n\n**Observation Required:**\n• Minimum 12-24 hours\n• Watch for recurrence\n• ~50% can avoid OR with conservative measures',
+        body: '**Active oozing, hemodynamically stable.**\n\n**Initial Management:**\n• NPO, IV access\n• Labs: CBC, type & screen\n• Call ENT immediately (active bleeding)\n• Begin hemostatic measures\n\n**Hemostatic Options:**\n• Ice/cold fluids\n• Suction gently (avoid dislodging clot)\n• Consider silver nitrate if appropriate (see next)\n• TXA (emerging evidence)\n\n**Observation Required:**\n• Minimum 12-24 hours\n• Watch for recurrence\n• ~50% can avoid OR with conservative measures',
         citation: [2, 4, 5],
         next: 'pth-hemostasis-choice',
         summary: 'Grade 2: oozing but stable; ENT notification; hemostatic measures; observe 12-24h; ~50% avoid OR',
@@ -155,7 +155,7 @@ export const PTH_NODES = [
         type: 'info',
         module: 2,
         title: 'Grade 3 — Severe Hemorrhage',
-        body: '**⚠️ ACTIVE BRISK BLEEDING — PREPARE FOR OR**\n\n**Immediate Actions:**\n• Maintain upright position if conscious\n• Suction ready\n• Large-bore IV × 2\n• Type & crossmatch\n• ENT to bedside STAT\n\n**Signs of Shock (may be late in children):**\n• Tachycardia\n• Delayed capillary refill\n• Pallor\n• Altered mental status\n• Hypotension (LATE sign in peds)\n\n**Blood Product Preparation:**\n• Type & crossmatch immediately\n• Consider uncrossmatched if unstable\n• Transfuse if Hgb <7 g/dL or active hemorrhage with shock\n\n**Airway Preparation:**\n• Most deaths from aspiration, not exsanguination\n• Have difficult airway equipment ready\n• Senior provider for intubation\n\n**This patient needs OR.**',
+        body: '**⚠️ ACTIVE BRISK BLEEDING — PREPARE FOR OR**\n\n**Immediate Actions:**\n• Maintain upright position if conscious\n• Suction ready\n• Large-bore IV × 2\n• Type & crossmatch\n• ENT to bedside STAT\n• Direct pressure to brisk bleeding\n• TXA nebulized AND IV (see TXA protocol)\n• 20 mL/kg IV NS or LR, more PRN\n\n**Signs of Shock (may be late in children):**\n• Tachycardia\n• Delayed capillary refill\n• Pallor\n• Altered mental status\n• Hypotension (LATE sign in peds)\n\n**Blood Product Preparation:**\n• Type & crossmatch immediately\n• Consider uncrossmatched if unstable\n• Transfuse if Hgb <7 g/dL or active hemorrhage with shock\n\n**Airway Preparation:**\n• Most deaths from aspiration, not exsanguination\n• Have difficult airway equipment ready\n• Senior provider for intubation\n\n**This patient needs OR.**',
         citation: [2, 4, 6],
         next: 'pth-ent-criteria',
         summary: 'Grade 3: brisk bleeding → OR; 2 large-bore IVs, type & cross, ENT STAT; prepare for difficult airway',
@@ -239,7 +239,7 @@ export const PTH_NODES = [
         type: 'question',
         module: 5,
         title: 'ENT/OR Decision',
-        body: '**When to call ENT IMMEDIATELY:**\n• ALL post-tonsillectomy bleeding within 3 weeks\n• Fresh blood from operative site\n• Any active hemorrhage\n\n**GO TO OR IMMEDIATELY IF:**\n• Active, brisk hemorrhage\n• Fresh clot in tonsillar fossa with active bleeding\n• Failed bedside hemostatic measures\n• Airway compromise\n• Signs of shock\n\n**OBSERVATION ACCEPTABLE IF:**\n• Non-brisk ooze, stable vitals\n• No active bleeding on exam\n• Blood-tinged sputum only\n• Cooperative older child\n\n**Any fresh bleeding from throat warrants 12-24h observation minimum**, even if stopped.\n\n**What is the decision?**',
+        body: '**When to call ENT IMMEDIATELY:**\n• ALL post-tonsillectomy bleeding within 3 weeks\n• Fresh blood from operative site\n• Any active hemorrhage\n\n**GO TO OR IMMEDIATELY IF:**\n• Active, brisk hemorrhage\n• Fresh clot in tonsillar fossa with active bleeding\n• Failed bedside hemostatic measures\n• Airway compromise\n• Signs of shock\n\n**OBSERVATION ACCEPTABLE IF:**\n• Ooze that has STOPPED, stable vitals (bleeding still present 20 min after TXA → OR)\n• No active bleeding on exam\n• Blood-tinged sputum only\n• Cooperative older child\n\n**Any fresh bleeding from throat warrants 12-24h observation minimum**, even if stopped.\n\n**What is the decision?**',
         citation: [2, 4],
         options: [
             {
@@ -272,7 +272,7 @@ export const PTH_NODES = [
         type: 'question',
         module: 6,
         title: 'Observation Protocol',
-        body: '**Observation for Stable Patient:**\n\n**Duration:**\n• Minimum 4-6 hours for minor bleeding\n• 12-24 hours for any active bleeding that stopped\n\n**Monitoring:**\n• Frequent vitals\n• Repeat Hgb if significant blood loss\n• Watch for recurrence\n\n**NPO Initially, Then:**\n• Ice chips\n• Clear cold liquids if stable\n• Advance as tolerated\n\n**Activity:**\n• Bed rest\n• Avoid straining, coughing\n• HOB elevated\n\n**Blood Products:**\n• Transfuse if Hgb <7 g/dL (stable) or <10 g/dL (active bleeding/shock)\n• Pediatric threshold: 7 g/dL for stable, non-bleeding\n\n**After Observation Period:**',
+        body: '**Observation for Stable Patient:**\n\n**Duration:**\n• Minimum 4-6 hours for minor bleeding\n• 12-24 hours for any active bleeding that stopped\n\n**Monitoring:**\n• Frequent vitals\n• Repeat Hgb if significant blood loss\n• Watch for recurrence\n\n**NPO Initially, Then:**\n• Ice chips\n• Clear cold liquids if stable\n• Advance as tolerated\n\n**Activity:**\n• Bed rest\n• Avoid straining, coughing\n• HOB elevated\n\n**Blood Products:**\n• Hemorrhagic shock: transfuse on clinical grounds, do not wait for an Hgb result; give RBC:plasma:platelets 2:1:1 to 1:1:1\n• Otherwise transfuse if Hgb <7 g/dL; <8 g/dL with ongoing bleeding or symptomatic anemia; 8-10 g/dL only with ongoing heavy bleeding\n• Pediatric threshold: 7 g/dL for stable, non-bleeding\n\n**After Observation Period:**',
         citation: [2, 4, 12],
         options: [
             {

@@ -196,7 +196,7 @@ export const DISTAL_RADIUS_NODES = [
         type: 'info',
         module: 2,
         title: 'Regional Anesthesia',
-        body: '**BIER BLOCK (IV Regional)**\n• Double-cuff tourniquet on affected arm\n• Exsanguinate, inflate proximal cuff to 100 mmHg above SBP\n• Inject 40–50 mL 0.5% lidocaine IV into dorsal hand vein\n• Switch to distal cuff after 5 min\n• Maintain tourniquet minimum 20 min to prevent systemic toxicity\n• Comparable efficacy to hematoma block with better patient satisfaction in some studies [10]\n\n**US-GUIDED NERVE BLOCKS**\n• Median + radial nerve blocks at wrist or forearm\n• Axillary brachial plexus block for complete coverage\n• Superior analgesia and longer duration than hematoma block [12][13]\n• Higher success rate for closed reduction (94% vs 74%) [12]\n• Requires ultrasound proficiency and additional setup time [9][11]\n\n**EVIDENCE:** Cochrane review found insufficient evidence to recommend one technique over another. Choice depends on clinician skill and patient factors. [9]',
+        body: '**BIER BLOCK (IV Regional)**\n• Double-cuff tourniquet on affected arm\n• Exsanguinate, inflate proximal cuff to 100 mmHg above SBP\n• Inject 0.5% plain lidocaine 3 mg/kg (0.6 mL/kg; max 200 mg = 40 mL) slowly IV into dorsal hand vein\n• Do NOT switch cuffs routinely. Only for tourniquet pain: fully inflate the distal cuff FIRST, confirm it holds, then deflate the proximal cuff. Never have both cuffs deflated\n• Maintain tourniquet minimum 20 min to prevent systemic toxicity\n• Comparable efficacy to hematoma block with better patient satisfaction in some studies [10]\n\n**US-GUIDED NERVE BLOCKS**\n• Median + radial nerve blocks at wrist or forearm\n• Axillary brachial plexus block for complete coverage\n• Superior analgesia and longer duration than hematoma block [12][13]\n• Higher rate of satisfactory closed reduction (62% vs 40%) [12] [12]\n• Requires ultrasound proficiency and additional setup time [9][11]\n\n**EVIDENCE:** Cochrane review found insufficient evidence to recommend one technique over another. Choice depends on clinician skill and patient factors. [9]',
         citation: [9, 10, 11, 12, 13],
         treatment: {
             firstLine: {
@@ -209,7 +209,7 @@ export const DISTAL_RADIUS_NODES = [
             },
             alternative: {
                 drug: 'Lidocaine 1-2% or Bupivacaine 0.25-0.5%',
-                dose: '10-20 mL total volume',
+                dose: '10-20 mL total volume. Lidocaine max 4.5 mg/kg, not above 300 mg without epinephrine (15 mL of 2% or 30 mL of 1%)',
                 route: 'Perineural injection (US-guided nerve blocks)',
                 frequency: 'Once',
                 duration: 'Single procedure',
@@ -279,7 +279,7 @@ export const DISTAL_RADIUS_NODES = [
         type: 'info',
         module: 3,
         title: 'M — Mold',
-        body: '**MOLD — Flat hands, oval shape, don\'t squeeze, don\'t move.** [1][2]\n\nThis is where most reductions are lost. Improper molding lets the fracture shift back.\n\n**TECHNIQUE:**\n• Use **flat hands** (thenar eminences) — never fingertips\n• Create an **oval cross-section**, NOT a circle\n  - "Straight cast → crooked bone, crooked cast → straight bone"\n• Apply **3-point pressure**: dorsal at fracture, volar proximal and distal\n• Hold the mold — **DO NOT move your hands while plaster sets**\n• Wait for the **exothermic reaction** (heat) — plaster is setting\n• Setting time: approximately 3–5 minutes\n\n**3-POINT MOLD PRINCIPLE:**\nThe oval shape and 3-point pressure create a mechanical block that prevents the fracture from re-displacing dorsally. A round cast provides no resistance to displacement.\n\n**DO NOT SQUEEZE** — squeezing creates pressure points → skin breakdown. Mold with broad, flat pressure only.',
+        body: '**MOLD — Flat hands, oval shape, don\'t squeeze, don\'t move.** [1][2]\n\nThis is where most reductions are lost. Improper molding lets the fracture shift back.\n\n**TECHNIQUE:**\n• Use **flat hands** (thenar eminences) — never fingertips\n• Create an **oval cross-section**, NOT a circle\n  - "Straight cast → crooked bone, crooked cast → straight bone"\n• Apply **3-point pressure**: dorsal over the distal fragment, volar just proximal to the fracture, dorsal on the proximal forearm\n• Hold the mold — **DO NOT move your hands while plaster sets**\n• Wait for the **exothermic reaction** (heat) — plaster is setting\n• Setting time: approximately 3–5 minutes\n\n**3-POINT MOLD PRINCIPLE:**\nThe oval shape and 3-point pressure create a mechanical block that prevents the fracture from re-displacing dorsally. A round cast provides no resistance to displacement.\n\n**DO NOT SQUEEZE** — squeezing creates pressure points → skin breakdown. Mold with broad, flat pressure only.',
         citation: [1, 2],
         images: [
             {

@@ -234,7 +234,7 @@ export const OPIOID_TOXICITY_NODES = [
         type: 'info',
         module: 7,
         title: 'Observe to Full Recovery',
-        body: '**Naloxone given**\nObserve symptomatic patients at least 6 hours after the last IV or IM naloxone dose, or after the infusion stops.\n\n**Asymptomatic, no naloxone given**\n\n| Exposure | Monitor |\n|---|---|\n| Injected, smoked or insufflated | 2 hours |\n| Ingested, regular release | 4 hours |\n| Ingested, sustained release | 12 hours |\n\nWatch consciousness and breathing until full recovery. If respiratory depression recurs: [admit](#/node/opioid-toxicity-admit)',
+        body: '**Naloxone given**\nObserve symptomatic patients at least 6 hours after the last IV or IM naloxone dose, or after the infusion stops.\n\n**Asymptomatic, no naloxone given**\n\n| Exposure | Monitor |\n|---|---|\n| Injected, smoked or insufflated | 2 hours |\n| Ingested, regular release (short acting) | 4 hours |\n| Ingested methadone or another long-acting opioid, any formulation | 12 hours |\n| Ingested, sustained release | 12 hours |\n\nWatch consciousness and breathing until full recovery. If respiratory depression recurs: [admit](#/node/opioid-toxicity-admit)',
         citation: [1, 2],
         next: 'opioid-toxicity-oud',
     },

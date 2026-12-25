@@ -289,7 +289,7 @@ export const DENTAL_TRAUMA_NODES = [
         module: 3,
         title: 'Intrusive Luxation',
         body: '**Tooth pushed INTO bone — management depends on depth:** [1][6][7]\n\n**Exam findings:**\n• Tooth appears shorter than neighbors\n• May be partially covered by gum\n• Minimal mobility (locked in bone)\n• High-pitched percussion sound\n\n**Management by depth:**\n\n| Depth | Permanent Teeth | Primary Teeth |\n|-------|-----------------|---------------|\n| **<3 mm** | Allow spontaneous eruption (4-6 weeks) | Allow eruption |\n| **3-7 mm** | Orthodontic traction OR surgical repositioning | Refer pediatric dentist |\n| **>7 mm** | Surgical repositioning, splint × 4 weeks | May need extraction |\n\n**DO NOT attempt to pull out intruded tooth manually.**\n\n**Pulp prognosis:** Near 100% necrosis in mature teeth. Root canal typically needed within 2 weeks.\n\n**Follow-up:** Same-day dental/oral surgery referral for >3mm intrusion',
-        recommendation: 'Management based on depth. >3mm needs surgical repositioning. Same-day referral.',
+        recommendation: 'Management depends on root maturity and depth (IADT 2020). Mature permanent tooth: under 3 mm, allow re-eruption; 3-7 mm, surgical or orthodontic repositioning; over 7 mm, surgical repositioning. Immature permanent tooth or primary tooth: allow spontaneous re-eruption at any depth. Do not reposition in the ED. Same-day referral.',
         confidence: 'definitive',
         citation: [1, 6, 7],
         summary: 'Intrusion: tooth pushed into socket — do NOT attempt to reposition, dental/OMFS referral promptly',
