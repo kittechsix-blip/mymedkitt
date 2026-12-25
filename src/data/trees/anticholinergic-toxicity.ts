@@ -324,6 +324,6 @@ export const ANTICHOLINERGIC_TOXICITY_CITATIONS: Citation[] = [
   },
   {
     num: 8,
-    text: 'Sodium bicarbonate, antidote guidance, Sant\u00e9 Qu\u00e9bec Capitale-Nationale. https://www.ciusss-capitalenationale.gouv.qc.ca/en/antidotes/sodium-bicarbonate',
+    text: 'Sodium bicarbonate, antidote guidance, Sant\u00e9 Qu\u00e9bec Capitale-Nationale - Universitaire. https://www.ciusss-capitalenationale.gouv.qc.ca/en/antidotes/sodium-bicarbonate',
   },
 ];
