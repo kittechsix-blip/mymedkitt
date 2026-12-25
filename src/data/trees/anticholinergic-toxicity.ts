@@ -9,7 +9,7 @@ export const ANTICHOLINERGIC_TOXICITY_NODES: DecisionNode[] = [
     type: 'info',
     module: 1,
     title: 'ECG and Glucose First',
-    body: '**Get a 12-lead ECG and a blood glucose now.** Seizures and QRS widening are treated first.\n\n**Recognize the toxidrome**\nThe characteristic central feature is agitated delirium. Peripheral signs can include:\n\u2022 Hot, dry, flushed skin\n\u2022 Mydriasis\n\u2022 Tachycardia\n\u2022 Decreased bowel sounds\n\u2022 Urinary retention',
+    body: '**Get a 12-lead ECG and a blood glucose now.** Look for seizures and QRS widening.\n\n**Recognize the toxidrome**\nThe characteristic central feature is agitated delirium. Peripheral signs can include:\n\u2022 Hot, dry, flushed skin\n\u2022 Mydriasis\n\u2022 Tachycardia\n\u2022 Decreased bowel sounds\n\u2022 Urinary retention',
     citation: [1],
     next: 'anticholinergic-toxicity-mimics',
   },
