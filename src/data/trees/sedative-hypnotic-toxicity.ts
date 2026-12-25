@@ -81,7 +81,7 @@ export const SEDATIVE_HYPNOTIC_TOXICITY_NODES: DecisionNode[] = [
       },
       {
         label: 'Selected for flumazenil',
-        description: 'No proconvulsive co-ingestant, no known epilepsy, no chronic high-dose benzodiazepine use; risks weighed',
+        description: 'No proconvulsive co-ingestant or signs of serious cyclic antidepressant overdose, no known epilepsy, no benzodiazepine given to control a life-threatening condition (status epilepticus, raised intracranial pressure), no hypersensitivity to flumazenil or benzodiazepines, no chronic high-dose benzodiazepine use; risks weighed',
         next: 'sedative-hypnotic-toxicity-flumazenil-dose',
       },
     ],
