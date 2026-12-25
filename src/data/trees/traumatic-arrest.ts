@@ -145,7 +145,7 @@ export const TRAUMATIC_ARREST_NODES: DecisionNode[] = [
         urgency: 'critical',
       },
       {
-        label: 'No signs of life or prolonged CPR',
+        label: 'No signs of life AND prolonged CPR',
         description: 'No cardiac motion/organized activity after reversible causes addressed',
         next: 'ta-tor',
         urgency: 'urgent',
