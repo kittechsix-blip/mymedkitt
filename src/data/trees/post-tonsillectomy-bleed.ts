@@ -266,7 +266,7 @@ export const PTH_NODES: DecisionNode[] = [
     type: 'question',
     module: 5,
     title: 'ENT/OR Decision',
-    body: '**When to call ENT IMMEDIATELY:**\n• ALL post-tonsillectomy bleeding within 3 weeks\n• Fresh blood from operative site\n• Any active hemorrhage\n\n**GO TO OR IMMEDIATELY IF:**\n• Active, brisk hemorrhage\n• Fresh clot in tonsillar fossa with active bleeding\n• Failed bedside hemostatic measures\n• Airway compromise\n• Signs of shock\n\n**OBSERVATION ACCEPTABLE IF:**\n• Non-brisk ooze, stable vitals\n• No active bleeding on exam\n• Blood-tinged sputum only\n• Cooperative older child\n\n**Any fresh bleeding from throat warrants 12-24h observation minimum**, even if stopped.\n\n**What is the decision?**',
+    body: '**When to call ENT IMMEDIATELY:**\n• ALL post-tonsillectomy bleeding within 3 weeks\n• Fresh blood from operative site\n• Any active hemorrhage\n\n**GO TO OR IMMEDIATELY IF:**\n• Active, brisk hemorrhage\n• Fresh clot in tonsillar fossa with active bleeding\n• Failed bedside hemostatic measures\n• Airway compromise\n• Signs of shock\n\n**OBSERVATION ACCEPTABLE IF:**\n• Ooze that has STOPPED, stable vitals (bleeding still present 20 min after TXA → OR)\n• No active bleeding on exam\n• Blood-tinged sputum only\n• Cooperative older child\n\n**Any fresh bleeding from throat warrants 12-24h observation minimum**, even if stopped.\n\n**What is the decision?**',
     citation: [2, 4],
     options: [
       {
