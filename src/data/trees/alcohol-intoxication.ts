@@ -427,7 +427,7 @@ export const ALCOHOL_INTOXICATION_CITATIONS: Citation[] = [
   },
   {
     num: 15,
-    text: 'Western Trauma Association multi-institutional trial: cervical spine evaluation and clearance in the intoxicated patient. https://pubmed.ncbi.nlm.nih.gov/28723840/'
+    text: 'Cervical spine evaluation and clearance in the intoxicated patient: A prospective Western Trauma Association Multi-Institutional Trial and Survey. https://pubmed.ncbi.nlm.nih.gov/28723840/'
   },
   {
     num: 16,
