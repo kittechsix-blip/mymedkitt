@@ -86,7 +86,7 @@ export const ANTICHOLINERGIC_TOXICITY_NODES: DecisionNode[] = [
     type: 'info',
     module: 5,
     title: 'Wide QRS or Prolonged QT',
-    body: 'These are cardiac conduction abnormalities of severe toxicity.\n\n**Physostigmine**\nContraindicated in mixed drug poisoning or poisoning of unknown cause, particularly with QRS widening or another intraventricular conduction problem.\n\n**Sodium bicarbonate**\nFor QRS widening from sodium channel blockade, as with tricyclic antidepressants, give [sodium bicarbonate](#/drug/sodium-bicarbonate/tca overdose) 1\u20132 mEq/kg (1\u20132 mmol/kg) direct IV. Repeat as needed to a blood pH of 7.45\u20137.55. Under 2 years of age, use the 4.2% solution. In newborns and infants give it by slow IV infusion, not direct IV.\n\n[TCA Overdose](#/tree/tca-toxidrome) | [Torsades de pointes](#/tree/torsades-de-pointes)',
+    body: 'These are cardiac conduction abnormalities of severe toxicity.\n\n**Physostigmine**\nContraindicated in mixed drug poisoning or poisoning of unknown cause, particularly with QRS widening or another intraventricular conduction problem.\n\n**Sodium bicarbonate**\nFor QRS widening from sodium channel blockade, as with tricyclic antidepressants, give [sodium bicarbonate](#/drug/sodium-bicarbonate/tca overdose) 1\u20132 mEq/kg (1\u20132 mmol/kg) direct IV. Repeat as needed to a blood pH of 7.45\u20137.55. Under 2 years of age, use the 4.2% solution. In newborns and infants give it by slow IV infusion, not direct IV.\n\n**Wide QRS from a tricyclic:** [TCA Overdose](#/tree/tca-toxidrome)\n**Prolonged QT:** [Torsades de pointes](#/tree/torsades-de-pointes)',
     citation: [1, 2, 8],
     safetyLevel: 'critical',
     next: 'anticholinergic-toxicity-supportive',
