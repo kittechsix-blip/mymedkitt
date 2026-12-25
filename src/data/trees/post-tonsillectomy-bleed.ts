@@ -302,7 +302,7 @@ export const PTH_NODES: DecisionNode[] = [
     type: 'question',
     module: 6,
     title: 'Observation Protocol',
-    body: '**Observation for Stable Patient:**\n\n**Duration:**\n• Minimum 4-6 hours for minor bleeding\n• 12-24 hours for any active bleeding that stopped\n\n**Monitoring:**\n• Frequent vitals\n• Repeat Hgb if significant blood loss\n• Watch for recurrence\n\n**NPO Initially, Then:**\n• Ice chips\n• Clear cold liquids if stable\n• Advance as tolerated\n\n**Activity:**\n• Bed rest\n• Avoid straining, coughing\n• HOB elevated\n\n**Blood Products:**\n• Transfuse if Hgb <7 g/dL (stable) or <10 g/dL (active bleeding/shock)\n• Pediatric threshold: 7 g/dL for stable, non-bleeding\n\n**After Observation Period:**',
+    body: '**Observation for Stable Patient:**\n\n**Duration:**\n• Minimum 4-6 hours for minor bleeding\n• 12-24 hours for any active bleeding that stopped\n\n**Monitoring:**\n• Frequent vitals\n• Repeat Hgb if significant blood loss\n• Watch for recurrence\n\n**NPO Initially, Then:**\n• Ice chips\n• Clear cold liquids if stable\n• Advance as tolerated\n\n**Activity:**\n• Bed rest\n• Avoid straining, coughing\n• HOB elevated\n\n**Blood Products:**\n• Hemorrhagic shock: transfuse on clinical grounds, do not wait for an Hgb result; give RBC:plasma:platelets 2:1:1 to 1:1:1\n• Otherwise transfuse if Hgb <7 g/dL; <8 g/dL with ongoing bleeding or symptomatic anemia; 8-10 g/dL only with ongoing heavy bleeding\n• Pediatric threshold: 7 g/dL for stable, non-bleeding\n\n**After Observation Period:**',
     citation: [2, 4, 12],
     options: [
       {
