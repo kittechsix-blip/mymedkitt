@@ -181,7 +181,7 @@ export const NEONATAL_JAUNDICE_NODES: DecisionNode[] = [
     type: 'result',
     module: 4,
     title: 'Below Treatment Level',
-    body: '**Before discharge**\n\n• Note how far the level is below the phototherapy curve; the closer it is, the sooner the recheck [1]\n• Set the date, time and place of the next bilirubin check [1]\n• If that cannot be arranged, delay discharge [1]\n• Feeding at least 8 times in 24 hours, with a weight check [1]\n\n**Return now** for poor feeding, sleepiness that is hard to wake, high-pitched cry, arching, fever, pale stool, or worsening yellow color. [1][3]\n\nStill yellow at 2 weeks (formula) or 3 to 4 weeks (breast): repeat total and direct bilirubin. [1]',
+    body: '**Before discharge**\n\n• Note how far the level is below the phototherapy curve; the closer it is, the sooner the recheck [1]\n• Set the date, time and place of the next bilirubin check [1]\n• If that cannot be arranged, delay discharge [1]\n• Feeding at least 8 times in 24 hours, with a weight check [1]\n\n**Return now** for poor feeding, sleepiness that is hard to wake, high-pitched cry, arching, fever, pale stool, or worsening yellow color. Most of these are on the [CDC jaundice warning signs page](https://archive.cdc.gov/www_cdc_gov/ncbddd/jaundice/facts.html); fever and pale stool are added here as a precaution.\n\nStill yellow at 2 weeks (formula) or 3 to 4 weeks (breast): repeat total and direct bilirubin. [1]',
     recommendation: 'Discharge with a booked bilirubin recheck and clear return precautions.',
     citation: [1, 3],
     confidence: 'recommended',
