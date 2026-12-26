@@ -405,7 +405,7 @@ export const CHF_EXACERBATION_NODES = [
         type: 'question',
         module: 4,
         title: 'Cardiogenic Shock Management',
-        body: '**Cold & Wet = cardiogenic shock + congestion**\n\n**Immediate actions:**\n- IV access, cardiac monitor, labs (lactate, troponin, BNP)\n- Arterial line if available\n- Gentle or no diuretics (worsen hypotension)\n- Low-dose vasodilator only if SBP >90\n\n**Inotrope selection:**\n\n| Agent | SBP | Mechanism |\n|-------|-----|------------|\n| Dobutamine | 80-100 | Beta-1 inotrope, mild vasodilation |\n| Milrinone | 80-100 | PDE-3 inhibitor, inotrope + vasodilator |\n| Dopamine | <80 | Dose-dependent: low=renal, med=inotrope, high=pressor |\n| Norepinephrine | <80 | Pure vasopressor + mild inotrope |\n\nSelect based on BP:',
+        body: '**Cold & Wet = cardiogenic shock + congestion**\n\n**Immediate actions:**\n- IV access, cardiac monitor, labs (lactate, troponin, BNP)\n- Arterial line if available\n- Gentle or no diuretics (worsen hypotension)\n- Low-dose vasodilator only if SBP >90\n\n**Inotrope selection:**\n\n| Agent | SBP | Mechanism |\n|-------|-----|------------|\n| Dobutamine | 80-100 | Beta-1 inotrope, mild vasodilation |\n| Milrinone | 80-100 | PDE-3 inhibitor, inotrope + vasodilator |\n| Dopamine | <80 | Dose-dependent: med=inotrope, high=pressor; low dose gives no renal benefit; more arrhythmias than norepinephrine |\n| Norepinephrine | <80 | Pure vasopressor + mild inotrope |\n\nSelect based on BP:',
         citation: [1, 2],
         options: [
             {
@@ -632,7 +632,7 @@ export const CHF_EXACERBATION_MODULE_LABELS = [
 export const CHF_EXACERBATION_CRITICAL_ACTIONS = [
     { text: 'NIV (BiPAP/CPAP) 10-15 cm H₂O for severe respiratory distress', nodeId: 'chf-scape-treatment' },
     { text: 'Furosemide 40-80 mg IV (or 1-2.5× home oral dose) within 30 minutes', nodeId: 'chf-diuretic-strategy' },
-    { text: 'Nitroglycerin 0.4 mg SL q5min × 3 or infusion 10-20 mcg/min for afterload reduction', nodeId: 'chf-escalate-diuretic' },
+    { text: 'Nitroglycerin for afterload reduction: SCAPE needs the high-dose IV protocol on the SCAPE screen; without SCAPE, 0.4 mg SL q5min × 3 or an infusion started at 10-20 mcg/min and titrated', nodeId: 'chf-scape-treatment' },
     { text: 'Intubate if severe hypoxia (SpO₂ <90%) despite NIV + maximal oxygen', nodeId: 'chf-scape-refractory' },
     { text: 'Push-dose pressors if hypotensive: norepinephrine 10-20 mcg IVP q2-3min', nodeId: 'chf-cardiogenic-shock' },
     { text: 'Check BNP/NT-proBNP to confirm diagnosis (BNP >400, or NT-proBNP >450 if age <50 / >900 if age 50-75 / >1800 if age >75)', nodeId: 'chf-start' },
