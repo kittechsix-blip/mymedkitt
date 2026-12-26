@@ -450,7 +450,7 @@ Triggers from the guideline list [1][3].
 
 **Head CT now (bedside judgment; the guideline gives no imaging rule) for** new deficit, confusion or reduced alertness, seizure, vision loss, or headache that stays after the pressure is down. Normal CT with these: MRI for posterior reversible encephalopathy [23][24].
 
-**Also check:** ECG and troponin, lungs for edema, fundi [1][9].
+**Also check (bedside judgment):** ECG and troponin, lungs for edema, fundi. Heart, lung and eye complications are reported [1][9].
 
 • [Look-alikes](#/info/ad-lookalikes)
 
