@@ -67,7 +67,7 @@ export const AUTONOMIC_DYSREFLEXIA_NODES: DecisionNode[] = [
 • May have few or no symptoms, especially with limited speech or cognition [1]
 • Injury level: at or above T6 is the usual rule. In one self-report study symptoms occurred in 77% at or above T6 and 38% below [11]
 • Time since injury: most first episodes are 3–6 months after injury; early episodes do occur (about 6% in the first month above T6) [12]
-• More common with complete lesions [12][13]
+• More common with complete lesions [1][13]
 • Not only trauma: multiple sclerosis and neuromyelitis optica cord lesions can cause it [27][28]
 
 **Complications** [1][9][23]
