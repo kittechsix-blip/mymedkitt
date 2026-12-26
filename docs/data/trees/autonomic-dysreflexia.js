@@ -62,7 +62,7 @@ export const AUTONOMIC_DYSREFLEXIA_NODES = [
 • May have few or no symptoms, especially with limited speech or cognition [1]
 • Injury level: at or above T6 is the usual rule. In one self-report study symptoms occurred in 77% at or above T6 and 38% below [11]
 • Time since injury: most first episodes are 3–6 months after injury; early episodes do occur (about 6% in the first month above T6) [12]
-• More common with complete lesions [12][13]
+• More common with complete lesions [1][13]
 • Not only trauma: multiple sclerosis and neuromyelitis optica cord lesions can cause it [27][28]
 
 **Complications** [1][9][23]
@@ -164,7 +164,7 @@ If systolic is 150 or higher, nitroglycerin ointment may go on while you set up,
 
 • No large volumes and no cold fluid [1]
 • Lidocaine solution, if on hand, is an option for the irrigation [1]
-• Low output, a firm lower abdomen or a catheter that feels cool suggests obstruction [3]
+• Low output or a catheter that feels cool suggests obstruction [3]. A firm lower abdomen adds to the suspicion (bedside judgment)
 • A bladder scan can mislead with a catheter in place [3]`,
         options: [
             { label: 'Draining freely now', description: 'Recheck the pressure', next: 'ad-recheck' },
@@ -442,7 +442,7 @@ Triggers from the guideline list [1][3].
 
 **Head CT now (bedside judgment; the guideline gives no imaging rule) for** new deficit, confusion or reduced alertness, seizure, vision loss, or headache that stays after the pressure is down. Normal CT with these: MRI for posterior reversible encephalopathy [23][24].
 
-**Also check:** ECG and troponin, lungs for edema, fundi [1][9].
+**Also check (bedside judgment):** ECG and troponin, lungs for edema, fundi. Heart, lung and eye complications are reported [1][9].
 
 • [Look-alikes](#/info/ad-lookalikes)
 
@@ -550,7 +550,7 @@ export const AUTONOMIC_DYSREFLEXIA_CITATIONS = [
     { num: 4, text: 'Royal National Orthopaedic Hospital, London Spinal Cord Injury Centre. Autonomic Dysreflexia. https://www.rnoh.nhs.uk/services/spinal-cord-injury-centre/clinical-resources-advice/autonomic-dysreflexia' },
     { num: 5, text: 'Solinsky R, et al. Pharmacodynamics and effectiveness of topical nitroglycerin during autonomic dysreflexia. Spinal Cord. 2017;55:911-914. PMID 28585557. Abstract.' },
     { num: 6, text: 'Solinsky R, et al. Safety of a nursing driven protocol for autonomic dysreflexia. J Spinal Cord Med. 2016;39:713-719. PMID 26838482. Abstract.' },
-    { num: 7, text: 'Esmail Z, et al. Captopril for hypertension in autonomic dysreflexia: a pilot study. Arch Phys Med Rehabil. 2002;83:604-608. PMID 11994798. Abstract.' },
+    { num: 7, text: 'Esmail Z, et al. Evaluation of captopril for the management of hypertension in autonomic dysreflexia: a pilot study. Arch Phys Med Rehabil. 2002;83:604-608. PMID 11994798.' },
     { num: 8, text: 'Krassioukov A, et al. Systematic review of the management of autonomic dysreflexia. Arch Phys Med Rehabil. 2009;90:682-695. PMID 19345787. Abstract.' },
     { num: 9, text: 'Wan D, Krassioukov AV. Life-threatening outcomes associated with autonomic dysreflexia. J Spinal Cord Med. 2014;37:2-10. PMID 24090418. Abstract.' },
     { num: 10, text: 'Hirsch A, Krassioukov AV. Death and life-threatening sequelae associated with autonomic dysreflexia revisited. J Spinal Cord Med. 2026. PMID 41770214. Abstract.' },
@@ -558,7 +558,7 @@ export const AUTONOMIC_DYSREFLEXIA_CITATIONS = [
     { num: 12, text: 'Eldahan KC, Rabchevsky AG. Autonomic dysreflexia after spinal cord injury. Auton Neurosci. 2018;209:59-70. PMID 28506502. PMC5677594.' },
     { num: 13, text: 'Hickey KJ, et al. Prevalence and etiology of autonomic dysreflexia in children with spinal cord injuries. J Spinal Cord Med. 2004;27 Suppl 1:S54-S60. PMID 15503704. Abstract.' },
     { num: 14, text: 'ACOG Committee Opinion 808: Obstetric management of patients with spinal cord injuries. Obstet Gynecol. 2020;135:e230-e236. PMID 32332418. Abstract.' },
-    { num: 15, text: 'CIALIS (tadalafil) prescribing information, FDA.' },
+    { num: 15, text: 'CIALIS (tadalafil) prescribing information, FDA. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bcd8f8ab-81a2-4891-83db-24a0b0e25895' },
     { num: 16, text: 'VIAGRA (sildenafil) prescribing information, FDA.' },
     { num: 17, text: 'Avanafil prescribing information, FDA.' },
     { num: 18, text: 'Baclofen injection (intrathecal) prescribing information, FDA.' },

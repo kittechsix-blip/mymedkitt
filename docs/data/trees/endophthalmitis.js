@@ -22,7 +22,7 @@ export const ENDOPHTHALMITIS_NODES = [
         type: 'question',
         module: 1,
         title: 'Possible Open Globe or Intraocular Foreign Body?',
-        body: 'Ask about hammering, grinding, a blade, wire or plant material. Look for a laceration, peaked pupil, prolapsed tissue or a flat anterior chamber.\n\n**If possible, do not press on the eye:** no tonometry, no ocular ultrasound, no lid retraction against the globe.',
+        body: 'Ask about hammering, grinding, a blade, wire or plant material. Look for a laceration, peaked pupil, prolapsed tissue or a flat anterior chamber.\n\n**If an open globe is possible, do not press on the eye:** no tonometry, no ocular ultrasound, no lid retraction against the globe.',
         summary: 'Decide this before touching the eye.',
         citation: [2],
         options: [
