@@ -32,7 +32,7 @@ export const SEDATIVE_HYPNOTIC_TOXICITY_NODES: DecisionNode[] = [
     type: 'question',
     module: 3,
     title: 'Airway and Supportive Care',
-    body: 'In comatose patients with suspected acute poisoning, a conservative strategy of withholding intubation was associated with greater clinical benefit [7].\n\nThis is not a reason to delay an intubation that is indicated. If intubation remains indicated despite flumazenil, do it without delay [1].',
+    body: 'In comatose patients (GCS 8 or below) with suspected acute poisoning, a conservative strategy of withholding intubation was associated with greater clinical benefit [7]. The trial excluded patients with respiratory distress or SpO2 below 90% on oxygen, shock, a witnessed seizure, acute brain injury, suspected cardiotropic drug poisoning, QRS or QT prolongation, or sole poisoning with a toxin that has an antidote. Its result does not apply to them.\n\nThis is not a reason to delay an intubation that is indicated. If intubation remains indicated despite flumazenil, do it without delay [1].',
     citation: [1, 7],
     safetyLevel: 'critical',
     options: [
