@@ -86,7 +86,7 @@ export const NEONATAL_JAUNDICE_NODES = [
         body: '**Neurotoxicity risk factors (these choose the lower curve)** [1]\n\n• Gestational age under 38 weeks\n• Albumin below 3.0 g/dL\n• Isoimmune hemolytic disease (positive direct antiglobulin test), G6PD deficiency or other hemolysis\n• Sepsis\n• Significant clinical instability in the previous 24 hours\n\n**Risk of a high level later** [1]\n\n• Gestational age below 40 weeks\n• Jaundice in the first 24 hours\n• Level already close to the treatment threshold, or prior phototherapy\n• Parent or sibling who needed phototherapy or exchange\n• Family history or ancestry suggesting red cell disorders, including G6PD\n• Exclusive breastfeeding with poor intake\n• Scalp hematoma or bruising\n• Down syndrome\n• Large infant of a diabetic mother\n\nA normal G6PD level during hemolysis does not exclude deficiency; repeat at 3 months or later if suspected. [1]',
         citation: [1],
         next: 'nnj-threshold',
-        summary: 'Any neurotoxicity risk factor moves you to the lower treatment curve',
+        summary: 'A neurotoxicity risk factor other than gestational age moves you to the lower treatment curve',
     },
     {
         id: 'nnj-threshold',
