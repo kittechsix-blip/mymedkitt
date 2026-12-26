@@ -342,7 +342,7 @@ export const POTASSIUM_NODES: DecisionNode[] = [
         dose: '10 grams',
         route: 'PO',
         frequency: 'Every 8 hours',
-        duration: 'Until K+ normalized or dialysis initiated',
+        duration: 'Up to 48 hours at 10 g three times daily (FDA label); UKKA allows up to 72 hours. Stop if K+ is not controlled by then.',
         notes: 'Mildly effective (~0.2-0.4 mM reduction). Do NOT rely on as sole treatment. May delay dialysis.',
       },
       alternative: {
