@@ -21,7 +21,7 @@ export const PREGNANCY_TRAUMA_CRITICAL_ACTIONS = [
   { text: 'Pregnant patients can lose 30% blood volume before showing shock — the fetus suffers first', nodeId: 'preg-trauma-resus' },
   { text: 'Placental abruption can occur up to 24h post-trauma — minimum 4-6h monitoring, 24h if high-risk features', nodeId: 'preg-trauma-abruption' },
   { text: 'RhIg 300 mcg to ALL Rh-negative patients within 72h of trauma — prevents isoimmunization', nodeId: 'preg-trauma-rhig' },
-  { text: 'Kleihauer-Betke for ALL significant trauma — quantifies fetomaternal hemorrhage for RhIg dosing', nodeId: 'preg-trauma-kb' },
+  { text: 'Kleihauer-Betke for all Rh-NEGATIVE patients with significant trauma: quantifies fetomaternal hemorrhage for RhIg dosing (do not wait for the result to give the first 300 mcg)', nodeId: 'preg-trauma-kb' },
   { text: 'Uterine rupture: sudden severe pain, loss of fetal station, easily palpable fetal parts — emergent laparotomy', nodeId: 'preg-trauma-rupture' },
   { text: 'Radiation exposure: CT is safe in pregnancy — do NOT withhold necessary imaging', nodeId: 'preg-trauma-imaging' },
 ];
