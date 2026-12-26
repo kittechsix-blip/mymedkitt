@@ -253,7 +253,7 @@ export const NECK_PAIN_HUB_NODES: DecisionNode[] = [
     type: 'result',
     module: 3,
     title: 'Spinal Epidural Abscess / Vertebral Osteomyelitis',
-    body: 'Open [Spinal Epidural Abscess](#/tree/spinal-epidural-abscess) and [Cervical Spine Pain - Non-Traumatic](#/tree/cervical-spine-nontraumatic).\n\n**Next 5 minutes:** neuro exam, ESR/CRP, blood cultures if febrile or high suspicion, MRI cervical spine with and without contrast; consider whole-spine MRI when symptoms do not localize or risk is high. Start antibiotics after cultures when sepsis/neuro deficit; do not delay treatment in unstable patients.\n\n**Pitfall:** fever is absent in many SEA cases. IVDU, bacteremia, immunosuppression, diabetes, recent spine procedure, or focal percussion tenderness should raise suspicion.',
+    body: 'Open [Spinal Epidural Abscess](#/tree/spinal-epidural-abscess) and [Cervical Spine Pain - Non-Traumatic](#/tree/cervical-spine-nontraumatic).\n\n**Next 5 minutes:** neuro exam, ESR/CRP, blood cultures if febrile or high suspicion, MRI cervical spine with and without contrast; consider whole-spine MRI when symptoms do not localize or risk is high. **Call spine surgery now for any neurologic deficit or suspected cord compression, in parallel with emergent MRI; this is a surgical emergency.** Start antibiotics after cultures when sepsis/neuro deficit; do not delay treatment in unstable patients.\n\n**Pitfall:** fever is absent in many SEA cases. IVDU, bacteremia, immunosuppression, diabetes, recent spine procedure, or focal percussion tenderness should raise suspicion.',
     recommendation: 'MRI is the key test when spine infection or epidural abscess is plausible.',
     citation: [3, 8, 18],
     safetyLevel: 'critical',
