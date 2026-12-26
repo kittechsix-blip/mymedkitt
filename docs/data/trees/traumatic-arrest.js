@@ -135,7 +135,7 @@ export const TRAUMATIC_ARREST_NODES = [
         body: 'Assess signs of life and downtime immediately.\n\nSigns of life include pupillary response, spontaneous ventilation, palpable pulse/BP, organized cardiac electrical activity, cardiac motion on ultrasound, or extremity movement.',
         options: [
             {
-                label: 'Signs of life or witnessed arrest, short CPR',
+                label: 'Signs of life, or no signs of life with short CPR',
                 description: 'Penetrating thorax generally <15 min CPR; neck/extremity generally <5 min CPR',
                 next: 'ta-edt-indicated',
                 urgency: 'critical',
@@ -264,7 +264,7 @@ export const TRAUMATIC_ARREST_NODES = [
         type: 'result',
         module: 5,
         title: 'Termination / Withholding Considerations',
-        body: 'Consider withholding or terminating resuscitation when survival is not physiologically plausible after reversible causes have been addressed.\n\nFactors supporting termination:\n- Injuries incompatible with life\n- No signs of life and prolonged downtime\n- Asystole with no cardiac motion after HOTT interventions\n- Blunt traumatic arrest without signs of life\n- No response after hemorrhage control, oxygenation, bilateral decompression, and tamponade assessment/intervention\n\nFollow local policy, involve trauma leadership when available, and document mechanism, signs of life, rhythm, ultrasound findings, procedures performed, and response.',
+        body: 'Consider withholding or terminating resuscitation when survival is not physiologically plausible after reversible causes have been addressed.\n\nFactors supporting termination:\n- Injuries incompatible with life\n- No signs of life and prolonged downtime\n- Asystole with no cardiac motion after HOTT interventions\n- Blunt traumatic arrest that still has no signs of life after HOTT interventions (mechanism alone is not a reason to stop)\n- No response after hemorrhage control, oxygenation, bilateral decompression, and tamponade assessment/intervention\n\nFollow local policy, involve trauma leadership when available, and document mechanism, signs of life, rhythm, ultrasound findings, procedures performed, and response.',
         recommendation: 'Terminate when reversible traumatic causes have been addressed and ongoing resuscitation is futile by mechanism, downtime, rhythm, and cardiac activity.',
         confidence: 'recommended',
         citation: [2, 3, 7],
