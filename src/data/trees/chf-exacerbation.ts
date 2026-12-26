@@ -424,7 +424,7 @@ export const CHF_EXACERBATION_NODES: DecisionNode[] = [
         route: 'IV',
         frequency: 'q6-8h bolus OR 20-40 mg/hr infusion',
         duration: 'Until diuresis achieved or ultrafiltration initiated',
-        notes: 'May need very high doses in diuretic resistance. No ceiling dose.',
+        notes: 'May need very high doses in diuretic resistance. Give high-dose IV furosemide as a controlled infusion no faster than 4 mg/min (160 mg over at least 40 min, 200 mg over at least 50 min): rapid injection is linked to ototoxicity, especially in renal impairment.',
       },
       alternative: {
         drug: 'Metolazone + Furosemide + Albumin',
