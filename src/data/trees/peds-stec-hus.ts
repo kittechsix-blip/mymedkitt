@@ -46,7 +46,7 @@ export const PEDS_STEC_HUS_NODES: DecisionNode[] = [
     type: 'info',
     module: 1,
     title: 'Clinical Presentation',
-    body: '**Prodromal phase (STEC colitis):** [1,2]\n- Watery diarrhea → bloody diarrhea (60-90%)\n- Severe abdominal cramping\n- Nausea/vomiting\n- Low-grade or no fever (distinguishes from other bacterial causes)\n- Duration: 3-8 days\n\n**HUS phase:** [2,3]\n- Pallor, fatigue (anemia)\n- Petechiae, bruising (thrombocytopenia)\n- Decreased urine output (AKI)\n- Edema, hypertension\n- Irritability, lethargy\n\n**Severe HUS features (poor prognosis):** [3]\n- Anuria >24 hours\n- WBC >20,000\n- Hematocrit <23%\n- Need for RBC transfusion within 4 days\n- CNS involvement (seizures, altered mental status)\n- Bowel necrosis/perforation\n\n**Key point:** HUS can occur without preceding diarrhea in ~10% of cases (atypical presentation).',
+    body: '**Prodromal phase (STEC colitis):** [1,2]\n- Watery diarrhea → bloody diarrhea (60-90%)\n- Severe abdominal cramping\n- Nausea/vomiting\n- Low-grade or no fever (distinguishes from other bacterial causes)\n- Duration: 3-8 days\n\n**HUS phase:** [2,3]\n- Pallor, fatigue (anemia)\n- Petechiae, bruising (thrombocytopenia)\n- Decreased urine output (AKI)\n- Edema, hypertension\n- Irritability, lethargy\n\n**Severe HUS features (poor prognosis):** [3]\n- Anuria >24 hours\n- WBC >20,000\n- Hematocrit >23% at presentation (hemoconcentration from dehydration)\n- Need for RBC transfusion within 4 days\n- CNS involvement (seizures, altered mental status)\n- Bowel necrosis/perforation\n\n**Key point:** HUS can occur without preceding diarrhea in ~10% of cases (atypical presentation).',
     citation: [1, 2, 3],
     next: 'stec-exposure',
 
