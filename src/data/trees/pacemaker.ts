@@ -532,7 +532,7 @@ export const PACEMAKER_NODES: DecisionNode[] = [
       },
       alternative: {
         drug: 'Esmolol',
-        dose: '500 mcg/kg bolus, then 50-300 mcg/kg/min',
+        dose: '500 mcg/kg bolus, then 50-200 mcg/kg/min',
         route: 'IV',
         frequency: 'Continuous infusion',
         duration: 'Until stable',
