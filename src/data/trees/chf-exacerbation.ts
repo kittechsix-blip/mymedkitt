@@ -646,7 +646,7 @@ export const CHF_EXACERBATION_NODES: DecisionNode[] = [
     type: 'info',
     module: 5,
     title: 'Mild AKI — Cardiorenal Syndrome',
-    body: '**Cardiorenal syndrome:** AKI from poor renal perfusion in CHF.\n\n**Management:**\n- **Continue diuretics** if patient still volume overloaded\n- Transient Cr rise is acceptable ("permissive worsening renal function")\n- **Hold ACE-I/ARB** during acute episode (restart once stable)\n- **Avoid NSAIDs, contrast** if possible\n- **Optimize perfusion:** maintain SBP >90, consider low-dose inotrope\n- **Monitor K+** closely — supplement if <3.5, hold diuretics if >5.5\n\n**Expect:**\n- Cr may rise 0.3-0.5 mg/dL during aggressive diuresis\n- Should plateau and improve as cardiac output improves\n- If Cr keeps rising despite stable hemodynamics → nephrology consult [2][4]',
+    body: '**Cardiorenal syndrome:** AKI from poor renal perfusion in CHF.\n\n**Management:**\n- **Continue diuretics** if patient still volume overloaded\n- Transient Cr rise is acceptable ("permissive worsening renal function")\n- **Continue ACE-I/ARB/ARNI and other GDMT** through a mild creatinine rise or asymptomatic low BP. Hold only for a contraindication (hyperkalemia, symptomatic hypotension or shock, progressive AKI) and restart as soon as possible\n- **Avoid NSAIDs, contrast** if possible\n- **Optimize perfusion:** maintain SBP >90, consider low-dose inotrope\n- **Monitor K+** closely — supplement if <3.5, hold diuretics if >5.5\n\n**Expect:**\n- Cr may rise 0.3-0.5 mg/dL during aggressive diuresis\n- Should plateau and improve as cardiac output improves\n- If Cr keeps rising despite stable hemodynamics → nephrology consult [2][4]',
     citation: [2, 4],
     next: 'chf-disposition',
   
