@@ -65,7 +65,7 @@ export const ANGIOEDEMA_NODES: DecisionNode[] = [
       },
       {
         label: 'Low Risk After Structured Screen',
-        description: 'Score <5, stage 1-2 only, stable or improving, no hard airway triggers',
+        description: 'Score <5, stage 1 (lip/face) only, stable or improving, no hard airway triggers',
         next: 'angio-classify',
       },
     ],
