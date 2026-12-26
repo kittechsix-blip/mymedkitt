@@ -15,7 +15,7 @@ export const POTASSIUM_CRITICAL_ACTIONS = [
   { text: 'K+ <2.5 or life-threatening: KCl 5-10 mEq over 15-30 min with cardiac monitoring', nodeId: 'k-hypo-severe' },
   { text: 'Always check and correct magnesium - up to 50% of hypoK have concurrent hypoMg', nodeId: 'k-hypo-severe' },
   { text: 'HypoPP: oral KCl 1 mEq/kg (transcellular shift, NOT true depletion - avoid aggressive IV)', nodeId: 'k-hypopp-acute' },
-  { text: 'AVOID normal saline in hyperkalemia (worsens K+ via chloride-bicarb exchange)', nodeId: 'k-hyper-step2' },
+  { text: 'AVOID normal saline in hyperkalemia when a balanced fluid (LR or Plasmalyte) is available: large-volume saline causes hyperchloremic acidosis that shifts K+ out of cells. Do not withhold volume if saline is the only fluid on hand.', nodeId: 'k-hyper-step2' },
 ];
 
 export const POTASSIUM_NODES: DecisionNode[] = [
