@@ -23,7 +23,7 @@ const MET_UNINS = 'Generic metformin, about $4 to $10 per month (Walmart $4 list
 const MET_DONT = 'eGFR under 45 (do not start; none under 30); AKI, dehydration, hypoxia, heavy alcohol use, decompensated liver disease; DKA.';
 const SGLT_RX = 'SGLT2 inhibitor: [empagliflozin](#/drug/hg-empagliflozin/ED bridge care) 10 mg or [dapagliflozin](#/drug/hg-dapagliflozin/ED bridge care) 10 mg by mouth every morning. Disp #30.';
 const SGLT_UNINS = 'Generic dapagliflozin was FDA approved April 2026 (price unknown, ask the pharmacy). BI Cares helps with Jardiance (about 200% of poverty level; an application, not same-day). AZ&Me closed new Farxiga enrollment May 2026.';
-const SGLT_DONT = 'Sick, vomiting, dehydrated, ketotic or fasting; suspected insulin deficiency; eGFR under 20; history of DKA; active genital infection.';
+const SGLT_DONT = 'Sick, vomiting, dehydrated, ketotic or fasting; suspected insulin deficiency; eGFR under 20 (dapagliflozin: do not start under 25, per label); history of DKA; active genital infection.';
 
 export const HYPERGLYCEMIA_ED_NODES: DecisionNode[] = [
   {
