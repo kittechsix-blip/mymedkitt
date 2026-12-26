@@ -170,7 +170,7 @@ If systolic is 150 or higher, nitroglycerin ointment may go on while you set up,
 
 • No large volumes and no cold fluid [1]
 • Lidocaine solution, if on hand, is an option for the irrigation [1]
-• Low output, a firm lower abdomen or a catheter that feels cool suggests obstruction [3]
+• Low output or a catheter that feels cool suggests obstruction [3]. A firm lower abdomen adds to the suspicion (bedside judgment)
 • A bladder scan can mislead with a catheter in place [3]`,
     options: [
       { label: 'Draining freely now', description: 'Recheck the pressure', next: 'ad-recheck' },
