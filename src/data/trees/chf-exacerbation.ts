@@ -450,7 +450,7 @@ export const CHF_EXACERBATION_NODES: DecisionNode[] = [
     type: 'question',
     module: 4,
     title: 'Cardiogenic Shock Management',
-    body: '**Cold & Wet = cardiogenic shock + congestion**\n\n**Immediate actions:**\n- IV access, cardiac monitor, labs (lactate, troponin, BNP)\n- Arterial line if available\n- Gentle or no diuretics (worsen hypotension)\n- Low-dose vasodilator only if SBP >90\n\n**Inotrope selection:**\n\n| Agent | SBP | Mechanism |\n|-------|-----|------------|\n| Dobutamine | 80-100 | Beta-1 inotrope, mild vasodilation |\n| Milrinone | 80-100 | PDE-3 inhibitor, inotrope + vasodilator |\n| Dopamine | <80 | Dose-dependent: low=renal, med=inotrope, high=pressor |\n| Norepinephrine | <80 | Pure vasopressor + mild inotrope |\n\nSelect based on BP:',
+    body: '**Cold & Wet = cardiogenic shock + congestion**\n\n**Immediate actions:**\n- IV access, cardiac monitor, labs (lactate, troponin, BNP)\n- Arterial line if available\n- Gentle or no diuretics (worsen hypotension)\n- Low-dose vasodilator only if SBP >90\n\n**Inotrope selection:**\n\n| Agent | SBP | Mechanism |\n|-------|-----|------------|\n| Dobutamine | 80-100 | Beta-1 inotrope, mild vasodilation |\n| Milrinone | 80-100 | PDE-3 inhibitor, inotrope + vasodilator |\n| Dopamine | <80 | Dose-dependent: med=inotrope, high=pressor; low dose gives no renal benefit; more arrhythmias than norepinephrine |\n| Norepinephrine | <80 | Pure vasopressor + mild inotrope |\n\nSelect based on BP:',
     citation: [1, 2],
     options: [
       {
