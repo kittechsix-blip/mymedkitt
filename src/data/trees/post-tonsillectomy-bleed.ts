@@ -35,7 +35,7 @@ export const PTH_NODES: DecisionNode[] = [
     type: 'info',
     module: 1,
     title: 'Post-Tonsillectomy Hemorrhage',
-    body: '**Definition:** Bleeding from tonsillar fossa following tonsillectomy\n\n**Incidence:**\n• Overall: 0.1-7.5% (average ~4.2%)\n• Primary (<24h): 0.1-1%\n• Secondary (days 5-10): 1.5-4.3% — more common\n• Lethal hemorrhage: 7 per 100,000\n\n**⚠️ CRITICAL CONCEPT:**\n**Primary risk is ASPIRATION, not exsanguination**\n• Most deaths from airway compromise, not blood loss\n• Children compensate until 40% blood loss, then rapid decompensation\n\n**Three-Pronged Approach:**\n1. **Resuscitation** — IV access, fluids, blood products if needed\n2. **Temporizing measures** — Stop further bleeding\n3. **ENT consultation** — Early involvement critical',
+    body: '**Definition:** Bleeding from tonsillar fossa following tonsillectomy\n\n**Incidence:**\n• Overall: 0.1-7.5% (average ~4.2%)\n• Primary (<24h): 0.1-1%\n• Secondary (days 5-10): 1.5-4.3% — more common\n• Death from any cause after pediatric tonsillectomy: ~7 per 100,000\n\n**⚠️ CRITICAL CONCEPT:**\n**Primary risk is ASPIRATION, not exsanguination**\n• Most deaths from airway compromise, not blood loss\n• Children compensate until 40% blood loss, then rapid decompensation\n\n**Three-Pronged Approach:**\n1. **Resuscitation** — IV access, fluids, blood products if needed\n2. **Temporizing measures** — Stop further bleeding\n3. **ENT consultation** — Early involvement critical',
     citation: [1, 2],
     next: 'pth-initial',
     summary: 'PTH: primary <24h (0.1-1%), secondary days 5-10 (1.5-4.3%); main risk is ASPIRATION not exsanguination',
