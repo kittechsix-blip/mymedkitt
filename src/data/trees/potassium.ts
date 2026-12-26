@@ -7,7 +7,7 @@ import type { DecisionNode } from '../../models/types.js';
 import type { Citation } from './neurosyphilis.js';
 
 export const POTASSIUM_CRITICAL_ACTIONS = [
-  { text: 'Calcium 3g IV (or CaCl 1g central) over 10 min for ECG changes - onset <5 min', nodeId: 'k-hyper-calcium' },
+  { text: 'Calcium gluconate 3 g IV (30 mL of 10%) over 10 min, or calcium chloride 1 g IV (10 mL of 10%) via central line, for ECG changes - onset <5 min', nodeId: 'k-hyper-calcium' },
   { text: 'Insulin 5 units IV (10 units only if normal renal function AND adequate glucose) + 25 g dextrose - recheck glucose at 30/60/90/120 min, then hourly to 6 h', nodeId: 'k-hyper-insulin' },
   { text: 'Terbutaline 0.5 mg SQ preferred over albuterol (logistically superior)', nodeId: 'k-hyper-beta2' },
   { text: 'Isotonic bicarbonate (3 amp in 1L D5W) AS resuscitative fluid if bicarb <22', nodeId: 'k-hyper-bicarb' },
