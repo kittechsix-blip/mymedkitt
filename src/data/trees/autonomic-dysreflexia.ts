@@ -319,7 +319,7 @@ Enter the drug and hours in [the nitrate check](#/calculator/ad-nitrate-check).`
         route: 'Topical, above the lesion',
         frequency: 'One application, then reassess',
         duration: 'Wipe off when BP is near usual',
-        notes: 'The guideline gives no repeat interval. It acts for up to 7 hours if left on.',
+        notes: 'Adult dose. The guideline gives no pediatric dose: for a child or adolescent, call pediatrics or the spinal cord injury service. The guideline gives no repeat interval. It acts for up to 7 hours if left on.',
       },
       alternative: {
         drug: 'Captopril, if nitroglycerin is unavailable',
