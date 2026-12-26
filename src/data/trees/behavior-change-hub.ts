@@ -359,7 +359,7 @@ export const BEHAVIOR_CHANGE_HUB_NODES: DecisionNode[] = [
     type: 'question',
     module: 3,
     title: 'Sepsis / Delirium — Occult-Infection',
-    body: '**In older adults, acute confusion is often the ONLY sign of infection.** New fluctuating confusion (delirium) with inattention should trigger a hunt for an occult source — especially **UTI and pneumonia** — plus a review of medications (anticholinergics, opioids, benzodiazepines), pain, retention, and metabolic causes. **Screen for sepsis** (qSOFA in the toolbar); delirium is a medical emergency, not "just old age."',
+    body: '**In older adults, acute confusion is often the ONLY sign of infection.** New fluctuating confusion (delirium) with inattention should trigger a hunt for an occult source — especially **UTI and pneumonia** — plus a review of medications (anticholinergics, opioids, benzodiazepines), pain, retention, and metabolic causes. **Screen for sepsis** with full vitals, SIRS or NEWS, and a lactate; qSOFA (in the toolbar) is a risk marker only and a negative score does not rule out sepsis; delirium is a medical emergency, not "just old age."',
     options: [
       { label: 'Elderly + acute fluctuating confusion + infection signs / sepsis screen +', description: 'Treat sepsis / find the source', next: 'beh-sepsis-verdict', urgency: 'urgent' },
       { label: 'Delirium without infection \u2014 identify the medical driver', description: 'Work up delirium', next: 'beh-delirium-verdict', urgency: 'urgent' },
