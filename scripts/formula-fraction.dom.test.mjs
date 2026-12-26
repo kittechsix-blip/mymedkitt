@@ -1,4 +1,5 @@
 // Formula as a formula (k09): components/formula-fraction.js on real Chromium against docs/. Run: node --test scripts/formula-fraction.dom.test.mjs
+import { calculatorCompiled } from './refactor-proof/calculator-source.mjs';
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
@@ -69,7 +70,7 @@ for (const [id, formula, left, top, bottom] of CASES) {
 }
 
 test('description textContent is exactly the source string', async () => {
-  const src = await readFile(join(DOCS, 'components/calculator.js'), 'utf8');
+  const src = calculatorCompiled();
   const { ctx, page } = await open('map-calculator');
   const text = await page.evaluate(() => document.querySelector('.calculator-description').textContent);
   // the source string appears verbatim in the compiled calculator module

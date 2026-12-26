@@ -1,3 +1,4 @@
+import { calculatorSource } from './refactor-proof/calculator-source.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -119,7 +120,7 @@ test('myocarditis and bradycardic-arrest link into lyme-carditis-recognize', () 
 
 test('SILC calculator totals 12 and bands match the published score', () => {
   assert.ok(getCalculatorIds().includes('silc-score'));
-  const src = read('src/components/calculator.ts');
+  const src = calculatorSource();
   const block = src.slice(src.indexOf('const SILC_CALCULATOR'), src.indexOf('// NIHSS Calculator Definition'));
   const pts = [...block.matchAll(/type: 'toggle', points: (\d+)/g)].map(m => Number(m[1]));
   assert.deepEqual(pts.sort(), [1, 1, 1, 2, 3, 4]);

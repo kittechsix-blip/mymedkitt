@@ -1,3 +1,4 @@
+import { calculatorSource } from './refactor-proof/calculator-source.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -173,7 +174,7 @@ test('thoracotomy: the ERC window is shown but never compared with CPR minutes, 
 // ---------------------------------------------------------------- registration
 
 test('the three calculators are registered, linked from the consult, and cite sources', () => {
-  const src = readFileSync('src/components/calculator.ts', 'utf8');
+  const src = calculatorSource();
   for (const id of ['atls-shock-class', 'revised-trauma-score', 'atls-thoracotomy']) assert.ok(src.includes(`'${id}':`), id);
   for (const calc of [ATLS_SHOCK_CLASS, REVISED_TRAUMA_SCORE, ATLS_THORACOTOMY]) {
     assert.ok(calc.citations.length >= 2 && calc.citations.every(c => c.length > 30), calc.id);

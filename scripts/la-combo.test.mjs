@@ -1,4 +1,5 @@
 // Two local anesthetics, one shared limit (2026-11-13).   node --test scripts/la-combo.test.mjs
+import { calculatorSource } from './refactor-proof/calculator-source.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { laCombo, agentMaxMg, agentOf, LA_COMBO_CALCULATOR as C } from '../src/components/la-combo-calculators.ts';
@@ -54,7 +55,7 @@ test('single-drug max calculators: caps by option value, and the source carries 
   assert.equal(laCapMg(30), 225);
   assert.equal(laCapMg(70), 500);
   const { readFileSync } = await import('node:fs');
-  const src = readFileSync(new URL('../src/components/calculator.ts', import.meta.url), 'utf8');
+  const src = calculatorSource();
   assert.ok(!src.includes("Bupivacaine (plain) — 2 mg/kg'"));
   assert.equal((src.match(/Math\.min\(weight \* mgPerKg, capMg\)/g) || []).length, 4, 'all four single-drug calculators cap');
 });

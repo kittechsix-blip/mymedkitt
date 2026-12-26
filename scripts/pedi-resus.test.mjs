@@ -1,4 +1,5 @@
 // Pedi Resus Numbers (2026-11-16).   node --test scripts/pedi-resus.test.mjs
+import { calculatorSource } from './refactor-proof/calculator-source.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -251,7 +252,7 @@ test('consult tree links all eight calculators and shares the citation text', ()
 });
 
 test('calculators are registered; drug-store uses the engine (single source)', () => {
-  const calc = fs.readFileSync(new URL('../src/components/calculator.ts', import.meta.url), 'utf8');
+  const calc = calculatorSource();
   for (const id of ['pedi-zone', 'pedi-weight', 'pedi-airway', 'pedi-tubes', 'pedi-arrest', 'pedi-rsi', 'pedi-seizure', 'pedi-shock']) assert.match(calc, new RegExp(`'${id}': PEDI_`), id);
   const ds = fs.readFileSync(new URL('../src/components/drug-store.ts', import.meta.url), 'utf8');
   assert.match(ds, /from '\.\/pedi-resus-engine\.js'/);

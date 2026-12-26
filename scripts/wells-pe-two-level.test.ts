@@ -1,13 +1,14 @@
 // Wells PE calculator: two-level rule (<=4 unlikely, >4 likely), plus PE screening tools in toolbars.
 // The calculator registry is not exported, so the result bands are read from the source block and
 // matched with the same rule the renderer uses (score >= min && score < max).
+import { calculatorSource } from './refactor-proof/calculator-source.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { TOOLBAR_CONFIGS, TOOLBAR_OVERFLOW } from '../docs/data/toolbar-configs.js';
 import { getCalculatorIds } from '../docs/components/calculator.js';
 
-const src = readFileSync(new URL('../src/components/calculator.ts', import.meta.url), 'utf8');
+const src = calculatorSource();
 const block = src.slice(src.indexOf('const WELLS_PE_CALCULATOR'), src.indexOf('const PERC_RULE_CALCULATOR'));
 const results: { min: number; max: number; label: string; mortality: string }[] =
   new Function(`return ${block.slice(block.indexOf('results: [') + 9, block.indexOf('thresholdNote') ).trim().replace(/,\s*$/, '')}`)();

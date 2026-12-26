@@ -1,3 +1,4 @@
+import { calculatorSource } from './refactor-proof/calculator-source.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -452,7 +453,7 @@ test('Sweep: no crash, always a status, and no bold inside any bullet line, over
 // ---------------------------------------------------------------- Wiring (source text and compiled docs)
 
 test('Calculator is registered, linked from stroke-start and stroke-timing, and the tree link lines are additive', () => {
-  const calcSrc = fs.readFileSync(path.join(ROOT, 'src/components/calculator.ts'), 'utf8');
+  const calcSrc = calculatorSource();
   assert.match(calcSrc, /'stroke-reperfusion': STROKE_REPERFUSION_CALCULATOR/);
   const tree = fs.readFileSync(path.join(ROOT, 'src/data/trees/stroke.ts'), 'utf8');
   assert.equal((tree.match(/#\/calculator\/stroke-reperfusion/g) ?? []).length, 2);

@@ -1,3 +1,4 @@
+import { calculatorSource } from './refactor-proof/calculator-source.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
@@ -100,7 +101,7 @@ test('ETCO2: toolbar has at least 8 tools, at most 5 pinned, and every one resol
   const pinned = tools.filter(t => t.pinned);
   assert.deepEqual(pinned.map(t => t.target), ['etco2-atlas', 'etco2-gap', 'etco2-arrest', 'etco2-tube', 'etco2-sedation']);
   assert.equal(new Set(tools.map(t => t.id)).size, tools.length);
-  const calcSrc = readFileSync('src/components/calculator.ts', 'utf8');
+  const calcSrc = calculatorSource();
   for (const t of tools) {
     if (t.action === 'overlay') assert.ok(INFO_PAGES[t.target!], 'overlay ' + t.target);
     if (t.action === 'jump') assert.ok(byId.has(t.target!), 'jump ' + t.target);
@@ -111,7 +112,7 @@ test('ETCO2: toolbar has at least 8 tools, at most 5 pinned, and every one resol
 });
 
 test('ETCO2: calculator and tree links on the cards all resolve', () => {
-  const calcSrc = readFileSync('src/components/calculator.ts', 'utf8');
+  const calcSrc = calculatorSource();
   const trees = new Set(getAllCategories().flatMap(c => c.decisionTrees.map(t => t.id)));
   for (const n of nodes) for (const l of n.calculatorLinks ?? []) {
     if (l.kind === 'tree') assert.ok(trees.has(l.id), n.id + ' tree link ' + l.id);

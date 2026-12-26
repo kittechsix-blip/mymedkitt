@@ -1,4 +1,5 @@
 // Neonate Numbers (<3 kg), 2026-11-16.   node --test scripts/neo-numbers.test.mjs
+import { calculatorSource } from './refactor-proof/calculator-source.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -179,7 +180,7 @@ test('search: pedi queries at 3 kg and above, and ordinary queries, are unchange
 
 test('wiring: registered, linked, toolbar, consult fixes', () => {
   const read = (p) => fs.readFileSync(new URL(p, import.meta.url), 'utf8');
-  assert.match(read('../src/components/calculator.ts'), /'neo-numbers': NEO_NUMBERS_CALCULATOR/);
+  assert.match(calculatorSource(), /'neo-numbers': NEO_NUMBERS_CALCULATOR/);
   const tb = read('../src/data/toolbar-configs.ts');
   assert.equal((tb.match(/target: 'neo-numbers'/g) || []).length, 2);
   assert.match(read('../src/data/trees/pedi-resus-numbers.ts'), /id: 'neo-numbers'/);
@@ -188,7 +189,7 @@ test('wiring: registered, linked, toolbar, consult fixes', () => {
   assert.match(nrp, /S385-S423/);
   assert.ok(!/S399-S445/.test(nrp));
   assert.match(nrp, /3 mL NS/);
-  const calc = read('../src/components/calculator.ts');
+  const calc = calculatorSource();
   assert.ok(!/Delayed cord clamping 30-60/.test(calc));
   assert.ok(!/neonate \? '3\.0'/.test(calc), 'old <1 month ETT branch must be gone');
 });

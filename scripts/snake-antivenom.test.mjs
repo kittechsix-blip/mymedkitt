@@ -1,9 +1,10 @@
+import { calculatorCompiled } from './refactor-proof/calculator-source.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 import {SNAKE_ENVENOMATION_NODES as nodes} from '../docs/data/trees/snake-envenomation.js';
-const source=readFileSync(new URL('../docs/components/calculator.js',import.meta.url),'utf8');
+const source=calculatorCompiled();
 const start=source.indexOf('const SNAKE_ANTIVENOM_CALCULATOR =');
 const calc=runInNewContext(source.slice(start,source.indexOf('\n};',start)+3)+'\nSNAKE_ANTIVENOM_CALCULATOR;');
 test('progression/coagulopathy including severe grade uses standard initial CroFab',()=>{

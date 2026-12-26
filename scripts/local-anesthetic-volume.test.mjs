@@ -1,10 +1,11 @@
+import { calculatorSource } from './refactor-proof/calculator-source.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {stripTypeScriptTypes} from 'node:module';
 import vm from 'node:vm';
 import {floorVolume,localAnestheticVolume,laCapMg,LA_COMBO_CALCULATOR} from '../src/components/la-combo-calculators.ts';
-const source=readFileSync(new URL('../src/components/calculator.ts',import.meta.url),'utf8');
+const source=calculatorSource();
 function calculator(name){const start=source.indexOf(`const ${name}:`);const end=source.indexOf('\n};',start)+3;return vm.runInNewContext(stripTypeScriptTypes(source.slice(start,end))+`;${name}`,{floorVolume,laCapMg});}
 test('percentage conversion and conservative volume rounding',()=>{
  assert.equal(localAnestheticVolume(300,1),30);
