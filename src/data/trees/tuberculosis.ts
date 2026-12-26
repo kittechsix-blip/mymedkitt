@@ -483,7 +483,7 @@ export const TUBERCULOSIS_NODES: DecisionNode[] = [
     treatment: {
       firstLine: {
         drug: 'Isoniazid + Rifapentine (3HP)',
-        dose: 'INH 15 mg/kg (max 900 mg) + RPT 900 mg (if >50 kg)',
+        dose: 'INH 15 mg/kg rounded up to nearest 50/100 mg (max 900 mg; age 2-11 y: 25 mg/kg) + RPT by weight: 10-14.0 kg 300 mg; 14.1-25.0 kg 450 mg; 25.1-32.0 kg 600 mg; 32.1-49.9 kg 750 mg; ≥50.0 kg 900 mg (max)',
         route: 'PO',
         frequency: 'Once weekly',
         duration: '12 weeks (12 doses total)',
