@@ -205,7 +205,7 @@ export const DISTAL_RADIUS_NODES: DecisionNode[] = [
         route: 'IV',
         frequency: 'Titrate to effect, bolus 0.25-0.5 mg/kg PRN',
         duration: 'Single procedure',
-        notes: 'Rapid onset/offset. No analgesia - add fentanyl 0.5-1 mcg/kg. Causes apnea and hypotension.',
+        notes: 'Rapid onset/offset. No analgesia - add fentanyl up to 0.5 mcg/kg. Causes apnea and hypotension.',
       },
       monitoring: 'Continuous capnography, pulse oximetry, cardiac monitoring. Dedicated monitoring nurse required. Resuscitation equipment at bedside.',
     },
