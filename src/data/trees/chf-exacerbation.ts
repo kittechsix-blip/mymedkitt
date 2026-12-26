@@ -701,7 +701,7 @@ export const CHF_EXACERBATION_MODULE_LABELS = [
 export const CHF_EXACERBATION_CRITICAL_ACTIONS = [
   { text: 'NIV (BiPAP/CPAP) 10-15 cm H₂O for severe respiratory distress', nodeId: 'chf-scape-treatment' },
   { text: 'Furosemide 40-80 mg IV (or 1-2.5× home oral dose) within 30 minutes', nodeId: 'chf-diuretic-strategy' },
-  { text: 'Nitroglycerin 0.4 mg SL q5min × 3 or infusion 10-20 mcg/min for afterload reduction', nodeId: 'chf-escalate-diuretic' },
+  { text: 'Nitroglycerin for afterload reduction: SCAPE needs the high-dose IV protocol on the SCAPE screen; without SCAPE, 0.4 mg SL q5min × 3 or an infusion started at 10-20 mcg/min and titrated', nodeId: 'chf-scape-treatment' },
   { text: 'Intubate if severe hypoxia (SpO₂ <90%) despite NIV + maximal oxygen', nodeId: 'chf-scape-refractory' },
   { text: 'Push-dose pressors if hypotensive: norepinephrine 10-20 mcg IVP q2-3min', nodeId: 'chf-cardiogenic-shock' },
   { text: 'Check BNP/NT-proBNP to confirm diagnosis (BNP >400, or NT-proBNP >450 if age <50 / >900 if age 50-75 / >1800 if age >75)', nodeId: 'chf-start' },
