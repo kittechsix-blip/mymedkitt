@@ -120,7 +120,7 @@ export const PEDS_CONSTIPATION_NODES: DecisionNode[] = [
     type: 'question',
     module: 3,
     title: 'Disimpaction: Oral vs Rectal',
-    body: '**ESPGHAN/NASPGHAN recommends oral PEG as FIRST-LINE** for fecal disimpaction. [1][3]\n\nEvidence shows equal efficacy between oral PEG and rectal enemas, but oral PEG is:\n• Less invasive, less traumatic\n• Better tolerated by children\n• No risk of electrolyte disturbance (unlike sodium phosphate enemas)\n\n**Choose oral (PEG) if:**\n• Child can tolerate oral intake\n• No need for immediate clearance\n• Outpatient management feasible\n\n**Consider rectal (enema) if:**\n• PEG failed or not tolerated\n• Need rapid disimpaction (severe symptoms)\n• Significant abdominal distention or discomfort\n• Severe impaction with overflow incontinence\n\n**Never combine oral and rectal disimpaction simultaneously.**',
+    body: '**ESPGHAN/NASPGHAN recommends oral PEG as FIRST-LINE** for fecal disimpaction. [1][3]\n\nEvidence shows equal efficacy between oral PEG and rectal enemas, but oral PEG is:\n• Less invasive, less traumatic\n• Better tolerated by children\n• No risk of electrolyte disturbance (unlike sodium phosphate enemas)\n\n**Choose oral (PEG) if:**\n• Child can tolerate oral intake\n• No need for immediate clearance\n• Outpatient management feasible\n\n**Consider rectal (enema) if:**\n• PEG failed or not tolerated\n• Need rapid disimpaction (severe symptoms)\n• Significant abdominal distention or discomfort\n• Severe impaction with overflow incontinence\n\n**Start with one route. Do not add routine enemas to maintenance PEG (ESPGHAN/NASPGHAN 2014, recommendation 34).** [1]',
     citation: [1, 3],
     options: [
       {
