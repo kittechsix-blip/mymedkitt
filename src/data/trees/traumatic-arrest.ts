@@ -139,7 +139,7 @@ export const TRAUMATIC_ARREST_NODES: DecisionNode[] = [
     body: 'Assess signs of life and downtime immediately.\n\nSigns of life include pupillary response, spontaneous ventilation, palpable pulse/BP, organized cardiac electrical activity, cardiac motion on ultrasound, or extremity movement.',
     options: [
       {
-        label: 'Signs of life or witnessed arrest, short CPR',
+        label: 'Signs of life, or no signs of life with short CPR',
         description: 'Penetrating thorax generally <15 min CPR; neck/extremity generally <5 min CPR',
         next: 'ta-edt-indicated',
         urgency: 'critical',
