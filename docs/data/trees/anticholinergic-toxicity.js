@@ -235,7 +235,7 @@ export const ANTICHOLINERGIC_TOXICITY_NODES = [
         type: 'result',
         module: 7,
         title: 'Diphenhydramine: ED Referral Threshold',
-        body: 'Refer patients 6 years of age and older to an emergency department if they ingest at least 7.5 mg/kg or 300 mg of diphenhydramine, whichever is less (Grade D). This is an out-of-hospital referral threshold. It is not a discharge rule for patients already in the ED.',
+        body: 'Refer every patient to an emergency department, whatever the dose, after an ingestion with suicidal intent, intentional abuse or suspected malicious intent, or with symptoms beyond mild drowsiness or stimulation (such as agitation, hallucinations, seizures or respiratory depression). Otherwise, refer patients 6 years of age and older if they ingest at least 7.5 mg/kg or 300 mg of diphenhydramine, whichever is less, and children under 6 years if they ingest at least 7.5 mg/kg (Grade D). This is an out-of-hospital referral threshold. It is not a discharge rule for patients already in the ED.',
         recommendation: 'Refer to an emergency department if the ingestion is at least 7.5 mg per kg or 300 mg of diphenhydramine, whichever is less.',
         confidence: 'recommended',
         citation: [3],

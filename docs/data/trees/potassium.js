@@ -3,7 +3,7 @@
 // 6 modules: Initial Assessment → HyperK Severity → Severe HyperK Rx → K+ Elimination → HypoK Management → Periodic Paralysis
 // 24 nodes total.
 export const POTASSIUM_CRITICAL_ACTIONS = [
-    { text: 'Calcium 3g IV (or CaCl 1g central) over 10 min for ECG changes - onset <5 min', nodeId: 'k-hyper-calcium' },
+    { text: 'Calcium gluconate 3 g IV (30 mL of 10%) over 10 min, or calcium chloride 1 g IV (10 mL of 10%) via central line, for ECG changes - onset <5 min', nodeId: 'k-hyper-calcium' },
     { text: 'Insulin 5 units IV (10 units only if normal renal function AND adequate glucose) + 25 g dextrose - recheck glucose at 30/60/90/120 min, then hourly to 6 h', nodeId: 'k-hyper-insulin' },
     { text: 'Terbutaline 0.5 mg SQ preferred over albuterol (logistically superior)', nodeId: 'k-hyper-beta2' },
     { text: 'Isotonic bicarbonate (3 amp in 1L D5W) AS resuscitative fluid if bicarb <22', nodeId: 'k-hyper-bicarb' },
@@ -11,7 +11,7 @@ export const POTASSIUM_CRITICAL_ACTIONS = [
     { text: 'K+ <2.5 or life-threatening: KCl 5-10 mEq over 15-30 min with cardiac monitoring', nodeId: 'k-hypo-severe' },
     { text: 'Always check and correct magnesium - up to 50% of hypoK have concurrent hypoMg', nodeId: 'k-hypo-severe' },
     { text: 'HypoPP: oral KCl 1 mEq/kg (transcellular shift, NOT true depletion - avoid aggressive IV)', nodeId: 'k-hypopp-acute' },
-    { text: 'AVOID normal saline in hyperkalemia (worsens K+ via chloride-bicarb exchange)', nodeId: 'k-hyper-step2' },
+    { text: 'AVOID normal saline in hyperkalemia when a balanced fluid (LR or Plasmalyte) is available: large-volume saline causes hyperchloremic acidosis that shifts K+ out of cells. Do not withhold volume if saline is the only fluid on hand.', nodeId: 'k-hyper-step2' },
 ];
 export const POTASSIUM_NODES = [
     // =====================================================================
@@ -516,7 +516,7 @@ export const POTASSIUM_NODES = [
         type: 'result',
         module: 6,
         title: 'HypoPP: Prevention & Long-Term',
-        body: '**Long-term prevention of hypokalemic periodic paralysis attacks.**\n\nTrigger avoidance: low sodium, low carbohydrate diet, avoid steroids/cold/stress/alcohol.\n\nDaily oral KCl 10-20 mEq TID (especially nocturnal dose for morning attacks).\n\nAcetazolamide is first-line pharmacologic prevention. If intolerant: K-sparing diuretics (triamterene, spironolactone, eplerenone).\n\nGenetic counseling: CACNA1S or SCN4A testing for family planning.',
+        body: '**Long-term prevention of hypokalemic periodic paralysis attacks.**\n\nTrigger avoidance: low sodium, low carbohydrate diet, avoid steroids/cold/stress/alcohol.\n\nDaily oral KCl 10-20 mEq TID (especially nocturnal dose for morning attacks).\n\nDichlorphenamide (50 mg twice daily, max 200 mg/day) is the FDA-approved carbonic anhydrase inhibitor for primary HypoPP and the one with randomized trial evidence. Acetazolamide 125-1000 mg/day is an alternative supported only by anecdotal and non-randomized data (about 50% respond). Carbonic anhydrase inhibitors work less often in SCN4A HypoPP (16% response versus 56% with CACNA1S) and can worsen attacks: stop if weakness worsens. If intolerant or worse: K-sparing diuretics (triamterene, spironolactone, eplerenone).\n\nGenetic counseling: CACNA1S or SCN4A testing for family planning.',
         recommendation: 'Trigger avoidance: low sodium, low carbohydrate diet, avoid steroids/cold/stress/alcohol. Daily oral KCl 10-20 mEq TID (especially nocturnal dose for morning attacks). Acetazolamide is first-line pharmacologic prevention (mechanism uncertain \u2014 may involve systemic acidosis reducing attack susceptibility). If intolerant: K-sparing diuretics (triamterene, spironolactone, eplerenone). Magnesium supplementation may enhance renal K+ retention. Anesthetic precautions: strict K+ control, avoid glucose/salt loads, maintain temperature and acid-base balance. Genetic counseling: CACNA1S or SCN4A testing for family planning.',
         citation: [17, 18],
     },

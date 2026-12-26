@@ -139,7 +139,7 @@ export const CHF_EXACERBATION_NODES = [
         type: 'info',
         module: 2,
         title: 'SCAPE: Escalate Therapy',
-        body: '**Partial response — escalate:**\n\n**1. Increase NTG further:**\n- Push to 400-800 mcg/min if BP allows\n- No ceiling dose in SCAPE\n\n**2. BiPAP settings:**\n- Increase to BiPAP 24/20 if tolerated\n- Patient compliance key — may need sedation\n\n**3. Add second vasodilator:**\n- [Clevidipine](#/drug/clevidipine/chf) — calcium channel blocker, very titratable\n- [Nicardipine](#/drug/nicardipine/chf) — alternative IV CCB\n- [Enalaprilat](#/drug/enalaprilat/heart failure) — if normal renal function\n\n**4. Consider nitroprusside:**\n- Guideline-recommended alternative\n- Risk: cyanide toxicity with prolonged use\n- Requires arterial line monitoring [1][3]',
+        body: '**Partial response — escalate:**\n\n**1. Increase NTG further:**\n- Push to 400-800 mcg/min if BP allows\n- No ceiling dose in SCAPE\n\n**2. BiPAP settings:**\n- Increase toward BiPAP 20-24/10-12 if tolerated (do not raise EPAP to 20)\n- Patient compliance key — may need sedation\n\n**3. Add second vasodilator:**\n- [Clevidipine](#/drug/clevidipine/chf): calcium channel blocker, very titratable. **Contraindicated** in severe aortic stenosis, soy or egg allergy, and defective lipid metabolism (pathologic hyperlipemia, lipoid nephrosis, acute pancreatitis with hyperlipidemia)\n- [Nicardipine](#/drug/nicardipine/chf) — alternative IV CCB\n- [Enalaprilat](#/drug/enalaprilat/heart failure) — if normal renal function\n\n**4. Consider nitroprusside:**\n- Guideline-recommended alternative\n- Risk: cyanide toxicity with prolonged use\n- Requires arterial line monitoring [1][3]',
         citation: [1, 3],
         treatment: {
             firstLine: {
@@ -382,7 +382,7 @@ export const CHF_EXACERBATION_NODES = [
                 route: 'IV',
                 frequency: 'q6-8h bolus OR 20-40 mg/hr infusion',
                 duration: 'Until diuresis achieved or ultrafiltration initiated',
-                notes: 'May need very high doses in diuretic resistance. No ceiling dose.',
+                notes: 'May need very high doses in diuretic resistance. Give high-dose IV furosemide as a controlled infusion no faster than 4 mg/min (160 mg over at least 40 min, 200 mg over at least 50 min): rapid injection is linked to ototoxicity, especially in renal impairment.',
             },
             alternative: {
                 drug: 'Metolazone + Furosemide + Albumin',
@@ -465,7 +465,7 @@ export const CHF_EXACERBATION_NODES = [
         type: 'info',
         module: 4,
         title: 'Milrinone for Cardiogenic Shock',
-        body: '**[Milrinone](#/drug/milrinone/cardiogenic-shock)**\n\n**Dosing:** 0.25-0.75 mcg/kg/min IV (no loading dose in shock)\n\n**Mechanism:**\n- PDE-3 inhibitor → increases cAMP\n- Positive inotropy + lusitropy (improved relaxation)\n- Systemic + pulmonary vasodilation\n\n**Best for:**\n- Diastolic dysfunction / HFpEF\n- Beta-blocker toxicity (works independent of beta receptors)\n- Pulmonary hypertension\n- Right heart failure\n\n**Monitoring:**\n- Hypotension common (vasodilation)\n- May need concurrent vasopressor\n- Less tachycardia than dobutamine\n\n**Caution:** Long half-life (2-3 hrs) — effects persist after stopping [1][2]',
+        body: '**[Milrinone](#/drug/milrinone/cardiogenic-shock)**\n\n**Dosing:** 0.25-0.75 mcg/kg/min IV (no loading dose in shock; label maintenance range 0.375-0.75). **Reduce for renal impairment** (label: 0.43 mcg/kg/min at CrCl 50, 0.33 at CrCl 30, 0.23 at CrCl 10 mL/min/1.73 m2). Renally cleared: accumulation causes hypotension and arrhythmia.\n\n**Mechanism:**\n- PDE-3 inhibitor → increases cAMP\n- Positive inotropy + lusitropy (improved relaxation)\n- Systemic + pulmonary vasodilation\n\n**Best for:**\n- Diastolic dysfunction / HFpEF\n- Beta-blocker toxicity (works independent of beta receptors)\n- Pulmonary hypertension\n- Right heart failure\n\n**Monitoring:**\n- Hypotension common (vasodilation)\n- May need concurrent vasopressor\n- Less tachycardia than dobutamine\n\n**Caution:** Long half-life (2-3 hrs) — effects persist after stopping [1][2]',
         citation: [1, 2],
         treatment: {
             firstLine: {
@@ -586,7 +586,7 @@ export const CHF_EXACERBATION_NODES = [
         type: 'info',
         module: 5,
         title: 'Mild AKI — Cardiorenal Syndrome',
-        body: '**Cardiorenal syndrome:** AKI from poor renal perfusion in CHF.\n\n**Management:**\n- **Continue diuretics** if patient still volume overloaded\n- Transient Cr rise is acceptable ("permissive worsening renal function")\n- **Hold ACE-I/ARB** during acute episode (restart once stable)\n- **Avoid NSAIDs, contrast** if possible\n- **Optimize perfusion:** maintain SBP >90, consider low-dose inotrope\n- **Monitor K+** closely — supplement if <3.5, hold diuretics if >5.5\n\n**Expect:**\n- Cr may rise 0.3-0.5 mg/dL during aggressive diuresis\n- Should plateau and improve as cardiac output improves\n- If Cr keeps rising despite stable hemodynamics → nephrology consult [2][4]',
+        body: '**Cardiorenal syndrome:** AKI from poor renal perfusion in CHF.\n\n**Management:**\n- **Continue diuretics** if patient still volume overloaded\n- Transient Cr rise is acceptable ("permissive worsening renal function")\n- **Continue ACE-I/ARB/ARNI and other GDMT** through a mild creatinine rise or asymptomatic low BP. Hold only for a contraindication (hyperkalemia, symptomatic hypotension or shock, progressive AKI) and restart as soon as possible\n- **Avoid NSAIDs, contrast** if possible\n- **Optimize perfusion:** maintain SBP >90, consider low-dose inotrope\n- **Monitor K+** closely — supplement if <3.5, hold diuretics if >5.5\n\n**Expect:**\n- Cr may rise 0.3-0.5 mg/dL during aggressive diuresis\n- Should plateau and improve as cardiac output improves\n- If Cr keeps rising despite stable hemodynamics → nephrology consult [2][4]',
         citation: [2, 4],
         next: 'chf-disposition',
         summary: 'Continue diuretics if volume overloaded — permissive worsening renal function is acceptable',
