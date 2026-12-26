@@ -631,7 +631,7 @@ export const PERIPARTUM_CARDIOMYOPATHY_CRITICAL_ACTIONS = [
   { text: 'Avoid NSAIDs (worsen heart failure and increase afterload)', nodeId: 'ppcm-delivery-considerations' },
   { text: 'Deliver at 37 weeks if LVEF <30% (increased risk of decompensation)', nodeId: 'ppcm-urgent-delivery' },
   { text: 'Bromocriptine suppresses lactation — discuss as shared decision (ESC IIb); enables full GDMT but is not mandatory for every patient', nodeId: 'ppcm-bromocriptine' },
-  { text: 'Dobutamine or milrinone for cardiogenic shock (low-dose vasopressin if refractory)', nodeId: 'ppcm-shock-meds' },
+  { text: 'Dobutamine or milrinone for cardiogenic shock; add norepinephrine if MAP <65 (avoid epinephrine)', nodeId: 'ppcm-shock-meds' },
   { text: 'Contraception essential - subsequent pregnancy with unrecovered LVEF (<50%) carries high relapse risk and substantial mortality (~15-25%); counsel against pregnancy until recovery', nodeId: 'ppcm-postpartum-management' },
 ];
 
