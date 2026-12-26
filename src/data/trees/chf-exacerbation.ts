@@ -514,7 +514,7 @@ export const CHF_EXACERBATION_NODES: DecisionNode[] = [
     type: 'info',
     module: 4,
     title: 'Milrinone for Cardiogenic Shock',
-    body: '**[Milrinone](#/drug/milrinone/cardiogenic-shock)**\n\n**Dosing:** 0.25-0.75 mcg/kg/min IV (no loading dose in shock)\n\n**Mechanism:**\n- PDE-3 inhibitor → increases cAMP\n- Positive inotropy + lusitropy (improved relaxation)\n- Systemic + pulmonary vasodilation\n\n**Best for:**\n- Diastolic dysfunction / HFpEF\n- Beta-blocker toxicity (works independent of beta receptors)\n- Pulmonary hypertension\n- Right heart failure\n\n**Monitoring:**\n- Hypotension common (vasodilation)\n- May need concurrent vasopressor\n- Less tachycardia than dobutamine\n\n**Caution:** Long half-life (2-3 hrs) — effects persist after stopping [1][2]',
+    body: '**[Milrinone](#/drug/milrinone/cardiogenic-shock)**\n\n**Dosing:** 0.25-0.75 mcg/kg/min IV (no loading dose in shock; label maintenance range 0.375-0.75). **Reduce for renal impairment** (label: 0.43 mcg/kg/min at CrCl 50, 0.33 at CrCl 30, 0.23 at CrCl 10 mL/min/1.73 m2). Renally cleared: accumulation causes hypotension and arrhythmia.\n\n**Mechanism:**\n- PDE-3 inhibitor → increases cAMP\n- Positive inotropy + lusitropy (improved relaxation)\n- Systemic + pulmonary vasodilation\n\n**Best for:**\n- Diastolic dysfunction / HFpEF\n- Beta-blocker toxicity (works independent of beta receptors)\n- Pulmonary hypertension\n- Right heart failure\n\n**Monitoring:**\n- Hypotension common (vasodilation)\n- May need concurrent vasopressor\n- Less tachycardia than dobutamine\n\n**Caution:** Long half-life (2-3 hrs) — effects persist after stopping [1][2]',
     citation: [1, 2],
     treatment: {
       firstLine: {
