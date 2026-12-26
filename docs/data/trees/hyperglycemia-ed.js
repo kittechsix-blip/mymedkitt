@@ -17,7 +17,7 @@ const MET_UNINS = 'Generic metformin, about $4 to $10 per month (Walmart $4 list
 const MET_DONT = 'eGFR under 45 (do not start; none under 30); AKI, dehydration, hypoxia, heavy alcohol use, decompensated liver disease; DKA.';
 const SGLT_RX = 'SGLT2 inhibitor: [empagliflozin](#/drug/hg-empagliflozin/ED bridge care) 10 mg or [dapagliflozin](#/drug/hg-dapagliflozin/ED bridge care) 10 mg by mouth every morning. Disp #30.';
 const SGLT_UNINS = 'Generic dapagliflozin was FDA approved April 2026 (price unknown, ask the pharmacy). BI Cares helps with Jardiance (about 200% of poverty level; an application, not same-day). AZ&Me closed new Farxiga enrollment May 2026.';
-const SGLT_DONT = 'Sick, vomiting, dehydrated, ketotic or fasting; suspected insulin deficiency; eGFR under 20; history of DKA; active genital infection.';
+const SGLT_DONT = 'Sick, vomiting, dehydrated, ketotic or fasting; suspected insulin deficiency; eGFR under 20 (dapagliflozin: do not start under 25, per label); history of DKA; active genital infection.';
 export const HYPERGLYCEMIA_ED_NODES = [
     {
         id: 'hg-start', type: 'question', module: 1,
@@ -213,7 +213,7 @@ export const HYPERGLYCEMIA_ED_NODES = [
             rx: '[Sitagliptin](#/drug/hg-sitagliptin/ED bridge care): eGFR 45 or more 100 mg daily; eGFR 30 to 44 50 mg daily; eGFR under 30 25 mg daily. Disp #30. Not with a GLP-1 drug. Add an [SGLT2 inhibitor](#/info/hg-x-sglt2) at follow-up if heart failure, CKD or ASCVD.',
             unins: 'Generic sitagliptin price unknown in 2026: ask the pharmacy. Cheaper alternatives: glipizide 2.5 mg before breakfast (reliable meals only, not heavy alcohol; $4) or pioglitazone 15 mg (no heart failure; about $4 to $10).',
             why: 'Low risk of lows and usable at low eGFR (dose by eGFR). [eGFR ladder](#/info/hg-x-egfr).',
-            dont: 'History of pancreatitis; on a GLP-1 drug; eGFR under 15 or dialysis (stop).',
+            dont: 'History of pancreatitis; on a GLP-1 drug. eGFR under 30, ESRD or dialysis: 25 mg daily, any time relative to dialysis (label); do not stop it for kidney function alone.',
             recheck: FOLLOW,
         }),
         citation: [1, 6, 7, 8, 24],
