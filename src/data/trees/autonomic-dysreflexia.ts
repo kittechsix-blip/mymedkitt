@@ -570,7 +570,7 @@ export const AUTONOMIC_DYSREFLEXIA_CITATIONS: Citation[] = [
   { num: 12, text: 'Eldahan KC, Rabchevsky AG. Autonomic dysreflexia after spinal cord injury. Auton Neurosci. 2018;209:59-70. PMID 28506502. PMC5677594.' },
   { num: 13, text: 'Hickey KJ, et al. Prevalence and etiology of autonomic dysreflexia in children with spinal cord injuries. J Spinal Cord Med. 2004;27 Suppl 1:S54-S60. PMID 15503704. Abstract.' },
   { num: 14, text: 'ACOG Committee Opinion 808: Obstetric management of patients with spinal cord injuries. Obstet Gynecol. 2020;135:e230-e236. PMID 32332418. Abstract.' },
-  { num: 15, text: 'CIALIS (tadalafil) prescribing information, FDA.' },
+  { num: 15, text: 'CIALIS (tadalafil) prescribing information, FDA. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bcd8f8ab-81a2-4891-83db-24a0b0e25895' },
   { num: 16, text: 'VIAGRA (sildenafil) prescribing information, FDA.' },
   { num: 17, text: 'Avanafil prescribing information, FDA.' },
   { num: 18, text: 'Baclofen injection (intrathecal) prescribing information, FDA.' },
