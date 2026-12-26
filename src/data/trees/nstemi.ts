@@ -118,7 +118,7 @@ export const NSTEMI_NODES: DecisionNode[] = [
         route: 'PO',
         frequency: 'Once (loading dose)',
         duration: 'Single dose, then 10 mg daily maintenance',
-        notes: 'CONTRAINDICATED if prior stroke/TIA. Avoid if age ≥75 or weight <60 kg.',
+        notes: 'CONTRAINDICATED if prior stroke/TIA. Age ≥75: generally not recommended (may be considered if diabetes or prior MI). Weight <60 kg: consider 5 mg daily maintenance.',
       },
       monitoring: 'Monitor for bleeding. Assess hemodynamic status continuously. ECG monitoring for arrhythmias.',
     },
