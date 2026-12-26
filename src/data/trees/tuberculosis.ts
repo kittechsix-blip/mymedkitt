@@ -298,7 +298,7 @@ export const TUBERCULOSIS_NODES: DecisionNode[] = [
       },
       {
         label: 'Culture (−), cavitation present',
-        description: 'Consider extending to 9 months total (7-month continuation)',
+        description: 'Standard 4-month continuation (6 months total). Extension to 9 months is for cavitation AND a positive 2-month culture; with cavitation alone, consider it only with added risk (>10% under ideal weight, smoker, diabetes, HIV)',
         next: 'tb-extended-continuation',
       },
       {
