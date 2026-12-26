@@ -625,7 +625,7 @@ export const PERIPARTUM_CARDIOMYOPATHY_NODE_COUNT = PERIPARTUM_CARDIOMYOPATHY_NO
 export const PERIPARTUM_CARDIOMYOPATHY_CRITICAL_ACTIONS = [
   { text: 'Echocardiogram STAT for any pregnant/postpartum woman with orthopnea, PND, or dyspnea at rest (LVEF <45% diagnostic)', nodeId: 'ppcm-workup' },
   { text: 'Bromocriptine (ESC Class IIb): uncomplicated 2.5 mg PO daily x1 wk; severe/EF<25%/shock 2.5 mg BID x2 wk then daily x6 wk. ALWAYS with anticoagulation', nodeId: 'ppcm-bromocriptine' },
-  { text: 'Anticoagulation for LVEF <30% or LV thrombus (high-risk population)', nodeId: 'ppcm-anticoag' },
+  { text: 'Anticoagulation for LVEF <35% or LV thrombus, and at least prophylactic LMWH while on bromocriptine (high-risk population)', nodeId: 'ppcm-anticoag' },
   { text: 'ACE inhibitors/ARBs only AFTER delivery (teratogenic before delivery)', nodeId: 'ppcm-acei' },
   { text: 'Beta-blocker (metoprolol or carvedilol) safe in pregnancy and breastfeeding', nodeId: 'ppcm-beta-blockers' },
   { text: 'Avoid NSAIDs (worsen heart failure and increase afterload)', nodeId: 'ppcm-delivery-considerations' },
