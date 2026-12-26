@@ -454,7 +454,7 @@ export const NSTEMI_NODES: DecisionNode[] = [
         route: 'PO',
         frequency: 'Once daily each',
         duration: 'Dual therapy 1-12 months, then OAC alone',
-        notes: 'PIONEER AF-PCI regimen. Reduce rivaroxaban to 10 mg daily if CrCl 15-50.',
+        notes: 'PIONEER AF-PCI regimen (15 mg daily + P2Y12 inhibitor). The trial used 10 mg daily for CrCl 30-50 and excluded CrCl <30. 10 mg is not an FDA-labeled AF dose (label: 15 mg daily if CrCl ≤50).',
       },
       monitoring: 'Bleeding assessment (HAS-BLED score). Renal function for DOAC dosing. Avoid triple therapy >1 month if possible.',
     },
