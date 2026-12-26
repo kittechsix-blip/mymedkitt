@@ -562,7 +562,7 @@ export const AUTONOMIC_DYSREFLEXIA_CITATIONS: Citation[] = [
   { num: 4, text: 'Royal National Orthopaedic Hospital, London Spinal Cord Injury Centre. Autonomic Dysreflexia. https://www.rnoh.nhs.uk/services/spinal-cord-injury-centre/clinical-resources-advice/autonomic-dysreflexia' },
   { num: 5, text: 'Solinsky R, et al. Pharmacodynamics and effectiveness of topical nitroglycerin during autonomic dysreflexia. Spinal Cord. 2017;55:911-914. PMID 28585557. Abstract.' },
   { num: 6, text: 'Solinsky R, et al. Safety of a nursing driven protocol for autonomic dysreflexia. J Spinal Cord Med. 2016;39:713-719. PMID 26838482. Abstract.' },
-  { num: 7, text: 'Esmail Z, et al. Captopril for hypertension in autonomic dysreflexia: a pilot study. Arch Phys Med Rehabil. 2002;83:604-608. PMID 11994798. Abstract.' },
+  { num: 7, text: 'Esmail Z, et al. Evaluation of captopril for the management of hypertension in autonomic dysreflexia: a pilot study. Arch Phys Med Rehabil. 2002;83:604-608. PMID 11994798.' },
   { num: 8, text: 'Krassioukov A, et al. Systematic review of the management of autonomic dysreflexia. Arch Phys Med Rehabil. 2009;90:682-695. PMID 19345787. Abstract.' },
   { num: 9, text: 'Wan D, Krassioukov AV. Life-threatening outcomes associated with autonomic dysreflexia. J Spinal Cord Med. 2014;37:2-10. PMID 24090418. Abstract.' },
   { num: 10, text: 'Hirsch A, Krassioukov AV. Death and life-threatening sequelae associated with autonomic dysreflexia revisited. J Spinal Cord Med. 2026. PMID 41770214. Abstract.' },
