@@ -162,7 +162,7 @@ export const PTH_NODES: DecisionNode[] = [
     type: 'info',
     module: 2,
     title: 'Grade 2 — Moderate Bleeding',
-    body: '**Active oozing, hemodynamically stable.**\n\n**Initial Management:**\n• NPO, IV access\n• Labs: CBC, type & screen\n• Call ENT immediately (active bleeding)\n• Begin hemostatic measures\n\n**Hemostatic Options:**\n• Ice/cold fluids\n• Suction gently (avoid dislodging clot)\n• Consider silver nitrate if appropriate (see next)\n• TXA (emerging evidence)\n\n**Observation Required:**\n• Minimum 12-24 hours\n• Watch for recurrence\n• ~50% can avoid OR with conservative measures',
+    body: '**Active oozing, hemodynamically stable.**\n\n**Initial Management:**\n• NPO, IV access\n• Labs: CBC, type & screen\n• Call ENT immediately (active bleeding)\n• Begin hemostatic measures\n\n**Hemostatic Options:**\n• Water gargle and spit only; nothing swallowed (NPO until ENT decides)\n• Suction gently (avoid dislodging clot)\n• Consider silver nitrate if appropriate (see next)\n• TXA (emerging evidence)\n\n**Observation Required:**\n• Minimum 12-24 hours\n• Watch for recurrence\n• ~50% can avoid OR with conservative measures',
     citation: [2, 4, 5],
     next: 'pth-hemostasis-choice',
     summary: 'Grade 2: oozing but stable; ENT notification; hemostatic measures; observe 12-24h; ~50% avoid OR',
