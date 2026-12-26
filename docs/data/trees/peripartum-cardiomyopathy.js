@@ -329,7 +329,7 @@ export const PERIPARTUM_CARDIOMYOPATHY_NODES = [
         type: 'info',
         module: 3,
         title: 'Bromocriptine - Disease-Specific Therapy',
-        body: '**Mechanism:** Blocks prolactin release, prevents formation of toxic 16-kDa prolactin fragment that damages cardiomyocytes\n\n**ESC Guideline: Class IIb recommendation** (may be considered)\n\n**Dosing (ESC BOARD regimen):**\n\n**Uncomplicated PPCM (EF 35-45%):**\n- [Bromocriptine](#/drug/bromocriptine/hyperprolactinemia) 2.5 mg PO daily x 7 days\n\n**Severe PPCM (EF <25% or cardiogenic shock):**\n- Bromocriptine 2.5 mg PO BID x 2 weeks\n- Then 2.5 mg PO daily x 6 weeks\n\n**CRITICAL:** Must use with anticoagulation (increased MI/stroke risk)\n- LMWH at minimum prophylactic dose while on bromocriptine\n\n**Contraindications:**\n- Desire to breastfeed (suppresses lactation)\n- History of thromboembolism without anticoagulation\n\n**Evidence:** EORP PPCM Registry: 22% vs 33% reached primary endpoint (p=0.044). Fewer patients with severe LV dysfunction at 6 months. [1][4]',
+        body: '**Mechanism:** Blocks prolactin release, prevents formation of toxic 16-kDa prolactin fragment that damages cardiomyocytes\n\n**ESC Guideline: Class IIb recommendation** (may be considered)\n\n**Dosing (ESC BOARD regimen):**\n\n**Uncomplicated PPCM (EF ≥25%, no cardiogenic shock):**\n- [Bromocriptine](#/drug/bromocriptine/hyperprolactinemia) 2.5 mg PO daily x 7 days\n\n**Severe PPCM (EF <25% or cardiogenic shock):**\n- Bromocriptine 2.5 mg PO BID x 2 weeks\n- Then 2.5 mg PO daily x 6 weeks\n\n**CRITICAL:** Must use with anticoagulation (increased MI/stroke risk)\n- LMWH at minimum prophylactic dose while on bromocriptine\n\n**Contraindications:**\n- Desire to breastfeed (suppresses lactation)\n- History of thromboembolism without anticoagulation\n\n**Evidence:** EORP PPCM Registry: 22% vs 33% reached primary endpoint (p=0.044). Fewer patients with severe LV dysfunction at 6 months. [1][4]',
         citation: [1, 4],
         next: 'ppcm-anticoag',
         summary: 'Blocks toxic 16-kDa prolactin — MUST anticoagulate while on bromocriptine, suppresses lactation',
@@ -581,7 +581,7 @@ export const PERIPARTUM_CARDIOMYOPATHY_CRITICAL_ACTIONS = [
     { text: 'Avoid NSAIDs (worsen heart failure and increase afterload)', nodeId: 'ppcm-delivery-considerations' },
     { text: 'Deliver at 37 weeks if LVEF <30% (increased risk of decompensation)', nodeId: 'ppcm-urgent-delivery' },
     { text: 'Bromocriptine suppresses lactation — discuss as shared decision (ESC IIb); enables full GDMT but is not mandatory for every patient', nodeId: 'ppcm-bromocriptine' },
-    { text: 'Dobutamine or milrinone for cardiogenic shock (low-dose vasopressin if refractory)', nodeId: 'ppcm-shock-meds' },
+    { text: 'Dobutamine or milrinone for cardiogenic shock; add norepinephrine if MAP <65 (avoid epinephrine)', nodeId: 'ppcm-shock-meds' },
     { text: 'Contraception essential - subsequent pregnancy with unrecovered LVEF (<50%) carries high relapse risk and substantial mortality (~15-25%); counsel against pregnancy until recovery', nodeId: 'ppcm-postpartum-management' },
 ];
 // =====================================================================

@@ -187,7 +187,7 @@ export const PACEMAKER_NODES = [
         type: 'info',
         module: 2,
         title: 'Failure to Sense (Undersensing)',
-        body: '**Pacing spikes occurring regardless of intrinsic rhythm.**\n\n**ECG Pattern:**\n• Pacing spikes falling during or after native QRS\n• Pacing that ignores intrinsic beats\n• "Competition" between device and native rhythm\n\n**⚠️ DANGER: May pace on T wave → R-on-T → VF ⚠️**\n\n**Causes:**\n• Sensitivity programmed too low\n• Lead dislodgment\n• Lead fracture\n• Inadequate intrinsic signal amplitude\n• Fibrosis at lead-tissue interface\n• New bundle branch block (changes signal)\n\n**Management:**\n1. **Apply magnet** - converts to asynchronous (will still pace, but at least consistent)\n2. **Reprogram sensitivity** (interrogation needed)\n3. If causing hemodynamic issues, may need lead revision\n\n**Note:** Magnet does NOT fix undersensing - it just makes pacing asynchronous. The danger is that the device IS pacing when it shouldn\'t. [2][5]',
+        body: '**Pacing spikes occurring regardless of intrinsic rhythm.**\n\n**ECG Pattern:**\n• Pacing spikes falling during or after native QRS\n• Pacing that ignores intrinsic beats\n• "Competition" between device and native rhythm\n\n**⚠️ DANGER: May pace on T wave → R-on-T → VF ⚠️**\n\n**Causes:**\n• Sensitivity programmed too low\n• Lead dislodgment\n• Lead fracture\n• Inadequate intrinsic signal amplitude\n• Fibrosis at lead-tissue interface\n• New bundle branch block (changes signal)\n\n**Management:**\n1. **Do NOT use a magnet as treatment** - it forces asynchronous pacing, which does not correct undersensing and keeps competing with the native rhythm (manufacturer labeling: asynchronous pacing is contraindicated when paced and intrinsic rhythms compete)\n2. **Reprogram sensitivity** (interrogation needed)\n3. If causing hemodynamic issues, may need lead revision\n\n**Note:** Magnet does NOT fix undersensing - it just makes pacing asynchronous. The danger is that the device IS pacing when it shouldn\'t. [2][5]',
         citation: [2, 5],
         next: 'pm-malfunction-management',
         summary: 'Undersensing: paces regardless of intrinsic rhythm — DANGER of R-on-T triggering VF; magnet converts to asynchronous but does NOT fix the problem',
@@ -357,7 +357,7 @@ export const PACEMAKER_NODES = [
         type: 'info',
         module: 4,
         title: 'Magnet Rates by Manufacturer',
-        body: '**Magnet Rate Indicates Battery Status:**\n\n| Manufacturer | Normal Rate | ERI/Low Battery |\n|--------------|-------------|----------------|\n| **Medtronic** | **85 bpm** | 65 bpm |\n| **Boston Scientific** | **100 bpm** | 90 bpm (ERI), ≤85 bpm (EOL) |\n| **Abbott (St. Jude)** | **100 bpm** | 86 bpm |\n| **Biotronik** | **90 bpm** | 80 bpm |\n\n**ERI** = Elective Replacement Indicator (battery low, replace soon)\n**EOL** = End of Life (replace urgently)\n\n**Notes:**\n• Medtronic: ~1.5 min delay after interrogation before magnet response\n• Boston Scientific: Older devices may beep differently\n• **Leadless pacemakers (Micra):** Do NOT respond to magnets\n\n**If Magnet Rate is Low:**\n• Battery depletion likely\n• Urgent generator replacement needed\n• May explain malfunction\n\n[Magnet Rate Calculator](#/calculator/pm-magnet-rate) [5][11]',
+        body: '**Magnet Rate Indicates Battery Status:**\n\n| Manufacturer | Normal Rate | ERI/Low Battery |\n|--------------|-------------|----------------|\n| **Medtronic** | **85 bpm** | 65 bpm |\n| **Boston Scientific** | **100 bpm** | 90 bpm (≤1 year remaining), 85 bpm (Explant/ERI) |\n| **Abbott (St. Jude)** | **100 bpm** | 86 bpm |\n| **Biotronik** | **90 bpm** | 80 bpm |\n\n**ERI** = Elective Replacement Indicator (battery low, replace soon)\n**EOL** = End of Life (replace urgently)\n\n**Notes:**\n• Medtronic: ~1.5 min delay after interrogation before magnet response\n• Boston Scientific: Older devices may beep differently\n• **Leadless pacemakers (Micra):** Do NOT respond to magnets\n\n**If Magnet Rate is Low:**\n• Battery depletion likely\n• Urgent generator replacement needed\n• May explain malfunction\n\n[Magnet Rate Calculator](#/calculator/pm-magnet-rate) [5][11]',
         citation: [5, 11],
         calculatorLinks: [
             { id: 'pm-magnet-rate', label: 'Magnet Rate' },
@@ -380,7 +380,7 @@ export const PACEMAKER_NODES = [
         type: 'info',
         module: 4,
         title: 'ICD Magnet Specifics',
-        summary: 'ICD magnet suspends VT/VF detection and shocks (pacing continues); removing magnet resumes detection; Biotronik may permanently disable after >8h',
+        summary: 'ICD magnet suspends VT/VF detection and shocks (pacing continues); removing magnet resumes detection; Biotronik therapy automatically REACTIVATES after 8h of continuous magnet (lift and reapply to restart)',
         body: '**ICD Magnet Behavior:**\n\n**When Magnet Applied:**\n• Suspends VT/VF detection\n• Suspends shock therapy (ATP and shocks)\n• **Pacing continues normally**\n• Most ICDs emit audible tones\n\n**Manufacturer Differences:**\n\n| Manufacturer | Behavior |\n|--------------|----------|\n| **Medtronic** | Suspends detection while magnet on |\n| **Boston Scientific** | Suspends detection while magnet on |\n| **Abbott (St. Jude)** | Suspends detection while magnet on |\n| **Biotronik** | Suspends detection while magnet on, but therapy automatically REACTIVATES after 8 hours of continuous magnet. Lift and reapply the magnet to restart the 8-hour window. Magnet may not take effect for 5-7 min after interrogation |\n\n**After Magnet Removal:**\n• Detection typically resumes\n• Some older devices may need reprogramming\n• Always plan for interrogation\n\n**⚠️ Important:**\n• If patient is in TRUE VT/VF, removing magnet allows appropriate therapy\n• If shocks are inappropriate, keep magnet on until EP can reprogram [5][11]',
         citation: [5, 11],
         options: [
@@ -491,7 +491,7 @@ export const PACEMAKER_NODES = [
             },
             alternative: {
                 drug: 'Esmolol',
-                dose: '500 mcg/kg bolus, then 50-300 mcg/kg/min',
+                dose: '500 mcg/kg bolus, then 50-200 mcg/kg/min',
                 route: 'IV',
                 frequency: 'Continuous infusion',
                 duration: 'Until stable',
