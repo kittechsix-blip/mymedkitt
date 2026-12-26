@@ -297,7 +297,7 @@ export const ANGIOEDEMA_NODES: DecisionNode[] = [
     type: 'info',
     module: 4,
     title: 'ACEi-Induced Angioedema',
-    body: '**STOP the ACEi immediately.** This is NOT an allergic reaction — it is a side effect (class effect). [5][10][20]\n\n**Key facts:**\n• Up to 30% of all ED angioedema visits in the US [5]\n• ~0.7% of patients develop angioedema within 5 years of ACEi use [10]\n• NOT dose-dependent — can occur hours to 10+ years after starting [5]\n• 5-fold higher risk in Black patients (5% vs 0.5%) [20]\n• Can also occur with ARBs (less common)\n\n**Epinephrine, antihistamines, and corticosteroids are generally INEFFECTIVE** — this is a bradykinin-mediated process, not histamine-mediated. [3][5][20]\n\n**Distinguish from allergic:** Slow onset, no urticaria, often asymmetric, primarily tongue/lip involvement.',
+    body: '**STOP the ACEi immediately.** This is NOT an allergic reaction — it is a side effect (class effect). [5][10][20]\n\n**Key facts:**\n• Up to 30% of all ED angioedema visits in the US [5]\n• ~0.7% of patients develop angioedema within 5 years of ACEi use [10]\n• NOT dose-dependent — can occur hours to 10+ years after starting [5]\n• About 3-fold higher risk in Black patients (OR 2.88; overall incidence 0.68% in OCTAVE, Kostis 2005)\n• Can also occur with ARBs (less common)\n\n**Epinephrine, antihistamines, and corticosteroids are generally INEFFECTIVE** — this is a bradykinin-mediated process, not histamine-mediated. [3][5][20]\n\n**Distinguish from allergic:** Slow onset, no urticaria, often asymmetric, primarily tongue/lip involvement.',
     citation: [3, 5, 10, 20],
     next: 'angio-acei-treat',
 
