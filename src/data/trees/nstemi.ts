@@ -486,7 +486,7 @@ export const NSTEMI_NODES: DecisionNode[] = [
         duration: 'Indefinite',
         notes: 'More gynecomastia than eplerenone. Use if eplerenone unavailable.',
       },
-      monitoring: 'K+ and Cr at 3 days, 1 week, then monthly for 3 months. Hold if K+ >5.5 or Cr increases >30%. Contraindicated if K+ >5.0 or CrCl <30.',
+      monitoring: 'K+ and Cr at 3 days, 1 week, then monthly for 3 months. Do not start if K+ >5.5 or CrCl ≤30 (label contraindications). On treatment: reduce the dose if K+ 5.5-5.9; hold if K+ ≥6.0 and restart at 25 mg every other day once K+ <5.5.',
     },
   },
 
