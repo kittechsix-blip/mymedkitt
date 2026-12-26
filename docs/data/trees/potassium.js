@@ -156,7 +156,7 @@ export const POTASSIUM_NODES = [
         type: 'info',
         module: 3,
         title: 'Insulin + Dextrose \u2014 K+ Shift',
-        body: '**[Regular Insulin](#/drug/regular-insulin) IV \u2014 dose by hypoglycemia risk** (must be IV, NOT subcutaneous). Give WITH **25 g dextrose (D50W 50 mL)** unless glucose >250 mg/dL.\n\n\u2022 **5 units** (or 0.1 units/kg, max 10) \u2014 eGFR <60, dialysis-dependent, pre-treatment glucose <150 mg/dL, weight <60 kg, or no diabetes\n\u2022 **10 units** \u2014 normal renal function AND adequate glucose\n\n**Check glucose at 30, 60, 90 and 120 minutes, then hourly to at least 6 hours (180, 240, 300, 360 min); longer if high risk of late hypoglycemia (kidney disease, low pre-treatment glucose).** If glucose < 70 \u2192 give additional dextrose.\n\n**Dextrose delivery:** D50W 50 mL (25 g) IV is the standard co-administration. **D10W 500 mL over 4 hours** is an acceptable alternative with less rebound hypoglycemia. Glucose > 250 mg/dL \u2192 no dextrose needed.\n\n**Effect:** Onset 15-30 min. K+ reduction: 0.5-1.2 mEq/L. Duration: ~4 hours \u2014 plan for redosing or definitive therapy.',
+        body: '**[Regular Insulin](#/drug/regular-insulin) IV \u2014 dose by hypoglycemia risk** (must be IV, NOT subcutaneous). Give WITH **25 g dextrose (D50W 50 mL)** unless glucose >250 mg/dL.\n\n\u2022 **5 units** (or 0.1 units/kg, max 10) \u2014 eGFR <60, dialysis-dependent, pre-treatment glucose <150 mg/dL, weight <60 kg, or no diabetes\n\u2022 **10 units** \u2014 normal renal function AND adequate glucose\n\n**Check glucose at 30, 60, 90 and 120 minutes, then hourly to at least 6 hours (180, 240, 300, 360 min); longer if high risk of late hypoglycemia (kidney disease, low pre-treatment glucose).** If glucose < 70 \u2192 give additional dextrose.\n\n**Dextrose delivery:** D50W 50 mL (25 g) IV is the standard co-administration. If pre-treatment glucose is < 126 mg/dL (7.0 mmol/L), follow the 25 g bolus with **D10W at 50 mL/hour for 5 hours (25 g)** to prevent late hypoglycemia. Do not substitute a slow D10W drip for the initial 25 g. Glucose > 250 mg/dL \u2192 no dextrose needed.\n\n**Effect:** Onset 15-30 min. K+ reduction: 0.5-1.2 mEq/L. Duration: ~4 hours \u2014 plan for redosing or definitive therapy.',
         citation: [1, 3, 4],
         summary: 'Insulin 5 units IV (10 units if normal renal function AND adequate glucose) + 25 g dextrose — glucose at 30/60/90/120 min then hourly to 6 h, K+ drops 0.5-1.2',
         safetyLevel: 'warning',
@@ -237,7 +237,7 @@ export const POTASSIUM_NODES = [
         type: 'info',
         module: 3,
         title: 'Isotonic Bicarbonate Resuscitation',
-        body: '**Preparation:** 3 ampules NaHCO\u2083 in 1 liter D5W = **150 mM isotonic bicarbonate solution**.\n\n**Dosing:** 500-1000 mL/hour if severely hypovolemic. Target serum bicarb 24-28 mEq/L.\n\n**Isotonic bicarb lowers K+ three ways:**\n1. Dilution\n2. Shifting K+ into muscle cells\n3. Alkalosis promotes renal K+ excretion\n\n**Common mistake:** Giving isotonic bicarb at 100-150 mL/hr alongside another crystalloid. This prevents achieving the full benefit \u2014 use isotonic bicarb AS the resuscitative fluid.\n\n**AVOID hypertonic bicarbonate** (ampules alone) \u2014 proven ineffective in multiple RCTs. Osmotic shifts counteract the K-lowering effect.\n\nOnce bicarb > 24 and still hypovolemic \u2192 switch to LR for remaining volume.',
+        body: '**Preparation:** 3 ampules NaHCO\u2083 in 1 liter D5W = **150 mM isotonic bicarbonate solution**.\n\n**Dosing:** 500-1000 mL/hour if severely hypovolemic. Target serum bicarb 24-28 mEq/L.\n\n**Isotonic bicarb lowers K+ three ways:**\n1. Dilution\n2. Shifting K+ into muscle cells\n3. Alkalosis promotes renal K+ excretion\n\n**Common mistake:** Giving isotonic bicarb at 100-150 mL/hr alongside another crystalloid. This prevents achieving the full benefit \u2014 use isotonic bicarb AS the resuscitative fluid.\n\n**Do not rely on hypertonic bicarbonate ampules alone to lower K+.** Bolus bicarbonate did not lower K+ acutely in small studies of dialysis patients, the evidence is limited and inconsistent, and UKKA 2026 suggests IV bicarbonate is not used routinely for acute hyperkalemia (Guideline 16.5). **Exception:** UKKA suggests sodium bicarbonate when hyperkalemia is the known or suspected cause of cardiac arrest (Guideline 25.3).\n\nOnce bicarb > 24 and still hypovolemic \u2192 switch to LR for remaining volume.',
         citation: [1, 8, 9],
         treatment: {
             firstLine: {
@@ -319,7 +319,7 @@ export const POTASSIUM_NODES = [
                 dose: '10 grams',
                 route: 'PO',
                 frequency: 'Every 8 hours',
-                duration: 'Until K+ normalized or dialysis initiated',
+                duration: 'Up to 48 hours at 10 g three times daily (FDA label); UKKA allows up to 72 hours. Stop if K+ is not controlled by then.',
                 notes: 'Mildly effective (~0.2-0.4 mM reduction). Do NOT rely on as sole treatment. May delay dialysis.',
             },
             alternative: {
