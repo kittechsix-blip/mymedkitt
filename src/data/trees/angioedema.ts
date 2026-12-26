@@ -340,7 +340,7 @@ export const ANGIOEDEMA_NODES: DecisionNode[] = [
     type: 'question',
     module: 4,
     title: 'Hereditary Angioedema',
-    body: 'HAE subtypes are caused by C1 esterase inhibitor (C1-INH) deficiency or dysfunction. Prevalence: 1:100,000 to 1:150,000. ~25% arise from de novo mutations (no family history). [2][5]\n\n[HAE Classification & Triggers](#/info/angio-hae-types)\n[Lab Interpretation Guide](#/info/angio-labs)\n\n**Type 1 (85%):** Deficient C1-INH level\n**Type 2 (15%):** Normal level but decreased C1-INH function\n**Type 3 (rare):** Normal C1-INH — linked to factor XII mutations',
+    body: 'HAE subtypes are caused by C1 esterase inhibitor (C1-INH) deficiency or dysfunction. Prevalence: about 1:50,000. ~25% arise from de novo mutations (no family history). [2][5]\n\n[HAE Classification & Triggers](#/info/angio-hae-types)\n[Lab Interpretation Guide](#/info/angio-labs)\n\n**Type 1 (85%):** Deficient C1-INH level\n**Type 2 (15%):** Normal level but decreased C1-INH function\n**Type 3 (rare):** Normal C1-INH — linked to factor XII mutations',
     citation: [2, 5],
     options: [
       {
