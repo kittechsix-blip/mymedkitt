@@ -102,6 +102,13 @@
         "node:behavior-change-hub/beh-dka-verdict"
       ],
       "note": "2026-12-08 route-tag fix. Still misses (potassium gate at 21 after the fix, was 22): the bare letter K is not read as potassium when no number follows and 'before' is a filler, so the DKA insulin pages win. Left failing on purpose; a general rule for bare K is a separate engine change, not a per-question boost."
+    },
+    {
+      "q": "metoprolol contraindications",
+      "expect": [
+        "drug:metoprolol"
+      ],
+      "note": "2026-12-27. General rule: a question asking contraindications that names only a drug offers that drug card, which lists them, no lower than second."
     }
   ]
 }
