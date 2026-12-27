@@ -1,5 +1,5 @@
-// @bedside-search-engine 1.10.1
-// @engine-sha256 904428721f86f7d15d7a9f1ef4c221af4d99e5bfaf2659b69f6c5b773d84dd20
+// @bedside-search-engine 1.10.2
+// @engine-sha256 6fdbfad8b194edee10a54043b9c6a92a6b9117c6d89cb028c9e647f1473b7e8e
 // Vendored from ~/.claude/skills/bedside-search/engine. Do not edit here: change the canonical copy, then run bin/sync-engine.mjs.
 /**
  * Question-aware search for the Home screen (pure, deterministic, offline).
@@ -915,6 +915,25 @@ export function createQuestionIndex(docs, opts = {}) {
             return 0; // table rows cannot furnish a readable preview
         return second && /\d+\s*(mg|mcg|IU|units?)\b/i.test(doc.text) ? STRONG + MEDIUM : 0;
     }
+    // "<drug> contraindications": a drug card that lists them answers outright, although its title is only the drug's name.
+    // It is offered no lower than second, and the first result stays first. Only when every content word names that drug
+    // (title or generic name): a second topic ("in asthma") leaves the order as it was.
+    function offerContraCard(list, q) {
+        const hard = q.tokens.filter(t => !t.soft);
+        if (!q.intents.includes('contra') || !hard.length)
+            return list;
+        const at = list.findIndex(({ doc }) => {
+            if (doc.kind !== 'drug' || !doc.text?.includes('Contraindications: '))
+                return false;
+            const own = new Set([...titleStems(doc.title), ...stems(doc.keywords[0] ?? '')]);
+            return hard.every(t => own.has(stem(t.word)));
+        });
+        if (at < 2)
+            return list;
+        const out = [...list];
+        out.splice(1, 0, ...out.splice(at, 1));
+        return out;
+    }
     function rank(query, limit = 40, debug = false, force = false) {
         const parsed = parseQuestion(query);
         if (!parsed.active && !parsed.wide && !force)
@@ -978,7 +997,7 @@ export function createQuestionIndex(docs, opts = {}) {
             results.push(r);
         }
         results.sort((a, b) => a.score - b.score || TYPE_PENALTY[a.doc.kind] - TYPE_PENALTY[b.doc.kind] || a.doc.title.localeCompare(b.doc.title));
-        return { parsed, results: preferSections(results, parsed).slice(0, limit) };
+        return { parsed, results: offerContraCard(preferSections(results, parsed), parsed).slice(0, limit) };
     }
     /** Consults, drugs and calculators whose title starts with the query, alphabetical (the old prefix path). */
     const named = docs.map((d, i) => ({ d, i })).filter(({ d }) => d.kind === 'consult' || d.kind === 'drug' || d.kind === 'calc');

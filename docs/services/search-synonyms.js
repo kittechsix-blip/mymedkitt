@@ -208,6 +208,10 @@ export const CLINICAL_SYNONYMS = {
     'urticaria': [...CONSULT_TITLE_ALIASES['urticaria'], 'allergic rash', 'itchy welts', 'serum sickness-like reaction', 'urticarial vasculitis', 'acute hives treatment dose', 'do hives need steroids', 'hives in pregnancy which antihistamine'],
     'vaginitis': [...CONSULT_TITLE_ALIASES['vaginitis'], 'vaginal itching', 'vaginal odor', 'candidiasis', 'bacterial vaginosis', 'trichomonas', 'clue cells', 'wet mount', 'prepubertal discharge', 'atrophic vaginitis', 'pregnant with a yeast infection can I give fluconazole', 'vaginal discharge pH above 4.5 clue cells'],
 };
+// A consult's alternative names must reach question search too, not only the Home title lookup.
+// Consults with their own list above already choose what it holds.
+for (const [id, names] of Object.entries(CONSULT_TITLE_ALIASES))
+    CLINICAL_SYNONYMS[id] ?? (CLINICAL_SYNONYMS[id] = [...names]);
 /** Drug synonyms */
 export const DRUG_SYNONYMS = {
     'metoprolol': ['lopressor', 'beta blocker', 'bb'],
@@ -236,6 +240,8 @@ function standardAbbreviations(text) {
         out.push('RLQ');
     if (/electrolyte/i.test(text))
         out.push('lytes');
+    if (/\bLPs?\b/.test(text))
+        out.push('lumbar puncture');
     if (/intramuscular/i.test(text) || /\bIM\b/.test(text))
         out.push('IM', 'intramuscular');
     return out;
