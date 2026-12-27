@@ -579,7 +579,7 @@ export const MULTIPLE_SCLEROSIS_CITATIONS: Citation[] = [
   { num: 2, text: 'Filippi M, et al. Multiple sclerosis. Nat Rev Dis Primers. 2018;4(1):43.' },
   { num: 3, text: 'Miller DH, et al. Clinically isolated syndromes. Lancet Neurol. 2012;11(2):157-169.' },
   { num: 4, text: 'Panitch HS. Influence of infection on exacerbations of multiple sclerosis. Ann Neurol. 1994;36 Suppl:S25-8.' },
-  { num: 5, text: 'Correale J, et al. Infections and multiple sclerosis. Mult Scler. 2017;23(2):169-176.' },
+  { num: 5, text: 'Marrodan M, et al. The role of infections in multiple sclerosis. Mult Scler. 2019;25(7):891-901.' },
   { num: 6, text: 'Le Page E, et al. Oral versus intravenous high-dose methylprednisolone for treatment of relapses in patients with multiple sclerosis (COPOUSEP): a randomised, controlled, double-blind, non-inferiority trial. Lancet. 2015;386(9997):974-981.' },
   { num: 7, text: 'Berkovich R. Treatment of acute relapses in multiple sclerosis. Neurotherapeutics. 2013;10(1):97-105.' },
   { num: 8, text: 'Llufriu S, et al. Plasma exchange for acute attacks of CNS demyelination: predictors of improvement at 6 months. Neurology. 2009;73(12):949-953.' },
