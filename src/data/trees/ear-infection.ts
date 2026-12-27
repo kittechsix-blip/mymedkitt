@@ -134,7 +134,7 @@ export const EAR_INFECTION_NODES: DecisionNode[] = [
       },
       {
         label: 'Non-Type I Allergy',
-        description: 'Delayed rash, GI upset — cephalosporins OK',
+        description: 'Mild delayed rash only (no blistering, mucosal or organ involvement), GI upset: cephalosporins OK',
         next: 'ear-aom-ceph',
       },
       {
