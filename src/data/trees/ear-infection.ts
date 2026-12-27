@@ -124,7 +124,7 @@ export const EAR_INFECTION_NODES: DecisionNode[] = [
     type: 'question',
     module: 2,
     title: 'Penicillin Allergy Status',
-    body: '**Select penicillin allergy history:**\n\n**Type I (Severe/Anaphylactic):**\n• Anaphylaxis, angioedema, urticaria\n• Immediate reaction within 1 hour\n• Avoid ALL beta-lactams\n\n**Non-Type I (Non-Severe):**\n• Delayed rash (>24 hours)\n• GI upset\n• Cephalosporins usually safe (cross-reactivity <2%)',
+    body: '**Select penicillin allergy history:**\n\n**Type I (Severe/Anaphylactic):**\n• Anaphylaxis, angioedema, urticaria\n• Immediate reaction within 1 hour\n• Avoid penicillins. A cephalosporin with a dissimilar side chain (cefdinir, cefpodoxime, cefuroxime, ceftriaxone) can be given; reserve azithromycin for when no beta-lactam can be used. Avoid ALL beta-lactams only after a severe delayed reaction (SJS/TEN, DRESS)\n\n**Non-Type I (Non-Severe):**\n• Delayed rash (>24 hours)\n• GI upset\n• Cephalosporins usually safe (cross-reactivity <2%)',
     citation: [3],
     options: [
       {
