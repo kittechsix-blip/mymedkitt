@@ -664,7 +664,7 @@ export const TOOLBAR_CONFIGS = {
         { id: 'intervention-calc', label: 'Intervention', icon: '\uD83C\uDFAF', action: 'calculator', target: 'stroke-reperfusion', pinned: true },
         { id: 'eligibility-grid', label: 'Grid', icon: '\uD83D\uDCCB', action: 'overlay', target: 'stroke-eligibility-grid', pinned: true },
         { id: 'nihss', label: 'NIHSS', icon: '\uD83E\uDDE0', action: 'calculator', target: 'nihss' },
-        { id: 'lytic-bleed', label: 'Bleed', icon: '🩸', action: 'route', target: 'post-lytic-bleed', pinned: true },
+        { id: 'lytic-bleed', label: 'tPA Bleed', icon: '🩸', action: 'route', target: 'post-lytic-bleed', pinned: true },
         { id: 'syndrome-calc', label: 'Syn Calc', icon: '\uD83E\uDDED', action: 'calculator', target: 'stroke-syndrome-calculator' },
         { id: 'ivt-consent', label: 'Consent', icon: '\uD83D\uDCDD', action: 'calculator', target: 'ivt-consent' },
         { id: 'lysis-contra', label: 'Contra', icon: '\uD83D\uDEAB', action: 'overlay', target: 'stroke-contraindications' },
@@ -700,7 +700,7 @@ export const TOOLBAR_CONFIGS = {
         { id: 'risk-strat', label: 'Risk Strat', icon: '\uD83D\uDCCA', action: 'jump', target: 'nstemi-risk-stratify' },
     ],
     'stemi': [
-        { id: 'lytic-bleed', label: 'Bleed', icon: '🩸', action: 'route', target: 'post-lytic-bleed', pinned: true },
+        { id: 'lytic-bleed', label: 'tPA Bleed', icon: '🩸', action: 'route', target: 'post-lytic-bleed', pinned: true },
         { id: 'territories', label: 'Territories', icon: '\uD83D\uDCC8', action: 'overlay', target: 'stemi-vascular-territories' },
         { id: 'sgarbossa', label: 'Sgarbossa', icon: '\uD83E\uDDE0', action: 'calculator', target: 'sgarbossa' },
         { id: 'reperfusion', label: 'Reperfusion', icon: '\u23F1\uFE0F', action: 'overlay', target: 'stemi-reperfusion-pathway' },
@@ -1328,7 +1328,7 @@ export const TOOLBAR_CONFIGS = {
         { id: 'stroke', label: 'Stroke', icon: '🧠', action: 'overlay', target: 'lytics-stroke-tool' },
         { id: 'stemi', label: 'STEMI', icon: '❤️', action: 'overlay', target: 'lytics-stemi-tool' },
         { id: 'pe', label: 'PE', icon: '🫁', action: 'overlay', target: 'lytics-pe-tool' },
-        { id: 'stop', label: 'Bleed', icon: '🩸', action: 'overlay', target: 'post-lytic-bleed-doses' },
+        { id: 'stop', label: 'tPA Bleed', icon: '🩸', action: 'overlay', target: 'post-lytic-bleed-doses' },
     ],
     'sodium-bicarbonate-drip': [
         { id: 'steps', label: 'Steps', icon: '📋', action: 'overlay', target: 'bicarbdrip-steps' },
@@ -1393,7 +1393,7 @@ export const TOOLBAR_CONFIGS = {
         { id: 'revised-geneva', label: 'Geneva', icon: '🔢', action: 'calculator', target: 'revised-geneva' },
         { id: 'perc-rule', label: 'PERC', icon: '✓', action: 'calculator', target: 'perc-rule' },
         { id: 'age-adj-ddimer', label: 'D-dimer', icon: '🧪', action: 'calculator', target: 'age-adjusted-ddimer' },
-        { id: 'lytic-bleed', label: 'Bleed', icon: '🩸', action: 'route', target: 'post-lytic-bleed', pinned: true },
+        { id: 'lytic-bleed', label: 'tPA Bleed', icon: '🩸', action: 'route', target: 'post-lytic-bleed', pinned: true },
     ],
     'acid-base': [
         { id: 'find-cause', label: 'Find Cause', icon: '🔎', action: 'jump', target: 'ab-etiology' },

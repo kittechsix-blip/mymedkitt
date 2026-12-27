@@ -27,8 +27,9 @@ test('neighbouring questions keep their first result', () => {
 
 test('the info pages cite the same sources as the consult', async () => {
   const { POST_LYTIC_BLEED_CITATIONS } = await import('../docs/data/trees/post-lytic-bleed.js');
-  const { POST_LYTIC_BLEED_PAGES } = await import('../docs/data/new-content/post-lytic-bleed-info.js');
-  for (const page of Object.values(POST_LYTIC_BLEED_PAGES as Record<string, { citations: { num: number; text: string }[] }>)) {
+  const { INFO_PAGES } = await import('../docs/data/info-pages.js');
+  const pages = ['doses', 'steps', 'stop'].map((p) => (INFO_PAGES as Record<string, { citations: { num: number; text: string }[] }>)['post-lytic-bleed-' + p]);
+  for (const page of pages) {
     for (const c of page.citations) assert.equal(c.text, POST_LYTIC_BLEED_CITATIONS.find((x: { num: number }) => x.num === c.num)?.text, `citation ${c.num}`);
   }
 });

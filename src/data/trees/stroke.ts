@@ -20,6 +20,7 @@ export const STROKE_NODES: DecisionNode[] = [
     body: '[Ischemic Stroke Steps Summary](#/info/stroke-summary) — time-critical reperfusion pathway.\n\nWe do not yet know if this is ischemic or hemorrhagic. If ICH (intracerebral hemorrhage) is highly suspicious, rule out with **CT head non-contrast** before proceeding.\n\nEstablish **last known well** time.\n\n**Immediate actions:**\n\u2022 Fingerstick glucose (only pre-tPA lab required)\n\u2022 Obtain [NIHSS (NIH Stroke Scale) score](#/calculator/nihss)\n\u2022 Use [Syndrome Calculator](#/calculator/stroke-syndrome-calculator) for fast vascular-territory localization\n\u2022 Establish IV access \u00D7 2\n\u2022 Activate stroke team if not already done\n\u2022 [Stroke Syndromes](#/info/stroke-syndromes) \u2014 localize vascular territory and avoid low-NIHSS traps\n\u2022 [MRI vs CT Stroke Protocol](#/info/stroke-imaging) \u2014 determine best imaging modality\n• [Stroke Intervention Calculator](#/calculator/stroke-reperfusion) — see who qualifies for each treatment, and the [eligibility grid](#/info/stroke-eligibility-grid)\n\nAll other labs (CBC, BMP, coags, troponin) should be drawn but should NOT delay thrombolysis in patients without known coagulopathy.',
     citation: [1, 2],
     calculatorLinks: [
+      { id: 'post-lytic-bleed', label: 'Bleeding after tPA/TNK', kind: 'tree', slot: 'top', tone: 'critical' },
       { id: 'nihss', label: 'NIHSS Calculator' },
       { id: 'stroke-syndrome-calculator', label: 'Syndrome Calculator' },
     ],
