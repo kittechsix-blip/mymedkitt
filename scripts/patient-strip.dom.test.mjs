@@ -6,6 +6,7 @@ import { createRequire } from 'node:module';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { noLiveDb } from './lib/no-live-db.mjs';
 
 const DOCS = fileURLToPath(new URL('../docs/', import.meta.url));
 const SRC_CSS = fileURLToPath(new URL('../src/views/style.css', import.meta.url));
@@ -52,6 +53,7 @@ const five = (at = Date.now()) => ({ age: fact(68, 'y', at), sex: fact('male', '
 
 async function home(doc) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 780 }, serviceWorkers: 'block', hasTouch: true, isMobile: true });
+  await noLiveDb(ctx);
   await ctx.addInitScript((d) => {
     if (sessionStorage.getItem('test-seeded')) return;
     sessionStorage.setItem('test-seeded', '1');

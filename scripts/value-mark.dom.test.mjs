@@ -6,6 +6,7 @@ import { createRequire } from 'node:module';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { noLiveDb } from './lib/no-live-db.mjs';
 
 const DOCS = fileURLToPath(new URL('../docs/', import.meta.url));
 const SRC_CSS = fileURLToPath(new URL('../src/views/style.css', import.meta.url));
@@ -55,6 +56,7 @@ function seedDoc(spec, facts) {
 }
 async function open(spec, facts, viewport = { width: 390, height: 780 }) {
   const ctx = await browser.newContext({ viewport, serviceWorkers: 'block', hasTouch: viewport.width < 600, isMobile: viewport.width < 600 });
+  await noLiveDb(ctx);
   await ctx.addInitScript((d) => {
     if (sessionStorage.getItem('test-seeded')) return;
     sessionStorage.setItem('test-seeded', '1');

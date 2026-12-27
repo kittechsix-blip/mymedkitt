@@ -8,6 +8,7 @@ import { createRequire } from 'node:module';
 import { readFile, mkdir } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { noLiveDb } from './lib/no-live-db.mjs';
 
 const DOCS = fileURLToPath(new URL('../docs/', import.meta.url));
 const req = createRequire(import.meta.url);
@@ -42,6 +43,7 @@ const expectedText = decode(footerHtml.replace(/<[^>]+>/g, '')); // textContent 
 
 async function open() {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 780 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
+  await noLiveDb(ctx);
   await ctx.addInitScript(() => {
     localStorage.setItem('medkitt-legal-acknowledged', 'true');
     localStorage.setItem('medkitt-legal-acknowledged-date', new Date().toISOString());

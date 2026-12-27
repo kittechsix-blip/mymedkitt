@@ -7,6 +7,7 @@ import { createRequire } from 'node:module';
 import { readFile, readdir } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { noLiveDb } from './lib/no-live-db.mjs';
 
 const DOCS = fileURLToPath(new URL('../docs/', import.meta.url));
 
@@ -32,6 +33,7 @@ before(async () => {
   base = `http://127.0.0.1:${server.address().port}/`;
   browser = await chromium.launch({ headless: true });
   page = await browser.newPage();
+  await noLiveDb(page);
   await page.goto(base + 'blank.html');
   await page.evaluate(async (b) => { window.__al = await import(b + 'components/answer-lines.js'); }, base);
   await page.evaluate(() => { document.body.innerHTML = '<p id="host" class="card-summary card-answer"></p>'; });
