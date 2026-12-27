@@ -61,7 +61,7 @@ export const VASOPRESSOR_EXTRAVASATION_NODES: DecisionNode[] = [
     type: 'info',
     module: 1,
     title: 'Ischemia Present',
-    body: 'Treat as time-sensitive limb/skin ischemia.\n\nDo now:\n- Perform immediate rescue steps\n- Obtain [Phentolamine](#/drug/phentolamine/vasopressor extravasation) if alpha-adrenergic vasopressor involved\n- Escalate early to pharmacy, toxicology/poison center, and surgery/plastics for hand, foot, large-volume, delayed, or progressive ischemia\n- Reassess pain, color, temperature, capillary refill, sensation, motor function, and pulses every 15-30 minutes initially\n\nDo not delay surgical consultation for progressive ischemia while waiting to see whether pharmacologic treatment works.',
+    body: 'Treat as time-sensitive limb/skin ischemia.\n\nDo now:\n- Perform the [immediate rescue steps](#/info/vex-steps)\n- Obtain [Phentolamine](#/drug/phentolamine/vasopressor extravasation) if alpha-adrenergic vasopressor involved\n- Escalate early to pharmacy, toxicology/poison center, and surgery/plastics for hand, foot, large-volume, delayed, or progressive ischemia\n- Reassess pain, color, temperature, capillary refill, sensation, motor function, and pulses every 15-30 minutes initially\n\nDo not delay surgical consultation for progressive ischemia while waiting to see whether pharmacologic treatment works.',
     citation: [1, 2, 3],
     next: 'vex-agent',
     summary: 'Ischemia requires antidote plus early surgery/plastics escalation when location or progression is concerning.',
