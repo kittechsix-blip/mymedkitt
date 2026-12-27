@@ -63,7 +63,7 @@ export const LOWER_GI_BLEED_NODES: DecisionNode[] = [
     type: 'info',
     module: 2,
     title: 'Risk Stratification — Oakland Score',
-    body: '[Oakland Score Calculator](#/calculator/oakland-score)\n\n**Oakland Score** predicts safe discharge in LGIB. Components:\n• Age (0-2 pts)\n• Sex (0-1 pts)\n• Previous LGIB admission (0-1 pts)\n• DRE findings (0-2 pts)\n• Heart rate (0-3 pts)\n• Systolic BP (0-5 pts)\n• Hemoglobin (0-22 pts)\n\n**Interpretation:**\n• **Score ≤8:** 95% probability of safe discharge — consider outpatient management\n• **Score >8:** Recommend admission for monitoring/intervention\n\n**Additional high-risk features:**\n• Anticoagulation use ([warfarin](#/drug/warfarin/reversal), DOACs)\n• Active malignancy\n• Cirrhosis with coagulopathy\n• Recent procedure (colonoscopy, polypectomy)',
+    body: '[Oakland Score Calculator](#/calculator/oakland-score)\n\n**Oakland Score** predicts safe discharge in LGIB. Components:\n• Age (0-2 pts)\n• Sex (0-1 pts)\n• Previous LGIB admission (0-1 pts)\n• DRE findings (0-1 pts)\n• Heart rate (0-3 pts)\n• Systolic BP (0-5 pts)\n• Hemoglobin (0-22 pts)\n\n**Interpretation:**\n• **Score ≤8:** 95% probability of safe discharge — consider outpatient management\n• **Score >8:** Recommend admission for monitoring/intervention\n\n**Additional high-risk features:**\n• Anticoagulation use ([warfarin](#/drug/warfarin/reversal), DOACs)\n• Active malignancy\n• Cirrhosis with coagulopathy\n• Recent procedure (colonoscopy, polypectomy)',
     citation: [2, 4],
     calculatorLinks: [
       { id: 'oakland-score', label: 'Oakland Score' },
