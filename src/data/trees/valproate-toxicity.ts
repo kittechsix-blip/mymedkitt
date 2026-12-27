@@ -131,7 +131,7 @@ Coma is almost universal above 850 mg/L and can persist after the level normaliz
 
 **WHOLE BOWEL IRRIGATION:** of unproven benefit, with risks even in intubated patients [2].
 
-**LAVAGE OR EMESIS:** the label says benefit varies with the time since ingestion [8].`,
+**LAVAGE OR EMESIS:** do not use routinely. AACT/EAPCCT position papers (2013) find no evidence supporting routine gastric lavage and say routine ipecac in the emergency department should definitely be avoided. The label says only that benefit varies with the time since ingestion [8].`,
     citation: [1, 2, 8],
     next: 'vpa-vhe',
     summary: 'Single-dose charcoal for early large ingestions; multiple-dose charcoal and bowel irrigation are unproven.',
