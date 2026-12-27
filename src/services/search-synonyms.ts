@@ -213,6 +213,10 @@ export const CLINICAL_SYNONYMS: Record<string, string[]> = {
   'vaginitis': [...CONSULT_TITLE_ALIASES['vaginitis'], 'vaginal itching', 'vaginal odor', 'candidiasis', 'bacterial vaginosis', 'trichomonas', 'clue cells', 'wet mount', 'prepubertal discharge', 'atrophic vaginitis', 'pregnant with a yeast infection can I give fluconazole', 'vaginal discharge pH above 4.5 clue cells'],
 };
 
+// A consult's alternative names must reach question search too, not only the Home title lookup.
+// Consults with their own list above already choose what it holds.
+for (const [id, names] of Object.entries(CONSULT_TITLE_ALIASES)) CLINICAL_SYNONYMS[id] ??= [...names];
+
 /** Drug synonyms */
 export const DRUG_SYNONYMS: Record<string, string[]> = {
   'metoprolol': ['lopressor', 'beta blocker', 'bb'],
