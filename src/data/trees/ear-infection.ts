@@ -311,7 +311,7 @@ export const EAR_INFECTION_NODES: DecisionNode[] = [
     type: 'question',
     module: 3,
     title: 'Failed Topical Treatment',
-    body: '**OE Not Responding After 7-10 Days of Topical Therapy:**\n\nConsider:\n• **Malignant OE** (especially in diabetic/immunocompromised)\n• **Fungal infection** (otomycosis)\n• **Incorrect diagnosis** (contact dermatitis, psoriasis, carcinoma)\n• **Resistant organism**\n\n**Next Step Based on Clinical Picture:**',
+    body: '**OE Not Responding Within 48-72 Hours of Topical Therapy:**\n\nConsider:\n• **Malignant OE** (especially in diabetic/immunocompromised)\n• **Fungal infection** (otomycosis)\n• **Incorrect diagnosis** (contact dermatitis, psoriasis, carcinoma)\n• **Resistant organism**\n\n**Next Step Based on Clinical Picture:**',
     citation: [7, 10],
     options: [
       {
