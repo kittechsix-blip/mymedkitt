@@ -44,6 +44,8 @@ const A = 'hyperglycemia-ed'; // hg-start option 0 -> hg-crisis, whose body link
 const LINK_TO_DKA = `${SEL} [data-link-type="tree"][data-link-id="dka"]`;
 async function open(route) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 780 }, serviceWorkers: 'block', hasTouch: true, isMobile: true });
+  // Test this build's consult text, not the live database. An empty reply sends the app to its own copy without a console error.
+  await ctx.route(/supabase\.co/, (r) => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '[]' }));
   await ctx.addInitScript(() => {
     if (sessionStorage.getItem('test-seeded')) return; // keep storage across the reload test
     localStorage.clear(); sessionStorage.clear(); sessionStorage.setItem('test-seeded', '1');
