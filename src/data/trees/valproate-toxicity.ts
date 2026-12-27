@@ -167,7 +167,7 @@ Also: decreased level of consciousness after overdose [5]; hyperammonemia or hep
     body: `**REGIMEN (adult and child, Quebec monograph):**
 - Load 100 mg/kg IV, maximum 6 g, over 30 to 60 min [3][6][7]
 - Then 15 mg/kg IV every 4 h [3][6][7]
-- Maximum 12 g in 24 h [7]
+- Maximum 12 g in 24 h [7]. The monograph does not say whether the load counts toward this limit; above about 67 kg the load plus six maintenance doses exceeds 12 g, so set the schedule with the poison center
 - Continue until ammonia is normal or falling and the patient is improving [5][6][7]. Quebec end criteria: normal consciousness, normal ammonia, valproate below 693 umol/L and clear clinical improvement [7]
 
 **ALTERNATIVE (Perrott 2010, abstract only):** 100 mg/kg once, then 50 mg/kg, maximum 3 g per dose, every 8 h [5].
