@@ -10446,7 +10446,7 @@ const ACR_REVERSAL_SUMMARY: InfoPage = {
     },
     {
       heading: 'tPA / Thrombolytics',
-      body: '**Reversal:** [TXA](#/drug/tranexamic-acid/tpa reversal) 1 g IV load + 1 g/hr OR [Aminocaproic acid](#/drug/aminocaproic-acid/tpa reversal) 4-5 g IV + 1 g/hr\n**Plus:** Cryoprecipitate 10 units (target fibrinogen >150-200 mg/dL)\n**Optional:** FFP ~2 units | Platelets if thrombocytopenic\n**Pearl:** tPA is gone in minutes, but clotting factor depletion persists. Target fibrinogen >200 for ICH.',
+      body: '**Reversal:** Cryoprecipitate 10 units IV (fibrinogen goal at least 150 mg/dL). [TXA](#/drug/tranexamic-acid/tpa reversal) 1 g IV over 10 min, once, OR [Aminocaproic acid](#/drug/aminocaproic-acid/tpa reversal) 4-5 g IV over 1 hour then 1 g/hour.\n**Optional:** FFP ~2 units | Platelets if thrombocytopenic\n**Pearl:** tPA is gone in minutes, but clotting factor depletion persists.',
     },
     {
       heading: 'Antiplatelet Agents',
@@ -10457,6 +10457,8 @@ const ACR_REVERSAL_SUMMARY: InfoPage = {
     { num: 1, text: 'Greenberg SM, et al. 2022 AHA/ASA Guideline for Spontaneous ICH. Stroke. 2022;53(7):e282-e361.' },
     { num: 2, text: 'Farkas J. Anticoagulant Reversal. IBCC. Updated April 25, 2025.' },
     { num: 3, text: 'Cuker A, et al. Reversal of DOACs: Anticoagulation Forum Guidance. Am J Hematol. 2019;94(6):697-709.' },
+    { num: 4, text: 'Prabhakaran S, et al. 2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke: AHA/ASA. Stroke. 2026;57:e316-e436. Table 5. doi:10.1161/STR.0000000000000513' },
+    { num: 5, text: 'Frontera JA, et al. Guideline for Reversal of Antithrombotics in Intracranial Hemorrhage (NCS/SCCM). Neurocrit Care. 2016;24:6-46.' },
   ],
 };
 
@@ -32785,7 +32787,7 @@ const PLB_DOSES: InfoPage = {
   sections: [
     {
       heading: 'Doses after tPA / TNK',
-      body: '| Give | Dose |\n|---|---|\n| [Cryoprecipitate](#/drug/cryoprecipitate/tPA reversal) | 10 units IV over 10-30 min. Recheck fibrinogen; give more if below 150 mg/dL [1,2] |\n| Tranexamic acid (TXA) | 1 g (1,000 mg) IV over 10 min, once [1] |\n| OR [aminocaproic acid](#/drug/aminocaproic-acid/tPA) | 4-5 g IV over 1 hour, then 1 g/hour until bleeding is controlled (label: about 8 hours) [1,4] |\n| Fibrinogen concentrate, if no cryoprecipitate | 2 g IV, then dose by fibrinogen level [10] |\n| Fibrinogen goal | At least 150 mg/dL [1] |\n| [Platelets](#/drug/platelets/bleeding) | No guideline recommendation after a lytic. Consider if below 100,000 [2,12] |\n| [Protamine](#/drug/protamine/heparin reversal), heparin on board | 1 mg per 100 units given in the last 2-3 h, max 50 mg, over at least 10 min [2,8] |\n| [Protamine](#/drug/protamine/enoxaparin), enoxaparin on board | 1 mg per mg within 8 h; 0.5 mg per mg at 8-12 h. Max 50 mg [2,9] |\n| Warfarin on board, INR 1.4 or higher | [Vitamin K](#/drug/vitamin-k/warfarin) 10 mg IV plus [4-factor PCC](#/drug/pcc-4factor/warfarin ich) [2] |\n| Blood pressure, brain bleed | No guideline gives a number for a bleed after a lytic. Keep below 180/105; 130-150 systolic is the target for spontaneous ICH [1,3] |',
+      body: '| Give | Dose |\n|---|---|\n| [Cryoprecipitate](#/drug/cryoprecipitate/tPA reversal) | 10 units IV over 10-30 min. Recheck fibrinogen; give more if below 150 mg/dL [1,2] |\n| [Tranexamic acid (TXA)](#/drug/tranexamic-acid/tPA reversal) | 1 g (1,000 mg) IV over 10 min, once [1] |\n| OR [aminocaproic acid](#/drug/aminocaproic-acid/tPA) | 4-5 g IV over 1 hour, then 1 g/hour until bleeding is controlled (label: about 8 hours) [1,4] |\n| Fibrinogen concentrate, if no cryoprecipitate | 2 g IV, then dose by fibrinogen level [10] |\n| Fibrinogen goal | At least 150 mg/dL [1] |\n| [Platelets](#/drug/platelets/bleeding) | No guideline recommendation after a lytic. Consider if below 100,000 [2,12] |\n| [Protamine](#/drug/protamine/heparin reversal), heparin on board | 1 mg per 100 units given in the last 2-3 h, max 50 mg, over at least 10 min [2,8] |\n| [Protamine](#/drug/protamine/enoxaparin), enoxaparin on board | 1 mg per mg within 8 h; 0.5 mg per mg at 8-12 h. Max 50 mg [2,9] |\n| Warfarin on board, INR 1.4 or higher | [Vitamin K](#/drug/vitamin-k/warfarin) 10 mg IV plus [4-factor PCC](#/drug/pcc-4factor/warfarin ich) [2] |\n| Blood pressure, brain bleed | No guideline gives a number for a bleed after a lytic. Keep below 180/105; 130-150 systolic is the target for spontaneous ICH [1,3] |',
     },
     {
       heading: 'Order and cautions',

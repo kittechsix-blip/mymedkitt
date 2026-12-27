@@ -1487,12 +1487,13 @@ export const PROTAMINE_DOSING_CALCULATOR = {
             type: 'select',
             points: 0,
             valueIsPoints: true,
+            hideOptionPoints: true,
             selectOptions: [
                 { label: '< 30 minutes', points: 100 },
                 { label: '30-60 minutes', points: 63 },
                 { label: '1-2 hours', points: 44 },
                 { label: '2-6 hours', points: 31 },
-                { label: '6-8 hours', points: 50 },
+                { label: '6-8 hours', points: 51 },
                 { label: '8-12 hours', points: 50 },
                 { label: '> 12 hours', points: 0 },
             ],
@@ -1554,6 +1555,7 @@ export const PROTAMINE_DOSING_CALCULATOR = {
                 63: { ratio: 1.0, desc: '<8h: 1 mg per 1 mg enoxaparin' },
                 44: { ratio: 1.0, desc: '<8h: 1 mg per 1 mg enoxaparin' },
                 31: { ratio: 1.0, desc: '<8h: 1 mg per 1 mg enoxaparin' },
+                51: { ratio: 1.0, desc: '<8h: 1 mg per 1 mg enoxaparin' },
                 50: { ratio: 0.5, desc: '8-12h: 0.5 mg per 1 mg enoxaparin' },
             };
             const entry = timeMap[timeSince];

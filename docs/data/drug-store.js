@@ -8755,7 +8755,7 @@ const TRANEXAMIC_ACID = {
         },
         {
             indication: 'tPA / thrombolytic reversal — major bleeding',
-            regimen: '1 g IV load over 10 min, then 1 g IV infused over next 8 hours (125 mg/hr). Inhibits plasminogen→plasmin conversion, countering tPA-induced hyperfibrinolysis. Give immediately — do not wait for labs. Pair with cryoprecipitate (10 units) targeting fibrinogen >150-200 mg/dL. GFR 10-20 mL/min: reduce maintenance by 50%. Must infuse slowly — rapid bolus causes hypotension.',
+            regimen: '1 g (1,000 mg) IV over 10 min, once. Off-label. Give cryoprecipitate 10 units first (fibrinogen goal at least 150 mg/dL); if it is delayed, declined or contraindicated, do not wait for it. Can cause thrombosis. Infuse slowly: rapid push causes hypotension.',
         },
         {
             indication: 'Antiplatelet reversal — adjunct (ICH or major bleeding)',
@@ -8795,6 +8795,7 @@ const TRANEXAMIC_ACID = {
         'Steiner T, et al. ESO/EANS guideline on stroke due to spontaneous ICH. Eur Stroke J. 2025;10(4):1007-1086.',
         'Beauch\u00EAne C, et al. TXA as first-line for ACEi bradykinin angioedema. Rev Med Interne. 2018;39(10):772-776.',
         'Wang K, et al. TXA for ACEi-induced angioedema. Am J Emerg Med. 2021;43:292.e5-e7.',
+        'Prabhakaran S, et al. 2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke: AHA/ASA. Stroke. 2026;57:e316-e436. Table 5. doi:10.1161/STR.0000000000000513',
     ],
 };
 const VITAMIN_K = {
@@ -10323,7 +10324,7 @@ const AMINOCAPROIC_ACID = {
         },
         {
             indication: 'tPA / thrombolytic reversal — alternative to TXA',
-            regimen: '4-5 g IV load over 1 hour, then 1 g/hour continuous infusion. Alternative to TXA for post-thrombolytic bleeding — choose whichever agent is faster to obtain. Same mechanism (plasminogen inhibition) but TXA is 10× more potent. Pair with cryoprecipitate targeting fibrinogen >150-200 mg/dL. Reduce maintenance in severe renal failure (no published scheme).',
+            regimen: '4-5 g IV load over 1 hour, then 1 g/hour continuous infusion. Alternative to TXA for post-thrombolytic bleeding — choose whichever agent is faster to obtain. Same mechanism (plasminogen inhibition) but TXA is 10× more potent. Pair with cryoprecipitate, fibrinogen goal at least 150 mg/dL. Reduce maintenance in severe renal failure (no published scheme).',
         },
     ],
     contraindications: ['Active intravascular clotting (DIC)', 'Upper urinary tract bleeding (risk of ureteral clot obstruction)'],
@@ -10337,6 +10338,7 @@ const AMINOCAPROIC_ACID = {
     notes: 'Alternative antifibrinolytic to TXA for bradykinin-mediated angioedema. Blocks conversion of plasminogen to plasmin, a critical step in the kallikrein amplification spiral that drives bradykinin-mediated angioedema. Available in most hospitals. Less widely studied than TXA for angioedema but shares the same mechanism of action.',
     citations: [
         'Kesh S, Bernstein JA. Isolated angioedema: a review of classification and update on management. Ann Allergy Asthma Immunol. 2022;129(6):692-702.',
+        'Prabhakaran S, et al. 2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke: AHA/ASA. Stroke. 2026;57:e316-e436. Table 5. doi:10.1161/STR.0000000000000513',
     ],
 };
 const BERINERT = {
@@ -10503,7 +10505,7 @@ const CRYOPRECIPITATE = {
         },
         {
             indication: 'tPA reversal',
-            regimen: '10 units initially (with TXA). Target fibrinogen >150-200 mg/dL. Each 10 units raises fibrinogen ~50 mg/dL.',
+            regimen: '10 units IV over 10-30 min. Fibrinogen goal at least 150 mg/dL; recheck and give more if below. Each 10 units raises fibrinogen about 50 mg/dL.',
         },
         {
             indication: 'Amniotic fluid embolism — obstetric DIC',
@@ -10522,6 +10524,7 @@ const CRYOPRECIPITATE = {
     citations: [
         'Holcomb JB, et al. PROPPR: Transfusion of plasma, platelets, and red blood cells in a 1:1:1 ratio. JAMA. 2015;313(5):471-482.',
         'Levy JH, et al. Fibrinogen and hemostasis: a primary hemostatic target. Anesth Analg. 2012;114(2):261-274.',
+        'Prabhakaran S, et al. 2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke: AHA/ASA. Stroke. 2026;57:e316-e436. Table 5. doi:10.1161/STR.0000000000000513',
     ],
 };
 const PACKED_RBCS = {

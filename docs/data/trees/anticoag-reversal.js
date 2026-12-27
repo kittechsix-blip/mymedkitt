@@ -258,15 +258,15 @@ export const ANTICOAG_REVERSAL_NODES = [
         type: 'result',
         module: 3,
         title: 'tPA / Thrombolytic Reversal',
-        body: '**Act immediately — don\'t wait for labs in an actively bleeding patient.**\n\n**Essential interventions:**\n**[1]** Antifibrinolytic — choose whichever is faster to obtain:\n• [Tranexamic acid (Cyklokapron)](#/drug/tranexamic-acid/tpa reversal) 1 g IV over 10 min, then 1 g over next hour\n• [Aminocaproic acid (Amicar)](#/drug/aminocaproic-acid/tpa reversal) 4-5 g IV load, then 1 g/hour\n\n**[2]** Cryoprecipitate 10 units initially (two 5-unit pools)\n• Target fibrinogen **>150-200 mg/dL** (>200 for ICH) [8,18]\n• Each 10 units raises fibrinogen ~50 mg/dL [18]\n\n**Optional:**\n• FFP ~2 units (may help with fibrinogen degradation product coagulopathy)\n• Platelet transfusion if thrombocytopenic or on antiplatelet agents\n\n**Follow-up labs:** CBC, INR, PTT, fibrinogen (± TEG). Repeat and treat deficiencies.\n• If TEG shows ongoing hyperfibrinolysis → additional antifibrinolytic\n• If INR >1.6 → FFP\n\n**Key:** tPA has very short half-life (gone in minutes) but clotting factor depletion (especially fibrinogen) persists much longer. [16]',
-        citation: [8, 14, 16, 18],
+        body: '**Act immediately — don\'t wait for labs in an actively bleeding patient.**\n\n**Essential interventions:**\n**[1]** Antifibrinolytic — choose whichever is faster to obtain:\n• [Tranexamic acid (Cyklokapron)](#/drug/tranexamic-acid/tpa reversal) 1 g (1,000 mg) IV over 10 min, once [24]\n• [Aminocaproic acid (Amicar)](#/drug/aminocaproic-acid/tpa reversal) 4-5 g IV load, then 1 g/hour\n\n**[2]** Cryoprecipitate 10 units initially (two 5-unit pools)\n• Fibrinogen goal **at least 150 mg/dL** [12,24]\n• Each 10 units raises fibrinogen ~50 mg/dL [18]\n\n**Optional:**\n• FFP ~2 units (may help with fibrinogen degradation product coagulopathy)\n• Platelet transfusion if thrombocytopenic or on antiplatelet agents\n\n**Follow-up labs:** CBC, INR, PTT, fibrinogen (± TEG). Repeat and treat deficiencies.\n• If TEG shows ongoing hyperfibrinolysis → additional antifibrinolytic\n• If INR >1.6 → FFP\n\n**Key:** tPA has very short half-life (gone in minutes) but clotting factor depletion (especially fibrinogen) persists much longer. [16]',
+        citation: [8, 12, 14, 16, 18, 24],
         treatment: {
             firstLine: {
                 drug: 'Tranexamic Acid (TXA)',
-                dose: '1 g IV over 10 min, then 1 g over next hour',
+                dose: '1 g IV over 10 min, once',
                 route: 'IV',
-                frequency: 'Load then infusion',
-                duration: 'Total 2 g over ~70 minutes',
+                frequency: 'Once',
+                duration: 'Single dose',
                 notes: 'Give whichever antifibrinolytic is faster to obtain. Act immediately - do not wait for labs.',
             },
             alternative: {
@@ -275,7 +275,7 @@ export const ANTICOAG_REVERSAL_NODES = [
                 route: 'IV',
                 frequency: 'Load then infusion',
                 duration: 'Continue until bleeding controlled',
-                notes: 'Alternative to TXA. Also give Cryoprecipitate 10 units (target fibrinogen >150-200 mg/dL, >200 for ICH).',
+                notes: 'Alternative to TXA. Also give Cryoprecipitate 10 units (fibrinogen goal at least 150 mg/dL).',
             },
             monitoring: 'CBC, INR, PTT, fibrinogen (and TEG if available). Repeat labs and treat deficiencies. If TEG shows hyperfibrinolysis, additional antifibrinolytic. If INR >1.6, FFP.',
         },
@@ -458,4 +458,5 @@ export const ANTICOAG_REVERSAL_CITATIONS = [
     { num: 21, text: 'US Food and Drug Administration. FDA Safety Communication on Andexxa (andexanet alfa), December 18, 2025. https://www.fda.gov/safety/medical-product-safety-information/update-safety-andexxa-astrazeneca-fda-safety-communication — FDA considers the risks to outweigh the benefits; AstraZeneca requested voluntary withdrawal of the biologics license for commercial reasons; US commercial sales ended December 22, 2025. Secondary sources: TCTMD, "Andexanet Alfa Pulled From US Market," December 22, 2025, https://www.tctmd.com/news/andexanet-alfa-pulled-us-market and AABB, "AstraZeneca Withdraws Factor Xa Reversal Agent From U.S. Market," December 23, 2025, https://www.aabb.org/news-resources/news/article/2025/12/23/astrazeneca-withdraws-factor-xa-reversal-agent-from-u.s.-market' },
     { num: 22, text: 'N Engl J Med 2026. Antidotes for Anticoagulation Reversal. doi:10.1056/NEJMra2506021' },
     { num: 23, text: 'PROPER-3 trial: fixed-dose (1,000 IU) 4-factor PCC vs variable-dose (weight- and INR-based) 4-factor PCC for vitamin K antagonist-related bleeding. Intracranial hemorrhage excluded from the trial.' },
+    { num: 24, text: 'Prabhakaran S, et al. 2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke: AHA/ASA. Stroke. 2026;57:e316-e436. Table 5. doi:10.1161/STR.0000000000000513' },
 ];
