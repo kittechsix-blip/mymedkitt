@@ -490,6 +490,10 @@ const ALTEPLASE: DrugEntry = {
       indication: 'Frostbite (deep, within 24 h of thaw)',
       regimen: 'WMS regimen: 3 mg IV or intra-arterial bolus (30 mL of 0.1 mg/mL), then 1 mg/hour (10 mL/hour of 0.1 mg/mL), with heparin 500 units/hour, until specialists recommend stopping. Only for deep injury at or proximal to the PIP joints, within 24 h of thaw (best within 12 h), in a centre with ICU monitoring and angiography or technetium scanning. Risks: bleeding, compartment syndrome. If tPA is contraindicated or the window has passed, use iloprost (up to 72 h).',
     },
+    {
+      indication: 'If bleeding',
+      regimen: 'Stop the alteplase infusion, heparin and antiplatelets. Open [Bleeding After tPA / TNK](#/tree/post-lytic-bleed) or the [dose table](#/info/post-lytic-bleed-doses).',
+    },
   ],
   contraindications: [
     'Absolute: Haemorrhagic stroke or stroke of unknown origin, Ischaemic stroke within 6 months, CNS neoplasm, Major trauma/surgery/head injury within 3 weeks, Bleeding diathesis, Active bleeding',
@@ -7319,6 +7323,10 @@ const TENECTEPLASE: DrugEntry = {
     {
       indication: 'VAD arrest PE',
       regimen: 'Weight-based: <60 kg: 30 mg; 60-69 kg: 35 mg; 70-79 kg: 40 mg; 80-89 kg: 45 mg; \u226590 kg: 50 mg. Single IV bolus. For suspected massive PE causing VAD cardiac arrest. Use when clinical suspicion high and no other explanation for arrest.',
+    },
+    {
+      indication: 'If bleeding',
+      regimen: 'Nothing to stop after the bolus. Stop heparin and antiplatelets. Open [Bleeding After tPA / TNK](#/tree/post-lytic-bleed) or the [dose table](#/info/post-lytic-bleed-doses).',
     },
   ],
   contraindications: [

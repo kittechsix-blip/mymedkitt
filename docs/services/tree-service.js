@@ -770,6 +770,10 @@ async function loadHardcodedFallback(treeId) {
             const m = await import('../data/trees/psych-assessment.js');
             return { nodes: m.PSYCH_ASSESSMENT_NODES, entryNodeId: 'psych-start', categoryId: 'psychiatry', moduleLabels: m.PSYCH_ASSESSMENT_MODULE_LABELS, citations: m.PSYCH_ASSESSMENT_CITATIONS, criticalActions: m.PSYCH_ASSESSMENT_CRITICAL_ACTIONS };
         },
+        'post-lytic-bleed': async () => {
+            const m = await import('../data/trees/post-lytic-bleed.js');
+            return { nodes: m.POST_LYTIC_BLEED_NODES, entryNodeId: 'plb-start', categoryId: 'neurology', moduleLabels: m.POST_LYTIC_BLEED_MODULE_LABELS, citations: m.POST_LYTIC_BLEED_CITATIONS, criticalActions: m.POST_LYTIC_BLEED_CRITICAL_ACTIONS };
+        },
         'ich': async () => {
             const m = await import('../data/trees/ich.js');
             return { nodes: m.ICH_NODES, entryNodeId: 'ich-start', categoryId: 'neurology', moduleLabels: m.ICH_MODULE_LABELS, citations: m.ICH_CITATIONS, criticalActions: m.ICH_CRITICAL_ACTIONS };

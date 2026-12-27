@@ -3353,6 +3353,9 @@ img[data-full-size]:focus-visible { outline: 3px solid var(--color-primary, #8A3
   margin: 12px 0;
 }
 
+.wizard-calc-links--top { margin: 0 0 12px; }
+.wizard-calc-links > .btn-3d { flex: 1 1 100%; }
+
 .wizard-calc-link {
   font-size: 13px;
   min-height: 44px;

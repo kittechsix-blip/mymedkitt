@@ -1,3 +1,4 @@
+import { showInfoModal } from './info-page.js';
 import { linkRheumTerms } from './rheum-terms.js';
 import { diagnosisButton, RHEUM_DIAGNOSIS } from './rheum-diagnosis.js';
 // myMedKitt — Decision Card Component
@@ -204,6 +205,7 @@ function renderActiveQuestion(card, node, opts) {
     card.appendChild(title);
     // Safety banner (always visible, above everything)
     renderSafetyBanner(card, node);
+    renderTopLinks(card, node);
     const hasOptions = !!node.options;
     if (hasOptions) {
         // Point-first order: main point, figures, choices, then the supporting blocks.
@@ -251,6 +253,10 @@ function buildOptionsContainer(node, opts) {
         }
         optionsContainer.appendChild(btn);
     }
+    for (const link of node.calculatorLinks ?? []) {
+        if (link.slot === 'choices')
+            optionsContainer.appendChild(cardLinkButton(link));
+    }
     return optionsContainer;
 }
 /** Everything that follows the choices on a point-first card, in the old relative order. */
@@ -282,6 +288,7 @@ function renderActiveInfo(card, node, opts) {
     catch { /* the card's own text stands */ }
     // Safety banner (always visible, above everything)
     renderSafetyBanner(card, node);
+    renderTopLinks(card, node);
     // Branching options (Flow Rider FLAG fix 2026-05-06):
     // type: 'info' nodes can carry an options[] array for branching decisions
     // (e.g. RHF rhf-start: Unstable / Stable / Intubated / PAH crisis).
@@ -699,25 +706,46 @@ function makeFigureOpenable(imgEl, caption, credit) {
         }
     });
 }
+/** Where a card link goes. `kind` defaults to 'calculator'; `node` deep-links into a tree. */
+function cardLinkHref(link) {
+    const route = link.kind === 'tree' ? 'tree' : link.kind === 'info' ? 'info' : 'calculator';
+    return route === 'tree' && link.node ? `/tree/${link.id}/node/${link.node}` : `/${route}/${link.id}`;
+}
+function cardLinkButton(link) {
+    // An info page opens over the card, the same as an inline #/info link: the clinician keeps their place.
+    const go = () => {
+        if (link.kind === 'info')
+            showInfoModal(link.id);
+        else
+            router.navigate(cardLinkHref(link));
+    };
+    if (link.tone)
+        return create3DButton(link.label, { variant: link.tone, onClick: go });
+    const btn = document.createElement('button');
+    btn.className = 'btn-secondary wizard-calc-link';
+    btn.textContent = link.label;
+    btn.addEventListener('click', go);
+    return btn;
+}
+/** Links that must be seen without scrolling, right under the title. */
+function renderTopLinks(container, node) {
+    const links = node.calculatorLinks?.filter((l) => l.slot === 'top') ?? [];
+    if (!links.length)
+        return;
+    const row = document.createElement('div');
+    row.className = 'wizard-calc-links wizard-calc-links--top';
+    for (const link of links)
+        row.appendChild(cardLinkButton(link));
+    container.appendChild(row);
+}
 function renderCalcLinks(container, node) {
-    if (!node.calculatorLinks?.length)
+    const links = node.calculatorLinks?.filter((l) => !l.slot) ?? [];
+    if (!links.length)
         return;
     const linkRow = document.createElement('div');
     linkRow.className = 'wizard-calc-links';
-    for (const link of node.calculatorLinks) {
-        const btn = document.createElement('button');
-        btn.className = 'btn-secondary wizard-calc-link';
-        btn.textContent = link.label;
-        // `kind` defaults to 'calculator', so every pre-existing link keeps its
-        // exact current behaviour. Only entries that opt in route anywhere else.
-        const route = link.kind === 'tree' ? 'tree' : link.kind === 'info' ? 'info' : 'calculator';
-        // `node` deep-links into a tree via the existing /tree/:id/node/:nodeId route.
-        const href = route === 'tree' && link.node
-            ? `/tree/${link.id}/node/${link.node}`
-            : `/${route}/${link.id}`;
-        btn.addEventListener('click', () => router.navigate(href));
-        linkRow.appendChild(btn);
-    }
+    for (const link of links)
+        linkRow.appendChild(cardLinkButton(link));
     container.appendChild(linkRow);
 }
 function renderTreatment(container, treatment) {

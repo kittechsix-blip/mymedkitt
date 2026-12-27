@@ -1,4 +1,5 @@
 import { GCA_PAGES } from './new-content/gca-info.js';
+import { POST_LYTIC_BLEED_PAGES } from './new-content/post-lytic-bleed-info.js';
 import { SLE_PAGES } from './new-content/sle-info.js';
 import { VASC_PAGES } from './new-content/vasc-info.js';
 import { RHEUM_DX_PAGES } from './new-content/rheum-dx.js';
@@ -32917,6 +32918,7 @@ export const INFO_PAGES: Record<string, InfoPage> = {
   ...INFO_PAGES_BCT,
   ...INFO_PAGES_SBOV,
   ...GCA_PAGES,
+  ...POST_LYTIC_BLEED_PAGES,
   ...SLE_PAGES,
   ...VASC_PAGES,
   ...RHEUM_DX_PAGES,

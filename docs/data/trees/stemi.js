@@ -414,6 +414,7 @@ export const STEMI_NODES = [
         type: 'info',
         module: 4,
         title: 'Post-Fibrinolysis Management',
+        calculatorLinks: [{ id: 'post-lytic-bleed', label: 'Bleeding after tPA/TNK', kind: 'tree', slot: 'top', tone: 'critical' }],
         body: '**After administering fibrinolytic:**\n\n**1. Anticoagulation** (minimum 48 hours): [5][8][23]\n\u2022 [UFH](#/drug/ufh/stemi) weight-based bolus + infusion, OR\n\u2022 [Enoxaparin](#/drug/enoxaparin/stemi) (age-adjusted) \u2014 age-adjusted regimen and superiority over 48h UFH established in ExTRACT-TIMI 25 (n=20,506; death or nonfatal reinfarction 9.9% vs 12.0%, at the cost of more major bleeding) [34]\n\u2022 [Fondaparinux](#/drug/fondaparinux/stemi) 2.5 mg SC daily [5][8]\n\n**2. Transfer** to PCI-capable center for angiography: [5][8][23]\n\u2022 Within 3\u201324 hours (NOT within first 2\u20133 hours after lytics)\n\u2022 Rescue PCI if fibrinolysis fails (persistent symptoms/STE)\n\n**3. Monitor for reperfusion signs:**\n\u2022 Pain resolution\n\u2022 \u226550% ST-segment resolution within 60\u201390 min\n\u2022 Reperfusion arrhythmias (PVCs, AIVR)\n\n**AIVR** (accelerated idioventricular rhythm) \u2014 well-tolerated, self-limited. Do NOT treat with antidysrhythmics (may cause hemodynamic collapse). [24]',
         citation: [5, 8, 23, 24, 34],
         treatment: {

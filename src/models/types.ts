@@ -89,6 +89,10 @@ export interface DecisionNode {
     label: string;
     kind?: 'calculator' | 'tree' | 'info';
     node?: string;
+    /** 'top': a button right under the title. 'choices': a key among the answer buttons. Omitted: the usual row below the card. */
+    slot?: 'top' | 'choices';
+    /** Red (clinically dangerous) or orange (urgent) key; omitted: the plain button. */
+    tone?: 'critical' | 'urgent';
   }[];
   /** Feature 2: Progressive disclosure - When to use this node */
   whenToUse?: string;

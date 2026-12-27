@@ -11,6 +11,25 @@
 import type { GoldQuestion } from './search-heldout.ts';
 
 export const GOLD: GoldQuestion[] = [
+  // Bleeding after thrombolytics (2026-12-27)
+  { q: 'ICH after TNK', expect: ['tree:post-lytic-bleed', 'info:post-lytic-bleed-doses', 'node:post-lytic-bleed/plb-start', 'node:post-lytic-bleed/plb-ich'] },
+  { q: 'post tPA bleed', expect: ['tree:post-lytic-bleed', 'info:post-lytic-bleed-doses', 'node:post-lytic-bleed/plb-start', 'node:post-lytic-bleed/plb-ich'] },
+  { q: 'post thrombolysis ICH', expect: ['tree:post-lytic-bleed', 'info:post-lytic-bleed-doses', 'node:post-lytic-bleed/plb-start', 'node:post-lytic-bleed/plb-ich'] },
+  { q: 'tPA reversal', expect: ['tree:post-lytic-bleed', 'info:post-lytic-bleed-doses', 'node:post-lytic-bleed/plb-start', 'node:post-lytic-bleed/plb-ich'] },
+  { q: 'TNK reversal', expect: ['tree:post-lytic-bleed', 'info:post-lytic-bleed-doses', 'node:post-lytic-bleed/plb-start', 'node:post-lytic-bleed/plb-ich'] },
+  { q: 'alteplase bleeding reversal', expect: ['tree:post-lytic-bleed', 'info:post-lytic-bleed-doses', 'node:post-lytic-bleed/plb-start', 'node:post-lytic-bleed/plb-ich'] },
+  { q: 'bleeding after thrombolysis', expect: ['tree:post-lytic-bleed', 'info:post-lytic-bleed-doses', 'node:post-lytic-bleed/plb-start', 'node:post-lytic-bleed/plb-ich'] },
+  { q: 'symptomatic ICH after alteplase', expect: ['tree:post-lytic-bleed', 'info:post-lytic-bleed-doses', 'node:post-lytic-bleed/plb-start', 'node:post-lytic-bleed/plb-ich'] },
+  { q: 'hemorrhagic conversion', expect: ['tree:post-lytic-bleed', 'info:post-lytic-bleed-doses', 'node:post-lytic-bleed/plb-start', 'node:post-lytic-bleed/plb-ich'] },
+  { q: 'post thrombolysis hemorrhage dosing', expect: ['tree:post-lytic-bleed', 'info:post-lytic-bleed-doses', 'node:post-lytic-bleed/plb-start', 'node:post-lytic-bleed/plb-ich'] },
+  { q: 'lytic reversal', expect: ['tree:post-lytic-bleed', 'info:post-lytic-bleed-doses', 'node:post-lytic-bleed/plb-start', 'node:post-lytic-bleed/plb-ich'] },
+  { q: 'headache after tPA', expect: ['tree:post-lytic-bleed', 'info:post-lytic-bleed-doses', 'node:post-lytic-bleed/plb-start', 'node:post-lytic-bleed/plb-ich'] },
+  { q: 'neuro change after TNK', expect: ['tree:post-lytic-bleed', 'info:post-lytic-bleed-doses', 'node:post-lytic-bleed/plb-start', 'node:post-lytic-bleed/plb-ich'] },
+  { q: 'bleeding after lytics for PE', expect: ['tree:post-lytic-bleed', 'info:post-lytic-bleed-doses', 'node:post-lytic-bleed/plb-start', 'node:post-lytic-bleed/plb-ich'] },
+  { q: 'post thrombolysis ICB', expect: ['tree:post-lytic-bleed', 'info:post-lytic-bleed-doses', 'node:post-lytic-bleed/plb-start', 'node:post-lytic-bleed/plb-ich'] },
+  { q: 'ICB after TNK', expect: ['tree:post-lytic-bleed', 'info:post-lytic-bleed-doses', 'node:post-lytic-bleed/plb-start', 'node:post-lytic-bleed/plb-ich'] },
+  { q: 'brain bleed after tPA', expect: ['tree:post-lytic-bleed', 'info:post-lytic-bleed-doses', 'node:post-lytic-bleed/plb-start', 'node:post-lytic-bleed/plb-ich'] },
+  { q: 'TNK bleed dose', expect: ['tree:post-lytic-bleed', 'info:post-lytic-bleed-doses', 'node:post-lytic-bleed/plb-start', 'node:post-lytic-bleed/plb-ich'] },
   // Chief complaint hubs batch 3 and their consults
   { q: 'patient is blue with low sats what do I check', expect: ['tree:acute-cyanosis-hypoxemia-hub'] },
   { q: 'adult with yellow eyes what is the differential', expect: ['tree:acute-jaundice-hub'] },
