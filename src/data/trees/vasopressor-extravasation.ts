@@ -288,7 +288,7 @@ export const VASOPRESSOR_EXTRAVASATION_CRITICAL_ACTIONS = [
 
 export const VASOPRESSOR_EXTRAVASATION_CITATIONS: Citation[] = [
   { num: 1, text: 'DailyMed. Phentolamine Mesylate for Injection prescribing information. Hikma Pharmaceuticals USA Inc. Revised May 2022. https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=ed6c506c-5535-4b7c-ae1a-d63f09d796c9' },
-  { num: 2, text: 'Wang Y, et al. Summary of best evidence for safe management of vasopressors through peripheral intravenous catheters. BMC Nurs. 2025;24:1050. doi:10.1186/s12912-025-03635-3.' },
+  { num: 2, text: 'Chen G, Shen C, Pan C, et al. Summary of best evidence for safe management of vasopressors through peripheral intravenous catheters. BMC Nurs. 2025;24:1000. doi:10.1186/s12912-025-03635-3. PMID:40745303.' },
   { num: 3, text: 'Plum M, Moukhachen O. Alternative Pharmacological Management of Vasopressor Extravasation in the Absence of Phentolamine. P T. 2017;42(9):581-592. PMID:28890646; PMCID:PMC5565133.' },
   { num: 4, text: 'Wijesinghe N, et al. Topical nitroglycerin for management of peripheral extravasation of vasopressors: a case report. Oxf Med Case Reports. 2020;2020(8):omaa066. doi:10.1093/omcr/omaa066.' },
 ];
