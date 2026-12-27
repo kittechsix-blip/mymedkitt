@@ -41,6 +41,9 @@ const OPTS = `${SEL} .decision-card__options .btn-3d`;
 const ROUTE = 'dka'; // dka-start: option 0 "Confirmed DKA" -> dka-severity-assess
 async function open(w = 390, h = 780, route = ROUTE) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, serviceWorkers: 'block', hasTouch: true, isMobile: true });
+  // Test this build's consult text, not the live database: a consult waits for that reply with no time limit, so one slow reply timed this test out.
+  // An empty reply, not a refused one: a refused call logs console errors, which this file checks for.
+  await ctx.route(/supabase\.co/, (r) => r.fulfill({ status: 200, headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' }, contentType: 'application/json', body: '[]' }));
   await ctx.addInitScript(() => { localStorage.clear(); sessionStorage.clear(); localStorage.setItem('medkitt-legal-acknowledged', 'true'); localStorage.setItem('medkitt-legal-acknowledged-date', new Date().toISOString()); localStorage.setItem('medkitt-banner-dismissed', 'true'); });
   const page = await ctx.newPage(); const errs = [];
   page.on('pageerror', (e) => errs.push(String(e)));
