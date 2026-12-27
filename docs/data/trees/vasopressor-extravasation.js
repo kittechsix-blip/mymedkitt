@@ -57,7 +57,7 @@ export const VASOPRESSOR_EXTRAVASATION_NODES = [
         type: 'info',
         module: 1,
         title: 'Ischemia Present',
-        body: 'Treat as time-sensitive limb/skin ischemia.\n\nDo now:\n- Perform immediate rescue steps\n- Obtain [Phentolamine](#/drug/phentolamine/vasopressor extravasation) if alpha-adrenergic vasopressor involved\n- Escalate early to pharmacy, toxicology/poison center, and surgery/plastics for hand, foot, large-volume, delayed, or progressive ischemia\n- Reassess pain, color, temperature, capillary refill, sensation, motor function, and pulses every 15-30 minutes initially\n\nDo not delay surgical consultation for progressive ischemia while waiting to see whether pharmacologic treatment works.',
+        body: 'Treat as time-sensitive limb/skin ischemia.\n\nDo now:\n- Perform the [immediate rescue steps](#/info/vex-steps)\n- Obtain [Phentolamine](#/drug/phentolamine/vasopressor extravasation) if alpha-adrenergic vasopressor involved\n- Escalate early to pharmacy, toxicology/poison center, and surgery/plastics for hand, foot, large-volume, delayed, or progressive ischemia\n- Reassess pain, color, temperature, capillary refill, sensation, motor function, and pulses every 15-30 minutes initially\n\nDo not delay surgical consultation for progressive ischemia while waiting to see whether pharmacologic treatment works.',
         citation: [1, 2, 3],
         next: 'vex-agent',
         summary: 'Ischemia requires antidote plus early surgery/plastics escalation when location or progression is concerning.',
@@ -282,9 +282,9 @@ export const VASOPRESSOR_EXTRAVASATION_CRITICAL_ACTIONS = [
 ];
 export const VASOPRESSOR_EXTRAVASATION_CITATIONS = [
     { num: 1, text: 'DailyMed. Phentolamine Mesylate for Injection prescribing information. Hikma Pharmaceuticals USA Inc. Revised May 2022. https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=ed6c506c-5535-4b7c-ae1a-d63f09d796c9' },
-    { num: 2, text: 'Wang Y, et al. Summary of best evidence for safe management of vasopressors through peripheral intravenous catheters. BMC Nurs. 2025;24:1050. doi:10.1186/s12912-025-03635-3.' },
+    { num: 2, text: 'Chen G, Shen C, Pan C, et al. Summary of best evidence for safe management of vasopressors through peripheral intravenous catheters. BMC Nurs. 2025;24:1000. doi:10.1186/s12912-025-03635-3. PMID:40745303.' },
     { num: 3, text: 'Plum M, Moukhachen O. Alternative Pharmacological Management of Vasopressor Extravasation in the Absence of Phentolamine. P T. 2017;42(9):581-592. PMID:28890646; PMCID:PMC5565133.' },
-    { num: 4, text: 'Wijesinghe N, et al. Topical nitroglycerin for management of peripheral extravasation of vasopressors: a case report. Oxf Med Case Reports. 2020;2020(8):omaa066. doi:10.1093/omcr/omaa066.' },
+    { num: 4, text: 'Shrestha N, Acharya U, Shrestha PS, et al. Topical nitroglycerin for management of peripheral extravasation of vasopressors: a case report. Oxf Med Case Reports. 2020;2020(8):omaa066. doi:10.1093/omcr/omaa066.' },
 ];
 export const VASOPRESSOR_EXTRAVASATION_NODE_COUNT = VASOPRESSOR_EXTRAVASATION_NODES.length;
 export const VASOPRESSOR_EXTRAVASATION_MODULE_LABELS = ['Recognize', 'Antidote', 'Reassess', 'Disposition'];
