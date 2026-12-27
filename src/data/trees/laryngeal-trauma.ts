@@ -261,7 +261,7 @@ export const LARYNGEAL_TRAUMA_NODES: DecisionNode[] = [
         urgency: 'critical',
       },
     ],
-    summary: 'Grade I-II: observation. Grade III-IV: OR repair within 24h. Grade V: emergent surgical airway',
+    summary: 'Grade I-II: conservative care, observe at least 24h (ICU 24-48h). Grade III-IV: OR repair ideally within 24h, no later than 48h. Grade V: emergent surgical airway',
   },
 
   {
