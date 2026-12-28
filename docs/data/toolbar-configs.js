@@ -153,6 +153,16 @@ export const TOOLBAR_CONFIGS = {
         { id: 'atls-chest', label: 'Chest Sites', icon: '\u{1F4A8}', action: 'overlay', target: 'atls-chest' },
         { id: 'atls-stop', label: 'Stop', icon: '\u{1F6D1}', action: 'overlay', target: 'atls-stop' },
     ],
+    'molar-pregnancy': [
+        { id: 'molar-clues', label: 'Clues', icon: '🩺', action: 'jump', target: 'molar-suspect' },
+        { id: 'molar-hcg', label: 'hCG', icon: '📈', action: 'overlay', target: 'molar-hcg' },
+        { id: 'molar-us', label: 'Ultrasound', icon: '🔍', action: 'overlay', target: 'molar-us' },
+        { id: 'molar-emergencies', label: 'Emergencies', icon: '🚨', action: 'jump', target: 'molar-emergency' },
+        { id: 'molar-rh', label: 'Rh', icon: '🩸', action: 'jump', target: 'molar-rh' },
+        { id: 'molar-after', label: 'After a Mole', icon: '📅', action: 'jump', target: 'molar-after' },
+        { id: 'molar-steps', label: 'Steps', icon: '📋', action: 'overlay', target: 'molar-steps' },
+        { id: 'molar-stop', label: 'Stop', icon: '🛑', action: 'overlay', target: 'molar-stop' },
+    ],
     'ivf': [
         { id: 'ivf-cycle-day', label: 'Cycle Day', icon: '📅', action: 'calculator', target: 'ivf-cycle-day', pinned: true },
         { id: 'ivf-timeline', label: 'Timeline', icon: '⏱️', action: 'overlay', target: 'ivf-timeline', pinned: true },

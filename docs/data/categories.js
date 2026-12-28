@@ -2981,6 +2981,15 @@ export const DEFAULT_CATEGORIES = [
                 entryNodeId: 'pph-start',
             },
             {
+                id: 'molar-pregnancy',
+                title: 'Molar Pregnancy',
+                subtitle: 'Recognize → Stabilize → Evacuate → Follow hCG',
+                categoryId: 'ob-gyn',
+                version: '1.0',
+                nodeCount: 8,
+                entryNodeId: 'molar-start',
+            },
+            {
                 id: 'ivf',
                 title: 'IVF Complications',
                 subtitle: 'Stimulation, retrieval, transfer, early pregnancy, medication effects',

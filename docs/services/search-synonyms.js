@@ -6,6 +6,7 @@
 export const CONSULT_TITLE_ALIASES = {
     'etco2': ['ETCO2', 'EtCO2', 'end tidal', 'end-tidal CO2', 'end tidal CO2', 'capnography', 'capnogram', 'capnograph', 'waveform capnography', 'PETCO2', 'shark fin', 'curare cleft', 'no trace wrong place', 'CO2 detector', 'colorimetric CO2 detector'],
     'atls': ['ATLS', 'ATLS trauma', 'advanced trauma life support', 'trauma survey', 'xABCDE', 'ABCDE trauma', 'primary survey', 'secondary survey', 'trauma activation', 'trauma resuscitation', 'trauma numbers', 'Gustilo', 'Gustilo Anderson', 'open fracture grade', 'hemorrhage class', 'shock class', 'revised trauma score', 'injury severity score', 'neck zones'],
+    'molar-pregnancy': ['molar pregnancy', 'hydatidiform mole', 'mole pregnancy', 'complete mole', 'partial mole', 'gestational trophoblastic disease', 'GTD', 'gestational trophoblastic neoplasia', 'GTN', 'invasive mole', 'choriocarcinoma'],
     'ivf': ['IVF', 'IVF complications', 'in vitro fertilization', 'in vitro fertilisation', 'fertility treatment', 'fertility treatment complications', 'egg retrieval', 'oocyte retrieval', 'embryo transfer', 'ART', 'assisted reproduction', 'assisted reproductive technology', 'IUI', 'ovarian stimulation', 'hCG trigger', 'progesterone in oil', 'heterotopic', 'heterotopic pregnancy'],
     'hypertrophic-cardiomyopathy': ['hcm', 'hocm', 'hypertrophic obstructive cardiomyopathy', 'obstructive hcm'],
     'boxers-fracture': ['boxer fracture', 'boxers fracture', "boxer's fracture", '5th metacarpal neck fracture', 'fifth metacarpal neck fracture', '5th metacarpal fracture', 'fifth metacarpal fracture', 'metacarpal neck fracture', 'Jahss'],
@@ -114,6 +115,7 @@ export const CLINICAL_SYNONYMS = {
     'dress-syndrome': ['DRESS', 'DRESS syndrome', 'drug reaction with eosinophilia and systemic symptoms', 'drug reaction with eosinophilia', 'DIHS', 'drug induced hypersensitivity syndrome', 'drug rash with eosinophilia', 'DRESS steroid taper', 'RegiSCAR'],
     'lyme-disease': ['Lyme', 'borrelia', 'borreliosis', 'erythema migrans', 'bull\'s eye rash', 'bullseye rash', 'deer tick', 'blacklegged tick', 'ixodes', 'tick bite', 'tick bite prophylaxis', 'Lyme carditis', 'Lyme facial palsy', 'Lyme arthritis', 'SILC score'],
     'sudden-hearing-loss': ['sudden sensorineural hearing loss', 'SSNHL', 'sudden deafness', 'idiopathic hearing loss', 'sudden hearing loss first line treatment', 'Weber', 'Rinne', 'Rhrine', 'tuning fork', 'conductive versus sensorineural', 'blocked ear normal otoscopy', 'urgent audiometry', 'hearing loss steroids'],
+    'molar-pregnancy': [...CONSULT_TITLE_ALIASES['molar-pregnancy'], 'hCG over 100,000', 'very high hCG', 'very high hCG no IUP', 'hook effect', 'hook effect hCG', 'preeclampsia before 20 weeks', 'uterus large for dates', 'grape like vesicles', 'bleeding after molar pregnancy'],
     'ivf': [...CONSULT_TITLE_ALIASES['ivf'], 'egg retrieval bleeding', 'bleeding after egg retrieval', 'pain after embryo transfer', 'embryo transfer pain', 'IVF pregnancy bleeding', 'IVF ectopic', 'fertility drugs side effects', 'progesterone injection', 'PIO', 'frozen embryo transfer', 'FET', 'fresh transfer', 'luteal support', 'trigger shot', 'false positive pregnancy test hCG trigger', 'clomiphene', 'letrozole fertility', 'gonadotropins', 'Menopur', 'ganirelix', 'cetrorelix', 'ovarian torsion IVF', 'OHSS timing', 'IVF clot', 'IVF stroke'],
     'hypertrophic-cardiomyopathy': [...CONSULT_TITLE_ALIASES['hypertrophic-cardiomyopathy'], 'LVOTO', 'LVOT obstruction', 'systolic anterior motion', 'IHSS', 'septal hypertrophy', 'exertional syncope', 'HCM shock', 'HCM ECG'],
     'boxers-fracture': [...CONSULT_TITLE_ALIASES['boxers-fracture'], 'ulnar gutter', 'metacarpal reduction', 'punched a wall', 'punched a wall hand', 'punch injury hand'],
@@ -265,6 +267,7 @@ export function withSearchVocabulary(input) {
         if (n.treeId === 'afib-rvr' && n.id === 'afib-oral-preserved')
             keywords.push('oral load', 'IV to PO', 'drip to oral', 'oral diltiazem', 'oral metoprolol', 'AFib RVR PO');
         const text = [n.title, n.summary, n.body, n.recommendation].join(' ');
+        // Question search only: a plain "snowstorm" keeps opening the eye page it opens today.
         // Expand standalone abbreviations across conditions, keeping the named condition in the question.
         if (/\bBP\b/.test(text))
             keywords.push('blood pressure');
@@ -290,6 +293,9 @@ export function withSearchVocabulary(input) {
         }
     }
     for (const section of input.info) {
+        // Question search only: a plain "snowstorm" keeps opening the eye page it opens today.
+        if (section.p === 'molar-us' && section.a === 'trick-cluster-of-cysts')
+            searchTerms[`info:${section.p}#${section.a}`] = { keywords: ['snowstorm ultrasound uterus'] };
         const abbrevs = standardAbbreviations(section.h + ' ' + section.t);
         if (abbrevs.length) {
             const key = `info:${section.p}#${section.a}`;
