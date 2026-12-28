@@ -171,7 +171,7 @@ export const CROUP_NODES: DecisionNode[] = [
       {
         label: 'Not improving or worsening',
         description: 'No response to treatment, clinical deterioration',
-        next: 'croup-admit',
+        next: 'croup-failure-tx',
       },
     ],
   
