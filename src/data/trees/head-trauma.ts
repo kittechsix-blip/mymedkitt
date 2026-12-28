@@ -716,7 +716,7 @@ Dose tool: [PCC dosing](#/calculator/pcc-dosing).`,
     type: 'result',
     module: 6,
     title: 'Thrombin Inhibitor Head Bleed (Dabigatran)',
-    body: `**FIRST:** [idarucizumab](#/drug/idarucizumab/dabigatran reversal) 5 g IV, given as two 2.5 g doses no more than 15 minutes apart. It is a specific antibody fragment; onset is within minutes [15].
+    body: `**FIRST:** [idarucizumab](#/drug/idarucizumab/dabigatran reversal) 5 g IV, given as two 2.5 g vials consecutively, one right after the other (two back-to-back infusions or bolus injections). It is a specific antibody fragment; onset is within minutes [15].
 
 **IF UNAVAILABLE:** 4-factor PCC, 50 units/kg (maximum 5,000 units) IV, with hemodialysis as an option [15].
 
