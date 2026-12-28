@@ -65,7 +65,7 @@ export const UNILATERAL_LEG_SWELLING_HUB_NODES: DecisionNode[] = [
     body: '**A cold, pulseless, painful limb is acute limb ischemia \u2014 time-critical.** The classic **6 Ps**: Pain, Pallor, Pulselessness, Poikilothermia (cold), Paresthesia, Paralysis. Paresthesia and paralysis mark a threatened/immediately-threatened limb (Rutherford IIa/IIb). Swelling can coexist (reperfusion, coexisting venous disease). **Check pulses / Doppler signals in BOTH legs.**',
     options: [
       { label: 'Cold / pulseless \u00B1 sensorimotor deficit', description: 'Treat as acute limb ischemia', next: 'uls-ischemia-verdict', urgency: 'critical' },
-      { label: 'Warm limb with palpable/Doppler pulses', description: 'Ischemia excluded \u2014 move on', next: 'uls-ischemia-excluded', urgency: 'routine' },
+      { label: 'Warm limb with palpable pulses, equal to the other leg', description: 'Ischemia excluded \u2014 move on', next: 'uls-ischemia-excluded', urgency: 'routine' },
     ],
     citation: [2],
     summary: '6 Ps + absent pulses = acute limb ischemia; sensorimotor deficit = threatened limb. Check both legs.',
