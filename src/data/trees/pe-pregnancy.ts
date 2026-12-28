@@ -222,7 +222,7 @@ export const PE_PREGNANCY_NODES: DecisionNode[] = [
     type: 'info',
     module: 4,
     title: 'LMWH Dosing',
-    body: '**[Enoxaparin](#/drug/enoxaparin/pregnancy) Dosing:**\n\n• **Therapeutic:** 1 mg/kg SC BID (preferred in pregnancy)\n• Once-daily dosing less preferred due to pharmacokinetics\n\n**Monitoring:**\n• Anti-Xa levels (target 0.6-1.0 U/mL at 4h post-dose)\n• Check monthly or with significant weight changes\n• Adjust dose as pregnancy progresses (weight gain)\n\n**Duration:**\n• Throughout pregnancy\n• At least 6 weeks postpartum\n• Minimum 3 months total treatment\n\n**Peripartum Management:**\n• Hold LMWH 24h before planned delivery\n• Regional anesthesia safe 12-24h after last dose [1][2][6]',
+    body: '**[Enoxaparin](#/drug/enoxaparin/pregnancy) Dosing:**\n\n• **Therapeutic:** 1 mg/kg SC BID (preferred in pregnancy)\n• Once-daily dosing less preferred due to pharmacokinetics\n\n**Monitoring:**\n• Anti-Xa levels (target 0.6-1.0 U/mL at 4h post-dose)\n• Check monthly or with significant weight changes\n• Adjust dose as pregnancy progresses (weight gain)\n\n**Duration:**\n• Throughout pregnancy\n• At least 6 weeks postpartum\n• Minimum 3 months total treatment\n\n**Peripartum Management:**\n• Hold LMWH 24h before planned delivery\n• Regional (neuraxial) anesthesia: wait at least 24h after the last therapeutic dose [1][2][6]',
     citation: [1, 2, 6],
     treatment: {
       firstLine: {
