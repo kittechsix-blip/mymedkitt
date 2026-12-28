@@ -4940,7 +4940,7 @@ const METOPROLOL = {
         'Avoid pure beta-blockers (propranolol, metoprolol, esmolol) in acute cocaine toxicity; mixed alpha/beta agents (labetalol, carvedilol): evidence conflicts, not first line; benzodiazepine first, then a vasodilator (nitroglycerin)',
         'Intermittent dosing naturally encourages dose-by-dose reassessment \u2014 advantage over continuous infusions in unstable patients',
     ],
-    monitoring: 'Heart rate and blood pressure before each IV dose. Hold if SBP <90 or HR <55.',
+    monitoring: 'Heart rate and blood pressure before each IV dose. Hold if SBP <100 or HR <55.',
     notes: 'First-line for A-Fib rate control (Class 1 recommendation). Preferred in patients with CAD or compensated HFrEF. Many critically ill patients develop AF due to increased sympathetic tone \u2014 beta-blockers address the underlying physiological problem. A retrospective ICU study found lower failure rates with metoprolol vs diltiazem.',
     citations: [
         'Joglar JA, et al. 2023 ACC/AHA/ACCP/HRS Guideline for AF. J Am Coll Cardiol. 2024;83(1):109-279.',
