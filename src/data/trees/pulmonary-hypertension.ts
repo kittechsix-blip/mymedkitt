@@ -161,7 +161,7 @@ Pick the closest picture. If the pump and line are working and the patient is st
 
 **IF THE PUMP ITSELF FAILED:** the label says the patient should have access to a backup infusion pump and infusion sets [11], and patients are taught to carry backup supplies [8][10]. Ask the patient or family for them.
 
-**SUBCUTANEOUS TREPROSTINIL:** the PHA checklist gives the same steps for Remodulin [7]. Whether to move a subcutaneous infusion to an IV route is a decision for the PH specialist [7][12].
+**SUBCUTANEOUS TREPROSTINIL:** the PHA checklist writes its emergency statement and its IV steps for intravenous Flolan, Veletri or Remodulin; it gives no steps for a failed subcutaneous site [7]. Do not stop the infusion: abrupt withdrawal can worsen PAH [12]. Ask the patient or family for the backup pump and subcutaneous infusion sets [12] and call the PH specialist now. Whether to re-site the subcutaneous infusion or move to an IV route is the PH specialist's decision [7][12].
 
 **PERIPHERAL IV IS A BRIDGE:** peripheral IV infusion of treprostinil for more than a few hours increases the risk of thrombophlebitis [12]. Plan for central access with the PH team.
 
