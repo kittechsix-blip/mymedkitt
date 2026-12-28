@@ -733,6 +733,7 @@ export const TOOLBAR_CONFIGS = {
         { id: 'cardioversion', label: 'Cardiovert', icon: '⚡', action: 'jump', target: 'afib-cardioversion-protocol' },
         { id: 'rate-control', label: 'Rate Ctrl', icon: '💓', action: 'jump', target: 'afib-stable-drugs' },
         { id: 'chadsvasc', label: 'CHA₂DS₂', icon: '❤️', action: 'calculator', target: 'cha2ds2vasc' },
+        { id: 'oral-dose', label: 'Oral Dose', icon: '💊', action: 'jump', target: 'afib-oral-ef' },
     ],
     'right-heart-failure': [
         { id: 'spesi', label: 'sPESI', icon: '📋', action: 'calculator', target: 'spesi' },

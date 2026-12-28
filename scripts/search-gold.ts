@@ -11,6 +11,14 @@
 import type { GoldQuestion } from './search-heldout.ts';
 
 export const GOLD: GoldQuestion[] = [
+  // First oral dose after IV rate control in AF (2026-12-28)
+  { q: 'oral load after IV diltiazem', expect: ['node:afib-rvr/afib-oral-preserved', 'node:afib-rvr/afib-oral-ef', 'node:afib-rvr/afib-oral-hfref', 'drug:diltiazem'] },
+  { q: 'diltiazem IV to PO', expect: ['node:afib-rvr/afib-oral-preserved', 'node:afib-rvr/afib-oral-ef', 'node:afib-rvr/afib-oral-hfref', 'drug:diltiazem'] },
+  { q: 'diltiazem drip to oral', expect: ['node:afib-rvr/afib-oral-preserved', 'node:afib-rvr/afib-oral-ef', 'node:afib-rvr/afib-oral-hfref', 'drug:diltiazem'] },
+  { q: 'metoprolol IV to PO', expect: ['node:afib-rvr/afib-oral-preserved', 'node:afib-rvr/afib-oral-ef', 'node:afib-rvr/afib-oral-hfref', 'drug:metoprolol'] },
+  { q: 'afib oral dose after rate control', expect: ['node:afib-rvr/afib-oral-preserved', 'node:afib-rvr/afib-oral-ef', 'node:afib-rvr/afib-oral-hfref', 'drug:diltiazem'] },
+  { q: 'oral diltiazem afib', expect: ['node:afib-rvr/afib-oral-preserved', 'node:afib-rvr/afib-oral-ef', 'node:afib-rvr/afib-oral-hfref', 'drug:diltiazem'] },
+  { q: 'afib rvr PO', expect: ['node:afib-rvr/afib-oral-preserved', 'node:afib-rvr/afib-oral-ef', 'node:afib-rvr/afib-oral-hfref', 'drug:diltiazem'] },
   // Bleeding after thrombolytics (2026-12-27)
   { q: 'ICH after TNK', expect: ['tree:post-lytic-bleed', 'info:post-lytic-bleed-doses', 'node:post-lytic-bleed/plb-start', 'node:post-lytic-bleed/plb-ich'] },
   { q: 'post tPA bleed', expect: ['tree:post-lytic-bleed', 'info:post-lytic-bleed-doses', 'node:post-lytic-bleed/plb-start', 'node:post-lytic-bleed/plb-ich'] },

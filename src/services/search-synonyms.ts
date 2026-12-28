@@ -264,6 +264,8 @@ export function withSearchVocabulary(input: BuildInput): BuildInput {
   for (const n of input.nodes) {
     const keywords: string[] = [];
     if (n.treeId === 'peds-submersion' && NONFATAL_SUBMERSION.has(n.id)) keywords.push('nonfatal drowning');
+    // The bedside words for the AFib oral step: none of them is how the card itself is written.
+    if (n.treeId === 'afib-rvr' && n.id === 'afib-oral-preserved') keywords.push('oral load', 'IV to PO', 'drip to oral', 'oral diltiazem', 'oral metoprolol', 'AFib RVR PO');
     const text = [n.title, n.summary, n.body, n.recommendation].join(' ');
     // Expand standalone abbreviations across conditions, keeping the named condition in the question.
     if (/\bBP\b/.test(text)) keywords.push('blood pressure');

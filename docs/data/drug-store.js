@@ -2844,13 +2844,17 @@ const DILTIAZEM = {
     name: 'Diltiazem',
     genericName: 'Diltiazem hydrochloride',
     drugClass: 'Nondihydropyridine calcium channel blocker',
-    route: 'IV',
+    route: 'IV / PO',
     indications: ['A-Fib / A-Flutter rate control', 'Supraventricular tachycardia'],
     dosing: [
         {
             indication: 'A-Fib rate control (acute)',
             regimen: 'Initial bolus: 0.25 mg/kg IV over 2 min (typically 20-25 mg). If inadequate response after 15 min, second bolus: 0.35 mg/kg IV over 2 min. Then continuous infusion: 5-15 mg/hr, titrate to heart rate.',
             weightCalc: [{ dosePerKg: 0.25, unit: 'mg', label: 'Initial bolus' }, { dosePerKg: 0.35, unit: 'mg', label: 'Second bolus (if needed)' }],
+        },
+        {
+            indication: 'A-Fib oral dose after IV (IV to PO)',
+            regimen: '**After IV bolus:** immediate-release 30-60 mg PO within 30 min of rate control\n**Then:** 30-60 mg four times daily, or extended-release 120-240 mg daily\n**Infusion 3 mg/h:** 120 mg/day\n**Infusion 5 mg/h:** 180 mg/day\n**Infusion 7 mg/h:** 240 mg/day\n**Infusion 11 mg/h:** 360 mg/day\nInfusion equivalents are total oral diltiazem per day; the label gives none for other rates. Not for EF 40% or lower or decompensated heart failure. No oral dose if systolic BP is below 90.',
         },
     ],
     contraindications: [
@@ -2874,6 +2878,9 @@ const DILTIAZEM = {
     citations: [
         'Joglar JA, et al. 2023 ACC/AHA/ACCP/HRS Guideline for AF. J Am Coll Cardiol. 2024;83(1):109-279.',
         'Wigginton JG, et al. 2025 AHA Guidelines: Adult Advanced Life Support. Circulation. 2025;152(16_suppl_2):S538-S577.',
+        'Stiell IG, et al. 2021 CAEP Acute Atrial Fibrillation/Flutter Best Practices Checklist. CJEM.',
+        'Diltiazem hydrochloride injection label (Hikma). DailyMed.',
+        'Diltiazem immediate-release tablet label. DailyMed.',
     ],
 };
 const DOXYCYCLINE = {
@@ -4896,7 +4903,7 @@ const METRONIDAZOLE = {
 const METOPROLOL = {
     id: 'metoprolol',
     name: 'Metoprolol',
-    genericName: 'Metoprolol tartrate (IV) / Metoprolol succinate (PO)',
+    genericName: 'Metoprolol tartrate / Metoprolol succinate',
     drugClass: 'Beta-1 selective adrenergic blocker',
     route: 'IV / PO',
     indications: ['A-Fib / A-Flutter rate control', 'Hypertension', 'Heart failure (compensated, oral succinate)', 'Post-MI'],
@@ -4912,6 +4919,10 @@ const METOPROLOL = {
         {
             indication: 'ACS / NSTEMI (anti-ischemic)',
             regimen: 'IV: 5 mg IV push over 2 min, repeat every 5 min × 3 doses (total 15 mg). Hold if HR <60 or SBP <100. PO: 25-50 mg PO q6h starting 15 min after last IV dose. Target HR: <70 bpm. Transition to metoprolol succinate 50-200 mg daily for long-term.',
+        },
+        {
+            indication: 'A-Fib first oral dose after IV (IV to PO)',
+            regimen: '**First oral dose:** tartrate 25-50 mg PO within 30 min of IV rate control\n**Then:** tartrate 25-50 mg twice daily\n**EF 40% or lower:** succinate 25 mg daily (NYHA II) or 12.5 mg daily (more severe), compensated only\nNo oral metoprolol if systolic BP is below 100, or with severe bradycardia, 2nd or 3rd degree heart block or decompensated heart failure.',
         },
     ],
     contraindications: [
@@ -4935,6 +4946,9 @@ const METOPROLOL = {
         'Joglar JA, et al. 2023 ACC/AHA/ACCP/HRS Guideline for AF. J Am Coll Cardiol. 2024;83(1):109-279.',
         'Wigginton JG, et al. 2025 AHA Guidelines: Adult Advanced Life Support. Circulation. 2025;152(16_suppl_2):S538-S577.',
         'Moskowitz A, et al. Management of AF with RVR in the ICU. Shock. 2017;48(4):436-440.',
+        'Stiell IG, et al. 2021 CAEP Acute Atrial Fibrillation/Flutter Best Practices Checklist. CJEM.',
+        'Metoprolol tartrate tablet label. DailyMed.',
+        'Metoprolol succinate extended-release label. DailyMed.',
     ],
 };
 const METOLAZONE = {
