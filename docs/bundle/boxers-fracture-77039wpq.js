@@ -20,7 +20,7 @@ import"./shared-qab3xfew.js";var e=["Exam","Films","Decide","Reduce","Splint"],t
 • Discuss IV antibiotics with hand surgery.
 • Simple oral prophylaxis alone is inadequate for suspected deep involvement. [2][3]
 
-[Bite consult ↗](#/tree/mammalian-bite)`,citation:[2,3],safetyLevel:"critical",options:[{label:"Read the films",next:"boxer-films"}]},{id:"boxer-rotation",type:"question",module:1,title:"Check rotation before the angle",body:`**1. Localize**
+[Bite consult: human bite ↗](#/tree/mammalian-bite/node/mb-human)`,citation:[2,3],safetyLevel:"critical",options:[{label:"Read the films",next:"boxer-films"}]},{id:"boxer-rotation",type:"question",module:1,title:"Check rotation before the angle",body:`**1. Localize**
 • This pathway covers the adult fifth metacarpal neck.
 • Ask timing, mechanism, hand dominance, grip demands, prior deformity and baseline function.
 • Palpate the entire fifth ray, neighboring rays, hamate and carpometacarpal (CMC) joints.

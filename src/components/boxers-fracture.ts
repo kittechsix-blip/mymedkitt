@@ -22,7 +22,7 @@ export function assessBoxer(a: string[]) {
   return risk==='yes'?'Emergency hand evaluation now. Address wound, bite or threatened limb before routine reduction. [1,2]':
 rotation==='yes'||unstable==='yes'?'Urgent hand assessment. Document rotation and neurovascular status. Protect alignment. Discuss correction or fixation now. [1,4,5]':
 fit==='no'?'Outside this pathway. Assess associated injury and obtain appropriate specialist advice. [4,5]':
-angle==='high'||context==='yes'?'Discuss with hand surgery before disposition. This conservative review trigger includes 70°, which one trial included. It is not an automatic reduction or surgery threshold. [4,6,7]':
+angle==='high'||context==='yes'?'Discuss with hand surgery before disposition. One trial treated fractures up to 70° without reduction, so 70° is a reason to talk to hand surgery, not an automatic reason to reduce or operate. [4,6,7]':
 a.length !== 6 || a.includes('')?'Incomplete assessment. Check open injury, perfusion, function, alignment and films before selecting care.':
 angle==='mid'?'Gray zone. Early motion with buddy support is evidence-based in selected stable, nonrotated injuries. Review function, measurement and local hand guidance before choosing. [1,6,7]':
 'Consider buddy support and early active motion. A gutter can provide protection or comfort. Confirm a safe discharge plan. [1,6,7]';

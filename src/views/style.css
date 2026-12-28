@@ -13192,6 +13192,7 @@ body:has(> .contextual-toolbar) footer.legal-footer {
 .boxer-tool input { flex:none; width:21px; height:21px; margin:0; accent-color:#8a3324; }
 .boxer-tool__answer { margin:12px 0; padding:12px; background:#faf4eb; border-left:4px solid #8a3324; }
 .boxer-tool__answer p { margin:0; }
+.boxer-tool__answer .cite-link { vertical-align: baseline; top: -0.5em; line-height: 0; margin-block: -22px; }
 .boxer-tool__answer.boxer-alert { color:#901818; background:#fff0eb; border-color:#b22222; }
 .boxer-tool__answer.boxer-ok { color:#164c24; background:#edf6ed; border-color:#228b22; }
 .boxer-tool > button { display:block; min-height:44px; }
