@@ -238,7 +238,7 @@ export const CHEST_PAIN_HUB_NODES: DecisionNode[] = [
     title: 'PE - Step 2 (LOW prob): PERC',
     body: 'Only in **low pretest probability**. Open **PERC** in the toolbar. All 8 criteria must be negative to rule out PE with no testing: age <50, HR <100, SpO2 \u226595%, no hemoptysis, no estrogen, no prior VTE, no unilateral leg swelling, no recent surgery/trauma.',
     options: [
-      { label: 'PERC negative (all 8 met)', description: 'PE ruled OUT - no D-dimer, no CT', next: 'cp-pe-excluded', urgency: 'routine' },
+      { label: 'PERC negative (none of the 8 risk items present)', description: 'PE ruled OUT - no D-dimer, no CT', next: 'cp-pe-excluded', urgency: 'routine' },
       { label: 'PERC positive (any criterion fails)', description: 'Age-adjusted D-dimer', next: 'cp-pe-ddimer', urgency: 'urgent' },
     ],
     citation: [6],
