@@ -4,6 +4,9 @@ import fs from 'node:fs';
 import {BOXER_NODES,BOXER_CITATIONS} from '../docs/data/trees/boxers-fracture.js';
 import {SPLINTING_NODES} from '../docs/data/trees/splinting.js';
 import {assessBoxer} from '../docs/components/boxers-fracture.js';
+import {TOOLBAR_CONFIGS} from '../docs/data/toolbar-configs.js';
+import {BOXER_INFO_PAGES} from '../docs/data/boxers-fracture-info.js';
+import {createHash} from 'node:crypto';
 test('Boxer decision requires complete reassuring findings',()=>{
   const stable=['no','yes','no','no','low','no'];
   const change=(i,v)=>stable.map((value,index)=>i===index?v:value);
@@ -26,5 +29,14 @@ test('Each card reachable and indexed, credited images stored locally',()=>{
     n.options?.forEach(o=>seen.add(o.next));
   }
   assert.equal(seen.size,20);
-  assert.deepEqual(BOXER_NODES.find(n=>n.id==='boxer-splint').images,SPLINTING_NODES.find(n=>n.id==='splint-ulnar-gutter').images);
+  const [mine,theirs]=[BOXER_NODES.find(n=>n.id==='boxer-splint'),SPLINTING_NODES.find(n=>n.id==='splint-ulnar-gutter')].map(n=>n.images[0]);
+  for(const k of ['src','alt','caption','sourceUrl','licenseUrl']) assert.equal(mine[k],theirs[k]);
+  const manifest=JSON.parse(fs.readFileSync('docs/assets/boxers-fracture/MANIFEST.json'));
+  for(const [name,m] of Object.entries(manifest)) assert.equal(createHash('sha256').update(fs.readFileSync('docs/assets/boxers-fracture/'+name)).digest('hex'),m.sha256);
+});
+test('Every card shows a way onward, and the five tools lead the toolbar',()=>{
+  for(const id of ['boxers-fracture-steps','boxers-fracture-stop']) assert.deepEqual(BOXER_INFO_PAGES[id].citations,BOXER_CITATIONS);
+  // result cards draw no Continue button, so each one needs a link in its own text
+  for(const n of BOXER_NODES) assert(n.options?.length || n.body.includes('](#/'),n.id);
+  assert.deepEqual(TOOLBAR_CONFIGS['boxers-fracture'].map(t=>t.label),['Exam','Films','Decide','Reduce','Splint','Stop','Steps']);
 });

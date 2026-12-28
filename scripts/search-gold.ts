@@ -314,4 +314,13 @@ export const GOLD: GoldQuestion[] = [
   { q: 'next step pneumothorax', expect: ['tree:pneumothorax', 'info:ptx-summary'] },
   { q: 'dka next step in management', expect: ['tree:dka'] },
   { q: 'workup syncope', expect: ['tree:syncope', 'info:syncope-summary'] },
+  // Boxer's fracture, and the ulnar gutter splint it is treated in
+  { q: 'boxer\'s fracture', expect: ['tree:boxers-fracture', 'node:boxers-fracture/boxer-exam'] },
+  { q: 'boxers fracture', expect: ['tree:boxers-fracture', 'node:boxers-fracture/boxer-exam'] },
+  { q: '5th metacarpal fracture', expect: ['tree:boxers-fracture', 'node:boxers-fracture/boxer-exam'] },
+  { q: 'metacarpal neck fracture', expect: ['tree:boxers-fracture', 'node:boxers-fracture/boxer-exam'] },
+  { q: 'punched a wall hand', expect: ['tree:boxers-fracture', 'node:boxers-fracture/boxer-exam'] },
+  { q: 'ulnar gutter', expect: ['node:splinting/splint-ulnar-gutter', 'node:boxers-fracture/boxer-splint'] },
+  { q: 'ulnar gutter position', expect: ['node:splinting/splint-ulnar-gutter', 'node:boxers-fracture/boxer-splint'] },
+  { q: 'jahss maneuver', expect: ['node:boxers-fracture/boxer-reduce', 'node:boxers-fracture/boxer-jahss', 'info:tricks-ortho'] },
 ];

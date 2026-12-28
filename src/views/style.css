@@ -13188,6 +13188,11 @@ body:has(> .contextual-toolbar) footer.legal-footer {
 .boxer-tool { padding: 0 16px 14px; }
 .boxer-tool label { display:block; min-height:44px; margin-top:10px; font:600 16px/1.4 system-ui; }
 .boxer-tool select { display:block; width:100%; margin-top:5px; padding:9px; font:inherit; min-height:46px; color:inherit; background:white; border:1px solid #8a3324; border-radius:9px; }
-.boxer-tool input { width:21px; height:21px; margin-right:10px; vertical-align:middle; accent-color:#8a3324; }
-.boxer-tool p { padding:12px; background:#faf4eb; border-left:4px solid #8a3324; }
-.boxer-tool .boxer-alert { color:#901818; background:#fff0eb; border-color:#b22222; }
+.boxer-tool label:has(input) { display:flex; gap:10px; align-items:flex-start; }
+.boxer-tool input { flex:none; width:21px; height:21px; margin:0; accent-color:#8a3324; }
+.boxer-tool__answer { margin:12px 0; padding:12px; background:#faf4eb; border-left:4px solid #8a3324; }
+.boxer-tool__answer p { margin:0; }
+.boxer-tool__answer.boxer-alert { color:#901818; background:#fff0eb; border-color:#b22222; }
+.boxer-tool__answer.boxer-ok { color:#164c24; background:#edf6ed; border-color:#228b22; }
+.boxer-tool > button { display:block; min-height:44px; }
+.boxer-tool small { display:block; margin-top:10px; font:13px/1.4 system-ui; }

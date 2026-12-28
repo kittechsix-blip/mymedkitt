@@ -173,6 +173,15 @@ export const TOOLBAR_CONFIGS = {
         { id: 'rhythm', label: 'Rhythm', icon: '💓', action: 'jump', target: 'hcm-rhythm' },
         { id: 'dispo', label: 'Dispo', icon: '✓', action: 'jump', target: 'hcm-dispo' },
     ],
+    'boxers-fracture': [
+        { id: 'boxer-exam', label: 'Exam', icon: '📋', action: 'jump', target: 'boxer-exam', pinned: true },
+        { id: 'boxer-films', label: 'Films', icon: '🔍', action: 'jump', target: 'boxer-films', pinned: true },
+        { id: 'boxer-decide', label: 'Decide', icon: '⚖', action: 'jump', target: 'boxer-decide', pinned: true },
+        { id: 'boxer-reduce', label: 'Reduce', icon: '🔄', action: 'jump', target: 'boxer-reduce', pinned: true },
+        { id: 'boxer-splint', label: 'Splint', icon: '🩹', action: 'jump', target: 'boxer-splint', pinned: true },
+        { id: 'stop', label: 'Stop', icon: '🛑', action: 'overlay', target: 'boxers-fracture-stop' },
+        { id: 'boxer-steps', label: 'Steps', icon: '🧾', action: 'overlay', target: 'boxers-fracture-steps' },
+    ],
     'extrapyramidal-symptoms': [
         { id: 'eps-start', label: 'Steps', icon: '📋', action: 'jump', target: 'eps-start', pinned: true },
         { id: 'eps-patterns', label: 'Patterns', icon: '⏱', action: 'jump', target: 'eps-patterns', pinned: true },

@@ -1,4 +1,5 @@
 import { GCA_PAGES } from './new-content/gca-info.js';
+import { BOXER_INFO_PAGES } from './boxers-fracture-info.js';
 import { SLE_PAGES } from './new-content/sle-info.js';
 import { VASC_PAGES } from './new-content/vasc-info.js';
 import { RHEUM_DX_PAGES } from './new-content/rheum-dx.js';
@@ -2534,7 +2535,7 @@ const SPLINT_SUMMARY: InfoPage = {
     },
     {
       heading: 'Image Credits',
-      body: '\u2022 **Sugar-tong splint diagram:** original myMedKitt work (Kittech Six).\n\u2022 **Ulnar gutter splint diagram:** original myMedKitt work (Kittech Six).',
+      body: '\u2022 **Sugar-tong splint diagram:** original myMedKitt work (Kittech Six).\n\u2022 **Ulnar gutter splint photographs:** Kaynak et al., Fig. 1, [BMC Musculoskeletal Disorders](https://doi.org/10.1186/s12891-019-2556-6), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), unchanged.',
     },
   ],
   citations: [
@@ -32852,6 +32853,7 @@ export const INFO_PAGES: Record<string, InfoPage> = {
   ...IVF_INFO_PAGES,
   ...ATLS_INFO_PAGES,
   ...ETCO2_INFO_PAGES,
+  ...BOXER_INFO_PAGES,
   'hypertrophic-cardiomyopathy-steps': {
     id: 'hypertrophic-cardiomyopathy-steps', title: 'HCM • Steps', subtitle: 'Adult', citations: hcmReferences,
     sections: [

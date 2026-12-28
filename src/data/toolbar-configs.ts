@@ -216,6 +216,8 @@ export const TOOLBAR_CONFIGS: Record<string, ToolbarItem[]> = {
     { id: 'boxer-decide', label: 'Decide', icon: '⚖', action: 'jump', target: 'boxer-decide', pinned: true },
     { id: 'boxer-reduce', label: 'Reduce', icon: '🔄', action: 'jump', target: 'boxer-reduce', pinned: true },
     { id: 'boxer-splint', label: 'Splint', icon: '🩹', action: 'jump', target: 'boxer-splint', pinned: true },
+    { id: 'stop', label: 'Stop', icon: '🛑', action: 'overlay', target: 'boxers-fracture-stop' },
+    { id: 'boxer-steps', label: 'Steps', icon: '🧾', action: 'overlay', target: 'boxers-fracture-steps' },
   ],
   'extrapyramidal-symptoms': [
     { id: 'eps-start', label: 'Steps', icon: '📋', action: 'jump', target: 'eps-start', pinned: true },

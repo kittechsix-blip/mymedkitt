@@ -627,6 +627,10 @@ async function loadHardcodedFallback(treeId) {
             const m = await import('../data/trees/calcium-disorders.js');
             return { nodes: m.CALCIUM_DISORDERS_NODES, entryNodeId: 'ca-start', categoryId: 'nephro-rheum-endo', moduleLabels: m.CALCIUM_DISORDERS_MODULE_LABELS, citations: m.CALCIUM_DISORDERS_CITATIONS, criticalActions: m.CALCIUM_DISORDERS_CRITICAL_ACTIONS };
         },
+        'boxers-fracture': async () => {
+            const m = await import('../data/trees/boxers-fracture.js');
+            return { nodes: m.BOXER_NODES, entryNodeId: 'boxer-exam', categoryId: 'orthopedics', moduleLabels: m.BOXER_MODULE_LABELS, citations: m.BOXER_CITATIONS, criticalActions: m.BOXER_CRITICAL_ACTIONS };
+        },
         'extrapyramidal-symptoms': async () => {
             const m = await import('../data/trees/extrapyramidal-symptoms.js');
             return { nodes: m.EPS_NODES, entryNodeId: 'eps-start', categoryId: 'psychiatry', moduleLabels: m.EPS_MODULE_LABELS, citations: m.EPS_CITATIONS, criticalActions: m.EPS_CRITICAL_ACTIONS };

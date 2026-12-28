@@ -1,3 +1,4 @@
+import { mountBoxerTool } from './boxers-fracture.js';
 import { mountEpsTools } from './eps.js';
 import { mountPegTool, resetPegTool } from './peg-tube.js';
 import { obPanel } from './ob-patient.js';
@@ -842,6 +843,8 @@ function renderFlow(container) {
                 router.navigate('/');
             },
         });
+        if (currentTreeId === 'boxers-fracture')
+            mountBoxerTool(activeCard, currentNode.id);
         if (currentTreeId === 'extrapyramidal-symptoms' && currentConfig) {
             mountEpsTools(activeCard, currentNode, currentConfig.nodes);
         }

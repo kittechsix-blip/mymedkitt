@@ -3207,6 +3207,15 @@ export const DEFAULT_CATEGORIES = [
                 entryNodeId: 'dr-start',
             },
             {
+                id: 'boxers-fracture',
+                title: 'Boxer’s Fracture',
+                subtitle: 'Adult fifth metacarpal neck · Rotation, reduction and ulnar gutter',
+                categoryId: 'orthopedics',
+                version: '1.0',
+                nodeCount: 20,
+                entryNodeId: 'boxer-exam',
+            },
+            {
                 id: 'splinting',
                 title: 'Splint Recommendations (Adults)',
                 subtitle: 'Body Region → Fracture-Splint Mapping → Application Technique',

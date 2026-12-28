@@ -1,0 +1,38 @@
+{
+  "neck.png": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Boxerfraktur.png",
+    "author": "Hellerhoff",
+    "license_tag": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "attribution": "Boxerfraktur • Hellerhoff • CC BY-SA 3.0",
+    "modifications": "None",
+    "retrieval_timestamp": "2026-12-28",
+    "approval": "Andy approved Boxer’s fracture clinical images 2026-12-28",
+    "license_evidence_url": "https://commons.wikimedia.org/wiki/File:Boxerfraktur.png",
+    "sha256": "033aaf3547c6117e3eb70dc10dc8fedb2ee5e79b8ccf8bf60c28d42d6005e44d"
+  },
+  "measure.jpg": {
+    "source_url": "https://doi.org/10.1186/s12891-019-2556-6",
+    "author": "Kaynak et al.",
+    "license_tag": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Kaynak et al. • Fig. 3 • CC BY 4.0",
+    "modifications": "None",
+    "retrieval_timestamp": "2026-12-28",
+    "approval": "Andy approved Boxer’s fracture clinical images 2026-12-28",
+    "license_evidence_url": "https://doi.org/10.1186/s12891-019-2556-6",
+    "sha256": "d44dab5cb454f2a740811b8b9e74121c08f077d62bcf0ca4646fed915a0e8c44"
+  },
+  "ulnar-gutter.jpg": {
+    "source_url": "https://doi.org/10.1186/s12891-019-2556-6",
+    "author": "Kaynak et al.",
+    "license_tag": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Kaynak et al. • Fig. 1 • CC BY 4.0",
+    "modifications": "None",
+    "retrieval_timestamp": "2026-12-28",
+    "approval": "Andy approved Boxer’s fracture clinical images 2026-12-28",
+    "license_evidence_url": "https://doi.org/10.1186/s12891-019-2556-6",
+    "sha256": "18d0abf7e0b9dc03cb3e984e6c58071bbfb88e28a20862ecf6aaa72c3e642915"
+  }
+}

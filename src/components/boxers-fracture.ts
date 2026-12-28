@@ -1,3 +1,5 @@
+import { renderBodyText } from './text-renderer.js';
+
 const findings = [
   "Open wound, tooth contact, threatened skin, perfusion or compartment concern?",
   "Adult, isolated, closed fifth neck injury confirmed on adequate films?",
@@ -31,7 +33,8 @@ export function mountBoxerTool(card: HTMLElement, id: string) {
   const panel = document.createElement('div');
   panel.className = 'boxer-tool';
   const deciding = id === 'boxer-decide';
-  const output = document.createElement('p');
+  const output = document.createElement('div');
+  output.className = 'boxer-tool__answer';
   output.setAttribute('role', 'status');
   const fields = (deciding ? findings : checks).map((question, index) => {
     const label = document.createElement('label');
@@ -53,8 +56,10 @@ export function mountBoxerTool(card: HTMLElement, id: string) {
   function refresh() {
     const result = deciding ? assessBoxer(fields.map(f => f.value))
       : fields.filter(f => f instanceof HTMLInputElement && f.checked).length + ' of 6 reviewed';
-    output.textContent = result;
+    output.textContent = '';
+    renderBodyText(output, deciding ? result.replace(/\[([\d,]+)\]/, (_, n: string) => n.split(',').map(x => `[${x}]`).join('')) : result + ' \u2022 Documentation aid only');
     output.classList.toggle('boxer-alert', /^(Emergency|Urgent)/.test(result));
+    output.classList.toggle('boxer-ok', result.startsWith('Consider'));
   }
   const reset = document.createElement('button');
   reset.type = 'button';
@@ -67,7 +72,9 @@ export function mountBoxerTool(card: HTMLElement, id: string) {
     }
     refresh();
   };
-  panel.append(output,reset);
+  const privacy = document.createElement('small');
+  privacy.textContent = 'Responses stay on this page. No patient identifiers.';
+  panel.append(output,reset,privacy);
   panel.onchange = refresh;
   refresh();
   card.querySelector('.decision-card__options')?.before(panel);
