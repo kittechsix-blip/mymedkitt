@@ -144,7 +144,7 @@ export const CHEST_TUBE_NODES: DecisionNode[] = [
     module: 1,
     title: 'Traumatic PTX \u2014 Observation',
     body: 'Small traumatic pneumothorax (<35 mm on CT) in a stable, non-ventilated patient. Observation is appropriate per current evidence.',
-    recommendation: 'Admit for observation. Repeat imaging at 6 hours and prior to discharge. Supplemental O2 may accelerate reabsorption. Convert to chest tube if: progression on imaging, worsening symptoms, or new requirement for positive pressure ventilation.',
+    recommendation: 'Admit for at least 24 hours of observation. Repeat chest imaging within the first 6 hours and prior to discharge. Supplemental O2 may accelerate reabsorption. Convert to chest tube if: progression on imaging, worsening symptoms, or new requirement for positive pressure ventilation.',
     confidence: 'recommended',
     citation: [3, 21],
   
