@@ -555,7 +555,7 @@ export const CHEST_PAIN_HUB_CITATIONS: Citation[] = [
   { num: 66, text: 'Fibrinolysis for patients with intermediate-risk pulmonary embolism (PEITHO, N Engl J Med 2014). https://pubmed.ncbi.nlm.nih.gov/24716681/' },
   { num: 67, text: 'Perforated and bleeding peptic ulcer: WSES guidelines. https://pmc.ncbi.nlm.nih.gov/articles/PMC6947898/' },
   { num: 68, text: 'Esophageal emergencies: WSES guidelines. https://pmc.ncbi.nlm.nih.gov/articles/PMC6544956/' },
-  { num: 69, text: 'Aortic stenosis bedside diagnosis review (hub reference [45]). https://pmc.ncbi.nlm.nih.gov/articles/PMC10290951/' },
+  { num: 69, text: 'Bedside Physical Examination for the Diagnosis of Aortic Stenosis: A Systematic Review and Meta-analysis. https://pmc.ncbi.nlm.nih.gov/articles/PMC10290951/' },
   { num: 70, text: 'Trends in the incidence of venous thromboembolism during pregnancy or postpartum: a 30-year population-based study (Heit et al., Ann Intern Med 2005). https://pubmed.ncbi.nlm.nih.gov/16287790/' },
   { num: 71, text: 'Age-adjusted D-dimer cutoff levels to rule out pulmonary embolism: the ADJUST-PE study (JAMA 2014). https://pubmed.ncbi.nlm.nih.gov/24643601/' },
   { num: 72, text: 'Pleuritic Chest Pain: Sorting Through the Differential Diagnosis (Am Fam Physician 2017). https://www.aafp.org/pubs/afp/issues/2017/0901/p306.html' },
