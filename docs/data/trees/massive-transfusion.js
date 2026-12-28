@@ -141,7 +141,7 @@ export const MASSIVE_TRANSFUSION_NODES = [
         type: 'info',
         module: 2,
         title: 'MTP Cooler Contents',
-        body: '**Initial MTP cooler (typical):**\n• 6 units pRBCs (O-negative initially, then type-specific)\n• 6 units FFP (AB plasma is universal donor)\n• 1 apheresis platelet pack (or 6 random donor units)\n\n**Subsequent coolers:**\n• Released q15-30 min as long as MTP active\n• Switch to type-specific blood ASAP (preserves O-negative supply)\n• Communicate ongoing needs to blood bank\n\n**Additional products to consider:**\n• Cryoprecipitate: 10 units if fibrinogen <150 mg/dL\n• Factor VIIa: Not routinely recommended (increased thrombosis, no mortality benefit) [14]',
+        body: '**Initial MTP cooler (typical):**\n• 6 units pRBCs (O-negative initially, then type-specific)\n• 6 units FFP (AB plasma is universal donor)\n• 1 apheresis platelet pack (or 6 random donor units)\n\n**Subsequent coolers:**\n• Released q15-30 min as long as MTP active\n• Switch to type-specific blood ASAP (preserves O-negative supply)\n• Communicate ongoing needs to blood bank\n\n**Additional products to consider:**\n• Cryoprecipitate: 15-20 single-donor units (about 3-4 g fibrinogen) if fibrinogen ≤150 mg/dL; repeat doses guided by fibrinogen level or TEG/ROTEM\n• Factor VIIa: Not routinely recommended (increased thrombosis, no mortality benefit) [14]',
         citation: [14],
         next: 'mtp-calcium',
         summary: '6 pRBC + 6 FFP + 1 plt — switch type-specific ASAP',
@@ -487,7 +487,7 @@ export const MASSIVE_TRANSFUSION_CRITICAL_ACTIONS = [
     { text: 'TXA 1 g IV over 10 min within 3 hours of injury (second 1 g over 8h)', nodeId: 'mtp-txa' },
     { text: 'Calcium chloride 1 g IV (10 mL of 10%) for every 4 units of blood products', nodeId: 'mtp-calcium' },
     { text: 'Target temp >35°C, pH >7.2, ionized Ca >1.1 to prevent coagulopathy', nodeId: 'mtp-complications' },
-    { text: 'Stop MTP when: hemorrhage controlled, INR <1.5, platelets >100k, fibrinogen >150', nodeId: 'mtp-when-stop' },
+    { text: 'Stop MTP when: hemorrhage controlled and hemodynamically stable, INR <1.5, platelets >50k (>100k in TBI), fibrinogen >150', nodeId: 'mtp-when-stop' },
     { text: 'Avoid crystalloid dilution - limit to 1-2L NS/LR total', nodeId: 'mtp-permissive-hypotension' },
     { text: 'Factor VIIa NOT routinely recommended (CONTROL trial: no mortality benefit, ↑ thrombosis risk) — reserve for refractory bleeding after surgical control, balanced ratios, TXA, and goal-directed correction', nodeId: 'mtp-cooler-contents' },
 ];
