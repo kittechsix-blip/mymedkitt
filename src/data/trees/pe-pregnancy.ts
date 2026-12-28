@@ -417,7 +417,7 @@ export const PE_PREGNANCY_MODULE_LABELS = [
 export const PE_PREGNANCY_CRITICAL_ACTIONS = [
   { text: 'Missing PE is more dangerous than diagnostic radiation (fetal radiation risk overstated)', nodeId: 'pep-start' },
   { text: 'D-dimer normally rises in pregnancy - pregnancy-adapted YEARS uses fixed thresholds (<1000 or <500 by criteria count), NOT trimester-adjusted cutoffs', nodeId: 'pep-clinical-prob' },
-  { text: 'CTA chest preferred imaging (lower breast radiation than V/Q, higher diagnostic yield)', nodeId: 'pep-workup' },
+  { text: 'CTA chest preferred in most centers (fetal dose similar or lower than V/Q, shows alternative diagnoses) but maternal breast dose is HIGHER than V/Q; discuss V/Q if chest X-ray is normal and breast dose is a concern', nodeId: 'pep-workup' },
   { text: 'Pregnancy-adapted YEARS: image if 0 criteria + D-dimer ≥1000, OR ≥1 criterion + D-dimer ≥500', nodeId: 'pep-clinical-prob' },
   { text: 'Anticoagulation: LMWH preferred (enoxaparin 1 mg/kg SC q12h). Avoid warfarin (teratogenic).', nodeId: 'pep-lmwh-dosing' },
   { text: 'Thrombolysis indications: massive PE with hemodynamic instability (alteplase 100 mg IV over 2h)', nodeId: 'pep-tpa-dosing' },
