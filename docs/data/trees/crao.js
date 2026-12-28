@@ -167,7 +167,7 @@ export const CRAO_NODES = [
         type: 'info',
         module: 3,
         title: 'GCA Symptom Evaluation',
-        body: '**GCA Symptoms to Ask About:**\n\n| Symptom | Sensitivity |\n|---------|-------------|\n| Headache (new) | 76% |\n| Scalp tenderness | 34% |\n| Jaw claudication | 50% |\n| Temporal artery abnormality | 65% |\n| Polymyalgia symptoms | 40% |\n| Constitutional (fever, weight loss, fatigue) | 40% |\n\n**Jaw Claudication:**\n- Pain/fatigue with chewing\n- **Most specific symptom (LR+ = 4.2)**\n\n**Key Exam:**\n- Palpate temporal arteries\n- Look for tenderness, nodularity, decreased pulse\n\n**GCA Labs:**\n- **ESR** (usually >50, can be >100)\n- **CRP** (more sensitive than ESR, 98.6%)\n- **Platelets** (thrombocytosis >400k more specific)\n\n**Both ESR + CRP elevated = 99% sensitive** [1][4]',
+        body: '**GCA Symptoms to Ask About:**\n\n| Symptom | Sensitivity |\n|---------|-------------|\n| Headache (new) | 76% |\n| Scalp tenderness | 34% |\n| Jaw claudication | 50% |\n| Temporal artery abnormality | 65% |\n| Polymyalgia symptoms | 40% |\n| Constitutional (fever, weight loss, fatigue) | 40% |\n\n**Jaw Claudication:**\n- Pain/fatigue with chewing\n- **Most specific symptom (LR+ = 4.2)**\n\n**Key Exam:**\n- Palpate temporal arteries\n- Look for tenderness, nodularity, decreased pulse\n\n**GCA Labs:**\n- **ESR** (usually >50, can be >100)\n- **CRP** (more sensitive than ESR; 87% to 97.5% in biopsy-proven series, so a normal CRP does not exclude GCA)\n- **Platelets** (thrombocytosis >400k more specific)\n\n**ESR and CRP sent together: about 96-99% sensitive. Only 1-4% of biopsy-proven GCA has BOTH normal, so one normal test does not exclude GCA** [1][4]',
         citation: [1, 4],
         next: 'crao-gca-decision',
         summary: 'Jaw claudication most specific (LR+ 4.2) — both ESR + CRP elevated = 99% sensitive for GCA',
@@ -234,7 +234,7 @@ export const CRAO_NODES = [
         type: 'info',
         module: 3,
         title: 'GCA Uncertain',
-        body: '**If uncertain about GCA:**\n\n**Labs to Send:**\n- ESR (stat)\n- CRP (stat)\n- CBC with platelets\n\n**Consider starting steroids if:**\n- ESR significantly elevated (>50)\n- Clinical features suggestive\n- Risk of fellow eye involvement high\n\n**Can give steroids AND tPA?**\n- Controversial\n- If GCA ruled out, tPA is appropriate\n- If GCA confirmed, tPA not indicated (inflammatory, not embolic)\n\n**When in doubt:**\n- Start IV methylprednisolone\n- Consult ophthalmology urgently\n- Rheumatology consultation\n\n**Document reasoning clearly.** [1][4]',
+        body: '**If uncertain about GCA:**\n\n**Labs to Send:**\n- ESR (stat)\n- CRP (stat)\n- CBC with platelets\n\n**Consider starting steroids if:**\n- ESR significantly elevated (>50)\n- Clinical features suggestive\n- Risk of fellow eye involvement high\n\n**Can give steroids AND tPA?**\n- Controversial\n- If GCA ruled out, tPA within 4.5h may be considered for disabling visual loss, but benefit is uncertain (2026 AHA/ASA Class 2b); use shared decision-making\n- If GCA confirmed, tPA not indicated (inflammatory, not embolic)\n\n**When in doubt:**\n- Start IV methylprednisolone\n- Consult ophthalmology urgently\n- Rheumatology consultation\n\n**Document reasoning clearly.** [1][4]',
         citation: [1, 4],
         treatment: {
             firstLine: {
@@ -259,7 +259,7 @@ export const CRAO_NODES = [
         type: 'info',
         module: 4,
         title: 'Activate Stroke Protocol',
-        body: '**CRAO = Stroke Emergency**\n\n**Immediate Actions:**\n\n1. **Stroke Alert** — Activate code stroke\n\n2. **CT Head** — Rule out hemorrhage before tPA\n\n3. **Labs:**\n- CBC, BMP, coags, glucose\n- ESR, CRP, platelets (GCA screen if ≥50)\n\n4. **ECG** — AFib screening\n\n5. **IV Access** — For potential tPA\n\n**Consults:**\n- Neurology/Stroke team (primary)\n- Ophthalmology (diagnosis confirmation)\n\n**Do NOT Delay for:**\n- Ocular massage\n- Eye drops\n- Paracentesis\n- Detailed fundoscopy\n\n[tPA Window Tool](#/calculator/crao-window) [1][2]',
+        body: '**CRAO = Stroke Emergency**\n\n**Immediate Actions:**\n\n1. **Stroke Alert** — Activate code stroke\n\n2. **CT Head** — Rule out hemorrhage before tPA\n\n3. **Labs:**\n- CBC, BMP, coags, glucose\n- ESR, CRP, platelets (GCA screen if ≥50)\n\n4. **ECG** — AFib screening\n\n5. **IV Access** — For potential tPA\n\n**Consults:**\n- Neurology/Stroke team (primary)\n- Ophthalmology (diagnosis confirmation)\n\n**Do NOT Delay for:**\n- Ocular massage\n- Eye drops\n- Paracentesis\n\n**Do before any tPA decision (2026 AHA/ASA):**\n- Pupil check for a relative afferent pupillary defect\n- Fundus exam (dilated, or non-mydriatic fundus camera) to exclude vitreous hemorrhage, retinal detachment or other eye disease\n\n[tPA Window Tool](#/calculator/crao-window) [1][2]',
         citation: [1, 2],
         calculatorLinks: [
             { id: 'crao-window', label: 'tPA Window' },

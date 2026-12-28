@@ -19,7 +19,7 @@ export const MYOCARDITIS_NODES = [
         options: [
             { label: 'Unstable: shock, VT, high-grade AV block, syncope, severe HF', next: 'myocarditis-fulminant', urgency: 'critical' },
             { label: 'Stable chest pain / troponin / viral prodrome', next: 'myocarditis-initial-tests' },
-            { label: 'Predominant pericarditis symptoms', next: 'myocarditis-pain-control' },
+            { label: 'Predominant pericarditis symptoms', next: 'myocarditis-initial-tests' },
             { label: 'ICI therapy or high-risk immune/drug trigger', next: 'myocarditis-ici', urgency: 'urgent' },
         ],
         summary: 'Suspect myocarditis with chest pain, arrhythmia, syncope, or HF after viral/immune/cardiotoxin exposure.',
@@ -185,7 +185,7 @@ export const MYOCARDITIS_NODES = [
         type: 'info',
         module: 3,
         title: 'Immune Checkpoint Inhibitor Myocarditis',
-        body: '**ICI myocarditis is uncommon but high mortality. Treat as high-risk until proven otherwise.** [1][8]\n\n**Clues:**\n• On PD-1/PD-L1/CTLA-4 therapy: pembrolizumab, nivolumab, ipilimumab, atezolizumab, etc.\n• Often early after starting therapy, but can occur later\n• Chest pain, dyspnea, weakness, myositis, myasthenia-like symptoms\n• Troponin elevation, conduction disease, VT, LV dysfunction\n\n**ED actions:**\n• Hold ICI therapy and contact oncology/cardiology urgently\n• Admit to monitored setting; ICU if arrhythmia/HF/shock\n• Check CK, LFTs, troponin trend, ECG, echo\n• High-dose corticosteroids are often started early by oncology/cardiology protocols when suspected\n• Transfer if unstable, malignant rhythm, or biopsy/advanced HF support needed\n\n**Do not discharge a symptomatic ICI patient with elevated troponin as “viral myocarditis.”**',
+        body: '**ICI myocarditis is uncommon but high mortality. Treat as high-risk until proven otherwise.** [1][8]\n\n**Clues:**\n• On PD-1/PD-L1/CTLA-4 therapy: pembrolizumab, nivolumab, ipilimumab, atezolizumab, etc.\n• Often early after starting therapy, but can occur later\n• Chest pain, dyspnea, weakness, myositis, myasthenia-like symptoms\n• Troponin elevation, conduction disease, VT, LV dysfunction\n\n**ED actions:**\n• Hold ICI therapy and contact oncology/cardiology urgently\n• Admit to monitored setting; ICU if arrhythmia/HF/shock\n• Check CK, LFTs, troponin trend, ECG, echo\n• Start high-dose corticosteroids early when ICI myocarditis is suspected, with cardiology/oncology: methylprednisolone 500-1000 mg/day for 3 days, or 7-14 mg/kg/day IV for 3 days if severe, then prednisone taper [2]\n• Transfer if unstable, malignant rhythm, or biopsy/advanced HF support needed\n\n**Do not discharge a symptomatic ICI patient with elevated troponin as “viral myocarditis.”**',
         citation: [1, 8],
         next: 'myocarditis-admit',
         summary: 'ICI myocarditis is high-risk: hold ICI, cardiology/oncology, telemetry, early steroids by specialist protocol.',
