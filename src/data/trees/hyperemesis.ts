@@ -88,7 +88,7 @@ export const HYPEREMESIS_NODES: DecisionNode[] = [
     type: 'info',
     module: 2,
     title: 'HG vs Normal NVP',
-    body: '**Hyperemesis gravidarum is a diagnosis of exclusion** — persistent vomiting NOT attributable to another cause **plus objective markers** that separate it from ordinary nausea/vomiting of pregnancy (NVP): [4]\n\n• **Weight loss >5%** of prepregnancy weight\n• **Large ketonuria** (acute starvation)\n• **Electrolyte / thyroid / liver derangement**\n\nUse the **PUQE score** to grade severity (mild <6 · moderate 7–12 · severe ≥13). Rule out molar/multiple gestation, thyrotoxicosis, DKA, pyelonephritis, hepatitis, pancreatitis. [4]',
+    body: '**Hyperemesis gravidarum is a diagnosis of exclusion** — persistent vomiting NOT attributable to another cause **plus objective markers** that separate it from ordinary nausea/vomiting of pregnancy (NVP): [4]\n\n• **Weight loss >5%** of prepregnancy weight\n• **Large ketonuria** (acute starvation)\n• **Electrolyte / thyroid / liver derangement**\n\nUse the **PUQE score** to grade severity (mild <6 · moderate 7–12 · severe ≥13). Rule out molar/multiple gestation, thyrotoxicosis, DKA, pyelonephritis, hepatitis, pancreatitis. [4]\n\nBleeding, a large uterus or a very high hCG: [Molar Pregnancy](#/tree/molar-pregnancy).',
     calculatorLinks: [{ id: 'puqe', label: 'PUQE Score' }],
     citation: [4],
     next: 'hg-treatment',

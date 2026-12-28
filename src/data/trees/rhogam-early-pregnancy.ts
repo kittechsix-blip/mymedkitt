@@ -248,7 +248,7 @@ export const RHOGAM_EARLY_PREGNANCY_NODES: DecisionNode[] = [
     type: 'result',
     module: 3,
     title: 'Molar Pregnancy',
-    body: '**RhoGAM IS indicated** for molar pregnancy at ANY gestational age. [1]\n\n**Rationale:**\n- Molar tissue can express Rh(D) antigen\n- Evacuation of molar pregnancy disrupts abnormal trophoblastic tissue\n- Risk of fetal-maternal hemorrhage is higher than typical miscarriage\n\n**Applies to:**\n- Complete hydatidiform mole\n- Partial hydatidiform mole\n- Gestational trophoblastic disease\n\n**Dosing:** Standard 300 mcg IM dose (50 mcg MICRhoGAM alternative)',
+    body: '**RhoGAM IS indicated** for molar pregnancy at ANY gestational age. [1]\n\n**Rationale:**\n- Molar tissue can express Rh(D) antigen\n- Evacuation of molar pregnancy disrupts abnormal trophoblastic tissue\n- Risk of fetal-maternal hemorrhage is higher than typical miscarriage\n\n**Applies to:**\n- Complete hydatidiform mole\n- Partial hydatidiform mole\n- Gestational trophoblastic disease\n\n**Dosing:** Standard 300 mcg IM dose (50 mcg MICRhoGAM alternative)\n\nWorkup, evacuation and hCG follow-up: [Molar Pregnancy](#/tree/molar-pregnancy).',
     recommendation: 'RhoGAM 300 mcg IM indicated for molar pregnancy at any gestational age. Give within 72 hours of evacuation.',
     confidence: 'definitive',
     citation: [1, 3],

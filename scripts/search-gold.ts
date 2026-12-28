@@ -11,6 +11,20 @@
 import type { GoldQuestion } from './search-heldout.ts';
 
 export const GOLD: GoldQuestion[] = [
+  // Molar pregnancy (2026-12-28)
+  { q: 'molar pregnancy', expect: ['tree:molar-pregnancy'] },
+  { q: 'hydatidiform mole', expect: ['tree:molar-pregnancy'] },
+  { q: 'gestational trophoblastic disease', expect: ['tree:molar-pregnancy'] },
+  { q: 'hook effect hCG', expect: ['info:molar-hcg', 'tree:molar-pregnancy'] },
+  { q: 'grape like vesicles', expect: ['tree:molar-pregnancy', 'info:molar-us', 'info:molar-hcg', 'info:molar-steps'] },
+  { q: 'snowstorm ultrasound uterus', expect: ['info:molar-us', 'tree:molar-pregnancy'] },
+  { q: 'preeclampsia before 20 weeks', expect: ['tree:molar-pregnancy'] },
+  { q: 'bleeding after molar pregnancy', expect: ['tree:molar-pregnancy'] },
+  { q: 'mole pregnancy', expect: ['tree:molar-pregnancy'] },
+  { q: 'hCG over 100,000', expect: ['tree:molar-pregnancy'] },
+  { q: 'very high hCG no IUP', expect: ['tree:molar-pregnancy'] },
+  { q: 'uterus large for dates', expect: ['tree:molar-pregnancy'] },
+  { q: 'choriocarcinoma molar', expect: ['tree:molar-pregnancy'] },
   // First oral dose after IV rate control in AF (2026-12-28)
   { q: 'oral load after IV diltiazem', expect: ['node:afib-rvr/afib-oral-preserved', 'node:afib-rvr/afib-oral-ef', 'node:afib-rvr/afib-oral-hfref', 'drug:diltiazem'] },
   { q: 'diltiazem IV to PO', expect: ['node:afib-rvr/afib-oral-preserved', 'node:afib-rvr/afib-oral-ef', 'node:afib-rvr/afib-oral-hfref', 'drug:diltiazem'] },

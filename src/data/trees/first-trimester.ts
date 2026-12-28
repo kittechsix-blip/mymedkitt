@@ -74,8 +74,8 @@ export const FIRST_TRIMESTER_NODES: DecisionNode[] = [
     type: 'question',
     module: 1,
     title: 'Chief Complaint',
-    body: 'Determine the primary presentation to guide workup.\n\nAll stable patients need:\n• Urine pregnancy test (if not done)\n• Focused obstetric history — **gravida/parity (TPAL)**, prior ectopic, assisted reproductive technology\n• Focused physical exam including pelvic if indicated',
-    citation: [1],
+    body: 'Determine the primary presentation to guide workup.\n\nAll stable patients need:\n• Urine pregnancy test (if not done)\n• Focused obstetric history — **gravida/parity (TPAL)**, prior ectopic, assisted reproductive technology\n• Focused physical exam including pelvic if indicated\n\nSevere vomiting, a uterus large for dates or a very high hCG: think mole, [Molar Pregnancy](#/tree/molar-pregnancy). [52]',
+    citation: [1, 52],
     options: [
       {
         label: 'Vaginal bleeding or pelvic pain',
@@ -110,8 +110,8 @@ export const FIRST_TRIMESTER_NODES: DecisionNode[] = [
     type: 'question',
     module: 2,
     title: 'Ultrasound & Beta-hCG',
-    body: '**Bedside or formal transvaginal ultrasound** + quantitative beta-hCG.\n\nEmergency physicians have **99.96% negative predictive value** for ectopic when IUP identified on bedside US. [5]\n\n[Ectopic Pregnancy Sites & Risk Factors](#/info/ft-ectopic-risk)\n\n[High-Risk Ultrasound Findings for Ectopic](#/info/ft-us-ectopic-signs) — diagnostic clues when no IUP seen.\n\n**Risk factors:** prior ectopic, PID/STI history, salpingitis, IUD in situ, smoking (>1 pack/day OR 4), assisted reproductive technology.\n\nNearly **half of patients** with ectopic will have NO risk factors. [1]\n\nRelated: [IVF Complications](#/tree/ivf).',
-    citation: [1, 5, 6],
+    body: '**Bedside or formal transvaginal ultrasound** + quantitative beta-hCG.\n\nEmergency physicians have **99.96% negative predictive value** for ectopic when IUP identified on bedside US. [5]\n\n[Ectopic Pregnancy Sites & Risk Factors](#/info/ft-ectopic-risk)\n\n[High-Risk Ultrasound Findings for Ectopic](#/info/ft-us-ectopic-signs) — diagnostic clues when no IUP seen.\n\n**Risk factors:** prior ectopic, PID/STI history, salpingitis, IUD in situ, smoking (>1 pack/day OR 4), assisted reproductive technology.\n\nNearly **half of patients** with ectopic will have NO risk factors. [1]\n\nCystic tissue in the uterus or a very high hCG: think mole, [Molar Pregnancy](#/tree/molar-pregnancy). [52]\n\nRelated: [IVF Complications](#/tree/ivf).',
+    citation: [1, 5, 6, 52],
     images: [
       {
         src: 'images/first-trimester/ectopic-sites.png',
@@ -209,11 +209,12 @@ export const FIRST_TRIMESTER_NODES: DecisionNode[] = [
     type: 'info',
     module: 2,
     title: 'No IUP at Higher hCG: Urgent Diagnostic Review',
-    body: 'No IUP with hCG ≥3500 mIU/mL raises concern, but **does not by itself prove ectopic pregnancy or a failed IUP**. The discriminatory level is a conservative aid, not a treatment threshold. [8,45]\n\nReview scan quality, dating and symptoms with OB; obtain expert TVUS and serial hCG as appropriate. If stable and unresolved, follow the PUL pathway. Do not automatically route to methotrexate or evacuation. [8,46]\n\n[Quantitative hCG: limits and next steps](#/info/ft-loss-hcg)',
+    body: 'No IUP with hCG ≥3500 mIU/mL raises concern, but **does not by itself prove ectopic pregnancy or a failed IUP**. The discriminatory level is a conservative aid, not a treatment threshold. [8,45]\n\nReview scan quality, dating and symptoms with OB; obtain expert TVUS and serial hCG as appropriate. If stable and unresolved, follow the PUL pathway. Do not automatically route to methotrexate or evacuation. [8,46]\n\n[Quantitative hCG: limits and next steps](#/info/ft-loss-hcg)\n\nNo intrauterine pregnancy with hCG over 100,000, or cystic tissue in the uterus: think mole as well as ectopic. Do not send her out on a pregnancy-of-unknown-location plan. Get OB and a formal ultrasound now. [Molar Pregnancy](#/tree/molar-pregnancy). [52]',
     citation: [
       8,
       45,
-      46
+      46,
+      52
     ],
     summary: 'No IUP at Higher hCG: Urgent Diagnostic Review',
     next: 'ft-pul',
@@ -295,11 +296,12 @@ export const FIRST_TRIMESTER_NODES: DecisionNode[] = [
     type: 'question',
     module: 3,
     title: 'Classify the Confirmed Pregnancy Loss',
-    body: '**First confirm diagnosis, then classify what remains.** Cervical findings support assessment but do not substitute for reliable ultrasound and pregnancy localization. [42,45,46]\n\n**Missed loss:** nonviable intrauterine embryo or anembryonic gestation remains; cervix usually closed, bleeding may be absent.\n**Incomplete loss:** some tissue passed, some remains; bleeding/cramping continue, cervix may be open.\n**Complete loss:** all tissue passed from a previously documented IUP and symptoms improve. An empty uterus without prior IUP remains PUL.\n**Inevitable miscarriage:** bleeding with cervical dilation; urgent OB assessment, particularly if cardiac activity persists or diagnosis is uncertain. [42,46]\n\n[Compare diagnoses and treatment options](#/info/ft-loss-options)',
+    body: '**First confirm diagnosis, then classify what remains.** Cervical findings support assessment but do not substitute for reliable ultrasound and pregnancy localization. [42,45,46]\n\n**Missed loss:** nonviable intrauterine embryo or anembryonic gestation remains; cervix usually closed, bleeding may be absent.\n**Incomplete loss:** some tissue passed, some remains; bleeding/cramping continue, cervix may be open.\n**Complete loss:** all tissue passed from a previously documented IUP and symptoms improve. An empty uterus without prior IUP remains PUL.\n**Inevitable miscarriage:** bleeding with cervical dilation; urgent OB assessment, particularly if cardiac activity persists or diagnosis is uncertain. [42,46]\n\n[Compare diagnoses and treatment options](#/info/ft-loss-options)\n\nA mole often looks like a miscarriage on ultrasound: [Molar Pregnancy](#/tree/molar-pregnancy). [52]',
     citation: [
       42,
       45,
-      46
+      46,
+      52
     ],
     summary: 'Classify the Confirmed Pregnancy Loss',
     options: [
@@ -988,4 +990,5 @@ export const FIRST_TRIMESTER_CITATIONS: Citation[] = [
   {num: 49, text: 'RCOG. Recovering from surgical management of a miscarriage. https://www.rcog.org.uk/for-the-public/browse-our-patient-information/recovering-from-surgical-management-of-a-miscarriage/'},
   {num: 51, text: 'Luise C et al. Outcome of expectant management of spontaneous first trimester miscarriage: observational study. BMJ 2002;324:873–875, Table 2. https://doi.org/10.1136/bmj.324.7342.873'},
   {num: 50, text: 'FDA. Mifeprex prescribing information, 2023. Contraindications and safety counseling; early-loss use is off label. https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/020687s025lbl.pdf'},
+  { num: 52, text: 'Tidy J, Seckl M, Hancock BW. Management of Gestational Trophoblastic Disease. RCOG Green-top Guideline No. 38. BJOG 2021;128:e1-e27. https://doi.org/10.1111/1471-0528.16266' },
 ];

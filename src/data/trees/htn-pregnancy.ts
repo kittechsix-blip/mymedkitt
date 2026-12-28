@@ -155,8 +155,8 @@ export const HTN_PREGNANCY_NODES: DecisionNode[] = [
     type: 'question',
     module: 2,
     title: 'Classify the Disorder',
-    body: 'Based on history + workup, which category fits best? [1]\n\n**Tip:** Severe features override everything — if any present, go to severe-features management regardless of subtype.',
-    citation: [1],
+    body: 'Based on history + workup, which category fits best? [1]\n\n**Tip:** Severe features override everything — if any present, go to severe-features management regardless of subtype.\n\nPreeclampsia before 20 weeks: look for a mole, [Molar Pregnancy](#/tree/molar-pregnancy). [18]',
+    citation: [1, 18],
     options: [
       {
         label: 'Chronic HTN',
@@ -572,4 +572,5 @@ export const HTN_PREGNANCY_CITATIONS: Citation[] = [
   { num: 15, text: 'Haram K, Svendsen E, Abildgaard U. The HELLP syndrome: clinical issues and management. A review. BMC Pregnancy Childbirth. 2009;9:8.' },
   { num: 16, text: 'ACOG Committee Opinion No. 736: Optimizing Postpartum Care. Obstet Gynecol. 2018;131(5):e140-e150.' },
   { num: 17, text: 'Rolnik DL, Wright D, Poon LC, et al. Aspirin versus placebo in pregnancies at high risk for preterm preeclampsia (ASPRE trial). N Engl J Med. 2017;377(7):613-622.' },
+  { num: 18, text: 'Tidy J, Seckl M, Hancock BW. Management of Gestational Trophoblastic Disease. RCOG Green-top Guideline No. 38. BJOG 2021;128:e1-e27. https://doi.org/10.1111/1471-0528.16266' },
 ];
