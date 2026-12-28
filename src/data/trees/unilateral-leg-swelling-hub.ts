@@ -87,7 +87,7 @@ export const UNILATERAL_LEG_SWELLING_HUB_NODES: DecisionNode[] = [
     type: 'result',
     module: 2,
     title: 'Acute Limb Ischemia — Ruled Out',
-    body: 'A warm limb with palpable or Doppler-detectable pulses excludes acute arterial ischemia right now. **Re-check pulses if the limb changes** \u2014 pain out of proportion, worsening pallor, or a new sensorimotor deficit warrants immediate re-evaluation (a tense compartment can also abolish pulses late).\n\nGo back to Rule In / Rule Out and work the next diagnosis.',
+    body: 'A warm, well-perfused limb with palpable pedal pulses equal to the other leg makes acute arterial ischemia unlikely right now. An audible Doppler signal alone does NOT exclude it: early (Rutherford I, viable) ischemia keeps an audible arterial signal with normal sensation and strength. If pulses are not palpable, or differ from the other leg, treat as possible acute limb ischemia. **Re-check pulses if the limb changes** \u2014 pain out of proportion, worsening pallor, or a new sensorimotor deficit warrants immediate re-evaluation (a tense compartment can also abolish pulses late).\n\nGo back to Rule In / Rule Out and work the next diagnosis.',
     recommendation: 'Ischemia excluded with intact pulses; reassess immediately if pulses, color, or sensation change.',
     citation: [2],
     next: 'uls-triage',
