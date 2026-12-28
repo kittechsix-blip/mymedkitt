@@ -209,7 +209,7 @@ export const PE_PREGNANCY_NODES: DecisionNode[] = [
     type: 'info',
     module: 4,
     title: 'Anticoagulation in Pregnancy',
-    body: '**LMWH is the treatment of choice in pregnancy**\n\n**Why LMWH over other options:**\n• Does not cross placenta\n• No fetal teratogenicity\n• Predictable dosing\n• Can be self-administered at home\n\n**DOACs are CONTRAINDICATED** — cross placenta, teratogenic\n\n**Warfarin CONTRAINDICATED** in 1st trimester — teratogenic (warfarin embryopathy)\n\n**UFH** — reserved for massive PE or peripartum period [1][2][6]',
+    body: '**LMWH is the treatment of choice in pregnancy**\n\n**Why LMWH over other options:**\n• Does not cross placenta\n• No fetal teratogenicity\n• Predictable dosing\n• Can be self-administered at home\n\n**DOACs are CONTRAINDICATED** — cross placenta, teratogenic\n\n**Warfarin CONTRAINDICATED for VTE treatment throughout pregnancy** (all trimesters): crosses the placenta, causing 1st-trimester embryopathy, miscarriage, fetal and neonatal bleeding, and neurodevelopmental problems\n\n**UFH** — reserved for massive PE or peripartum period [1][2][6]',
     citation: [1, 2, 6],
     next: 'pep-lmwh-dosing',
 
