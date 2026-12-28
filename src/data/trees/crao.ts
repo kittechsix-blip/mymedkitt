@@ -197,7 +197,7 @@ export const CRAO_NODES: DecisionNode[] = [
     type: 'info',
     module: 3,
     title: 'GCA Symptom Evaluation',
-    body: '**GCA Symptoms to Ask About:**\n\n| Symptom | Sensitivity |\n|---------|-------------|\n| Headache (new) | 76% |\n| Scalp tenderness | 34% |\n| Jaw claudication | 50% |\n| Temporal artery abnormality | 65% |\n| Polymyalgia symptoms | 40% |\n| Constitutional (fever, weight loss, fatigue) | 40% |\n\n**Jaw Claudication:**\n- Pain/fatigue with chewing\n- **Most specific symptom (LR+ = 4.2)**\n\n**Key Exam:**\n- Palpate temporal arteries\n- Look for tenderness, nodularity, decreased pulse\n\n**GCA Labs:**\n- **ESR** (usually >50, can be >100)\n- **CRP** (more sensitive than ESR, 98.6%)\n- **Platelets** (thrombocytosis >400k more specific)\n\n**Both ESR + CRP elevated = 99% sensitive** [1][4]',
+    body: '**GCA Symptoms to Ask About:**\n\n| Symptom | Sensitivity |\n|---------|-------------|\n| Headache (new) | 76% |\n| Scalp tenderness | 34% |\n| Jaw claudication | 50% |\n| Temporal artery abnormality | 65% |\n| Polymyalgia symptoms | 40% |\n| Constitutional (fever, weight loss, fatigue) | 40% |\n\n**Jaw Claudication:**\n- Pain/fatigue with chewing\n- **Most specific symptom (LR+ = 4.2)**\n\n**Key Exam:**\n- Palpate temporal arteries\n- Look for tenderness, nodularity, decreased pulse\n\n**GCA Labs:**\n- **ESR** (usually >50, can be >100)\n- **CRP** (more sensitive than ESR, 98.6%)\n- **Platelets** (thrombocytosis >400k more specific)\n\n**ESR and CRP sent together: about 96-99% sensitive. Only 1-4% of biopsy-proven GCA has BOTH normal, so one normal test does not exclude GCA** [1][4]',
     citation: [1, 4],
     next: 'crao-gca-decision',
   
