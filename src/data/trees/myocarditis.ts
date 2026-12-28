@@ -24,7 +24,7 @@ export const MYOCARDITIS_NODES: DecisionNode[] = [
     options: [
       { label: 'Unstable: shock, VT, high-grade AV block, syncope, severe HF', next: 'myocarditis-fulminant', urgency: 'critical' },
       { label: 'Stable chest pain / troponin / viral prodrome', next: 'myocarditis-initial-tests' },
-      { label: 'Predominant pericarditis symptoms', next: 'myocarditis-pain-control' },
+      { label: 'Predominant pericarditis symptoms', next: 'myocarditis-initial-tests' },
       { label: 'ICI therapy or high-risk immune/drug trigger', next: 'myocarditis-ici', urgency: 'urgent' },
     ],
     summary: 'Suspect myocarditis with chest pain, arrhythmia, syncope, or HF after viral/immune/cardiotoxin exposure.',
