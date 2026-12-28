@@ -7,5 +7,13 @@
     "andy_approval_commit": "Andy approved image audit fix batch 1, 2026-12-08",
     "notes": "Original SVG schematic of uterus, tubes, ovary, cervix with labeled implantation sites; only figure shown is 97.72% tubal (Breen, 1970) as in the prior caption. Replaces an AI-generated PNG.",
     "sha256": "b42e8828bfcac47b7f539ff8bc51738377d7c6c9979782f03a4fd2c33ef289f9"
+  },
+  "ectopic-sites.png": {
+    "source_url": "Source not recorded",
+    "license_tag": "RESTORED-ANDY-2026-12-28",
+    "retrieval_timestamp": "2026-12-28T00:00:00Z",
+    "andy_approval_commit": "Andy chose this picture for restore, 2026-12-28",
+    "notes": "Source not recorded; restored at Andy's direction 2026-12-28",
+    "sha256": "4152bd30ba370deac57ec1bf09513f03923e0ce29bb2d391e968f45493283a9f"
   }
 }

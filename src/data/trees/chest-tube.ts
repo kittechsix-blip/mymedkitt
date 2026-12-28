@@ -363,14 +363,14 @@ export const CHEST_TUBE_NODES: DecisionNode[] = [
     citation: [9, 10, 21, 22],
     images: [
       {
-        src: 'images/chest-tube/triangle-of-safety.svg',
+        src: 'images/chest-tube/triangle-of-safety.png',
         alt: 'Triangle of safety on the lateral chest wall: lateral edge of pectoralis major anteriorly, lateral edge of latissimus dorsi posteriorly, line of the 5th intercostal space inferiorly, base of the axilla superiorly',
-        caption: 'Triangle of safety (lateral chest, arm raised): pectoralis major anteriorly, latissimus dorsi posteriorly, 5th ICS (nipple level) inferiorly, axilla superiorly. Ribs slope down toward the front. Original illustration (Kittech Six).',
+        caption: 'Triangle of safety (lateral chest, arm raised): pectoralis major anteriorly, latissimus dorsi posteriorly, 5th ICS (nipple level) inferiorly, axilla superiorly.',
       },
       {
-        src: 'images/chest-tube/rib-neurovascular-bundle.svg',
-        alt: 'Cross-section of the chest wall with skin on the left and pleura on the right: vein, artery and nerve under the inferior edge of the upper rib, and a needle entering just over the top of the lower rib',
-        caption: 'Chest wall cross-section: insert over the superior edge of the lower rib. The vein, artery and nerve run in the costal groove under the inferior edge of the rib above. Original illustration (Kittech Six).',
+        src: 'images/chest-tube/needle-over-rib.png',
+        alt: 'Two panels: a torso with crossed red guide lines on the right chest, and a dissection of an intercostal space with the vein, artery and nerve under the upper rib and a needle entering the space above the lower rib',
+        caption: 'Insert over the superior edge of the lower rib. The vein, artery and nerve run in the costal groove under the inferior edge of the rib above. The red lines on the left panel do not mark the tube site: insert in the 4th or 5th intercostal space at the mid-axillary line.',
       },
     ],
     next: 'ctube-tube-size',
@@ -636,9 +636,9 @@ export const CHEST_TUBE_NODES: DecisionNode[] = [
     citation: [22],
     images: [
       {
-        src: 'images/chest-tube/three-bottle-system.svg',
+        src: 'images/chest-tube/three-bottle-system.png',
         alt: 'Three-bottle chest drainage system: collection bottle, water seal bottle (2 cm underwater tube) and suction control bottle (20 cm) with flow from the patient to wall suction',
-        caption: '3-bottle drainage system: collection → water seal (2 cm) → suction control (20 cm). Original illustration (Kittech Six).',
+        caption: '3-bottle drainage system: collection → water seal (2 cm) → suction control (20 cm).',
       },
     ],
     next: 'ctube-suction',

@@ -324,7 +324,7 @@ export const SGARBOSSA_CALCULATOR: CalculatorDefinition = {
   title: 'Sgarbossa Criteria',
   subtitle: 'STEMI Diagnosis in LBBB / Paced Rhythm',
   description: 'The Sgarbossa criteria identify STEMI in the presence of LBBB or ventricular paced rhythm, where standard STEMI criteria cannot be applied. A score \u22653 has 98% specificity for STEMI. The modified Sgarbossa (Smith) rule replaces the 3rd criterion with an ST/S ratio for improved accuracy.',
-  image: { src: 'images/stemi/sgarbossa-criteria-diagram.svg', alt: 'Three idealized LBBB beats on an ECG grid. Concordant ST elevation of 1 mm or more scores 5 points. Concordant ST depression of 1 mm or more in V1 to V3 scores 3 points. Excessively discordant ST elevation of 5 mm or more scores 2 points. A score of 3 or more is highly specific for acute MI in LBBB.', caption: 'Sgarbossa criteria in LBBB (original diagram)' },
+  image: { src: 'images/stemi/sgarbossa-criteria.png', alt: 'Chalkboard drawing of three ECG beats showing Sgarbossa\'s criteria: concordant ST elevation, excessively discordant ST elevation of 5 mm or more, and concordant ST depression in V1 to V3', caption: 'Sgarbossa criteria in LBBB: concordant ST elevation of 1 mm or more (5 points), concordant ST depression of 1 mm or more in V1 to V3 (3 points), excessively discordant ST elevation of 5 mm or more (2 points). A score of 3 or more is highly specific for acute MI.' },
   fields: [
     {
       name: 'concordant-ste',

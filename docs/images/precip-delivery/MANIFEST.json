@@ -62,5 +62,21 @@
     "andy_approval_commit": "Andy, 2026-12-23: \"everything else is approved and can be pushed to main\"",
     "notes": "AI-generated illustration (Google Gemini), reviewed by owner in local preview",
     "sha256": "4439599035bea38ab95a24deb0b17a7ca41c1c4cdc0c282c43cd8b951a9bafb8"
+  },
+  "effacement-dilation.png": {
+    "source_url": "Source not recorded",
+    "license_tag": "RESTORED-ANDY-2026-12-28",
+    "retrieval_timestamp": "2026-12-28T00:00:00Z",
+    "andy_approval_commit": "Andy chose this picture for restore, 2026-12-28",
+    "notes": "Source not recorded; restored at Andy's direction 2026-12-28",
+    "sha256": "2edbb44b3a006d07658448c6ded4cd9b259494fb13444dee244a53fa586fbb91"
+  },
+  "station.png": {
+    "source_url": "Source not recorded",
+    "license_tag": "RESTORED-ANDY-2026-12-28",
+    "retrieval_timestamp": "2026-12-28T00:00:00Z",
+    "andy_approval_commit": "Andy chose this picture for restore, 2026-12-28",
+    "notes": "Source not recorded; restored at Andy's direction 2026-12-28",
+    "sha256": "2cc62b5237d4b7c129b60b2c137eeb2a0d73e03c7bf3cb25499db39b51953e31"
   }
 }

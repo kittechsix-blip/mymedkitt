@@ -46,7 +46,7 @@ export const DIFFICULT_AIRWAY_BOUGIE_NODES: DecisionNode[] = [
     citation: [14, 9],
     images: [
       { src: './images/difficult-airway/mallampati.png', alt: 'Mallampati Classification — Classes I through IV showing progressive obscuring of oropharyngeal structures', caption: 'Mallampati classes I to IV (original illustration).' },
-      { src: './images/difficult-airway/332-rule.svg', alt: '3-3-2 Rule — Finger measurement technique for mouth opening, mandibular length, and larynx position', caption: '3-3-2 rule (original diagram).', uncapped: true },
+      { src: './images/difficult-airway/332-rule.png', alt: '3-3-2 Rule — Finger measurement technique for mouth opening, mandibular length, and larynx position', caption: '3-3-2 rule: 3 fingers between the incisors, 3 fingers from chin to hyoid, 2 fingers from hyoid to thyroid notch. The drawing does not show the finger counts accurately.', uncapped: true },
     ],
     calculatorLinks: [{ id: 'lemon-score', label: 'LEMON Score Calculator' }],
     next: 'dab-backup',
@@ -447,7 +447,7 @@ export const DIFFICULT_AIRWAY_BOUGIE_NODES: DecisionNode[] = [
     body: '**Cricothyroid Membrane (CTM):**\n• Located between thyroid cartilage (superior) and cricoid cartilage (inferior)\n• Dimensions: **9-19 mm horizontal × 9-20 mm vertical** in adults\n\n**Laryngeal Handshake (palpation technique):**\n1. Non-dominant hand stabilizes larynx\n2. Thumb and 3rd finger grasp lateral thyroid cartilage\n3. Index finger palpates downward to find CTM depression\n4. Brace wrist against sternum for stability\n\n**Obese patients:**\n• CTM may be difficult to palpate — use ultrasound if immediately available\n• Vertical skin incision (8-10 cm, caudad to cephalad) with blunt finger dissection to expose landmarks before cutting CTM\n• Full head extension (unless c-spine precaution) improves palpation\n\n**Key landmark:** The CTM is the soft depression below the thyroid cartilage prominence (Adam\'s apple) and above the cricoid ring.',
     citation: [6, 7],
     images: [
-      { src: './images/difficult-airway/laryngeal-handshake.svg', alt: 'Anterior neck schematic of the laryngeal handshake: thumb and third finger stabilize the thyroid cartilage, index finger palpates the cricothyroid membrane', caption: 'Laryngeal handshake (original diagram).', uncapped: true },
+      { src: './images/difficult-airway/laryngeal-handshake.png', alt: 'Laryngeal handshake: the hand stabilizes the larynx, thumb and third finger grasping the thyroid cartilage, index finger free to palpate the cricothyroid membrane', caption: 'Laryngeal handshake.', uncapped: true },
     ],
     next: 'dab-cric-technique',
   
@@ -462,7 +462,7 @@ export const DIFFICULT_AIRWAY_BOUGIE_NODES: DecisionNode[] = [
     body: '**Step 1:** **Stabilize larynx** with non-dominant hand (laryngeal handshake)\n\n**Step 2:** **CTM palpable:** go straight to Step 4. **CTM impalpable or not assessed:** **8-10 cm midline vertical skin incision**, caudad to cephalad\n\n**Step 3:** **Blunt dissection** with the fingers of both hands to separate tissue; identify and stabilize the larynx\n\n**Step 4:** **Transverse stab incision** through the CTM (through skin and CTM together if palpable), cutting edge toward you\n\n**Step 5:** **Turn the blade 90°** so the sharp edge points caudally (toward the feet); keep the blade in and pull it gently toward you to open the passage\n\n**Step 6:** **Bougie insertion:** slide the lubricated coude tip down the side of the blade into the trachea\n\n**Step 7:** **Advance the bougie gently 10-15 cm**, then remove the scalpel\n\n**Step 8:** **Railroad ETT** (6.0 mm cuffed) over bougie — advance until cuff disappears into airway\n\n**Step 9:** **Inflate cuff**, remove bougie\n\n**Step 10:** **Confirm** with waveform capnography',
     citation: [6, 7, 19],
     images: [
-      { src: './images/difficult-airway/vertical-incision.svg', alt: 'Anterior neck schematic showing an 8 to 10 cm midline vertical skin incision over the thyroid cartilage, cricothyroid membrane and trachea, and a transverse stab through the membrane', caption: 'Vertical incision (original diagram).', uncapped: true },
+      { src: './images/difficult-airway/vertical-incision.png', alt: 'Anterior neck with the larynx held between the fingers, a black midline vertical line over the cricothyroid region and a red-handled instrument below it', caption: 'Vertical incision: 8 to 10 cm midline vertical skin incision, then a transverse stab through the cricothyroid membrane.', uncapped: true },
     ],
     next: 'dab-cric-confirm',
   

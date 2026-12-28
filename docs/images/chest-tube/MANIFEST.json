@@ -32,5 +32,29 @@
     "retrieval_timestamp": "2026-12-09T00:00:00Z",
     "andy_approval_commit": "Andy, 2026-12-09: \"Shoot, I am frustrated with all the images which where removed. We needed to go thru each one, one at a time, so reverse all the ones you removed recently\"",
     "sha256": "6332570d9002582e4201b80657df0967dbe07ac718cea38a0eb3c824c69a046c"
+  },
+  "needle-over-rib.png": {
+    "source_url": "Source not recorded",
+    "license_tag": "RESTORED-ANDY-2026-12-28",
+    "retrieval_timestamp": "2026-12-28T00:00:00Z",
+    "andy_approval_commit": "Andy chose this picture for restore, 2026-12-28",
+    "notes": "Source not recorded; restored at Andy's direction 2026-12-28",
+    "sha256": "64bbc43d431d242f1e7655f981fa99e77496ad7f89c1d1ebd8b9c5dbb1d68e65"
+  },
+  "three-bottle-system.png": {
+    "source_url": "Source not recorded",
+    "license_tag": "RESTORED-ANDY-2026-12-28",
+    "retrieval_timestamp": "2026-12-28T00:00:00Z",
+    "andy_approval_commit": "Andy chose this picture for restore, 2026-12-28",
+    "notes": "Source not recorded; restored at Andy's direction 2026-12-28",
+    "sha256": "87519f307c790882d288fea52019d1e925d50651dd85d0915689e41fe3309af0"
+  },
+  "triangle-of-safety.png": {
+    "source_url": "Source not recorded",
+    "license_tag": "RESTORED-ANDY-2026-12-28",
+    "retrieval_timestamp": "2026-12-28T00:00:00Z",
+    "andy_approval_commit": "Andy chose this picture for restore, 2026-12-28",
+    "notes": "Source not recorded; restored at Andy's direction 2026-12-28",
+    "sha256": "108056fc32c8d548bf7a53a9f74f0a964eb979b38412d8529da3f65e726c37b8"
   }
 }

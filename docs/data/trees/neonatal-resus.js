@@ -352,9 +352,9 @@ export const NEONATAL_RESUS_NODES = [
         citation: [1, 2],
         images: [
             {
-                src: 'images/neonatal-resus/umbilical-cord-anatomy.svg',
-                alt: 'Umbilical cord cross-section showing 2 small thick-walled arteries and 1 large thin-walled vein; catheterize the vein',
-                caption: 'Umbilical cord cross-section: 2 arteries (thick wall, small lumen) + 1 vein (thin wall, large lumen). Catheterize the vein. Original work, Kittech Six.',
+                src: 'images/neonatal-resus/uvc-anatomy.png',
+                alt: 'Umbilical cord cross-section with 2 arteries and 1 vein, beside a side view of a tied umbilical stump showing the vessels',
+                caption: 'UVC anatomy: 2 arteries (thick wall, small lumen) + 1 vein (thin wall, large lumen). Catheterize the vein. Emergency insertion: 2-4 cm, until blood aspirates freely (the 2 cm on the picture is the shallow end of that range).',
             },
         ],
         calculatorLinks: [{ id: 'neo-numbers', label: 'Neonate Numbers (<3 kg)' }],

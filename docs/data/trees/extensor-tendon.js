@@ -95,7 +95,7 @@ export const EXTENSOR_TENDON_NODES = [
             { id: 'extensor-zone-guide', label: 'Zone Quick Reference' },
         ],
         images: [
-            { src: 'images/extensor-tendon/zone-classification.svg', alt: 'Dorsal view of a right hand with extensor zones: odd zones I, III, V and VII lie over the DIP, PIP, MCP and wrist, even zones II, IV, VI and VIII lie between joints; thumb zones TI to TV', caption: 'Extensor zones: odd zones lie over joints (I DIP, III PIP, V MCP, VII wrist), even zones between joints (original diagram).', uncapped: true },
+            { src: 'images/extensor-tendon/zone-classification.png', alt: 'Dorsal hand and wrist colored by extensor zone I through VIII, with thumb zones TI to TIV', caption: 'Extensor zones: odd zones lie over joints (I DIP, III PIP, V MCP, VII wrist), even zones between joints. On this picture the finger bands sit too far distal (zone I is drawn over the nail).', uncapped: true },
         ],
         options: [
             {
@@ -139,7 +139,7 @@ export const EXTENSOR_TENDON_NODES = [
         body: '**Anatomy:** DIP joint to fingertip. Terminal extensor tendon inserts on distal phalanx.\n\n**Mechanism:**\n- Closed: Forced flexion of extended DIP (ball striking fingertip)\n- Open: Laceration over dorsal DIP\n\n**Presentation:**\n- Flexion deformity at DIP (cannot actively extend)\n- "Dropped" fingertip\n\n**Classification:**\n- Type I: Closed, no fracture (most common)\n- Type II: Open laceration\n- Type III: Open with skin loss\n- Type IV: Fracture (A: pediatric, B: <50% articular, C: >50% articular)\n\n**ED Management:**\n\n**Closed (Type I):**\n- Stack splint (aluminum) x 8 weeks continuous, then 2 weeks night splinting [8]\n- DIP in slight hyperextension (0-10 degrees)\n- PIP FREE - prevents stiffness\n- Must maintain extension 100% of the time - any flexion restarts the clock\n- Even delayed splinting (weeks) can be effective\n\n**Open (Type II-III):**\n- Dermatotenodesis technique or figure-of-8 suture\n- Stack splint post-repair\n\n**With Fracture (Type IV):**\n- <50% articular, no subluxation: Splint\n- >50% articular or volar subluxation: Hand surgery referral',
         citation: [1, 3, 8],
         images: [
-            { src: 'images/extensor-tendon/mallet-finger.svg', alt: 'Lateral schematic of a finger with the DIP joint drooping in flexion and the terminal extensor tendon torn at the DIP', caption: 'Mallet finger: terminal tendon disrupted at the DIP, so the fingertip rests flexed; treatment is continuous DIP extension splinting x 8+ weeks (original diagram).' },
+            { src: 'images/extensor-tendon/mallet-finger.png', alt: 'Opened finger showing a torn extensor tendon with frayed ends near the distal joint', caption: 'Mallet finger: terminal tendon disrupted at the DIP, so the fingertip rests flexed; treatment is continuous DIP extension splinting x 8+ weeks. The picture shows the torn tendon in an opened finger, not the drooping fingertip.' },
         ],
         next: 'ext-zones',
         summary: 'Mallet finger: stack splint DIP in hyperextension x 8 weeks continuous — PIP must be free',
@@ -164,7 +164,7 @@ export const EXTENSOR_TENDON_NODES = [
         body: '**Anatomy:** Central slip inserts at base of middle phalanx. Lateral bands pass on either side.\n\n**REFER TO HAND SURGERY** - Complex anatomy beyond ED scope [4][5]\n\n**Why Zone III is Complex:**\n- Intricate interaction of central slip, lateral bands, and lumbrical insertion\n- Missed injuries lead to boutonniere deformity\n- Repair requires precise reconstruction to prevent deformity\n\n**Boutonniere Deformity (if missed/undertreated):**\n- PIP flexion + DIP hyperextension\n- Lateral bands migrate volar to PIP axis\n- Develops over days-weeks after injury\n\n**Closed Injuries:**\n- Splint PIP in full extension x 6 weeks\n- Leave DIP free (active flexion exercises prevent lateral band adhesion)\n- Prolonged night splinting x 6 more weeks\n\n**Open Injuries:**\n- Irrigate, debride, loosely close skin\n- Splint in extension\n- Hand surgery follow-up within 3-5 days for operative repair\n\n**Elson Test Reminder:**\n- Flex PIP 90 degrees over table edge\n- Positive: DIP rigid during attempted PIP extension',
         citation: [3, 4, 5, 10],
         images: [
-            { src: 'images/extensor-tendon/boutonniere.svg', alt: 'Lateral schematic of a finger with PIP flexion, DIP hyperextension and a torn central slip', caption: 'Boutonniere deformity: PIP flexion with DIP hyperextension after an untreated central slip injury at Zone III (original diagram).' },
+            { src: 'images/extensor-tendon/boutonniere.png', alt: 'Finger shown in cutaway with the PIP joint flexed and the torn central slip labeled', caption: 'Boutonniere deformity: PIP flexion with DIP hyperextension, the result of an untreated central slip injury at Zone III. The picture shows the torn central slip and the flexed PIP; the DIP hyperextension is not drawn.' },
         ],
         next: 'ext-zones',
         summary: 'Zone III (boutonniere): REFER to hand surgery — missed injuries cause PIP flexion + DIP hyperextension',

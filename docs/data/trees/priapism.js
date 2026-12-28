@@ -327,9 +327,9 @@ export const PRIAPISM_NODES = [
         safetyLevel: 'critical',
         images: [
             {
-                src: 'images/priapism/penile-block.svg',
-                alt: 'Dorsal penile nerve block: dorsal view with injection sites at the base at about 10 and 2 o\'clock, and a base cross-section with needles under Buck fascia avoiding the dorsal midline',
-                caption: 'Dorsal penile nerve block: injection sites at the base at about 10 and 2 o\'clock (A) and a section at the base showing the needles under Buck fascia, lateral to the dorsal midline (B). Original illustration (Kittech Six).',
+                src: 'images/priapism/penile-block.png',
+                alt: 'Two panels: A, injection sites on the dorsum at the penile base; B, section through the penis labeling the dorsal nerves, vessels, Buck\'s fascia, corpora and urethra',
+                caption: 'Dorsal penile nerve block: injection sites at the base at about 10 and 2 o\'clock (A) and a section through the penis (B); place the anesthetic under Buck fascia, lateral to the dorsal midline.',
             },
         ],
         next: 'priapism-penile-block-technique',
@@ -344,9 +344,9 @@ export const PRIAPISM_NODES = [
         summary: 'Inject at 10 and 2 o\'clock positions under Buck\'s fascia — avoid 12 o\'clock (dorsal vein) and 6 o\'clock (urethra)',
         images: [
             {
-                src: 'images/priapism/priapism-clock.svg',
-                alt: 'Cross-section of the penile shaft with clock positions: inject laterally at 2 or 10 o\'clock; avoid 12 o\'clock (dorsal neurovascular bundle) and 6 o\'clock (urethra)',
-                caption: 'Safe injection zones, cross-section viewed from the base: enter laterally at 2 or 10 o\'clock; avoid 12 o\'clock (dorsal neurovascular bundle) and 6 o\'clock (ventral urethra). Original illustration (Kittech Six).',
+                src: 'images/priapism/cross-section.png',
+                alt: 'Atlas cross-section of the penis labeling the corpora cavernosa, cavernosal arteries, tunica albuginea, corpus spongiosum, urethra, Buck fascia and dorsal veins',
+                caption: 'Where to enter, on a cross-section with dorsal at the top: enter laterally at 2 or 10 o\'clock; avoid 12 o\'clock (dorsal neurovascular bundle) and 6 o\'clock (ventral urethra). (Courtesy: Frank M. Corl, MS, Johns Hopkins Medical Institutions)',
             },
         ],
         next: 'priapism-penile-block-complete',
@@ -375,9 +375,9 @@ export const PRIAPISM_NODES = [
         summary: '18-21g butterfly at 2 or 10 o\'clock — avoid 12 (dorsal NV bundle) and 6 (urethra), single side sufficient',
         images: [
             {
-                src: 'images/priapism/priapism-clock.svg',
-                alt: 'Cross-section of the penile shaft showing the corpora cavernosa, corpus spongiosum with urethra, dorsal neurovascular bundle and the 2 and 10 o\'clock entry points',
-                caption: 'Penile cross-section: paired corpora cavernosa, corpus spongiosum with urethra (ventral), and the dorsal neurovascular bundle. Enter laterally at 2 or 10 o\'clock. Original illustration (Kittech Six).',
+                src: 'images/priapism/cross-section.png',
+                alt: 'Atlas cross-section of the penis labeling the corpora cavernosa, cavernosal arteries, tunica albuginea, corpus spongiosum, urethra, Buck fascia and dorsal veins',
+                caption: 'Penile cross-section: paired corpora cavernosa, corpus spongiosum with urethra (ventral), and the dorsal neurovascular bundle. Enter laterally at 2 or 10 o\'clock. (Courtesy: Frank M. Corl, MS, Johns Hopkins Medical Institutions)',
             },
             {
                 src: 'images/priapism/aspiration-setup.jpg',

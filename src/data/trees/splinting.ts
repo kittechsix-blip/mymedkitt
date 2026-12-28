@@ -211,9 +211,9 @@ export const SPLINTING_NODES: DecisionNode[] = [
     citation: [1, 2, 3, 4, 5],
     images: [
       {
-        src: 'images/splinting/sugar-tong.svg',
-        alt: 'Sugar-tong splint, lateral view with the elbow at 90 degrees: one slab from the dorsal knuckles along the dorsal forearm, around the olecranon, and back along the volar forearm to the distal palmar crease',
-        caption: 'Sugar tong (lateral view, elbow 90°): one slab from the dorsal hand (knuckles) along the dorsal forearm, around the olecranon, and back along the volar forearm to the palmar crease. A+P alternative: two separate slabs, no elbow wrap. Original illustration (Kittech Six).',
+        src: 'images/splinting/sugar-tong.png',
+        alt: 'Sugar-tong splint on a forearm seen from the side, labeled dorsal elbow at 90 degrees',
+        caption: 'Sugar tong: one slab from the dorsal hand (knuckles) along the dorsal forearm, around the olecranon, and back along the volar forearm to the palmar crease. A+P alternative: two separate slabs, no elbow wrap.',
       },
     ],
     next: 'splint-forearm',

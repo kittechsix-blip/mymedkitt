@@ -161,8 +161,8 @@ export const DISTAL_RADIUS_NODES: DecisionNode[] = [
     citation: [3, 5, 6, 7, 8],
     images: [
       {
-        src: 'images/distal-radius/hematoma-block.svg',
-        alt: 'Side-view diagram of a hematoma block: needle entering dorsally at the fracture line, aspirating dark blood to confirm the hematoma, then injecting anesthetic',
+        src: 'images/distal-radius/hematoma-block.png',
+        alt: 'Two panels: a drawing of a needle entering the dorsal wrist at the fracture hematoma, and a photograph of a syringe injecting the dorsal wrist',
         caption: 'Hematoma block: Insert needle at dorsal fracture line, aspirate dark blood to confirm, inject 5–10 mL 1% lidocaine.',
       },
     ],
@@ -277,9 +277,9 @@ export const DISTAL_RADIUS_NODES: DecisionNode[] = [
     citation: [1],
     images: [
       {
-        src: 'images/distal-radius/reduction-technique.svg',
-        alt: 'Four-panel side-view diagram of distal radius reduction: traction, exaggerate the deformity, push the fragment palmar, fragment reduces',
-        caption: 'Reduction: (1) Traction, (2) Exaggerate deformity, (3) Push palmar + ulnar deviate, (4) Fragment reduces.',
+        src: 'images/distal-radius/reduction-technique.png',
+        alt: 'Four side views of distal radius reduction, A to D: the displaced fracture, traction, exaggeration of the deformity and push, then the reduced fragment',
+        caption: 'Reduction, panels A to D: (A) displaced fracture, (B) traction and exaggerate the deformity, (C) keep traction and push the distal fragment distally until the dorsal edges meet, (D) push it palmar and ulnar deviate; the fragment reduces.',
       },
     ],
     next: 'dr-apply',

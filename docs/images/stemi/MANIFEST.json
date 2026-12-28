@@ -74,5 +74,37 @@
     "andy_approval_commit": "Andy requested 'Do all' STEMI image replacement, 2026-12-08",
     "notes": "Own work. Inferior STEMI with V4R, V7, V8 recorded. Resized from 4001 px to 1600 px wide and recompressed as JPEG; otherwise unmodified.",
     "sha256": "33c0b1a3de63757db8454a22140f6a73d81451560903ce0161b737d83b614320"
+  },
+  "posterior-leads.png": {
+    "source_url": "Source not recorded",
+    "license_tag": "RESTORED-ANDY-2026-12-28",
+    "retrieval_timestamp": "2026-12-28T00:00:00Z",
+    "andy_approval_commit": "Andy chose this picture for restore, 2026-12-28",
+    "notes": "Source not recorded; restored at Andy's direction 2026-12-28",
+    "sha256": "ede525d01cb2b0127555935f0d236bbb293d87511a9b6fa54ee6b9ef399a76d0"
+  },
+  "right-sided-leads.png": {
+    "source_url": "Source not recorded",
+    "license_tag": "RESTORED-ANDY-2026-12-28",
+    "retrieval_timestamp": "2026-12-28T00:00:00Z",
+    "andy_approval_commit": "Andy chose this picture for restore, 2026-12-28",
+    "notes": "Source not recorded; restored at Andy's direction 2026-12-28",
+    "sha256": "684f07b11b7998e08547830522118a6f70714bf52696ec4983d1d61f778070f2"
+  },
+  "sgarbossa-criteria.png": {
+    "source_url": "Source not recorded",
+    "license_tag": "RESTORED-ANDY-2026-12-28",
+    "retrieval_timestamp": "2026-12-28T00:00:00Z",
+    "andy_approval_commit": "Andy chose this picture for restore, 2026-12-28",
+    "notes": "Source not recorded; restored at Andy's direction 2026-12-28",
+    "sha256": "e86bf3b5312645f53c9193f3c08949f54f6269c947e5b5eb12c5a876e6e6f6c8"
+  },
+  "vascular-territories.png": {
+    "source_url": "Source not recorded",
+    "license_tag": "RESTORED-ANDY-2026-12-28",
+    "retrieval_timestamp": "2026-12-28T00:00:00Z",
+    "andy_approval_commit": "Andy chose this picture for restore, 2026-12-28",
+    "notes": "Source not recorded; restored at Andy's direction 2026-12-28",
+    "sha256": "afb2b93a096a89648f1acbd977a93bef342e2c32bda4f6e235c4358178ab2e3c"
   }
 }

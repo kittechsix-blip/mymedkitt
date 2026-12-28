@@ -25,5 +25,13 @@
     "retrieval_timestamp": "2026-12-09T00:00:00Z",
     "andy_approval_commit": "Andy, 2026-12-09: \"Shoot, I am frustrated with all the images which where removed. We needed to go thru each one, one at a time, so reverse all the ones you removed recently\"",
     "sha256": "d182bb6d7fd2a421140916076d32bdc121883311d21720b8ec3c35ecef2c7ef3"
+  },
+  "pta-anatomy-diagram.png": {
+    "source_url": "Source not recorded",
+    "license_tag": "RESTORED-ANDY-2026-12-28",
+    "retrieval_timestamp": "2026-12-28T00:00:00Z",
+    "andy_approval_commit": "Andy chose this picture for restore, 2026-12-28",
+    "notes": "Source not recorded; restored at Andy's direction 2026-12-28",
+    "sha256": "e7dbcd17ec0982dd5c7801194479c0357589feea1dd2b4ae968a7fa9d63fca4a"
   }
 }

@@ -342,7 +342,7 @@ export const LUMBAR_PUNCTURE_NODES: DecisionNode[] = [
     citation: [12, 16],
     images: [
       { src: 'images/lumbar-puncture/lp-paramedian-step1-landmarks.svg', alt: 'Step 1: landmarks. Hand on iliac crest, thumb on midline; intercristal line near L4-L5; target L4-L5 or L5-S1', caption: 'Step 1: Hand on the iliac crest, thumb on the midline. The intercristal line crosses near L4-L5; stay in the lower lumbar spine (L4-L5 or L5-S1).' },
-      { src: 'images/lumbar-puncture/lp-paramedian-step2-entry.svg', alt: 'Step 2: entry point 2 cm lateral and 2 cm caudal to the center of the L5-S1 interlaminar window', caption: 'Step 2: Entry point 2 cm lateral to midline and 2 cm caudal to the center of the target interspace.' },
+      { src: 'images/lumbar-puncture/lp-paramedian-entry-photo.jpg', alt: 'Skeleton model of the lower lumbar spine and pelvis with the entry point marked 2 cm lateral and 2 cm caudal', caption: 'Step 2: Entry point 2 cm lateral to midline and 2 cm caudal to the center of the target interspace.' },
       { src: 'images/lumbar-puncture/lp-paramedian-step3-trajectory.svg', alt: 'Step 3: needle trajectory 30-45 degrees cephalad and medial into the interlaminar window, posterior and sagittal views', caption: 'Step 3: Trajectory 30-45° cephalad and medial. Soft tissue only; the first distinct give is usually the dura.' },
     ],
     next: 'lp-paramedian-insertion',

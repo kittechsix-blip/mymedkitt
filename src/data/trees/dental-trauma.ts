@@ -32,9 +32,9 @@ export const DENTAL_TRAUMA_NODES: DecisionNode[] = [
     citation: [1, 2],
     images: [
       {
-        src: 'images/dental-trauma/ellis-classes.svg',
-        alt: 'Longitudinal section of a single-rooted tooth showing enamel (outer cap), dentin (middle) and pulp (central chamber and canal), with three arrows marking how deep each Ellis class reaches: Ellis I enamel only, Ellis II into dentin, Ellis III into the pulp',
-        caption: 'Tooth layers and Ellis fracture depth: I = enamel only, II = enamel + dentin, III = pulp exposed (original diagram).',
+        src: 'images/dental-trauma/tooth-anatomy.png',
+        alt: 'Cross-section of tooth anatomy showing enamel (outermost), dentin (middle) and pulp (innermost), the basis for Ellis fracture classification',
+        caption: 'Tooth anatomy: Ellis I = enamel only, Ellis II = enamel + dentin, Ellis III = pulp exposed. Source: WikEM (CC).',
         uncapped: true,
       },
     ],

@@ -30,5 +30,22 @@
     "retrieval_timestamp": "2026-12-09T00:00:00Z",
     "andy_approval_commit": "Andy, 2026-12-09: \"Shoot, I am frustrated with all the images which where removed. We needed to go thru each one, one at a time, so reverse all the ones you removed recently\"",
     "sha256": "4db0f3b74ef6c59ea05fcd1a575663f592e4c7c3f495a4679c43788f3f434697"
+  },
+  "cross-section.png": {
+    "source_url": "Source not recorded",
+    "license_tag": "RESTORED-ANDY-2026-12-28",
+    "retrieval_timestamp": "2026-12-28T00:00:00Z",
+    "andy_approval_commit": "Andy chose this picture for restore, 2026-12-28",
+    "notes": "Caption credited Frank M. Corl, MS, Johns Hopkins Medical Institutions. Licence not recorded. Restored at Andy's direction 2026-12-28.",
+    "sha256": "b197f6c7f25291b90ab0f82a4abcd28837a52aaf9b83620a854a24d7954892df",
+    "author": "Frank M. Corl, MS, Johns Hopkins Medical Institutions"
+  },
+  "penile-block.png": {
+    "source_url": "Source not recorded",
+    "license_tag": "RESTORED-ANDY-2026-12-28",
+    "retrieval_timestamp": "2026-12-28T00:00:00Z",
+    "andy_approval_commit": "Andy chose this picture for restore, 2026-12-28",
+    "notes": "Source not recorded; restored at Andy's direction 2026-12-28",
+    "sha256": "3270f6e327ee4a8bbd8a7c5bec5d780842c1b0a8c922dea208caeb9c6fc9729f"
   }
 }

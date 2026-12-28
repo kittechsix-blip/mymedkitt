@@ -238,7 +238,7 @@ const PRIAPISM_RETURN_PRECAUTIONS: InfoPage = {
     },
     {
       heading: 'Image Credits',
-      body: '\u2022 **Penile cross-section with clock positions and dorsal penile nerve block diagram:** original myMedKitt work (Kittech Six).',
+      body: '\u2022 **Penile cross-section:** Frank M. Corl, MS, Johns Hopkins Medical Institutions.',
     },
   ],
   citations: [
@@ -708,7 +708,7 @@ const EPSS_MEASUREMENT_PAGE: InfoPage = {
     },
     {
       heading: 'Image Credits',
-      body: '\u2022 **PLAX plane drawing:** Patrick J. Lynch, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Heart_lpla_echocardiography_diagram.jpg). [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/). Unmodified (resized).\n\u2022 **Subcostal plane drawing:** Patrick J. Lynch, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Heart_subcostal_echocardiography_view.jpg). [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/). Unmodified (resized).\n\u2022 **Apical four-chamber view:** Patrick J. Lynch and C. Carl Jaffe, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Apical_4_chamber_view.png). [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/). Unmodified.\n\u2022 **PLAX M-mode echocardiogram:** Kjetil Lenes, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:PLAX_Mmode.jpg). Public domain.\n\u2022 **FoCUS probe positions diagram:** original myMedKitt work (Kittech Six).',
+      body: '\u2022 **PLAX plane drawing:** Patrick J. Lynch, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Heart_lpla_echocardiography_diagram.jpg). [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/). Unmodified (resized).\n\u2022 **Subcostal plane drawing:** Patrick J. Lynch, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Heart_subcostal_echocardiography_view.jpg). [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/). Unmodified (resized).\n\u2022 **Apical four-chamber view:** Patrick J. Lynch and C. Carl Jaffe, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Apical_4_chamber_view.png). [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/). Unmodified.\n\u2022 **PLAX M-mode echocardiogram:** Kjetil Lenes, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:PLAX_Mmode.jpg). Public domain.\n\u2022 **FoCUS overview diagram:** Patrick J. Lynch, Wikimedia Commons.',
     },
   ],
   citations: [
@@ -1727,10 +1727,6 @@ const PRECIP_DELIVERY_SUMMARY: InfoPage = {
       heading: 'Stage 3 — Placenta & Postpartum',
       body: '• [Trained clinician: gentle cord traction + upward uterine counter-traction above pubic symphysis — never force](#/node/precip-placenta)\n• [Inspect placenta for completeness — save for pathology](#/node/precip-placenta-exam)\n• [Assess lacerations: repair 1st/2nd degree, defer 3rd/4th to OB](#/node/precip-lacerations)\n• [Monitor mom × 1 hour: uterine tone, bleeding, vitals q15 min](#/node/precip-complete)',
     },
-    {
-      heading: 'Image Credits',
-      body: '\u2022 **Fetal station diagram and cervical effacement and dilation diagram:** original myMedKitt work (Kittech Six).',
-    },
   ],
   citations: [
     { num: 3, text: 'WHO. Consolidated guidelines for postpartum haemorrhage. 2025. https://www.ncbi.nlm.nih.gov/books/NBK619233/' },
@@ -1953,7 +1949,7 @@ const SD_SUMMARY: InfoPage = {
     },
     {
       heading: 'Image Credits',
-      body: '\u2022 **McRoberts maneuver diagram:** original myMedKitt work (Kittech Six).\n\u2022 **Rotational maneuvers (Rubin, Woods screw) diagram:** original myMedKitt work (Kittech Six).',
+      body: '\u2022 **Rotational maneuvers (Rubin, Woods screw) diagram:** original myMedKitt work (Kittech Six).',
     },
   ],
   citations: [
@@ -2296,10 +2292,6 @@ const PTX_SUMMARY: InfoPage = {
       heading: 'Step 4: M-Mode',
       body: '• [Barcode/stratosphere sign → highly suggestive (no lung movement)](#/node/ptx-mmode)\n• [Seashore sign → normal lung movement, reassess findings](#/node/ptx-reassess)',
     },
-    {
-      heading: 'Image Credits',
-      body: '\u2022 **Lung ultrasound anatomy and M-mode seashore/barcode diagrams:** original myMedKitt work (Kittech Six).',
-    },
   ],
   citations: [
     { num: 1, text: 'Lichtenstein DA, et al. Ultrasound Diagnosis of Occult Pneumothorax. Crit Care Med. 2005.' },
@@ -2346,10 +2338,6 @@ const NRP_SUMMARY: InfoPage = {
     {
       heading: '7. Post-Resuscitation',
       body: '• [APGAR at 1, 5, 10 min — normothermia 36.5-37.5°C](#/node/nrp-postresus)\n• [Glucose monitoring, NICU transfer, therapeutic hypothermia criteria](#/node/nrp-postresus)\n• [Family communication and team debrief](#/node/nrp-postresus)',
-    },
-    {
-      heading: 'Image Credits',
-      body: '• **Umbilical cord cross-section (UVC procedure):** original myMedKitt work (Kittech Six).',
     },
   ],
   citations: [
@@ -2398,10 +2386,6 @@ const DR_SUMMARY: InfoPage = {
     {
       heading: '8. Post-Reduction',
       body: '• [X-ray: 2nd metacarpal line parallel to radius, cast index <0.80](#/node/dr-post-xray)\n• ["Straight cast = crooked bone" — round cast = inadequate mold](#/node/dr-post-xray)\n• [If inadequate: remove cast, top up analgesia, re-attempt full TRAMP](#/node/dr-re-attempt)\n• [If 2 attempts fail → ortho consult](#/node/dr-re-attempt)',
-    },
-    {
-      heading: 'Image Credits',
-      body: '\u2022 **Reduction steps diagram and hematoma block diagram:** original myMedKitt work (Kittech Six).',
     },
   ],
   citations: [
@@ -2535,7 +2519,7 @@ const SPLINT_SUMMARY: InfoPage = {
     },
     {
       heading: 'Image Credits',
-      body: '\u2022 **Sugar-tong splint diagram:** original myMedKitt work (Kittech Six).\n\u2022 **Ulnar gutter splint photographs:** Kaynak et al., Fig. 1, [BMC Musculoskeletal Disorders](https://doi.org/10.1186/s12891-019-2556-6), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), unchanged.',
+      body: '\u2022 **Ulnar gutter splint photographs:** Kaynak et al., Fig. 1, [BMC Musculoskeletal Disorders](https://doi.org/10.1186/s12891-019-2556-6), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), unchanged.',
     },
   ],
   citations: [
@@ -3085,7 +3069,7 @@ const BURNS_SUMMARY: InfoPage = {
     },
     {
       heading: 'Image Credits',
-      body: '• **Burn depth diagram:** original myMedKitt work (Kittech Six).\n• **Rule of Nines (adult):** Jmarchn, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Wallace_rule_of_nines-en.svg). [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Unmodified.\n• **Lund-Browder diagram:** U.S. Department of Health and Human Services (REMM), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lund-Browder_chart-burn_injury_area.PNG). Public domain.\n• **Escharotomy incision lines:** MillaAndriana08, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Escharatomy_and_fasciotomy_milla_andriana.svg). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Unmodified.',
+      body: '• **Rule of Nines (adult):** Jmarchn, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Wallace_rule_of_nines-en.svg). [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Unmodified.\n• **Lund-Browder diagram:** U.S. Department of Health and Human Services (REMM), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lund-Browder_chart-burn_injury_area.PNG). Public domain.\n• **Escharotomy incision lines:** MillaAndriana08, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Escharatomy_and_fasciotomy_milla_andriana.svg). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Unmodified.',
     },
   ],
   citations: [
@@ -3752,10 +3736,6 @@ const AUB_SURGICAL: InfoPage = {
     {
       heading: 'Hysterectomy',
       body: '**Definitive treatment** for controlling heavy bleeding. Reserved for:\n\u2022 Failure of all medical and less-invasive surgical options\n\u2022 Completed childbearing\n\u2022 Known malignancy\n\u2022 Patient preference after counseling\n\nMay be performed vaginally, laparoscopically, or via laparotomy depending on clinical context.',
-    },
-    {
-      heading: 'Image Credits',
-      body: '\u2022 **Intrauterine balloon tamponade diagram:** original myMedKitt work (Kittech Six).',
     },
   ],
   citations: [
@@ -4448,10 +4428,6 @@ const FT_SUMMARY: InfoPage = {
     {
       heading: 'Disposition',
       body: '• [PUL → discharge with 48h beta-hCG recheck](#/node/ft-dispo-pul)\n• [Miscarriage → discharge with management plan + grief resources](#/node/ft-dispo-miscarriage)\n• [NVP → discharge with prescriptions if tolerating PO](#/node/ft-dispo-nvp)\n• [Admit: ruptured ectopic, pyelonephritis, appendicitis, hyperemesis, septic abortion](#/node/ft-dispo-general)',
-    },
-    {
-      heading: 'Image Credits',
-      body: '\u2022 **Ectopic pregnancy implantation sites:** original myMedKitt work (Kittech Six). Tubal figure (97.72%) from Breen, 1970.',
     },
   ],
   citations: [
@@ -5459,10 +5435,6 @@ const CHEST_TUBE_DISCHARGE: InfoPage = {
       heading: 'Important Reminders',
       body: '\u2022 A collapsed lung can happen again \u2014 about 30% chance within the first year\n\u2022 Seek immediate care if you develop sudden chest pain or shortness of breath in the future\n\u2022 Tall, thin individuals and smokers are at higher risk for recurrence',
     },
-    {
-      heading: 'Image Credits',
-      body: '\u2022 **Triangle of safety, over-the-rib diagram and three-bottle drainage system:** original myMedKitt work (Kittech Six).',
-    },
   ],
   citations: [
     { num: 1, text: 'MacDuff A, et al. Management of Spontaneous Pneumothorax: British Thoracic Society Pleural Disease Guideline. Thorax. 2010;65(Suppl 2):ii18-ii31.' },
@@ -5769,7 +5741,7 @@ const STEMI_SUMMARY: InfoPage = {
     },
     {
       heading: 'Image Credits',
-      body: '\u2022 **LBBB ECG with excessively discordant ST elevation in V2:** Doc James, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sgarbossa2026.jpg). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Unmodified.\n\u2022 **Sgarbossa criteria diagram, 12-lead territory map, posterior lead placement, right-sided lead placement:** original myMedKitt work.\n\u2022 **Inferior STEMI ECG:** James Heilman, MD, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:IandRStemi.JPG). [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Resized.\n\u2022 **Anterolateral STEMI ECG:** James Heilman, MD, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:AnteriorLateralMI.jpg). [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Resized.\n\u2022 **Inferior STEMI ECG with V4R:** Andrewmeyerson, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:ST_Segment_Elevation_Myocardial_Infarction_Unlabeled.jpg). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Resized.',
+      body: '\u2022 **LBBB ECG with excessively discordant ST elevation in V2:** Doc James, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sgarbossa2026.jpg). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Unmodified.\n\u2022 **Inferior STEMI ECG:** James Heilman, MD, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:IandRStemi.JPG). [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Resized.\n\u2022 **Anterolateral STEMI ECG:** James Heilman, MD, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:AnteriorLateralMI.jpg). [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Resized.\n\u2022 **Inferior STEMI ECG with V4R:** Andrewmeyerson, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:ST_Segment_Elevation_Myocardial_Infarction_Unlabeled.jpg). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Resized.',
     },
   ],
   citations: [],
@@ -10886,7 +10858,7 @@ const EPISTAXIS_SUMMARY: InfoPage = {
     },
     {
       heading: 'Image Credits',
-      body: '\u2022 **Nose-pinch and Kiesselbach plexus diagrams:** original myMedKitt work (Kittech Six).',
+      body: '\u2022 **Nose-pinch and Kiesselbach plexus images:** WikEM (CC).',
     },
   ],
   citations: [
@@ -10930,7 +10902,7 @@ const DENTAL_TRAUMA_STEPS: InfoPage = {
     },
     {
       heading: 'Image Credits',
-      body: '\u2022 **Tooth layers and Ellis fracture depth diagram:** original myMedKitt work (Kittech Six).',
+      body: '\u2022 **Tooth anatomy image:** WikEM (CC).',
     },
   ],
   citations: [
@@ -10978,7 +10950,7 @@ const PTA_STEPS: InfoPage = {
     },
     {
       heading: 'Image Credits',
-      body: '\u2022 **Peritonsillar abscess photograph:** James Heilman, MD, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:PeritonsilarAbsess.jpg). [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Resized.\n\u2022 **Peritonsillar abscess anatomy diagram:** original myMedKitt work (Kittech Six).',
+      body: '\u2022 **Peritonsillar abscess photograph:** James Heilman, MD, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:PeritonsilarAbsess.jpg). [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Resized.',
     },
   ],
   citations: [
@@ -11868,7 +11840,7 @@ const DAB_SUMMARY: InfoPage = {
     },
     {
       heading: 'Image Credits',
-      body: '\u2022 **Mallampati classes, 3-3-2 rule, laryngeal handshake and vertical incision diagrams:** original myMedKitt work (Kittech Six).',
+      body: '\u2022 **Mallampati classes diagram:** original myMedKitt work (Kittech Six).',
     },
   ],
   citations: [
@@ -13781,7 +13753,7 @@ const LP_PARAMEDIAN_STEPS: InfoPage = {
     {
       heading: '2. Entry Point',
       body: 'From the center of the target interspace: **2 cm lateral** and **2 cm caudal**. [2]',
-      image: { src: 'images/lumbar-puncture/lp-paramedian-step2-entry.svg', alt: 'Entry point 2 cm lateral and 2 cm caudal to the center of the L5-S1 interlaminar window', caption: 'Entry 2 cm lateral and 2 cm caudal to the center of the target interspace.' },
+      image: { src: 'images/lumbar-puncture/lp-paramedian-entry-photo.jpg', alt: 'Skeleton model of the lower lumbar spine and pelvis with the entry point marked 2 cm lateral and 2 cm caudal', caption: 'Entry 2 cm lateral and 2 cm caudal to the center of the target interspace.' },
     },
     {
       heading: '3. Anesthesia',
@@ -13806,7 +13778,7 @@ const LP_PARAMEDIAN_STEPS: InfoPage = {
     },
     {
       heading: 'Image Credits',
-      body: '\u2022 **Paramedian landmark, entry point and trajectory illustrations:** original myMedKitt work (Kittech Six), AI-made art with vector labels.',
+      body: '\u2022 **Paramedian landmark and trajectory illustrations:** original myMedKitt work (Kittech Six), AI-made art with vector labels.',
     },
   ],
   citations: [
@@ -20981,10 +20953,6 @@ const VT_SUMMARY: InfoPage = {
       heading: '5. Post-Conversion & Disposition',
       body: '• [Post-conversion checklist — 12-lead, electrolytes, troponin, echo, structural workup](#/node/vt-converted)\n• [Recurrent VT management — antiarrhythmic infusion, EP consult, ICD eval](#/node/vt-recurrent)\n• [Disposition — ICU vs CCU, EP consult for ablation/ICD](#/node/vt-disposition)',
     },
-    {
-      heading: 'Image Credits',
-      body: '\u2022 **Monomorphic VT rhythm strip:** simulated strip, original myMedKitt work (Kittech Six).',
-    },
   ],
   citations: [
     { num: 1, text: 'Al-Khatib SM, et al. 2017 AHA/ACC/HRS Guideline for Management of Patients With Ventricular Arrhythmias. Circulation. 2018;138(13):e272-e391.' },
@@ -24422,7 +24390,7 @@ const THORAC_STEPS_PAGE: InfoPage = {
   title: 'Thoracotomy: 2-Minute Steps',
   subtitle: 'Read immediately before or during setup',
   image: {
-    src: 'images/thoracotomy/anterolateral-thoracotomy-incision.svg',
+    src: 'images/thoracotomy/left-anterolateral-thoracotomy.jpg',
     alt: 'Left anterolateral thoracotomy incision landmark on the anterior chest',
     caption: 'Left anterolateral thoracotomy landmark: 4th/5th intercostal space toward the posterior axillary line.',
   },
@@ -24437,7 +24405,7 @@ const THORAC_STEPS_PAGE: InfoPage = {
     },
     {
       heading: 'Image Credits',
-      body: '\u2022 **Left anterolateral thoracotomy incision diagram:** original myMedKitt work (Kittech Six).\n\u2022 **Chest and heart cross-section (shown in Traumatic Arrest):** Patrick J. Lynch, medical illustrator, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Chest_and_heart_cross_section.svg). [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/).',
+      body: '\u2022 **Chest and heart cross-section (shown in Traumatic Arrest):** Patrick J. Lynch, medical illustrator, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Chest_and_heart_cross_section.svg). [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/).',
     },
   ],
   citations: [
@@ -24477,7 +24445,7 @@ const THORAC_INCISION_PAGE: InfoPage = {
   title: 'Incision / Entry',
   subtitle: 'Left anterolateral thoracotomy',
   image: {
-    src: 'images/thoracotomy/anterolateral-thoracotomy-incision.svg',
+    src: 'images/thoracotomy/left-anterolateral-thoracotomy.jpg',
     alt: 'Left anterolateral thoracotomy incision landmark on the anterior chest',
     caption: 'Large left anterolateral incision along the 4th/5th intercostal space toward the posterior axillary line.',
   },

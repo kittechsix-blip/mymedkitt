@@ -16,5 +16,23 @@
     "andy_approval_commit": "Andy approved image audit fix batch 1, 2026-12-08",
     "notes": "Original SVG nose-pinch illustration; replaces an NC/ND WikEM sketch.",
     "sha256": "23775f7f123891a663d8f354a806a91bc516e8d9c21c7970736e5bff5912fb7b"
+  },
+  "kiesselbach-plexus.jpg": {
+    "source_url": "Source not recorded",
+    "license_tag": "RESTORED-ANDY-2026-12-28",
+    "retrieval_timestamp": "2026-12-28T00:00:00Z",
+    "andy_approval_commit": "Andy chose this picture for restore, 2026-12-28",
+    "notes": "Caption credited WikEM (CC). Exact licence not recorded. Restored at Andy's direction 2026-12-28.",
+    "sha256": "69e9421fea8edef840ba5d072666abc2bc33a5fe66591cd7ce3c96cc4756421b",
+    "author": "WikEM"
+  },
+  "pressure-technique.jpg": {
+    "source_url": "Source not recorded",
+    "license_tag": "RESTORED-ANDY-2026-12-28",
+    "retrieval_timestamp": "2026-12-28T00:00:00Z",
+    "andy_approval_commit": "Andy chose this picture for restore, 2026-12-28",
+    "notes": "Caption credited WikEM (CC). Exact licence not recorded. Restored at Andy's direction 2026-12-28.",
+    "sha256": "5d01529e1f65a5b89d0950c3be49fe27206d66f357a56eb997867f08c58c153e",
+    "author": "WikEM"
   }
 }
