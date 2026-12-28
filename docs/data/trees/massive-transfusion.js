@@ -95,7 +95,7 @@ export const MASSIVE_TRANSFUSION_NODES = [
         type: 'info',
         module: 1,
         title: 'Ruptured AAA / Vascular Emergency',
-        body: '**Immediate priorities:**\n• Activate MTP immediately — these patients die from exsanguination\n• Permissive hypotension: target SBP 80-90 mmHg (conscious)\n• Avoid over-resuscitation — "popping the clot"\n• Call vascular surgery STAT\n\n**Blood pressure targets:**\n• Ruptured AAA: SBP 70-90 mmHg until aortic control [9]\n• Balance: too low = end-organ damage; too high = accelerated bleeding\n\n**Blood products:**\n• Start 1:1:1 ratio immediately\n• Keep blood warm — hypothermia worsens coagulopathy\n• Anticipate massive transfusion — have 6+ units ready',
+        body: '**Immediate priorities:**\n• Activate MTP immediately — these patients die from exsanguination\n• Permissive hypotension: restrict fluids, target SBP 70-90 mmHg as long as the patient stays conscious and able to speak\n• Avoid over-resuscitation — "popping the clot"\n• Call vascular surgery STAT\n\n**Blood pressure targets:**\n• Ruptured AAA: SBP 70-90 mmHg until aortic control [9]\n• Balance: too low = end-organ damage; too high = accelerated bleeding\n\n**Blood products:**\n• Start 1:1:1 ratio immediately\n• Keep blood warm — hypothermia worsens coagulopathy\n• Anticipate massive transfusion — have 6+ units ready',
         citation: [9],
         next: 'mtp-initial-resus',
         summary: 'AAA: permissive SBP 70-90 until aortic control',
