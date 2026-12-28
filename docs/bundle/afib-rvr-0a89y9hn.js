@@ -147,7 +147,7 @@ Target heart rate:
 • Titrate primarily to control symptoms rather than strict targets
 • Some patients may benefit from mild compensatory tachycardia — do not aggressively normalize if rate is due to underlying process`,options:[{label:"Yes — Rate controlled",description:"Heart rate at target, symptoms improved",next:"afib-oral-ef"},{label:"No — Rate still uncontrolled",description:"Heart rate remains above target despite first-line agent",next:"afib-refractory",urgency:"urgent"}],summary:"Target HR<110 for stable outpatients (RACE II); ICU may tolerate <130; titrate to symptoms not strict targets"},{id:"afib-oral-ef",type:"question",module:3,title:"Oral Dose After IV Rate Control",body:"Diltiazem is contraindicated with an EF of 40% or lower or decompensated heart failure. [1]",citation:[1,11],options:[{label:"EF above 40%",description:"Confirmed by echo or records, and no decompensated heart failure",next:"afib-oral-preserved"},{label:"EF 40% or lower, or not known",description:"Also use this for decompensated heart failure",next:"afib-oral-hfref",urgency:"urgent"}],summary:"Confirm the EF before any oral diltiazem",safetyLevel:"critical"},{id:"afib-oral-preserved",type:"question",module:3,title:"Oral Dose After IV Rate Control: EF Above 40%",body:`**Give the first oral dose within 30 minutes of rate control, using the class of the IV drug that worked.** [11]
 
-The guidelines call this the first oral maintenance dose, not a "load". [1]
+This is the first oral maintenance dose, not a load. [1]
 
 | IV drug that worked | First oral dose | Then |
 |---|---|---|
@@ -157,6 +157,7 @@ The guidelines call this the first oral maintenance dose, not a "load". [1]
 Bolus and metoprolol doses: [11]
 
 **Before the dose**
+• Pre-excitation (WPW): no AV node blocker, oral or IV. [1]
 • Resting heart rate controlled and blood pressure adequate. [11]
 • No oral diltiazem if systolic BP is below 90, or with sick sinus syndrome or 2nd or 3rd degree AV block without a pacemaker. [13]
 • No oral metoprolol if systolic BP is below 100, or with severe bradycardia, 2nd or 3rd degree heart block or decompensated heart failure. [14]
@@ -164,7 +165,7 @@ Bolus and metoprolol doses: [11]
 **Already on a rate-control drug**
 • Stay with the same class. [11]
 • The guidelines do not say how much to add to the home dose.
-• Do not combine a beta-blocker with diltiazem or verapamil.
+• Do not combine a beta-blocker with diltiazem or verapamil. [13]
 
 **Diltiazem infusion**
 Total oral diltiazem per day, as tablets or extended-release capsules: [12]
@@ -187,33 +188,35 @@ For the oral drug, use the metoprolol row above. [11]
 3. If control holds for the first hour, stop esmolol. [16]
 
 **Digoxin**
+• Check creatinine and potassium before any digoxin dose. The label sets the daily dose by creatinine clearance and weight, and low potassium raises toxicity. [17]
 • Oral maintenance 0.0625-0.25 mg once daily. [1]
 • Use a smaller dose with kidney impairment and choose carefully in older patients. [17]
 • No source gives the timing of the first oral dose after an IV load.
 
-**Amiodarone or magnesium**
-• Amiodarone: no source supports oral amiodarone for rate control in the ED. Continue the IV infusion and decide with cardiology. [1]
-• Magnesium added: follow the row for the rate-control drug given with it.`,citation:[1,11,12,13,14,16,17,18],options:[{label:"Next: AF onset",description:"New-onset or known AF, then anticoagulation",next:"afib-onset-assessment"},{label:"Known AF or over 48 hours",description:"Go straight to CHA₂DS₂-VASc",next:"afib-cha2ds2vasc"}]},{id:"afib-oral-hfref",type:"question",module:3,title:"Oral Dose After IV Rate Control: EF 40% or Lower",body:`**No diltiazem or verapamil, including a home dose.** [1]
+**Amiodarone**
+• Amiodarone: no source supports oral amiodarone for rate control in the ED. Continue the IV infusion and decide with cardiology. [1]`,citation:[1,11,12,13,14,16,17,18],options:[{label:"Next: AF onset",description:"New-onset or known AF, then anticoagulation",next:"afib-onset-assessment"},{label:"Known AF or over 48 hours",description:"Go straight to CHA₂DS₂-VASc",next:"afib-cha2ds2vasc"}]},{id:"afib-oral-hfref",type:"question",module:3,title:"Oral Dose After IV Rate Control: EF 40% or Lower or Not Known",body:`**Known EF of 40% or lower: no diltiazem or verapamil, including a home dose.** [1]
 
-The first oral dose is due within 30 minutes of rate control. [11] It is the first oral maintenance dose. [1]
+**EF not known: hold home diltiazem or verapamil until the echo.**
+
+Give the first oral dose within 30 minutes of rate control. [11]
+This is the first oral maintenance dose, not a load. [1]
 
 If the EF is not yet known, use this card until an echo shows it is above 40%.
 
-| Heart failure | Oral drug | Dose |
+| Patient | Oral drug | Dose |
 |---|---|---|
-| Compensated, NYHA class II | Metoprolol succinate | 25 mg once daily |
-| Compensated, more severe | Metoprolol succinate | 12.5 mg once daily |
+| EF not known, or compensated heart failure, controlled on IV metoprolol or esmolol | Metoprolol tartrate | 25-50 mg PO within 30 min, then 25-50 mg twice daily [11] |
 | Decompensated | Digoxin, no beta-blocker | 0.0625-0.25 mg once daily |
 
-Succinate doses: [15]. Digoxin dose: [1]
+Digoxin dose: [1]
 
 **Beta-blocker (compensated only)**
-• Double the succinate dose every two weeks, to the highest dose tolerated. [15]
-• The label says to stabilize the other heart failure drugs before starting. [15]
+• Succinate 12.5-25 mg once daily is the heart failure starting dose, for the admitting team once other heart failure drugs are stable. It is not an ED rate-control dose. [15]
 • Already on a beta-blocker: stay with it. [11] The guidelines do not say how much to add to the home dose.
 • No oral metoprolol if systolic BP is below 100, or with severe bradycardia, 2nd or 3rd degree heart block or decompensated heart failure. [14]
 
 **Digoxin**
+• Check creatinine and potassium before any digoxin dose. The label sets the daily dose by creatinine clearance and weight, and low potassium raises toxicity. [17]
 • Use a smaller dose with kidney impairment and choose carefully in older patients. [17]
 • No source gives the timing of the first oral dose after an IV load.
 
@@ -222,9 +225,8 @@ Succinate doses: [15]. Digoxin dose: [1]
 2. After the second oral dose, watch the response. [16]
 3. If control holds for the first hour, stop esmolol. [16]
 
-**Amiodarone or magnesium**
-• Amiodarone: no source supports oral amiodarone for rate control in the ED. Continue the IV infusion and decide with cardiology. [1]
-• Magnesium added: follow the plan for the rate-control drug given with it.`,citation:[1,11,14,15,16,17],options:[{label:"Next: AF onset",description:"New-onset or known AF, then anticoagulation",next:"afib-onset-assessment"},{label:"Known AF or over 48 hours",description:"Go straight to CHA₂DS₂-VASc",next:"afib-cha2ds2vasc"}],safetyLevel:"critical"},{id:"afib-refractory",type:"question",module:4,title:"Refractory Rate Control",body:`Select second-line intervention for refractory rate control.
+**Amiodarone**
+• Amiodarone: no source supports oral amiodarone for rate control in the ED. Continue the IV infusion and decide with cardiology. [1]`,citation:[1,11,14,15,16,17],options:[{label:"Next: AF onset",description:"New-onset or known AF, then anticoagulation",next:"afib-onset-assessment"},{label:"Known AF or over 48 hours",description:"Go straight to CHA₂DS₂-VASc",next:"afib-cha2ds2vasc"}],safetyLevel:"critical"},{id:"afib-refractory",type:"question",module:4,title:"Refractory Rate Control",body:`Select second-line intervention for refractory rate control.
 
 First-line agent was insufficient. Re-evaluate for underlying causes (sepsis, hypovolemia, pain, PE). Ensure adequate trial of first-line agent before escalating.
 

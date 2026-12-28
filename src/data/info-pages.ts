@@ -1995,7 +1995,7 @@ const AFIB_STOP: InfoPage = {
     },
     {
       heading: '🛑 Do NOT forget to check TSH',
-      body: 'Thyrotoxicosis is a reversible cause of AFib. Rate control will fail if hyperthyroidism is not treated. [Check TSH + troponin in ALL patients](#/node/afib-workup).',
+      body: 'Thyrotoxicosis is a reversible cause of AFib. Rate control will fail if hyperthyroidism is not treated. [Check TSH + troponin in ALL patients](#/node/afib-start).',
     },
     {
       heading: '🛑 Do NOT discharge new AFib without cardiology follow-up',

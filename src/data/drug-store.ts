@@ -5080,7 +5080,7 @@ const METOPROLOL: DrugEntry = {
     },
     {
       indication: 'A-Fib first oral dose after IV (IV to PO)',
-      regimen: '**First oral dose:** tartrate 25-50 mg PO within 30 min of IV rate control\n**Then:** tartrate 25-50 mg twice daily\n**EF 40% or lower:** succinate 25 mg daily (NYHA II) or 12.5 mg daily (more severe), compensated only\nNo oral metoprolol if systolic BP is below 100, or with severe bradycardia, 2nd or 3rd degree heart block or decompensated heart failure.',
+      regimen: '**First oral dose:** tartrate 25-50 mg PO within 30 min of IV rate control\n**Then:** tartrate 25-50 mg twice daily\n**EF 40% or lower, compensated:** tartrate 25-50 mg PO is still the rate-control dose. Succinate 12.5-25 mg daily is the heart failure starting dose for the admitting team, not an ED dose.\nNo oral metoprolol if systolic BP is below 100, or with severe bradycardia, 2nd or 3rd degree heart block or decompensated heart failure.',
     },
   ],
   contraindications: [
