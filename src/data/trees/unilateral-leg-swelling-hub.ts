@@ -224,7 +224,7 @@ export const UNILATERAL_LEG_SWELLING_HUB_NODES: DecisionNode[] = [
     options: [
       { label: 'Swollen leg + chest pain / dyspnea / hypoxia', description: 'Suspect concurrent PE', next: 'uls-pe-verdict', urgency: 'critical' },
       { label: 'DVT confirmed on ultrasound (or high Wells + positive D-dimer pending US)', description: 'Treat as DVT', next: 'uls-dvt-verdict', urgency: 'urgent' },
-      { label: 'Low Wells + negative D-dimer (or negative US)', description: 'DVT excluded \u2014 move on', next: 'uls-dvt-excluded', urgency: 'routine' },
+      { label: 'Low Wells + negative D-dimer (or negative WHOLE-LEG US; proximal-only needs repeat)', description: 'DVT excluded \u2014 move on', next: 'uls-dvt-excluded', urgency: 'routine' },
     ],
     citation: [6, 8, 12],
     summary: 'Wells \u22641 + neg D-dimer excludes; Wells \u22652 \u2192 US (D-dimer cannot exclude). Check FEU vs DDU units. Chest symptoms \u2192 screen PE.',
