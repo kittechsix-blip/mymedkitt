@@ -113,7 +113,7 @@ export const CHEST_TUBE_NODES: DecisionNode[] = [
     type: 'question',
     module: 1,
     title: 'Traumatic Pneumothorax \u2014 Assessment',
-    body: 'Evidence supports observation for small traumatic pneumothoraces in stable patients. Can observe <35 mm on CT scan in patients not requiring positive pressure ventilation [3].\n\nFor occult pneumothorax (visible on CT but not CXR) in mechanically ventilated patients, the OPTICC trial demonstrated that selective observation is safe, though close monitoring is required [4].',
+    body: 'Evidence supports observation for small traumatic pneumothoraces in stable patients. Can observe <35 mm on CT scan in patients not requiring positive pressure ventilation [3].\n\nFor occult pneumothorax (visible on CT but not CXR) in mechanically ventilated patients, the OPTICC trial found no significant difference in respiratory distress between observation and drainage (38% vs 25%, p = 0.14) but was underpowered. About 25% of observed patients needed a drain, rising to 40% when ventilated 5 days or longer. Observe only stable patients expected to need short-term ventilation, with rescue drainage immediately available [4].',
     citation: [2, 3, 4, 21],
     options: [
       {
