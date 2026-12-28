@@ -120,6 +120,7 @@ export const TREE_REGISTRY = {
   'potassium':        { prefix: 'POTASSIUM',           entryNodeId: 'k-start',            categoryId: 'nephro-rheum-endo' },
   'sodium':           { prefix: 'SODIUM',              entryNodeId: 'na-start',           categoryId: 'nephro-rheum-endo' },
   'calcium-disorders': { prefix: 'CALCIUM_DISORDERS',  entryNodeId: 'ca-start',           categoryId: 'nephro-rheum-endo' },
+  'boxers-fracture': { prefix: 'BOXER', entryNodeId: 'boxer-exam', categoryId: 'orthopedics' },
   'extrapyramidal-symptoms': { prefix: 'EPS', entryNodeId: 'eps-start', categoryId: 'psychiatry' },
   'peg-g-tube': { prefix: 'PEG_G_TUBE', entryNodeId: 'peg-start', categoryId: 'gastroenterology' },
   'calciphylaxis': { prefix: 'CALCIPHYLAXIS', entryNodeId: 'calciphylaxis-start', categoryId: 'nephro-rheum-endo' },

@@ -13184,3 +13184,10 @@ body:has(> .contextual-toolbar) footer.legal-footer {
 .pn-study .pn-seek input[type=range]{padding:0;border:none}
 .pn-study .pn-jog output{white-space:nowrap}
 .pn-study .pn-stage:has(.pn-print:not([hidden])){background:#fff1d9}
+
+.boxer-tool { padding: 0 16px 14px; }
+.boxer-tool label { display:block; min-height:44px; margin-top:10px; font:600 16px/1.4 system-ui; }
+.boxer-tool select { display:block; width:100%; margin-top:5px; padding:9px; font:inherit; min-height:46px; color:inherit; background:white; border:1px solid #8a3324; border-radius:9px; }
+.boxer-tool input { width:21px; height:21px; margin-right:10px; vertical-align:middle; accent-color:#8a3324; }
+.boxer-tool p { padding:12px; background:#faf4eb; border-left:4px solid #8a3324; }
+.boxer-tool .boxer-alert { color:#901818; background:#fff0eb; border-color:#b22222; }
