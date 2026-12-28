@@ -139,7 +139,7 @@ export const BRAIN_HERNIATION_NODES: DecisionNode[] = [
     type: 'question',
     module: 3,
     title: 'CT Findings — Decision Point',
-    body: '**Based on CT results:**\n\n**Emergent Surgical Indications:**\n• Midline shift >5 mm\n• Epidural hematoma with mass effect\n• Subdural hematoma >10 mm thick or MLS >5 mm\n• Cerebellar hemorrhage >3 cm or with hydrocephalus\n• Obstructive hydrocephalus\n\n**Medical Management + Monitoring:**\n• Mass effect without surgical lesion\n• Diffuse edema\n• Small hematomas\n• Contusions without significant mass effect',
+    body: '**Based on CT results:**\n\n**Emergent Surgical Indications:**\n• Midline shift >5 mm\n• Epidural hematoma with mass effect\n• Subdural hematoma >10 mm thick or MLS >5 mm\n• Cerebellar hemorrhage with neurological deterioration, brainstem compression, hydrocephalus from ventricular obstruction, or volume ≥15 mL\n• Obstructive hydrocephalus\n\n**Medical Management + Monitoring:**\n• Mass effect without surgical lesion\n• Diffuse edema\n• Small hematomas\n• Contusions without significant mass effect',
     options: [
       { label: 'Surgical lesion', description: 'MLS >5mm, large hematoma, obstructive hydrocephalus', next: 'hern-surgery', urgency: 'critical' },
       { label: 'Mass effect, no surgical lesion', description: 'Edema, contusions, small hematoma', next: 'hern-osmolar' },
