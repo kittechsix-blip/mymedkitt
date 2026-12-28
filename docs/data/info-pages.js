@@ -10044,7 +10044,7 @@ const ACR_COAG_LABS = {
         },
         {
             heading: 'tPA / Thrombolytics',
-            body: '**Order:** INR, PTT, Fibrinogen, CBC\n• Don\'t wait for results before giving reversal to actively bleeding patients\n• Fibrinogen is the critical lab — target >150-200 mg/dL (>200 for ICH)\n• Consider TEG for comprehensive hemostasis assessment\n• Each 10 units cryoprecipitate raises fibrinogen ~50 mg/dL',
+            body: '**Order:** INR, PTT, Fibrinogen, CBC\n• Don\'t wait for results before giving reversal to actively bleeding patients\n• Fibrinogen is the critical lab — goal at least 150 mg/dL\n• Consider TEG for comprehensive hemostasis assessment\n• Each 10 units cryoprecipitate raises fibrinogen ~50 mg/dL',
         },
         {
             heading: 'Antiplatelet Agents',
@@ -10059,6 +10059,7 @@ const ACR_COAG_LABS = {
         { num: 1, text: 'Gosselin RC, Cuker A. Assessing DOACs in the Clinical Laboratory. Clin Lab Med. 2024;44(3):551-562.' },
         { num: 2, text: 'Levy JH, et al. Reversal of DOACs: ISTH SSC Guidance. J Thromb Haemost. 2024;22(10):2889-2899.' },
         { num: 3, text: 'Farkas J. Anticoagulant Reversal. IBCC. Updated April 25, 2025.' },
+        { num: 4, text: 'Prabhakaran S, et al. 2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke: AHA/ASA. Stroke. 2026;57:e316-e436. Table 5. doi:10.1161/STR.0000000000000513' },
     ],
 };
 // -------------------------------------------------------------------
