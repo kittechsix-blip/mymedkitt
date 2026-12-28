@@ -298,7 +298,7 @@ export const CRAO_NODES: DecisionNode[] = [
     type: 'info',
     module: 4,
     title: 'Activate Stroke Protocol',
-    body: '**CRAO = Stroke Emergency**\n\n**Immediate Actions:**\n\n1. **Stroke Alert** — Activate code stroke\n\n2. **CT Head** — Rule out hemorrhage before tPA\n\n3. **Labs:**\n- CBC, BMP, coags, glucose\n- ESR, CRP, platelets (GCA screen if ≥50)\n\n4. **ECG** — AFib screening\n\n5. **IV Access** — For potential tPA\n\n**Consults:**\n- Neurology/Stroke team (primary)\n- Ophthalmology (diagnosis confirmation)\n\n**Do NOT Delay for:**\n- Ocular massage\n- Eye drops\n- Paracentesis\n- Detailed fundoscopy\n\n[tPA Window Tool](#/calculator/crao-window) [1][2]',
+    body: '**CRAO = Stroke Emergency**\n\n**Immediate Actions:**\n\n1. **Stroke Alert** — Activate code stroke\n\n2. **CT Head** — Rule out hemorrhage before tPA\n\n3. **Labs:**\n- CBC, BMP, coags, glucose\n- ESR, CRP, platelets (GCA screen if ≥50)\n\n4. **ECG** — AFib screening\n\n5. **IV Access** — For potential tPA\n\n**Consults:**\n- Neurology/Stroke team (primary)\n- Ophthalmology (diagnosis confirmation)\n\n**Do NOT Delay for:**\n- Ocular massage\n- Eye drops\n- Paracentesis\n\n**Do before any tPA decision (2026 AHA/ASA):**\n- Pupil check for a relative afferent pupillary defect\n- Fundus exam (dilated, or non-mydriatic fundus camera) to exclude vitreous hemorrhage, retinal detachment or other eye disease\n\n[tPA Window Tool](#/calculator/crao-window) [1][2]',
     citation: [1, 2],
     calculatorLinks: [
       { id: 'crao-window', label: 'tPA Window' },
