@@ -321,7 +321,7 @@ export const PE_PREGNANCY_NODES: DecisionNode[] = [
     type: 'info',
     module: 5,
     title: 'tPA Dosing for Massive PE',
-    body: '**[Alteplase (tPA)](#/drug/alteplase/pe):**\n\n**Standard Dose:**\n• 100 mg IV over 2 hours\n• Or 50 mg bolus if cardiac arrest\n\n**Half-Dose Protocol (alternative):**\n• 50 mg IV over 2 hours\n• May reduce bleeding risk\n• Efficacy data limited\n\n**Post-tPA:**\n• Hold anticoagulation 2-4h then restart UFH\n• Monitor for bleeding\n• Serial fibrinogen levels\n\n**Alternative: Catheter-Directed Therapy**\n• Lower systemic dose\n• May be preferred if available [1][2][4]',
+    body: '**[Alteplase (tPA)](#/drug/alteplase/pe):**\n\n**Standard Dose:**\n• 100 mg IV over 2 hours\n• Or 50 mg bolus if cardiac arrest\n\n**Half-Dose Protocol (alternative):**\n• 50 mg IV over 2 hours\n• May reduce bleeding risk\n• Efficacy data limited\n\n**Post-tPA:**\n• Restart UFH infusion WITHOUT a loading bolus near the end of or immediately after the alteplase infusion, once aPTT (or thrombin time) is twice normal or less; no fixed hold\n• Monitor for bleeding\n• Serial fibrinogen levels\n\n**Alternative: Catheter-Directed Therapy**\n• Lower systemic dose\n• May be preferred if available [1][2][4]',
     citation: [1, 2, 4],
     treatment: {
       firstLine: {
