@@ -270,7 +270,7 @@ export const CRAO_NODES: DecisionNode[] = [
     type: 'info',
     module: 3,
     title: 'GCA Uncertain',
-    body: '**If uncertain about GCA:**\n\n**Labs to Send:**\n- ESR (stat)\n- CRP (stat)\n- CBC with platelets\n\n**Consider starting steroids if:**\n- ESR significantly elevated (>50)\n- Clinical features suggestive\n- Risk of fellow eye involvement high\n\n**Can give steroids AND tPA?**\n- Controversial\n- If GCA ruled out, tPA is appropriate\n- If GCA confirmed, tPA not indicated (inflammatory, not embolic)\n\n**When in doubt:**\n- Start IV methylprednisolone\n- Consult ophthalmology urgently\n- Rheumatology consultation\n\n**Document reasoning clearly.** [1][4]',
+    body: '**If uncertain about GCA:**\n\n**Labs to Send:**\n- ESR (stat)\n- CRP (stat)\n- CBC with platelets\n\n**Consider starting steroids if:**\n- ESR significantly elevated (>50)\n- Clinical features suggestive\n- Risk of fellow eye involvement high\n\n**Can give steroids AND tPA?**\n- Controversial\n- If GCA ruled out, tPA within 4.5h may be considered for disabling visual loss, but benefit is uncertain (2026 AHA/ASA Class 2b); use shared decision-making\n- If GCA confirmed, tPA not indicated (inflammatory, not embolic)\n\n**When in doubt:**\n- Start IV methylprednisolone\n- Consult ophthalmology urgently\n- Rheumatology consultation\n\n**Document reasoning clearly.** [1][4]',
     citation: [1, 4],
     treatment: {
       firstLine: {
