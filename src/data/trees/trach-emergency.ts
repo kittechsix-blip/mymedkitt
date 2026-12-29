@@ -224,7 +224,7 @@ export const TRACH_EMERGENCY_NODES: DecisionNode[] = [
     type: 'info',
     module: 3,
     title: 'Refractory Obstruction: Rescue Airway',
-    body: '**Tube removed but still cannot ventilate - RESCUE AIRWAY**\n\n**If mature stoma (>7 days):**\n1. Insert tracheal dilators to maintain stoma patency\n2. Replace with smaller trach tube or ETT through stoma\n3. Consider fiberoptic guidance\n4. If failure: oral intubation (advance cuff past stoma)\n\n**If fresh stoma (<7 days) - HIGH RISK:**\n1. Do NOT attempt blind reinsertion\n2. Oxygenate via face (BVM, oral intubation)\n3. Occlude stoma during oral ventilation\n4. Call surgeon immediately\n\n**Cannot intubate/cannot oxygenate:**\n- Consider LMA over stoma\n- Emergency front-of-neck access (new cricothyrotomy) [1][2][3]',
+    body: '**Tube removed but still cannot ventilate - RESCUE AIRWAY**\n\n**If mature stoma (>7 days):**\n1. Oxygenate FIRST (NTSP primary emergency oxygenation): via the face with the stoma covered (BVM, oral/nasal adjunct, supraglottic airway), or via the stoma with a pediatric face mask or LMA applied over it. Do not delay oxygenation to instrument the stoma; tracheal dilators are not a step in the NTSP algorithm\n2. Replace with smaller trach tube or ETT through stoma\n3. Consider fiberoptic guidance\n4. If failure: oral intubation (advance cuff past stoma)\n\n**If fresh stoma (<7 days) - HIGH RISK:**\n1. Do NOT attempt blind reinsertion\n2. Oxygenate via face (BVM, oral intubation)\n3. Occlude stoma during oral ventilation\n4. Call surgeon immediately\n\n**Cannot intubate/cannot oxygenate:**\n- Consider LMA over stoma\n- Emergency front-of-neck access (new cricothyrotomy) [1][2][3]',
     citation: [1, 2, 3],
     next: 'trach-disposition-ent',
 
