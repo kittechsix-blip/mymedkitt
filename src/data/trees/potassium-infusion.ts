@@ -150,7 +150,7 @@ export const POTASSIUM_INFUSION_MODULE_LABELS = ['Indication', 'Scenario', 'Rate
 export const POTASSIUM_INFUSION_CITATIONS: Citation[] = [
   { num: 1, text: 'Kim MJ, Valerio C, Knobloch GK. Potassium Disorders: Hypokalemia and Hyperkalemia. Am Fam Physician. 2023;107(1):59-70. https://www.aafp.org/pubs/afp/issues/2023/0100/potassium-disorders-hypokalemia-hyperkalemia.html' },
   { num: 2, text: 'Gennari FJ. Hypokalemia. N Engl J Med. 1998;339(7):451-458.' },
-  { num: 3, text: 'DailyMed. Potassium Chloride Injection prescribing information. Accessed 2026.' },
+  { num: 3, text: 'Potassium Chloride Injection prescribing information. ICU Medical. DailyMed. https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=eb56a807-ea94-4edb-9811-a04b19568468' },
   { num: 4, text: 'Kitabchi AE, et al. Hyperglycemic Crises in Adult Patients With Diabetes. Diabetes Care. 2009;32(7):1335-1343.' },
   { num: 5, text: 'EMCrit/IBCC. Diabetic Ketoacidosis and Hypokalemia management chapters. Accessed 2026.' },
   { num: 6, text: 'Umpierrez GE, Davis GM, ElSayed NA, et al. Hyperglycemic Crises in Adults With Diabetes: A Consensus Report. Diabetes Care. 2024;47(8):1257-1275. doi:10.2337/dci24-0032' },
