@@ -143,7 +143,7 @@ export const CLUSTER_HEADACHE_NODES: DecisionNode[] = [
       },
       {
         label: 'No — partial response or still in attack at 7-15 min',
-        description: 'Add SQ sumatriptan (or IN zolmitriptan if SQ contraindicated)',
+        description: 'Add SQ sumatriptan (or IN zolmitriptan if SQ unavailable or refused). Any triptan is contraindicated with CAD, prior MI/stroke/TIA, or uncontrolled HTN: use octreotide instead',
         next: 'cluster-acute-triptan',
         urgency: 'urgent',
       },
