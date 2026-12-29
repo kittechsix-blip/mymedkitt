@@ -49,7 +49,7 @@ export const TRACH_EMERGENCY_NODES: DecisionNode[] = [
       alt: 'Sagittal comparison of a tracheostomy and a total laryngectomy with an end stoma.',
       caption: 'A tracheostomy may retain upper airway continuity. After total laryngectomy the stoma is the only airway. Original myMedKitt atlas illustration.',
     }],
-    body: '**Laryngectomy = Total surgical removal of larynx**\n- NO connection between oropharynx and airway\n- CANNOT be intubated from above\n- Stoma is the ONLY airway\n\n**Tracheostomy = Tube through trachea, larynx intact**\n- Upper airway may be patent\n- Can potentially oxygenate/intubate from above\n- Dual oxygenation strategy possible\n\n**If uncertain:** Attempt to feel airflow from mouth during ventilation. No airflow = likely laryngectomy. [1][2]',
+    body: '**Laryngectomy = Total surgical removal of larynx**\n- NO connection between oropharynx and airway\n- CANNOT be intubated from above\n- Stoma is the ONLY airway\n\n**Tracheostomy = Tube through trachea, larynx intact**\n- Upper airway may be patent\n- Can potentially oxygenate/intubate from above\n- Dual oxygenation strategy possible\n\n**If uncertain:** Treat as a possible tracheostomy and keep high-flow O2 on BOTH face AND stoma. Absent airflow at the mouth does NOT prove laryngectomy (an inflated cuff or an obstructed upper airway gives the same finding). Remove face oxygen only once laryngectomy is confirmed (bedhead sign, records, patient or family). [1][2]',
     citation: [1, 2],
     options: [
       {
