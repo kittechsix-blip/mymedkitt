@@ -322,7 +322,7 @@ export const TRACH_EMERGENCY_NODES: DecisionNode[] = [
         next: 'trach-bleeding-minor',
       },
       {
-        label: 'Moderate bleeding, 7-21 days post-trach',
+        label: 'Any bleeding more than 72 hours post-trach (sentinel or moderate)',
         next: 'trach-bleeding-tif-concern',
         urgency: 'critical',
       },
