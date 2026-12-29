@@ -148,7 +148,7 @@ export const POTASSIUM_INFUSION_NODES: DecisionNode[] = [
 export const POTASSIUM_INFUSION_MODULE_LABELS = ['Indication', 'Scenario', 'Rate / Access', 'Monitor / Dispo'];
 
 export const POTASSIUM_INFUSION_CITATIONS: Citation[] = [
-  { num: 1, text: 'Kim MJ, Valerio C, Knobloch GK. Potassium Disorders: Hypokalemia and Hyperkalemia. Am Fam Physician. 2023;107(1):59-70.' },
+  { num: 1, text: 'Kim MJ, Valerio C, Knobloch GK. Potassium Disorders: Hypokalemia and Hyperkalemia. Am Fam Physician. 2023;107(1):59-70. https://www.aafp.org/pubs/afp/issues/2023/0100/potassium-disorders-hypokalemia-hyperkalemia.html' },
   { num: 2, text: 'Gennari FJ. Hypokalemia. N Engl J Med. 1998;339(7):451-458.' },
   { num: 3, text: 'DailyMed. Potassium Chloride Injection prescribing information. Accessed 2026.' },
   { num: 4, text: 'Kitabchi AE, et al. Hyperglycemic Crises in Adult Patients With Diabetes. Diabetes Care. 2009;32(7):1335-1343.' },
