@@ -206,7 +206,7 @@ export const TESTICULAR_TORSION_NODES: DecisionNode[] = [
     type: 'question',
     module: 4,
     title: 'Pediatric or neonatal patient',
-    body: 'Age determines pathway:[7,8]\n\n- **Neonate (<30 days):** prenatal/perinatal extravaginal torsion; usually firm, painless mass with discoloration. Salvage rates near zero — but bilateral exploration is still standard to fix the contralateral side.\n- **Pre-pubertal (1 month – 12 years):** intravaginal torsion, classic presentation may be obscured (kids underreport pain).\n- **Adolescent (12–18 years):** peak incidence; typical presentation.',
+    body: 'Age determines pathway:[7,8]\n\n- **Neonate (<30 days):** prenatal/perinatal extravaginal torsion; usually firm, painless mass with discoloration. Salvage is uncommon but not zero: about 9% overall in 268 operated cases, up to 21.7% when surgery was done as an emergency. Explore urgently and fix the contralateral side; bilateral torsion can present with unilateral signs.\n- **Pre-pubertal (1 month – 12 years):** intravaginal torsion, classic presentation may be obscured (kids underreport pain).\n- **Adolescent (12–18 years):** peak incidence; typical presentation.',
     citation: [7,8],
     options: [
       { label: 'Neonate (<30 days)', next: 'tt-neonatal' },
