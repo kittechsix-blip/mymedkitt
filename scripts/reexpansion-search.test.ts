@@ -21,7 +21,7 @@ test('asked by name or by symptom after drainage, the page opens first', () => {
 
 test('a plain pulmonary edema, SCAPE, chest tube or pneumothorax search keeps its first result', () => {
   assert.equal(routes('pulmonary edema')[0], '/tree/hypercapnic-respiratory-failure/node/hypercapnic-respiratory-failure-edema');
-  for (const q of ['SCAPE', 'chest tube', 'pneumothorax', 'water seal or suction pneumothorax']) assert.ok(!routes(q)[0]?.startsWith(PAGE), q);
+  for (const q of ['SCAPE', 'chest tube', 'tension pneumothorax', 'frothy sputum', 'pneumothorax', 'water seal or suction pneumothorax']) assert.ok(!routes(q)[0]?.startsWith(PAGE), q);
 });
 
 test('drainage limit is in the top three, and suction versus water seal still opens the chest tube card', () => {

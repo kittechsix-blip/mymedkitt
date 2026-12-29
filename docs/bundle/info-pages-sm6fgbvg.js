@@ -283,34 +283,35 @@ Overall 1.7%, and it fell from 2.0% (2001) to 1.6% (2011). This includes heterot
 7. Labs.
 8. What you have given.
 9. Your plan, and the question you need answered.
-10. If OHSS: the severity scheme you used, ASRM or RCOG. [1][2]`}]}};var Me={["reexpansion-pulmonary-edema"]:{id:"reexpansion-pulmonary-edema",title:"Re-expansion Pulmonary Edema",subtitle:"After a lung is re-expanded or a large pleural effusion is drained",sections:[{heading:"Think of it",body:`• **New cough, frothy sputum, breathlessness or falling SpO2** after a collapsed lung is re-expanded or a large effusion is drained. [2][5]
+10. If OHSS: the severity scheme you used, ASRM or RCOG. [1][2]`}]}};var Me={["reexpansion-pulmonary-edema"]:{id:"reexpansion-pulmonary-edema",title:"Re-expansion Pulmonary Edema",subtitle:"After a lung is re-expanded or a large pleural effusion is drained",sections:[{heading:"Sick now",body:`• **SpO2 falling on a nonrebreather after drainage:** start CPAP or BiPAP now, with the chest tube open and working, someone at the bedside and the ICU called. Check the tube and repeat the film at the same time, not first. [1][2]
+• **Intubate and use PEEP** if it fails: tiring, CO2 rising, no improvement. [2][4]`},{heading:"Think of it",body:`• **New cough, frothy sputum, breathlessness or falling SpO2** after a collapsed lung is re-expanded or a large effusion is drained. [2][5]
 • Usually within 1 to 2 hours, nearly all by 24. [1][2] Delay up to 48 hours has been reported. [3]
 • **The first chest film can be normal.** Repeat it. [2]
-• Opacity is usually on the drained side. It can be on the other side or both. [4]`},{heading:"First, check the tube",body:`• Open, swinging or draining, and well placed. Repeat the chest film. [1]
+• Opacity is usually on the drained side. It can be on the other side or both. [4]`},{heading:"Check the tube",body:`• Open, swinging or draining, and well placed. Repeat the chest film. [1]
 • A drain that stops swinging is usually blocked. [1]
 • Exclude tension or recurrent pneumothorax, hemothorax and a blocked tube. [1][8]
 • Then consider pulmonary embolism, heart failure and aspiration. [2][9][10]`},{heading:"Treat",body:`• Full set of vital signs and an ABCDE assessment. Oxygen to the target saturation. [1]
-• **Effusion:** stop the aspiration or clamp the drain. [1]
+• **Effusion drain:** clamp it or stop aspirating. **Pneumothorax drain:** leave it open. Never clamp a bubbling tube; it can cause tension. [1]
 • Then **CPAP, noninvasive ventilation or high-flow nasal oxygen**, with someone at the bedside watching. Involve the ICU. [1][2]
 • After a pneumothorax, use positive pressure **only with an open, working chest tube**. It can worsen a pneumothorax or cause tension. [1]
+• **Worse on positive pressure** (hypotension, rising pressures, tracheal shift, tidaling stops): take the mask off, suspect tension, check the tube for a kink, clamp or block, and [decompress](#/tree/pneumothorax/node/needle-decompression) if needed. Extra care with a small-bore pigtail or bullous lungs. [1][2]
 • CPAP 10 cm H2O comes from case reports. [2]
-• **Intubate and use PEEP** if the patient tires, CO2 rises, the airway is not protected or there is no improvement. [2][4]
-• **Hypotension:** fluid lost into the lung can leave the patient volume depleted. [6] Reports describe fluids, and inotropes or vasopressors if needed. There is no guideline or trial. [5][6]
-• Position: sources disagree on which side should be down, so none is advised here. [3][4]
+• Also intubate if the airway is not protected. [2][4]
+• **Hypotension:** fluid is lost into the lung. Give fluid, then vasopressors if needed (case reports only). [5][6]
 
 [NIV: CPAP or BiPAP](#/tree/oxygen-delivery/node/o2-niv-selection)
 [High-flow nasal oxygen setup](#/tree/hfnc/node/hfnc-setup)
 [Care after intubation](#/tree/delayed-sequence-intubation/node/dsi-post-intubation)
 [Lung-protective ventilator settings](#/tree/ards/node/ards-vent-set)`},{heading:"Do not",body:`• **Do not clamp a bubbling chest tube.** [1]
-• **Do not count on diuretics** in place of ventilatory support. Sources disagree on using them at all: not evidence based [1], avoid because of hypovolemia [5], or part of supportive care [4].
-• No reason to add suction or a second tube if the lung is up and the tube works. This is clinical reasoning; no source read addresses it.`},{heading:"Prevent it",body:`**Pneumothorax**
+• **Diuretics:** never in place of ventilatory support. Not evidence based, and can worsen hypovolemia. [1][5]
+• No reason to add suction or a second tube if the lung is up and the tube works. (Our reasoning; not in any guideline.)`},{heading:"Prevent it",body:`**Pneumothorax**
 • Start on water seal, with no routine suction at first drainage. [1]
 • Higher risk with a large collapse or days of symptoms. [3]
 • Water seal does not prevent every case. [5] One series found prompt suction did not change how often it happened. [7]
 
 **Pleural effusion**
 • Remove at most 1.5 L of **fluid** at one time. Larger volumes only with expert monitoring. [1]
-• Stop for cough, chest tightness, pain or worse breathlessness. [1]
+• Stop for persistent cough, chest tightness, pain or worse breathlessness. [1]
 • Use a syringe or gravity, not vacuum bottles or wall suction. [1]
 • The risk rises with the volume drained. [6]
 • This limit is for fluid. The 2.5 L stopping point for needle aspiration of a pneumothorax is for air.`},{heading:"Watch after drainage",body:`| Procedure | Vital signs |

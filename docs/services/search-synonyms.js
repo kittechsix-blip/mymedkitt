@@ -308,7 +308,7 @@ export function withSearchVocabulary(input) {
     // Re-expansion pulmonary edema: typed with and without the hyphen, and by what was just done to the chest.
     searchTerms['info:page:reexpansion-pulmonary-edema'] = { keywords: [
             'reexpansion', 're-expansion', 'RPE', 'first line treatment', 'cough after chest tube', 'hypoxia after chest tube',
-            'frothy sputum after chest tube', 'pulmonary edema after thoracentesis', 'pulmonary edema after chest tube',
+            'frothy sputum after chest tube',
         ] };
     return { ...input, searchTerms };
 }
