@@ -508,10 +508,10 @@ export const RHOGAM_EARLY_PREGNANCY_NODES: DecisionNode[] = [
     type: 'result',
     module: 6,
     title: 'Massive Fetomaternal Hemorrhage',
-    body: '**Large FMH (>30 mL fetal blood) requires additional RhoGAM doses.** [8]\n\n**Causes of massive FMH:**\n- Placental abruption\n- Abdominal trauma\n- Manual placenta removal\n- Intrauterine fetal demise\n- Multifetal gestation reduction\n\n**Detection:**\n- Rosette screen: Qualitative (positive/negative for large FMH)\n- Kleihauer-Betke: Quantitative (% fetal cells)\n- Flow cytometry: Most accurate\n\n**Dosing Calculation:**\n```\nFetal blood volume (mL) = (% fetal cells x maternal blood volume) / 100\nVials needed = fetal blood volume / 30 (round to the nearest whole vial, then add 1)\n```\n\n**Example:** 1% KB, 5000 mL maternal blood = 50 mL fetal blood. 50 / 30 = 1.67, nearest whole 2, plus 1 = 3 vials (900 mcg)',
+    body: '**Large FMH (>30 mL fetal blood) requires additional RhoGAM doses.** [8]\n\n**Causes of massive FMH:**\n- Placental abruption\n- Abdominal trauma\n- Manual placenta removal\n- Intrauterine fetal demise\n- Multifetal gestation reduction\n\n**Detection:**\n- Rosette screen: Qualitative (positive/negative for large FMH)\n- Kleihauer-Betke: Quantitative (% fetal cells)\n- Flow cytometry: Most accurate\n\n**Dosing Calculation:**\n```\nFetal blood volume (mL) = (% fetal cells x maternal blood volume) / 100\nVials needed = fetal blood volume / 30 (round to the nearest whole vial, then add 1)\n```\n\nThe added vial is a safety margin for the test\'s imprecision, so a result between 15 and 30 mL also comes out at 2 vials.\n\n**Example:** 1% KB, 5000 mL maternal blood = 50 mL fetal blood. 50 / 30 = 1.67, nearest whole 2, plus 1 = 3 vials (900 mcg)',
     recommendation: 'For massive FMH: Calculate fetal blood volume from KB, divide by 30, round to the nearest whole vial, then add 1. Give within 72 hours.',
     confidence: 'definitive',
-    citation: [3, 8],
+    citation: [3, 8, 11],
     calculatorLinks: [{ id: 'kb-dosing', label: 'KB Dosing Calculator' }],
     treatment: {
       firstLine: {
@@ -522,7 +522,7 @@ export const RHOGAM_EARLY_PREGNANCY_NODES: DecisionNode[] = [
         duration: 'Single treatment episode',
         notes: 'Max 5 vials (1500 mcg) IM at one site. For larger doses, divide sites or give IV.',
       },
-      monitoring: 'Repeat KB at 24-48 hours if initial was very high to confirm clearance. Document total dose given.',
+      monitoring: 'Repeat KB or flow cytometry 48 hours after an IV dose or 72 hours after an IM dose; give more if fetal cells persist. Document total dose given.',
     },
   },
 
@@ -581,6 +581,7 @@ export const RHOGAM_EARLY_PREGNANCY_CITATIONS: Citation[] = [
   { num: 8, text: 'Fung KFK, Eason E. No. 133-Prevention of Rh Alloimmunization. J Obstet Gynaecol Can. 2018;40(1):e1-e10.' },
   { num: 9, text: 'Bowman JM, Chown B, Lewis M, Pollock JM. Rh isoimmunization during pregnancy: antenatal prophylaxis. Can Med Assoc J. 1978;118(6):623-627.' },
   { num: 10, text: 'RhoGAM [package insert]. Kedrion Biopharma Inc. 2023.' },
+  { num: 11, text: 'ANZSBT. Guidelines for laboratory estimation of fetomaternal haemorrhage. 2nd ed. September 2021, sections 4.2 and 5.2.3.' },
 ];
 
 export const RHOGAM_EARLY_PREGNANCY_NODE_COUNT = RHOGAM_EARLY_PREGNANCY_NODES.length;

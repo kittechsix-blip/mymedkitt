@@ -515,6 +515,8 @@ Vials needed = (KB % × 50) ÷ 30, round to the nearest whole vial, then add 1
 **LARGE FMH (KB >30 mL fetal blood):**
 Vials = (KB % × 50) ÷ 30, round to the nearest whole vial, then add 1
 
+The added vial is a safety margin for the test's imprecision, so a result between 15 and 30 mL also comes out at 2 vials.
+
 **Example:**
 KB = 2.5% fetal cells
 (2.5 × 50) ÷ 30 = 4.2 → round to 4, add 1 = **5 vials**

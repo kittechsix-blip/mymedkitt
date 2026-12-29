@@ -2,6 +2,7 @@
 // Run after `tsc`: node --test scripts/kb-dosing.test.ts
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { KB_DOSING_CALCULATOR } from '../docs/components/calculators/ob-gyn.js';
 import { INFO_PAGES } from '../docs/data/info-pages.js';
 import { PREGNANCY_TRAUMA_NODES } from '../docs/data/trees/pregnancy-trauma.js';
@@ -82,3 +83,51 @@ test('KB pages: every table row and example agrees with the calculator', () => {
   const plac = (INFO_PAGES['plac-rh'].sections[1].body as string).match(/([\d.]+) ÷ 100[\s\S]*\+ 1 = (\d+) vials/)!;
   for (const [, kb, n] of [trauma, massive, calc, plac]) assert.equal(run(Number(kb), 5000).value, vials(Number(n)), `example ${kb}%`);
 });
+
+test('KB calculator: label and color at 15, 30 and 31 mL', () => {
+  const safety = '30 mL or less: standard dose plus the AABB safety vial';
+  for (const [kb, label, color] of [
+    [0.3, safety, '--color-primary'],              // 15 mL
+    [0.6, safety, '--color-primary'],              // 30 mL
+    [0.62, 'Large FMH: over 30 mL', '--color-danger'], // 31 mL
+  ] as const) {
+    assert.equal(run(kb, 5000).value, '2 vials');
+    assert.equal(run(kb, 5000).label, label);
+    assert.equal(run(kb, 5000).colorVar, color);
+  }
+});
+
+// The two standalone infographic pages carry their own copy of the formula
+const ev = (n: any, s: Record<string, number>): number => {
+  if (n.k === 'num') return n.v;
+  if (n.k === 'id') return s[n.name];
+  if (n.k === 'call') {
+    const a = n.args.map((x: any) => ev(x, s));
+    if (n.fn === 'floor') return Math.floor(a[0]);
+    if (n.fn === 'round') { const m = 10 ** (a[1] ?? 0); return Math.round(a[0] * m) / m; }
+    throw new Error(`unexpected function ${n.fn}`);
+  }
+  const x = ev(n.a, s), y = ev(n.b, s);
+  return n.op === '+' ? x + y : n.op === '*' ? x * y : n.op === '/' ? x / y : NaN;
+};
+
+for (const [page, id, input, perVial] of [
+  ['pregnancy-trauma', 'rhigvials', 'kb', 1],
+  ['rhogam-early-pregnancy', 'vialsneeded', 'kbpercent', 1],
+  ['rhogam-early-pregnancy', 'mcgdose', 'kbpercent', 300],
+] as const) {
+  test(`KB infographic ${page} ${id}: same vials as the calculator`, () => {
+    const html = readFileSync(new URL(`../docs/infographics/${page}.html`, import.meta.url), 'utf8');
+    const spec = JSON.parse(html.match(/<script type="application\/json" id="ig-spec">([\s\S]*?)<\/script>/)![1]);
+    const calc = spec.calcs.find((c: any) => c.id === id);
+    const written = new Function(input, 'maternalvolume', 'floor', `return ${calc.expr}`);
+    const both = (kb: number) => {
+      const parsed = ev(calc.exprAst, { [input]: kb, maternalvolume: 5000 });
+      assert.equal(written(kb, 5000, Math.floor), parsed, `expression and parsed form at ${kb}%`);
+      return parsed;
+    };
+    for (const [kb, n] of [[0.5, 2], [0.9, 3], [1, 3], [2.5, 5], [5, 9]]) assert.equal(both(kb), n * perVial, `${kb}%`);
+    for (const v of calc.testVectors) assert.equal(both(v.in[input]), v.expect, `test value ${v.in[input]}%`);
+    for (let kb = 0; kb <= 200; kb++) assert.equal(both(kb / 10), Number(run(kb / 10, 5000).value.split(' ')[0]) * perVial, `${kb / 10}%`);
+  });
+}
