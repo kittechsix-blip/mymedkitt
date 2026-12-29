@@ -176,7 +176,7 @@ export const CLUSTER_HEADACHE_NODES: DecisionNode[] = [
         urgency: 'urgent',
       },
       {
-        label: 'Repeat SQ sumatriptan (if ≥1 h since first dose AND <2 doses in 24 h)',
+        label: 'Repeat SQ sumatriptan (only if SOME response to the first dose AND ≥1 h since first dose AND <2 doses in 24 h)',
         description: 'Allow only if interval and 24-h cap respected',
         next: 'cluster-bridge-decision',
       },
