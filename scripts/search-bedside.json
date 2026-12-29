@@ -109,6 +109,13 @@
         "drug:metoprolol"
       ],
       "note": "2026-12-27. General rule: a question asking contraindications that names only a drug offers that drug card, which lists them, no lower than second."
+    },
+    {
+      "q": "sudden hearing loss exclude an emergency",
+      "expect": [
+        "sec:hearing-loss-steps#trick-1-exclude-an-emergency"
+      ],
+      "note": "2026-12-29. General rule: a heading of three or more words typed word for word, with the rest of the question naming its page, is the card being asked for."
     }
   ]
 }

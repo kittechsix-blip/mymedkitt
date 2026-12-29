@@ -1,5 +1,5 @@
-// @bedside-search-engine 1.10.2
-// @engine-sha256 6fdbfad8b194edee10a54043b9c6a92a6b9117c6d89cb028c9e647f1473b7e8e
+// @bedside-search-engine 1.10.3
+// @engine-sha256 b516671c3f764a4f9534c71708bf1dbd904cf3cfdd0efe81395a192c67f5b36b
 // Vendored from ~/.claude/skills/bedside-search/engine. Do not edit here: change the canonical copy, then run bin/sync-engine.mjs.
 /**
  * Question-aware search for the Home screen (pure, deterministic, offline).
@@ -466,6 +466,23 @@ const OFF_SUBJECT_PENALTY = 0.08;
 const FOREIGN_LIFT_SCALE = 0.5;
 /** A whole info page whose title is the topic beats a section of another page that merely repeats it. */
 const PAGE_TIE_BONUS = 0.01;
+/** A heading typed word for word (step number aside) is the card being asked for, when the rest of the question also names its page. */
+const QUOTED_HEADING_BONUS = STRONG;
+const QUOTED_HEADING_WORDS = 3;
+/** Words outside the heading needed to name the page: one stray word ("management") does not. */
+const QUOTED_PAGE_WORDS = 2;
+function quotesHeading(query: string, title: string, pageTitle: string | undefined): boolean {
+  if (!pageTitle) return false;
+  const heading = stems(title);
+  while (heading.length && /^\d+$/.test(heading[0])) heading.shift();
+  if (heading.length < QUOTED_HEADING_WORDS || heading.filter((w) => !FILLER.has(w)).length < 2) return false;
+  const asked = stems(query);
+  const at = asked.findIndex((_, i) => heading.every((w, j) => asked[i + j] === w));
+  if (at < 0) return false;
+  const rest = [...asked.slice(0, at), ...asked.slice(at + heading.length)].filter((w) => !FILLER.has(w));
+  const page = new Set(titleStems(pageTitle));
+  return rest.length >= QUOTED_PAGE_WORDS && rest.every((w) => page.has(w));
+}
 /** Pediatric-only cards yield a little unless the question says pediatric. */
 const PEDS_PENALTY = 0.04;
 /** A question that says pediatric / child / infant prefers the pediatric consult row over the adult one that shares its words. Consult rows only: giving it to nodes lifted them above info pages that carry the same answer. */
@@ -1047,6 +1064,7 @@ export function createQuestionIndex(docs: readonly QDoc[], opts: { synonyms?: re
         const lift = intentLift(doc, parsed.intents) * (foreign ? FOREIGN_LIFT_SCALE : 1);
         if (lift) score -= lift * liftShare(h.loc) * Math.min(1, h.cov / MIN_COVERAGE) ** 2;
       }
+      if (h.cov >= 0.99 && h.loc >= LIFT_FULL_AT_LOC && quotesHeading(query, doc.title, doc.parentTitle)) score -= QUOTED_HEADING_BONUS;
       score -= timingEvidence(doc, parsed, h.cov, h.loc) + reversalEvidence(doc, parsed);
       const r: QResult = { doc, score, cov: h.cov };
       if (debug) r.why = `base=${h.base.toFixed(3)} loc=${h.loc.toFixed(2)} cov=${h.cov.toFixed(2)} extra=${h.extra} home=${inHome} foreign=${foreign} lift=${intentLift(doc, parsed.intents).toFixed(2)}`;
