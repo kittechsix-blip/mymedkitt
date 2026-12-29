@@ -89,7 +89,7 @@ export const TRACH_EMERGENCY_NODES: DecisionNode[] = [
     type: 'question',
     module: 1,
     title: 'Initial Assessment: Problem Type?',
-    body: '**Look, listen, feel at both mouth AND stoma**\n\n**Signs of OBSTRUCTION:**\n- Unable to pass suction catheter\n- High resistance to BVM ventilation\n- Visible secretions/blood in tube\n\n**Signs of DISLODGEMENT:**\n- Tube appears malpositioned or loose\n- Subcutaneous emphysema\n- Unable to ventilate through tube despite clear lumen\n\n**Signs of BLEEDING:**\n- Blood from stoma or tube\n- Sentinel bleed (small bleed preceding massive hemorrhage)\n- Recent trach placement (<3 weeks)\n\n**Apply waveform capnography** to assess ventilation. [1][2][4]',
+    body: '**Look, listen, feel at both mouth AND stoma**\n\n**Signs of OBSTRUCTION:**\n- Unable to pass suction catheter\n- Absent or flat capnography trace, or high airway pressures in a patient already on a ventilator. Do NOT bag through the tube to test patency (surgical emphysema, deaths reported); gentle hand ventilation only after a suction catheter passes\n- Visible secretions/blood in tube\n\n**Signs of DISLODGEMENT:**\n- Tube appears malpositioned or loose\n- Subcutaneous emphysema\n- Unable to ventilate through tube despite clear lumen\n\n**Signs of BLEEDING:**\n- Blood from stoma or tube\n- Sentinel bleed (small bleed preceding massive hemorrhage)\n- Recent trach placement (<3 weeks)\n\n**Apply waveform capnography** to assess ventilation. [1][2][4]',
     citation: [1, 2, 4],
     options: [
       {
