@@ -6,7 +6,7 @@ export const PEDS_SUBMERSION_CRITICAL_ACTIONS = [
     { text: 'Obtain accurate submersion duration (most important prognostic factor)', nodeId: 'submersion-start' },
     { text: 'Begin CPR immediately if pulseless (prolonged resuscitation may be successful)', nodeId: 'submersion-arrest' },
     { text: 'Warm hypothermic patients before declaring death', nodeId: 'submersion-severe-hypothermia' },
-    { text: 'Obtain chest X-ray for all symptomatic submersion patients', nodeId: 'submersion-resp-symptoms' },
+    { text: 'Chest X-ray in symptomatic submersion patients is guided by clinical condition (hypoxia, abnormal lung exam, worsening symptoms); an early film is often normal and does not predict outcome', nodeId: 'submersion-resp-symptoms' },
     { text: 'Observe all symptomatic patients for minimum 4-8 hours', nodeId: 'submersion-observation-ed' },
     { text: 'Admit patients with hypoxia, altered mental status, or respiratory distress', nodeId: 'submersion-observation-admit' },
     { text: 'Consider child abuse in submersion injuries <1 year or with inconsistent history', nodeId: 'submersion-scene-info' },

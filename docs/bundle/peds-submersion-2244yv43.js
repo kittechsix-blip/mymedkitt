@@ -1,4 +1,4 @@
-import"./shared-qab3xfew.js";var b=[{text:"Obtain accurate submersion duration (most important prognostic factor)",nodeId:"submersion-start"},{text:"Begin CPR immediately if pulseless (prolonged resuscitation may be successful)",nodeId:"submersion-arrest"},{text:"Warm hypothermic patients before declaring death",nodeId:"submersion-severe-hypothermia"},{text:"Obtain chest X-ray for all symptomatic submersion patients",nodeId:"submersion-resp-symptoms"},{text:"Observe all symptomatic patients for minimum 4-8 hours",nodeId:"submersion-observation-ed"},{text:"Admit patients with hypoxia, altered mental status, or respiratory distress",nodeId:"submersion-observation-admit"},{text:"Consider child abuse in submersion injuries <1 year or with inconsistent history",nodeId:"submersion-scene-info"},{text:"Provide family support and anticipatory guidance",nodeId:"submersion-disposition-critical"}],a=[{id:"submersion-start",type:"info",module:1,title:"Pediatric Submersion Injury",body:`**Submersion Summary** — resuscitation and disposition pathway.
+import"./shared-qab3xfew.js";var b=[{text:"Obtain accurate submersion duration (most important prognostic factor)",nodeId:"submersion-start"},{text:"Begin CPR immediately if pulseless (prolonged resuscitation may be successful)",nodeId:"submersion-arrest"},{text:"Warm hypothermic patients before declaring death",nodeId:"submersion-severe-hypothermia"},{text:"Chest X-ray in symptomatic submersion patients is guided by clinical condition (hypoxia, abnormal lung exam, worsening symptoms); an early film is often normal and does not predict outcome",nodeId:"submersion-resp-symptoms"},{text:"Observe all symptomatic patients for minimum 4-8 hours",nodeId:"submersion-observation-ed"},{text:"Admit patients with hypoxia, altered mental status, or respiratory distress",nodeId:"submersion-observation-admit"},{text:"Consider child abuse in submersion injuries <1 year or with inconsistent history",nodeId:"submersion-scene-info"},{text:"Provide family support and anticipatory guidance",nodeId:"submersion-disposition-critical"}],a=[{id:"submersion-start",type:"info",module:1,title:"Pediatric Submersion Injury",body:`**Submersion Summary** — resuscitation and disposition pathway.
 
 **Drowning** is the leading cause of injury death in children ages 1-4 and second leading cause ages 5-14.
 
@@ -84,7 +84,7 @@ What is the core temperature?`,citation:[4,5],options:[{label:"Normothermic (>35
 **Expected rate:** 1-2°C/hour with external methods
 
 **Resuscitation:**
-• Standard PALS medications and dosing
+• Epinephrine at doubled intervals (every 6-10 min) while core temp is 30-35°C; standard PALS intervals once ≥35°C. Doses unchanged
 • Active CPR — do not withhold
 • Defibrillation for VF/pVT
 
