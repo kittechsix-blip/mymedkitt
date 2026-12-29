@@ -285,7 +285,7 @@ export const CLUSTER_HEADACHE_NODES: DecisionNode[] = [
       },
       {
         label: 'Inadequate response OR intolerable conduction/hypotension limits dose',
-        description: 'Move to refractory ladder: combine with lithium or topiramate; consider neuro referral for galcanezumab',
+        description: 'Move to refractory ladder: add lithium (with verapamil, neurotoxicity is reported even at unchanged levels: monitor lithium level and neuro signs closely) or topiramate; consider neuro referral for galcanezumab',
         next: 'cluster-refractory-start',
         urgency: 'urgent',
       },
