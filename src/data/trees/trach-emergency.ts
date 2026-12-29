@@ -76,7 +76,7 @@ export const TRACH_EMERGENCY_NODES: DecisionNode[] = [
     type: 'info',
     module: 1,
     title: 'Laryngectomy Emergency',
-    body: '**CRITICAL: Stoma is ONLY airway - cannot oxygenate from above**\n\n**Emergency management:**\n1. Apply O2 directly to stoma (pediatric face mask or trach collar)\n2. If not breathing: BVM over stoma with pediatric face mask\n3. Remove any devices/dressings from stoma\n4. Suction stoma gently\n5. If tube present: deflate cuff, remove inner cannula, attempt suction\n\n**If tube removal needed:**\n- Replace with tracheostomy tube or ETT through stoma\n- Size 6.0 cuffed ETT fits most adult stomas\n- Do NOT attempt oral/nasal intubation\n\n**Call ENT/surgeon immediately.** [1][2][3]',
+    body: '**CRITICAL: Stoma is ONLY airway - cannot oxygenate from above**\n\n**Emergency management:**\n1. Apply O2 directly to stoma (pediatric face mask or trach collar)\n2. If not breathing: BVM over stoma with pediatric face mask\n3. Remove stoma cover, button, HME or dressing from stoma. Do NOT remove a tracheoesophageal puncture (TEP) voice prosthesis\n4. Suction stoma gently\n5. If tube present: deflate cuff, remove inner cannula, attempt suction\n\n**If tube removal needed:**\n- Replace with tracheostomy tube or ETT through stoma\n- Size 6.0 cuffed ETT fits most adult stomas\n- Do NOT attempt oral/nasal intubation\n\n**Call ENT/surgeon immediately.** [1][2][3]',
     citation: [1, 2, 3],
     next: 'trach-disposition-ent',
 
