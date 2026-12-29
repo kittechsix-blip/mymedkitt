@@ -3,15 +3,15 @@
 // 6 modules: Initial Assessment → HyperK Severity → Severe HyperK Rx → K+ Elimination → HypoK Management → Periodic Paralysis
 // 24 nodes total.
 export const POTASSIUM_CRITICAL_ACTIONS = [
-    { text: 'Calcium 3g IV (or CaCl 1g central) over 10 min for ECG changes - onset <5 min', nodeId: 'k-hyper-calcium' },
-    { text: 'Insulin 5 units IV (10 units only if normal renal function AND adequate glucose) + 25 g dextrose - recheck glucose at 30/60/120/240 min', nodeId: 'k-hyper-insulin' },
+    { text: 'Calcium gluconate 3 g IV (30 mL of 10%) over 10 min, or calcium chloride 1 g IV (10 mL of 10%) via central line, for ECG changes - onset <5 min', nodeId: 'k-hyper-calcium' },
+    { text: 'Insulin 5 units IV (10 units only if normal renal function AND adequate glucose) + 25 g dextrose - recheck glucose at 30/60/90/120 min, then hourly to 6 h', nodeId: 'k-hyper-insulin' },
     { text: 'Terbutaline 0.5 mg SQ preferred over albuterol (logistically superior)', nodeId: 'k-hyper-beta2' },
     { text: 'Isotonic bicarbonate (3 amp in 1L D5W) AS resuscitative fluid if bicarb <22', nodeId: 'k-hyper-bicarb' },
     { text: 'Diuretic + replace losses with LR - simple, scalable, effective kaliuresis', nodeId: 'k-hyper-step3' },
     { text: 'K+ <2.5 or life-threatening: KCl 5-10 mEq over 15-30 min with cardiac monitoring', nodeId: 'k-hypo-severe' },
     { text: 'Always check and correct magnesium - up to 50% of hypoK have concurrent hypoMg', nodeId: 'k-hypo-severe' },
     { text: 'HypoPP: oral KCl 1 mEq/kg (transcellular shift, NOT true depletion - avoid aggressive IV)', nodeId: 'k-hypopp-acute' },
-    { text: 'AVOID normal saline in hyperkalemia (worsens K+ via chloride-bicarb exchange)', nodeId: 'k-hyper-step2' },
+    { text: 'AVOID normal saline in hyperkalemia when a balanced fluid (LR or Plasmalyte) is available: large-volume saline causes hyperchloremic acidosis that shifts K+ out of cells. Do not withhold volume if saline is the only fluid on hand.', nodeId: 'k-hyper-step2' },
 ];
 export const POTASSIUM_NODES = [
     // =====================================================================
@@ -156,9 +156,9 @@ export const POTASSIUM_NODES = [
         type: 'info',
         module: 3,
         title: 'Insulin + Dextrose \u2014 K+ Shift',
-        body: '**[Regular Insulin](#/drug/regular-insulin) IV \u2014 dose by hypoglycemia risk** (must be IV, NOT subcutaneous). Give WITH **25 g dextrose (D50W 50 mL)** unless glucose >250 mg/dL.\n\n\u2022 **5 units** (or 0.1 units/kg, max 10) \u2014 eGFR <60, dialysis-dependent, pre-treatment glucose <150 mg/dL, weight <60 kg, or no diabetes\n\u2022 **10 units** \u2014 normal renal function AND adequate glucose\n\n**Check glucose at 30, 60, 90 and 120 minutes, then hourly to at least 6 hours (180, 240, 300, 360 min); longer if high risk of late hypoglycemia (kidney disease, low pre-treatment glucose).** If glucose < 70 \u2192 give additional dextrose.\n\n**Dextrose delivery:** D50W 50 mL (25 g) IV is the standard co-administration. **D10W 500 mL over 4 hours** is an acceptable alternative with less rebound hypoglycemia. Glucose > 250 mg/dL \u2192 no dextrose needed.\n\n**Effect:** Onset 15-30 min. K+ reduction: 0.5-1.2 mEq/L. Duration: ~4 hours \u2014 plan for redosing or definitive therapy.',
+        body: '**[Regular Insulin](#/drug/regular-insulin) IV \u2014 dose by hypoglycemia risk** (must be IV, NOT subcutaneous). Give WITH **25 g dextrose (D50W 50 mL)** unless glucose >250 mg/dL.\n\n\u2022 **5 units** (or 0.1 units/kg, max 10) \u2014 eGFR <60, dialysis-dependent, pre-treatment glucose <150 mg/dL, weight <60 kg, or no diabetes\n\u2022 **10 units** \u2014 normal renal function AND adequate glucose\n\n**Check glucose at 30, 60, 90 and 120 minutes, then hourly to at least 6 hours (180, 240, 300, 360 min); longer if high risk of late hypoglycemia (kidney disease, low pre-treatment glucose).** If glucose < 70 \u2192 give additional dextrose.\n\n**Dextrose delivery:** D50W 50 mL (25 g) IV is the standard co-administration. If pre-treatment glucose is < 126 mg/dL (7.0 mmol/L), follow the 25 g bolus with **D10W at 50 mL/hour for 5 hours (25 g)** to prevent late hypoglycemia. Do not substitute a slow D10W drip for the initial 25 g. Glucose > 250 mg/dL \u2192 no dextrose needed.\n\n**Effect:** Onset 15-30 min. K+ reduction: 0.5-1.2 mEq/L. Duration: ~4 hours \u2014 plan for redosing or definitive therapy.',
         citation: [1, 3, 4],
-        summary: 'Insulin 5 units IV (10 units if normal renal function AND adequate glucose) + 25 g dextrose — glucose at 30/60/120/240 min, K+ drops 0.5-1.2',
+        summary: 'Insulin 5 units IV (10 units if normal renal function AND adequate glucose) + 25 g dextrose — glucose at 30/60/90/120 min then hourly to 6 h, K+ drops 0.5-1.2',
         safetyLevel: 'warning',
         treatment: {
             firstLine: {
@@ -177,7 +177,7 @@ export const POTASSIUM_NODES = [
                 duration: '4 hours effect',
                 notes: 'Prolonged dextrose delivery - less rebound hypoglycemia than a single D50W bolus. Skip dextrose if glucose >250.',
             },
-            monitoring: 'Fingerstick glucose at 30, 60, 120 and 240 minutes. Give additional dextrose if glucose <70.',
+            monitoring: 'Fingerstick glucose at 30, 60, 90 and 120 minutes, then hourly to at least 6 hours. Give additional dextrose if glucose <70.',
         },
         next: 'k-hyper-beta2',
     },
@@ -237,7 +237,7 @@ export const POTASSIUM_NODES = [
         type: 'info',
         module: 3,
         title: 'Isotonic Bicarbonate Resuscitation',
-        body: '**Preparation:** 3 ampules NaHCO\u2083 in 1 liter D5W = **150 mM isotonic bicarbonate solution**.\n\n**Dosing:** 500-1000 mL/hour if severely hypovolemic. Target serum bicarb 24-28 mEq/L.\n\n**Isotonic bicarb lowers K+ three ways:**\n1. Dilution\n2. Shifting K+ into muscle cells\n3. Alkalosis promotes renal K+ excretion\n\n**Common mistake:** Giving isotonic bicarb at 100-150 mL/hr alongside another crystalloid. This prevents achieving the full benefit \u2014 use isotonic bicarb AS the resuscitative fluid.\n\n**AVOID hypertonic bicarbonate** (ampules alone) \u2014 proven ineffective in multiple RCTs. Osmotic shifts counteract the K-lowering effect.\n\nOnce bicarb > 24 and still hypovolemic \u2192 switch to LR for remaining volume.',
+        body: '**Preparation:** 3 ampules NaHCO\u2083 in 1 liter D5W = **150 mM isotonic bicarbonate solution**.\n\n**Dosing:** 500-1000 mL/hour if severely hypovolemic. Target serum bicarb 24-28 mEq/L.\n\n**Isotonic bicarb lowers K+ three ways:**\n1. Dilution\n2. Shifting K+ into muscle cells\n3. Alkalosis promotes renal K+ excretion\n\n**Common mistake:** Giving isotonic bicarb at 100-150 mL/hr alongside another crystalloid. This prevents achieving the full benefit \u2014 use isotonic bicarb AS the resuscitative fluid.\n\n**Do not rely on hypertonic bicarbonate ampules alone to lower K+.** Bolus bicarbonate did not lower K+ acutely in small studies of dialysis patients, the evidence is limited and inconsistent, and UKKA 2026 suggests IV bicarbonate is not used routinely for acute hyperkalemia (Guideline 16.5). **Exception:** UKKA suggests sodium bicarbonate when hyperkalemia is the known or suspected cause of cardiac arrest (Guideline 25.3).\n\nOnce bicarb > 24 and still hypovolemic \u2192 switch to LR for remaining volume.',
         citation: [1, 8, 9],
         treatment: {
             firstLine: {
@@ -319,7 +319,7 @@ export const POTASSIUM_NODES = [
                 dose: '10 grams',
                 route: 'PO',
                 frequency: 'Every 8 hours',
-                duration: 'Until K+ normalized or dialysis initiated',
+                duration: 'Up to 48 hours at 10 g three times daily (FDA label); UKKA allows up to 72 hours. Stop if K+ is not controlled by then.',
                 notes: 'Mildly effective (~0.2-0.4 mM reduction). Do NOT rely on as sole treatment. May delay dialysis.',
             },
             alternative: {
@@ -516,7 +516,7 @@ export const POTASSIUM_NODES = [
         type: 'result',
         module: 6,
         title: 'HypoPP: Prevention & Long-Term',
-        body: '**Long-term prevention of hypokalemic periodic paralysis attacks.**\n\nTrigger avoidance: low sodium, low carbohydrate diet, avoid steroids/cold/stress/alcohol.\n\nDaily oral KCl 10-20 mEq TID (especially nocturnal dose for morning attacks).\n\nAcetazolamide is first-line pharmacologic prevention. If intolerant: K-sparing diuretics (triamterene, spironolactone, eplerenone).\n\nGenetic counseling: CACNA1S or SCN4A testing for family planning.',
+        body: '**Long-term prevention of hypokalemic periodic paralysis attacks.**\n\nTrigger avoidance: low sodium, low carbohydrate diet, avoid steroids/cold/stress/alcohol.\n\nDaily oral KCl 10-20 mEq TID (especially nocturnal dose for morning attacks).\n\nDichlorphenamide (50 mg twice daily, max 200 mg/day) is the FDA-approved carbonic anhydrase inhibitor for primary HypoPP and the one with randomized trial evidence. Acetazolamide 125-1000 mg/day is an alternative supported only by anecdotal and non-randomized data (about 50% respond). Carbonic anhydrase inhibitors work less often in SCN4A HypoPP (16% response versus 56% with CACNA1S) and can worsen attacks: stop if weakness worsens. If intolerant or worse: K-sparing diuretics (triamterene, spironolactone, eplerenone).\n\nGenetic counseling: CACNA1S or SCN4A testing for family planning.',
         recommendation: 'Trigger avoidance: low sodium, low carbohydrate diet, avoid steroids/cold/stress/alcohol. Daily oral KCl 10-20 mEq TID (especially nocturnal dose for morning attacks). Acetazolamide is first-line pharmacologic prevention (mechanism uncertain \u2014 may involve systemic acidosis reducing attack susceptibility). If intolerant: K-sparing diuretics (triamterene, spironolactone, eplerenone). Magnesium supplementation may enhance renal K+ retention. Anesthetic precautions: strict K+ control, avoid glucose/salt loads, maintain temperature and acid-base balance. Genetic counseling: CACNA1S or SCN4A testing for family planning.',
         citation: [17, 18],
     },
@@ -560,7 +560,7 @@ export const POTASSIUM_CITATIONS = [
 // Clinical Notes (for reference table)
 // -------------------------------------------------------------------
 export const POTASSIUM_CLINICAL_NOTES = [
-    'Regular insulin dosing is branch-explicit, not a single number: 5 units IV (or 0.1 units/kg, max 10) when hypoglycemia risk is high — eGFR <60, dialysis-dependent, pre-treatment glucose <150 mg/dL, weight <60 kg, or no diabetes; 10 units when renal function is normal AND glucose is adequate. Give WITH 25 g dextrose (D50W 50 mL) unless glucose >250 mg/dL, and check glucose at 30, 60, 120 and 240 minutes. Evidence: 5 units roughly halves hypoglycemia — 19.5% vs 28.6% (LaRue 2017); pooled OR 0.55, 10 studies, n=3437 (Moussavi 2021) — but does NOT eliminate it. No published series reports a rate under 5%. K-lowering was equal in LaRue and in the Moussavi pooled analysis, but 10 units lowered K+ more in Finder 2022 (-0.9 vs -0.63 mmol/L, p=0.001) and Pierce 2020 (-1.11 vs -0.94 mmol/L, p=0.008). UKKA 2023 specifies 10 units in 25 g glucose with no renal reduction; KDIGO specifies 5 units and concedes the data are limited.',
+    'Regular insulin dosing is branch-explicit, not a single number: 5 units IV (or 0.1 units/kg, max 10) when hypoglycemia risk is high — eGFR <60, dialysis-dependent, pre-treatment glucose <150 mg/dL, weight <60 kg, or no diabetes; 10 units when renal function is normal AND glucose is adequate. Give WITH 25 g dextrose (D50W 50 mL) unless glucose >250 mg/dL, and check glucose at 30, 60, 90 and 120 minutes, then hourly to at least 6 hours. Evidence: 5 units roughly halves hypoglycemia — 19.5% vs 28.6% (LaRue 2017); pooled OR 0.55, 10 studies, n=3437 (Moussavi 2021) — but does NOT eliminate it. No published series reports a rate under 5%. K-lowering was equal in LaRue and in the Moussavi pooled analysis, but 10 units lowered K+ more in Finder 2022 (-0.9 vs -0.63 mmol/L, p=0.001) and Pierce 2020 (-1.11 vs -0.94 mmol/L, p=0.008). UKKA 2023 specifies 10 units in 25 g glucose with no renal reduction; KDIGO specifies 5 units and concedes the data are limited.',
     'Terbutaline 0.5 mg SQ is logistically superior to nebulized albuterol \u2014 single injection vs. 4-8 back-to-back nebs with similar efficacy.',
     'Normal saline worsens hyperkalemia via renal tubular chloride-bicarbonate exchange. Use LR or Plasmalyte.',
     'Kayexalate has NO role in acute hyperkalemia management. Risk of colonic necrosis supersedes any theoretical benefit.',

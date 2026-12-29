@@ -135,7 +135,7 @@ export const UPPER_GI_BLEED_NODES = [
         type: 'info',
         module: 3,
         title: 'PPI Therapy',
-        body: '**Pre-Endoscopy PPI:** [1][9]\n• ACG 2021: No strong recommendation (limited evidence)\n• If used: **Pantoprazole 80 mg IV** or Esomeprazole 80 mg IV\n\n**Post-Endoscopy PPI (High-Risk Ulcers):** [9]\n• **Bolus:** 80 mg IV\n• **Then:** 8 mg/hr infusion x 72h OR 40 mg IV BID-QID x 3 days\n• **Rationale:** Raises gastric pH >6, stabilizes clot\n\n**EMCrit/IBCC Approach:**\n• PPI 40 mg IV Q12h (bolus dosing = infusion efficacy)\n\n**Duration:**\n• High-risk (Rockall ≥6): PPI BID x 14 days\n• Low-risk: PPI daily, transition to PO\n• [H. pylori](#/tree/h-pylori) positive: add eradication therapy and test-of-cure',
+        body: '**Pre-Endoscopy PPI:** [1][9]\n• ACG 2021: No strong recommendation (limited evidence)\n• If used: **Pantoprazole 80 mg IV** or Esomeprazole 80 mg IV\n\n**Post-Endoscopy PPI (High-Risk Ulcers):** [9]\n• **Bolus:** 80 mg IV\n• **Then:** 8 mg/hr infusion x 72h OR 40 mg IV BID-QID x 3 days\n• **Rationale:** Raises gastric pH >6, stabilizes clot\n\n**EMCrit/IBCC Approach:**\n• PPI 40 mg IV Q12h (bolus dosing = infusion efficacy)\n\n**Duration:**\n• High-risk (ulcer bleed treated with endoscopic hemostasis, then 3 days of high-dose PPI; Rockall ≥6): PPI BID until 2 weeks after index EGD\n• Low-risk: PPI daily, transition to PO\n• [H. pylori](#/tree/h-pylori) positive: add eradication therapy and test-of-cure',
         citation: [1, 9],
         next: 'ugib-pre-egd',
         summary: 'Pre-EGD: PPI 80mg IV; post-EGD high-risk: 8mg/hr infusion x72h or 40mg IV BID-QID x3 days',

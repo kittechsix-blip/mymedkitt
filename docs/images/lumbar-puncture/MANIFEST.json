@@ -96,5 +96,13 @@
     "andy_approval_commit": "Andy approved image audit fix batch 3, 2026-12-08",
     "notes": "AI-made illustration with vector labels, made for the app (commit 5db1bad6); reviewed and accurate.",
     "sha256": "2724cd2f9b81e9bbd5ac00172060327439c4cf8f39bae7dd1d3c2c27dfe74205"
+  },
+  "lp-paramedian-entry-photo.jpg": {
+    "source_url": "Source not recorded",
+    "license_tag": "RESTORED-ANDY-2026-12-28",
+    "retrieval_timestamp": "2026-12-28T00:00:00Z",
+    "andy_approval_commit": "Andy chose this picture for restore, 2026-12-28",
+    "notes": "Source not recorded; restored at Andy's direction 2026-12-28",
+    "sha256": "2568e4013d9087b2d2baf389ffd34d3dd9cf2b8fd55ae11b18b187adce96cee4"
   }
 }

@@ -176,7 +176,7 @@ export const RAPID_ANTICOAG_REVERSAL = {
                     drug: { id: 'tranexamic-acid', indication: 'tPA / thrombolytic reversal — major bleeding' },
                     lines: [
                         { nodeId: 'acr-tpa-critical', text: 'Antifibrinolytic — choose whichever is faster to obtain:' },
-                        { nodeId: 'acr-tpa-critical', text: 'Tranexamic acid (Cyklokapron) 1 g IV over 10 min, then 1 g over next hour' },
+                        { nodeId: 'acr-tpa-critical', text: 'Tranexamic acid (Cyklokapron) 1 g (1,000 mg) IV over 10 min, once' },
                     ],
                 },
                 {
@@ -202,7 +202,7 @@ export const RAPID_ANTICOAG_REVERSAL = {
                     drug: { id: 'cryoprecipitate', indication: 'tPA reversal' },
                     lines: [
                         { nodeId: 'acr-tpa-critical', text: 'Cryoprecipitate 10 units initially (two 5-unit pools)' },
-                        { nodeId: 'acr-tpa-critical', text: 'Target fibrinogen >150-200 mg/dL (>200 for ICH)' },
+                        { nodeId: 'acr-tpa-critical', text: 'Fibrinogen goal at least 150 mg/dL' },
                     ],
                 },
             ],

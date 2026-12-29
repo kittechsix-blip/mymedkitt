@@ -1,3 +1,4 @@
+import { calculatorCompiled } from './refactor-proof/calculator-source.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { ACID_BASE_NODES as nodes, ACID_BASE_CITATIONS as citations } from '../src/data/trees/acid-base.ts';
@@ -68,7 +69,7 @@ test('urine chloride boundary includes exactly 20 and active diuretic caveat',()
 });
 test('osmolal gap extremes never diagnose poisoning or mandate antidote alone',async()=>{
  const { readFileSync }=await import('node:fs');const vm=await import('node:vm');
- const js=readFileSync(new URL('../docs/components/calculator.js',import.meta.url),'utf8');
+ const js=calculatorCompiled();
  const start=js.indexOf('const OSMOLAR_GAP_CALCULATOR =');
  assert.ok(start>=0);const end=js.indexOf('\n};',start)+3;
  const calc=vm.runInNewContext(js.slice(start,end)+'; OSMOLAR_GAP_CALCULATOR');

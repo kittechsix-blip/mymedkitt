@@ -1,10 +1,11 @@
+import { calculatorCompiled } from './refactor-proof/calculator-source.mjs';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 // Load only the shipped calculator definition, without booting the UI.
-const js = readFileSync(new URL('../docs/components/calculator.js', import.meta.url),'utf8');
+const js = calculatorCompiled();
 const start = js.indexOf('const AUB_TREATMENT_CALCULATOR = {');
 assert.ok(start >= 0);
 const compute = runInNewContext(js.slice(start,js.indexOf('\n};',start)+3)+'\nAUB_TREATMENT_CALCULATOR.computeResult');

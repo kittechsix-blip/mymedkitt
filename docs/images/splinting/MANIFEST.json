@@ -30,5 +30,13 @@
     "retrieval_timestamp": "2026-12-09T00:00:00Z",
     "andy_approval_commit": "Andy, 2026-12-09: \"Shoot, I am frustrated with all the images which where removed. We needed to go thru each one, one at a time, so reverse all the ones you removed recently\"",
     "sha256": "90526753b239912303ce755e2aecd8c474b0c0b56434c441a0e4ec04cd7c5ace"
+  },
+  "sugar-tong.png": {
+    "source_url": "Source not recorded",
+    "license_tag": "RESTORED-ANDY-2026-12-28",
+    "retrieval_timestamp": "2026-12-28T00:00:00Z",
+    "andy_approval_commit": "Andy chose this picture for restore, 2026-12-28",
+    "notes": "Source not recorded; restored at Andy's direction 2026-12-28",
+    "sha256": "1c76e8d568cb721744d8af2f26f75a7ba74e2b6cb350f20a277075cf3209dfdd"
   }
 }

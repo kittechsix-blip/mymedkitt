@@ -37,6 +37,8 @@ after(async () => { await browser?.close(); server?.close(); });
 const SHOTS = process.env.SEARCH_SHOTS_DIR || '';
 async function open(w, id) {
   const ctx = await browser.newContext({ viewport: { width: w, height: 780 }, serviceWorkers: 'block', hasTouch: true, isMobile: true, deviceScaleFactor: SHOTS ? 2 : 1 });
+  // Test this build's consult text, not the live database: a consult waits for that reply with no time limit, so one slow reply timed this test out.
+  await ctx.route(/supabase\.co/, (r) => r.abort());
   await ctx.addInitScript(() => { localStorage.setItem('medkitt-legal-acknowledged', 'true'); localStorage.setItem('medkitt-legal-acknowledged-date', new Date().toISOString()); localStorage.setItem('medkitt-banner-dismissed', 'true'); });
   const page = await ctx.newPage();
   await page.goto(base + 'app.html#/tree/' + id);

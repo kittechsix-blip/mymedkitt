@@ -356,7 +356,7 @@ export const ACUTE_DYSPEPSIA_EPIGASTRIC_HUB_NODES: DecisionNode[] = [
     type: 'result',
     module: 3,
     title: 'Acute Pancreatitis — Treat',
-    body: 'Open [Acute Pancreatitis](#/tree/acute-pancreatitis).\n\n**Next 5 minutes:**\n- **Goal-directed fluids \u2014 LR preferred over NS** (less SIRS); target UOP 0.5-1 mL/kg/h.\n- Labs: lipase, CBC, CMP, **triglycerides, ionized calcium, magnesium**, lactate, type and screen.\n- RUQ US for a gallstone source (commonest etiology).\n- Analgesia (opioid PRN), antiemetic; **early enteral nutrition as tolerated** (the old "NPO for days" approach is obsolete).\n- **BISAP** at presentation to triage ICU vs floor. Watch for hypocalcemia (saponification).',
+    body: 'Open [Acute Pancreatitis](#/tree/acute-pancreatitis).\n\n**Next 5 minutes:**\n- **Goal-directed fluids: LR suggested over NS** (ACG 2024, conditional; AGA 2018 makes no fluid-type recommendation); target UOP 0.5-1 mL/kg/h.\n- Labs: lipase, CBC, CMP, **triglycerides, ionized calcium, magnesium**, lactate, type and screen.\n- RUQ US for a gallstone source (commonest etiology).\n- Analgesia (opioid PRN), antiemetic; **early enteral nutrition as tolerated** (the old "NPO for days" approach is obsolete).\n- **BISAP** at presentation to triage ICU vs floor. Watch for hypocalcemia (saponification).',
     recommendation: 'LR resuscitation + early enteral nutrition + BISAP severity. Image for gallstone source; check ionized calcium.',
     citation: [10],
     safetyLevel: 'warning',

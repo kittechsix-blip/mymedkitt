@@ -131,7 +131,7 @@ Coma is almost universal above 850 mg/L and can persist after the level normaliz
 
 **WHOLE BOWEL IRRIGATION:** of unproven benefit, with risks even in intubated patients [2].
 
-**LAVAGE OR EMESIS:** the label says benefit varies with the time since ingestion [8].`,
+**LAVAGE OR EMESIS:** do not use routinely. AACT/EAPCCT position papers (2013) find no evidence supporting routine gastric lavage and say routine ipecac in the emergency department should definitely be avoided. The label says only that benefit varies with the time since ingestion [8].`,
     citation: [1, 2, 8],
     next: 'vpa-vhe',
     summary: 'Single-dose charcoal for early large ingestions; multiple-dose charcoal and bowel irrigation are unproven.',
@@ -167,7 +167,7 @@ Also: decreased level of consciousness after overdose [5]; hyperammonemia or hep
     body: `**REGIMEN (adult and child, Quebec monograph):**
 - Load 100 mg/kg IV, maximum 6 g, over 30 to 60 min [3][6][7]
 - Then 15 mg/kg IV every 4 h [3][6][7]
-- Maximum 12 g in 24 h [7]
+- Maximum 12 g in 24 h [7]. The monograph does not say whether the load counts toward this limit; above about 67 kg the load plus six maintenance doses exceeds 12 g, so set the schedule with the poison center
 - Continue until ammonia is normal or falling and the patient is improving [5][6][7]. Quebec end criteria: normal consciousness, normal ammonia, valproate below 693 umol/L and clear clinical improvement [7]
 
 **ALTERNATIVE (Perrott 2010, abstract only):** 100 mg/kg once, then 50 mg/kg, maximum 3 g per dose, every 8 h [5].
@@ -321,7 +321,7 @@ Poison center: 1-800-222-1222.`,
     type: 'result',
     module: 7,
     title: 'Observe 8 Hours',
-    body: `For an ingestion under 200 mg/kg, observe for 8 h; if the patient stays asymptomatic they are medically cleared [2]. Peaks can be delayed up to 18 h in overdose [2], and the sources reviewed give no separate observation period for extended-release products, so confirm the plan with the poison center. Intentional ingestion needs psychiatric evaluation [2].`,
+    body: `For an ingestion under 200 mg/kg, observe for at least 8 h after an immediate-release product [2] and until at least 12 h from ingestion after a delayed-release or extended-release product such as Depakote or Depakote ER (AAPCC 2008 consensus guideline); if the patient stays asymptomatic they are medically cleared. Peaks can be delayed up to 18 h in overdose [2], and the sources reviewed give no separate observation period for extended-release products, so confirm the plan with the poison center. Intentional ingestion needs psychiatric evaluation [2].`,
     recommendation: 'Observe 8 h; if still asymptomatic, medically clear after poison center discussion.',
     confidence: 'consider',
     citation: [2],

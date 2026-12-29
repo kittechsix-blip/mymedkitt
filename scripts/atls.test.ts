@@ -1,3 +1,4 @@
+import { calculatorSource } from './refactor-proof/calculator-source.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -102,7 +103,7 @@ test('ATLS: toolbar has at least 10 tools, at most 5 pinned, and every one resol
   assert.ok(pinned.length >= 1 && pinned.length <= 5, 'pinned ' + pinned.length);
   assert.deepEqual(pinned.map(t => t.target), ['atls-numbers', 'atls-shock-class', 'ht-gcs', 'atls-thoracotomy', 'shock-index']);
   assert.equal(new Set(tools.map(t => t.id)).size, tools.length);
-  const calcSrc = readFileSync('src/components/calculator.ts', 'utf8');
+  const calcSrc = calculatorSource();
   for (const t of tools) {
     if (t.action === 'overlay') assert.ok(INFO_PAGES[t.target!], 'overlay ' + t.target);
     if (t.action === 'jump') assert.ok(byId.has(t.target!), 'jump ' + t.target);

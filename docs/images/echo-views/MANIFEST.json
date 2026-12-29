@@ -67,5 +67,30 @@
     "retrieval_timestamp": "2026-12-09T00:00:00Z",
     "andy_approval_commit": "Andy, 2026-12-09: \"Shoot, I am frustrated with all the images which where removed. We needed to go thru each one, one at a time, so reverse all the ones you removed recently\"",
     "sha256": "47a3872dad41adb00d2666cc2105647a6006afa2d7ab06645d472bd75e0e3634"
+  },
+  "clock-diagram.png": {
+    "source_url": "Source not recorded",
+    "license_tag": "RESTORED-ANDY-2026-12-28",
+    "retrieval_timestamp": "2026-12-28T00:00:00Z",
+    "andy_approval_commit": "Andy chose this picture for restore, 2026-12-28",
+    "notes": "Source not recorded; restored at Andy's direction 2026-12-28",
+    "sha256": "485ccbe89a0bec9c50826da9c0f54b581bdd555659402be7139fe375d7986a12"
+  },
+  "focus-overview.png": {
+    "source_url": "Source not recorded",
+    "license_tag": "RESTORED-ANDY-2026-12-28",
+    "retrieval_timestamp": "2026-12-28T00:00:00Z",
+    "andy_approval_commit": "Andy chose this picture for restore, 2026-12-28",
+    "notes": "Caption and picture credit Patrick J. Lynch, Wikimedia Commons. Licence of the composite not recorded. Restored at Andy's direction 2026-12-28.",
+    "sha256": "2e9aa840af26f931b888c2eebb8363d537882a426d395364c1ad28452ac79bb2",
+    "author": "Patrick J. Lynch"
+  },
+  "probe.png": {
+    "source_url": "Source not recorded",
+    "license_tag": "RESTORED-ANDY-2026-12-28",
+    "retrieval_timestamp": "2026-12-28T00:00:00Z",
+    "andy_approval_commit": "Andy chose this picture for restore, 2026-12-28",
+    "notes": "Source not recorded; restored at Andy's direction 2026-12-28",
+    "sha256": "13f85be1c413819673f6a314c1f46438f993fdaf0e2b90db62cce525c64588d5"
   }
 }

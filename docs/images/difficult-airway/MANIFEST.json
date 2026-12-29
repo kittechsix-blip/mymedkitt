@@ -34,5 +34,29 @@
     "andy_approval_commit": "Andy approved image audit fix batch 1, 2026-12-08",
     "notes": "Original SVG vertical incision / CTM stab schematic.",
     "sha256": "3c7e05e2e9103fc0385ffa23bdc2ad4d47832cc644e9fd1c4e7f721822291e72"
+  },
+  "332-rule.png": {
+    "source_url": "Source not recorded",
+    "license_tag": "RESTORED-ANDY-2026-12-28",
+    "retrieval_timestamp": "2026-12-28T00:00:00Z",
+    "andy_approval_commit": "Andy chose this picture for restore, 2026-12-28",
+    "notes": "Source not recorded; restored at Andy's direction 2026-12-28",
+    "sha256": "8487843dbb67a6344e30f659fb0786f14140f9d18a15d74d00fbb287e3ad2811"
+  },
+  "laryngeal-handshake.png": {
+    "source_url": "Source not recorded",
+    "license_tag": "RESTORED-ANDY-2026-12-28",
+    "retrieval_timestamp": "2026-12-28T00:00:00Z",
+    "andy_approval_commit": "Andy chose this picture for restore, 2026-12-28",
+    "notes": "Source not recorded; restored at Andy's direction 2026-12-28",
+    "sha256": "536db13287854349bbcc3dd77ec5a4331a4fbd6d37f44b23eb62b7f4ff9de90f"
+  },
+  "vertical-incision.png": {
+    "source_url": "Source not recorded",
+    "license_tag": "RESTORED-ANDY-2026-12-28",
+    "retrieval_timestamp": "2026-12-28T00:00:00Z",
+    "andy_approval_commit": "Andy chose this picture for restore, 2026-12-28",
+    "notes": "Source not recorded; restored at Andy's direction 2026-12-28",
+    "sha256": "8c57687e77b37b3b9fa02ba15f87b7b4d2d16d4ccb41e798d2f0e5736a39b404"
   }
 }

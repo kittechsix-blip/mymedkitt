@@ -6,6 +6,7 @@ import { createRequire } from 'node:module';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { noLiveDb } from './lib/no-live-db.mjs';
 
 const DOCS = fileURLToPath(new URL('../docs/', import.meta.url));
 
@@ -37,6 +38,7 @@ const LS = () => { localStorage.setItem('medkitt-legal-acknowledged', 'true'); l
 
 async function open(width = 390) {
   const ctx = await browser.newContext({ viewport: { width, height: 800 }, serviceWorkers: 'block' });
+  await noLiveDb(ctx);
   await ctx.addInitScript(LS);
   const page = await ctx.newPage(); const errs = [];
   page.on('pageerror', (e) => errs.push(String(e)));

@@ -158,7 +158,7 @@ export const LYME_DISEASE_NODES = [
         citation: [1],
         recommendation: 'Parenchymal CNS Lyme: ceftriaxone 2 g IV daily and ID consult; IV preferred over oral.',
         treatment: {
-            firstLine: { drug: 'Ceftriaxone', dose: '2 g', route: 'IV', frequency: 'Daily', duration: '14 to 21 days (IDSA); confirm with ID' },
+            firstLine: { drug: 'Ceftriaxone', dose: '2 g', route: 'IV', frequency: 'Daily', duration: '2 to 4 weeks (IDSA: 2- to 4-week courses have been used; no trials compare durations); confirm with ID' },
             monitoring: 'Admit; ID consult.',
         },
         confidence: 'recommended',

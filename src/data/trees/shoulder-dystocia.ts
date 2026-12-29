@@ -80,9 +80,9 @@ export const SHOULDER_DYSTOCIA_NODES: DecisionNode[] = [
     citation: [5, 6, 7, 8],
     images: [
       {
-        src: 'images/shoulder-dystocia/mcroberts-maneuver.svg',
-        alt: 'Side view of McRoberts maneuver: assistants hyperflex both hips onto the abdomen, the symphysis rotates toward the head and the sacrum straightens, while a fist just above the pubic bone applies suprapubic pressure angled to one side',
-        caption: 'McRoberts maneuver with suprapubic pressure: hyperflexed hips rotate the symphysis cephalad and straighten the sacrum (the angle changes, not the pelvic dimensions); a fist just above the pubic bone presses angled to one side. Original illustration (Kittech Six).',
+        src: 'images/shoulder-dystocia/mcroberts-maneuver.jpg',
+        alt: 'Illustration of McRoberts maneuver with the maternal legs sharply flexed onto the abdomen while an assistant applies suprapubic pressure to the fetal anterior shoulder; inset shows pelvic rotation and opening of the birth canal',
+        caption: 'McRoberts maneuver with suprapubic pressure: hyperflexed hips rotate the symphysis cephalad and straighten the sacrum (the angle changes, not the pelvic dimensions); a fist just above the pubic bone presses angled to one side.',
       },
     ],
     next: 'sd-first-check',

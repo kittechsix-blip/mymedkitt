@@ -7,5 +7,13 @@
     "andy_approval_commit": "Andy approved image audit fix batch 1, 2026-12-08",
     "notes": "Original SVG schematic; replaces an AI-generated photo-style image with dubious anatomy.",
     "sha256": "d23fd5c0969121f9e13c58627884ead18cb436965a13844da15598d3ef863f7b"
+  },
+  "aub-tamponade.jpg": {
+    "source_url": "Source not recorded",
+    "license_tag": "RESTORED-ANDY-2026-12-28",
+    "retrieval_timestamp": "2026-12-28T00:00:00Z",
+    "andy_approval_commit": "Andy chose this picture for restore, 2026-12-28",
+    "notes": "Source not recorded; restored at Andy's direction 2026-12-28",
+    "sha256": "3b23a801a25e17fbcf24125027e1d94c3404ea049275af1522016328892e008b"
   }
 }

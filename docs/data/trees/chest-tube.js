@@ -98,7 +98,7 @@ export const CHEST_TUBE_NODES = [
         type: 'question',
         module: 1,
         title: 'Traumatic Pneumothorax \u2014 Assessment',
-        body: 'Evidence supports observation for small traumatic pneumothoraces in stable patients. Can observe <35 mm on CT scan in patients not requiring positive pressure ventilation [3].\n\nFor occult pneumothorax (visible on CT but not CXR) in mechanically ventilated patients, the OPTICC trial demonstrated that selective observation is safe, though close monitoring is required [4].',
+        body: 'Evidence supports observation for small traumatic pneumothoraces in stable patients. Can observe <35 mm on CT scan in patients not requiring positive pressure ventilation [3].\n\nFor occult pneumothorax (visible on CT but not CXR) in mechanically ventilated patients, the OPTICC trial found no significant difference in respiratory distress between observation and drainage (38% vs 25%, p = 0.14) but was underpowered. About 25% of observed patients needed a drain, rising to 40% when ventilated 5 days or longer. Observe only stable patients expected to need short-term ventilation, with rescue drainage immediately available [4].',
         citation: [2, 3, 4, 21],
         options: [
             {
@@ -127,7 +127,7 @@ export const CHEST_TUBE_NODES = [
         module: 1,
         title: 'Traumatic PTX \u2014 Observation',
         body: 'Small traumatic pneumothorax (<35 mm on CT) in a stable, non-ventilated patient. Observation is appropriate per current evidence.',
-        recommendation: 'Admit for observation. Repeat imaging at 6 hours and prior to discharge. Supplemental O2 may accelerate reabsorption. Convert to chest tube if: progression on imaging, worsening symptoms, or new requirement for positive pressure ventilation.',
+        recommendation: 'Admit for at least 24 hours of observation. Repeat chest imaging within the first 6 hours and prior to discharge. Supplemental O2 may accelerate reabsorption. Convert to chest tube if: progression on imaging, worsening symptoms, or new requirement for positive pressure ventilation.',
         confidence: 'recommended',
         citation: [3, 21],
         summary: 'Admit for observation — repeat imaging at 6h and before discharge, convert if progresses',
@@ -208,7 +208,7 @@ export const CHEST_TUBE_NODES = [
         type: 'info',
         module: 1,
         title: 'Needle Aspiration',
-        body: 'NEEDLE ASPIRATION \u2014 first-line for symptomatic PSP per BTS/ERS guidelines.\n\nPROCEDURE\n1. Position: sitting upright or supine with head elevated 45\u00b0\n2. Site: 2nd intercostal space, midclavicular line (preferred) or safe triangle\n3. Prep, drape, local anesthesia with 1% lidocaine\n4. Insert 16-18 gauge IV catheter over superior rib edge\n5. Connect to 3-way stopcock + 60 mL syringe\n6. Aspirate until resistance (lung re-expansion) or 2.5 L aspirated\n7. Post-aspiration CXR\n\nSuccess = lung re-expansion + symptom improvement.',
+        body: 'NEEDLE ASPIRATION \u2014 first-line for symptomatic PSP per BTS/ERS guidelines.\n\nPROCEDURE\n1. Position: sitting upright or supine with head elevated 45\u00b0\n2. Site: 2nd intercostal space, midclavicular line (preferred) or safe triangle\n3. Prep, drape, local anesthesia with 1% lidocaine\n4. Insert 16-18 gauge IV catheter over superior rib edge\n5. Connect to 3-way stopcock + 60 mL syringe\n6. Aspirate until resistance (lung re-expansion) or 2.5 L aspirated\n7. Post-aspiration CXR\n\nSuccess = lung re-expansion + symptom improvement.\n\nNew cough or falling SpO2 during or after aspiration: [Re-expansion pulmonary edema](#/info/reexpansion-pulmonary-edema)',
         citation: [1, 20],
         treatment: {
             firstLine: {
@@ -321,14 +321,14 @@ export const CHEST_TUBE_NODES = [
         citation: [9, 10, 21, 22],
         images: [
             {
-                src: 'images/chest-tube/triangle-of-safety.svg',
+                src: 'images/chest-tube/triangle-of-safety.png',
                 alt: 'Triangle of safety on the lateral chest wall: lateral edge of pectoralis major anteriorly, lateral edge of latissimus dorsi posteriorly, line of the 5th intercostal space inferiorly, base of the axilla superiorly',
-                caption: 'Triangle of safety (lateral chest, arm raised): pectoralis major anteriorly, latissimus dorsi posteriorly, 5th ICS (nipple level) inferiorly, axilla superiorly. Ribs slope down toward the front. Original illustration (Kittech Six).',
+                caption: 'Triangle of safety (lateral chest, arm raised): pectoralis major anteriorly, latissimus dorsi posteriorly, 5th ICS (nipple level) inferiorly, axilla superiorly.',
             },
             {
-                src: 'images/chest-tube/rib-neurovascular-bundle.svg',
-                alt: 'Cross-section of the chest wall with skin on the left and pleura on the right: vein, artery and nerve under the inferior edge of the upper rib, and a needle entering just over the top of the lower rib',
-                caption: 'Chest wall cross-section: insert over the superior edge of the lower rib. The vein, artery and nerve run in the costal groove under the inferior edge of the rib above. Original illustration (Kittech Six).',
+                src: 'images/chest-tube/needle-over-rib.png',
+                alt: 'Two panels: a torso with crossed red guide lines on the right chest, and a dissection of an intercostal space with the vein, artery and nerve under the upper rib and a needle entering the space above the lower rib',
+                caption: 'Insert over the superior edge of the lower rib. The vein, artery and nerve run in the costal groove under the inferior edge of the rib above. The red lines on the left panel do not mark the tube site: insert in the 4th or 5th intercostal space at the mid-axillary line.',
             },
         ],
         next: 'ctube-tube-size',
@@ -366,7 +366,7 @@ export const CHEST_TUBE_NODES = [
         type: 'info',
         module: 2,
         title: 'Pigtail Catheter \u2014 Seldinger Technique',
-        body: 'Small-bore pigtail catheters (10-14 Fr) placed via modified Seldinger technique (e.g., Thal-Quik).\n\nADVANTAGES\n\u2022 Less pain on insertion and while indwelling\n\u2022 Equivalent efficacy for simple pneumothorax\n\u2022 Faster insertion\n\u2022 Lower complication rate\n\nPROCEDURE\n1. Position, prep, drape (same landmarks as standard)\n2. Local anesthesia to skin, subcutaneous tissue, periosteum, parietal pleura\n3. Small skin incision (just enough for catheter)\n4. Insert introducing needle with syringe attached\n5. Aspirate as you advance \u2014 rush of air confirms pleural space entry\n6. Advance guidewire through needle, remove needle\n7. Dilate tract over guidewire\n8. Thread pigtail catheter over guidewire into pleural space\n9. Remove guidewire, confirm pigtail is curled\n10. Connect to drainage system (water seal or Heimlich valve)\n11. Secure with suture and occlusive dressing\n12. Confirm placement with CXR\n\nNOT appropriate for: hemothorax, empyema with thick fluid, or bronchopleural fistula.',
+        body: 'Small-bore pigtail catheters (10-14 Fr) placed via modified Seldinger technique (e.g., Thal-Quik).\n\nADVANTAGES\n\u2022 Less pain on insertion and while indwelling\n\u2022 Equivalent efficacy for simple pneumothorax\n\u2022 Faster insertion\n\u2022 Lower complication rate\n\nPROCEDURE\n1. Position, prep, drape (same landmarks as standard)\n2. Local anesthesia to skin, subcutaneous tissue, periosteum, parietal pleura\n3. Small skin incision (just enough for catheter)\n4. Insert introducing needle with syringe attached\n5. Aspirate as you advance \u2014 rush of air confirms pleural space entry\n6. Advance guidewire through needle, remove needle\n7. Dilate tract over guidewire\n8. Thread pigtail catheter over guidewire into pleural space\n9. Remove guidewire, confirm pigtail is curled\n10. Connect to drainage system (water seal or Heimlich valve)\n11. Secure with suture and occlusive dressing\n12. Confirm placement with CXR\n\nNOT appropriate for: hemothorax in a hemodynamically unstable patient, empyema with thick fluid, or bronchopleural fistula. For traumatic hemothorax in a hemodynamically stable patient, a 14 Fr pigtail is an acceptable option (EAST 2021, conditional recommendation).',
         citation: [22],
         next: 'ctube-post-cxr',
         summary: 'Pigtail Catheter \u2014 Seldinger Technique — review key clinical information before proceeding',
@@ -507,7 +507,7 @@ export const CHEST_TUBE_NODES = [
         type: 'question',
         module: 4,
         title: 'Post-Insertion Chest Radiograph',
-        body: 'Obtain a STAT portable CXR after chest tube placement to confirm:\n\u2022 Tube position (all holes intrathoracic, tip directed appropriately)\n\u2022 Lung re-expansion\n\u2022 No malposition, kinking, or new complication\n\nTube resting location (anteroapical vs posterolateral) does NOT matter \u2014 function, not trajectory, dictates need for reintervention [11, 13]. AIS (injury severity) is the only significant independent factor in chest tube complications [12].',
+        body: 'Obtain a STAT portable CXR after chest tube placement to confirm:\n\u2022 Tube position (all holes intrathoracic, tip directed appropriately)\n\u2022 Lung re-expansion\n\u2022 No malposition, kinking, or new complication\n\nTube resting location (anteroapical vs posterolateral) does NOT matter \u2014 function, not trajectory, dictates need for reintervention [11, 13]. AIS (injury severity) is the only significant independent factor in chest tube complications [12].\n\nNew cough or falling SpO2, even with a normal film: [Re-expansion pulmonary edema](#/info/reexpansion-pulmonary-edema)',
         citation: [11, 12, 13, 22],
         options: [
             {
@@ -556,13 +556,13 @@ export const CHEST_TUBE_NODES = [
         type: 'info',
         module: 4,
         title: 'Drainage System Management',
-        body: 'CHEST TUBE DRAINAGE SYSTEMS \u2014 3-BOTTLE CONCEPT\n\nAll modern drainage units (Pleur-Evac, Atrium) are based on the classic 3-bottle system:\n1. Collection chamber: measures fluid output\n2. Water seal chamber: one-way valve \u2014 allows air out, prevents re-entry. Fluid level at 2 cm.\n3. Suction regulation chamber: controls negative pressure (typically -20 cmH2O when used)\n\nRECOMMENDED SYSTEM\nGetinge Atrium Express \u2014 features negative pressure relief valve, no evaporation of water seal/suction fluid, and is safe and functional if knocked over.\n\nMONITORING\nMark the collection chamber with date, time, and output level using a marker directly on the device at each assessment.',
+        body: 'CHEST TUBE DRAINAGE SYSTEMS \u2014 3-BOTTLE CONCEPT\n\nAll modern drainage units (Pleur-Evac, Atrium) are based on the classic 3-bottle system:\n1. Collection chamber: measures fluid output\n2. Water seal chamber: one-way valve \u2014 allows air out, prevents re-entry. Fluid level at 2 cm.\n3. Suction regulation chamber: controls negative pressure (typically -20 cmH2O when used)\n\nRECOMMENDED SYSTEM\nGetinge Atrium Express \u2014 features negative pressure relief valve, no evaporation of water seal/suction fluid, and is safe and functional if knocked over.\n\nMONITORING\nMark the collection chamber with date, time, and output level using a marker directly on the device at each assessment.\n\nCough, frothy sputum or falling SpO2 after drainage: [Re-expansion pulmonary edema](#/info/reexpansion-pulmonary-edema)',
         citation: [22],
         images: [
             {
-                src: 'images/chest-tube/three-bottle-system.svg',
+                src: 'images/chest-tube/three-bottle-system.png',
                 alt: 'Three-bottle chest drainage system: collection bottle, water seal bottle (2 cm underwater tube) and suction control bottle (20 cm) with flow from the patient to wall suction',
-                caption: '3-bottle drainage system: collection → water seal (2 cm) → suction control (20 cm). Original illustration (Kittech Six).',
+                caption: '3-bottle drainage system: collection → water seal (2 cm) → suction control (20 cm).',
             },
         ],
         next: 'ctube-suction',
@@ -573,7 +573,7 @@ export const CHEST_TUBE_NODES = [
         type: 'info',
         module: 4,
         title: 'Suction vs Water Seal',
-        body: 'SUCTION IS NOT ROUTINELY NECESSARY\n\n\u2022 You do not need suction for initial management, CT transport, or patient transfer\n\u2022 Suction should be reserved for: failure of lung re-expansion on water seal, persistent large air leak, or specific clinical situations\n\u2022 When used: low-pressure suction, typically -20 cmH2O\n\nBY INDICATION\n\u2022 Primary spontaneous PTX: water seal or Heimlich valve first. Suction only if lung fails to re-expand [1, 20]\n\u2022 Traumatic PTX: low-pressure suction may reduce hospital stay and tube duration. Especially important if patient is on positive pressure ventilation [21]\n\u2022 Secondary spontaneous PTX: evidence limited, clinical judgment\n\nSWITCHING OUT SYSTEMS\nShould be able to swap to a new Pleur-Evac at the level of the drainage system connection without losing the tube.',
+        body: 'SUCTION IS NOT ROUTINELY NECESSARY\n\n\u2022 You do not need suction for initial management, CT transport, or patient transfer\n\u2022 Suction should be reserved for: failure of lung re-expansion on water seal, persistent large air leak, or specific clinical situations\n\u2022 When used: low-pressure suction, typically -20 cmH2O\n\nBY INDICATION\n\u2022 Primary spontaneous PTX: water seal or Heimlich valve first. Suction only if lung fails to re-expand [1, 20]\n\u2022 Traumatic PTX: low-pressure suction may reduce hospital stay and tube duration. Especially important if patient is on positive pressure ventilation [21]\n\u2022 Secondary spontaneous PTX: evidence limited, clinical judgment\n\nSWITCHING OUT SYSTEMS\nShould be able to swap to a new Pleur-Evac at the level of the drainage system connection without losing the tube.\n\nWhy not to apply suction at first drainage: [Re-expansion pulmonary edema](#/info/reexpansion-pulmonary-edema)',
         citation: [1, 20, 21, 22],
         next: 'ctube-air-leak',
         summary: 'Suction vs Water Seal — review key clinical information before proceeding',
@@ -583,7 +583,7 @@ export const CHEST_TUBE_NODES = [
         type: 'info',
         module: 4,
         title: 'Air Leak Assessment & Troubleshooting',
-        body: 'AIR LEAK QUANTIFICATION\nThe water seal chamber has graded markings to quantify the size of an air leak.\n\nCHECK FOR TIDALING\nTurn off suction and observe if the water column (or ball indicator) moves up and down with respiration. Tidaling = patent tube with communication to the pleural space. Absent tidaling = tube may be blocked, kinked, or lung fully expanded.\n\nTESTING FOR AIR LEAK\n1. Clamp the suction tubing (disconnect from vacuum)\n2. Ask the patient to cough (generates negative intrathoracic pressure)\n3. Release and observe the water seal chamber\n4. Bubbles = active air leak\n\nTROUBLESHOOTING\n\u2022 If air leak is at the system rather than the lung: clamp or kink tube at the chest wall \u2014 if bubbling stops, the leak is in the external system; if it continues, the leak is pulmonary\n\u2022 Check all connections for loose fittings\n\nDO NOT STRIP THE CHEST TUBE\nStripping (milking) generates excessive negative pressure (-300 to -400 cmH2O) and can cause lung injury. There is no evidence it improves drainage.\n\nDO NOT CLAMP the chest tube without explicit instruction from the primary team. Clamping a tube with an ongoing air leak risks tension pneumothorax.',
+        body: 'AIR LEAK QUANTIFICATION\nThe water seal chamber has graded markings to quantify the size of an air leak.\n\nCHECK FOR TIDALING\nTurn off suction and observe if the water column (or ball indicator) moves up and down with respiration. Tidaling = patent tube with communication to the pleural space. Absent tidaling = tube may be blocked, kinked, or lung fully expanded.\n\nTESTING FOR AIR LEAK\n1. Clamp the suction tubing (disconnect from vacuum)\n2. Ask the patient to cough (raises intrathoracic pressure and forces air out through any leak)\n3. Release and observe the water seal chamber\n4. Bubbles = active air leak\n\nTROUBLESHOOTING\n\u2022 If air leak is at the system rather than the lung: clamp or kink tube at the chest wall \u2014 if bubbling stops, the leak is in the external system; if it continues, the leak is pulmonary\n\u2022 Check all connections for loose fittings\n\nDO NOT STRIP THE CHEST TUBE\nStripping (milking) generates excessive negative pressure (-300 to -400 cmH2O) and can cause lung injury. There is no evidence it improves drainage.\n\nDO NOT CLAMP the chest tube without explicit instruction from the primary team. Clamping a tube with an ongoing air leak risks tension pneumothorax.',
         citation: [16, 22],
         next: 'ctube-antibiotics',
         summary: 'Air Leak Assessment & Troubleshooting — review key clinical information before proceeding',

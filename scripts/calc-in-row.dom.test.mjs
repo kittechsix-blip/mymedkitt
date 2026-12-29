@@ -6,6 +6,7 @@ import { createRequire } from 'node:module';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { noLiveDb } from './lib/no-live-db.mjs';
 
 const DOCS = fileURLToPath(new URL('../docs/', import.meta.url));
 const SRC_CSS = fileURLToPath(new URL('../src/views/style.css', import.meta.url));
@@ -41,6 +42,7 @@ after(async () => { await browser?.close(); server?.close(); });
 
 async function open(width = 390) {
   const ctx = await browser.newContext({ viewport: { width, height: 780 }, serviceWorkers: 'block', hasTouch: true, isMobile: true });
+  await noLiveDb(ctx);
   await ctx.addInitScript(() => {
     localStorage.setItem('medkitt-legal-acknowledged', 'true'); localStorage.setItem('medkitt-legal-acknowledged-date', new Date().toISOString()); localStorage.setItem('medkitt-banner-dismissed', 'true');
   });

@@ -1,9 +1,10 @@
+import { calculatorCompiled } from './refactor-proof/calculator-source.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 import {MALARIA_NODES, MALARIA_CRITICAL_ACTIONS} from '../docs/data/trees/malaria.js';
-const source=readFileSync(new URL('../docs/components/calculator.js',import.meta.url),'utf8');
+const source=calculatorCompiled();
 function calculator(name){const start=source.indexOf(`const ${name} =`);assert.ok(start>=0);const end=source.indexOf('\n};',start)+3;return runInNewContext(source.slice(start,end)+`\n${name};`);}
 const artesunate=calculator('ARTESUNATE_DOSING_CALCULATOR');
 const parasitemia=calculator('PARASITEMIA_CALC_CALCULATOR');

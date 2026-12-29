@@ -24,8 +24,10 @@ export const CONSULT_TITLE_ALIASES = {
     'heart-block': ['AV block', 'atrioventricular block', 'bradycardia with a pulse', 'sick sinus syndrome'],
     'etco2': ['ETCO2', 'EtCO2', 'end tidal', 'end-tidal CO2', 'end tidal CO2', 'capnography', 'capnogram', 'capnograph', 'waveform capnography', 'PETCO2', 'shark fin', 'curare cleft', 'no trace wrong place', 'CO2 detector', 'colorimetric CO2 detector'],
     'atls': ['ATLS', 'ATLS trauma', 'advanced trauma life support', 'trauma survey', 'xABCDE', 'ABCDE trauma', 'primary survey', 'secondary survey', 'trauma activation', 'trauma resuscitation', 'trauma numbers', 'Gustilo', 'Gustilo Anderson', 'open fracture grade', 'hemorrhage class', 'shock class', 'revised trauma score', 'injury severity score', 'neck zones'],
+    'molar-pregnancy': ['molar pregnancy', 'hydatidiform mole', 'mole pregnancy', 'complete mole', 'partial mole', 'gestational trophoblastic disease', 'GTD', 'gestational trophoblastic neoplasia', 'GTN', 'invasive mole', 'choriocarcinoma'],
     'ivf': ['IVF', 'IVF complications', 'in vitro fertilization', 'in vitro fertilisation', 'fertility treatment', 'fertility treatment complications', 'egg retrieval', 'oocyte retrieval', 'embryo transfer', 'ART', 'assisted reproduction', 'assisted reproductive technology', 'IUI', 'ovarian stimulation', 'hCG trigger', 'progesterone in oil', 'heterotopic', 'heterotopic pregnancy'],
     'hypertrophic-cardiomyopathy': ['hcm', 'hocm', 'hypertrophic obstructive cardiomyopathy', 'obstructive hcm'],
+    'boxers-fracture': ['boxer fracture', 'boxers fracture', "boxer's fracture", '5th metacarpal neck fracture', 'fifth metacarpal neck fracture', '5th metacarpal fracture', 'fifth metacarpal fracture', 'metacarpal neck fracture', 'Jahss'],
     'extrapyramidal-symptoms': ['EPS', 'extrapyramidal side effects', 'akathisia', 'akathesia', 'tardive dyskinesia', 'drug induced parkinsonism'],
     'peg-g-tube': ['PEG', 'G tube', 'GTUBE', 'gastrostomy tube', 'feeding tube'],
     'calciphylaxis': ['calcific uremic arteriolopathy', 'calcific uraemic arteriolopathy', 'CUA'],
@@ -105,6 +107,7 @@ export const CONSULT_TITLE_ALIASES = {
 };
 /** Clinical synonyms for common queries */
 export const CLINICAL_SYNONYMS = {
+    'post-lytic-bleed': ['ICH after TNK', 'post tPA bleed', 'post thrombolysis ICH', 'post thrombolysis ICB', 'ICB after TNK', 'brain bleed after tPA', 'tPA reversal', 'TNK reversal', 'lytic reversal', 'alteplase bleeding reversal', 'bleeding after thrombolysis', 'bleeding after lytics for PE', 'symptomatic ICH after alteplase', 'hemorrhagic conversion', 'post thrombolysis hemorrhage dosing', 'headache after tPA', 'neuro change after TNK', 'TNK bleed dose'],
     'lung-mass': [...CONSULT_TITLE_ALIASES['lung-mass'], 'incidental nodule on CT', 'Fleischner', 'spot on lung', 'coin lesion', 'central airway obstruction', '7 mm lung nodule on CT what follow up', 'new lung mass in smoker what to order', 'Fleischner guidelines'],
     'postpartum-psychosis': [...CONSULT_TITLE_ALIASES['postpartum-psychosis'], 'psychosis after birth', 'mania after delivery', 'intrusive thoughts of harming baby', 'postpartum depression', 'not sleeping after baby', 'manic episode', 'new mom not sleeping and saying strange things about the baby', 'can she breastfeed on lithium', 'thoughts of harming her baby'],
     'new-leukemia-lymphoma': [...CONSULT_TITLE_ALIASES['new-leukemia-lymphoma'], 'APL', 'acute promyelocytic leukemia', 'AML', 'ALL', 'mediastinal mass', 'B symptoms', 'steroids before biopsy', 'blasts on smear new patient what do I do', 'when to start ATRA', 'steroids before lymph node biopsy lymphoma'],
@@ -148,8 +151,10 @@ export const CLINICAL_SYNONYMS = {
     'dress-syndrome': ['DRESS', 'DRESS syndrome', 'drug reaction with eosinophilia and systemic symptoms', 'drug reaction with eosinophilia', 'DIHS', 'drug induced hypersensitivity syndrome', 'drug rash with eosinophilia', 'DRESS steroid taper', 'RegiSCAR'],
     'lyme-disease': ['Lyme', 'borrelia', 'borreliosis', 'erythema migrans', 'bull\'s eye rash', 'bullseye rash', 'deer tick', 'blacklegged tick', 'ixodes', 'tick bite', 'tick bite prophylaxis', 'Lyme carditis', 'Lyme facial palsy', 'Lyme arthritis', 'SILC score'],
     'sudden-hearing-loss': ['sudden sensorineural hearing loss', 'SSNHL', 'sudden deafness', 'idiopathic hearing loss', 'sudden hearing loss first line treatment', 'Weber', 'Rinne', 'Rhrine', 'tuning fork', 'conductive versus sensorineural', 'blocked ear normal otoscopy', 'urgent audiometry', 'hearing loss steroids'],
+    'molar-pregnancy': [...CONSULT_TITLE_ALIASES['molar-pregnancy'], 'hCG over 100,000', 'very high hCG', 'very high hCG no IUP', 'hook effect', 'hook effect hCG', 'preeclampsia before 20 weeks', 'uterus large for dates', 'grape like vesicles', 'bleeding after molar pregnancy'],
     'ivf': [...CONSULT_TITLE_ALIASES['ivf'], 'egg retrieval bleeding', 'bleeding after egg retrieval', 'pain after embryo transfer', 'embryo transfer pain', 'IVF pregnancy bleeding', 'IVF ectopic', 'fertility drugs side effects', 'progesterone injection', 'PIO', 'frozen embryo transfer', 'FET', 'fresh transfer', 'luteal support', 'trigger shot', 'false positive pregnancy test hCG trigger', 'clomiphene', 'letrozole fertility', 'gonadotropins', 'Menopur', 'ganirelix', 'cetrorelix', 'ovarian torsion IVF', 'OHSS timing', 'IVF clot', 'IVF stroke'],
     'hypertrophic-cardiomyopathy': [...CONSULT_TITLE_ALIASES['hypertrophic-cardiomyopathy'], 'LVOTO', 'LVOT obstruction', 'systolic anterior motion', 'IHSS', 'septal hypertrophy', 'exertional syncope', 'HCM shock', 'HCM ECG'],
+    'boxers-fracture': [...CONSULT_TITLE_ALIASES['boxers-fracture'], 'ulnar gutter', 'metacarpal reduction', 'punched a wall', 'punched a wall hand', 'punch injury hand'],
     'extrapyramidal-symptoms': [...CONSULT_TITLE_ALIASES['extrapyramidal-symptoms'], 'tardive dystonia', 'oculogyric crisis', 'antipsychotic movement disorders'],
     'peg-g-tube': [...CONSULT_TITLE_ALIASES['peg-g-tube'], 'PEG dislodgement', 'blocked feeding tube', 'buried bumper', 'tube fell out'],
     'calciphylaxis': [...CONSULT_TITLE_ALIASES['calciphylaxis'], 'retiform purpura', 'dialysis skin necrosis', 'sodium thiosulfate'],
@@ -244,6 +249,10 @@ export const CLINICAL_SYNONYMS = {
     'urticaria': [...CONSULT_TITLE_ALIASES['urticaria'], 'allergic rash', 'itchy welts', 'serum sickness-like reaction', 'urticarial vasculitis', 'acute hives treatment dose', 'do hives need steroids', 'hives in pregnancy which antihistamine'],
     'vaginitis': [...CONSULT_TITLE_ALIASES['vaginitis'], 'vaginal itching', 'vaginal odor', 'candidiasis', 'bacterial vaginosis', 'trichomonas', 'clue cells', 'wet mount', 'prepubertal discharge', 'atrophic vaginitis', 'pregnant with a yeast infection can I give fluconazole', 'vaginal discharge pH above 4.5 clue cells'],
 };
+// A consult's alternative names must reach question search too, not only the Home title lookup.
+// Consults with their own list above already choose what it holds.
+for (const [id, names] of Object.entries(CONSULT_TITLE_ALIASES))
+    CLINICAL_SYNONYMS[id] ?? (CLINICAL_SYNONYMS[id] = [...names]);
 /** Drug synonyms */
 export const DRUG_SYNONYMS = {
     'metoprolol': ['lopressor', 'beta blocker', 'bb'],
@@ -272,6 +281,8 @@ function standardAbbreviations(text) {
         out.push('RLQ');
     if (/electrolyte/i.test(text))
         out.push('lytes');
+    if (/\bLPs?\b/.test(text))
+        out.push('lumbar puncture');
     if (/intramuscular/i.test(text) || /\bIM\b/.test(text))
         out.push('IM', 'intramuscular');
     return out;
@@ -288,7 +299,11 @@ export function withSearchVocabulary(input) {
         const keywords = [];
         if (n.treeId === 'peds-submersion' && NONFATAL_SUBMERSION.has(n.id))
             keywords.push('nonfatal drowning');
+        // The bedside words for the AFib oral step: none of them is how the card itself is written.
+        if (n.treeId === 'afib-rvr' && n.id === 'afib-oral-preserved')
+            keywords.push('oral load', 'IV to PO', 'drip to oral', 'oral diltiazem', 'oral metoprolol', 'AFib RVR PO');
         const text = [n.title, n.summary, n.body, n.recommendation].join(' ');
+        // Question search only: a plain "snowstorm" keeps opening the eye page it opens today.
         // Expand standalone abbreviations across conditions, keeping the named condition in the question.
         if (/\bBP\b/.test(text))
             keywords.push('blood pressure');
@@ -314,6 +329,9 @@ export function withSearchVocabulary(input) {
         }
     }
     for (const section of input.info) {
+        // Question search only: a plain "snowstorm" keeps opening the eye page it opens today.
+        if (section.p === 'molar-us' && section.a === 'trick-cluster-of-cysts')
+            searchTerms[`info:${section.p}#${section.a}`] = { keywords: ['snowstorm ultrasound uterus'] };
         const abbrevs = standardAbbreviations(section.h + ' ' + section.t);
         if (abbrevs.length) {
             const key = `info:${section.p}#${section.a}`;
@@ -323,5 +341,10 @@ export function withSearchVocabulary(input) {
             searchTerms[`info:${section.p}#${section.a}`] = contactTerms;
         }
     }
+    // Re-expansion pulmonary edema: typed with and without the hyphen, and by what was just done to the chest.
+    searchTerms['info:page:reexpansion-pulmonary-edema'] = { keywords: [
+            'reexpansion', 're-expansion', 'RPE', 'first line treatment', 'cough after chest tube', 'hypoxia after chest tube',
+            'frothy sputum after chest tube',
+        ] };
     return { ...input, searchTerms };
 }

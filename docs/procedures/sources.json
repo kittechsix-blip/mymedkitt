@@ -20,7 +20,8 @@
       "Disable independent service worker registration",
       "Remove standalone install manifest",
       "Point sharing links and QR code to the integrated myMedKitt consult",
-      "Keep original navigation arrows above the measured toolbar height on tablets"
+      "Keep original navigation arrows above the measured toolbar height on tablets",
+      "2026-12-28: added a Re-expansion toolbar button and one Drainage-sheet link to the myMedKitt Re-expansion Pulmonary Edema page"
     ],
     "clinicalContentChanged": false
   },

@@ -1,0 +1,232 @@
+[
+ {
+  "key": "info||tricks-neuro|section 8",
+  "hash": "bf0ccc8fea959c48",
+  "why": "New teaching trick in the repo; new clinical content, not sent without Andy."
+ },
+ {
+  "key": "info||tricks-neuro|citations",
+  "hash": "33d496799752dad9",
+  "why": "New teaching trick in the repo; new clinical content, not sent without Andy."
+ },
+ {
+  "key": "info||gw-steps|title",
+  "hash": "1bf358daaebada89",
+  "why": "Page title differs; the live title names the consult (Generalized Weakness) and may be the better one."
+ },
+ {
+  "key": "info||gw-stop|title",
+  "hash": "363a29912a4b123e",
+  "why": "Page title differs; the live title names the consult (Generalized Weakness) and may be the better one."
+ },
+ {
+  "key": "info||pph-bakri-technique|section 5",
+  "hash": "ebb78061f5dbe5a0",
+  "why": "Held by the clinical reviewer until the condom catheter success rate and WHO endorsement are cited."
+ },
+ {
+  "key": "info||se-rx-flow|page-only-in-supabase",
+  "hash": "00b7f71b5115de7e",
+  "why": "Old page that no link reaches; delete or keep is Andy's call."
+ },
+ {
+  "key": "info||stroke-ivt-imaging-criteria|page-only-in-supabase",
+  "hash": "487890203f079d6d",
+  "why": "Old page that no link reaches; delete or keep is Andy's call."
+ },
+ {
+  "key": "info||stroke-treatment-windows|page-only-in-supabase",
+  "hash": "753efbb04eca1e2d",
+  "why": "Old page that no link reaches; delete or keep is Andy's call."
+ },
+ {
+  "key": "info||vertigo-central-checklist|page-only-in-supabase",
+  "hash": "0bbea7f87f7fd102",
+  "why": "Old page that no link reaches; delete or keep is Andy's call."
+ },
+ {
+  "key": "listing|hypertensive-emergency-adult|cardiology/hypertensive-emergency-adult|listing-only-in-supabase",
+  "hash": "b9a779aa6ad13045",
+  "why": "Category cross-listing that exists only in Supabase; users rely on it."
+ },
+ {
+  "key": "listing|scad-vasospasm|cardiology/scad-vasospasm|listing-only-in-supabase",
+  "hash": "376c35b51ab8a3ee",
+  "why": "Category cross-listing that exists only in Supabase; users rely on it."
+ },
+ {
+  "key": "listing|afe|critical-care/afe|listing-only-in-supabase",
+  "hash": "ebce6be169a6c7f9",
+  "why": "Category cross-listing that exists only in Supabase; users rely on it."
+ },
+ {
+  "key": "listing|aortic-dissection|critical-care/aortic-dissection|listing-only-in-supabase",
+  "hash": "55ffb5e7e9beaa00",
+  "why": "Category cross-listing that exists only in Supabase; users rely on it."
+ },
+ {
+  "key": "listing|ards|critical-care/ards|listing-only-in-supabase",
+  "hash": "7c797fb72f036293",
+  "why": "Category cross-listing that exists only in Supabase; users rely on it."
+ },
+ {
+  "key": "listing|dvt|critical-care/dvt|listing-only-in-supabase",
+  "hash": "f3f7064e0e7bbc2b",
+  "why": "Category cross-listing that exists only in Supabase; users rely on it."
+ },
+ {
+  "key": "listing|rhabdomyolysis|critical-care/rhabdomyolysis|listing-only-in-supabase",
+  "hash": "c12021a2dfed0500",
+  "why": "Category cross-listing that exists only in Supabase; users rely on it."
+ },
+ {
+  "key": "listing|pea-arrest|critical-care/pea-arrest|listing-only-in-supabase",
+  "hash": "d1c1c432042da73b",
+  "why": "Category cross-listing that exists only in Supabase; users rely on it."
+ },
+ {
+  "key": "listing|post-rosc|critical-care/post-rosc|listing-only-in-supabase",
+  "hash": "59de6e0a45d3bf34",
+  "why": "Category cross-listing that exists only in Supabase; users rely on it."
+ },
+ {
+  "key": "listing|cardiac-arrest|critical-care/cardiac-arrest|listing-only-in-supabase",
+  "hash": "19b2c50410a351f0",
+  "why": "Category cross-listing that exists only in Supabase; users rely on it."
+ },
+ {
+  "key": "listing|alcohol-withdrawal|emergency-medicine/alcohol-withdrawal|listing-only-in-supabase",
+  "hash": "0fd84a764a8b6cf7",
+  "why": "Category cross-listing that exists only in Supabase; users rely on it."
+ },
+ {
+  "key": "listing|shoulder-dislocation|emergency-medicine/shoulder-dislocation|listing-only-in-supabase",
+  "hash": "d6498f6840d508c3",
+  "why": "Category cross-listing that exists only in Supabase; users rely on it."
+ },
+ {
+  "key": "listing|delirium|emergency-medicine/delirium|listing-only-in-supabase",
+  "hash": "7f1676a76ca5c71e",
+  "why": "Category cross-listing that exists only in Supabase; users rely on it."
+ },
+ {
+  "key": "listing|diarrhea|emergency-medicine/diarrhea|listing-only-in-supabase",
+  "hash": "d32e7ae2c799b454",
+  "why": "Category cross-listing that exists only in Supabase; users rely on it."
+ },
+ {
+  "key": "listing|hiv|emergency-medicine/hiv|listing-only-in-supabase",
+  "hash": "bfc632a898df8e93",
+  "why": "Category cross-listing that exists only in Supabase; users rely on it."
+ },
+ {
+  "key": "listing|malaria|emergency-medicine/malaria|listing-only-in-supabase",
+  "hash": "089826a53a8501d1",
+  "why": "Category cross-listing that exists only in Supabase; users rely on it."
+ },
+ {
+  "key": "listing|pph|emergency-medicine/pph|listing-only-in-supabase",
+  "hash": "68be7d00beab02ec",
+  "why": "Category cross-listing that exists only in Supabase; users rely on it."
+ },
+ {
+  "key": "listing|sah|emergency-medicine/sah|listing-only-in-supabase",
+  "hash": "29900671c12c7084",
+  "why": "Category cross-listing that exists only in Supabase; users rely on it."
+ },
+ {
+  "key": "listing|stroke|emergency-medicine/stroke|listing-only-in-supabase",
+  "hash": "0e6ac5635b4b81d8",
+  "why": "Category cross-listing that exists only in Supabase; users rely on it."
+ },
+ {
+  "key": "listing|nstemi|emergency-medicine/nstemi|listing-only-in-supabase",
+  "hash": "b53064ac6ab2e035",
+  "why": "Category cross-listing that exists only in Supabase; users rely on it."
+ },
+ {
+  "key": "listing|potassium|emergency-medicine/potassium|listing-only-in-supabase",
+  "hash": "86ca238e96238aea",
+  "why": "Category cross-listing that exists only in Supabase; users rely on it."
+ },
+ {
+  "key": "listing|uti-peds|emergency-medicine/uti-peds|listing-only-in-supabase",
+  "hash": "fb7aa6b7e79c19af",
+  "why": "Category cross-listing that exists only in Supabase; users rely on it."
+ },
+ {
+  "key": "listing|bronchiolitis|emergency-medicine/bronchiolitis|listing-only-in-supabase",
+  "hash": "a4a1c088952f89f9",
+  "why": "Category cross-listing that exists only in Supabase; users rely on it."
+ },
+ {
+  "key": "listing|peds-fever|emergency-medicine/peds-fever|listing-only-in-supabase",
+  "hash": "b453f04292cdb07b",
+  "why": "Category cross-listing that exists only in Supabase; users rely on it."
+ },
+ {
+  "key": "listing|neonatal-resus|emergency-medicine/neonatal-resus|listing-only-in-supabase",
+  "hash": "d65f429273cc1db6",
+  "why": "Category cross-listing that exists only in Supabase; users rely on it."
+ },
+ {
+  "key": "listing|sodium|emergency-medicine/sodium|listing-only-in-supabase",
+  "hash": "6b9bbfba43911624",
+  "why": "Category cross-listing that exists only in Supabase; users rely on it."
+ },
+ {
+  "key": "listing|bowel-obstruction-volvulus|gastroenterology/bowel-obstruction-volvulus|listing-only-in-supabase",
+  "hash": "2d4e2617dadb9afb",
+  "why": "Category cross-listing that exists only in Supabase; users rely on it."
+ },
+ {
+  "key": "listing|mesenteric-ischemia|gastroenterology/mesenteric-ischemia|listing-only-in-supabase",
+  "hash": "486c0b8d18bd2b48",
+  "why": "Category cross-listing that exists only in Supabase; users rely on it."
+ },
+ {
+  "key": "listing|paracentesis|gastroenterology/paracentesis|version",
+  "hash": "bec60e4c0101d2c6",
+  "why": "The two repo listings give different version numbers and Supabase holds one per consult."
+ },
+ {
+  "key": "listing|cvst|neurology/cvst|listing-only-in-supabase",
+  "hash": "8313919c2800ce54",
+  "why": "Category cross-listing that exists only in Supabase; users rely on it."
+ },
+ {
+  "key": "listing|proximal-weakness-hub|neurology/proximal-weakness-hub|listing-only-in-supabase",
+  "hash": "76a15560081a0db4",
+  "why": "Category cross-listing that exists only in Supabase; users rely on it."
+ },
+ {
+  "key": "listing|hand-infections|orthopedics/hand-infections|listing-only-in-supabase",
+  "hash": "1c504634e75f351e",
+  "why": "Category cross-listing that exists only in Supabase; users rely on it."
+ },
+ {
+  "key": "listing|major-joint-dislocation|orthopedics/major-joint-dislocation|listing-only-in-supabase",
+  "hash": "67d508b289c97832",
+  "why": "Category cross-listing that exists only in Supabase; users rely on it."
+ },
+ {
+  "key": "listing|corneal-fb-removal|procedures/corneal-fb-removal|listing-only-in-supabase",
+  "hash": "9f6cce5930c1440c",
+  "why": "Category cross-listing that exists only in Supabase; users rely on it."
+ },
+ {
+  "key": "listing|blunt-chest-trauma|trauma-surg/blunt-chest-trauma|listing-only-in-supabase",
+  "hash": "1520364978168600",
+  "why": "Category cross-listing that exists only in Supabase; users rely on it."
+ },
+ {
+  "key": "listing|neck-trauma|trauma-surg/neck-trauma|listing-only-in-supabase",
+  "hash": "cb57f72e730b69e3",
+  "why": "Category cross-listing that exists only in Supabase; users rely on it."
+ },
+ {
+  "key": "listing|behavior-change-hub|psychiatry/behavior-change-hub|listing-only-in-supabase",
+  "hash": "9da39dc4e86e29a1",
+  "why": "Category cross-listing that exists only in Supabase; users rely on it."
+ }
+]

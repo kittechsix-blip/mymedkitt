@@ -1,3 +1,4 @@
+import { calculatorSource } from './refactor-proof/calculator-source.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -76,7 +77,7 @@ test('IVF: toolbar has 8 to 11 tools and every one resolves', () => {
   assert.ok(tools.length >= 8 && tools.length <= 11, String(tools.length));
   assert.ok(TOOLBAR_OVERFLOW.has(id));
   assert.ok(tools.filter(t => t.pinned).length <= 5);
-  const calcSrc = readFileSync('src/components/calculator.ts', 'utf8');
+  const calcSrc = calculatorSource();
   for (const t of tools) {
     if (t.action === 'overlay') assert.ok(INFO_PAGES[t.target!], 'overlay ' + t.target);
     if (t.action === 'jump') assert.ok(byId.has(t.target!), 'jump ' + t.target);

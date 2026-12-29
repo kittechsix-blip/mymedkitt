@@ -49,12 +49,12 @@ export const PRECIP_DELIVERY_NODES = [
         summary: 'Effacement (0-100%), dilation (0-10cm), station (-5 to +5) — station +3-5 with full dilation = imminent',
         images: [
             {
-                src: 'images/precip-delivery/station.svg',
+                src: 'images/precip-delivery/station.png',
                 alt: 'Diagram showing fetal station measurement relative to ischial spines, ranging from -5 (floating) to +5 (crowning)',
                 caption: 'Fetal station: measured relative to the ischial spines. 0 = engaged, +5 = crowning.',
             },
             {
-                src: 'images/precip-delivery/effacement-dilation.svg',
+                src: 'images/precip-delivery/effacement-dilation.png',
                 alt: 'Illustration showing cervical effacement from 0% to 100% and dilation from 0 to 10 cm',
                 caption: 'Cervical effacement (thinning) and dilation (opening). Fully dilated = 10 cm.',
             },

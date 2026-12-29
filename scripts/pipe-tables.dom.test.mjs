@@ -6,6 +6,7 @@ import { createRequire } from 'node:module';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { noLiveDb } from './lib/no-live-db.mjs';
 
 const DOCS = fileURLToPath(new URL('../docs/', import.meta.url));
 
@@ -51,6 +52,7 @@ const RICH = '| Drug | Note |\n|---|---|\n| **Bold** drug | See [the label](#/tr
 
 async function open(w = 390) {
   const ctx = await browser.newContext({ viewport: { width: w, height: 800 }, serviceWorkers: 'block' });
+  await noLiveDb(ctx);
   await ctx.addInitScript(() => { localStorage.setItem('medkitt-legal-acknowledged', 'true'); localStorage.setItem('medkitt-legal-acknowledged-date', new Date().toISOString()); localStorage.setItem('medkitt-banner-dismissed', 'true'); });
   const page = await ctx.newPage(); const errs = [];
   page.on('pageerror', (e) => errs.push(String(e)));

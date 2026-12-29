@@ -53,8 +53,8 @@ export const OVARIAN_TORSION_NODES: DecisionNode[] = [
     type: 'info',
     module: 1,
     title: 'Torsion in Pregnancy',
-    body: '**Find the pregnancy first**\n\n• Intrauterine or not: [First-Trimester Emergencies](#/tree/first-trimester)\n• Recent ovulation induction or egg retrieval: [OHSS](#/tree/ohss) and [IVF Complications](#/tree/ivf)\n\nAn intrauterine pregnancy does not explain sudden adnexal pain. Keep torsion on the list and get gynecology involved.',
-    citation: [1],
+    body: '**Find the pregnancy first**\n\n• Intrauterine or not: [First-Trimester Emergencies](#/tree/first-trimester)\n• Recent ovulation induction or egg retrieval: [OHSS](#/tree/ohss) and [IVF Complications](#/tree/ivf)\n\nAn intrauterine pregnancy does not explain sudden adnexal pain. Keep torsion on the list and get gynecology involved.\n\nLarge theca lutein cysts come with a mole and can twist: [Molar Pregnancy](#/tree/molar-pregnancy). [3]',
+    citation: [1, 3],
     next: 'ovt-story',
     summary: 'An intrauterine pregnancy does not rule out torsion',
     safetyLevel: 'warning',
@@ -138,4 +138,5 @@ export const OVARIAN_TORSION_MODULE_LABELS = ['Suspect', 'Ultrasound', 'Gynecolo
 export const OVARIAN_TORSION_CITATIONS: Citation[] = [
   { num: 1, text: 'American College of Obstetricians and Gynecologists. Adnexal Torsion in Adolescents. Committee Opinion No. 783. Obstet Gynecol. 2019;134(2):e56-e63. https://pubmed.ncbi.nlm.nih.gov/31348225/' },
   { num: 2, text: 'Wattar B, Rimmer M, Rogozinska E, Macmillian M, Khan KS, Al Wattar BH. Accuracy of imaging modalities for adnexal torsion: a systematic review and meta-analysis. BJOG. 2021;128(1):37-44. https://pubmed.ncbi.nlm.nih.gov/32570294/' },
+  { num: 3, text: 'Soper JT. Gestational trophoblastic disease: current evaluation and management. Obstet Gynecol 2021. https://pmc.ncbi.nlm.nih.gov/articles/PMC7813445/' },
 ];

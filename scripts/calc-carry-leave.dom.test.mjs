@@ -46,6 +46,8 @@ const slot = (id, colour, facts, touchedAt) => ({ id, colour, touchedAt, session
 
 async function home(engine, { slots, noChange = true } = {}) {
   const ctx = await browsers[engine].newContext({ viewport: { width: 390, height: 780 }, serviceWorkers: 'block', hasTouch: true, isMobile: true });
+  // Test this build's consult text, not the live database: a consult waits for that reply with no time limit, so one slow reply timed this test out.
+  await ctx.route(/supabase\.co/, (r) => r.abort());
   await ctx.addInitScript(({ d, noChange }) => {
     if (noChange) window.addEventListener('change', (e) => { if (e.target.type === 'number') e.stopImmediatePropagation(); }, true);
     if (sessionStorage.getItem('test-seeded')) return;

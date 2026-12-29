@@ -92,5 +92,14 @@
       "afib-wpw-result"
     ],
     "text": "Lines left out by the 4-line limit on drug tiles and the 8-line limit on steps tiles: metoprolol and diltiazem tiles omit the esmolol option and the 'Preferred in CAD or compensated HFrEF' wording; the digoxin tile omits the node's 0.25-0.5 mg once dose context and low-dose advice; the anticoagulation tile omits the preferred agents (apixaban, rivaroxaban); the check EF tile omits the HFrEF rate-control branch; the cardioversion tile omits post-cardioversion amiodarone, magnesium and flumazenil."
+  },
+  {
+    "kind": "gap",
+    "nodeIds": [
+      "afib-oral-ef",
+      "afib-oral-preserved",
+      "afib-oral-hfref"
+    ],
+    "text": "The first oral rate-control dose after IV rate control (consult step added 2026-12-28, not yet reviewed) is not on the strip. No tile was added."
   }
 ]

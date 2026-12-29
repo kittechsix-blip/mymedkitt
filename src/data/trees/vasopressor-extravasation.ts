@@ -50,7 +50,7 @@ export const VASOPRESSOR_EXTRAVASATION_NODES: DecisionNode[] = [
     type: 'info',
     module: 1,
     title: 'Immediate Nonpharmacologic Rescue',
-    body: 'Perform these steps before antidote infiltration.\n\n1. Stop vasopressor infusion immediately.\n2. Leave catheter in place initially.\n3. Disconnect tubing and aspirate residual drug from the catheter.\n4. Do not flush.\n5. Remove catheter after aspiration unless pharmacy/toxicology directs otherwise.\n6. Elevate the extremity.\n7. Apply dry warm compresses for vasopressor extravasation.\n8. Mark borders, photograph when allowed by policy, and document neurovascular exam.\n9. Establish alternate IV/IO/central access and restart vasopressor through a functional line.\n\nAvoid cold compresses for vasopressor extravasation because additional vasoconstriction may worsen ischemia.',
+    body: 'Perform these steps before antidote infiltration.\n\n1. Stop vasopressor infusion immediately.\n2. Leave catheter in place initially.\n3. Disconnect tubing and aspirate residual drug from the catheter.\n4. Do not flush.\n5. Remove catheter after aspiration unless pharmacy/toxicology directs otherwise.\n6. Elevate the extremity.\n7. Apply dry warm compresses for vasopressor extravasation.\n8. Mark borders, photograph when allowed by policy, and document neurovascular exam.\n9. Do not wait for steps 2-8 to restore the pressor: in parallel with step 1, a second team member establishes alternate IV/IO/central access and restarts the vasopressor through a functional line. Confirm BP is supported before phentolamine is given.\n\nAvoid cold compresses for vasopressor extravasation because additional vasoconstriction may worsen ischemia.',
     citation: [1, 2],
     next: 'vex-agent',
     summary: 'Stop, aspirate, avoid flushing, warm compress, elevate, document, and move pressor access.',
@@ -61,7 +61,7 @@ export const VASOPRESSOR_EXTRAVASATION_NODES: DecisionNode[] = [
     type: 'info',
     module: 1,
     title: 'Ischemia Present',
-    body: 'Treat as time-sensitive limb/skin ischemia.\n\nDo now:\n- Perform immediate rescue steps\n- Obtain [Phentolamine](#/drug/phentolamine/vasopressor extravasation) if alpha-adrenergic vasopressor involved\n- Escalate early to pharmacy, toxicology/poison center, and surgery/plastics for hand, foot, large-volume, delayed, or progressive ischemia\n- Reassess pain, color, temperature, capillary refill, sensation, motor function, and pulses every 15-30 minutes initially\n\nDo not delay surgical consultation for progressive ischemia while waiting to see whether pharmacologic treatment works.',
+    body: 'Treat as time-sensitive limb/skin ischemia.\n\nDo now:\n- Perform the [immediate rescue steps](#/info/vex-steps)\n- Obtain [Phentolamine](#/drug/phentolamine/vasopressor extravasation) if alpha-adrenergic vasopressor involved\n- Escalate early to pharmacy, toxicology/poison center, and surgery/plastics for hand, foot, large-volume, delayed, or progressive ischemia\n- Reassess pain, color, temperature, capillary refill, sensation, motor function, and pulses every 15-30 minutes initially\n\nDo not delay surgical consultation for progressive ischemia while waiting to see whether pharmacologic treatment works.',
     citation: [1, 2, 3],
     next: 'vex-agent',
     summary: 'Ischemia requires antidote plus early surgery/plastics escalation when location or progression is concerning.',
@@ -113,7 +113,7 @@ export const VASOPRESSOR_EXTRAVASATION_NODES: DecisionNode[] = [
     type: 'question',
     module: 2,
     title: 'Phentolamine Protocol',
-    body: '**Use for norepinephrine/epinephrine/phenylephrine/dopamine extravasation with ischemic risk.**\n\nDose:\n- [Phentolamine](#/drug/phentolamine/vasopressor extravasation) 5-10 mg diluted in 10 mL normal saline\n- Infiltrate subcutaneously/intradermally throughout the affected area using small aliquots\n- Use a small-gauge needle and inject around the margins and through the ischemic field\n- Best as soon as possible; DailyMed labeling specifies treatment within 12 hours for norepinephrine extravasation\n\nExpected response:\n- Local hyperemia and improved perfusion may occur rapidly when alpha-mediated vasoconstriction is reversed\n- Continue serial neurovascular checks even if color improves\n\nCautions:\n- Hypotension/tachycardia possible, especially with large dose or systemic absorption\n- Do not delay surgical consultation for progressive ischemia\n\nIs phentolamine available?',
+    body: '**Use for norepinephrine/epinephrine/phenylephrine/dopamine extravasation with ischemic risk.**\n\nDose:\n- [Phentolamine](#/drug/phentolamine/vasopressor extravasation) **Adults:** 5-10 mg diluted in 10 mL normal saline. **Children:** 0.1-0.2 mg/kg, diluted to 0.5 mg/mL in normal saline (dopamine labeling caps the pediatric dose at 10 mg; RCH Melbourne caps it at 5 mg). Never give the adult dose to an infant or child\n- Infiltrate subcutaneously/intradermally throughout the affected area using small aliquots\n- Use a small-gauge needle and inject around the margins and through the ischemic field\n- Best as soon as possible; DailyMed labeling specifies treatment within 12 hours for norepinephrine extravasation\n\nExpected response:\n- Local hyperemia and improved perfusion may occur rapidly when alpha-mediated vasoconstriction is reversed\n- Continue serial neurovascular checks even if color improves\n\nCautions:\n- Hypotension/tachycardia possible, especially with large dose or systemic absorption\n- Label contraindications: MI or history of MI, coronary insufficiency, angina, or other evidence of coronary artery disease. MI, cerebrovascular spasm and cerebrovascular occlusion have been reported, usually with marked hypotension. In these patients weigh tissue loss against cardiac risk, use the lowest effective dose, and monitor BP and ECG\n- Do not delay surgical consultation for progressive ischemia\n\nIs phentolamine available?',
     options: [
       {
         label: 'Phentolamine available',
@@ -288,9 +288,9 @@ export const VASOPRESSOR_EXTRAVASATION_CRITICAL_ACTIONS = [
 
 export const VASOPRESSOR_EXTRAVASATION_CITATIONS: Citation[] = [
   { num: 1, text: 'DailyMed. Phentolamine Mesylate for Injection prescribing information. Hikma Pharmaceuticals USA Inc. Revised May 2022. https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=ed6c506c-5535-4b7c-ae1a-d63f09d796c9' },
-  { num: 2, text: 'Wang Y, et al. Summary of best evidence for safe management of vasopressors through peripheral intravenous catheters. BMC Nurs. 2025;24:1050. doi:10.1186/s12912-025-03635-3.' },
+  { num: 2, text: 'Chen G, Shen C, Pan C, et al. Summary of best evidence for safe management of vasopressors through peripheral intravenous catheters. BMC Nurs. 2025;24:1000. doi:10.1186/s12912-025-03635-3. PMID:40745303.' },
   { num: 3, text: 'Plum M, Moukhachen O. Alternative Pharmacological Management of Vasopressor Extravasation in the Absence of Phentolamine. P T. 2017;42(9):581-592. PMID:28890646; PMCID:PMC5565133.' },
-  { num: 4, text: 'Wijesinghe N, et al. Topical nitroglycerin for management of peripheral extravasation of vasopressors: a case report. Oxf Med Case Reports. 2020;2020(8):omaa066. doi:10.1093/omcr/omaa066.' },
+  { num: 4, text: 'Shrestha N, Acharya U, Shrestha PS, et al. Topical nitroglycerin for management of peripheral extravasation of vasopressors: a case report. Oxf Med Case Reports. 2020;2020(8):omaa066. doi:10.1093/omcr/omaa066.' },
 ];
 
 export const VASOPRESSOR_EXTRAVASATION_NODE_COUNT = VASOPRESSOR_EXTRAVASATION_NODES.length;

@@ -466,7 +466,9 @@ Treatment steps are in the [OHSS consult](#/tree/ohss).`,
 
 **Progesterone supplementation changes the work-up.** Serum progesterone is unreliable on supplementation, and different diagnostic algorithms should be used. [20, 23]
 
-See [First Trimester Emergencies](#/tree/first-trimester) and [Early Pregnancy RhoGAM Guidelines](#/tree/rhogam-early-pregnancy). Serial hCG: [how to read the trend](#/info/ft-loss-hcg).`,
+See [First Trimester Emergencies](#/tree/first-trimester) and [Early Pregnancy RhoGAM Guidelines](#/tree/rhogam-early-pregnancy). Serial hCG: [how to read the trend](#/info/ft-loss-hcg).
+
+Very high hCG or cystic tissue in the uterus: [Molar Pregnancy](#/tree/molar-pregnancy).`,
     options: [
       { label: 'Shock, rigid belly or free fluid', description: 'Ruptured ectopic or heterotopic pregnancy', next: 'ivf-ectopic', urgency: 'critical' },
       { label: 'Intrauterine pregnancy seen', description: 'Is the search over?', next: 'ivf-iup-seen', urgency: 'urgent' },

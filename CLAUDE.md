@@ -48,6 +48,21 @@ All agent reports consolidated through me — Andy hears from one source. Treat 
 
 Removed from every consult as useless. Never add a "Visual" toolbar button, a `docs/infographics/<consult>.html` page, or an infographic step to a consult build.
 
+## Illustration standard (Andy, 2026-12-28: MANDATORY for every agent, audit and cleanup)
+
+Andy: "the entire goal of this app is for my personal use ... take my illustrations to the next level to make ME and only ME a better physician." He is not selling it. **Every consult illustration is a high-level teaching picture that improves his learning and his care of patients.** A picture that does not teach something he can use at the bedside does not go in.
+
+**The bar, checked at 390 px before he sees it:**
+- Anatomy, landmarks, hand and probe positions, needle paths, ECGs, imaging and skin findings look real and are correct: laterality, proportions, labels.
+- It shows what to see or do at that exact step: the structure to find, the structure to avoid, the normal beside the abnormal when that is the question.
+- Real clinical photographs, ultrasound frames, ECGs, radiographs and atlas plates come first. A box diagram or cartoon is never a substitute for one.
+
+**Never replace or remove an existing picture without Andy's yes for that one picture.** Show the old one beside the proposed one first. This binds Dr. Kitlowski, Louis Litt, Flow Rider, every cleanup, licence sweep and redesign, and overrides their autopilot rules. "Approve all" is not a yes. If a picture has a licence or credit problem, report it and leave it until he decides.
+
+**AI-made or code-drawn art** (including generated SVG) is only ever a candidate: it never replaces a real picture on its own, and crude or generic AI art is not offered at all.
+
+The licence and credit rules under "Consult Images" still apply to anything published: the app's web address is public.
+
 ## Project Overview
 
 **What:** Complete UI/UX redesign of MedKitt — a mobile-first PWA for EM clinical decision trees. Pure frontend overhaul; backend, clinical content, and data models are unchanged.

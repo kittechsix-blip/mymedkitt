@@ -133,7 +133,7 @@ Post-build audits must inspect every image:
 3. **`scripts/tree-registry.mjs`** — add to `TREE_REGISTRY` (use the category the consult is listed under in `categories.ts`); cross-listings go in `CROSS_LISTINGS` in both `scripts/supabase-push.mjs` and `scripts/generate-supabase-sql.mjs`
 4. **`src/data/drug-store.ts`** — add new drugs, update existing drugs with new dosing
 5. **`src/data/info-pages.ts`** — add info pages, register in `INFO_PAGES` map
-6. **`src/components/calculator.ts`** — add new calculators to `CALCULATORS` map
+6. **Calculators** — define each new calculator in `src/components/calculators/<specialty>.ts` (`shared.ts` if several specialties use it, `general.ts` if none), then add it to the `CALCULATORS` map
 
 ## Deploy After Building
 

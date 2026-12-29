@@ -1,4 +1,5 @@
 // Formula as a formula (k09): components/formula-fraction.js on real Chromium against docs/. Run: node --test scripts/formula-fraction.dom.test.mjs
+import { calculatorCompiled } from './refactor-proof/calculator-source.mjs';
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
@@ -6,6 +7,7 @@ import { createRequire } from 'node:module';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { noLiveDb } from './lib/no-live-db.mjs';
 
 const DOCS = fileURLToPath(new URL('../docs/', import.meta.url));
 
@@ -37,6 +39,7 @@ const LS = () => { localStorage.setItem('medkitt-legal-acknowledged', 'true'); l
 
 async function open(id, width = 390) {
   const ctx = await browser.newContext({ viewport: { width, height: 800 }, serviceWorkers: 'block' });
+  await noLiveDb(ctx);
   await ctx.addInitScript(LS);
   const page = await ctx.newPage(); const errs = [];
   page.on('pageerror', (e) => errs.push(String(e)));
@@ -69,7 +72,7 @@ for (const [id, formula, left, top, bottom] of CASES) {
 }
 
 test('description textContent is exactly the source string', async () => {
-  const src = await readFile(join(DOCS, 'components/calculator.js'), 'utf8');
+  const src = calculatorCompiled();
   const { ctx, page } = await open('map-calculator');
   const text = await page.evaluate(() => document.querySelector('.calculator-description').textContent);
   // the source string appears verbatim in the compiled calculator module

@@ -189,9 +189,9 @@ export const SPLINTING_NODES = [
         citation: [1, 2, 3, 4, 5],
         images: [
             {
-                src: 'images/splinting/sugar-tong.svg',
-                alt: 'Sugar-tong splint, lateral view with the elbow at 90 degrees: one slab from the dorsal knuckles along the dorsal forearm, around the olecranon, and back along the volar forearm to the distal palmar crease',
-                caption: 'Sugar tong (lateral view, elbow 90°): one slab from the dorsal hand (knuckles) along the dorsal forearm, around the olecranon, and back along the volar forearm to the palmar crease. A+P alternative: two separate slabs, no elbow wrap. Original illustration (Kittech Six).',
+                src: 'images/splinting/sugar-tong.png',
+                alt: 'Sugar-tong splint on a forearm seen from the side, labeled dorsal elbow at 90 degrees',
+                caption: 'Sugar tong: one slab from the dorsal hand (knuckles) along the dorsal forearm, around the olecranon, and back along the volar forearm to the palmar crease. A+P alternative: two separate slabs, no elbow wrap.',
             },
         ],
         next: 'splint-forearm',
@@ -287,14 +287,18 @@ export const SPLINTING_NODES = [
         type: 'info',
         module: 4,
         title: 'Ulnar Gutter',
-        body: '**INDICATIONS**\n• 4th metacarpal fracture\n• 5th metacarpal fracture (boxer fracture)\n• 4th / 5th proximal phalanx fracture\n• 4th / 5th middle phalanx fracture (non-displaced)\n\n**MATERIALS**\n• 4-inch plaster or fiberglass (8–10 layers)\n• Stockinette, 2–3 layers Webril, elastic bandage\n• Finger separator padding (cotton between 3rd and 4th fingers)\n\n**APPLICATION**\n1. Place cotton padding between 3rd and 4th fingers\n2. Apply stockinette from fingertips (4th and 5th digits) to mid-forearm\n3. Apply Webril — **extra padding over ulnar styloid and 5th MCP**\n4. Apply plaster slab along the ulnar side of the forearm and hand, extending from mid-forearm to the fingertips of the 4th and 5th digits\n5. Mold the plaster around the ulnar border of the hand\n6. Ensure the MCP joints are in **70–90° flexion** (critical!)\n7. IP joints in slight flexion (10–20°) or comfortable position\n8. Secure with elastic bandage\n\n**POSITION**\n• Wrist in 20–30° extension\n• **MCP joints at 70–90° flexion** — this is the most important positioning element\n• IP joints in slight flexion\n\n**WHY 70–90° MCP FLEXION?**\nThe collateral ligaments of the MCP joints are taut in flexion and lax in extension. Immobilizing in extension allows the ligaments to shorten → permanent MCP stiffness ("intrinsic minus" hand). [3][6]\n\n**PEARLS**\n• Boxer fractures (5th MC neck) with <40° angulation and no rotational deformity: ulnar gutter splint with ortho follow-up [6]\n• Always check for rotational malignment: have the patient flex fingers into a fist — all fingertips should point toward the scaphoid tubercle\n• The "fight bite" rule: ANY laceration over the MCP from a punch is an open joint until proven otherwise → irrigate, antibiotics, hand surgery consult\n• 3rd finger should be left free when possible to improve function',
-        citation: [3, 5, 6],
+        body: '**INDICATIONS**\n• 4th metacarpal fracture\n• 5th metacarpal fracture ([boxer fracture](#/tree/boxers-fracture))\n• 4th / 5th proximal phalanx fracture\n• 4th / 5th middle phalanx fracture (non-displaced)\n\n**MATERIALS**\n• 4-inch plaster or fiberglass (8–10 layers)\n• Stockinette, 2–3 layers Webril, elastic bandage\n• Finger separator padding (cotton between 4th and 5th fingers)\n\n**APPLICATION**\n1. Place cotton padding between 4th and 5th fingers\n2. Apply stockinette from fingertips (4th and 5th digits) to mid-forearm\n3. Apply Webril — **extra padding over ulnar styloid and 5th MCP**\n4. Apply plaster slab along the ulnar side of the forearm and hand, extending from mid-forearm to the DIP region of digits 4 and 5, leaving fingertips visible\n5. Mold the plaster around the ulnar border of the hand\n6. Ensure the MCP joints are in **70–90° flexion** (critical!)\n7. IP joints in slight flexion (10–20°) or comfortable position\n8. Secure with elastic bandage\n\n**POSITION**\n• Wrist in 10–20° extension\n• **MCP joints at 70–90° flexion** — this is the most important positioning element\n• IP joints in slight flexion [11]\n\n**WHY 70–90° MCP FLEXION?**\nThe collateral ligaments of the MCP joints are taut in flexion and lax in extension. Immobilizing in extension allows the ligaments to shorten → permanent MCP stiffness ("intrinsic minus" hand). [3][6]\n\n[Detailed application and molding](#/tree/boxers-fracture/node/boxer-build)\n\n**PEARLS**\n• [Boxer fractures](#/tree/boxers-fracture) (5th MC neck) with <40° angulation and no rotational deformity: ulnar gutter splint with ortho follow-up [6]\n• Always check for rotational malignment: have the patient flex fingers into a fist — all fingertips should point toward the scaphoid tubercle\n• The "fight bite" rule: ANY laceration over the MCP from a punch is an open joint until proven otherwise → irrigate, antibiotics, hand surgery consult\n• 3rd finger should be left free when possible to improve function',
+        citation: [3, 5, 6, 11],
         images: [
             {
-                src: 'images/splinting/ulnar-gutter.svg',
-                alt: 'Ulnar gutter splint, ulnar-side view: slab from mid-forearm along the ulnar border to the tips of the 4th and 5th digits, wrist slightly extended, MCP joints flexed 70 to 90 degrees',
-                caption: 'Ulnar gutter: MCP at 70–90° flexion (critical; drawn at 80°), wrist about 20° extension. Ulnar forearm slab to 4th/5th fingertips. Original illustration (Kittech Six).',
-            },
+                src: "assets/boxers-fracture/ulnar-gutter.jpg",
+                alt: "Two clinical views of an ulnar gutter enclosing ring and little fingers and extending along the forearm",
+                caption: "Kaynak et al. • Fig. 1 • CC BY 4.0 • unchanged",
+                sourceUrl: "https://doi.org/10.1186/s12891-019-2556-6",
+                licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+                note: "Coverage example only. The study used 30° wrist extension and straight PIPs. For this ED technique use wrist extension 10–20°, MCP flexion 70–90° and slight IP flexion. Keep fingertips visible.",
+                uncapped: true
+            }
         ],
         next: 'splint-wrist-hand',
         summary: 'MCP at 70-90deg flexion is CRITICAL — collateral ligaments taut in flexion; immobilizing in extension causes permanent stiffness',
@@ -394,4 +398,5 @@ export const SPLINTING_CITATIONS = [
     { num: 8, text: 'Sarmiento A, et al. Functional Bracing for Fractures of the Humeral Diaphysis. JBJS. 2000;82(4):478-86.' },
     { num: 9, text: 'Rangan A, et al. Surgical vs Nonsurgical Treatment of Displaced Fractures of the Proximal Humerus: The PROFHER RCT. JAMA. 2015;313(10):1037-47.' },
     { num: 10, text: 'Simon LM, et al. Acute Shoulder Injuries in Adults. Am Fam Physician. 2023;107(5):503-512.' },
+    { num: 11, text: 'Merck Manual Professional. How to apply an ulnar gutter splint. https://www.merckmanuals.com/professional/injuries-poisoning/how-to-splint-or-immobilize-an-upper-limb/how-to-apply-an-ulnar-gutter-splint' },
 ];

@@ -3,11 +3,13 @@
 // When adding a new consult, ADD IT HERE (and only here).
 
 export const TREE_REGISTRY = {
+  'post-lytic-bleed': { prefix: 'POST_LYTIC_BLEED', entryNodeId: 'plb-start', categoryId: 'neurology' },
   'renal-colic': { prefix: 'RENAL_COLIC', entryNodeId: 'renal-colic-start', categoryId: 'urology' },
   'bell-palsy': { prefix: 'BELL_PALSY', entryNodeId: 'bell-palsy-start', categoryId: 'neurology' },
   'dress-syndrome': { prefix: 'DRESS_SYNDROME', entryNodeId: 'dress-start', categoryId: 'dermatology' },
   'lyme-disease': { prefix: 'LYME_DISEASE', entryNodeId: 'lyme-start', categoryId: 'infectious-disease' },
   'sudden-hearing-loss': { prefix: 'HEARING_LOSS', entryNodeId: 'sudden-hearing-loss-start', categoryId: 'ent' },
+  'molar-pregnancy': { prefix: 'MOLAR_PREGNANCY', entryNodeId: 'molar-start', categoryId: 'ob-gyn' },
   'ivf': { prefix: 'IVF', entryNodeId: 'ivf-start', categoryId: 'ob-gyn' },
   'etco2': { prefix: 'ETCO2', entryNodeId: 'etco2-start', categoryId: 'critical-care' },
   'atls': { prefix: 'ATLS', entryNodeId: 'atls-start', categoryId: 'trauma-surg' },
@@ -119,6 +121,7 @@ export const TREE_REGISTRY = {
   'potassium':        { prefix: 'POTASSIUM',           entryNodeId: 'k-start',            categoryId: 'nephro-rheum-endo' },
   'sodium':           { prefix: 'SODIUM',              entryNodeId: 'na-start',           categoryId: 'nephro-rheum-endo' },
   'calcium-disorders': { prefix: 'CALCIUM_DISORDERS',  entryNodeId: 'ca-start',           categoryId: 'nephro-rheum-endo' },
+  'boxers-fracture': { prefix: 'BOXER', entryNodeId: 'boxer-exam', categoryId: 'orthopedics' },
   'extrapyramidal-symptoms': { prefix: 'EPS', entryNodeId: 'eps-start', categoryId: 'psychiatry' },
   'peg-g-tube': { prefix: 'PEG_G_TUBE', entryNodeId: 'peg-start', categoryId: 'gastroenterology' },
   'calciphylaxis': { prefix: 'CALCIPHYLAXIS', entryNodeId: 'calciphylaxis-start', categoryId: 'nephro-rheum-endo' },

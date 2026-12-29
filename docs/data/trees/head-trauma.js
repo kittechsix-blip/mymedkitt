@@ -640,7 +640,7 @@ Full page: [BTF targets](#/info/ht-btf-targets).`,
         title: 'Seizure Prophylaxis',
         body: `**BTF 4TH EDITION (Level IIA):** phenytoin is recommended to decrease early post-traumatic seizures (within 7 days) when the overall benefit is thought to outweigh the complications. Early seizures have not been associated with worse outcomes. Phenytoin or valproate is not recommended to prevent late seizures. There is insufficient evidence to recommend levetiracetam over phenytoin for efficacy or toxicity [6].
 
-**NEUROCRITICAL CARE SOCIETY 2024 (as cited in the app's Burr Hole consult):** levetiracetam is suggested over phenytoin (weak recommendation, low-quality evidence), for 7 days or less [17].
+**NEUROCRITICAL CARE SOCIETY 2024 (as cited in the app's Burr Hole consult):** antiseizure medication or no antiseizure medication may be used (weak recommendation, low-quality evidence). If one is used, levetiracetam is suggested over phenytoin/fosphenytoin (weak recommendation, very low-quality evidence), for 7 days or less (weak recommendation, low-quality evidence) [17].
 
 **DOSE:** not guideline-specified. 500 mg IV twice daily is a common starting dose, but pharmacokinetic data suggest over half of TBI patients are subtherapeutic on it, and 1000 mg IV twice daily is used at many centers. Confirm against your institutional protocol [17]. [Levetiracetam drug card](#/drug/levetiracetam) [16].`,
         recommendation: 'Early seizure prophylaxis for 7 days or less is reasonable in severe TBI; levetiracetam is suggested over phenytoin; the dose is set by institutional protocol.',
@@ -706,7 +706,7 @@ Dose tool: [PCC dosing](#/calculator/pcc-dosing).`,
         type: 'result',
         module: 6,
         title: 'Thrombin Inhibitor Head Bleed (Dabigatran)',
-        body: `**FIRST:** [idarucizumab](#/drug/idarucizumab/dabigatran reversal) 5 g IV, given as two 2.5 g doses no more than 15 minutes apart. It is a specific antibody fragment; onset is within minutes [15].
+        body: `**FIRST:** [idarucizumab](#/drug/idarucizumab/dabigatran reversal) 5 g IV, given as two 2.5 g vials consecutively, one right after the other (two back-to-back infusions or bolus injections). It is a specific antibody fragment; onset is within minutes [15].
 
 **IF UNAVAILABLE:** 4-factor PCC, 50 units/kg (maximum 5,000 units) IV, with hemodialysis as an option [15].
 

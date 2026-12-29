@@ -40,7 +40,7 @@ export const DELIRIUM_NODES = [
         type: 'question',
         module: 1,
         title: 'Rapid Reversible Causes',
-        body: 'Primary survey: ABCs, vital signs, fingerstick glucose. Check for immediately correctable causes before proceeding with delirium workup.\n\n**Fingerstick glucose** — hypoglycemia is common and immediately reversible. D50W 25g IV if <60 mg/dL.\n\n**SpO2** — supplement O2 if hypoxic. Hypoxia causes direct brain insult.\n\n**Temperature** — fever suggests infection; >104°F (40°C) raises concern for excited delirium syndrome or CNS infection.\n\n**[Naloxone](#/drug/naloxone/opioid toxicity)** — consider if opioid features present (miosis, respiratory depression, decreased consciousness). 0.4-2 mg IV/IN.\n\n**[Thiamine](#/drug/thiamine/wernicke)** — give before or with dextrose in suspected alcohol use disorder to prevent Wernicke encephalopathy. Never delay dextrose for hypoglycemia.',
+        body: 'Primary survey: ABCs, vital signs, fingerstick glucose. Check for immediately correctable causes before proceeding with delirium workup.\n\n**Fingerstick glucose** — hypoglycemia is common and immediately reversible. D50W 25g IV if <60 mg/dL.\n\n**SpO2** — supplement O2 if hypoxic. Hypoxia causes direct brain insult.\n\n**Temperature** — fever suggests infection; >104°F (40°C) raises concern for hyperactive delirium with hyperthermia or CNS infection.\n\n**[Naloxone](#/drug/naloxone/opioid toxicity)** — consider if opioid features present (miosis, respiratory depression, decreased consciousness). 0.4-2 mg IV/IN.\n\n**[Thiamine](#/drug/thiamine/wernicke)** — give before or with dextrose in suspected alcohol use disorder to prevent Wernicke encephalopathy. Never delay dextrose for hypoglycemia.',
         citation: [1, 4],
         options: [
             {
@@ -88,7 +88,7 @@ export const DELIRIUM_NODES = [
                 urgency: 'urgent',
             },
             {
-                label: 'Excited delirium syndrome suspected',
+                label: 'Hyperactive delirium with hyperthermia suspected',
                 description: 'Extreme agitation + hyperthermia + unusual strength + pain tolerance',
                 next: 'del-exds',
                 urgency: 'critical',
@@ -304,7 +304,7 @@ export const DELIRIUM_NODES = [
                 next: 'del-intox-withdrawal',
             },
             {
-                label: 'Excited delirium syndrome',
+                label: 'Hyperactive delirium with hyperthermia',
                 description: 'Extreme agitation + hyperthermia + metabolic crisis',
                 next: 'del-exds-mgmt',
                 urgency: 'critical',
@@ -433,7 +433,7 @@ export const DELIRIUM_NODES = [
         type: 'info',
         module: 4,
         title: 'Hyperactive Delirium With Severe Agitation — Management',
-        body: '**Sedation:**\n• [Midazolam](#/drug/midazolam/agitation) 5 mg IM when feasible. Repeat q5-10 min as needed.\n• **Immediate violent threat or failed benzodiazepines:** [Ketamine](#/drug/ketamine/agitation) 4 mg/kg IM. Prepare for airway support.\n\n**Concurrent management:**\n• Aggressive cooling → target <101°F\n• Large-bore IV × 2, aggressive NS\n• Continuous telemetry — anticipate PEA/asystole\n• Avoid prone restraint and minimize prolonged struggle.\n\n**Labs:** CK, K+, VBG/lactate, creatinine. Core temp q15 min.\n\n**Disposition:** ICU for hyperthermia, severe acidosis, rhabdomyolysis, organ injury, or ongoing sedation/airway risk. See [Hyperactive Delirium With Hyperthermia](#/info/del-exds-info) for full protocol.',
+        body: '**Sedation:**\n• [Midazolam](#/drug/midazolam/agitation) 5 mg IM when feasible. Repeat q5-10 min as needed.\n• **Immediate violent threat or failed benzodiazepines:** [Ketamine](#/drug/ketamine/agitation) 4-5 mg/kg IM. Prepare for airway support.\n\n**Concurrent management:**\n• Aggressive cooling → target <101°F\n• Large-bore IV × 2, aggressive NS\n• Continuous telemetry — anticipate PEA/asystole\n• Avoid prone restraint and minimize prolonged struggle.\n\n**Labs:** CK, K+, VBG/lactate, creatinine. Core temp q15 min.\n\n**Disposition:** ICU for hyperthermia, severe acidosis, rhabdomyolysis, organ injury, or ongoing sedation/airway risk. See [Hyperactive Delirium With Hyperthermia](#/info/del-exds-info) for full protocol.',
         citation: [1, 2, 12],
         treatment: {
             firstLine: {
@@ -446,13 +446,13 @@ export const DELIRIUM_NODES = [
             },
             alternative: {
                 drug: 'Ketamine',
-                dose: '4 mg/kg',
+                dose: '4-5 mg/kg',
                 route: 'IM',
                 frequency: 'Once, may repeat',
                 duration: 'Single dose',
                 notes: 'For immediate violent threat or failed benzodiazepines. Prepare airway equipment before administration.',
             },
-            monitoring: 'Continuous telemetry (anticipate PEA/asystole). Core temp q15 min, target <101F. Large-bore IV x2, aggressive NS. Labs: CK, K+, VBG/lactate, creatinine. ICU mandatory.',
+            monitoring: 'Continuous telemetry (anticipate PEA/asystole). Core temp q15 min, target <101F. Large-bore IV x2, aggressive NS. Labs: CK, K+, VBG/lactate, creatinine. ICU for severe cases.',
         },
         next: 'del-response',
         summary: 'Hyperactive delirium with severe agitation — cooling, sedation, monitoring, ICU-risk screen',
@@ -536,7 +536,7 @@ export const DELIRIUM_NODES = [
         options: [
             {
                 label: 'Admit — ICU',
-                description: 'Excited delirium, intubated, hemodynamic instability, refractory agitation, arrhythmia',
+                description: 'Severe hyperactive delirium, intubated, hemodynamic instability, refractory agitation, arrhythmia',
                 next: 'del-admit',
                 urgency: 'critical',
             },
@@ -559,7 +559,7 @@ export const DELIRIUM_NODES = [
         type: 'result',
         module: 6,
         title: 'Admission',
-        body: '**ICU admission criteria:**\n• Excited delirium syndrome\n• Intubated for airway protection\n• Hemodynamic instability\n• Cardiac arrhythmia (post-sedation or underlying)\n• Refractory agitation requiring continuous infusion\n• Rhabdomyolysis with renal failure\n\n**Floor / observation admission criteria:**\n• New-onset delirium without clear reversible cause\n• Persistent altered mental status\n• Elderly with infection + delirium (even if "just UTI")\n• Unable to maintain adequate oral intake\n• Fall risk / unsafe for discharge\n• Need for inpatient medication adjustment\n• Pending further workup (LP, MRI, EEG)\n\n**Communicate to admitting team:**\n• Baseline cognitive status and timeline of changes\n• Medications administered in ED and response\n• Current RASS score and QTc\n• Suspected etiology and workup results\n• Medications to AVOID (Beers criteria, patient-specific contraindications)\n• Recommend multicomponent nonpharmacological delirium prevention protocol',
+        body: '**ICU admission criteria:**\n• Severe hyperactive delirium with hyperthermia\n• Intubated for airway protection\n• Hemodynamic instability\n• Cardiac arrhythmia (post-sedation or underlying)\n• Refractory agitation requiring continuous infusion\n• Rhabdomyolysis with renal failure\n\n**Floor / observation admission criteria:**\n• New-onset delirium without clear reversible cause\n• Persistent altered mental status\n• Elderly with infection + delirium (even if "just UTI")\n• Unable to maintain adequate oral intake\n• Fall risk / unsafe for discharge\n• Need for inpatient medication adjustment\n• Pending further workup (LP, MRI, EEG)\n\n**Communicate to admitting team:**\n• Baseline cognitive status and timeline of changes\n• Medications administered in ED and response\n• Current RASS score and QTc\n• Suspected etiology and workup results\n• Medications to AVOID (Beers criteria, patient-specific contraindications)\n• Recommend multicomponent nonpharmacological delirium prevention protocol',
         citation: [1, 3],
         recommendation: 'Admit for further evaluation and management of delirium. Communicate baseline status, ED interventions, and suspected etiology to admitting team.',
         confidence: 'recommended',

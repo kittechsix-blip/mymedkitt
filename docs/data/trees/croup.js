@@ -148,7 +148,7 @@ export const CROUP_NODES = [
             {
                 label: 'Not improving or worsening',
                 description: 'No response to treatment, clinical deterioration',
-                next: 'croup-admit',
+                next: 'croup-failure-tx',
             },
         ],
         summary: 'Observe minimum 2h after last epinephrine — symptoms may recur as effect wears off (rebound)',
@@ -225,7 +225,7 @@ export const CROUP_NODES = [
         type: 'result',
         module: 4,
         title: 'ICU Admission / Airway Management',
-        body: '**ICU admission criteria:**\n\u2022 Impending or actual respiratory failure\n\u2022 Requiring intubation\n\u2022 Severe croup unresponsive to maximal medical therapy\n\n**Intubation pearls:**\n\u2022 Use ETT **0.5-1.0 size smaller** than age-predicted\n\u2022 Oral intubation preferred\n\u2022 Have multiple smaller tube sizes available\n\u2022 ENT/anesthesia at bedside for surgical airway backup\n\n**Post-intubation:**\n\u2022 Continue [Dexamethasone](#/drug/dexamethasone/pediatric croup) 0.6 mg/kg q6-12h (consider for extubation facilitation)\n\u2022 Sedation to prevent self-extubation\n\u2022 Plan extubation with leak test after 24-72 hours\n\n**<3% of hospitalized croup patients require intubation** \u2014 this is rare.',
+        body: '**ICU admission criteria:**\n\u2022 Impending or actual respiratory failure\n\u2022 Requiring intubation\n\u2022 Severe croup unresponsive to maximal medical therapy\n\n**Intubation pearls:**\n\u2022 Use ETT **0.5-1.0 size smaller** than age-predicted\n\u2022 Oral intubation preferred\n\u2022 Have multiple smaller tube sizes available\n\u2022 ENT/anesthesia at bedside for surgical airway backup\n\n**Post-intubation:**\n\u2022 [Dexamethasone](#/drug/dexamethasone/pediatric croup) 0.6 mg/kg once if not already given; further steroid dosing while intubated is a PICU decision (no cited source supports repeating 0.6 mg/kg q6-12h)\n\u2022 Sedation to prevent self-extubation\n\u2022 Plan extubation with leak test after 24-72 hours\n\n**<3% of hospitalized croup patients require intubation** \u2014 this is rare.',
         recommendation: 'ICU admission with continuous monitoring. ETT 0.5-1.0 size smaller than predicted. Continue dexamethasone. Plan extubation with leak test after 24-72 hours of improvement. Consult ENT if atypical course or concern for structural airway pathology.',
         confidence: 'definitive',
         citation: [2, 4],

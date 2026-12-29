@@ -1,5 +1,5 @@
-// @bedside-search-engine 1.10.1
-// @engine-sha256 904428721f86f7d15d7a9f1ef4c221af4d99e5bfaf2659b69f6c5b773d84dd20
+// @bedside-search-engine 1.10.3
+// @engine-sha256 b516671c3f764a4f9534c71708bf1dbd904cf3cfdd0efe81395a192c67f5b36b
 // Vendored from ~/.claude/skills/bedside-search/engine. Do not edit here: change the canonical copy, then run bin/sync-engine.mjs.
 /**
  * Question-aware search for the Home screen (pure, deterministic, offline).
@@ -342,6 +342,27 @@ const OFF_SUBJECT_PENALTY = 0.08;
 const FOREIGN_LIFT_SCALE = 0.5;
 /** A whole info page whose title is the topic beats a section of another page that merely repeats it. */
 const PAGE_TIE_BONUS = 0.01;
+/** A heading typed word for word (step number aside) is the card being asked for, when the rest of the question also names its page. */
+const QUOTED_HEADING_BONUS = STRONG;
+const QUOTED_HEADING_WORDS = 3;
+/** Words outside the heading needed to name the page: one stray word ("management") does not. */
+const QUOTED_PAGE_WORDS = 2;
+function quotesHeading(query, title, pageTitle) {
+    if (!pageTitle)
+        return false;
+    const heading = stems(title);
+    while (heading.length && /^\d+$/.test(heading[0]))
+        heading.shift();
+    if (heading.length < QUOTED_HEADING_WORDS || heading.filter((w) => !FILLER.has(w)).length < 2)
+        return false;
+    const asked = stems(query);
+    const at = asked.findIndex((_, i) => heading.every((w, j) => asked[i + j] === w));
+    if (at < 0)
+        return false;
+    const rest = [...asked.slice(0, at), ...asked.slice(at + heading.length)].filter((w) => !FILLER.has(w));
+    const page = new Set(titleStems(pageTitle));
+    return rest.length >= QUOTED_PAGE_WORDS && rest.every((w) => page.has(w));
+}
 /** Pediatric-only cards yield a little unless the question says pediatric. */
 const PEDS_PENALTY = 0.04;
 /** A question that says pediatric / child / infant prefers the pediatric consult row over the adult one that shares its words. Consult rows only: giving it to nodes lifted them above info pages that carry the same answer. */
@@ -915,6 +936,25 @@ export function createQuestionIndex(docs, opts = {}) {
             return 0; // table rows cannot furnish a readable preview
         return second && /\d+\s*(mg|mcg|IU|units?)\b/i.test(doc.text) ? STRONG + MEDIUM : 0;
     }
+    // "<drug> contraindications": a drug card that lists them answers outright, although its title is only the drug's name.
+    // It is offered no lower than second, and the first result stays first. Only when every content word names that drug
+    // (title or generic name): a second topic ("in asthma") leaves the order as it was.
+    function offerContraCard(list, q) {
+        const hard = q.tokens.filter(t => !t.soft);
+        if (!q.intents.includes('contra') || !hard.length)
+            return list;
+        const at = list.findIndex(({ doc }) => {
+            if (doc.kind !== 'drug' || !doc.text?.includes('Contraindications: '))
+                return false;
+            const own = new Set([...titleStems(doc.title), ...stems(doc.keywords[0] ?? '')]);
+            return hard.every(t => own.has(stem(t.word)));
+        });
+        if (at < 2)
+            return list;
+        const out = [...list];
+        out.splice(1, 0, ...out.splice(at, 1));
+        return out;
+    }
     function rank(query, limit = 40, debug = false, force = false) {
         const parsed = parseQuestion(query);
         if (!parsed.active && !parsed.wide && !force)
@@ -969,6 +1009,8 @@ export function createQuestionIndex(docs, opts = {}) {
                 if (lift)
                     score -= lift * liftShare(h.loc) * Math.min(1, h.cov / MIN_COVERAGE) ** 2;
             }
+            if (h.cov >= 0.99 && h.loc >= LIFT_FULL_AT_LOC && quotesHeading(query, doc.title, doc.parentTitle))
+                score -= QUOTED_HEADING_BONUS;
             score -= timingEvidence(doc, parsed, h.cov, h.loc) + reversalEvidence(doc, parsed);
             const r = { doc, score, cov: h.cov };
             if (debug)
@@ -978,7 +1020,7 @@ export function createQuestionIndex(docs, opts = {}) {
             results.push(r);
         }
         results.sort((a, b) => a.score - b.score || TYPE_PENALTY[a.doc.kind] - TYPE_PENALTY[b.doc.kind] || a.doc.title.localeCompare(b.doc.title));
-        return { parsed, results: preferSections(results, parsed).slice(0, limit) };
+        return { parsed, results: offerContraCard(preferSections(results, parsed), parsed).slice(0, limit) };
     }
     /** Consults, drugs and calculators whose title starts with the query, alphabetical (the old prefix path). */
     const named = docs.map((d, i) => ({ d, i })).filter(({ d }) => d.kind === 'consult' || d.kind === 'drug' || d.kind === 'calc');

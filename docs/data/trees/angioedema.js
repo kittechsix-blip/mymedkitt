@@ -57,7 +57,7 @@ export const ANGIOEDEMA_NODES = [
             },
             {
                 label: 'Low Risk After Structured Screen',
-                description: 'Score <5, stage 1-2 only, stable or improving, no hard airway triggers',
+                description: 'Score <5, stage 1 (lip/face) only, stable or improving, no hard airway triggers',
                 next: 'angio-classify',
             },
         ],
@@ -270,7 +270,7 @@ export const ANGIOEDEMA_NODES = [
         type: 'info',
         module: 4,
         title: 'ACEi-Induced Angioedema',
-        body: '**STOP the ACEi immediately.** This is NOT an allergic reaction — it is a side effect (class effect). [5][10][20]\n\n**Key facts:**\n• Up to 30% of all ED angioedema visits in the US [5]\n• ~0.7% of patients develop angioedema within 5 years of ACEi use [10]\n• NOT dose-dependent — can occur hours to 10+ years after starting [5]\n• 5-fold higher risk in Black patients (5% vs 0.5%) [20]\n• Can also occur with ARBs (less common)\n\n**Epinephrine, antihistamines, and corticosteroids are generally INEFFECTIVE** — this is a bradykinin-mediated process, not histamine-mediated. [3][5][20]\n\n**Distinguish from allergic:** Slow onset, no urticaria, often asymmetric, primarily tongue/lip involvement.',
+        body: '**STOP the ACEi immediately.** This is NOT an allergic reaction — it is a side effect (class effect). [5][10][20]\n\n**Key facts:**\n• Up to 30% of all ED angioedema visits in the US [5]\n• ~0.7% of patients develop angioedema within 5 years of ACEi use [10]\n• NOT dose-dependent — can occur hours to 10+ years after starting [5]\n• About 3-fold higher risk in Black patients (OR 2.88; overall incidence 0.68% in OCTAVE, Kostis 2005)\n• Can also occur with ARBs (less common)\n\n**Epinephrine, antihistamines, and corticosteroids are generally INEFFECTIVE** — this is a bradykinin-mediated process, not histamine-mediated. [3][5][20]\n\n**Distinguish from allergic:** Slow onset, no urticaria, often asymmetric, primarily tongue/lip involvement.',
         citation: [3, 5, 10, 20],
         next: 'angio-acei-treat',
         summary: 'STOP ACEi immediately — not allergic, bradykinin-mediated; 5x risk in Black patients; can occur years after starting',
@@ -310,7 +310,7 @@ export const ANGIOEDEMA_NODES = [
         type: 'question',
         module: 4,
         title: 'Hereditary Angioedema',
-        body: 'HAE subtypes are caused by C1 esterase inhibitor (C1-INH) deficiency or dysfunction. Prevalence: 1:100,000 to 1:150,000. ~25% arise from de novo mutations (no family history). [2][5]\n\n[HAE Classification & Triggers](#/info/angio-hae-types)\n[Lab Interpretation Guide](#/info/angio-labs)\n\n**Type 1 (85%):** Deficient C1-INH level\n**Type 2 (15%):** Normal level but decreased C1-INH function\n**Type 3 (rare):** Normal C1-INH — linked to factor XII mutations',
+        body: 'HAE subtypes are caused by C1 esterase inhibitor (C1-INH) deficiency or dysfunction. Prevalence: about 1:50,000. ~25% arise from de novo mutations (no family history). [2][5]\n\n[HAE Classification & Triggers](#/info/angio-hae-types)\n[Lab Interpretation Guide](#/info/angio-labs)\n\n**Type 1 (85%):** Deficient C1-INH level\n**Type 2 (15%):** Normal level but decreased C1-INH function\n**Type 3 (rare):** Normal C1-INH — linked to factor XII mutations',
         citation: [2, 5],
         options: [
             {

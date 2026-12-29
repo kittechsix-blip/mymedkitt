@@ -25,9 +25,9 @@ export const DENTAL_TRAUMA_NODES = [
         citation: [1, 2],
         images: [
             {
-                src: 'images/dental-trauma/ellis-classes.svg',
-                alt: 'Longitudinal section of a single-rooted tooth showing enamel (outer cap), dentin (middle) and pulp (central chamber and canal), with three arrows marking how deep each Ellis class reaches: Ellis I enamel only, Ellis II into dentin, Ellis III into the pulp',
-                caption: 'Tooth layers and Ellis fracture depth: I = enamel only, II = enamel + dentin, III = pulp exposed (original diagram).',
+                src: 'images/dental-trauma/tooth-anatomy.png',
+                alt: 'Cross-section of tooth anatomy showing enamel (outermost), dentin (middle) and pulp (innermost), the basis for Ellis fracture classification',
+                caption: 'Tooth anatomy: Ellis I = enamel only, Ellis II = enamel + dentin, Ellis III = pulp exposed. Source: WikEM (CC).',
                 uncapped: true,
             },
         ],
@@ -289,7 +289,7 @@ export const DENTAL_TRAUMA_NODES = [
         module: 3,
         title: 'Intrusive Luxation',
         body: '**Tooth pushed INTO bone — management depends on depth:** [1][6][7]\n\n**Exam findings:**\n• Tooth appears shorter than neighbors\n• May be partially covered by gum\n• Minimal mobility (locked in bone)\n• High-pitched percussion sound\n\n**Management by depth:**\n\n| Depth | Permanent Teeth | Primary Teeth |\n|-------|-----------------|---------------|\n| **<3 mm** | Allow spontaneous eruption (4-6 weeks) | Allow eruption |\n| **3-7 mm** | Orthodontic traction OR surgical repositioning | Refer pediatric dentist |\n| **>7 mm** | Surgical repositioning, splint × 4 weeks | May need extraction |\n\n**DO NOT attempt to pull out intruded tooth manually.**\n\n**Pulp prognosis:** Near 100% necrosis in mature teeth. Root canal typically needed within 2 weeks.\n\n**Follow-up:** Same-day dental/oral surgery referral for >3mm intrusion',
-        recommendation: 'Management based on depth. >3mm needs surgical repositioning. Same-day referral.',
+        recommendation: 'Management depends on root maturity and depth (IADT 2020). Mature permanent tooth: under 3 mm, allow re-eruption; 3-7 mm, surgical or orthodontic repositioning; over 7 mm, surgical repositioning. Immature permanent tooth or primary tooth: allow spontaneous re-eruption at any depth. Do not reposition in the ED. Same-day referral.',
         confidence: 'definitive',
         citation: [1, 6, 7],
         summary: 'Intrusion: tooth pushed into socket — do NOT attempt to reposition, dental/OMFS referral promptly',

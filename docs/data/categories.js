@@ -369,6 +369,16 @@ export const DEFAULT_CATEGORIES = [
         icon: 'critical-care.png',
         decisionTrees: [
             {
+                id: 'post-lytic-bleed',
+                title: 'Bleeding After tPA / TNK / Lytics',
+                subtitle: 'Lytic reversal for brain bleed and major bleeding',
+                categoryId: 'neurology',
+                version: '1.0',
+                nodeCount: 3,
+                entryNodeId: 'plb-start',
+                displayCategoryId: 'critical-care',
+            },
+            {
                 id: 'etco2',
                 title: 'End-Tidal CO2 (Capnography)',
                 subtitle: 'Read the waveform, use it at the bedside',
@@ -1843,6 +1853,16 @@ export const DEFAULT_CATEGORIES = [
         icon: 'heme-onc.png',
         decisionTrees: [
             {
+                id: 'post-lytic-bleed',
+                title: 'Bleeding After tPA / TNK / Lytics',
+                subtitle: 'Lytic reversal for brain bleed and major bleeding',
+                categoryId: 'neurology',
+                version: '1.0',
+                nodeCount: 3,
+                entryNodeId: 'plb-start',
+                displayCategoryId: 'heme-onc',
+            },
+            {
                 id: 'lymphadenopathy-hub',
                 title: 'Lymphadenopathy Hub',
                 subtitle: 'Sick Check → Rule In / Rule Out → Workup Bundle → Imaging → Dispo',
@@ -2560,6 +2580,15 @@ export const DEFAULT_CATEGORIES = [
         icon: 'neurology.png',
         decisionTrees: [
             {
+                id: 'post-lytic-bleed',
+                title: 'Bleeding After tPA / TNK / Lytics',
+                subtitle: 'Lytic reversal for brain bleed and major bleeding',
+                categoryId: 'neurology',
+                version: '1.0',
+                nodeCount: 3,
+                entryNodeId: 'plb-start',
+            },
+            {
                 id: 'autonomic-dysreflexia',
                 title: 'Autonomic Dysreflexia',
                 subtitle: 'Sit up → Bladder → Bowel → BP drug → Watch',
@@ -3079,6 +3108,15 @@ export const DEFAULT_CATEGORIES = [
                 entryNodeId: 'pph-start',
             },
             {
+                id: 'molar-pregnancy',
+                title: 'Molar Pregnancy',
+                subtitle: 'Recognize → Stabilize → Evacuate → Follow hCG',
+                categoryId: 'ob-gyn',
+                version: '1.0',
+                nodeCount: 8,
+                entryNodeId: 'molar-start',
+            },
+            {
                 id: 'ivf',
                 title: 'IVF Complications',
                 subtitle: 'Stimulation, retrieval, transfer, early pregnancy, medication effects',
@@ -3317,6 +3355,15 @@ export const DEFAULT_CATEGORIES = [
                 version: '1.0',
                 nodeCount: 17,
                 entryNodeId: 'dr-start',
+            },
+            {
+                id: 'boxers-fracture',
+                title: 'Boxer’s Fracture',
+                subtitle: 'Adult fifth metacarpal neck · Rotation, reduction and ulnar gutter',
+                categoryId: 'orthopedics',
+                version: '1.0',
+                nodeCount: 20,
+                entryNodeId: 'boxer-exam',
             },
             {
                 id: 'splinting',

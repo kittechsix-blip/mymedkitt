@@ -377,7 +377,7 @@ export const ALCOHOL_INTOXICATION_CITATIONS = [
     },
     {
         num: 6,
-        text: 'Roberts et al. (2015): EXTRIP workgroup recommendations on extracorporeal treatment for acute methanol poisoning. https://pubmed.ncbi.nlm.nih.gov/25493973/'
+        text: 'Roberts et al. (2015): Recommendations for the role of extracorporeal treatments in the management of acute methanol poisoning: a systematic review and consensus statement. https://pubmed.ncbi.nlm.nih.gov/25493973/'
     },
     {
         num: 7,
@@ -413,7 +413,7 @@ export const ALCOHOL_INTOXICATION_CITATIONS = [
     },
     {
         num: 15,
-        text: 'Western Trauma Association multi-institutional trial: cervical spine evaluation and clearance in the intoxicated patient. https://pubmed.ncbi.nlm.nih.gov/28723840/'
+        text: 'Cervical spine evaluation and clearance in the intoxicated patient: A prospective Western Trauma Association Multi-Institutional Trial and Survey. https://pubmed.ncbi.nlm.nih.gov/28723840/'
     },
     {
         num: 16,

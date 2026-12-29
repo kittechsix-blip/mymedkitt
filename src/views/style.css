@@ -3353,6 +3353,9 @@ img[data-full-size]:focus-visible { outline: 3px solid var(--color-primary, #8A3
   margin: 12px 0;
 }
 
+.wizard-calc-links--top { margin: 0 0 12px; }
+.wizard-calc-links > .btn-3d { flex: 1 1 100%; }
+
 .wizard-calc-link {
   font-size: 13px;
   min-height: 44px;
@@ -13181,3 +13184,16 @@ body:has(> .contextual-toolbar) footer.legal-footer {
 .pn-study .pn-seek input[type=range]{padding:0;border:none}
 .pn-study .pn-jog output{white-space:nowrap}
 .pn-study .pn-stage:has(.pn-print:not([hidden])){background:#fff1d9}
+
+.boxer-tool { padding: 0 16px 14px; }
+.boxer-tool label { display:block; min-height:44px; margin-top:10px; font:600 16px/1.4 system-ui; }
+.boxer-tool select { display:block; width:100%; margin-top:5px; padding:9px; font:inherit; min-height:46px; color:inherit; background:white; border:1px solid #8a3324; border-radius:9px; }
+.boxer-tool label:has(input) { display:flex; gap:10px; align-items:flex-start; }
+.boxer-tool input { flex:none; width:21px; height:21px; margin:0; accent-color:#8a3324; }
+.boxer-tool__answer { margin:12px 0; padding:12px; background:#faf4eb; border-left:4px solid #8a3324; }
+.boxer-tool__answer p { margin:0; }
+.boxer-tool__answer .cite-link { vertical-align: baseline; top: -0.5em; line-height: 0; margin-block: -22px; }
+.boxer-tool__answer.boxer-alert { color:#901818; background:#fff0eb; border-color:#b22222; }
+.boxer-tool__answer.boxer-ok { color:#164c24; background:#edf6ed; border-color:#228b22; }
+.boxer-tool > button { display:block; min-height:44px; }
+.boxer-tool small { display:block; margin-top:10px; font:13px/1.4 system-ui; }

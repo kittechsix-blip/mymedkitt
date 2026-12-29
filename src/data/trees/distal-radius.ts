@@ -161,8 +161,8 @@ export const DISTAL_RADIUS_NODES: DecisionNode[] = [
     citation: [3, 5, 6, 7, 8],
     images: [
       {
-        src: 'images/distal-radius/hematoma-block.svg',
-        alt: 'Side-view diagram of a hematoma block: needle entering dorsally at the fracture line, aspirating dark blood to confirm the hematoma, then injecting anesthetic',
+        src: 'images/distal-radius/hematoma-block.png',
+        alt: 'Two panels: a drawing of a needle entering the dorsal wrist at the fracture hematoma, and a photograph of a syringe injecting the dorsal wrist',
         caption: 'Hematoma block: Insert needle at dorsal fracture line, aspirate dark blood to confirm, inject 5–10 mL 1% lidocaine.',
       },
     ],
@@ -188,7 +188,7 @@ export const DISTAL_RADIUS_NODES: DecisionNode[] = [
     type: 'info',
     module: 2,
     title: 'Procedural Sedation',
-    body: '**Procedural sedation** provides excellent analgesia and amnesia but requires more resources and time.\n\n**COMMON AGENTS:**\n• [Ketamine](#/drug/ketamine/procedural sedation) 1–2 mg/kg IV — dissociative, maintains airway reflexes\n• [Propofol](#/drug/propofol/procedural sedation) 0.5–1 mg/kg IV — rapid onset/offset, no analgesia (add fentanyl)\n• [Etomidate](#/drug/etomidate/procedural sedation) 0.1–0.15 mg/kg IV — hemodynamically stable\n\n**REQUIREMENTS:**\n• NPO assessment (ideally 2+ hours for clear liquids)\n• Dedicated monitoring nurse\n• Capnography, pulse oximetry, cardiac monitor\n• Resuscitation equipment at bedside\n• Longer ED stay (mean 4.6 hours vs 1.5 hours for hematoma block) [4]\n\n**BEST FOR:** Complex reductions, highly anxious patients, pediatric patients who cannot cooperate with hematoma block.',
+    body: '**Procedural sedation** provides excellent analgesia and amnesia but requires more resources and time.\n\n**COMMON AGENTS:**\n• [Ketamine](#/drug/ketamine/procedural sedation) 1–2 mg/kg IV — dissociative, maintains airway reflexes\n• [Propofol](#/drug/propofol/procedural sedation) 0.5–1 mg/kg IV: rapid onset/offset, no analgesia (give opioid analgesia first, then propofol). Age >55, debilitated or ASA III-IV: use lower doses given more slowly (higher risk of hypotension and apnea)\n• [Etomidate](#/drug/etomidate/procedural sedation) 0.1–0.15 mg/kg IV — hemodynamically stable\n\n**REQUIREMENTS:**\n• NPO assessment (ideally 2+ hours for clear liquids)\n• Dedicated monitoring nurse\n• Capnography, pulse oximetry, cardiac monitor\n• Resuscitation equipment at bedside\n• Longer ED stay (mean 4.6 hours vs 1.5 hours for hematoma block) [4]\n\n**BEST FOR:** Complex reductions, highly anxious patients, pediatric patients who cannot cooperate with hematoma block.',
     citation: [4],
     treatment: {
       firstLine: {
@@ -205,7 +205,7 @@ export const DISTAL_RADIUS_NODES: DecisionNode[] = [
         route: 'IV',
         frequency: 'Titrate to effect, bolus 0.25-0.5 mg/kg PRN',
         duration: 'Single procedure',
-        notes: 'Rapid onset/offset. No analgesia - add fentanyl 0.5-1 mcg/kg. Causes apnea and hypotension.',
+        notes: 'Rapid onset/offset. No analgesia - add fentanyl up to 0.5 mcg/kg. Causes apnea and hypotension.',
       },
       monitoring: 'Continuous capnography, pulse oximetry, cardiac monitoring. Dedicated monitoring nurse required. Resuscitation equipment at bedside.',
     },
@@ -219,7 +219,7 @@ export const DISTAL_RADIUS_NODES: DecisionNode[] = [
     type: 'info',
     module: 2,
     title: 'Regional Anesthesia',
-    body: '**BIER BLOCK (IV Regional)**\n• Double-cuff tourniquet on affected arm\n• Exsanguinate, inflate proximal cuff to 100 mmHg above SBP\n• Inject 40–50 mL 0.5% lidocaine IV into dorsal hand vein\n• Switch to distal cuff after 5 min\n• Maintain tourniquet minimum 20 min to prevent systemic toxicity\n• Comparable efficacy to hematoma block with better patient satisfaction in some studies [10]\n\n**US-GUIDED NERVE BLOCKS**\n• Median + radial nerve blocks at wrist or forearm\n• Axillary brachial plexus block for complete coverage\n• Superior analgesia and longer duration than hematoma block [12][13]\n• Higher success rate for closed reduction (94% vs 74%) [12]\n• Requires ultrasound proficiency and additional setup time [9][11]\n\n**EVIDENCE:** Cochrane review found insufficient evidence to recommend one technique over another. Choice depends on clinician skill and patient factors. [9]',
+    body: '**BIER BLOCK (IV Regional)**\n• Double-cuff tourniquet on affected arm\n• Exsanguinate, inflate proximal cuff to 100 mmHg above SBP\n• Inject 0.5% plain lidocaine 3 mg/kg (0.6 mL/kg; max 200 mg = 40 mL) slowly IV into dorsal hand vein\n• Do NOT switch cuffs routinely. Only for tourniquet pain: fully inflate the distal cuff FIRST, confirm it holds, then deflate the proximal cuff. Never have both cuffs deflated\n• Maintain tourniquet minimum 20 min to prevent systemic toxicity\n• Better analgesia and better restoration of anatomy than hematoma block in a 200-patient cohort [10] [10]\n\n**US-GUIDED NERVE BLOCKS**\n• Median + radial nerve blocks at wrist or forearm\n• Axillary brachial plexus block for complete coverage\n• Superior analgesia and longer duration than hematoma block [12][13]\n• Higher rate of satisfactory closed reduction (62% vs 40%) [12] [12]\n• Requires ultrasound proficiency and additional setup time [9][11]\n\n**EVIDENCE:** Cochrane review found insufficient evidence to recommend one technique over another. Choice depends on clinician skill and patient factors. [9]',
     citation: [9, 10, 11, 12, 13],
     treatment: {
       firstLine: {
@@ -232,7 +232,7 @@ export const DISTAL_RADIUS_NODES: DecisionNode[] = [
       },
       alternative: {
         drug: 'Lidocaine 1-2% or Bupivacaine 0.25-0.5%',
-        dose: '10-20 mL total volume',
+        dose: '10-20 mL total volume. Lidocaine max 4.5 mg/kg, not above 300 mg without epinephrine (15 mL of 2% or 30 mL of 1%)',
         route: 'Perineural injection (US-guided nerve blocks)',
         frequency: 'Once',
         duration: 'Single procedure',
@@ -277,9 +277,9 @@ export const DISTAL_RADIUS_NODES: DecisionNode[] = [
     citation: [1],
     images: [
       {
-        src: 'images/distal-radius/reduction-technique.svg',
-        alt: 'Four-panel side-view diagram of distal radius reduction: traction, exaggerate the deformity, push the fragment palmar, fragment reduces',
-        caption: 'Reduction: (1) Traction, (2) Exaggerate deformity, (3) Push palmar + ulnar deviate, (4) Fragment reduces.',
+        src: 'images/distal-radius/reduction-technique.png',
+        alt: 'Four side views of distal radius reduction, A to D: the displaced fracture, traction, exaggeration of the deformity and push, then the reduced fragment',
+        caption: 'Reduction, panels A to D: (A) displaced fracture, (B) traction and exaggerate the deformity, (C) keep traction and push the distal fragment distally until the dorsal edges meet, (D) push it palmar and ulnar deviate; the fragment reduces.',
       },
     ],
     next: 'dr-apply',
@@ -311,7 +311,7 @@ export const DISTAL_RADIUS_NODES: DecisionNode[] = [
     type: 'info',
     module: 3,
     title: 'M — Mold',
-    body: '**MOLD — Flat hands, oval shape, don\'t squeeze, don\'t move.** [1][2]\n\nThis is where most reductions are lost. Improper molding lets the fracture shift back.\n\n**TECHNIQUE:**\n• Use **flat hands** (thenar eminences) — never fingertips\n• Create an **oval cross-section**, NOT a circle\n  - "Straight cast → crooked bone, crooked cast → straight bone"\n• Apply **3-point pressure**: dorsal at fracture, volar proximal and distal\n• Hold the mold — **DO NOT move your hands while plaster sets**\n• Wait for the **exothermic reaction** (heat) — plaster is setting\n• Setting time: approximately 3–5 minutes\n\n**3-POINT MOLD PRINCIPLE:**\nThe oval shape and 3-point pressure create a mechanical block that prevents the fracture from re-displacing dorsally. A round cast provides no resistance to displacement.\n\n**DO NOT SQUEEZE** — squeezing creates pressure points → skin breakdown. Mold with broad, flat pressure only.',
+    body: '**MOLD — Flat hands, oval shape, don\'t squeeze, don\'t move.** [1][2]\n\nThis is where most reductions are lost. Improper molding lets the fracture shift back.\n\n**TECHNIQUE:**\n• Use **flat hands** (thenar eminences) — never fingertips\n• Create an **oval cross-section**, NOT a circle\n  - "Straight cast → crooked bone, crooked cast → straight bone"\n• Apply **3-point pressure**: dorsal over the distal fragment, volar just proximal to the fracture, dorsal on the proximal forearm\n• Hold the mold — **DO NOT move your hands while plaster sets**\n• Wait for the **exothermic reaction** (heat) — plaster is setting\n• Setting time: approximately 3–5 minutes\n\n**3-POINT MOLD PRINCIPLE:**\nThe oval shape and 3-point pressure create a mechanical block that prevents the fracture from re-displacing dorsally. A round cast provides no resistance to displacement.\n\n**DO NOT SQUEEZE** — squeezing creates pressure points → skin breakdown. Mold with broad, flat pressure only.',
     citation: [1, 2],
     images: [
       {
@@ -383,7 +383,7 @@ export const DISTAL_RADIUS_NODES: DecisionNode[] = [
     type: 'info',
     module: 4,
     title: 'Re-Attempt Reduction',
-    body: '**Assess what went wrong before trying again.** [1]\n\n**COMMON FAILURES:**\n• Insufficient traction — fragments still impacted\n• Did not exaggerate deformity — periosteum still locked\n• Round cast (poor mold) — no mechanical block to re-displacement\n• Too much padding — mold doesn\'t transmit to bone\n• Moved hands during plaster setting — lost the mold\n\n**BEFORE RE-ATTEMPT:**\n• Remove the current cast/splint completely\n• **Top up analgesia** — additional hematoma block or supplemental sedation\n• Reassess the fracture pattern on the post-reduction films\n• Address the specific failure point\n\n**RE-ATTEMPT THE FULL TRAMP SEQUENCE:**\nDo not skip steps. Start from Traction and work through each step again.\n\n**IF 2 ATTEMPTS FAIL** → consult orthopedics for operative management. Repeated manipulation increases soft tissue swelling and complication risk.',
+    body: '**Assess what went wrong before trying again.** [1]\n\n**COMMON FAILURES:**\n• Insufficient traction — fragments still impacted\n• Did not exaggerate deformity — periosteum still locked\n• Round cast (poor mold) — no mechanical block to re-displacement\n• Too much padding — mold doesn\'t transmit to bone\n• Moved hands during plaster setting — lost the mold\n\n**BEFORE RE-ATTEMPT:**\n• Remove the current cast/splint completely\n• **Top up analgesia:** additional hematoma block or supplemental sedation. Count the lidocaine already given: cumulative plain lidocaine must stay at or below 4.5 mg/kg (max 300 mg). If a repeat block would exceed this, use sedation or regional anesthesia instead\n• Reassess the fracture pattern on the post-reduction films\n• Address the specific failure point\n\n**RE-ATTEMPT THE FULL TRAMP SEQUENCE:**\nDo not skip steps. Start from Traction and work through each step again.\n\n**IF 2 ATTEMPTS FAIL** → consult orthopedics for operative management. Repeated manipulation increases soft tissue swelling and complication risk.',
     citation: [1],
     next: 'dr-traction',
   

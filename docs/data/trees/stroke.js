@@ -14,6 +14,7 @@ export const STROKE_NODES = [
         body: '[Ischemic Stroke Steps Summary](#/info/stroke-summary) — time-critical reperfusion pathway.\n\nWe do not yet know if this is ischemic or hemorrhagic. If ICH (intracerebral hemorrhage) is highly suspicious, rule out with **CT head non-contrast** before proceeding.\n\nEstablish **last known well** time.\n\n**Immediate actions:**\n\u2022 Fingerstick glucose (only pre-tPA lab required)\n\u2022 Obtain [NIHSS (NIH Stroke Scale) score](#/calculator/nihss)\n\u2022 Use [Syndrome Calculator](#/calculator/stroke-syndrome-calculator) for fast vascular-territory localization\n\u2022 Establish IV access \u00D7 2\n\u2022 Activate stroke team if not already done\n\u2022 [Stroke Syndromes](#/info/stroke-syndromes) \u2014 localize vascular territory and avoid low-NIHSS traps\n\u2022 [MRI vs CT Stroke Protocol](#/info/stroke-imaging) \u2014 determine best imaging modality\n• [Stroke Intervention Calculator](#/calculator/stroke-reperfusion) — see who qualifies for each treatment, and the [eligibility grid](#/info/stroke-eligibility-grid)\n\nAll other labs (CBC, BMP, coags, troponin) should be drawn but should NOT delay thrombolysis in patients without known coagulopathy.',
         citation: [1, 2],
         calculatorLinks: [
+            { id: 'post-lytic-bleed', label: 'Bleeding after tPA/TNK', kind: 'tree', slot: 'top', tone: 'critical' },
             { id: 'nihss', label: 'NIHSS Calculator' },
             { id: 'stroke-syndrome-calculator', label: 'Syndrome Calculator' },
         ],
@@ -130,6 +131,7 @@ export const STROKE_NODES = [
         type: 'info',
         module: 2,
         title: 'Administer Thrombolysis',
+        calculatorLinks: [{ id: 'post-lytic-bleed', label: 'Bleeding after tPA/TNK', kind: 'tree', slot: 'top', tone: 'critical' }],
         body: '**Preferred:** [Tenecteplase](#/drug/tenecteplase/stroke) 0.25 mg/kg IV bolus (max 25 mg) \u2014 single dose over 5 seconds.\n\n**Alternative:** [Alteplase](#/drug/alteplase/stroke) 0.9 mg/kg IV (max 90 mg) \u2014 10% bolus over 1 min, remainder over 60 min.\n\nThe 2026 AHA/ASA guideline recommends either agent within 4.5 h. Tenecteplase was non-inferior to alteplase in AcT and is given as a single bolus, which simplifies administration and transfer.\n\n[IVT Consent Infographic](#/calculator/ivt-consent) | [Patient Consent Info](#/info/stroke-consent)\n\n**Post-thrombolysis orders:**\n\u2022 BP <180/105 \u00D7 24h ([Labetalol](#/drug/labetalol/thrombolysis) or [Nicardipine](#/drug/nicardipine/stroke))\n\u2022 Neuro checks q15min \u00D7 2h, then q30min \u00D7 6h, then q1h \u00D7 16h\n\u2022 No antithrombotics \u00D7 24h\n\u2022 No arterial/central lines, NG tube, or Foley \u00D7 24h if possible\n\u2022 Any neuro decline \u2192 emergent NCCT',
         citation: [1, 4, 5],
         treatment: {
@@ -374,6 +376,7 @@ export const STROKE_NODES = [
         type: 'info',
         module: 5,
         title: 'Post-Thrombolysis Management',
+        calculatorLinks: [{ id: 'post-lytic-bleed', label: 'Bleeding after tPA/TNK', kind: 'tree', slot: 'top', tone: 'critical' }],
         body: '**BP management \u00D7 24h:**\n\u2022 Target <180/105 mmHg\n\u2022 [Labetalol](#/drug/labetalol/thrombolysis) bolus \u00B1 infusion (first-line)\n\u2022 [Nicardipine](#/drug/nicardipine/stroke) infusion (alternative)\n\u2022 [Clevidipine](#/drug/clevidipine/stroke) (if faster titration needed)\n\n**Neuro checks protocol:**\n\u2022 Every 15 min \u00D7 2h\n\u2022 Then every 30 min \u00D7 6h\n\u2022 Then hourly \u00D7 16h\n\u2022 Any decline \u2192 emergent NCCT\n\n**Antithrombotics:**\n\u2022 NO aspirin, heparin, or anticoagulants \u00D7 24h post-thrombolysis\n\u2022 Repeat NCCT at 24h\n\u2022 If no hemorrhage: start antiplatelets',
         citation: [1, 2, 13],
         treatment: {

@@ -126,7 +126,7 @@ export const MULTIPLE_SCLEROSIS_NODES = [
         type: 'info',
         module: 3,
         title: 'Mild Relapse Management',
-        body: '**Mild MS Relapse:**\n\n**Key Point:** Steroids speed recovery but do NOT improve long-term outcome or prevent future relapses.\n\n**Options:**\n\n**1. Observation + Follow-up:**\n• Acceptable for purely sensory relapses\n• Many mild relapses resolve spontaneously\n• Close neurology follow-up within 1-2 weeks\n\n**2. Outpatient Steroids:**\n• If patient prefers treatment or symptoms bothersome\n• Oral methylprednisolone 1250 mg daily × 3 days (COPOUSEP trial showed non-inferiority to IV)\n\n**Discharge Criteria:**\n• Mild symptoms not affecting ADLs\n• Safe home environment\n• Able to take oral medications\n• Reliable follow-up arranged\n• Return precautions understood\n\n**Return Precautions:**\n• Worsening symptoms\n• New weakness or numbness\n• Vision changes\n• Bladder dysfunction\n• Difficulty walking [6][7]',
+        body: '**Mild MS Relapse:**\n\n**Key Point:** Steroids speed recovery but do NOT improve long-term outcome or prevent future relapses.\n\n**Options:**\n\n**1. Observation + Follow-up:**\n• Acceptable for purely sensory relapses\n• Many mild relapses resolve spontaneously\n• Close neurology follow-up within 1-2 weeks\n\n**2. Outpatient Steroids:**\n• If patient prefers treatment or symptoms bothersome\n• Oral methylprednisolone 1000 mg daily × 3 days (COPOUSEP trial showed non-inferiority to IV)\n\n**Discharge Criteria:**\n• Mild symptoms not affecting ADLs\n• Safe home environment\n• Able to take oral medications\n• Reliable follow-up arranged\n• Return precautions understood\n\n**Return Precautions:**\n• Worsening symptoms\n• New weakness or numbness\n• Vision changes\n• Bladder dysfunction\n• Difficulty walking [6][7]',
         citation: [6, 7],
         treatment: {
             firstLine: {
@@ -149,7 +149,7 @@ export const MULTIPLE_SCLEROSIS_NODES = [
         type: 'info',
         module: 3,
         title: 'High-Dose Steroid Protocol',
-        body: '**Standard IV Methylprednisolone Protocol:**\n\n**Dosing:**\n• [Methylprednisolone](#/drug/methylprednisolone/ms-relapse) **1000 mg IV daily × 3-5 days**\n• Infuse over 1-2 hours\n• No taper required for short courses\n\n**Optional oral taper:**\n• Prednisone 1 mg/kg/day × 11 days, then 4-day taper\n• Not clearly beneficial; often omitted\n\n**Oral Alternative (COPOUSEP Trial):**\n• Methylprednisolone **1250 mg PO daily × 3 days**\n• Non-inferior to IV in RCT\n• Useful when IV access problematic or outpatient preferred\n\n**Evidence:**\n• Shortens relapse duration by ~13 days on average\n• Does NOT improve long-term disability outcomes\n• Does NOT prevent future relapses\n• Works best when started <14 days from relapse onset\n\n**Pre-Treatment Checklist:**\n• Check glucose (especially diabetics)\n• Screen for active infection\n• Review psych history\n• GI ulcer history (consider PPI) [6][7]',
+        body: '**Standard IV Methylprednisolone Protocol:**\n\n**Dosing:**\n• [Methylprednisolone](#/drug/methylprednisolone/ms-relapse) **1000 mg IV daily × 3-5 days**\n• Infuse over 1-2 hours\n• No taper required for short courses\n\n**Optional oral taper:**\n• Prednisone 1 mg/kg/day × 11 days, then 4-day taper\n• Not clearly beneficial; often omitted\n\n**Oral Alternative (COPOUSEP Trial):**\n• Methylprednisolone **1000 mg PO daily × 3 days**\n• Non-inferior to IV in RCT\n• Useful when IV access problematic or outpatient preferred\n\n**Evidence:**\n• Shortens relapse duration by ~13 days on average\n• Does NOT improve long-term disability outcomes\n• Does NOT prevent future relapses\n• Works best when started <14 days from relapse onset\n\n**Pre-Treatment Checklist:**\n• Check glucose (especially diabetics)\n• Screen for active infection\n• Review psych history\n• GI ulcer history (consider PPI) [6][7]',
         citation: [6, 7],
         treatment: {
             firstLine: {
@@ -522,7 +522,7 @@ export const MULTIPLE_SCLEROSIS_CITATIONS = [
     { num: 2, text: 'Filippi M, et al. Multiple sclerosis. Nat Rev Dis Primers. 2018;4(1):43.' },
     { num: 3, text: 'Miller DH, et al. Clinically isolated syndromes. Lancet Neurol. 2012;11(2):157-169.' },
     { num: 4, text: 'Panitch HS. Influence of infection on exacerbations of multiple sclerosis. Ann Neurol. 1994;36 Suppl:S25-8.' },
-    { num: 5, text: 'Correale J, et al. Infections and multiple sclerosis. Mult Scler. 2017;23(2):169-176.' },
+    { num: 5, text: 'Marrodan M, et al. The role of infections in multiple sclerosis. Mult Scler. 2019;25(7):891-901.' },
     { num: 6, text: 'Le Page E, et al. Oral versus intravenous high-dose methylprednisolone for treatment of relapses in patients with multiple sclerosis (COPOUSEP): a randomised, controlled, double-blind, non-inferiority trial. Lancet. 2015;386(9997):974-981.' },
     { num: 7, text: 'Berkovich R. Treatment of acute relapses in multiple sclerosis. Neurotherapeutics. 2013;10(1):97-105.' },
     { num: 8, text: 'Llufriu S, et al. Plasma exchange for acute attacks of CNS demyelination: predictors of improvement at 6 months. Neurology. 2009;73(12):949-953.' },

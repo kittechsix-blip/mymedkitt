@@ -7,6 +7,8 @@ import { isTreeHidden } from '../data/feature-flags.js';
 // In-memory cache keyed by tree ID
 const treeCache = new Map();
 const STALE_MS = 60 * 60 * 1000;
+// Longest a consult waits on the database before it opens from what the app already has.
+const OPEN_WAIT_MS = 4000;
 const LOCAL_TREE_OVERRIDES = new Set([
     'surgical-complications',
     'acute-agitation',
@@ -186,7 +188,7 @@ function mapNodeRow(row) {
     return node;
 }
 /** Try loading a tree from IndexedDB cache */
-async function loadFromCache(treeId) {
+async function loadFromCache(treeId, signal) {
     try {
         const nodes = await cacheGetFiltered('decision_nodes', r => r.tree_id === treeId);
         if (nodes.length === 0)
@@ -194,7 +196,7 @@ async function loadFromCache(treeId) {
         const citations = await cacheGetFiltered('tree_citations', r => r.tree_id === treeId);
         // We need tree metadata (module_labels, entry_node_id) — stored in category service's cache
         // For simplicity, extract from the cached category_trees or fall back
-        const meta = await getTreeMeta(treeId);
+        const meta = await getTreeMeta(treeId, signal);
         if (!meta)
             return null;
         // Load critical actions from hardcoded tree files (not stored in DB)
@@ -213,9 +215,9 @@ async function loadFromCache(treeId) {
     }
 }
 /** Get tree metadata from Supabase cache or fetch */
-async function getTreeMeta(treeId) {
+async function getTreeMeta(treeId, signal) {
     try {
-        const result = await supabaseFetch('decision_trees', `select=*&id=eq.${treeId}`);
+        const result = await supabaseFetch('decision_trees', `select=*&id=eq.${treeId}`, { signal });
         if (result.data && result.data.length > 0)
             return result.data[0];
     }
@@ -225,15 +227,18 @@ async function getTreeMeta(treeId) {
     return null;
 }
 /** Fetch a tree from Supabase and cache it */
-async function fetchFromSupabase(treeId) {
+async function fetchFromSupabase(treeId, signal) {
     const [nodesResult, citationsResult, metaResult] = await Promise.all([
-        supabaseFetch('decision_nodes', `select=*&tree_id=eq.${treeId}&order=sort_order`),
-        supabaseFetch('tree_citations', `select=*&tree_id=eq.${treeId}&order=num`),
-        supabaseFetch('decision_trees', `select=*&id=eq.${treeId}`),
+        supabaseFetch('decision_nodes', `select=*&tree_id=eq.${treeId}&order=sort_order`, { signal }),
+        supabaseFetch('tree_citations', `select=*&tree_id=eq.${treeId}&order=num`, { signal }),
+        supabaseFetch('decision_trees', `select=*&id=eq.${treeId}`, { signal }),
     ]);
     if (!nodesResult.data || nodesResult.data.length === 0 || !metaResult.data || metaResult.data.length === 0) {
         return null;
     }
+    // Out of time with the references still missing: drop the whole reply rather than show a consult without them.
+    if (signal?.aborted && citationsResult.error)
+        return null;
     const meta = metaResult.data[0];
     // Load critical actions from hardcoded tree files (not stored in DB)
     const criticalActions = await loadCriticalActionsOnly(treeId);
@@ -668,6 +673,10 @@ async function loadHardcodedFallback(treeId) {
             const m = await import('../data/trees/calcium-disorders.js');
             return { nodes: m.CALCIUM_DISORDERS_NODES, entryNodeId: 'ca-start', categoryId: 'nephro-rheum-endo', moduleLabels: m.CALCIUM_DISORDERS_MODULE_LABELS, citations: m.CALCIUM_DISORDERS_CITATIONS, criticalActions: m.CALCIUM_DISORDERS_CRITICAL_ACTIONS };
         },
+        'boxers-fracture': async () => {
+            const m = await import('../data/trees/boxers-fracture.js');
+            return { nodes: m.BOXER_NODES, entryNodeId: 'boxer-exam', categoryId: 'orthopedics', moduleLabels: m.BOXER_MODULE_LABELS, citations: m.BOXER_CITATIONS, criticalActions: m.BOXER_CRITICAL_ACTIONS };
+        },
         'extrapyramidal-symptoms': async () => {
             const m = await import('../data/trees/extrapyramidal-symptoms.js');
             return { nodes: m.EPS_NODES, entryNodeId: 'eps-start', categoryId: 'psychiatry', moduleLabels: m.EPS_MODULE_LABELS, citations: m.EPS_CITATIONS, criticalActions: m.EPS_CRITICAL_ACTIONS };
@@ -815,6 +824,10 @@ async function loadHardcodedFallback(treeId) {
         'psych-assessment': async () => {
             const m = await import('../data/trees/psych-assessment.js');
             return { nodes: m.PSYCH_ASSESSMENT_NODES, entryNodeId: 'psych-start', categoryId: 'psychiatry', moduleLabels: m.PSYCH_ASSESSMENT_MODULE_LABELS, citations: m.PSYCH_ASSESSMENT_CITATIONS, criticalActions: m.PSYCH_ASSESSMENT_CRITICAL_ACTIONS };
+        },
+        'post-lytic-bleed': async () => {
+            const m = await import('../data/trees/post-lytic-bleed.js');
+            return { nodes: m.POST_LYTIC_BLEED_NODES, entryNodeId: 'plb-start', categoryId: 'neurology', moduleLabels: m.POST_LYTIC_BLEED_MODULE_LABELS, citations: m.POST_LYTIC_BLEED_CITATIONS, criticalActions: m.POST_LYTIC_BLEED_CRITICAL_ACTIONS };
         },
         'ich': async () => {
             const m = await import('../data/trees/ich.js');
@@ -1383,6 +1396,10 @@ async function loadHardcodedFallback(treeId) {
         'atls': async () => {
             const m = await import('../data/trees/atls.js');
             return { nodes: m.ATLS_NODES, entryNodeId: 'atls-start', categoryId: 'trauma-surg', moduleLabels: m.ATLS_MODULE_LABELS, citations: m.ATLS_CITATIONS, criticalActions: m.ATLS_CRITICAL_ACTIONS };
+        },
+        'molar-pregnancy': async () => {
+            const m = await import('../data/trees/molar-pregnancy.js');
+            return { nodes: m.MOLAR_PREGNANCY_NODES, entryNodeId: 'molar-start', categoryId: 'ob-gyn', moduleLabels: m.MOLAR_PREGNANCY_MODULE_LABELS, citations: m.MOLAR_PREGNANCY_CITATIONS, criticalActions: m.MOLAR_PREGNANCY_CRITICAL_ACTIONS };
         },
         'ivf': async () => {
             const m = await import('../data/trees/ivf.js');
@@ -2280,19 +2297,27 @@ export async function getTreeConfig(treeId) {
             treeCache.set(treeId, local);
         return local;
     }
-    // 2. IndexedDB
-    const fromCache = await loadFromCache(treeId);
-    if (fromCache) {
-        treeCache.set(treeId, fromCache);
-        // Background refresh if stale
-        refreshIfStale(treeId);
-        return fromCache;
+    // One time limit for steps 2 and 3 together. A request cut off by it counts as a failed request.
+    const wait = new AbortController();
+    const timer = setTimeout(() => wait.abort(), OPEN_WAIT_MS);
+    try {
+        // 2. IndexedDB
+        const fromCache = await loadFromCache(treeId, wait.signal);
+        if (fromCache) {
+            treeCache.set(treeId, fromCache);
+            // Background refresh if stale
+            refreshIfStale(treeId);
+            return fromCache;
+        }
+        // 3. Supabase
+        const fromSupabase = await fetchFromSupabase(treeId, wait.signal).catch(() => null);
+        if (fromSupabase) {
+            treeCache.set(treeId, fromSupabase);
+            return fromSupabase;
+        }
     }
-    // 3. Supabase
-    const fromSupabase = await fetchFromSupabase(treeId).catch(() => null);
-    if (fromSupabase) {
-        treeCache.set(treeId, fromSupabase);
-        return fromSupabase;
+    finally {
+        clearTimeout(timer);
     }
     // 4. Hardcoded fallback
     const fallback = await loadHardcodedFallback(treeId);

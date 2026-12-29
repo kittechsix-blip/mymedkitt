@@ -1,7 +1,7 @@
 // MedKitt — A-Fib RVR (Atrial Fibrillation with Rapid Ventricular Response) Consult
 // Initial assessment → hemodynamic stability → rate/rhythm control → anticoagulation → disposition.
 // 6 modules: Initial Assessment → Unstable Pathway → Rate Control → Refractory → Anticoagulation → Disposition
-// 24 nodes total.
+// 27 nodes total.
 
 import type { DecisionNode } from '../../models/types.js';
 import type { Citation } from './neurosyphilis.js';
@@ -15,6 +15,7 @@ export const AFIB_RVR_CRITICAL_ACTIONS = [
   { text: 'Do NOT cardiovert AFib >48h without TEE or 3 weeks anticoagulation (stroke risk)', nodeId: 'afib-cha2ds2vasc' },
   { text: 'HFrEF (EF ≤40%): CCBs contraindicated (Class 3 Harm) - metoprolol first-line, amiodarone or digoxin if hypotensive', nodeId: 'afib-hfref-drugs' },
   { text: 'Digoxin onset ~3 hours - inadequate for acute RVR, use as adjunct for CHF patients', nodeId: 'afib-refractory-dig' },
+  { text: 'Rate controlled on IV drugs: give the first oral dose within 30 minutes; check EF before any diltiazem', nodeId: 'afib-oral-ef' },
 ];
 
 export const AFIB_RVR_NODES: DecisionNode[] = [
@@ -164,7 +165,7 @@ export const AFIB_RVR_NODES: DecisionNode[] = [
       {
         label: 'Yes — Rate controlled',
         description: 'Heart rate at target, symptoms improved',
-        next: 'afib-onset-assessment',
+        next: 'afib-oral-hfref',
       },
       {
         label: 'No — Rate still uncontrolled',
@@ -397,7 +398,7 @@ export const AFIB_RVR_NODES: DecisionNode[] = [
       {
         label: 'Yes \u2014 Rate controlled',
         description: 'Heart rate at target, symptoms improved',
-        next: 'afib-onset-assessment',
+        next: 'afib-oral-ef',
       },
       {
         label: 'No \u2014 Rate still uncontrolled',
@@ -408,6 +409,74 @@ export const AFIB_RVR_NODES: DecisionNode[] = [
     ],
 
     summary: 'Target HR<110 for stable outpatients (RACE II); ICU may tolerate <130; titrate to symptoms not strict targets',
+  },
+
+  {
+    id: 'afib-oral-ef',
+    type: 'question',
+    module: 3,
+    title: 'Oral Dose After IV Rate Control',
+    body: 'Diltiazem is contraindicated with an EF of 40% or lower or decompensated heart failure. [1]',
+    citation: [1, 11],
+    options: [
+      {
+        label: 'EF above 40%',
+        description: 'Confirmed by echo or records, and no decompensated heart failure',
+        next: 'afib-oral-preserved',
+      },
+      {
+        label: 'EF 40% or lower, or not known',
+        description: 'Also use this for decompensated heart failure',
+        next: 'afib-oral-hfref',
+        urgency: 'urgent',
+      },
+    ],
+
+    summary: 'Confirm the EF before any oral diltiazem',
+    safetyLevel: 'critical',
+  },
+
+  {
+    id: 'afib-oral-preserved',
+    type: 'question',
+    module: 3,
+    title: 'Oral Dose After IV Rate Control: EF Above 40%',
+    body: '**Give the first oral dose within 30 minutes of rate control, using the class of the IV drug that worked.** [11]\n\nThis is the first oral maintenance dose, not a load. [1]\n\n| IV drug that worked | First oral dose | Then |\n|---|---|---|\n| Diltiazem bolus | Diltiazem immediate-release 30-60 mg PO | 30-60 mg four times daily, or extended-release 120-240 mg daily |\n| Metoprolol | Metoprolol tartrate 25-50 mg PO | 25-50 mg twice daily |\n\nBolus and metoprolol doses: [11]\n\n**Before the dose**\n• Pre-excitation (WPW): no AV node blocker, oral or IV. [1]\n• Resting heart rate controlled and blood pressure adequate. [11]\n• No oral diltiazem if systolic BP is below 90, or with sick sinus syndrome or 2nd or 3rd degree AV block without a pacemaker. [13]\n• No oral metoprolol if systolic BP is below 100, or with severe bradycardia, 2nd or 3rd degree heart block or decompensated heart failure. [14]\n\n**Already on a rate-control drug**\n• Stay with the same class. [11]\n• The guidelines do not say how much to add to the home dose.\n• Do not combine a beta-blocker with diltiazem or verapamil. [13]\n\n**Diltiazem infusion**\nTotal oral diltiazem per day, as tablets or extended-release capsules: [12]\n\n| Infusion rate | Oral diltiazem per day |\n|---|---|\n| 3 mg/h | 120 mg |\n| 5 mg/h | 180 mg |\n| 7 mg/h | 240 mg |\n| 11 mg/h | 360 mg |\n\n• The label gives no equivalent for other rates, including any rate above 11 mg/h. [12]\n• Stopping the infusion (practice advice from a pharmacy article, not a guideline): give the first oral dose about 1 hour before you plan to stop. After that hour, lower the rate slowly in 2.5 mg/h steps until off. [18]\n\n**Esmolol infusion**\nFor the oral drug, use the metoprolol row above. [11]\n\n1. 30 minutes after the first oral dose, cut the esmolol rate by half. [16]\n2. After the second oral dose, watch the response. [16]\n3. If control holds for the first hour, stop esmolol. [16]\n\n**Digoxin**\n• Check creatinine and potassium before any digoxin dose. The label sets the daily dose by creatinine clearance and weight, and low potassium raises toxicity. [17]\n• Oral maintenance 0.0625-0.25 mg once daily. [1]\n• Use a smaller dose with kidney impairment and choose carefully in older patients. [17]\n• No source gives the timing of the first oral dose after an IV load.\n\n**Amiodarone**\n• Amiodarone: no source supports oral amiodarone for rate control in the ED. Continue the IV infusion and decide with cardiology. [1]',
+    citation: [1, 11, 12, 13, 14, 16, 17, 18],
+    options: [
+      {
+        label: 'Next: AF onset',
+        description: 'New-onset or known AF, then anticoagulation',
+        next: 'afib-onset-assessment',
+      },
+      {
+        label: 'Known AF or over 48 hours',
+        description: 'Go straight to CHA\u2082DS\u2082-VASc',
+        next: 'afib-cha2ds2vasc',
+      },
+    ],
+  },
+
+  {
+    id: 'afib-oral-hfref',
+    type: 'question',
+    module: 3,
+    title: 'Oral Dose After IV Rate Control: EF 40% or Lower or Not Known',
+    body: '**Known EF of 40% or lower: no diltiazem or verapamil, including a home dose.** [1]\n\n**EF not known: hold home diltiazem or verapamil until the echo.**\n\nGive the first oral dose within 30 minutes of rate control. [11]\nThis is the first oral maintenance dose, not a load. [1]\n\nIf the EF is not yet known, use this card until an echo shows it is above 40%.\n\n| Patient | Oral drug | Dose |\n|---|---|---|\n| EF not known, or compensated heart failure, controlled on IV metoprolol or esmolol | Metoprolol tartrate | 25-50 mg PO within 30 min, then 25-50 mg twice daily [11] |\n| Decompensated | Digoxin, no beta-blocker | 0.0625-0.25 mg once daily |\n\nDigoxin dose: [1]\n\n**Beta-blocker (compensated only)**\n• Succinate 12.5-25 mg once daily is the heart failure starting dose, for the admitting team once other heart failure drugs are stable. It is not an ED rate-control dose. [15]\n• Already on a beta-blocker: stay with it. [11] The guidelines do not say how much to add to the home dose.\n• No oral metoprolol if systolic BP is below 100, or with severe bradycardia, 2nd or 3rd degree heart block or decompensated heart failure. [14]\n\n**Digoxin**\n• Check creatinine and potassium before any digoxin dose. The label sets the daily dose by creatinine clearance and weight, and low potassium raises toxicity. [17]\n• Use a smaller dose with kidney impairment and choose carefully in older patients. [17]\n• No source gives the timing of the first oral dose after an IV load.\n\n**Esmolol infusion (compensated only)**\n1. 30 minutes after the first oral beta-blocker dose, cut the esmolol rate by half. [16]\n2. After the second oral dose, watch the response. [16]\n3. If control holds for the first hour, stop esmolol. [16]\n\n**Amiodarone**\n• Amiodarone: no source supports oral amiodarone for rate control in the ED. Continue the IV infusion and decide with cardiology. [1]',
+    citation: [1, 11, 14, 15, 16, 17],
+    options: [
+      {
+        label: 'Next: AF onset',
+        description: 'New-onset or known AF, then anticoagulation',
+        next: 'afib-onset-assessment',
+      },
+      {
+        label: 'Known AF or over 48 hours',
+        description: 'Go straight to CHA\u2082DS\u2082-VASc',
+        next: 'afib-cha2ds2vasc',
+      },
+    ],
+    safetyLevel: 'critical',
   },
 
   // =====================================================================
@@ -462,11 +531,11 @@ export const AFIB_RVR_NODES: DecisionNode[] = [
         duration: 'Target serum level 3-4 mg/dL',
         notes: 'Blocks slow Ca channels at SA/AV nodes. Minimal toxicity. Augments efficacy of other antiarrhythmics.',
       },
-      monitoring: 'Serum magnesium level (target 3-4 mg/dL). Contraindicated if GFR <30 mL/min or oliguria - use intermittent boluses instead.',
+      monitoring: 'Serum magnesium level (target 3-4 mg/dL). GFR <30 mL/min or oliguria: no continuous infusion; a bolus only with these precautions: check level, knee reflexes and urine output first, and have IV calcium ready.',
     },
     next: 'afib-refractory-reassess',
 
-    summary: 'IV Mg 2-4g — blocks slow Ca channels with minimal toxicity; augments other antiarrhythmics; avoid if GFR<30',
+    summary: 'IV Mg 2-4g — blocks slow Ca channels with minimal toxicity; augments other antiarrhythmics; no infusion if GFR <30',
   },
 
   {
@@ -556,12 +625,18 @@ export const AFIB_RVR_NODES: DecisionNode[] = [
       {
         label: 'Yes \u2014 Rate controlled',
         description: 'Heart rate at target, symptoms improved',
-        next: 'afib-onset-assessment',
+        next: 'afib-oral-ef',
       },
       {
         label: 'No \u2014 Still refractory',
         description: 'Consider combining agents or rhythm control if not yet attempted',
         next: 'afib-refractory',
+        urgency: 'urgent',
+      },
+      {
+        label: 'No, and EF 40% or lower',
+        description: 'Low-EF options, including cardioversion. No diltiazem or verapamil.',
+        next: 'afib-hfref-refractory',
         urgency: 'urgent',
       },
     ],
@@ -651,7 +726,7 @@ export const AFIB_RVR_NODES: DecisionNode[] = [
     type: 'result',
     module: 6,
     title: 'A-Fib RVR \u2014 Disposition & Follow-Up',
-    body: 'DISPOSITION CONSIDERATIONS\n\n\u2022 Continue rate control agent that achieved control\n\u2022 Target resting HR <100\u2013110 bpm for outpatient management\n\u2022 Assess heart rate response during exertion (ambulatory monitoring or brisk walk)\n\u2022 Ensure electrolytes are corrected (K\u207a, Mg\u00b2\u207a)\n\u2022 Address underlying precipitants\n\u2022 Cardiology follow-up for: new-onset AF, rhythm control consideration, AV node ablation candidacy\n\u2022 For patients with refractory symptoms despite optimal medical therapy, AV node ablation with permanent pacemaker may be considered',
+    body: 'DISPOSITION CONSIDERATIONS\n\n\u2022 Continue rate control agent that achieved control\n\u2022 Target resting HR <100\u2013110 bpm for outpatient management\n\u2022 Assess heart rate response during exertion (ambulatory monitoring or brisk walk)\n\u2022 Ensure electrolytes are corrected (K\u207a, Mg\u00b2\u207a)\n\u2022 Address underlying precipitants\n\u2022 Cardiology follow-up for: new-onset AF, rhythm control consideration, AV node ablation candidacy\n\u2022 For patients with refractory symptoms despite optimal medical therapy, AV node ablation with permanent pacemaker may be considered\n\u2022 Rate controlled with IV drugs and no oral dose yet: [Oral Dose After IV Rate Control](#/node/afib-oral-ef)',
     recommendation: 'Disposition based on clinical stability and rate control achieved. Ensure anticoagulation addressed per [CHA\u2082DS\u2082-VASc](#/calculator/cha2ds2vasc). Arrange cardiology follow-up. Review [Discharge Instructions](#/info/afib-discharge) with patient before discharge.',
     confidence: 'recommended',
     citation: [1, 2, 3],
@@ -689,4 +764,12 @@ export const AFIB_RVR_CITATIONS: Citation[] = [
   { num: 8, text: 'Chyou JY, Barkoudah E, et al. Atrial Fibrillation Occurring During Acute Hospitalization: AHA Scientific Statement. Circulation. 2023;147(15):e676-e698.' },
   { num: 9, text: 'Long B, Brady WJ, Gottlieb M. Emergency Medicine Updates: Atrial Fibrillation with Rapid Ventricular Response. Am J Emerg Med. 2023;74:57-64.' },
   { num: 10, text: 'Wolfes J, Ellermann C, et al. Comparison of Latest ESC, ACC/AHA/ACCP/HRS, and CCS Guidelines on AF Management. JACC Clin Electrophysiol. 2025;11(4):836-849.' },
+  { num: 11, text: 'Stiell IG, de Wit K, Scheuermeyer FX, et al. 2021 CAEP Acute Atrial Fibrillation/Flutter Best Practices Checklist. CJEM. https://pmc.ncbi.nlm.nih.gov/articles/PMC8423652/' },
+  { num: 12, text: 'Diltiazem hydrochloride injection label (Hikma). DailyMed. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=734beeef-3968-4137-af2c-276e8a9317df' },
+  { num: 13, text: 'Diltiazem immediate-release tablet label. DailyMed. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=14869f9e-6a66-4f75-b0fc-4d808b1ee85e' },
+  { num: 14, text: 'Metoprolol tartrate tablet label. DailyMed. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3ced6d8c-8a88-47dc-9f11-dddbd4c31609' },
+  { num: 15, text: 'Metoprolol succinate extended-release label. DailyMed. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=26d22b60-4414-40e3-9157-5e67340a0106' },
+  { num: 16, text: 'Esmolol premixed injection label (WG Critical Care). DailyMed. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=59ba978b-a393-421c-9a67-77e690249d88' },
+  { num: 17, text: 'Digoxin tablet label. DailyMed. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dba3b3f7-3ff2-4996-8653-b0e54a398bf9' },
+  { num: 18, text: 'Pharmacy Times. Diltiazem IV to Oral Dose Conversion Formula Remains a Medical Mystery. https://www.pharmacytimes.com/view/diltiazem-iv-to-oral-dose-conversion-formula-remains-a-medical-mystery' },
 ];

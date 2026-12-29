@@ -56,6 +56,8 @@ const exitLabel = (page) => page.getAttribute('.consult-flow-header__exit', 'ari
 
 async function open(seed = true) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 780 }, serviceWorkers: 'block', hasTouch: true, isMobile: true });
+  // Test this build's consult text, not the live database: a consult waits for that reply with no time limit, so one slow reply timed this test out.
+  await ctx.route(/supabase\.co/, (r) => r.abort());
   await ctx.addInitScript((s) => {
     localStorage.setItem('medkitt-legal-acknowledged', 'true'); localStorage.setItem('medkitt-legal-acknowledged-date', new Date().toISOString()); localStorage.setItem('medkitt-banner-dismissed', 'true');
     if (s) for (const [k, v] of Object.entries(s)) if (localStorage.getItem(k) === null) localStorage.setItem(k, JSON.stringify(v));

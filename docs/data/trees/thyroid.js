@@ -73,8 +73,8 @@ export const THYROID_NODES = [
         type: 'question',
         module: 1,
         title: 'Confirm Thyroid Storm',
-        body: '**Thyroid storm = thyrotoxicosis causing end-organ dysfunction.** No validated diagnostic test — diagnosis is clinical. The Burch-Wartofsky Score helps frame the assessment but is NOT diagnostic. [4][9]\n\n**IBCC cognitive triggers to consider thyroid storm:**\n1. Known hyperthyroid + any acute deterioration\n2. New-onset AFib and/or dilated cardiomyopathy\n3. New delirium/psychosis + fever + tachycardia\n4. Hyperthermia (temp >40°C / 104°F)\n5. Septic-appearing patient without infection source\n\n**Common precipitants:**\n• Antithyroid medication noncompliance\n• Infection (#1 in most series)\n• Acute iodine load (contrast, amiodarone)\n• Surgery, trauma\n• DKA, pregnancy/delivery, PE, MI\n• No identifiable trigger in ~30% [2]\n\n**Underlying etiologies:** Graves disease (~30%), amiodarone-induced thyroiditis (~30%), toxic multinodular goiter, toxic adenoma [2]\n\n[Precipitants & Differential Diagnosis](#/info/thyroid-precipitants)',
-        citation: [2, 4, 9, 11, 14],
+        body: '**Thyroid storm = thyrotoxicosis causing end-organ dysfunction.** No validated diagnostic test — diagnosis is clinical. The Burch-Wartofsky Score helps frame the assessment but is NOT diagnostic. [4][9]\n\n**IBCC cognitive triggers to consider thyroid storm:**\n1. Known hyperthyroid + any acute deterioration\n2. New-onset AFib and/or dilated cardiomyopathy\n3. New delirium/psychosis + fever + tachycardia\n4. Hyperthermia (temp >40°C / 104°F)\n5. Septic-appearing patient without infection source\n\n**Common precipitants:**\n• Antithyroid medication noncompliance\n• Infection (#1 in most series)\n• Acute iodine load (contrast, amiodarone)\n• Surgery, trauma\n• DKA, pregnancy/delivery, PE, MI\n• No identifiable trigger in ~30% [2]\n\n**Underlying etiologies:** Graves disease (~30%), amiodarone-induced thyroiditis (~30%), toxic multinodular goiter, toxic adenoma [2]\n\n[Precipitants & Differential Diagnosis](#/info/thyroid-precipitants)\n\nPregnant with hyperthyroidism: consider a mole, [Molar Pregnancy](#/tree/molar-pregnancy). [19]',
+        citation: [2, 4, 9, 11, 14, 19],
         calculatorLinks: [
             { id: 'burch-wartofsky', label: 'Burch-Wartofsky Score' },
         ],
@@ -696,4 +696,5 @@ export const THYROID_CITATIONS = [
     { num: 16, text: 'Kaykhaei MA, Shams M, Sadegholvad A, et al. Low doses of cholestyramine in the treatment of hyperthyroidism. Endocrine. 2008;34(1-3):52-55.' },
     { num: 17, text: 'Rodondi N, den Elzen WPJ, Bauer DC, et al. Subclinical hypothyroidism and the risk of coronary heart disease and mortality. JAMA. 2010;304(12):1365-1374.' },
     { num: 18, text: 'Satoh T, Isozaki O, Suzuki A, et al. 2016 Guidelines for the management of thyroid storm from The Japan Thyroid Association and Japan Endocrine Society. Endocr J. 2016;63(12):1025-1064.' },
+    { num: 19, text: 'Tidy J, Seckl M, Hancock BW. Management of Gestational Trophoblastic Disease. RCOG Green-top Guideline No. 38. BJOG 2021;128:e1-e27. https://doi.org/10.1111/1471-0528.16266' },
 ];

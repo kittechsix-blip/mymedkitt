@@ -112,7 +112,7 @@ export const EAR_INFECTION_NODES: DecisionNode[] = [
     type: 'info',
     module: 2,
     title: 'AOM — Antibiotic Treatment',
-    body: '[AOM Antibiotic Dosing](#/info/ear-aom-abx)\n\n**First-Line: High-Dose Amoxicillin** [1][2][3]\n\n| Population | Dose | Frequency | Duration |\n|------------|------|-----------|----------|\n| Children | 80-90 mg/kg/day | Divided BID | See below |\n| Adults | 500-875 mg | TID or BID | 5-7 days |\n\n**Duration by Age/Severity:**\n• Children <2 years: **10 days**\n• Children ≥2 years, mild-moderate: **5 days**\n• Children ≥2 years, severe: **10 days**\n• Perforated TM: **10 days**\n\n**Use Amoxicillin-Clavulanate if:** [3]\n• Amoxicillin use within past 30 days\n• Concurrent purulent conjunctivitis\n• History of AOM refractory to amoxicillin\n• Treatment failure after 48-72 hours\n\n**Amox-Clav Dosing:**\n• Children: 90 mg/kg/day (amox component) divided BID\n• Adults: 875/125 mg BID × 5-10 days',
+    body: '[AOM Antibiotic Dosing](#/info/ear-aom-abx)\n\n**First-Line: High-Dose Amoxicillin** [1][2][3]\n\n| Population | Dose | Frequency | Duration |\n|------------|------|-----------|----------|\n| Children | 80-90 mg/kg/day | Divided BID | See below |\n| Adults | 500-875 mg | TID or BID | 5-7 days |\n\n**Duration by Age/Severity:**\n• Children <2 years: **10 days**\n• Children 2-5 years, mild-moderate: **7 days**\n• Children ≥6 years, mild-moderate: **5-7 days**\n• Children ≥2 years, severe: **10 days**\n• Perforated TM: **10 days**\n\n**Use Amoxicillin-Clavulanate if:** [3]\n• Amoxicillin use within past 30 days\n• Concurrent purulent conjunctivitis\n• History of AOM refractory to amoxicillin\n• Treatment failure after 48-72 hours\n\n**Amox-Clav Dosing:**\n• Children: 90 mg/kg/day (amox component) divided BID\n• Adults: 875/125 mg BID × 5-10 days',
     citation: [1, 2, 3],
     next: 'ear-aom-allergy',
 
@@ -124,7 +124,7 @@ export const EAR_INFECTION_NODES: DecisionNode[] = [
     type: 'question',
     module: 2,
     title: 'Penicillin Allergy Status',
-    body: '**Select penicillin allergy history:**\n\n**Type I (Severe/Anaphylactic):**\n• Anaphylaxis, angioedema, urticaria\n• Immediate reaction within 1 hour\n• Avoid ALL beta-lactams\n\n**Non-Type I (Non-Severe):**\n• Delayed rash (>24 hours)\n• GI upset\n• Cephalosporins usually safe (cross-reactivity <2%)',
+    body: '**Select penicillin allergy history:**\n\n**Type I (Severe/Anaphylactic):**\n• Anaphylaxis, angioedema, urticaria\n• Immediate reaction within 1 hour\n• Avoid penicillins. A cephalosporin with a dissimilar side chain (cefdinir, cefpodoxime, cefuroxime, ceftriaxone) can be given; reserve azithromycin for when no beta-lactam can be used. Avoid ALL beta-lactams only after a severe delayed reaction (SJS/TEN, DRESS)\n\n**Non-Type I (Non-Severe):**\n• Delayed rash (>24 hours)\n• GI upset\n• Cephalosporins usually safe (cross-reactivity <2%)',
     citation: [3],
     options: [
       {
@@ -134,7 +134,7 @@ export const EAR_INFECTION_NODES: DecisionNode[] = [
       },
       {
         label: 'Non-Type I Allergy',
-        description: 'Delayed rash, GI upset — cephalosporins OK',
+        description: 'Mild delayed rash only (no blistering, mucosal or organ involvement), GI upset: cephalosporins OK',
         next: 'ear-aom-ceph',
       },
       {
@@ -152,7 +152,7 @@ export const EAR_INFECTION_NODES: DecisionNode[] = [
     type: 'info',
     module: 2,
     title: 'Cephalosporin Alternatives',
-    body: '**Non-Type I PCN Allergy — Cephalosporin Options:** [3]\n\n| Drug | Pediatric Dose | Adult Dose | Duration |\n|------|----------------|------------|----------|\n| Cefdinir | 14 mg/kg/day ÷ q12-24h (max 600 mg/day) | 300 mg BID | 5-7 days |\n| Cefuroxime | 30 mg/kg/day ÷ BID (max 500 mg/dose) | 500 mg BID | 5-7 days |\n| Cefpodoxime | 10 mg/kg/day ÷ BID (max 200 mg/dose) | 200 mg BID | 5-7 days |\n\n**Treatment Failure on First-Line:**\n• [Ceftriaxone](#/drug/ceftriaxone/pediatric fever) 50 mg/kg IM daily × 3 days (max 1g/dose)\n\n**Cross-Reactivity Note:**\nCephalosporin cross-reactivity with penicillin is <2% for non-Type I allergies. Safe to use.',
+    body: '**Non-Type I PCN Allergy — Cephalosporin Options:** [3]\n\n| Drug | Pediatric Dose | Adult Dose | Duration |\n|------|----------------|------------|----------|\n| Cefdinir | 14 mg/kg/day ÷ q12-24h (max 600 mg/day) | 300 mg BID | 5-7 days |\n| Cefuroxime | 30 mg/kg/day ÷ BID (max 500 mg/dose) | 500 mg BID | Children: 10 days if <2 y or severe; 7 days if 2-5 y; 5-7 days if ≥6 y. Adults: 5-7 days |\n| Cefpodoxime | 10 mg/kg/day ÷ BID (max 200 mg/dose) | 200 mg BID | 5-7 days |\n\n**Treatment Failure on First-Line:**\n• [Ceftriaxone](#/drug/ceftriaxone/pediatric fever) 50 mg/kg IM daily × 3 days (max 1g/dose)\n\n**Cross-Reactivity Note:**\nCephalosporin cross-reactivity with penicillin is <2% for non-Type I allergies. Safe to use.',
     citation: [3],
     next: 'ear-aom-analgesia',
 
@@ -176,7 +176,7 @@ export const EAR_INFECTION_NODES: DecisionNode[] = [
     type: 'info',
     module: 2,
     title: 'Pain Management',
-    body: '**Adequate analgesia is essential** — pain may persist 24-48 hours after antibiotics started. [1]\n\n**Oral Analgesics (First-Line):**\n\n| Drug | Pediatric Dose | Adult Dose | Frequency |\n|------|----------------|------------|----------|\n| Acetaminophen | 15 mg/kg/dose | 650-1000 mg | q4-6h PRN |\n| Ibuprofen | 10 mg/kg/dose | 400-600 mg | q6-8h PRN |\n\n**Topical Anesthetic Drops:**\n• Antipyrine/benzocaine (Auralgan): 3-4 drops q1-2h PRN\n• 1% lidocaine drops may provide additional relief\n• **Contraindicated if TM perforated**\n• Limited evidence; not FDA-approved for AOM\n\n**NOT Recommended:**\n• Decongestants — no benefit, side effects\n• Antihistamines — no benefit for AOM',
+    body: '**Adequate analgesia is essential** — pain may persist 24-48 hours after antibiotics started. [1]\n\n**Oral Analgesics (First-Line):**\n\n| Drug | Pediatric Dose | Adult Dose | Frequency |\n|------|----------------|------------|----------|\n| Acetaminophen | 15 mg/kg/dose (max 5 doses/24 h) | 650 mg q4-6h or 1000 mg q6h (max 3 g/24 h OTC; never above 4 g/24 h) | q4-6h PRN (q6h for 1000 mg) |\n| Ibuprofen | 10 mg/kg/dose | 400-600 mg | q6-8h PRN |\n\n**Topical Anesthetic Drops:**\n• Antipyrine/benzocaine otic drops (formerly Auralgan): do NOT prescribe. Unapproved product; FDA ordered these off the US market in 2015 (allergic reactions; fatal infant methemoglobinemia reported with a benzocaine otic product)\n• 1% lidocaine drops may provide additional relief\n• **Contraindicated if TM perforated**\n• Limited evidence; not FDA-approved for AOM\n\n**NOT Recommended:**\n• Decongestants — no benefit, side effects\n• Antihistamines — no benefit for AOM',
     citation: [1, 4],
     next: 'ear-aom-followup',
 
@@ -263,7 +263,7 @@ export const EAR_INFECTION_NODES: DecisionNode[] = [
     type: 'info',
     module: 3,
     title: 'OE — Topical Treatment',
-    body: '[OE Treatment Guide](#/info/ear-oe-treatment)\n\n**First-Line Topical Antibiotics:** [6][9]\n\n| Medication | Dose | Frequency | Duration |\n|------------|------|-----------|----------|\n| Cipro/dex (Ciprodex) | 4 drops | BID | 7 days |\n| Ofloxacin 0.3% | 5-10 drops | Daily | 7 days |\n| Ciprofloxacin 0.2% | 3-4 drops | BID | 7 days |\n\n**Acidifying Agents (Mild OE/Prevention):**\n• Acetic acid 2%: 5 drops TID × 7 days\n• Acetic acid/hydrocortisone: 5 drops TID-QID × 7 days\n\n**Administration Technique:**\n1. Warm drops in hands 1-2 minutes\n2. Lie with affected ear up\n3. Instill drops\n4. Maintain position 60 seconds\n5. Keep ear DRY between treatments\n\n**Severe Swelling — Place Ear Wick:**\nIf canal too swollen for drops to penetrate, insert wick (Merocel, Pope Oto-Wick) and apply drops to external end.',
+    body: '[OE Treatment Guide](#/info/ear-oe-treatment)\n\n**First-Line Topical Antibiotics:** [6][9]\n\n| Medication | Dose | Frequency | Duration |\n|------------|------|-----------|----------|\n| Cipro/dex (Ciprodex) | 4 drops | BID | 7 days |\n| Ofloxacin 0.3% | 5-10 drops | Daily | 7 days |\n| Ciprofloxacin 0.2% | Contents of 1 single-use container (0.25 mL) | BID | 7 days |\n\n**Acidifying Agents (Mild OE/Prevention; intact TM only):**\n• **Do NOT use if TM perforation or a tympanostomy tube is known or suspected** (label contraindication). Use a non-ototoxic fluoroquinolone drop (ofloxacin or ciprofloxacin/dexamethasone) instead\n• Acetic acid 2%: 5 drops TID × 7 days\n• Acetic acid/hydrocortisone: 5 drops TID-QID × 7 days\n\n**Administration Technique:**\n1. Warm drops in hands 1-2 minutes\n2. Lie with affected ear up\n3. Instill drops\n4. Maintain position 60 seconds\n5. Keep ear DRY between treatments\n\n**Severe Swelling — Place Ear Wick:**\nIf canal too swollen for drops to penetrate, insert wick (Merocel, Pope Oto-Wick) and apply drops to external end.',
     citation: [6, 9],
     next: 'ear-oe-wick',
 
@@ -311,7 +311,7 @@ export const EAR_INFECTION_NODES: DecisionNode[] = [
     type: 'question',
     module: 3,
     title: 'Failed Topical Treatment',
-    body: '**OE Not Responding After 7-10 Days of Topical Therapy:**\n\nConsider:\n• **Malignant OE** (especially in diabetic/immunocompromised)\n• **Fungal infection** (otomycosis)\n• **Incorrect diagnosis** (contact dermatitis, psoriasis, carcinoma)\n• **Resistant organism**\n\n**Next Step Based on Clinical Picture:**',
+    body: '**OE Not Responding Within 48-72 Hours of Topical Therapy:**\n\nConsider:\n• **Malignant OE** (especially in diabetic/immunocompromised)\n• **Fungal infection** (otomycosis)\n• **Incorrect diagnosis** (contact dermatitis, psoriasis, carcinoma)\n• **Resistant organism**\n\n**Next Step Based on Clinical Picture:**',
     citation: [7, 10],
     options: [
       {

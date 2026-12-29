@@ -45,5 +45,13 @@
     "andy_approval_commit": "Andy approved image audit fix batch 4, 2026-12-08",
     "notes": "Original SVG: five burn depth tiers against skin layers. Replaces an uncredited stock vector skin block.",
     "sha256": "98ea4e159f416234aee15a37ad243ab6a2c21efd8008d38d8e53d7497e7a5710"
+  },
+  "burns-depth.png": {
+    "source_url": "Source not recorded",
+    "license_tag": "RESTORED-ANDY-2026-12-28",
+    "retrieval_timestamp": "2026-12-28T00:00:00Z",
+    "andy_approval_commit": "Andy chose this picture for restore, 2026-12-28",
+    "notes": "Source not recorded; restored at Andy's direction 2026-12-28",
+    "sha256": "67109ab85c6f44866d7156ddf55633698629896221242ebf1d37f7cc9eae3ee3"
   }
 }

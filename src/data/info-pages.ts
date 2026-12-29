@@ -1,4 +1,5 @@
 import { GCA_PAGES } from './new-content/gca-info.js';
+import { BOXER_INFO_PAGES } from './boxers-fracture-info.js';
 import { SLE_PAGES } from './new-content/sle-info.js';
 import { VASC_PAGES } from './new-content/vasc-info.js';
 import { RHEUM_DX_PAGES } from './new-content/rheum-dx.js';
@@ -9,6 +10,8 @@ import { RA_PAGES } from './new-content/ra-info.js';
 import { ETCO2_INFO_PAGES } from './new-content/etco2-info.js';
 import { ATLS_INFO_PAGES } from './new-content/atls-info.js';
 import { IVF_INFO_PAGES } from './new-content/ivf-info.js';
+import { REEXPANSION_EDEMA_INFO_PAGES } from './new-content/reexpansion-edema-info.js';
+import { MOLAR_PREGNANCY_INFO_PAGES } from './new-content/molar-pregnancy-info.js';
 // Copied from trees/febrile-neutropenia.ts: an import here would load that whole consult with every page.
 const fnpReferences = [{"num":1,"text":"Freifeld AG, Bow EJ, Sepkowitz KA, et al. Clinical practice guideline for the use of antimicrobial agents in neutropenic patients with cancer: 2010 update by the Infectious Diseases Society of America. Clin Infect Dis. 2011;52(4):e56-e93."},{"num":2,"text":"Taplitz RA, Kennedy EB, Bow EJ, et al. Outpatient management of fever and neutropenia in adults treated for malignancy: ASCO and IDSA clinical practice guideline update. J Clin Oncol. 2018;36(14):1443-1453."},{"num":3,"text":"Cefepime injection, US prescribing information (revised 5/2020). US Food and Drug Administration."},{"num":4,"text":"Piperacillin/tazobactam 4 g/0.5 g, Summary of Product Characteristics. Electronic Medicines Compendium (UK)."},{"num":5,"text":"Meronem (meropenem) IV 1 g, Summary of Product Characteristics. Electronic Medicines Compendium (UK)."}];
 // Copied from trees/spinal-epidural-abscess.ts: an import here would load that whole consult with every page.
@@ -262,7 +265,7 @@ const PRIAPISM_RETURN_PRECAUTIONS: InfoPage = {
     },
     {
       heading: 'Image Credits',
-      body: '\u2022 **Penile cross-section with clock positions and dorsal penile nerve block diagram:** original myMedKitt work (Kittech Six).',
+      body: '\u2022 **Penile cross-section:** Frank M. Corl, MS, Johns Hopkins Medical Institutions.',
     },
   ],
   citations: [
@@ -588,7 +591,7 @@ const STROKE_CONSENT_PAGE: InfoPage = {
     { num: 1, text: 'Prabhakaran S, et al. 2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke: A Guideline From the AHA/ASA. Stroke. 2026. doi:10.1161/STR.0000000000000513.' },
     { num: 2, text: 'Emberson J, et al. Effect of treatment delay, age, and stroke severity on the effects of IV alteplase for acute ischemic stroke: individual patient data meta-analysis. Lancet. 2014;384(9958):1929-1935.' },
     { num: 3, text: 'Menon BK, et al. Intravenous tenecteplase compared with alteplase for acute ischemic stroke in Canada (AcT). Lancet. 2022;400(10347):161-169.' },
-    { num: 4, text: 'Muir KW, et al. Tenecteplase versus alteplase for acute stroke within 4.5h of onset (ATTEST-2). Lancet Neurol. 2024;23(11):1096-1105.' },
+    { num: 4, text: 'Muir KW, et al. Tenecteplase versus alteplase for acute stroke within 4.5h of onset (ATTEST-2). Lancet Neurol. 2024;23(11):1087-1096.' },
     { num: 5, text: 'Ma H, et al. Thrombolysis Guided by Perfusion Imaging up to 9 Hours after Onset of Stroke (EXTEND). N Engl J Med. 2019;380(19):1795-1803.' },
   ],
 };
@@ -732,7 +735,7 @@ const EPSS_MEASUREMENT_PAGE: InfoPage = {
     },
     {
       heading: 'Image Credits',
-      body: '\u2022 **PLAX plane drawing:** Patrick J. Lynch, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Heart_lpla_echocardiography_diagram.jpg). [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/). Unmodified (resized).\n\u2022 **Subcostal plane drawing:** Patrick J. Lynch, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Heart_subcostal_echocardiography_view.jpg). [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/). Unmodified (resized).\n\u2022 **Apical four-chamber view:** Patrick J. Lynch and C. Carl Jaffe, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Apical_4_chamber_view.png). [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/). Unmodified.\n\u2022 **PLAX M-mode echocardiogram:** Kjetil Lenes, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:PLAX_Mmode.jpg). Public domain.\n\u2022 **FoCUS probe positions diagram:** original myMedKitt work (Kittech Six).',
+      body: '\u2022 **PLAX plane drawing:** Patrick J. Lynch, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Heart_lpla_echocardiography_diagram.jpg). [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/). Unmodified (resized).\n\u2022 **Subcostal plane drawing:** Patrick J. Lynch, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Heart_subcostal_echocardiography_view.jpg). [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/). Unmodified (resized).\n\u2022 **Apical four-chamber view:** Patrick J. Lynch and C. Carl Jaffe, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Apical_4_chamber_view.png). [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/). Unmodified.\n\u2022 **PLAX M-mode echocardiogram:** Kjetil Lenes, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:PLAX_Mmode.jpg). Public domain.\n\u2022 **FoCUS overview diagram:** Patrick J. Lynch, Wikimedia Commons.',
     },
   ],
   citations: [
@@ -1751,10 +1754,6 @@ const PRECIP_DELIVERY_SUMMARY: InfoPage = {
       heading: 'Stage 3 — Placenta & Postpartum',
       body: '• [Trained clinician: gentle cord traction + upward uterine counter-traction above pubic symphysis — never force](#/node/precip-placenta)\n• [Inspect placenta for completeness — save for pathology](#/node/precip-placenta-exam)\n• [Assess lacerations: repair 1st/2nd degree, defer 3rd/4th to OB](#/node/precip-lacerations)\n• [Monitor mom × 1 hour: uterine tone, bleeding, vitals q15 min](#/node/precip-complete)',
     },
-    {
-      heading: 'Image Credits',
-      body: '\u2022 **Fetal station diagram and cervical effacement and dilation diagram:** original myMedKitt work (Kittech Six).',
-    },
   ],
   citations: [
     { num: 3, text: 'WHO. Consolidated guidelines for postpartum haemorrhage. 2025. https://www.ncbi.nlm.nih.gov/books/NBK619233/' },
@@ -1977,7 +1976,7 @@ const SD_SUMMARY: InfoPage = {
     },
     {
       heading: 'Image Credits',
-      body: '\u2022 **McRoberts maneuver diagram:** original myMedKitt work (Kittech Six).\n\u2022 **Rotational maneuvers (Rubin, Woods screw) diagram:** original myMedKitt work (Kittech Six).',
+      body: '\u2022 **Rotational maneuvers (Rubin, Woods screw) diagram:** original myMedKitt work (Kittech Six).',
     },
   ],
   citations: [
@@ -2019,7 +2018,7 @@ const AFIB_STOP: InfoPage = {
     },
     {
       heading: '🛑 Do NOT forget to check TSH',
-      body: 'Thyrotoxicosis is a reversible cause of AFib. Rate control will fail if hyperthyroidism is not treated. [Check TSH + troponin in ALL patients](#/node/afib-workup).',
+      body: 'Thyrotoxicosis is a reversible cause of AFib. Rate control will fail if hyperthyroidism is not treated. [Check TSH + troponin in ALL patients](#/node/afib-start).',
     },
     {
       heading: '🛑 Do NOT discharge new AFib without cardiology follow-up',
@@ -2121,7 +2120,7 @@ const K_SUMMARY: InfoPage = {
     },
     {
       heading: '2. Severe HyperK — Temporize (all simultaneously)',
-      body: '• [IV Calcium (Gluconate 3g or Chloride 1g) — membrane stabilization](#/node/k-hyper-calcium)\n• [Regular Insulin 5 units IV (10 units if normal renal function AND adequate glucose) + 25 g dextrose — K+ shift; check glucose at 30/60/120/240 min](#/node/k-hyper-insulin)\n• [Terbutaline 0.5 mg SQ or Albuterol 10–20 mg neb — K+ shift](#/node/k-hyper-beta2)',
+      body: '• [IV Calcium (Gluconate 3g or Chloride 1g) — membrane stabilization](#/node/k-hyper-calcium)\n• [Regular Insulin 5 units IV (10 units if normal renal function AND adequate glucose) + 25 g dextrose — K+ shift; check glucose at 30, 60, 90 and 120 min, then hourly to 6 h](#/node/k-hyper-insulin)\n• [Terbutaline 0.5 mg SQ or Albuterol 10–20 mg neb — K+ shift](#/node/k-hyper-beta2)',
     },
     {
       heading: '3. Volume Resuscitate',
@@ -2320,10 +2319,6 @@ const PTX_SUMMARY: InfoPage = {
       heading: 'Step 4: M-Mode',
       body: '• [Barcode/stratosphere sign → highly suggestive (no lung movement)](#/node/ptx-mmode)\n• [Seashore sign → normal lung movement, reassess findings](#/node/ptx-reassess)',
     },
-    {
-      heading: 'Image Credits',
-      body: '\u2022 **Lung ultrasound anatomy and M-mode seashore/barcode diagrams:** original myMedKitt work (Kittech Six).',
-    },
   ],
   citations: [
     { num: 1, text: 'Lichtenstein DA, et al. Ultrasound Diagnosis of Occult Pneumothorax. Crit Care Med. 2005.' },
@@ -2370,10 +2365,6 @@ const NRP_SUMMARY: InfoPage = {
     {
       heading: '7. Post-Resuscitation',
       body: '• [APGAR at 1, 5, 10 min — normothermia 36.5-37.5°C](#/node/nrp-postresus)\n• [Glucose monitoring, NICU transfer, therapeutic hypothermia criteria](#/node/nrp-postresus)\n• [Family communication and team debrief](#/node/nrp-postresus)',
-    },
-    {
-      heading: 'Image Credits',
-      body: '• **Umbilical cord cross-section (UVC procedure):** original myMedKitt work (Kittech Six).',
     },
   ],
   citations: [
@@ -2422,10 +2413,6 @@ const DR_SUMMARY: InfoPage = {
     {
       heading: '8. Post-Reduction',
       body: '• [X-ray: 2nd metacarpal line parallel to radius, cast index <0.80](#/node/dr-post-xray)\n• ["Straight cast = crooked bone" — round cast = inadequate mold](#/node/dr-post-xray)\n• [If inadequate: remove cast, top up analgesia, re-attempt full TRAMP](#/node/dr-re-attempt)\n• [If 2 attempts fail → ortho consult](#/node/dr-re-attempt)',
-    },
-    {
-      heading: 'Image Credits',
-      body: '\u2022 **Reduction steps diagram and hematoma block diagram:** original myMedKitt work (Kittech Six).',
     },
   ],
   citations: [
@@ -2559,7 +2546,7 @@ const SPLINT_SUMMARY: InfoPage = {
     },
     {
       heading: 'Image Credits',
-      body: '\u2022 **Sugar-tong splint diagram:** original myMedKitt work (Kittech Six).\n\u2022 **Ulnar gutter splint diagram:** original myMedKitt work (Kittech Six).',
+      body: '\u2022 **Ulnar gutter splint photographs:** Kaynak et al., Fig. 1, [BMC Musculoskeletal Disorders](https://doi.org/10.1186/s12891-019-2556-6), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), unchanged.',
     },
   ],
   citations: [
@@ -3109,7 +3096,7 @@ const BURNS_SUMMARY: InfoPage = {
     },
     {
       heading: 'Image Credits',
-      body: '• **Burn depth diagram:** original myMedKitt work (Kittech Six).\n• **Rule of Nines (adult):** Jmarchn, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Wallace_rule_of_nines-en.svg). [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Unmodified.\n• **Lund-Browder diagram:** U.S. Department of Health and Human Services (REMM), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lund-Browder_chart-burn_injury_area.PNG). Public domain.\n• **Escharotomy incision lines:** MillaAndriana08, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Escharatomy_and_fasciotomy_milla_andriana.svg). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Unmodified.',
+      body: '• **Rule of Nines (adult):** Jmarchn, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Wallace_rule_of_nines-en.svg). [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Unmodified.\n• **Lund-Browder diagram:** U.S. Department of Health and Human Services (REMM), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lund-Browder_chart-burn_injury_area.PNG). Public domain.\n• **Escharotomy incision lines:** MillaAndriana08, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Escharatomy_and_fasciotomy_milla_andriana.svg). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Unmodified.',
     },
   ],
   citations: [
@@ -3777,10 +3764,6 @@ const AUB_SURGICAL: InfoPage = {
       heading: 'Hysterectomy',
       body: '**Definitive treatment** for controlling heavy bleeding. Reserved for:\n\u2022 Failure of all medical and less-invasive surgical options\n\u2022 Completed childbearing\n\u2022 Known malignancy\n\u2022 Patient preference after counseling\n\nMay be performed vaginally, laparoscopically, or via laparotomy depending on clinical context.',
     },
-    {
-      heading: 'Image Credits',
-      body: '\u2022 **Intrauterine balloon tamponade diagram:** original myMedKitt work (Kittech Six).',
-    },
   ],
   citations: [
     { num: 1, text: 'ACOG Committee Opinion No. 557. Management of Acute AUB. Obstet Gynecol. 2013;121(4):891-896.' },
@@ -4231,7 +4214,7 @@ const DIARRHEA_SUMMARY: InfoPage = {
     },
     {
       heading: 'Diagnostics & Treatment',
-      body: '• [Selective lab testing — fecal markers, stool culture, C. diff toxin](#/node/diarrhea-labs)\n• [C. difficile — stop offending abx, oral vancomycin first-line](#/node/diarrhea-cdiff)\n• [Traveler\'s diarrhea — fluoroquinolone or azithromycin ± loperamide](#/node/diarrhea-travelers)\n• [Mild/self-limited — ORS, loperamide, ondansetron PRN](#/node/diarrhea-mild)\n• [Empiric antibiotics — ciprofloxacin (adults), TMP-SMX (children)](#/node/diarrhea-empiric-abx)',
+      body: '• [Selective lab testing — fecal markers, stool culture, C. diff toxin](#/node/diarrhea-labs)\n• [C. difficile — stop offending abx, fidaxomicin preferred](#/node/diarrhea-cdiff)\n• [Traveler\'s diarrhea — fluoroquinolone or azithromycin ± loperamide](#/node/diarrhea-travelers)\n• [Mild/self-limited — ORS, loperamide, ondansetron PRN](#/node/diarrhea-mild)\n• [Empiric antibiotics — ciprofloxacin (adults), TMP-SMX (children)](#/node/diarrhea-empiric-abx)',
     },
     {
       heading: 'Special Populations & Disposition',
@@ -4318,7 +4301,7 @@ const DIARRHEA_ABX_CRITERIA: InfoPage = {
   sections: [
     {
       heading: 'When to Give Empiric Antibiotics',
-      body: '**1. Fever >38.5°C (101.3°F)** PLUS one of:\n• Guaiac-positive stools\n• Fecal leukocytes or fecal lactoferrin positive\n\n**2. Acute dysentery** (bloody diarrhea with fever and cramping)\n\n**3. Moderate-to-severe traveler\'s diarrhea**\n\n**4. Diarrhea lasting >48 hours** (higher probability of non-viral cause)\n\n**5. Nosocomial diarrhea** with suspected C. difficile — stop offending antibiotic, start metronidazole or vancomycin',
+      body: '**1. Fever >38.5°C (101.3°F)** PLUS one of:\n• Guaiac-positive stools\n• Fecal leukocytes or fecal lactoferrin positive\n\n**2. Acute dysentery** (bloody diarrhea with fever and cramping)\n\n**3. Moderate-to-severe traveler\'s diarrhea**\n\n**4. Diarrhea lasting >48 hours** (higher probability of non-viral cause)\n\n**5. Nosocomial diarrhea** with suspected C. difficile — stop offending antibiotic, start fidaxomicin (preferred) or oral vancomycin',
     },
     {
       heading: 'When NOT to Give Antibiotics',
@@ -4332,8 +4315,8 @@ const DIARRHEA_ABX_CRITERIA: InfoPage = {
         { drug: 'Azithromycin 1g PO ×1 or 500 mg daily ×3d', regimen: 'SE Asia travel (fluoroquinolone-resistant Campylobacter >80%)' },
         { drug: 'TMP-SMX (Bactrim DS) BID × 3-5d', regimen: 'Children — first-line empiric therapy' },
         { drug: 'Metronidazole 250 mg PO TID × 7-10d', regimen: 'Persistent diarrhea 2-4 weeks (covers Giardia)' },
-        { drug: 'Vancomycin 125 mg PO QID × 10-14d', regimen: 'C. difficile — first-line (preferred over metronidazole)' },
-        { drug: 'Metronidazole 500 mg PO TID × 10-14d', regimen: 'C. difficile — alternative for non-severe cases' },
+        { drug: 'Fidaxomicin 200 mg PO BID × 10d', regimen: 'C. difficile — preferred (IDSA/SHEA 2021)' },
+        { drug: 'Vancomycin 125 mg PO QID × 10d', regimen: 'C. difficile — alternative if fidaxomicin unavailable' },
       ],
     },
     {
@@ -4472,10 +4455,6 @@ const FT_SUMMARY: InfoPage = {
     {
       heading: 'Disposition',
       body: '• [PUL → discharge with 48h beta-hCG recheck](#/node/ft-dispo-pul)\n• [Miscarriage → discharge with management plan + grief resources](#/node/ft-dispo-miscarriage)\n• [NVP → discharge with prescriptions if tolerating PO](#/node/ft-dispo-nvp)\n• [Admit: ruptured ectopic, pyelonephritis, appendicitis, hyperemesis, septic abortion](#/node/ft-dispo-general)',
-    },
-    {
-      heading: 'Image Credits',
-      body: '\u2022 **Ectopic pregnancy implantation sites:** original myMedKitt work (Kittech Six). Tubal figure (97.72%) from Breen, 1970.',
     },
   ],
   citations: [
@@ -5483,10 +5462,6 @@ const CHEST_TUBE_DISCHARGE: InfoPage = {
       heading: 'Important Reminders',
       body: '\u2022 A collapsed lung can happen again \u2014 about 30% chance within the first year\n\u2022 Seek immediate care if you develop sudden chest pain or shortness of breath in the future\n\u2022 Tall, thin individuals and smokers are at higher risk for recurrence',
     },
-    {
-      heading: 'Image Credits',
-      body: '\u2022 **Triangle of safety, over-the-rib diagram and three-bottle drainage system:** original myMedKitt work (Kittech Six).',
-    },
   ],
   citations: [
     { num: 1, text: 'MacDuff A, et al. Management of Spontaneous Pneumothorax: British Thoracic Society Pleural Disease Guideline. Thorax. 2010;65(Suppl 2):ii18-ii31.' },
@@ -5793,7 +5768,7 @@ const STEMI_SUMMARY: InfoPage = {
     },
     {
       heading: 'Image Credits',
-      body: '\u2022 **LBBB ECG with excessively discordant ST elevation in V2:** Doc James, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sgarbossa2026.jpg). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Unmodified.\n\u2022 **Sgarbossa criteria diagram, 12-lead territory map, posterior lead placement, right-sided lead placement:** original myMedKitt work.\n\u2022 **Inferior STEMI ECG:** James Heilman, MD, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:IandRStemi.JPG). [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Resized.\n\u2022 **Anterolateral STEMI ECG:** James Heilman, MD, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:AnteriorLateralMI.jpg). [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Resized.\n\u2022 **Inferior STEMI ECG with V4R:** Andrewmeyerson, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:ST_Segment_Elevation_Myocardial_Infarction_Unlabeled.jpg). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Resized.',
+      body: '\u2022 **LBBB ECG with excessively discordant ST elevation in V2:** Doc James, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sgarbossa2026.jpg). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Unmodified.\n\u2022 **Inferior STEMI ECG:** James Heilman, MD, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:IandRStemi.JPG). [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Resized.\n\u2022 **Anterolateral STEMI ECG:** James Heilman, MD, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:AnteriorLateralMI.jpg). [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Resized.\n\u2022 **Inferior STEMI ECG with V4R:** Andrewmeyerson, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:ST_Segment_Elevation_Myocardial_Infarction_Unlabeled.jpg). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Resized.',
     },
   ],
   citations: [],
@@ -6401,7 +6376,7 @@ const DELIRIUM_SUMMARY: InfoPage = {
     },
     {
       heading: 'Pharmacological Management',
-      body: '• [Young adult: haloperidol 5-10 mg IM + midazolam, OR droperidol 5 mg, OR olanzapine 10 mg IM](#/node/del-young-adult)\n• [Elderly: half-dose antipsychotic, AVOID benzodiazepines](#/node/del-elderly)\n• [Parkinson\'s/Lewy Body: quetiapine 12.5-25 mg PO (lowest D2 affinity)](#/node/del-parkinsons)\n• [Intoxication/withdrawal: benzodiazepines preferred](#/node/del-intox-withdrawal)\n• [Excited delirium: cool, fluids, midazolam/ketamine, monitor for rhabdo](#/node/del-exds-mgmt)',
+      body: '• [Young adult: haloperidol 5-10 mg IM + midazolam, OR droperidol 5 mg, OR olanzapine 10 mg IM](#/node/del-young-adult)\n• [Elderly: half-dose antipsychotic, AVOID benzodiazepines](#/node/del-elderly)\n• [Parkinson\'s/Lewy Body: quetiapine 12.5-25 mg PO (lowest D2 affinity)](#/node/del-parkinsons)\n• [Intoxication/withdrawal: benzodiazepines preferred](#/node/del-intox-withdrawal)\n• [Hyperactive delirium: cool, fluids, midazolam/ketamine, monitor for rhabdo](#/node/del-exds-mgmt)',
     },
     {
       heading: 'Monitoring & Disposition',
@@ -10471,7 +10446,7 @@ const ACR_REVERSAL_SUMMARY: InfoPage = {
     },
     {
       heading: 'tPA / Thrombolytics',
-      body: '**Reversal:** [TXA](#/drug/tranexamic-acid/tpa reversal) 1 g IV load + 1 g/hr OR [Aminocaproic acid](#/drug/aminocaproic-acid/tpa reversal) 4-5 g IV + 1 g/hr\n**Plus:** Cryoprecipitate 10 units (target fibrinogen >150-200 mg/dL)\n**Optional:** FFP ~2 units | Platelets if thrombocytopenic\n**Pearl:** tPA is gone in minutes, but clotting factor depletion persists. Target fibrinogen >200 for ICH.',
+      body: '**Reversal:** Cryoprecipitate 10 units IV (fibrinogen goal at least 150 mg/dL). [TXA](#/drug/tranexamic-acid/tpa reversal) 1 g IV over 10 min, once, OR [Aminocaproic acid](#/drug/aminocaproic-acid/tpa reversal) 4-5 g IV over 1 hour then 1 g/hour.\n**Optional:** FFP ~2 units | Platelets if thrombocytopenic\n**Pearl:** tPA is gone in minutes, but clotting factor depletion persists.',
     },
     {
       heading: 'Antiplatelet Agents',
@@ -10482,6 +10457,8 @@ const ACR_REVERSAL_SUMMARY: InfoPage = {
     { num: 1, text: 'Greenberg SM, et al. 2022 AHA/ASA Guideline for Spontaneous ICH. Stroke. 2022;53(7):e282-e361.' },
     { num: 2, text: 'Farkas J. Anticoagulant Reversal. IBCC. Updated April 25, 2025.' },
     { num: 3, text: 'Cuker A, et al. Reversal of DOACs: Anticoagulation Forum Guidance. Am J Hematol. 2019;94(6):697-709.' },
+    { num: 4, text: 'Prabhakaran S, et al. 2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke: AHA/ASA. Stroke. 2026;57:e316-e436. Table 5. doi:10.1161/STR.0000000000000513' },
+    { num: 5, text: 'Frontera JA, et al. Guideline for Reversal of Antithrombotics in Intracranial Hemorrhage (NCS/SCCM). Neurocrit Care. 2016;24:6-46.' },
   ],
 };
 
@@ -10553,7 +10530,7 @@ const ACR_COAG_LABS: InfoPage = {
     },
     {
       heading: 'tPA / Thrombolytics',
-      body: '**Order:** INR, PTT, Fibrinogen, CBC\n• Don\'t wait for results before giving reversal to actively bleeding patients\n• Fibrinogen is the critical lab — target >150-200 mg/dL (>200 for ICH)\n• Consider TEG for comprehensive hemostasis assessment\n• Each 10 units cryoprecipitate raises fibrinogen ~50 mg/dL',
+      body: '**Order:** INR, PTT, Fibrinogen, CBC\n• Don\'t wait for results before giving reversal to actively bleeding patients\n• Fibrinogen is the critical lab — goal at least 150 mg/dL\n• Consider TEG for comprehensive hemostasis assessment\n• Each 10 units cryoprecipitate raises fibrinogen ~50 mg/dL',
     },
     {
       heading: 'Antiplatelet Agents',
@@ -10568,6 +10545,7 @@ const ACR_COAG_LABS: InfoPage = {
     { num: 1, text: 'Gosselin RC, Cuker A. Assessing DOACs in the Clinical Laboratory. Clin Lab Med. 2024;44(3):551-562.' },
     { num: 2, text: 'Levy JH, et al. Reversal of DOACs: ISTH SSC Guidance. J Thromb Haemost. 2024;22(10):2889-2899.' },
     { num: 3, text: 'Farkas J. Anticoagulant Reversal. IBCC. Updated April 25, 2025.' },
+    { num: 4, text: 'Prabhakaran S, et al. 2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke: AHA/ASA. Stroke. 2026;57:e316-e436. Table 5. doi:10.1161/STR.0000000000000513' },
   ],
 };
 
@@ -10907,7 +10885,7 @@ const EPISTAXIS_SUMMARY: InfoPage = {
     },
     {
       heading: 'Image Credits',
-      body: '\u2022 **Nose-pinch and Kiesselbach plexus diagrams:** original myMedKitt work (Kittech Six).',
+      body: '\u2022 **Nose-pinch and Kiesselbach plexus images:** WikEM (CC).',
     },
   ],
   citations: [
@@ -10951,7 +10929,7 @@ const DENTAL_TRAUMA_STEPS: InfoPage = {
     },
     {
       heading: 'Image Credits',
-      body: '\u2022 **Tooth layers and Ellis fracture depth diagram:** original myMedKitt work (Kittech Six).',
+      body: '\u2022 **Tooth anatomy image:** WikEM (CC).',
     },
   ],
   citations: [
@@ -10999,7 +10977,7 @@ const PTA_STEPS: InfoPage = {
     },
     {
       heading: 'Image Credits',
-      body: '\u2022 **Peritonsillar abscess photograph:** James Heilman, MD, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:PeritonsilarAbsess.jpg). [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Resized.\n\u2022 **Peritonsillar abscess anatomy diagram:** original myMedKitt work (Kittech Six).',
+      body: '\u2022 **Peritonsillar abscess photograph:** James Heilman, MD, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:PeritonsilarAbsess.jpg). [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Resized.',
     },
   ],
   citations: [
@@ -11889,7 +11867,7 @@ const DAB_SUMMARY: InfoPage = {
     },
     {
       heading: 'Image Credits',
-      body: '\u2022 **Mallampati classes, 3-3-2 rule, laryngeal handshake and vertical incision diagrams:** original myMedKitt work (Kittech Six).',
+      body: '\u2022 **Mallampati classes diagram:** original myMedKitt work (Kittech Six).',
     },
   ],
   citations: [
@@ -13641,7 +13619,7 @@ const VF_DSD: InfoPage = {
     },
     {
       heading: 'Evidence (DOSE-VF Trial, NEJM 2022)',
-      body: '• **N=405**, refractory shockable OHCA, 6 Ontario paramedic services\n• **Cluster-randomised, open-label, 3-group crossover:** standard AL shocks vs vector change (VC) vs DSED, applied after 3 consecutive standard shocks\n\n| Outcome | DSED | Standard |\n|---------|------|----------|\n| Survival to discharge | **30.4%** — RR 2.21 (95% CI 1.33-3.67) | 13.3% |\n| Good neuro outcome (mRS ≤2) | **27.4%** — RR 2.21 (1.26-3.88) | 11.2% |\n| ROSC | **46.4%** — RR 1.72 (1.22-2.42) | 26.5% |\n| VF termination | **84.0%** — RR 1.25 (1.09-1.44) | 67.6% |\n\nVector change alone: survival 21.7%, RR 1.71 (1.01-2.88).\n\n**⚠️ What the trial did NOT show — read before generalising:**\n• **Stopped early** because COVID disrupted enrolment; it never reached its planned sample size\n• The **as-treated analysis was much weaker: RR 1.38 (0.90-2.11)** — the confidence interval crosses 1. The headline effect comes from the intention-to-treat and per-protocol analyses.\n• Open-label, single EMS system, cluster-randomised — not blinded\n• No data on the optimal number of DSED attempts, or on in-hospital arrest\n\n**Guideline positioning:** ILCOR (Nov 2023) — DSED **"may be considered"; weak recommendation, low-certainty evidence.** 2025 AHA — usefulness **"not established."** This is a reasonable thing to do in refractory VF, not a standard of care.',
+      body: '• **N=405**, refractory shockable OHCA, 6 Ontario paramedic services\n• **Cluster-randomised, open-label, 3-group crossover:** standard AL shocks vs vector change (VC) vs DSED, applied after 3 consecutive standard shocks\n\n| Outcome | DSED | Standard |\n|---------|------|----------|\n| Survival to discharge | **30.4%** — RR 2.21 (95% CI 1.33-3.67) | 13.3% |\n| Good neuro outcome (mRS ≤2) | **27.4%** — RR 2.21 (1.26-3.88) | 11.2% |\n| ROSC | **46.4%** — RR 1.72 (1.22-2.42) | 26.5% |\n| VF termination | **84.0%** — RR 1.25 (1.09-1.44) | 67.6% |\n\nVector change alone: survival 21.7%, RR 1.71 (1.01-2.88).\n\n**⚠️ What the trial did NOT show — read before generalising:**\n• **Stopped early** because COVID disrupted enrolment; it never reached its planned sample size\n• Open-label, single EMS system, cluster-randomised — not blinded\n• No data on the optimal number of DSED attempts, or on in-hospital arrest\n\n**Guideline positioning:** ILCOR CoSTR 2022-23 — DSED **"may be considered"; weak recommendation, low-certainty evidence.** 2025 AHA — usefulness **"not established."** This is a reasonable thing to do in refractory VF, not a standard of care.',
     },
   ],
   citations: [
@@ -13802,7 +13780,7 @@ const LP_PARAMEDIAN_STEPS: InfoPage = {
     {
       heading: '2. Entry Point',
       body: 'From the center of the target interspace: **2 cm lateral** and **2 cm caudal**. [2]',
-      image: { src: 'images/lumbar-puncture/lp-paramedian-step2-entry.svg', alt: 'Entry point 2 cm lateral and 2 cm caudal to the center of the L5-S1 interlaminar window', caption: 'Entry 2 cm lateral and 2 cm caudal to the center of the target interspace.' },
+      image: { src: 'images/lumbar-puncture/lp-paramedian-entry-photo.jpg', alt: 'Skeleton model of the lower lumbar spine and pelvis with the entry point marked 2 cm lateral and 2 cm caudal', caption: 'Entry 2 cm lateral and 2 cm caudal to the center of the target interspace.' },
     },
     {
       heading: '3. Anesthesia',
@@ -13827,7 +13805,7 @@ const LP_PARAMEDIAN_STEPS: InfoPage = {
     },
     {
       heading: 'Image Credits',
-      body: '\u2022 **Paramedian landmark, entry point and trajectory illustrations:** original myMedKitt work (Kittech Six), AI-made art with vector labels.',
+      body: '\u2022 **Paramedian landmark and trajectory illustrations:** original myMedKitt work (Kittech Six), AI-made art with vector labels.',
     },
   ],
   citations: [
@@ -14556,7 +14534,7 @@ const COAG_STEPS_SUMMARY: InfoPage = {
     },
     {
       heading: '5. Reversible Treatments',
-      body: '\u2022 **Vitamin K / warfarin** \u2014 vitamin K 10 mg IV + 4F-PCC (fixed 1000 IU per PROPER-3, or INR-tiered 25-50 u/kg) if bleeding\n\u2022 **Dabigatran** \u2014 idarucizumab 5 g IV (RE-VERSE AD)\n\u2022 **FXa-DOAC** \u2014 4F-PCC (off-label for DOACs): 25-50 units/kg IV bolus; use the higher end for life-threatening or intracranial bleeding (50 units/kg), maximum and repeat dosing per institutional protocol. Andexanet alfa is no longer marketed in the US.\n\u2022 **Heparin** \u2014 protamine 1 mg per 100 units\n\u2022 **Low fibrinogen** \u2014 cryo 10 units (or 0.06 u/kg) raises 0.5-1 g/L\n\u2022 **Hemophilia A/B** \u2014 recombinant factor concentrate; DDAVP for mild hem A\n\u2022 **vWD** \u2014 DDAVP (type 1) or vWF/FVIII concentrate\n\u2022 **Hyperfibrinolysis** \u2014 tranexamic acid 1 g IV',
+      body: '\u2022 **Vitamin K / warfarin** \u2014 vitamin K 10 mg IV + 4F-PCC 25-50 u/kg by INR if bleeding (fixed 1000 IU dosing did not prove non-inferior in PROPER3)\n\u2022 **Dabigatran** \u2014 idarucizumab 5 g IV (RE-VERSE AD)\n\u2022 **FXa-DOAC** \u2014 4F-PCC (off-label for DOACs): 25-50 units/kg IV bolus; use the higher end for life-threatening or intracranial bleeding (50 units/kg), maximum and repeat dosing per institutional protocol. Andexanet alfa is no longer marketed in the US.\n\u2022 **Heparin** \u2014 protamine 1 mg per 100 units\n\u2022 **Low fibrinogen** \u2014 cryo 10 units (or 0.06 u/kg) raises 0.5-1 g/L\n\u2022 **Hemophilia A/B** \u2014 recombinant factor concentrate; DDAVP for mild hem A\n\u2022 **vWD** \u2014 DDAVP (type 1) or vWF/FVIII concentrate\n\u2022 **Hyperfibrinolysis** \u2014 tranexamic acid 1 g IV',
     },
     {
       heading: '6. Special Populations',
@@ -21002,10 +20980,6 @@ const VT_SUMMARY: InfoPage = {
       heading: '5. Post-Conversion & Disposition',
       body: '• [Post-conversion checklist — 12-lead, electrolytes, troponin, echo, structural workup](#/node/vt-converted)\n• [Recurrent VT management — antiarrhythmic infusion, EP consult, ICD eval](#/node/vt-recurrent)\n• [Disposition — ICU vs CCU, EP consult for ablation/ICD](#/node/vt-disposition)',
     },
-    {
-      heading: 'Image Credits',
-      body: '\u2022 **Monomorphic VT rhythm strip:** simulated strip, original myMedKitt work (Kittech Six).',
-    },
   ],
   citations: [
     { num: 1, text: 'Al-Khatib SM, et al. 2017 AHA/ACC/HRS Guideline for Management of Patients With Ventricular Arrhythmias. Circulation. 2018;138(13):e272-e391.' },
@@ -22992,7 +22966,7 @@ const ALT_STEPS_SUMMARY: InfoPage = {
   subtitle: 'ED Evaluation & Management',
   sections: [
     {
-      body: '**Step 1: [Initial Assessment](#/node/alt-start)**\n• Altitude exposure history (current, recent, rate of ascent)\n• Time at altitude, acclimatization attempts\n• Prior altitude illness\n• Risk factors: rapid ascent, sleeping at altitude, exertion\n\n**Step 2: [AMS Assessment](#/node/alt-ams-assessment)**\n• Lake Louise Score (headache + GI/fatigue/dizziness)\n• Score 3-5 = Mild AMS\n• Score 6+ = Moderate-Severe AMS\n• Any ataxia = HACE, not AMS\n\n**Step 3: [HACE Evaluation](#/node/alt-hace)**\n• Ataxia (heel-to-toe walk) or AMS + mental status change\n• Medical emergency — descend immediately\n• Dexamethasone 8mg then 4mg q6h\n\n**Step 4: [HAPE Evaluation](#/node/alt-hape)**\n• Dyspnea at rest, cough, hypoxia\n• Crackles, tachypnea, tachycardia\n• Medical emergency — descend + O2\n• Nifedipine 30mg SR q12h\n\n**Step 5: [Disposition](#/node/alt-disposition)**\n• HACE/HAPE: descent mandatory, consider evacuation\n• Severe AMS: descend, dexamethasone, acetazolamide\n• Mild AMS: stop ascent, symptomatic treatment\n\n**Key Medications:**\n• Acetazolamide 250mg PO BID (acclimatization)\n• Dexamethasone 4mg q6h (HACE, severe AMS)\n• Nifedipine 30mg SR q12h (HAPE)',
+      body: '**Step 1: [Initial Assessment](#/node/alt-start)**\n• Altitude exposure history (current, recent, rate of ascent)\n• Time at altitude, acclimatization attempts\n• Prior altitude illness\n• Risk factors: rapid ascent, sleeping at altitude, exertion\n\n**Step 2: [AMS Assessment](#/node/alt-ams-assessment)**\n• Lake Louise Score (headache + GI/fatigue/dizziness)\n• Score 3-5 = Mild AMS\n• Score 6+ = Moderate-Severe AMS\n• Any ataxia = HACE, not AMS\n\n**Step 3: [HACE Evaluation](#/node/alt-hace)**\n• Ataxia (heel-to-toe walk) or AMS + mental status change\n• Medical emergency — descend immediately\n• Dexamethasone 8mg then 4mg q6h\n\n**Step 4: [HAPE Evaluation](#/node/alt-hape)**\n• Dyspnea at rest, cough, hypoxia\n• Crackles, tachypnea, tachycardia\n• Medical emergency — descend + O2\n• Nifedipine 30mg SR q12h\n\n**Step 5: [Disposition](#/node/alt-disposition)**\n• HACE/HAPE: descent mandatory, consider evacuation\n• Severe AMS: descend, dexamethasone, acetazolamide\n• Mild AMS: stop ascent, symptomatic treatment\n\n**Key Medications:**\n• Acetazolamide 125mg PO BID (prevention); 250mg PO BID (treatment)\n• Dexamethasone 4mg q6h (HACE, severe AMS)\n• Nifedipine 30mg SR q12h (HAPE)',
     },
   ],
   citations: [
@@ -23254,7 +23228,7 @@ const CHEMO_REGIMENS_PAGE: InfoPage = {
     },
     {
       heading: 'CAR-T CELL THERAPY (FDA-Approved 2017-2024)',
-      body: '| Agent | Target | Indication | First-dose CRS Rate | ICANS Rate |\n|-------|--------|-----------|---------------------|------------|\n| **Tisagenlecleucel (Kymriah)** | CD19 | r/r B-ALL <26y, DLBCL, FL | 77% | 39% |\n| **Axicabtagene ciloleucel (Yescarta)** | CD19 | r/r DLBCL, FL, HGBL | 92% | 67% |\n| **Brexucabtagene autoleucel (Tecartus)** | CD19 | r/r MCL, B-ALL adult | 91% | 81% |\n| **Lisocabtagene maraleucel (Breyanzi)** | CD19 | r/r DLBCL, CLL/SLL | 42% (lower) | 30% |\n| **Idecabtagene vicleucel (Abecma)** | BCMA | r/r MM (\u22654 prior lines) | 85% | 18% |\n| **Ciltacabtagene autoleucel (Carvykti)** | BCMA | r/r MM | 95% | 17%, but prolonged |\n\n**Pearls for the ED:**\n\u2022 [CRS Grading Tool](#/calculator/crs-grade) and [ICE/ICANS Tool](#/calculator/ice-icans) at bedside.\n\u2022 [Full CRS / ICANS Protocol](#/info/crs-icans-protocol) for treatment ladder.\n\u2022 CAR-T patients are often profoundly cytopenic for weeks-months post-infusion \u2014 fever \u2192 always pan-culture + broad-spectrum antibiotics + heme/onc consult.\n\u2022 BCMA-targeted (ide-cel, cilta-cel) has higher rate of delayed neurotoxicity and parkinsonism (months out).\n\u2022 Hypogammaglobulinemia is universal \u2014 IVIG replacement common.',
+      body: '| Agent | Target | Indication | First-dose CRS Rate | ICANS Rate |\n|-------|--------|-----------|---------------------|------------|\n| **Tisagenlecleucel (Kymriah)** | CD19 | r/r B-ALL <26y, DLBCL, FL | 77% | 39% |\n| **Axicabtagene ciloleucel (Yescarta)** | CD19 | r/r DLBCL, FL, HGBL | 94% | 87% |\n| **Brexucabtagene autoleucel (Tecartus)** | CD19 | r/r MCL, B-ALL adult | 91% | 81% |\n| **Lisocabtagene maraleucel (Breyanzi)** | CD19 | r/r DLBCL, CLL/SLL | 42% (lower) | 30% |\n| **Idecabtagene vicleucel (Abecma)** | BCMA | r/r MM (≥2 prior lines incl. IMiD, PI, anti-CD38) | 85% | 18% |\n| **Ciltacabtagene autoleucel (Carvykti)** | BCMA | r/r MM | 95% | 17%, but prolonged |\n\nRates are label/pivotal-trial approximations.\n\n**Pearls for the ED:**\n\u2022 [CRS Grading Tool](#/calculator/crs-grade) and [ICE/ICANS Tool](#/calculator/ice-icans) at bedside.\n\u2022 [Full CRS / ICANS Protocol](#/info/crs-icans-protocol) for treatment ladder.\n\u2022 CAR-T patients are often profoundly cytopenic for weeks-months post-infusion \u2014 fever \u2192 always pan-culture + broad-spectrum antibiotics + heme/onc consult.\n\u2022 BCMA-targeted (ide-cel, cilta-cel) has higher rate of delayed neurotoxicity and parkinsonism (months out).\n\u2022 Hypogammaglobulinemia is universal \u2014 IVIG replacement common.',
     },
     {
       heading: 'BISPECIFIC T-CELL ENGAGERS (BiTEs)',
@@ -23265,7 +23239,7 @@ const CHEMO_REGIMENS_PAGE: InfoPage = {
       body: '| Agent | Target / Payload | Indication | Watch For |\n|-------|------------------|-----------|-----------|\n| **Trastuzumab deruxtecan (Enhertu, T-DXd)** | HER2 / topo-I inhibitor | HER2+ breast, HER2-low, gastric, NSCLC | **Pneumonitis** (10-15%, can be fatal \u2014 hold drug, IV steroids), nausea, neutropenia |\n| **Sacituzumab govitecan (Trodelvy)** | Trop-2 / SN-38 | TNBC, urothelial | **Severe diarrhea, neutropenia**, UGT1A1*28 homozygotes at higher risk |\n| **Brentuximab vedotin (Adcetris)** | CD30 / MMAE | Hodgkin, ALCL | **Peripheral neuropathy, neutropenia, PML** (rare), pancreatitis |\n| **Polatuzumab vedotin (Polivy)** | CD79b / MMAE | r/r DLBCL | Cytopenias, neuropathy, infections |\n| **Inotuzumab ozogamicin (Besponsa)** | CD22 / calicheamicin | r/r B-ALL | **Veno-occlusive disease (VOD/SOS)** \u2014 hyperbili + RUQ pain + weight gain post-SCT |\n| **Gemtuzumab ozogamicin (Mylotarg)** | CD33 / calicheamicin | CD33+ AML | **VOD**, hemorrhagic events, infusion reactions |\n| **Mirvetuximab soravtansine (Elahere)** | FR\u03b1 / DM4 | FR\u03b1+ ovarian | **Keratopathy** (>50% \u2014 ophtho monitoring), neuropathy |\n| **Enfortumab vedotin (Padcev)** | Nectin-4 / MMAE | Urothelial | **Severe skin reactions (SJS/TEN)**, hyperglycemia, neuropathy |\n\n**Universal ADC pearl:** Despite being "targeted," the cytotoxic payload still produces classic chemo toxicities (neutropenia, neuropathy, mucositis) plus organ-specific signals.',
     },
     {
-      heading: 'CAR-T \u2014 Older Section Retained for Reference',
+      heading: 'CAR-T — CRS / ICANS quick reference',
       body: '**CRS quick-reference:**\n\u2022 Fever, hypotension, hypoxia, AMS\n\u2022 Onset: hours to days post-infusion (peak day 1-7)\n\u2022 Tx: [tocilizumab](#/drug/tocilizumab/crs) 8 mg/kg IV (max 800 mg) \u00b1 steroids; ICU for grade 3-4\n\n**ICANS quick-reference:**\n\u2022 Confusion, aphasia, seizure, cerebral edema\n\u2022 Dexamethasone 10 mg IV q6h, escalate per grade\n\u2022 **Tocilizumab does NOT cross BBB** \u2014 steroids preferred for ICANS\n\u2022 Anti-seizure prophylaxis ([levetiracetam](#/drug/levetiracetam/seizure-prophylaxis)) commonly used\n\nSee dedicated [CRS / ICANS Protocol](#/info/crs-icans-protocol) page for full management ladder.',
     },
     {
@@ -23278,7 +23252,7 @@ const CHEMO_REGIMENS_PAGE: InfoPage = {
     },
     {
       heading: 'TARGETED INHIBITORS \u2014 ED PEARLS',
-      body: '**BTK Inhibitors** (ibrutinib, acalabrutinib, zanubrutinib, pirtobrutinib): CLL, MCL, Waldenstr\u00f6m, MZL\n\u2022 **Atrial fibrillation** (3-10% with ibrutinib; less with newer agents) \u2014 anticoagulation tricky given concurrent bleeding risk\n\u2022 **Bleeding** (HOLD before any procedure 3-7 days); platelet dysfunction even at normal counts\n\u2022 **Hypertension** (sustained, often new-onset)\n\u2022 **Infections** including invasive fungal (Aspergillus, PJP) \u2014 maintain prophylaxis\n\u2022 Cytopenias\n\n**CDK4/6 Inhibitors** (palbociclib, ribociclib, abemaciclib): HR+/HER2- breast cancer\n\u2022 **Profound neutropenia** (especially palbociclib)\n\u2022 **QT prolongation** (ribociclib \u2014 baseline ECG, repeat day 14, monitor electrolytes)\n\u2022 **Diarrhea** (abemaciclib \u2014 often severe, dose-limiting)\n\u2022 **Hepatotoxicity** (LFT monitoring required)\n\u2022 **Pneumonitis** (<1% but reported)\n\u2022 **VTE** increased \u2014 low threshold to image\n\n**Venetoclax** (BCL-2 inhibitor): CLL, AML, MDS\n\u2022 **TLS** during ramp-up phase (especially CLL with bulky disease) \u2014 mandatory ramp-up schedule + IVF + allopurinol/rasburicase prophylaxis\n\u2022 Profound neutropenia\n\u2022 Drug interactions with CYP3A inhibitors (azoles \u2192 dose adjust)\n\n**FLT3 Inhibitors** (midostaurin, gilteritinib, quizartinib): FLT3+ AML\n\u2022 Differentiation syndrome (similar to ATRA syndrome) \u2014 dexamethasone\n\u2022 QT prolongation (quizartinib)\n\n**IDH1/2 Inhibitors** (ivosidenib, enasidenib, olutasidenib): IDH-mutated AML\n\u2022 **Differentiation syndrome** (10-20%) \u2014 fever, dyspnea, infiltrates, edema, weight gain \u2192 stop drug, dexamethasone 10 mg IV q12h, supportive care\n\u2022 QT prolongation (ivosidenib)\n\n**JAK Inhibitors** (ruxolitinib, fedratinib, pacritinib): myelofibrosis, PV\n\u2022 Cytopenias\n\u2022 Reactivation of zoster, hepatitis B, TB \u2014 screen and prophylaxis\n\u2022 **Withdrawal syndrome** if abruptly stopped \u2014 cytokine rebound (taper if stopping for ED admit)',
+      body: '**BTK Inhibitors** (ibrutinib, acalabrutinib, zanubrutinib, pirtobrutinib): CLL, MCL, Waldenstr\u00f6m, MZL\n\u2022 **Atrial fibrillation** (3-10% with ibrutinib; less with newer agents) \u2014 anticoagulation tricky given concurrent bleeding risk\n\u2022 **Bleeding** (HOLD before any procedure 3-7 days); platelet dysfunction even at normal counts\n\u2022 **Hypertension** (sustained, often new-onset)\n\u2022 **Infections** including invasive fungal (Aspergillus, PJP) \u2014 maintain prophylaxis\n\u2022 Cytopenias\n\n**CDK4/6 Inhibitors** (palbociclib, ribociclib, abemaciclib): HR+/HER2- breast cancer\n\u2022 **Profound neutropenia** (especially palbociclib)\n\u2022 **QT prolongation** (ribociclib \u2014 baseline ECG, repeat day 14, monitor electrolytes)\n\u2022 **Diarrhea** (abemaciclib \u2014 often severe, dose-limiting)\n\u2022 **Hepatotoxicity** (LFT monitoring required)\n\u2022 **Pneumonitis** (<1% but reported)\n\u2022 **VTE** increased \u2014 low threshold to image\n\n**Venetoclax** (BCL-2 inhibitor): CLL, AML, MDS\n\u2022 **TLS** during ramp-up phase (especially CLL with bulky disease) \u2014 mandatory ramp-up schedule + IVF + allopurinol/rasburicase prophylaxis\n\u2022 Profound neutropenia\n\u2022 Drug interactions with CYP3A inhibitors (azoles \u2192 dose adjust)\n\n**FLT3 Inhibitors** (midostaurin, gilteritinib, quizartinib): FLT3+ AML\n\u2022 Differentiation syndrome (similar to ATRA syndrome) \u2014 dexamethasone\n\u2022 QT prolongation (quizartinib)\n\n**IDH1/2 Inhibitors** (ivosidenib, enasidenib, olutasidenib): IDH-mutated AML\n\u2022 **Differentiation syndrome** (≈19-25%) — fever, dyspnea, infiltrates, edema, weight gain \u2192 stop drug, dexamethasone 10 mg IV q12h, supportive care\n\u2022 QT prolongation (ivosidenib)\n\n**JAK Inhibitors** (ruxolitinib, fedratinib, pacritinib): myelofibrosis, PV\n\u2022 Cytopenias\n\u2022 Reactivation of zoster, hepatitis B, TB \u2014 screen and prophylaxis\n\u2022 **Withdrawal syndrome** if abruptly stopped \u2014 cytokine rebound (taper if stopping for ED admit)',
     },
     {
       heading: 'PER-REGIMEN MONITORING LAB TABLE',
@@ -24443,7 +24417,7 @@ const THORAC_STEPS_PAGE: InfoPage = {
   title: 'Thoracotomy: 2-Minute Steps',
   subtitle: 'Read immediately before or during setup',
   image: {
-    src: 'images/thoracotomy/anterolateral-thoracotomy-incision.svg',
+    src: 'images/thoracotomy/left-anterolateral-thoracotomy.jpg',
     alt: 'Left anterolateral thoracotomy incision landmark on the anterior chest',
     caption: 'Left anterolateral thoracotomy landmark: 4th/5th intercostal space toward the posterior axillary line.',
   },
@@ -24458,7 +24432,7 @@ const THORAC_STEPS_PAGE: InfoPage = {
     },
     {
       heading: 'Image Credits',
-      body: '\u2022 **Left anterolateral thoracotomy incision diagram:** original myMedKitt work (Kittech Six).\n\u2022 **Chest and heart cross-section (shown in Traumatic Arrest):** Patrick J. Lynch, medical illustrator, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Chest_and_heart_cross_section.svg). [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/).',
+      body: '\u2022 **Chest and heart cross-section (shown in Traumatic Arrest):** Patrick J. Lynch, medical illustrator, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Chest_and_heart_cross_section.svg). [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/).',
     },
   ],
   citations: [
@@ -24498,7 +24472,7 @@ const THORAC_INCISION_PAGE: InfoPage = {
   title: 'Incision / Entry',
   subtitle: 'Left anterolateral thoracotomy',
   image: {
-    src: 'images/thoracotomy/anterolateral-thoracotomy-incision.svg',
+    src: 'images/thoracotomy/left-anterolateral-thoracotomy.jpg',
     alt: 'Left anterolateral thoracotomy incision landmark on the anterior chest',
     caption: 'Large left anterolateral incision along the 4th/5th intercostal space toward the posterior axillary line.',
   },
@@ -25595,7 +25569,7 @@ const GIB_STOP_PAGE: InfoPage = {
     },
     {
       heading: '🛑 Do NOT forget ceftriaxone in cirrhotic UGIB',
-      body: 'AASLD Class I rec: ceftriaxone 1 g IV daily in any cirrhotic with UGIB reduces mortality (NNT ~22 for mortality benefit). Bacterial infection precipitates rebleeding. Antibiotic prophylaxis is non-negotiable in this population. Duration: the 2017 AASLD guidance and ESGE allow up to 7 days; AASLD 2024 caps it at up to 5 days and stops it once bleeding is controlled and there is no active infection. Ceftriaxone is preferred over oral norfloxacin in advanced cirrhosis and in settings with high quinolone resistance.',
+      body: 'AASLD Class I rec: ceftriaxone 1 g IV daily in any cirrhotic with UGIB reduces mortality (NNT ~22 for mortality benefit). Bacterial infection precipitates rebleeding. Antibiotic prophylaxis is non-negotiable in this population. Duration: ESGE 2022 and the 2017 AASLD guidance allow up to 7 days; the 2024 AASLD guidance favors a shorter course, stopped once bleeding is controlled and no infection is found. Ceftriaxone is preferred over oral norfloxacin in advanced cirrhosis and in settings with high quinolone resistance.',
     },
     {
       heading: '🛑 Do NOT discount the AEF herald bleed',
@@ -32737,6 +32711,88 @@ const ST_STOP_PAGE: InfoPage = {
   ],
 };
 
+// ── Bleeding After tPA / TNK: dose table, steps and stop pages ──
+// Same numbering and wording as POST_LYTIC_BLEED_PLB_CITATIONS; copied so the info pages do not pull in the consult file
+// (scripts/post-lytic-bleed.test.ts keeps the two identical). The pages live in this file so that
+// lint-calculator-refs.mjs can see their ids.
+const PLB_CITATIONS: InfoCitation[] = [
+  { num: 1, text: 'Prabhakaran S, et al. 2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke: AHA/ASA. Stroke. 2026;57:e316-e436. Table 5. doi:10.1161/STR.0000000000000513' },
+  { num: 2, text: 'Frontera JA, et al. Guideline for Reversal of Antithrombotics in Intracranial Hemorrhage (NCS/SCCM). Neurocrit Care. 2016;24:6-46.' },
+  { num: 3, text: 'Greenberg SM, et al. 2022 Guideline for the Management of Patients With Spontaneous Intracerebral Hemorrhage (AHA/ASA). Stroke. 2022;53:e282-e361.' },
+  { num: 4, text: 'Aminocaproic Acid Injection prescribing information (Hospira), 2026. DailyMed.' },
+  { num: 5, text: 'Cyklokapron (tranexamic acid) prescribing information (Pfizer), 2025. DailyMed.' },
+  { num: 6, text: 'Activase (alteplase) prescribing information (Genentech), 2025. DailyMed.' },
+  { num: 7, text: 'TNKase (tenecteplase) prescribing information, 2025. DailyMed.' },
+  { num: 8, text: 'Protamine Sulfate Injection prescribing information (Fresenius Kabi), 2024. DailyMed.' },
+  { num: 9, text: 'Lovenox (enoxaparin) prescribing information (Sanofi), 2026. DailyMed.' },
+  { num: 10, text: 'Neurocritical Care Society. Emergency Neurological Life Support: Acute Ischemic Stroke protocol (Hinduja, Ahmed).' },
+  { num: 11, text: 'Stewart LK, Kline JA. Fibrinolytics for the treatment of pulmonary embolism. Transl Res. 2020. PMC7487055.' },
+  { num: 12, text: 'Yaghi S, et al. Treatment and Outcome of Hemorrhagic Transformation After Intravenous Alteplase in Acute Ischemic Stroke (AHA/ASA statement). Stroke. 2017;48:e343-e361.' },
+];
+
+const plbCite = (...nums: number[]): InfoCitation[] => PLB_CITATIONS.filter((c) => nums.includes(c.num));
+
+const PLB_DOSES: InfoPage = {
+  id: 'post-lytic-bleed-doses',
+  title: 'Lytic Reversal Doses: TXA and Cryoprecipitate After tPA / TNK',
+  subtitle: 'Post-thrombolysis hemorrhage: lytic reversal dosing',
+  sections: [
+    {
+      heading: 'Doses after tPA / TNK',
+      body: '| Give | Dose |\n|---|---|\n| [Cryoprecipitate](#/drug/cryoprecipitate/tPA reversal) | 10 units IV over 10-30 min. Recheck fibrinogen; give more if below 150 mg/dL [1,2] |\n| [Tranexamic acid (TXA)](#/drug/tranexamic-acid/tPA reversal) | 1 g (1,000 mg) IV over 10 min, once [1] |\n| OR [aminocaproic acid](#/drug/aminocaproic-acid/tPA) | 4-5 g IV over 1 hour, then 1 g/hour until bleeding is controlled (label: about 8 hours) [1,4] |\n| Fibrinogen concentrate, if no cryoprecipitate | 2 g IV, then dose by fibrinogen level [10] |\n| Fibrinogen goal | At least 150 mg/dL [1] |\n| [Platelets](#/drug/platelets/bleeding) | No guideline recommendation after a lytic. Consider if below 100,000 [2,12] |\n| [Protamine](#/drug/protamine/heparin reversal), heparin on board | 1 mg per 100 units given in the last 2-3 h, max 50 mg, over at least 10 min [2,8] |\n| [Protamine](#/drug/protamine/enoxaparin), enoxaparin on board | 1 mg per mg within 8 h; 0.5 mg per mg at 8-12 h. Max 50 mg [2,9] |\n| Warfarin on board, INR 1.4 or higher | [Vitamin K](#/drug/vitamin-k/warfarin) 10 mg IV plus [4-factor PCC](#/drug/pcc-4factor/warfarin ich) [2] |\n| Blood pressure, brain bleed | No guideline gives a number for a bleed after a lytic. Keep below 180/105; 130-150 systolic is the target for spontaneous ICH [1,3] |',
+    },
+    {
+      heading: 'Order and cautions',
+      body: 'Give cryoprecipitate first. If it is delayed, declined or contraindicated, give the antifibrinolytic without waiting. [1,2]\n\nTranexamic acid and aminocaproic acid are either/or. Tranexamic acid is off-label here. The aminocaproic acid label covers bleeding from fibrinolysis but does not name thrombolytics. Both can cause thrombosis. [4,5]\n\nFibrinogen concentrate at this dose comes from one neurocritical care protocol and may be off-label for your product. [10]\n\n[Brain bleed](#/tree/post-lytic-bleed/node/plb-ich) · [Bleeding elsewhere](#/tree/post-lytic-bleed/node/plb-systemic)',
+    },
+  ],
+  citations: plbCite(1, 2, 3, 4, 5, 8, 9, 10, 12),
+};
+
+const PLB_STEPS: InfoPage = {
+  id: 'post-lytic-bleed-steps',
+  title: 'Steps: Bleeding After tPA / TNK',
+  subtitle: 'Stop, check, reverse, call',
+  sections: [
+    {
+      heading: '1. Stop',
+      body: '- [Stop the alteplase infusion, heparin and antiplatelets](#/tree/post-lytic-bleed/node/plb-start)',
+    },
+    {
+      heading: '2. Check',
+      body: '- [Head CT for any neuro change. CBC, coags, fibrinogen, type and cross](#/tree/post-lytic-bleed/node/plb-start)',
+    },
+    {
+      heading: '3. Reverse',
+      body: '- [Cryoprecipitate 10 units, then tranexamic or aminocaproic acid](#/info/post-lytic-bleed-doses)',
+    },
+    {
+      heading: '4. Call and recheck',
+      body: '- [Neurosurgery, hematology, blood pressure, repeat fibrinogen](#/tree/post-lytic-bleed/node/plb-ich)',
+    },
+    {
+      heading: '5. Bleeding elsewhere',
+      body: '- [Pressure, massive transfusion if unstable, source control](#/tree/post-lytic-bleed/node/plb-systemic)',
+    },
+  ],
+  citations: plbCite(1, 2),
+};
+
+const PLB_STOP: InfoPage = {
+  id: 'post-lytic-bleed-stop',
+  title: 'Bleeding After tPA / TNK: Do NOT',
+  subtitle: 'Critical pitfalls to avoid',
+  sections: [
+    { heading: '🛑 Do NOT keep the alteplase running', body: 'Stop it when bleeding is suspected. [1,2] [First actions](#/tree/post-lytic-bleed/node/plb-start)' },
+    { heading: '🛑 Do NOT give heparin or antiplatelets', body: 'Stop them with the lytic. [7] [First actions](#/tree/post-lytic-bleed/node/plb-start)' },
+    { heading: '🛑 Do NOT wait on a delayed cryoprecipitate', body: 'If it is delayed, declined or contraindicated, give the antifibrinolytic. [1,2] [Brain bleed](#/tree/post-lytic-bleed/node/plb-ich)' },
+    { heading: '🛑 Do NOT give platelets by reflex', body: 'No guideline recommends them after a lytic. [2] [Brain bleed](#/tree/post-lytic-bleed/node/plb-ich)' },
+    { heading: '🛑 Do NOT place internal jugular or subclavian lines', body: 'Those sites cannot be compressed. No IM injections. [6,7] [Bleeding elsewhere](#/tree/post-lytic-bleed/node/plb-systemic)' },
+    { heading: '🛑 Do NOT push protamine fast', body: 'Give it over at least 10 minutes, no more than 50 mg. It can cause severe hypotension and anaphylaxis. [8]' },
+  ],
+  citations: plbCite(1, 2, 6, 7, 8),
+};
+
 export const INFO_PAGES: Record<string, InfoPage> = {
   ...FIRST_TRIMESTER_LOSS_INFO_PAGES,
   ...RENAL_COLIC_INFO_PAGES,
@@ -32745,8 +32801,11 @@ export const INFO_PAGES: Record<string, InfoPage> = {
   ...LYME_DISEASE_INFO_PAGES,
   ...HEARING_LOSS_INFO_PAGES,
   ...IVF_INFO_PAGES,
+  ...MOLAR_PREGNANCY_INFO_PAGES,
+  ...REEXPANSION_EDEMA_INFO_PAGES,
   ...ATLS_INFO_PAGES,
   ...ETCO2_INFO_PAGES,
+  ...BOXER_INFO_PAGES,
   'hypertrophic-cardiomyopathy-steps': {
     id: 'hypertrophic-cardiomyopathy-steps', title: 'HCM • Steps', subtitle: 'Adult', citations: hcmReferences,
     sections: [
@@ -32922,6 +32981,9 @@ export const INFO_PAGES: Record<string, InfoPage> = {
   ...INFO_PAGES_BCT,
   ...INFO_PAGES_SBOV,
   ...GCA_PAGES,
+  'post-lytic-bleed-doses': PLB_DOSES,
+  'post-lytic-bleed-steps': PLB_STEPS,
+  'post-lytic-bleed-stop': PLB_STOP,
   ...SLE_PAGES,
   ...VASC_PAGES,
   ...RHEUM_DX_PAGES,

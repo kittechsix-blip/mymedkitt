@@ -22,7 +22,7 @@ const LAZY_DIRS = ['infographics/', 'skill/'];
 // they must work offline from install, media included. assets/chest-tube/ is the Blunt Dissection picture
 // (wall.webp is over LAZY_SIZE_BYTES) and the Insertion Site picture (p-{left,right}-*.webp)
 // and the Tube Insertion picture (aim-*.webp).
-const CORE_DIRS = ['procedures/', 'assets/calciphylaxis/', 'assets/chest-tube/'];
+const CORE_DIRS = ['assets/boxers-fracture/', 'procedures/', 'assets/calciphylaxis/', 'assets/chest-tube/'];
 // Small-enough rule would push these to LAZY, but the splash screen and home header
 // paint them on every cold start, so they must work offline from install.
 const FORCE_CORE = new Set(['assets/mymedkitt-bag-transparent.png']);

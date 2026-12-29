@@ -1,3 +1,4 @@
+import { calculatorSource } from './refactor-proof/calculator-source.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -114,7 +115,7 @@ test('DKA screen: age group and value are both required, and 35 is not a cut-off
 });
 
 test('both calculators are registered, and the DKA tool is not offered as a docked score (it has a number field)', () => {
-  const src = readFileSync('src/components/calculator.ts', 'utf8');
+  const src = calculatorSource();
   assert.match(src, /'etco2-gap': ETCO2_GAP,/);
   assert.match(src, /'etco2-dka-screen': ETCO2_DKA_SCREEN,/);
   assert.ok(ETCO2_DKA_SCREEN.fields.some(f => f.type === 'number'));

@@ -55,7 +55,7 @@ export const POTASSIUM_INFUSION_NODES = [
         type: 'info',
         module: 2,
         title: 'DKA / HHS Potassium Rules',
-        body: 'Potassium determines whether insulin can safely start.\n\nDKA/HHS rules [6]:\n- K ≤3.5 mEq/L: HOLD insulin. Replace potassium first ([Potassium chloride IV](#/drug/potassium-chloride-iv/DKA severe hypokalemia) 10 mEq/hr) and start insulin only once K is above 3.5 (recheck before starting). 10-20 mEq/hr only with central access + continuous cardiac monitoring\n- K >3.5 to <5.0 mEq/L: give 20-30 mEq potassium per LITRE of IV fluid while insulin runs — a concentration in the bag, not an hourly rate\n- K ≥5.0 mEq/L: hold potassium; recheck q2h and start replacement when K falls below 5.0\n\nUse a mix of potassium chloride, [potassium phosphate](#/drug/potassium-phosphate/DKA phosphate repletion), and [potassium acetate](#/drug/potassium-acetate/DKA) when phosphate deficit or hyperchloremia is relevant per protocol. Potassium phosphate delivers 1.47 mEq potassium per mmol of phosphorus — count it in the hourly potassium total.',
+        body: 'Potassium determines whether insulin can safely start.\n\n**First establish adequate renal function (urine output about 0.5 mL/kg/h) before any potassium replacement.** If urine output is inadequate or AKI is present, do not run these doses automatically: use the renal failure / hyperkalemia-risk screen and specialist-directed dosing. [6]\n\nDKA/HHS rules [6]:\n- K ≤3.5 mEq/L: HOLD insulin. Replace potassium first ([Potassium chloride IV](#/drug/potassium-chloride-iv/DKA severe hypokalemia) 10 mEq/hr) and start insulin only once K is above 3.5 (recheck before starting). 10-20 mEq/hr only with central access + continuous cardiac monitoring\n- K >3.5 to <5.0 mEq/L: give 20-30 mEq potassium per LITRE of IV fluid while insulin runs — a concentration in the bag, not an hourly rate\n- K ≥5.0 mEq/L: hold potassium; recheck q2h and start replacement when K falls below 5.0\n\nPotassium chloride is the default. Routine phosphate replacement is NOT indicated in DKA: give [potassium phosphate](#/drug/potassium-phosphate/DKA phosphate repletion) (20-30 mmol added to replacement fluids) only when phosphate is <1.0 mmol/L (about 3.1 mg/dL) with muscle weakness or respiratory or cardiac compromise, and never rapidly, because over-rapid phosphate can precipitate hypocalcemia. [6] [Potassium acetate](#/drug/potassium-acetate/DKA) is an option per local protocol when hyperchloremia is a concern. Potassium phosphate delivers 1.47 mEq potassium per mmol of phosphorus — count it in the hourly potassium total.',
         citation: [4, 5, 6],
         next: 'kclinf-monitor',
         summary: 'DKA/HHS: K ≤3.5 = HOLD insulin. Replace potassium first; start insulin only once K is above 3.5.',
@@ -80,7 +80,7 @@ export const POTASSIUM_INFUSION_NODES = [
         type: 'info',
         module: 3,
         title: 'Peripheral Infusion',
-        body: 'Peripheral route:\n- Typical maximum: 10 mEq/hr per peripheral line\n- Common concentration: 10 mEq in 100 mL, infused over 1 hr\n- Use infusion pump; never IV push\n- Burning/phlebitis is common; slow rate, dilute, or use a second line when needed\n- If larger hourly replacement is required, use multiple peripheral lines or central access per local policy\n\nFor moderate hypokalemia, oral replacement is preferred when gut function and urgency allow.',
+        body: 'Peripheral route:\n- Typical maximum: 10 mEq/hr per peripheral line\n- Common concentration: 10 mEq in 100 mL, infused over 1 hr. The premixed-bag label calls for continuous cardiac monitoring and frequent serum potassium and acid-base checks during infusion, and prefers a central route whenever possible\n- Use infusion pump; never IV push\n- Burning/phlebitis is common; slow rate, dilute, or use a second line when needed\n- If more than 10 mEq/hr total is required, the patient needs continuous cardiac monitoring and preferably central access. A second peripheral line (10 mEq/hr each, 20 mEq/hr total maximum) is only a bridge per local policy, never a way around monitoring [1]\n\nFor moderate hypokalemia, oral replacement is preferred when gut function and urgency allow.',
         citation: [1, 3],
         next: 'kclinf-mag',
         summary: 'Peripheral KCl is generally limited to 10 mEq/hr per line with a pump.',
@@ -111,7 +111,7 @@ export const POTASSIUM_INFUSION_NODES = [
         type: 'info',
         module: 4,
         title: 'Monitoring / Endpoints',
-        body: 'Monitoring:\n- Continuous ECG for severe hypokalemia, rates >10 mEq/hr, arrhythmia, digoxin use, or high-risk cardiac disease\n- Recheck K q2-4 hr during aggressive IV replacement\n- Check Mg, phosphate, creatinine, glucose/acid-base when relevant\n- Track total potassium administered from all sources\n\nEndpoints:\n- Resolve symptoms/ECG changes\n- K generally >3.0 for immediate safety, then target 3.5-4.5 based on clinical context\n- Avoid overshoot in renal impairment or when acidosis/insulin shifts reverse.',
+        body: 'Monitoring:\n- Continuous ECG for severe hypokalemia, rates >10 mEq/hr, arrhythmia, digoxin use, or high-risk cardiac disease\n- Recheck K q2-4 hr during aggressive IV replacement\n- Check Mg, phosphate, creatinine, glucose/acid-base when relevant\n- Track total potassium administered from all sources\n\nEndpoints:\n- Resolve symptoms/ECG changes\n- K generally >3.0 for immediate safety, then target 3.5-4.5 in most patients; target 4.0-5.0 mEq/L in DKA/HHS [6] and in coronary artery disease or heart failure [1]\n- Avoid overshoot in renal impairment or when acidosis/insulin shifts reverse.',
         citation: [1, 3, 4],
         next: 'kclinf-dispo',
         summary: 'Monitor ECG, serial K, renal function, magnesium, and total administered potassium.',
@@ -142,9 +142,9 @@ export const POTASSIUM_INFUSION_NODES = [
 ];
 export const POTASSIUM_INFUSION_MODULE_LABELS = ['Indication', 'Scenario', 'Rate / Access', 'Monitor / Dispo'];
 export const POTASSIUM_INFUSION_CITATIONS = [
-    { num: 1, text: 'Kim MJ, Valerio C, Knobloch GK. Potassium Disorders: Hypokalemia and Hyperkalemia. Am Fam Physician. 2023;107(1):59-70.' },
+    { num: 1, text: 'Kim MJ, Valerio C, Knobloch GK. Potassium Disorders: Hypokalemia and Hyperkalemia. Am Fam Physician. 2023;107(1):59-70. https://www.aafp.org/pubs/afp/issues/2023/0100/potassium-disorders-hypokalemia-hyperkalemia.html' },
     { num: 2, text: 'Gennari FJ. Hypokalemia. N Engl J Med. 1998;339(7):451-458.' },
-    { num: 3, text: 'DailyMed. Potassium Chloride Injection prescribing information. Accessed 2026.' },
+    { num: 3, text: 'Potassium Chloride Injection prescribing information. ICU Medical. DailyMed. https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=eb56a807-ea94-4edb-9811-a04b19568468' },
     { num: 4, text: 'Kitabchi AE, et al. Hyperglycemic Crises in Adult Patients With Diabetes. Diabetes Care. 2009;32(7):1335-1343.' },
     { num: 5, text: 'EMCrit/IBCC. Diabetic Ketoacidosis and Hypokalemia management chapters. Accessed 2026.' },
     { num: 6, text: 'Umpierrez GE, Davis GM, ElSayed NA, et al. Hyperglycemic Crises in Adults With Diabetes: A Consensus Report. Diabetes Care. 2024;47(8):1257-1275. doi:10.2337/dci24-0032' },

@@ -291,6 +291,7 @@ svg{display:block}
 <script>
 /* ============ ICONS ============ */
 const I = {
+  lungs:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9M12 12l-3 2M12 12l3 2M9 7c-3 1-5 6-5 10 0 2 1 3 2.5 3S9 19 9 17V7zM15 7c3 1 5 6 5 10 0 2-1 3-2.5 3S15 19 15 17V7z"/></svg>',
   pneumo:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v6"/><path d="M12 9c-3 0-5 2-5 6 0 3 1 6 5 6s5-3 5-6c0-4-2-6-5-6z"/></svg>',
   hemo:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>',
   bolt:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',
@@ -497,6 +498,7 @@ const TOOLS = [
   {id:'abx', icon:I.pill, label:'Antibiotics', title:'Antibiotics', render: abxTool},
   {id:'auto', icon:I.recycle, label:'Auto-Tx', title:'Autotransfusion', render: autoTool},
   {id:'share', icon:I.qr, label:'Share', title:'Share this guide', render: shareTool},
+  {id:'reexp', icon:I.lungs, label:'Re-expansion', go:'#/info/reexpansion-pulmonary-edema'},
 ];
 
 /* ============ RENDER STEPS ============ */
@@ -697,6 +699,9 @@ const scrim=document.getElementById('scrim'), sheet=document.getElementById('she
 const sheetTitle=document.getElementById('sheetTitle'), sheetBody=document.getElementById('sheetBody'), sheetIcon=document.getElementById('sheetIcon');
 function openTool(id){
   const t=TOOLS.find(x=>x.id===id); if(!t)return;
+  if(t.go){const host=window.parent;closeTool();
+    if(host.location.hash===t.go)host.history.replaceState(null,'','#/tree/chest-tube');
+    host.location.hash=t.go;return;}
   sheetTitle.textContent=t.title; sheetIcon.innerHTML=t.icon; sheetBody.innerHTML=t.render();
   sheetBody.scrollTop=0;
   scrim.classList.add('on'); sheet.classList.add('on');
@@ -783,6 +788,7 @@ function drainTool(){return `
   <div class="kv"><span class="k">Suction</span><span class="v">Wall suction regulated to <b>−20 cm H₂O</b></span></div>
   <div class="kv"><span class="k">Water seal</span><span class="v">~2 cm — one-way valve; lets air out, not in</span></div>
   <div class="callout warn">You do <b>not</b> need suction for CT or for transport. Water seal is fine.</div>
+  <p>New cough or falling SpO₂ after the lung comes up: <a class="calc-link" href="../../app.html#/info/reexpansion-pulmonary-edema" target="_parent" onclick="openTool('reexp');return false">Re-expansion pulmonary edema</a></p>
   <h4>The 3 chambers</h4>
   <ul>
     <li><b>Collection:</b> blood/fluid from the patient — your output trend.</li>

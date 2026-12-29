@@ -5,6 +5,7 @@ import { createRequire } from 'node:module';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { noLiveDb } from './lib/no-live-db.mjs';
 
 const DOCS = fileURLToPath(new URL('../docs/', import.meta.url));
 
@@ -34,6 +35,7 @@ after(async () => { await browser?.close(); server?.close(); });
 
 test('HOPE mobile sign, conversion, invalidation and recovery', async () => {
   const page = await browser.newPage({ viewport: {width: 360, height: 800}, hasTouch: true });
+  await noLiveDb(page);
   await page.addInitScript(() => localStorage.setItem('medkitt-legal-acknowledged','true'));
   await page.goto(base+'app.html#/calculator/hypo-hope-score');
   const t = page.locator('#hope-core-temp');

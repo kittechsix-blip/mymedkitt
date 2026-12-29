@@ -38,6 +38,8 @@ const NAMES = { rocuronium: 'Rocuronium (Zemuron)', epinephrine: 'Epinephrine' }
 async function open(id, width = 390, height = 780, nameOverride) {
   const name = nameOverride ?? NAMES[id];
   const ctx = await browser.newContext({ viewport: { width, height }, serviceWorkers: 'block', hasTouch: width < 600, isMobile: width < 600 });
+  // Test this build's consult text, not the live database. An empty reply sends the app to its own copy without a console error.
+  await ctx.route(/supabase\.co/, (r) => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '[]' }));
   await ctx.addInitScript(() => { localStorage.setItem('medkitt-legal-acknowledged', 'true'); localStorage.setItem('medkitt-legal-acknowledged-date', new Date().toISOString()); localStorage.setItem('medkitt-banner-dismissed', 'true'); });
   const page = await ctx.newPage(); const errs = []; page.on('pageerror', (e) => errs.push(String(e)));
   await page.goto(base + 'app.html#/drugs');

@@ -94,7 +94,7 @@ export const ACUTE_PANCREATITIS_NODES: DecisionNode[] = [
     type: 'info',
     module: 2,
     title: 'Moderate AP — Resuscitation',
-    body: '**Aggressive Monitoring Required:** [5][7]\n\n**Fluids:**\n• LR preferred; avoid NS (hyperchloremic acidosis)\n• Goal-directed: titrate to UOP, BUN, Hct\n• Consider early norepinephrine if fluid-refractory hypotension\n• Avoid excessive crystalloid (increases abdominal compartment pressure)\n\n**Nutrition:**\n• **Enteral nutrition** prevents infectious complications [8]\n• Nasogastric route equivalent to nasojejunal (easier)\n• Start within 24-48 hours if no ileus\n• Avoid TPN unless enteral not tolerated\n\n**ICU Consideration:**\n• Monitor for progression to severe disease\n• Serial abdominal exams\n• Trending lactate, BUN, inflammatory markers',
+    body: '**Aggressive Monitoring Required:** [5][7]\n\n**Fluids:**\n• LR preferred; avoid NS (hyperchloremic acidosis)\n• Start LR 1.5 mL/kg/hr; give a 10 mL/kg bolus only if hypovolemic (WATERFALL). Then goal-directed: titrate to UOP, BUN, Hct\n• Consider early norepinephrine if fluid-refractory hypotension\n• Avoid excessive crystalloid (increases abdominal compartment pressure)\n\n**Nutrition:**\n• **Enteral nutrition** prevents infectious complications [8]\n• Nasogastric route equivalent to nasojejunal (easier)\n• Start within 24-48 hours if no ileus\n• Avoid TPN unless enteral not tolerated\n\n**ICU Consideration:**\n• Monitor for progression to severe disease\n• Serial abdominal exams\n• Trending lactate, BUN, inflammatory markers',
     citation: [5, 7, 8],
     next: 'ap-etiology',
 
@@ -159,7 +159,7 @@ export const ACUTE_PANCREATITIS_NODES: DecisionNode[] = [
     type: 'info',
     module: 3,
     title: 'Gallstone Pancreatitis',
-    body: '**Key Decision: Cholangitis Present?** [10][11]\n\n**Signs of Cholangitis (Charcot\'s Triad):**\n• Fever\n• Jaundice\n• RUQ pain\n\n**If Cholangitis Present:**\n• **Urgent ERCP within 24 hours**\n• Antibiotics: Piperacillin-tazobactam or ampicillin-sulbactam\n• Do not delay for severity of pancreatitis\n\n**If NO Cholangitis:**\n• No routine ERCP\n• MRCP or EUS if CBD stone suspected but not confirmed\n• Avoid diagnostic ERCP (unnecessary risk)\n\n**Cholecystectomy Timing:** [12]\n• **Mild AP:** Same admission, before discharge\n• **Moderate/Severe AP:** Delay 3-6 weeks until inflammation resolved\n• Same-admission CCY reduces readmission for recurrent biliary events',
+    body: '**Key Decision: Cholangitis Present?** [10][11]\n\n**Signs of Cholangitis (Charcot\'s Triad):**\n• Fever\n• Jaundice\n• RUQ pain\n\n**If Cholangitis Present:**\n• **Urgent ERCP within 24 hours**\n• Antibiotics: Piperacillin-tazobactam (avoid ampicillin-sulbactam empirically: high community E. coli resistance)\n• Do not delay for severity of pancreatitis\n\n**If NO Cholangitis:**\n• No routine ERCP\n• MRCP or EUS if CBD stone suspected but not confirmed\n• Avoid diagnostic ERCP (unnecessary risk)\n\n**Cholecystectomy Timing:** [12]\n• **Mild AP:** Same admission, before discharge\n• **Moderate/Severe AP:** Delay 3-6 weeks until inflammation resolved\n• Same-admission CCY reduces readmission for recurrent biliary events',
     citation: [10, 11, 12],
     next: 'ap-complications-q',
 
@@ -187,7 +187,7 @@ export const ACUTE_PANCREATITIS_NODES: DecisionNode[] = [
     type: 'info',
     module: 3,
     title: 'Hypertriglyceridemic Pancreatitis',
-    body: '**Definition:** TG >1,000 mg/dL as the etiology [13]\n\n**Acute Management:**\n• **Insulin infusion:** Activates lipoprotein lipase\n  - Regular insulin 0.1-0.3 units/kg/hr\n  - Dextrose to prevent hypoglycemia\n  - Continue until TG <500 mg/dL\n\n• **Apheresis/Plasmapheresis:**\n  - Consider if TG >2,000 mg/dL\n  - Or if not responding to insulin\n  - Rapidly reduces TG by 50-80%\n\n**NPO Critical:**\n• Dietary fat worsens hypertriglyceridemia\n• Delay feeding until TG controlled\n\n**Outpatient:**\n• Fibrates (fenofibrate, gemfibrozil)\n• Omega-3 fatty acids\n• Strict low-fat diet\n• Diabetes control if applicable',
+    body: '**Definition:** TG >1,000 mg/dL as the etiology [13]\n\n**Acute Management:**\n• **Insulin infusion:** Activates lipoprotein lipase\n  - Regular insulin 0.1-0.3 units/kg/hr IV with close blood glucose AND potassium monitoring; replace potassium as needed (IV insulin drives potassium into cells: arrhythmia, respiratory paralysis)\n  - Dextrose to prevent hypoglycemia\n  - Continue until TG <500 mg/dL\n\n• **Apheresis/Plasmapheresis:**\n  - Consider if TG >2,000 mg/dL\n  - Or if not responding to insulin\n  - Rapidly reduces TG by 50-80%\n\n**NPO Critical:**\n• Dietary fat worsens hypertriglyceridemia\n• Delay feeding until TG controlled\n\n**Outpatient:**\n• Fibrates (fenofibrate, gemfibrozil)\n• Omega-3 fatty acids\n• Strict low-fat diet\n• Diabetes control if applicable',
     citation: [13],
     next: 'ap-complications-q',
 

@@ -1,0 +1,14 @@
+{
+  "reexpansion-before-after.jpg": {
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11084297/",
+    "license_tag": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "license_evidence_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11084297/",
+    "author": "Cusumano G, La Via L, Terminella A, Sorbello M",
+    "credit": "Cusumano G, La Via L, Terminella A, Sorbello M. J Clin Med 2024;13:2667, Figure 4, CC BY 4.0 · Cropped",
+    "retrieval_timestamp": "2026-12-28T00:31:00Z",
+    "andy_approval_commit": "Andy, Telegram, 2026-12-28: 'Approve it all' (pictures 1 to 4, each sent individually)",
+    "notes": "Published legend: (A) left massive pneumothorax; (B) left re-expansion edema 6 h after chest tube positioning.",
+    "sha256": "aacb224aebade9a1dc3d54aa46f5b46ccb8d16208f599ffcbacb5c7fdd980509"
+  }
+}

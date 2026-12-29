@@ -11,6 +11,7 @@ export const ICH_NODES = [
         type: 'info',
         module: 1,
         title: 'Intracerebral Hemorrhage (ICH)',
+        calculatorLinks: [{ id: 'post-lytic-bleed', label: 'Bleeding after tPA/TNK', kind: 'tree', slot: 'top', tone: 'critical' }],
         body: '[ICH Steps Summary](#/info/ich-summary) — time-critical hemorrhage management.\n\nSpontaneous ICH accounts for 10–15% of all strokes with ~40% 30-day mortality. Early hemostatic therapy, BP control, and neurosurgical consultation are the cornerstones of acute management.\n\n**Immediate actions:**\n• Non-contrast CT head — confirm diagnosis, estimate hematoma volume\n• Establish IV access ×2\n• Activate stroke/neurosurgery team\n• NPO (potential surgical candidate)\n\n**Do NOT delay anticoagulant reversal while awaiting labs** — empiric reversal should be given immediately if clinical suspicion of anticoagulant use is high.',
         citation: [1, 2],
         next: 'ich-labs',
@@ -36,6 +37,7 @@ export const ICH_NODES = [
         type: 'question',
         module: 2,
         title: 'Anticoagulation Status',
+        calculatorLinks: [{ id: 'post-lytic-bleed', label: 'Bleeding after tPA/TNK', kind: 'tree', slot: 'top', tone: 'critical' }],
         body: '**Determine anticoagulant/antiplatelet status immediately.**\n\nDo NOT wait for lab results before initiating reversal — empiric reversal should begin as soon as the agent is identified.\n\n[Causes of ICH](#/info/ich-causes) — hypertensive, CAA, vascular malformation, coagulopathy',
         citation: [1, 2],
         options: [
@@ -167,8 +169,8 @@ export const ICH_NODES = [
         type: 'info',
         module: 2,
         title: 'Heparin / LMWH Reversal',
-        body: '**Unfractionated Heparin (UFH):**\n• [Protamine](#/drug/protamine/heparin reversal) 1 mg per 100 units UFH given in prior 2–3h\n• Max single dose: 50 mg\n• Onset: 5 minutes — complete reversal\n• Check PTT 15 min after administration\n\n**LMWH (enoxaparin):**\n• [Protamine](#/drug/protamine/lmwh reversal) — partial reversal only (~60%)\n• If enoxaparin given within 8h: Protamine 1 mg per 1 mg enoxaparin\n• If 8–12h: Protamine 0.5 mg per 1 mg enoxaparin\n• If >12h: likely no benefit\n\n**Thrombolysis-associated ICH:**\n• Cryoprecipitate 10 units (to replenish fibrinogen)\n• [Tranexamic acid](#/drug/tranexamic-acid/ich hemostasis) 1 g IV\n• Target fibrinogen >200 mg/dL\n• Platelets if count <100,000\n\n**Basis for these protamine ratios and the thrombolysis-associated ICH bundle:** Neurocritical Care Society / SCCM antithrombotic reversal guideline [5], with concordant recommendations in AHA/ASA 2022 [1], ESO/EANS 2025 [2], and the 2020 ACC bleeding decision pathway [4].',
-        citation: [1, 2, 4, 5],
+        body: '**Unfractionated Heparin (UFH):**\n• [Protamine](#/drug/protamine/heparin reversal) 1 mg per 100 units UFH given in prior 2–3h\n• Max single dose: 50 mg\n• Onset: 5 minutes — complete reversal\n• Check PTT 15 min after administration\n\n**LMWH (enoxaparin):**\n• [Protamine](#/drug/protamine/lmwh reversal) — partial reversal only (~60%)\n• If enoxaparin given within 8h: Protamine 1 mg per 1 mg enoxaparin\n• If 8–12h: Protamine 0.5 mg per 1 mg enoxaparin\n• If >12h: likely no benefit\n\n**Thrombolysis-associated ICH:**\n• Cryoprecipitate 10 units (to replenish fibrinogen)\n• [Tranexamic acid](#/drug/tranexamic-acid/tpa) 1 g IV over 10 min\n• Fibrinogen goal at least 150 mg/dL\n• No guideline recommends platelets; consider if below 100,000\n• [Bleeding After tPA / TNK](#/tree/post-lytic-bleed)\n\n**Basis for these protamine ratios and the thrombolysis-associated ICH bundle:** Neurocritical Care Society / SCCM antithrombotic reversal guideline [5], with concordant recommendations in AHA/ASA 2022 [1], ESO/EANS 2025 [2], and the 2020 ACC bleeding decision pathway [4]. Tranexamic acid dose and fibrinogen goal after a lytic: AHA/ASA 2026 acute ischemic stroke guideline, Table 5 [31].',
+        citation: [1, 2, 4, 5, 31],
         treatment: {
             firstLine: {
                 drug: 'Protamine',
@@ -184,7 +186,7 @@ export const ICH_NODES = [
                 route: 'IV',
                 frequency: 'Once',
                 duration: 'Single dose',
-                notes: 'For thrombolysis-associated ICH. Target fibrinogen >200 mg/dL. Add platelets if count <100,000.',
+                notes: 'For thrombolysis-associated ICH. Fibrinogen goal at least 150 mg/dL. No guideline recommends platelets; consider if below 100,000.',
             },
             monitoring: 'Check PTT 15 min after protamine. Fibrinogen level for tPA-associated ICH.',
         },
@@ -464,6 +466,7 @@ export const ICH_CITATIONS = [
     { num: 28, text: 'Hemphill JC 3rd, Bonovich DC, Besmertis L, Manley GT, Johnston SC. The ICH score: a simple, reliable grading scale for intracerebral hemorrhage. Stroke. 2001;32(4):891-897. doi:10.1161/01.STR.32.4.891. PMID: 11283388.' },
     { num: 29, text: 'Rost NS, Smith EE, Chang Y, et al. Prediction of functional outcome in patients with primary intracerebral hemorrhage: the FUNC score. Stroke. 2008;39(8):2304-2309. doi:10.1161/STROKEAHA.107.512202. PMID: 18556582.' },
     { num: 30, text: 'Abdoellakhan RA, Khorsand N, ter Avest E, et al. Fixed Versus Variable Dosing of Prothrombin Complex Concentrate for Bleeding Complications of Vitamin K Antagonists—The PROPER3 Randomized Clinical Trial. Ann Emerg Med. 2022;79(1):20-30. doi:10.1016/j.annemergmed.2021.06.016. PMID: 34535300. (Non-intracranial bleeds only; noninferiority not demonstrated.)' },
+    { num: 31, text: 'Prabhakaran S, et al. 2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke: AHA/ASA. Stroke. 2026;57:e316-e436. Table 5. doi:10.1161/STR.0000000000000513' },
 ];
 // -------------------------------------------------------------------
 // Clinical Notes (for reference table)

@@ -1,5 +1,6 @@
+import { calculatorCompiled } from './refactor-proof/calculator-source.mjs';
 import {test} from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {runInNewContext} from 'node:vm';import {GOUT_NODES} from '../docs/data/trees/gout.js';
-const src=readFileSync(new URL('../docs/components/calculator.js',import.meta.url),'utf8');
+const src=calculatorCompiled();
 function calc(n){const a=src.indexOf(`const ${n} =`);return runInNewContext(src.slice(a,src.indexOf('\n};',a)+3)+`\n${n}`)}
 const syn=calc('GOUT_SYNOVIAL_INTERPRETER_CALCULATOR'),treat=calc('GOUT_TREATMENT_SELECTOR_CALCULATOR'),risk=calc('GOUT_VS_SEPTIC_CALCULATOR');
 test('78k in 50-100k category cannot be reassured by any crystal result or negative Gram',()=>{for(const crystals of [0,1,2,3]){const r=syn.computeResult({wbc:3,crystals,gram:0});assert.equal(r.value,'URGENT SEPTIC EVALUATION');assert.match(r.description,/IV antibiotics/);assert.match(r.description,/admission/);}});

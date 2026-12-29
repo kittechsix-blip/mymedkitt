@@ -107,7 +107,7 @@ export const STOP_PAGES_01: Record<string, InfoPage> = {
       },
       {
         heading: '🛑 Do NOT use metronidazole alone for severe C. difficile',
-        body: 'Metronidazole monotherapy has inferior outcomes for severe C. diff (WBC >15K, Cr >1.5). Oral vancomycin 125 mg QID is first-line for all severities; add IV metronidazole only in fulminant disease. [See C. diff treatment node](#/node/diarrhea-cdiff-treatment).',
+        body: 'Metronidazole monotherapy has inferior outcomes for severe C. diff (WBC >15K, Cr >1.5). Fidaxomicin 200 mg BID is preferred; oral vancomycin 125 mg QID is the alternative. Fulminant disease: vancomycin 500 mg PO/NG QID plus IV metronidazole. [See C. diff treatment node](#/node/diarrhea-cdiff-treatment).',
       },
       {
         heading: '🛑 Do NOT anchor on gastroenteritis in a patient with severe abdominal pain',

@@ -366,7 +366,7 @@ export function showDrugModal(drugId: string, indicationHint?: string): boolean 
         pinBtn.textContent = '\u2713 Pinned';
         pinBtn.disabled = true;
       });
-      card.appendChild(pinBtn);
+      if (dose.indication !== 'If bleeding') card.appendChild(pinBtn); // a pointer to the reversal pages, not a dose to pin
 
       dosingSection.appendChild(card);
       doseCards.push(card);

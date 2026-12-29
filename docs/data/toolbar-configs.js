@@ -163,6 +163,16 @@ export const TOOLBAR_CONFIGS = {
         { id: 'atls-chest', label: 'Chest Sites', icon: '\u{1F4A8}', action: 'overlay', target: 'atls-chest' },
         { id: 'atls-stop', label: 'Stop', icon: '\u{1F6D1}', action: 'overlay', target: 'atls-stop' },
     ],
+    'molar-pregnancy': [
+        { id: 'molar-clues', label: 'Clues', icon: '🩺', action: 'jump', target: 'molar-suspect' },
+        { id: 'molar-hcg', label: 'hCG', icon: '📈', action: 'overlay', target: 'molar-hcg' },
+        { id: 'molar-us', label: 'Ultrasound', icon: '🔍', action: 'overlay', target: 'molar-us' },
+        { id: 'molar-emergencies', label: 'Emergencies', icon: '🚨', action: 'jump', target: 'molar-emergency' },
+        { id: 'molar-rh', label: 'Rh', icon: '🩸', action: 'jump', target: 'molar-rh' },
+        { id: 'molar-after', label: 'After a Mole', icon: '📅', action: 'jump', target: 'molar-after' },
+        { id: 'molar-steps', label: 'Steps', icon: '📋', action: 'overlay', target: 'molar-steps' },
+        { id: 'molar-stop', label: 'Stop', icon: '🛑', action: 'overlay', target: 'molar-stop' },
+    ],
     'ivf': [
         { id: 'ivf-cycle-day', label: 'Cycle Day', icon: '📅', action: 'calculator', target: 'ivf-cycle-day', pinned: true },
         { id: 'ivf-timeline', label: 'Timeline', icon: '⏱️', action: 'overlay', target: 'ivf-timeline', pinned: true },
@@ -182,6 +192,15 @@ export const TOOLBAR_CONFIGS = {
         { id: 'echo', label: 'Echo', icon: '🫀', action: 'jump', target: 'hcm-echo' },
         { id: 'rhythm', label: 'Rhythm', icon: '💓', action: 'jump', target: 'hcm-rhythm' },
         { id: 'dispo', label: 'Dispo', icon: '✓', action: 'jump', target: 'hcm-dispo' },
+    ],
+    'boxers-fracture': [
+        { id: 'boxer-exam', label: 'Exam', icon: '📋', action: 'jump', target: 'boxer-exam', pinned: true },
+        { id: 'boxer-films', label: 'Films', icon: '🔍', action: 'jump', target: 'boxer-films', pinned: true },
+        { id: 'boxer-decide', label: 'Decide', icon: '⚖', action: 'jump', target: 'boxer-decide', pinned: true },
+        { id: 'boxer-reduce', label: 'Reduce', icon: '🔄', action: 'jump', target: 'boxer-reduce', pinned: true },
+        { id: 'boxer-splint', label: 'Splint', icon: '🩹', action: 'jump', target: 'boxer-splint', pinned: true },
+        { id: 'stop', label: 'Stop', icon: '🛑', action: 'overlay', target: 'boxers-fracture-stop' },
+        { id: 'boxer-steps', label: 'Steps', icon: '🧾', action: 'overlay', target: 'boxers-fracture-steps' },
     ],
     'extrapyramidal-symptoms': [
         { id: 'eps-start', label: 'Steps', icon: '📋', action: 'jump', target: 'eps-start', pinned: true },
@@ -680,6 +699,7 @@ export const TOOLBAR_CONFIGS = {
         { id: 'intervention-calc', label: 'Intervention', icon: '\uD83C\uDFAF', action: 'calculator', target: 'stroke-reperfusion', pinned: true },
         { id: 'eligibility-grid', label: 'Grid', icon: '\uD83D\uDCCB', action: 'overlay', target: 'stroke-eligibility-grid', pinned: true },
         { id: 'nihss', label: 'NIHSS', icon: '\uD83E\uDDE0', action: 'calculator', target: 'nihss' },
+        { id: 'lytic-bleed', label: 'tPA Bleed', icon: '🩸', action: 'route', target: 'post-lytic-bleed', pinned: true },
         { id: 'syndrome-calc', label: 'Syn Calc', icon: '\uD83E\uDDED', action: 'calculator', target: 'stroke-syndrome-calculator' },
         { id: 'ivt-consent', label: 'Consent', icon: '\uD83D\uDCDD', action: 'calculator', target: 'ivt-consent' },
         { id: 'lysis-contra', label: 'Contra', icon: '\uD83D\uDEAB', action: 'overlay', target: 'stroke-contraindications' },
@@ -715,6 +735,7 @@ export const TOOLBAR_CONFIGS = {
         { id: 'risk-strat', label: 'Risk Strat', icon: '\uD83D\uDCCA', action: 'jump', target: 'nstemi-risk-stratify' },
     ],
     'stemi': [
+        { id: 'lytic-bleed', label: 'tPA Bleed', icon: '🩸', action: 'route', target: 'post-lytic-bleed', pinned: true },
         { id: 'territories', label: 'Territories', icon: '\uD83D\uDCC8', action: 'overlay', target: 'stemi-vascular-territories' },
         { id: 'sgarbossa', label: 'Sgarbossa', icon: '\uD83E\uDDE0', action: 'calculator', target: 'sgarbossa' },
         { id: 'reperfusion', label: 'Reperfusion', icon: '\u23F1\uFE0F', action: 'overlay', target: 'stemi-reperfusion-pathway' },
@@ -738,6 +759,7 @@ export const TOOLBAR_CONFIGS = {
         { id: 'cardioversion', label: 'Cardiovert', icon: '⚡', action: 'jump', target: 'afib-cardioversion-protocol' },
         { id: 'rate-control', label: 'Rate Ctrl', icon: '💓', action: 'jump', target: 'afib-stable-drugs' },
         { id: 'chadsvasc', label: 'CHA₂DS₂', icon: '❤️', action: 'calculator', target: 'cha2ds2vasc' },
+        { id: 'oral-dose', label: 'Oral Dose', icon: '💊', action: 'jump', target: 'afib-oral-ef' },
     ],
     'right-heart-failure': [
         { id: 'spesi', label: 'sPESI', icon: '📋', action: 'calculator', target: 'spesi' },
@@ -823,6 +845,7 @@ export const TOOLBAR_CONFIGS = {
         { id: 'anatomy', label: 'Anatomy', icon: '\uD83D\uDCCD', action: 'jump', target: 'ctube-anatomy' },
         { id: 'insert', label: 'Insert', icon: '\uD83E\uDE7A', action: 'jump', target: 'ctube-cut' },
         { id: 'tube-size', label: 'Tube Size', icon: '\uD83D\uDCCF', action: 'jump', target: 'ctube-tube-size' },
+        { id: 'reexpansion', label: 'Re-expansion', icon: '\uD83E\uDEC1', action: 'overlay', target: 'reexpansion-pulmonary-edema' },
     ],
     'traumatic-arrest': [
         { id: 'steps', label: 'Steps', icon: '📋', action: 'overlay', target: 'ta-steps' },
@@ -1360,7 +1383,7 @@ export const TOOLBAR_CONFIGS = {
         { id: 'stroke', label: 'Stroke', icon: '🧠', action: 'overlay', target: 'lytics-stroke-tool' },
         { id: 'stemi', label: 'STEMI', icon: '❤️', action: 'overlay', target: 'lytics-stemi-tool' },
         { id: 'pe', label: 'PE', icon: '🫁', action: 'overlay', target: 'lytics-pe-tool' },
-        { id: 'stop', label: 'Bleed', icon: '🩸', action: 'overlay', target: 'lytics-bleed-tool' },
+        { id: 'stop', label: 'tPA Bleed', icon: '🩸', action: 'overlay', target: 'post-lytic-bleed-doses' },
     ],
     'sodium-bicarbonate-drip': [
         { id: 'steps', label: 'Steps', icon: '📋', action: 'overlay', target: 'bicarbdrip-steps' },
@@ -1397,6 +1420,7 @@ export const TOOLBAR_CONFIGS = {
         { id: 'lung-point', label: 'Lung Point', icon: '\uD83D\uDCCD', action: 'jump', target: 'lung-point' },
         { id: 'tension', label: 'Tension?', icon: '\uD83D\uDEA8', action: 'jump', target: 'tension-assessment' },
         { id: 'size', label: 'Size', icon: '\uD83D\uDCCF', action: 'jump', target: 'stable-ptx-management' },
+        { id: 'reexpansion', label: 'Re-expansion', icon: '\uD83E\uDEC1', action: 'overlay', target: 'reexpansion-pulmonary-edema' },
     ],
     'echo-views': [
         { id: 'effusion', label: 'Effusion', icon: '\uD83E\uDEC0', action: 'jump', target: 'echo-subcostal-assess' },
@@ -1425,6 +1449,7 @@ export const TOOLBAR_CONFIGS = {
         { id: 'revised-geneva', label: 'Geneva', icon: '🔢', action: 'calculator', target: 'revised-geneva' },
         { id: 'perc-rule', label: 'PERC', icon: '✓', action: 'calculator', target: 'perc-rule' },
         { id: 'age-adj-ddimer', label: 'D-dimer', icon: '🧪', action: 'calculator', target: 'age-adjusted-ddimer' },
+        { id: 'lytic-bleed', label: 'tPA Bleed', icon: '🩸', action: 'route', target: 'post-lytic-bleed', pinned: true },
     ],
     'acid-base': [
         { id: 'find-cause', label: 'Find Cause', icon: '🔎', action: 'jump', target: 'ab-etiology' },
@@ -2620,6 +2645,13 @@ export const TOOLBAR_CONFIGS = {
     // ---------------------------------------------------------------
     // Thrombocytopenia
     // ---------------------------------------------------------------
+    'post-lytic-bleed': [
+        { id: 'steps', label: 'Steps', icon: '📋', action: 'overlay', target: 'post-lytic-bleed-steps', pinned: true },
+        { id: 'doses', label: 'Doses', icon: '💉', action: 'overlay', target: 'post-lytic-bleed-doses', pinned: true },
+        { id: 'brain', label: 'Brain', icon: '🧠', action: 'jump', target: 'plb-ich', pinned: true },
+        { id: 'other', label: 'Elsewhere', icon: '🩸', action: 'jump', target: 'plb-systemic', pinned: true },
+        { id: 'stop', label: 'Stop', icon: '🛑', action: 'overlay', target: 'post-lytic-bleed-stop', pinned: true },
+    ],
     'thrombocytopenia': [
         { id: 'steps', label: 'Steps', icon: '📋', action: 'overlay', target: 'thrombocytopenia-steps', pinned: true },
         { id: 'bleed', label: 'Bleed', icon: '🩸', action: 'jump', target: 'thrombo-bleeding-triage', pinned: true },

@@ -496,6 +496,10 @@ const ALTEPLASE: DrugEntry = {
       indication: 'Frostbite (deep, within 24 h of thaw)',
       regimen: 'WMS regimen: 3 mg IV or intra-arterial bolus (30 mL of 0.1 mg/mL), then 1 mg/hour (10 mL/hour of 0.1 mg/mL), with heparin 500 units/hour, until specialists recommend stopping. Only for deep injury at or proximal to the PIP joints, within 24 h of thaw (best within 12 h), in a centre with ICU monitoring and angiography or technetium scanning. Risks: bleeding, compartment syndrome. If tPA is contraindicated or the window has passed, use iloprost (up to 72 h).',
     },
+    {
+      indication: 'If bleeding',
+      regimen: 'Stop the alteplase infusion, heparin and antiplatelets. Open [Bleeding After tPA / TNK](#/tree/post-lytic-bleed) or the [dose table](#/info/post-lytic-bleed-doses).',
+    },
   ],
   contraindications: [
     'Absolute: Haemorrhagic stroke or stroke of unknown origin, Ischaemic stroke within 6 months, CNS neoplasm, Major trauma/surgery/head injury within 3 weeks, Bleeding diathesis, Active bleeding',
@@ -2957,13 +2961,17 @@ const DILTIAZEM: DrugEntry = {
   name: 'Diltiazem',
   genericName: 'Diltiazem hydrochloride',
   drugClass: 'Nondihydropyridine calcium channel blocker',
-  route: 'IV',
+  route: 'IV / PO',
   indications: ['A-Fib / A-Flutter rate control', 'Supraventricular tachycardia'],
   dosing: [
     {
       indication: 'A-Fib rate control (acute)',
       regimen: 'Initial bolus: 0.25 mg/kg IV over 2 min (typically 20-25 mg). If inadequate response after 15 min, second bolus: 0.35 mg/kg IV over 2 min. Then continuous infusion: 5-15 mg/hr, titrate to heart rate.',
       weightCalc: [{ dosePerKg: 0.25, unit: 'mg', label: 'Initial bolus' }, { dosePerKg: 0.35, unit: 'mg', label: 'Second bolus (if needed)' }],
+    },
+    {
+      indication: 'A-Fib oral dose after IV (IV to PO)',
+      regimen: '**After IV bolus:** immediate-release 30-60 mg PO within 30 min of rate control\n**Then:** 30-60 mg four times daily, or extended-release 120-240 mg daily\n**Infusion 3 mg/h:** 120 mg/day\n**Infusion 5 mg/h:** 180 mg/day\n**Infusion 7 mg/h:** 240 mg/day\n**Infusion 11 mg/h:** 360 mg/day\nInfusion equivalents are total oral diltiazem per day; the label gives none for other rates. Not for EF 40% or lower or decompensated heart failure. No oral dose if systolic BP is below 90.',
     },
   ],
   contraindications: [
@@ -2987,6 +2995,9 @@ const DILTIAZEM: DrugEntry = {
   citations: [
     'Joglar JA, et al. 2023 ACC/AHA/ACCP/HRS Guideline for AF. J Am Coll Cardiol. 2024;83(1):109-279.',
     'Wigginton JG, et al. 2025 AHA Guidelines: Adult Advanced Life Support. Circulation. 2025;152(16_suppl_2):S538-S577.',
+    'Stiell IG, et al. 2021 CAEP Acute Atrial Fibrillation/Flutter Best Practices Checklist. CJEM.',
+    'Diltiazem hydrochloride injection label (Hikma). DailyMed.',
+    'Diltiazem immediate-release tablet label. DailyMed.',
   ],
 };
 
@@ -5056,7 +5067,7 @@ const METRONIDAZOLE: DrugEntry = {
 const METOPROLOL: DrugEntry = {
   id: 'metoprolol',
   name: 'Metoprolol',
-  genericName: 'Metoprolol tartrate (IV) / Metoprolol succinate (PO)',
+  genericName: 'Metoprolol tartrate / Metoprolol succinate',
   drugClass: 'Beta-1 selective adrenergic blocker',
   route: 'IV / PO',
   indications: ['A-Fib / A-Flutter rate control', 'Hypertension', 'Heart failure (compensated, oral succinate)', 'Post-MI'],
@@ -5072,6 +5083,10 @@ const METOPROLOL: DrugEntry = {
     {
       indication: 'ACS / NSTEMI (anti-ischemic)',
       regimen: 'IV: 5 mg IV push over 2 min, repeat every 5 min × 3 doses (total 15 mg). Hold if HR <60 or SBP <100. PO: 25-50 mg PO q6h starting 15 min after last IV dose. Target HR: <70 bpm. Transition to metoprolol succinate 50-200 mg daily for long-term.',
+    },
+    {
+      indication: 'A-Fib first oral dose after IV (IV to PO)',
+      regimen: '**First oral dose:** tartrate 25-50 mg PO within 30 min of IV rate control\n**Then:** tartrate 25-50 mg twice daily\n**EF 40% or lower, compensated:** tartrate 25-50 mg PO is still the rate-control dose. Succinate 12.5-25 mg daily is the heart failure starting dose for the admitting team, not an ED dose.\nNo oral metoprolol if systolic BP is below 100, or with severe bradycardia, 2nd or 3rd degree heart block or decompensated heart failure.',
     },
   ],
   contraindications: [
@@ -5089,12 +5104,15 @@ const METOPROLOL: DrugEntry = {
     'Avoid pure beta-blockers (propranolol, metoprolol, esmolol) in acute cocaine toxicity; mixed alpha/beta agents (labetalol, carvedilol): evidence conflicts, not first line; benzodiazepine first, then a vasodilator (nitroglycerin)',
     'Intermittent dosing naturally encourages dose-by-dose reassessment \u2014 advantage over continuous infusions in unstable patients',
   ],
-  monitoring: 'Heart rate and blood pressure before each IV dose. Hold if SBP <90 or HR <55.',
+  monitoring: 'Heart rate and blood pressure before each IV dose. Hold if SBP <100 or HR <55.',
   notes: 'First-line for A-Fib rate control (Class 1 recommendation). Preferred in patients with CAD or compensated HFrEF. Many critically ill patients develop AF due to increased sympathetic tone \u2014 beta-blockers address the underlying physiological problem. A retrospective ICU study found lower failure rates with metoprolol vs diltiazem.',
   citations: [
     'Joglar JA, et al. 2023 ACC/AHA/ACCP/HRS Guideline for AF. J Am Coll Cardiol. 2024;83(1):109-279.',
     'Wigginton JG, et al. 2025 AHA Guidelines: Adult Advanced Life Support. Circulation. 2025;152(16_suppl_2):S538-S577.',
     'Moskowitz A, et al. Management of AF with RVR in the ICU. Shock. 2017;48(4):436-440.',
+    'Stiell IG, et al. 2021 CAEP Acute Atrial Fibrillation/Flutter Best Practices Checklist. CJEM.',
+    'Metoprolol tartrate tablet label. DailyMed.',
+    'Metoprolol succinate extended-release label. DailyMed.',
   ],
 };
 
@@ -7273,11 +7291,11 @@ const PRAZOSIN: DrugEntry = {
   dosing: [
     {
       indication: 'PTSD nightmares — Raskind titration protocol (off-label)',
-      regimen: '**START 1 mg PO at bedtime × 2 nights.**\n**THEN 2 mg PO at bedtime × 5 nights.**\n**THEN titrate weekly** until nightmares are absent or the ceiling is reached.\n\n**MAXIMUM TOTAL DAILY DOSE (Raskind PACT, NEJM 2018): 20 mg/day in men, 12 mg/day in women**, in divided doses — confirmed against the trial protocol.\n\n**PRACTICAL BEDTIME CAPS (Harvard South Shore 2024–25):** about 15 mg qhs in men, 10 mg qhs in women. If daytime hyperarousal persists, add a mid-morning dose of roughly one third of the bedtime dose.\n\n**OLDER ADULTS:** mean effective dose is around 5 mg qhs, generally tolerated without meaningful BP impact.\n\n**PEDIATRIC: NOT ESTABLISHED** — safety and effectiveness in children have not been established for any indication.\n\n**OFF-LABEL.** The only labeled indication is hypertension. PTSD nightmares is guideline-supported off-label use.\n\n**COUNSEL BEFORE THE FIRST DOSE:**\n• **First-dose orthostasis and syncope** — take it at bedtime, sit up slowly.\n• Hold the next dose if dizzy, and call.\n• **Check a blood pressure before initiating.** Do not start it in a symptomatically hypotensive patient.\n• Additive hypotension with PDE5 inhibitors (sildenafil, tadalafil) and any antihypertensive.',
+      regimen: '**START 1 mg PO at bedtime × 2 nights.**\n**THEN 2 mg PO at bedtime × 5 nights.**\n**THEN titrate weekly** until nightmares are absent or the ceiling is reached.\n\n**MAXIMUM TOTAL DAILY DOSE (Raskind PACT, NEJM 2018): 20 mg/day in men, 12 mg/day in women**, in divided doses — confirmed against the trial protocol.\n\n**OLDER ADULTS:** mean effective dose is around 5 mg qhs, generally tolerated without meaningful BP impact.\n\n**PEDIATRIC: NOT ESTABLISHED** — safety and effectiveness in children have not been established for any indication.\n\n**OFF-LABEL.** The only labeled indication is hypertension. PTSD nightmares is guideline-supported off-label use.\n\n**COUNSEL BEFORE THE FIRST DOSE:**\n• **First-dose orthostasis and syncope** — take it at bedtime, sit up slowly.\n• Hold the next dose if dizzy, and call.\n• **Check a blood pressure before initiating.** Do not start it in a symptomatically hypotensive patient.\n• Additive hypotension with PDE5 inhibitors (sildenafil, tadalafil) and any antihypertensive.',
     },
     {
       indication: 'What the evidence actually supports',
-      regimen: '**IT TREATS THE NIGHTMARES, NOT THE PTSD.**\n\n• **PACT trial (Raskind, NEJM 2018):** 26-week, 12-site VA RCT in clinically stable veterans; **no significant difference from placebo on any of the three 10-week primary outcomes** (CAPS item B2, Pittsburgh Sleep Quality Index, CGIC). Likely underpowered and over-selected, but negative.\n• **2025 meta-analysis (10 RCTs, n=648):** improves insomnia (SMD -0.654) and nightmares (SMD -0.641); **does NOT improve overall PTSD symptoms.**\n• **2023 VA/DoD CPG:** weak recommendation FOR prazosin for PTSD nightmares (Rec 32); **suggests AGAINST** prazosin for overall PTSD symptoms (Rec 18).\n\nSet the expectation accordingly: a targeted sleep and nightmare intervention, not a treatment for the disorder.',
+      regimen: '**IT TREATS THE NIGHTMARES, NOT THE PTSD.**\n\n• **PACT trial (Raskind, NEJM 2018):** 26-week, 12-site VA RCT in clinically stable veterans; **no significant difference from placebo on any of the three 10-week primary outcomes** (CAPS item B2, Pittsburgh Sleep Quality Index, CGIC). Likely underpowered and over-selected, but negative.\n• **2025 meta-analysis (10 RCTs, n=648):** improves insomnia (SMD -0.654) and nightmares (SMD -0.641); **does NOT improve overall PTSD symptoms.**\n• **2023 VA/DoD CPG:** weak recommendation FOR prazosin for PTSD nightmares (Rec 32); **suggests AGAINST** prazosin for overall PTSD symptoms (Rec 28a).\n\nSet the expectation accordingly: a targeted sleep and nightmare intervention, not a treatment for the disorder.',
     },
     {
       indication: 'Hypertension (FDA-labeled, PO)',
@@ -7325,6 +7343,10 @@ const TENECTEPLASE: DrugEntry = {
     {
       indication: 'VAD arrest PE',
       regimen: 'Weight-based: <60 kg: 30 mg; 60-69 kg: 35 mg; 70-79 kg: 40 mg; 80-89 kg: 45 mg; \u226590 kg: 50 mg. Single IV bolus. For suspected massive PE causing VAD cardiac arrest. Use when clinical suspicion high and no other explanation for arrest.',
+    },
+    {
+      indication: 'If bleeding',
+      regimen: 'Nothing to stop after the bolus. Stop heparin and antiplatelets. Open [Bleeding After tPA / TNK](#/tree/post-lytic-bleed) or the [dose table](#/info/post-lytic-bleed-doses).',
     },
   ],
   contraindications: [
@@ -9009,7 +9031,7 @@ const TRANEXAMIC_ACID: DrugEntry = {
     },
     {
       indication: 'tPA / thrombolytic reversal — major bleeding',
-      regimen: '1 g IV load over 10 min, then 1 g IV infused over next 8 hours (125 mg/hr). Inhibits plasminogen→plasmin conversion, countering tPA-induced hyperfibrinolysis. Give immediately — do not wait for labs. Pair with cryoprecipitate (10 units) targeting fibrinogen >150-200 mg/dL. GFR 10-20 mL/min: reduce maintenance by 50%. Must infuse slowly — rapid bolus causes hypotension.',
+      regimen: '1 g (1,000 mg) IV over 10 min, once. Off-label. Give cryoprecipitate 10 units first (fibrinogen goal at least 150 mg/dL); if it is delayed, declined or contraindicated, do not wait for it. Can cause thrombosis. Infuse slowly: rapid push causes hypotension.',
     },
     {
       indication: 'Antiplatelet reversal — adjunct (ICH or major bleeding)',
@@ -9049,6 +9071,7 @@ const TRANEXAMIC_ACID: DrugEntry = {
     'Steiner T, et al. ESO/EANS guideline on stroke due to spontaneous ICH. Eur Stroke J. 2025;10(4):1007-1086.',
     'Beauch\u00EAne C, et al. TXA as first-line for ACEi bradykinin angioedema. Rev Med Interne. 2018;39(10):772-776.',
     'Wang K, et al. TXA for ACEi-induced angioedema. Am J Emerg Med. 2021;43:292.e5-e7.',
+    'Prabhakaran S, et al. 2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke: AHA/ASA. Stroke. 2026;57:e316-e436. Table 5. doi:10.1161/STR.0000000000000513',
   ],
 };
 
@@ -10619,7 +10642,7 @@ const AMINOCAPROIC_ACID: DrugEntry = {
     },
     {
       indication: 'tPA / thrombolytic reversal — alternative to TXA',
-      regimen: '4-5 g IV load over 1 hour, then 1 g/hour continuous infusion. Alternative to TXA for post-thrombolytic bleeding — choose whichever agent is faster to obtain. Same mechanism (plasminogen inhibition) but TXA is 10× more potent. Pair with cryoprecipitate targeting fibrinogen >150-200 mg/dL. Reduce maintenance in severe renal failure (no published scheme).',
+      regimen: '4-5 g IV load over 1 hour, then 1 g/hour continuous infusion. Alternative to TXA for post-thrombolytic bleeding — choose whichever agent is faster to obtain. Same mechanism (plasminogen inhibition) but TXA is 10× more potent. Pair with cryoprecipitate, fibrinogen goal at least 150 mg/dL. Reduce maintenance in severe renal failure (no published scheme).',
     },
   ],
   contraindications: ['Active intravascular clotting (DIC)', 'Upper urinary tract bleeding (risk of ureteral clot obstruction)'],
@@ -10633,6 +10656,7 @@ const AMINOCAPROIC_ACID: DrugEntry = {
   notes: 'Alternative antifibrinolytic to TXA for bradykinin-mediated angioedema. Blocks conversion of plasminogen to plasmin, a critical step in the kallikrein amplification spiral that drives bradykinin-mediated angioedema. Available in most hospitals. Less widely studied than TXA for angioedema but shares the same mechanism of action.',
   citations: [
     'Kesh S, Bernstein JA. Isolated angioedema: a review of classification and update on management. Ann Allergy Asthma Immunol. 2022;129(6):692-702.',
+    'Prabhakaran S, et al. 2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke: AHA/ASA. Stroke. 2026;57:e316-e436. Table 5. doi:10.1161/STR.0000000000000513',
   ],
 };
 
@@ -10806,7 +10830,7 @@ const CRYOPRECIPITATE: DrugEntry = {
     },
     {
       indication: 'tPA reversal',
-      regimen: '10 units initially (with TXA). Target fibrinogen >150-200 mg/dL. Each 10 units raises fibrinogen ~50 mg/dL.',
+      regimen: '10 units IV over 10-30 min. Fibrinogen goal at least 150 mg/dL; recheck and give more if below. Each 10 units raises fibrinogen about 50 mg/dL.',
     },
     {
       indication: 'Amniotic fluid embolism — obstetric DIC',
@@ -10825,6 +10849,7 @@ const CRYOPRECIPITATE: DrugEntry = {
   citations: [
     'Holcomb JB, et al. PROPPR: Transfusion of plasma, platelets, and red blood cells in a 1:1:1 ratio. JAMA. 2015;313(5):471-482.',
     'Levy JH, et al. Fibrinogen and hemostasis: a primary hemostatic target. Anesth Analg. 2012;114(2):261-274.',
+    'Prabhakaran S, et al. 2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke: AHA/ASA. Stroke. 2026;57:e316-e436. Table 5. doi:10.1161/STR.0000000000000513',
   ],
 };
 

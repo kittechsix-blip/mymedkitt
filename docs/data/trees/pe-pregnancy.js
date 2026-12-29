@@ -63,7 +63,7 @@ export const PE_PREGNANCY_NODES = [
         module: 2,
         title: 'Massive PE — Unstable Patient',
         body: '**Immediate Actions:**\n\n1. **Resuscitation:**\n   • IV fluids (careful — RV preload-sensitive)\n   • Vasopressors (norepinephrine preferred)\n   • High-flow oxygen\n\n2. **Bedside POCUS:**\n   • RV dilation, D-sign, McConnell\'s sign\n   • If positive → treat empirically\n\n3. **Anticoagulation:**\n   • [UFH](#/drug/ufh/pe) bolus 80 U/kg, then 18 U/kg/hr\n   • UFH preferred over LMWH in massive PE (reversible)\n\n4. **Consider thrombolysis or embolectomy**\n   → Go to thrombolysis module [1][2][4]',
-        images: [{ src: 'images/pe-pregnancy/saddle-pe-ct.png', alt: 'CT pulmonary angiogram showing saddle embolus straddling the main pulmonary artery bifurcation with bilateral filling defects', caption: 'Saddle PE on CT-PA — massive embolus at pulmonary artery bifurcation. CTPA preferred over V/Q in most pregnant patients (radiation exposure lower than V/Q lung scan). (CC BY-SA 3.0, James Heilman MD)' }],
+        images: [{ src: 'images/pe-pregnancy/saddle-pe-ct.png', alt: 'CT pulmonary angiogram showing saddle embolus straddling the main pulmonary artery bifurcation with bilateral filling defects', caption: 'Saddle PE on CT-PA — massive embolus at pulmonary artery bifurcation. CTPA gives a similar or lower fetal dose than V/Q but a much higher maternal breast dose; RCOG prefers CTPA over V/Q when the chest X-ray is abnormal. (James Heilman, MD, CC BY-SA 3.0, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:SaddlePE.PNG)' }],
         citation: [1, 2, 4],
         next: 'pep-thrombolysis',
         summary: 'UFH bolus 80 U/kg, vasopressors, bedside POCUS for RV dilation; treat empirically if POCUS positive',
@@ -179,7 +179,7 @@ export const PE_PREGNANCY_NODES = [
         type: 'info',
         module: 4,
         title: 'Anticoagulation in Pregnancy',
-        body: '**LMWH is the treatment of choice in pregnancy**\n\n**Why LMWH over other options:**\n• Does not cross placenta\n• No fetal teratogenicity\n• Predictable dosing\n• Can be self-administered at home\n\n**DOACs are CONTRAINDICATED** — cross placenta, teratogenic\n\n**Warfarin CONTRAINDICATED** in 1st trimester — teratogenic (warfarin embryopathy)\n\n**UFH** — reserved for massive PE or peripartum period [1][2][6]',
+        body: '**LMWH is the treatment of choice in pregnancy**\n\n**Why LMWH over other options:**\n• Does not cross placenta\n• No fetal teratogenicity\n• Predictable dosing\n• Can be self-administered at home\n\n**DOACs are CONTRAINDICATED** — cross placenta, teratogenic\n\n**Warfarin CONTRAINDICATED for VTE treatment throughout pregnancy** (all trimesters): crosses the placenta, causing 1st-trimester embryopathy, miscarriage, fetal and neonatal bleeding, and neurodevelopmental problems\n\n**UFH** — reserved for massive PE or peripartum period [1][2][6]',
         citation: [1, 2, 6],
         next: 'pep-lmwh-dosing',
         summary: 'LMWH is treatment of choice; DOACs and warfarin contraindicated in pregnancy; UFH reserved for massive PE',
@@ -190,7 +190,7 @@ export const PE_PREGNANCY_NODES = [
         type: 'info',
         module: 4,
         title: 'LMWH Dosing',
-        body: '**[Enoxaparin](#/drug/enoxaparin/pregnancy) Dosing:**\n\n• **Therapeutic:** 1 mg/kg SC BID (preferred in pregnancy)\n• Once-daily dosing less preferred due to pharmacokinetics\n\n**Monitoring:**\n• Anti-Xa levels (target 0.6-1.0 U/mL at 4h post-dose)\n• Check monthly or with significant weight changes\n• Adjust dose as pregnancy progresses (weight gain)\n\n**Duration:**\n• Throughout pregnancy\n• At least 6 weeks postpartum\n• Minimum 3 months total treatment\n\n**Peripartum Management:**\n• Hold LMWH 24h before planned delivery\n• Regional anesthesia safe 12-24h after last dose [1][2][6]',
+        body: '**[Enoxaparin](#/drug/enoxaparin/pregnancy) Dosing:**\n\n• **Therapeutic:** 1 mg/kg SC BID (preferred in pregnancy)\n• Once-daily dosing less preferred due to pharmacokinetics\n\n**Monitoring:**\n• Anti-Xa levels (target 0.6-1.0 U/mL at 4h post-dose)\n• Check monthly or with significant weight changes\n• Adjust dose as pregnancy progresses (weight gain)\n\n**Duration:**\n• Throughout pregnancy\n• At least 6 weeks postpartum\n• Minimum 3 months total treatment\n\n**Peripartum Management:**\n• Hold LMWH 24h before planned delivery\n• Regional (neuraxial) anesthesia: wait at least 24h after the last therapeutic dose [1][2][6]',
         citation: [1, 2, 6],
         treatment: {
             firstLine: {
@@ -278,7 +278,7 @@ export const PE_PREGNANCY_NODES = [
         type: 'info',
         module: 5,
         title: 'tPA Dosing for Massive PE',
-        body: '**[Alteplase (tPA)](#/drug/alteplase/pe):**\n\n**Standard Dose:**\n• 100 mg IV over 2 hours\n• Or 50 mg bolus if cardiac arrest\n\n**Half-Dose Protocol (alternative):**\n• 50 mg IV over 2 hours\n• May reduce bleeding risk\n• Efficacy data limited\n\n**Post-tPA:**\n• Hold anticoagulation 2-4h then restart UFH\n• Monitor for bleeding\n• Serial fibrinogen levels\n\n**Alternative: Catheter-Directed Therapy**\n• Lower systemic dose\n• May be preferred if available [1][2][4]',
+        body: '**[Alteplase (tPA)](#/drug/alteplase/pe):**\n\n**Standard Dose:**\n• 100 mg IV over 2 hours\n• Or 50 mg bolus if cardiac arrest\n\n**Half-Dose Protocol (alternative):**\n• 50 mg IV over 2 hours\n• May reduce bleeding risk\n• Efficacy data limited\n\n**Post-tPA:**\n• Restart UFH infusion WITHOUT a loading bolus near the end of or immediately after the alteplase infusion, once aPTT (or thrombin time) is twice normal or less; no fixed hold\n• Monitor for bleeding\n• Serial fibrinogen levels\n\n**Alternative: Catheter-Directed Therapy**\n• Lower systemic dose\n• May be preferred if available [1][2][4]',
         citation: [1, 2, 4],
         treatment: {
             firstLine: {
@@ -364,7 +364,7 @@ export const PE_PREGNANCY_MODULE_LABELS = [
 export const PE_PREGNANCY_CRITICAL_ACTIONS = [
     { text: 'Missing PE is more dangerous than diagnostic radiation (fetal radiation risk overstated)', nodeId: 'pep-start' },
     { text: 'D-dimer normally rises in pregnancy - pregnancy-adapted YEARS uses fixed thresholds (<1000 or <500 by criteria count), NOT trimester-adjusted cutoffs', nodeId: 'pep-clinical-prob' },
-    { text: 'CTA chest preferred imaging (lower breast radiation than V/Q, higher diagnostic yield)', nodeId: 'pep-workup' },
+    { text: 'CTA chest preferred in most centers (fetal dose similar or lower than V/Q, shows alternative diagnoses) but maternal breast dose is HIGHER than V/Q; discuss V/Q if chest X-ray is normal and breast dose is a concern', nodeId: 'pep-workup' },
     { text: 'Pregnancy-adapted YEARS: image if 0 criteria + D-dimer ≥1000, OR ≥1 criterion + D-dimer ≥500', nodeId: 'pep-clinical-prob' },
     { text: 'Anticoagulation: LMWH preferred (enoxaparin 1 mg/kg SC q12h). Avoid warfarin (teratogenic).', nodeId: 'pep-lmwh-dosing' },
     { text: 'Thrombolysis indications: massive PE with hemodynamic instability (alteplase 100 mg IV over 2h)', nodeId: 'pep-tpa-dosing' },
