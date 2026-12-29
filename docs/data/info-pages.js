@@ -16113,7 +16113,7 @@ const PREG_TRAUMA_TOOLS = {
         },
         {
             heading: 'RhIg Dosing Calculator',
-            body: '**Standard dose:** 300 mcg IM (covers up to 30 mL fetal blood)\n\n**When KB shows large FMH:**\n\n**Formula:** Vials = (KB % × 50) ÷ 30, round up + 1\n\n| KB % | Fetal Blood (mL) | Vials Needed |\n|------|------------------|---------------|\n| 0.5% | 25 mL | 1 (standard) |\n| 1.0% | 50 mL | 2 vials |\n| 2.0% | 100 mL | 4 vials |\n| 3.0% | 150 mL | 6 vials |\n| 5.0% | 250 mL | 9 vials |\n\n**Give within 72 hours** (ideally within 12h)',
+            body: '**Standard dose:** 300 mcg IM (covers up to 30 mL fetal blood)\n\n**When KB shows large FMH:**\n\n**Formula:** Vials = (KB % × 50) ÷ 30, round to the nearest whole vial, then add 1\n\n| KB % | Fetal Blood (mL) | Vials Needed |\n|------|------------------|---------------|\n| 0.5% | 25 mL | 2 vials |\n| 1.0% | 50 mL | 3 vials |\n| 2.0% | 100 mL | 4 vials |\n| 3.0% | 150 mL | 6 vials |\n| 5.0% | 250 mL | 9 vials |\n\n**Give within 72 hours** (ideally within 12h)',
         },
         {
             heading: 'Monitoring Duration Guide',

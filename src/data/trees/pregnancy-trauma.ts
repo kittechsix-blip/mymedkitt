@@ -228,11 +228,11 @@ export const PREGNANCY_TRAUMA_NODES: DecisionNode[] = [
     type: 'info',
     module: 4,
     title: 'Fetomaternal Hemorrhage & Rh Considerations',
-    body: '**Fetomaternal hemorrhage (FMH):** Fetal blood enters maternal circulation.\n\nOccurs in **8-30% of minor trauma, 40% of major trauma.** [1][5]\n\n---\n\n**RH-NEGATIVE PATIENTS:**\n\n**Risk:** If mother is Rh-negative and fetus is Rh-positive, exposure causes isoimmunization → affects future pregnancies (hydrops fetalis, fetal anemia).\n\n**Only 0.01-0.03 mL needed to isoimmunize.**\n\n---\n\n**KLEIHAUER-BETKE TEST:**\n• Quantifies fetal RBCs in maternal blood\n• Order on ALL Rh-negative patients with trauma\n• Also useful for risk stratification (predicts adverse outcomes)\n• Sensitivity for abruption is poor — do NOT use to rule out abruption\n\n---\n\n**Rh(D) immune globulin (RhIg) DOSING:**\n\n**Standard dose:** 300 mcg IM covers up to 30 mL fetal blood.\n\n**Formula for large FMH:**\nVials needed = (KB % × 50) ÷ 30, round up + 1 vial\n\n**Timing:** Within 72 hours of trauma.\n\n**Give to ALL Rh-negative patients** regardless of KB result (standard 300 mcg protects most). [1][2][5]',
+    body: '**Fetomaternal hemorrhage (FMH):** Fetal blood enters maternal circulation.\n\nOccurs in **8-30% of minor trauma, 40% of major trauma.** [1][5]\n\n---\n\n**RH-NEGATIVE PATIENTS:**\n\n**Risk:** If mother is Rh-negative and fetus is Rh-positive, exposure causes isoimmunization → affects future pregnancies (hydrops fetalis, fetal anemia).\n\n**Only 0.01-0.03 mL needed to isoimmunize.**\n\n---\n\n**KLEIHAUER-BETKE TEST:**\n• Quantifies fetal RBCs in maternal blood\n• Order on ALL Rh-negative patients with trauma\n• Also useful for risk stratification (predicts adverse outcomes)\n• Sensitivity for abruption is poor — do NOT use to rule out abruption\n\n---\n\n**Rh(D) immune globulin (RhIg) DOSING:**\n\n**Standard dose:** 300 mcg IM covers up to 30 mL fetal blood.\n\n**Formula for large FMH:**\nVials needed = (KB % × 50) ÷ 30, round to the nearest whole vial, then add 1\n\n**Timing:** Within 72 hours of trauma.\n\n**Give to ALL Rh-negative patients** regardless of KB result (standard 300 mcg protects most). [1][2][5]',
     citation: [1, 2, 5],
     calculatorLinks: [{ id: 'rhig-calculator', label: 'RhIg Dosing Calculator' }],
     next: 'preg-trauma-dispo',
-    summary: 'RhIg 300 mcg to ALL Rh-negative patients within 72h. KB % × 50 ÷ 30 = vials needed.',
+    summary: 'RhIg 300 mcg to ALL Rh-negative patients within 72h. Vials: KB % × 50 ÷ 30, nearest whole, plus 1.',
   },
 
   // ===================================================================
@@ -335,7 +335,7 @@ export const PREGNANCY_TRAUMA_NODES: DecisionNode[] = [
     type: 'info',
     module: 4,
     title: 'RhIg Administration',
-    body: '**Rh Immune Globulin (RhoGAM):**\n\n**WHO:** All Rh-negative pregnant patients after trauma.\n\n**WHEN:** Within 72 hours of trauma (ideally within 12h).\n\n**STANDARD DOSE:** 300 mcg IM\n• Covers up to 30 mL of fetal whole blood\n• Adequate for most minor-moderate trauma\n\n**LARGE FMH (KB >30 mL fetal blood):**\nVials = (KB % × 50) ÷ 30, round up + 1\n\n**Example:**\nKB = 2.5% fetal cells\n(2.5 × 50) ÷ 30 = 4.2 → round to 4, add 1 = **5 vials**\n\n---\n\n**COMMON ERROR:** Waiting for KB results before giving RhIg.\n\n**CORRECT:** Give standard 300 mcg immediately. Add more if KB shows large FMH.\n\n**If >12 weeks:** 300 mcg\n**If <12 weeks:** 50 mcg (MICRhoGAM) is sufficient [1][5]',
+    body: '**Rh Immune Globulin (RhoGAM):**\n\n**WHO:** All Rh-negative pregnant patients after trauma.\n\n**WHEN:** Within 72 hours of trauma (ideally within 12h).\n\n**STANDARD DOSE:** 300 mcg IM\n• Covers up to 30 mL of fetal whole blood\n• Adequate for most minor-moderate trauma\n\n**LARGE FMH (KB >30 mL fetal blood):**\nVials = (KB % × 50) ÷ 30, round to the nearest whole vial, then add 1\n\n**Example:**\nKB = 2.5% fetal cells\n(2.5 × 50) ÷ 30 = 4.2 → round to 4, add 1 = **5 vials**\n\n---\n\n**COMMON ERROR:** Waiting for KB results before giving RhIg.\n\n**CORRECT:** Give standard 300 mcg immediately. Add more if KB shows large FMH.\n\n**If >12 weeks:** 300 mcg\n**If <12 weeks:** 50 mcg (MICRhoGAM) is sufficient [1][5]',
     citation: [1, 5],
     calculatorLinks: [{ id: 'rhig-calculator', label: 'RhIg Dosing Calculator' }],
     next: 'preg-trauma-dispo',

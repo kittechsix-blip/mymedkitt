@@ -531,27 +531,35 @@ export const KB_DOSING_CALCULATOR: CalculatorDefinition = {
     { name: 'maternal-blood-vol', label: 'Maternal Blood Volume (mL)', type: 'number', points: 0, valueIsPoints: true, unit: 'mL', description: 'Estimate ~5000 mL for average adult' },
   ],
   results: [],
-  thresholdNote: 'One 300 mcg RhoGAM vial covers 30 mL fetal whole blood (15 mL fetal RBCs). Round up and add 1 vial for safety.',
+  thresholdNote: 'One 300 mcg RhoGAM vial covers 30 mL fetal whole blood (15 mL fetal RBCs). Divide the fetal blood volume by 30, round to the nearest whole number (0.5 and above rounds up), then add 1 vial.',
   citations: ['AABB Technical Manual, 20th Edition. 2020.'],
   computeResult: (values) => {
     const kbPercent = values['kb-percent'] || 0;
     const maternalVol = values['maternal-blood-vol'] || 5000;
 
-    if (kbPercent === 0) {
+    if (kbPercent <= 0) {
       return { value: '1 vial', label: 'Standard Dose', description: 'KB negative or not performed. Give standard 300 mcg (1 vial) for routine indications.', colorVar: '--color-primary' };
     }
 
-    // FMH (mL) = KB% × Maternal Blood Volume
-    const fmhVolume = (kbPercent / 100) * maternalVol;
-    // Vials needed = FMH / 30, round up, add 1
+    // FMH (mL) = KB% × maternal blood volume
+    const fmhVolume = (kbPercent * maternalVol) / 100;
+    // AABB rule: FMH / 30, round to the nearest whole number (0.5 and above goes up), add 1.
+    // The 1e-9 keeps a true 0.5 from being stored as 0.4999999 and rounded down.
     const vialsRaw = fmhVolume / 30;
-    const vialsNeeded = Math.ceil(vialsRaw) + 1;
+    const whole = Math.max(0, Math.floor(vialsRaw + 0.5 + 1e-9));
+    const vialsNeeded = whole + 1;
+    // Two decimals, or more when two would read as x.50 for a value that rounds down
+    let places = 2;
+    while (places < 6 && Math.floor(Number(vialsRaw.toFixed(places)) + 0.5 + 1e-9) !== whole) places++;
+    const vialWord = vialsNeeded === 1 ? 'vial' : 'vials';
+    const fmhShown = Number(fmhVolume.toFixed(1));
+    const administration = vialsNeeded === 1 ? '' : '\n\n**Administration:**\n• Can give multiple vials IM at different sites\n• Or give IV RhoGAM if available (WinRho)\n• Repeat KB at 24 hours to confirm clearance';
 
     return {
-      value: `${vialsNeeded} vials`,
-      label: 'Massive FMH',
-      description: `**Calculation:**\n• FMH Volume = ${kbPercent}% × ${maternalVol} mL = **${fmhVolume.toFixed(0)} mL**\n• Vials = ${fmhVolume.toFixed(0)} ÷ 30 = ${vialsRaw.toFixed(1)} → round up + 1 = **${vialsNeeded} vials**\n\n**Total RhoGAM:** ${vialsNeeded} × 300 mcg = **${vialsNeeded * 300} mcg**\n\n**Administration:**\n• Can give multiple vials IM at different sites\n• Or give IV RhoGAM if available (WinRho)\n• Repeat KB at 24 hours to confirm clearance`,
-      colorVar: '--color-danger',
+      value: `${vialsNeeded} ${vialWord}`,
+      label: vialsNeeded === 1 ? 'Standard dose covers it' : 'Massive FMH',
+      description: `**Calculation:**\n• FMH Volume = ${kbPercent}% × ${maternalVol} mL = ${fmhShown} mL\n• Vials: ${fmhShown} ÷ 30 = ${vialsRaw.toFixed(places)}, nearest whole ${whole}, plus 1 = ${vialsNeeded} ${vialWord}\n\n**Total RhoGAM:** ${vialsNeeded} × 300 mcg = **${vialsNeeded * 300} mcg**${administration}`,
+      colorVar: vialsNeeded === 1 ? '--color-primary' : '--color-danger',
     };
   },
 };

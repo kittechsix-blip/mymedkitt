@@ -116,7 +116,9 @@ These exceptions involve:
 - Partial hydatidiform mole
 - Gestational trophoblastic disease
 
-**Dosing:** Standard 300 mcg IM dose (50 mcg MICRhoGAM alternative)`,recommendation:"RhoGAM 300 mcg IM indicated for molar pregnancy at any gestational age. Give within 72 hours of evacuation.",confidence:"definitive",citation:[1,3],treatment:{firstLine:{drug:"Rh(D) Immune Globulin (RhoGAM)",dose:"300 mcg (1500 IU)",route:"IM",frequency:"Single dose",duration:"Within 72 hours of molar evacuation",notes:"Standard full dose. Document administration for future pregnancies."},alternative:{drug:"MICRhoGAM",dose:"50 mcg (250 IU)",route:"IM",frequency:"Single dose",duration:"Within 72 hours",notes:"Acceptable alternative for first trimester. Covers up to 2.5 mL fetal blood."},monitoring:"Ensure hCG follow-up per GTD protocol. Document RhoGAM administration."}},{id:"rhogam-procedure",type:"result",module:3,title:"Invasive Procedures",body:`**RhoGAM IS indicated** for invasive procedures at any gestational age. [1, 3]
+**Dosing:** Standard 300 mcg IM dose (50 mcg MICRhoGAM alternative)
+
+Workup, evacuation and hCG follow-up: [Molar Pregnancy](#/tree/molar-pregnancy).`,recommendation:"RhoGAM 300 mcg IM indicated for molar pregnancy at any gestational age. Give within 72 hours of evacuation.",confidence:"definitive",citation:[1,3],treatment:{firstLine:{drug:"Rh(D) Immune Globulin (RhoGAM)",dose:"300 mcg (1500 IU)",route:"IM",frequency:"Single dose",duration:"Within 72 hours of molar evacuation",notes:"Standard full dose. Document administration for future pregnancies."},alternative:{drug:"MICRhoGAM",dose:"50 mcg (250 IU)",route:"IM",frequency:"Single dose",duration:"Within 72 hours",notes:"Acceptable alternative for first trimester. Covers up to 2.5 mL fetal blood."},monitoring:"Ensure hCG follow-up per GTD protocol. Document RhoGAM administration."}},{id:"rhogam-procedure",type:"result",module:3,title:"Invasive Procedures",body:`**RhoGAM IS indicated** for invasive procedures at any gestational age. [1, 3]
 
 **Procedures requiring RhoGAM:**
 - Chorionic villus sampling (CVS)
@@ -139,7 +141,9 @@ These exceptions involve:
 
 **Second/Third Trimester Trauma:** Consider Kleihauer-Betke testing to quantify fetal-maternal hemorrhage and calculate additional RhoGAM doses needed.
 
-**Kleihauer-Betke Dosing Guide**`,recommendation:"RhoGAM 300 mcg IM indicated for abdominal trauma at any gestational age. Consider KB testing if >20 weeks.",confidence:"definitive",citation:[1,3,8],calculatorLinks:[{id:"kb-dosing",label:"KB Dosing Calculator"}],treatment:{firstLine:{drug:"Rh(D) Immune Globulin (RhoGAM)",dose:"300 mcg (1500 IU)",route:"IM",frequency:"Single dose",duration:"Within 72 hours of trauma",notes:"Initial dose. Order KB if >20 weeks to determine if additional doses needed."},monitoring:"If KB positive >20 weeks: calculate additional RhoGAM doses. 300 mcg covers 30 mL fetal whole blood (15 mL fetal RBCs)."}},{id:"rhogam-heavy-bleed",type:"result",module:3,title:"Significant Vaginal Bleeding",body:`**Consider RhoGAM** for heavy vaginal bleeding even in first trimester. [1]
+**Kleihauer-Betke Dosing Guide**
+
+[Placental abruption after trauma](#/tree/placental-disorders/node/plac-abruption)`,recommendation:"RhoGAM 300 mcg IM indicated for abdominal trauma at any gestational age. Consider KB testing if >20 weeks.",confidence:"definitive",citation:[1,3,8],calculatorLinks:[{id:"kb-dosing",label:"KB Dosing Calculator"}],treatment:{firstLine:{drug:"Rh(D) Immune Globulin (RhoGAM)",dose:"300 mcg (1500 IU)",route:"IM",frequency:"Single dose",duration:"Within 72 hours of trauma",notes:"Initial dose. Order KB if >20 weeks to determine if additional doses needed."},monitoring:"If KB positive >20 weeks: calculate additional RhoGAM doses. 300 mcg covers 30 mL fetal whole blood (15 mL fetal RBCs)."}},{id:"rhogam-heavy-bleed",type:"result",module:3,title:"Significant Vaginal Bleeding",body:`**Consider RhoGAM** for heavy vaginal bleeding even in first trimester. [1]
 
 **Definition of significant bleeding:**
 - Soaking >1 pad per hour for 2+ hours
@@ -224,10 +228,10 @@ Select the clinical scenario:`,citation:[3],options:[{label:"Routine 28-week pro
 **Dosing Calculation:**
 \`\`\`
 Fetal blood volume (mL) = (% fetal cells x maternal blood volume) / 100
-Vials needed = fetal blood volume / 30 (round up, add 1 extra vial)
+Vials needed = fetal blood volume / 30 (round to the nearest whole vial, then add 1)
 \`\`\`
 
-**Example:** 1% KB, 5000 mL maternal blood = 50 mL fetal blood = 2 vials + 1 = 3 vials (900 mcg)`,recommendation:"For massive FMH: Calculate fetal blood volume from KB, divide by 30, round up, add 1 extra vial. Give within 72 hours.",confidence:"definitive",citation:[3,8],calculatorLinks:[{id:"kb-dosing",label:"KB Dosing Calculator"}],treatment:{firstLine:{drug:"Rh(D) Immune Globulin (RhoGAM)",dose:"Calculate from KB: (FMH volume / 30) + 1 vial",route:"IM (IV for very large doses)",frequency:"All vials within 72 hours",duration:"Single treatment episode",notes:"Max 5 vials (1500 mcg) IM at one site. For larger doses, divide sites or give IV."},monitoring:"Repeat KB at 24-48 hours if initial was very high to confirm clearance. Document total dose given."}},{id:"rhogam-kb-calc",type:"info",module:6,title:"Kleihauer-Betke Interpretation",body:`**Kleihauer-Betke (KB) Test** quantifies fetal RBCs in maternal circulation. [8]
+**Example:** 1% KB, 5000 mL maternal blood = 50 mL fetal blood. 50 / 30 = 1.67, nearest whole 2, plus 1 = 3 vials (900 mcg)`,recommendation:"For massive FMH: Calculate fetal blood volume from KB, divide by 30, round to the nearest whole vial, then add 1. Give within 72 hours.",confidence:"definitive",citation:[3,8],calculatorLinks:[{id:"kb-dosing",label:"KB Dosing Calculator"}],treatment:{firstLine:{drug:"Rh(D) Immune Globulin (RhoGAM)",dose:"Calculate from KB: FMH volume / 30, round to the nearest whole vial, then add 1",route:"IM (IV for very large doses)",frequency:"All vials within 72 hours",duration:"Single treatment episode",notes:"Max 5 vials (1500 mcg) IM at one site. For larger doses, divide sites or give IV."},monitoring:"Repeat KB at 24-48 hours if initial was very high to confirm clearance. Document total dose given."}},{id:"rhogam-kb-calc",type:"info",module:6,title:"Kleihauer-Betke Interpretation",body:`**Kleihauer-Betke (KB) Test** quantifies fetal RBCs in maternal circulation. [8]
 
 **Indications for KB:**
 - Trauma at >20 weeks
@@ -242,12 +246,12 @@ Vials needed = fetal blood volume / 30 (round up, add 1 extra vial)
 2. **Fetal blood volume** = % fetal cells x maternal blood volume / 100
    - Maternal blood volume ≈ 5000 mL (adjust for patient size)
 
-3. **Vials needed** = fetal blood volume / 30 mL, round UP, then add 1
+3. **Vials needed** = fetal blood volume / 30 mL, round to the nearest whole vial, then add 1
 
 **Example:**
 - KB = 0.5% fetal cells
 - FMH = 0.5 x 5000 / 100 = 25 mL
-- Vials = 25/30 = 0.83 → round to 1 → add 1 = **2 vials (600 mcg)**
+- Vials = 25/30 = 0.83 → nearest whole 1 → add 1 = **2 vials (600 mcg)**
 
 **Kleihauer-Betke Dosing Guide**`,citation:[3,8],calculatorLinks:[{id:"kb-dosing",label:"KB Dosing Calculator"}],next:"rhogam-summary"},{id:"rhogam-weak-d-detail",type:"info",module:6,title:"Weak D Genotyping Details",body:`**When to order RHD genotyping:** [5, 6]
 
