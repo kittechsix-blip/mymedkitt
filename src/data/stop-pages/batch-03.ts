@@ -218,7 +218,7 @@ export const STOP_PAGES_03: Record<string, InfoPage> = {
       },
       {
         heading: '🛑 Do NOT get PLAX with the marker pointing toward the right shoulder',
-        body: 'In standard cardiac imaging, the probe marker points toward the patient\'s LEFT hip in PLAX view. Pointing toward the right shoulder inverts the image. Confirm orientation with the 3 L\'s rule before measuring. [See PLAX node](#/node/epss-plax).',
+        body: 'With the screen marker on the left (emergency medicine setup), the probe marker points toward the patient\'s LEFT hip in PLAX view. Pointing toward the right shoulder inverts the image. Confirm orientation with the 3 L\'s rule before measuring. [See PLAX node](#/node/epss-plax).',
       },
     ],
     citations: [],
