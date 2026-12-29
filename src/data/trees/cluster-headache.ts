@@ -213,7 +213,7 @@ export const CLUSTER_HEADACHE_NODES: DecisionNode[] = [
     options: [
       {
         label: 'Oral Prednisone — first-line if no contraindication',
-        description: '60 mg × 5 d, then taper 10 mg q2d × 10 d. Suppresses 70-80% of attacks within 24-48 h.',
+        description: '100 mg × 5 d, then taper 20 mg q3d (17 d total). In the only RCT, week-1 attacks averaged 7.1 with prednisone vs 9.5 with placebo.',
         next: 'cluster-bridge-prednisone',
       },
       {
