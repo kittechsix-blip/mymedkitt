@@ -94,7 +94,7 @@ export const ACUTE_PANCREATITIS_NODES: DecisionNode[] = [
     type: 'info',
     module: 2,
     title: 'Moderate AP — Resuscitation',
-    body: '**Aggressive Monitoring Required:** [5][7]\n\n**Fluids:**\n• LR preferred; avoid NS (hyperchloremic acidosis)\n• Goal-directed: titrate to UOP, BUN, Hct\n• Consider early norepinephrine if fluid-refractory hypotension\n• Avoid excessive crystalloid (increases abdominal compartment pressure)\n\n**Nutrition:**\n• **Enteral nutrition** prevents infectious complications [8]\n• Nasogastric route equivalent to nasojejunal (easier)\n• Start within 24-48 hours if no ileus\n• Avoid TPN unless enteral not tolerated\n\n**ICU Consideration:**\n• Monitor for progression to severe disease\n• Serial abdominal exams\n• Trending lactate, BUN, inflammatory markers',
+    body: '**Aggressive Monitoring Required:** [5][7]\n\n**Fluids:**\n• LR preferred; avoid NS (hyperchloremic acidosis)\n• Start LR 1.5 mL/kg/hr; give a 10 mL/kg bolus only if hypovolemic (WATERFALL). Then goal-directed: titrate to UOP, BUN, Hct\n• Consider early norepinephrine if fluid-refractory hypotension\n• Avoid excessive crystalloid (increases abdominal compartment pressure)\n\n**Nutrition:**\n• **Enteral nutrition** prevents infectious complications [8]\n• Nasogastric route equivalent to nasojejunal (easier)\n• Start within 24-48 hours if no ileus\n• Avoid TPN unless enteral not tolerated\n\n**ICU Consideration:**\n• Monitor for progression to severe disease\n• Serial abdominal exams\n• Trending lactate, BUN, inflammatory markers',
     citation: [5, 7, 8],
     next: 'ap-etiology',
 
