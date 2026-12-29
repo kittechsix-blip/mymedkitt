@@ -261,7 +261,7 @@ export const TRACH_EMERGENCY_NODES: DecisionNode[] = [
       },
     ],
 
-    summary: 'Fresh <7d = high risk for false passage, do NOT blind replace; mature >7d = bedside replacement safe',
+    summary: 'Fresh = surgical under 7 days, percutaneous under 10 days, or age unknown: high risk for false passage, do NOT blind replace; mature = surgical 7 days or more, percutaneous 10 days or more: bedside replacement usually safe',
     safetyLevel: 'critical',
   },
 
