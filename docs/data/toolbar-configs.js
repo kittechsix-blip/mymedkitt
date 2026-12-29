@@ -12,6 +12,7 @@ import { TOOLBAR_SCADV } from './new-content/scad-vasospasm-toolbar.js';
  * existing inline-all behavior, no regression. See PLAN.md R2 + Phase 1.2.
  */
 export const TOOLBAR_OVERFLOW = new Set([
+    'placental-disorders',
     'acute-cyanosis-hypoxemia-hub',
     'acute-dyspepsia-epigastric-hub',
     'acute-jaundice-hub',
@@ -152,6 +153,23 @@ export const TOOLBAR_CONFIGS = {
         { id: 'atls-neck-vascular', label: 'Neck, Limb', icon: '\u{1F4CD}', action: 'overlay', target: 'atls-neck-vascular' },
         { id: 'atls-chest', label: 'Chest Sites', icon: '\u{1F4A8}', action: 'overlay', target: 'atls-chest' },
         { id: 'atls-stop', label: 'Stop', icon: '\u{1F6D1}', action: 'overlay', target: 'atls-stop' },
+    ],
+    'placental-disorders': [
+        { id: 'plac-first', label: 'First Minutes', icon: '🚨', action: 'jump', target: 'plac-unstable' },
+        { id: 'plac-compare', label: 'Compare', icon: '⚖️', action: 'overlay', target: 'plac-compare' },
+        { id: 'plac-abruption', label: 'Abruption', icon: '🩸', action: 'jump', target: 'plac-abruption' },
+        { id: 'plac-previa', label: 'Previa', icon: '📍', action: 'jump', target: 'plac-previa' },
+        { id: 'plac-accreta', label: 'Accreta', icon: '⚠️', action: 'jump', target: 'plac-accreta' },
+        { id: 'plac-vasa', label: 'Vasa Previa', icon: '🫀', action: 'jump', target: 'plac-vasa' },
+        { id: 'plac-retained', label: 'Retained', icon: '✋', action: 'jump', target: 'plac-retained' },
+        { id: 'plac-us', label: 'Ultrasound', icon: '🔍', action: 'overlay', target: 'plac-us' },
+        { id: 'plac-rh', label: 'Rh and KB', icon: '🧮', action: 'overlay', target: 'plac-rh' },
+        { id: 'plac-weeks', label: 'By Weeks', icon: '📅', action: 'overlay', target: 'plac-weeks' },
+        { id: 'plac-timing', label: 'Delivery Timing', icon: '⏱️', action: 'overlay', target: 'plac-timing' },
+        { id: 'plac-exam', label: 'Placenta Exam', icon: '🔬', action: 'overlay', target: 'plac-exam' },
+        { id: 'plac-index', label: 'All Disorders', icon: '🗂️', action: 'overlay', target: 'plac-index' },
+        { id: 'plac-steps', label: 'Steps', icon: '📋', action: 'overlay', target: 'plac-steps' },
+        { id: 'plac-stop', label: 'Stop', icon: '🛑', action: 'overlay', target: 'plac-stop' },
     ],
     'molar-pregnancy': [
         { id: 'molar-clues', label: 'Clues', icon: '🩺', action: 'jump', target: 'molar-suspect' },

@@ -271,7 +271,7 @@ export const RHOGAM_EARLY_PREGNANCY_NODES = [
         type: 'result',
         module: 3,
         title: 'Abdominal Trauma',
-        body: '**RhoGAM IS indicated** for abdominal trauma at any gestational age. [1, 3]\n\n**Includes:**\n- Motor vehicle collision\n- Falls with abdominal impact\n- Assault/intimate partner violence\n- Penetrating abdominal trauma\n\n**Rationale:** Trauma can cause placental separation and significant fetal-maternal hemorrhage even in early pregnancy.\n\n**Second/Third Trimester Trauma:** Consider Kleihauer-Betke testing to quantify fetal-maternal hemorrhage and calculate additional RhoGAM doses needed.\n\n**Kleihauer-Betke Dosing Guide**',
+        body: '**RhoGAM IS indicated** for abdominal trauma at any gestational age. [1, 3]\n\n**Includes:**\n- Motor vehicle collision\n- Falls with abdominal impact\n- Assault/intimate partner violence\n- Penetrating abdominal trauma\n\n**Rationale:** Trauma can cause placental separation and significant fetal-maternal hemorrhage even in early pregnancy.\n\n**Second/Third Trimester Trauma:** Consider Kleihauer-Betke testing to quantify fetal-maternal hemorrhage and calculate additional RhoGAM doses needed.\n\n**Kleihauer-Betke Dosing Guide**\n\n[Placental abruption after trauma](#/tree/placental-disorders/node/plac-abruption)',
         recommendation: 'RhoGAM 300 mcg IM indicated for abdominal trauma at any gestational age. Consider KB testing if >20 weeks.',
         confidence: 'definitive',
         citation: [1, 3, 8],
