@@ -11,6 +11,15 @@
 import type { GoldQuestion } from './search-heldout.ts';
 
 export const GOLD: GoldQuestion[] = [
+  // Re-expansion pulmonary edema (2026-12-28). Symptom-only wordings are pinned in reexpansion-search.test.ts.
+  { q: 're-expansion pulmonary edema', expect: ['info:reexpansion-pulmonary-edema'] },
+  { q: 'reexpansion pulmonary edema', expect: ['info:reexpansion-pulmonary-edema'] },
+  { q: 'reexpansion pulmonary edema first line treatment', expect: ['info:reexpansion-pulmonary-edema'] },
+  { q: 'frothy sputum after chest tube', expect: ['info:reexpansion-pulmonary-edema'] },
+  { q: 'pulmonary edema after thoracentesis', expect: ['info:reexpansion-pulmonary-edema'] },
+  { q: 'pulmonary edema after chest tube', expect: ['info:reexpansion-pulmonary-edema'] },
+  { q: 'RPE chest tube', expect: ['info:reexpansion-pulmonary-edema'] },
+  { q: 'how much pleural fluid can I drain', expect: ['info:reexpansion-pulmonary-edema'] },
   // Molar pregnancy (2026-12-28)
   { q: 'molar pregnancy', expect: ['tree:molar-pregnancy'] },
   { q: 'hydatidiform mole', expect: ['tree:molar-pregnancy'] },

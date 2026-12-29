@@ -866,6 +866,7 @@ export const TOOLBAR_CONFIGS: Record<string, ToolbarItem[]> = {
     { id: 'anatomy', label: 'Anatomy', icon: '\uD83D\uDCCD', action: 'jump', target: 'ctube-anatomy' },
     { id: 'insert', label: 'Insert', icon: '\uD83E\uDE7A', action: 'jump', target: 'ctube-cut' },
     { id: 'tube-size', label: 'Tube Size', icon: '\uD83D\uDCCF', action: 'jump', target: 'ctube-tube-size' },
+    { id: 'reexpansion', label: 'Re-expansion', icon: '\uD83E\uDEC1', action: 'overlay', target: 'reexpansion-pulmonary-edema' },
   ],
   'traumatic-arrest': [
     { id: 'steps', label: 'Steps', icon: '📋', action: 'overlay', target: 'ta-steps' },
@@ -1422,6 +1423,7 @@ export const TOOLBAR_CONFIGS: Record<string, ToolbarItem[]> = {
     { id: 'lung-point', label: 'Lung Point', icon: '\uD83D\uDCCD', action: 'jump', target: 'lung-point' },
     { id: 'tension', label: 'Tension?', icon: '\uD83D\uDEA8', action: 'jump', target: 'tension-assessment' },
     { id: 'size', label: 'Size', icon: '\uD83D\uDCCF', action: 'jump', target: 'stable-ptx-management' },
+    { id: 'reexpansion', label: 'Re-expansion', icon: '\uD83E\uDEC1', action: 'overlay', target: 'reexpansion-pulmonary-edema' },
   ],
   'echo-views': [
     { id: 'effusion', label: 'Effusion', icon: '\uD83E\uDEC0', action: 'jump', target: 'echo-subcostal-assess' },

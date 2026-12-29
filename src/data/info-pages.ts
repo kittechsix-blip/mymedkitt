@@ -10,6 +10,7 @@ import { RA_PAGES } from './new-content/ra-info.js';
 import { ETCO2_INFO_PAGES } from './new-content/etco2-info.js';
 import { ATLS_INFO_PAGES } from './new-content/atls-info.js';
 import { IVF_INFO_PAGES } from './new-content/ivf-info.js';
+import { REEXPANSION_EDEMA_INFO_PAGES } from './new-content/reexpansion-edema-info.js';
 import { MOLAR_PREGNANCY_INFO_PAGES } from './new-content/molar-pregnancy-info.js';
 // Copied from trees/febrile-neutropenia.ts: an import here would load that whole consult with every page.
 const fnpReferences = [{"num":1,"text":"Freifeld AG, Bow EJ, Sepkowitz KA, et al. Clinical practice guideline for the use of antimicrobial agents in neutropenic patients with cancer: 2010 update by the Infectious Diseases Society of America. Clin Infect Dis. 2011;52(4):e56-e93."},{"num":2,"text":"Taplitz RA, Kennedy EB, Bow EJ, et al. Outpatient management of fever and neutropenia in adults treated for malignancy: ASCO and IDSA clinical practice guideline update. J Clin Oncol. 2018;36(14):1443-1453."},{"num":3,"text":"Cefepime injection, US prescribing information (revised 5/2020). US Food and Drug Administration."},{"num":4,"text":"Piperacillin/tazobactam 4 g/0.5 g, Summary of Product Characteristics. Electronic Medicines Compendium (UK)."},{"num":5,"text":"Meronem (meropenem) IV 1 g, Summary of Product Characteristics. Electronic Medicines Compendium (UK)."}];
@@ -32821,6 +32822,7 @@ export const INFO_PAGES: Record<string, InfoPage> = {
   ...HEARING_LOSS_INFO_PAGES,
   ...IVF_INFO_PAGES,
   ...MOLAR_PREGNANCY_INFO_PAGES,
+  ...REEXPANSION_EDEMA_INFO_PAGES,
   ...ATLS_INFO_PAGES,
   ...ETCO2_INFO_PAGES,
   ...BOXER_INFO_PAGES,

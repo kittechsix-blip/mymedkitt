@@ -10,6 +10,7 @@ import { calculatorDefinition, getAllCalculators } from '../components/calculato
 import { sanitizeSearchInput } from './sanitize.js';
 import { pediSearchAnswer } from '../components/pedi-resus-engine.js';
 import { pedsCardPin } from './peds-card-pin.js';
+import { reexpansionPin } from './reexpansion-search-pin.js';
 import { withSearchVocabulary, CLINICAL_SYNONYMS, CONSULT_TITLE_ALIASES, DRUG_SYNONYMS } from './search-synonyms.js';
 import { oncPin, oncPrefix, setOncEntries, type OncIndexEntry } from './onc-search-pin.js';
 import { buildQuestionDocs, createQuestionIndex, drugInput, previewFor, routeFor, type BuildInput, type QDoc, type QResult, type QuestionIndex } from './question-search.js';
@@ -445,7 +446,7 @@ export function buildSearchIndex(): void {
  * prefix match — its synonym "heart attack" was indexed but never queried.
  */
 export function search(query: string): SearchResult[] {
-  let rest = searchUnpinned(query);
+  let rest = reexpansionPin(query, searchUnpinned(query));
   // Keep the host treatment and disposition steps visible ahead of repeated case answers.
   if (/\b(?:maoi|tyramine)\b/i.test(query) && /\bcrisis\b/i.test(query)
       && rest[0]?.route.startsWith('/tree/maoi-tyramine')) {

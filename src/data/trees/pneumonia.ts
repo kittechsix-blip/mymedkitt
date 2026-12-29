@@ -417,7 +417,7 @@ export const PNEUMONIA_NODES: DecisionNode[] = [
     type: 'question',
     module: 6,
     title: 'Chest Tube Drainage',
-    body: '**Chest Tube Placement:**\n\n**Size:** ≥14 Fr (larger not proven better)\n• Small-bore (10-14 Fr) catheter equally effective\n• Image-guided placement preferred\n\n**Placement:**\n• Under ultrasound or CT guidance\n• Avoid "safe triangle" blind insertion if loculated\n\n**Management:**\n• -20 cm H2O suction\n• Daily drainage volume tracking\n• Flush Q6-8h with 20-30mL saline\n\n**Success criteria at 24-48h:**\n• Clinical improvement (fever, WBC, oxygenation)\n• Drainage >200mL/day initially\n• CXR: lung re-expansion, decreasing fluid\n\n**Assess response at 24-48h:**',
+    body: '**Chest Tube Placement:**\n\n**Size:** ≥14 Fr (larger not proven better)\n• Small-bore (10-14 Fr) catheter equally effective\n• Image-guided placement preferred\n\n**Placement:**\n• Under ultrasound or CT guidance\n• Avoid "safe triangle" blind insertion if loculated\n\n**Management:**\n• -20 cm H2O suction\n• Daily drainage volume tracking\n• Flush Q6-8h with 20-30mL saline\n\nCough or chest tightness while draining a large effusion: [Re-expansion pulmonary edema](#/info/reexpansion-pulmonary-edema)\n\n**Success criteria at 24-48h:**\n• Clinical improvement (fever, WBC, oxygenation)\n• Drainage >200mL/day initially\n• CXR: lung re-expansion, decreasing fluid\n\n**Assess response at 24-48h:**',
     citation: [8, 9],
     options: [
       {

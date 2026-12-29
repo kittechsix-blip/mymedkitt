@@ -25,7 +25,7 @@ export const CHF_EXACERBATION_NODES = [
         type: 'question',
         module: 1,
         title: 'Is This SCAPE?',
-        body: '**SCAPE = Sympathetic Crashing Acute Pulmonary Edema**\n\nNOT volume overload — it\'s a vicious sympathetic spiral:\n- Sympathetic surge → vasoconstriction → massive afterload\n- High afterload → LV can\'t eject → acute backward failure\n- Pulmonary edema → hypoxia → MORE sympathetic surge\n\n**SCAPE Criteria (any 2+):**\n- Acute onset (minutes to hours)\n- SBP >160 mmHg\n- Diaphoretic, restless, severe dyspnea\n- Minimal peripheral edema\n- Pink frothy sputum\n- No recent weight gain\n\n**Is this SCAPE?**',
+        body: '**SCAPE = Sympathetic Crashing Acute Pulmonary Edema**\n\nNOT volume overload — it\'s a vicious sympathetic spiral:\n- Sympathetic surge → vasoconstriction → massive afterload\n- High afterload → LV can\'t eject → acute backward failure\n- Pulmonary edema → hypoxia → MORE sympathetic surge\n\n**SCAPE Criteria (any 2+):**\n- Acute onset (minutes to hours)\n- SBP >160 mmHg\n- Diaphoretic, restless, severe dyspnea\n- Minimal peripheral edema\n- Pink frothy sputum\n- No recent weight gain\n\nOne-sided edema after a lung was drained: [Re-expansion pulmonary edema](#/info/reexpansion-pulmonary-edema)\n\n**Is this SCAPE?**',
         citation: [1, 3],
         options: [
             {

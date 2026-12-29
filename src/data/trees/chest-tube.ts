@@ -235,7 +235,7 @@ export const CHEST_TUBE_NODES: DecisionNode[] = [
     type: 'info',
     module: 1,
     title: 'Needle Aspiration',
-    body: 'NEEDLE ASPIRATION \u2014 first-line for symptomatic PSP per BTS/ERS guidelines.\n\nPROCEDURE\n1. Position: sitting upright or supine with head elevated 45\u00b0\n2. Site: 2nd intercostal space, midclavicular line (preferred) or safe triangle\n3. Prep, drape, local anesthesia with 1% lidocaine\n4. Insert 16-18 gauge IV catheter over superior rib edge\n5. Connect to 3-way stopcock + 60 mL syringe\n6. Aspirate until resistance (lung re-expansion) or 2.5 L aspirated\n7. Post-aspiration CXR\n\nSuccess = lung re-expansion + symptom improvement.',
+    body: 'NEEDLE ASPIRATION \u2014 first-line for symptomatic PSP per BTS/ERS guidelines.\n\nPROCEDURE\n1. Position: sitting upright or supine with head elevated 45\u00b0\n2. Site: 2nd intercostal space, midclavicular line (preferred) or safe triangle\n3. Prep, drape, local anesthesia with 1% lidocaine\n4. Insert 16-18 gauge IV catheter over superior rib edge\n5. Connect to 3-way stopcock + 60 mL syringe\n6. Aspirate until resistance (lung re-expansion) or 2.5 L aspirated\n7. Post-aspiration CXR\n\nSuccess = lung re-expansion + symptom improvement.\n\nNew cough or falling SpO2 during or after aspiration: [Re-expansion pulmonary edema](#/info/reexpansion-pulmonary-edema)',
     citation: [1, 20],
     treatment: {
       firstLine: {
@@ -577,7 +577,7 @@ export const CHEST_TUBE_NODES: DecisionNode[] = [
     type: 'question',
     module: 4,
     title: 'Post-Insertion Chest Radiograph',
-    body: 'Obtain a STAT portable CXR after chest tube placement to confirm:\n\u2022 Tube position (all holes intrathoracic, tip directed appropriately)\n\u2022 Lung re-expansion\n\u2022 No malposition, kinking, or new complication\n\nTube resting location (anteroapical vs posterolateral) does NOT matter \u2014 function, not trajectory, dictates need for reintervention [11, 13]. AIS (injury severity) is the only significant independent factor in chest tube complications [12].',
+    body: 'Obtain a STAT portable CXR after chest tube placement to confirm:\n\u2022 Tube position (all holes intrathoracic, tip directed appropriately)\n\u2022 Lung re-expansion\n\u2022 No malposition, kinking, or new complication\n\nTube resting location (anteroapical vs posterolateral) does NOT matter \u2014 function, not trajectory, dictates need for reintervention [11, 13]. AIS (injury severity) is the only significant independent factor in chest tube complications [12].\n\nNew cough or falling SpO2, even with a normal film: [Re-expansion pulmonary edema](#/info/reexpansion-pulmonary-edema)',
     citation: [11, 12, 13, 22],
     options: [
       {
@@ -632,7 +632,7 @@ export const CHEST_TUBE_NODES: DecisionNode[] = [
     type: 'info',
     module: 4,
     title: 'Drainage System Management',
-    body: 'CHEST TUBE DRAINAGE SYSTEMS \u2014 3-BOTTLE CONCEPT\n\nAll modern drainage units (Pleur-Evac, Atrium) are based on the classic 3-bottle system:\n1. Collection chamber: measures fluid output\n2. Water seal chamber: one-way valve \u2014 allows air out, prevents re-entry. Fluid level at 2 cm.\n3. Suction regulation chamber: controls negative pressure (typically -20 cmH2O when used)\n\nRECOMMENDED SYSTEM\nGetinge Atrium Express \u2014 features negative pressure relief valve, no evaporation of water seal/suction fluid, and is safe and functional if knocked over.\n\nMONITORING\nMark the collection chamber with date, time, and output level using a marker directly on the device at each assessment.',
+    body: 'CHEST TUBE DRAINAGE SYSTEMS \u2014 3-BOTTLE CONCEPT\n\nAll modern drainage units (Pleur-Evac, Atrium) are based on the classic 3-bottle system:\n1. Collection chamber: measures fluid output\n2. Water seal chamber: one-way valve \u2014 allows air out, prevents re-entry. Fluid level at 2 cm.\n3. Suction regulation chamber: controls negative pressure (typically -20 cmH2O when used)\n\nRECOMMENDED SYSTEM\nGetinge Atrium Express \u2014 features negative pressure relief valve, no evaporation of water seal/suction fluid, and is safe and functional if knocked over.\n\nMONITORING\nMark the collection chamber with date, time, and output level using a marker directly on the device at each assessment.\n\nCough, frothy sputum or falling SpO2 after drainage: [Re-expansion pulmonary edema](#/info/reexpansion-pulmonary-edema)',
     citation: [22],
     images: [
       {
@@ -651,7 +651,7 @@ export const CHEST_TUBE_NODES: DecisionNode[] = [
     type: 'info',
     module: 4,
     title: 'Suction vs Water Seal',
-    body: 'SUCTION IS NOT ROUTINELY NECESSARY\n\n\u2022 You do not need suction for initial management, CT transport, or patient transfer\n\u2022 Suction should be reserved for: failure of lung re-expansion on water seal, persistent large air leak, or specific clinical situations\n\u2022 When used: low-pressure suction, typically -20 cmH2O\n\nBY INDICATION\n\u2022 Primary spontaneous PTX: water seal or Heimlich valve first. Suction only if lung fails to re-expand [1, 20]\n\u2022 Traumatic PTX: low-pressure suction may reduce hospital stay and tube duration. Especially important if patient is on positive pressure ventilation [21]\n\u2022 Secondary spontaneous PTX: evidence limited, clinical judgment\n\nSWITCHING OUT SYSTEMS\nShould be able to swap to a new Pleur-Evac at the level of the drainage system connection without losing the tube.',
+    body: 'SUCTION IS NOT ROUTINELY NECESSARY\n\n\u2022 You do not need suction for initial management, CT transport, or patient transfer\n\u2022 Suction should be reserved for: failure of lung re-expansion on water seal, persistent large air leak, or specific clinical situations\n\u2022 When used: low-pressure suction, typically -20 cmH2O\n\nBY INDICATION\n\u2022 Primary spontaneous PTX: water seal or Heimlich valve first. Suction only if lung fails to re-expand [1, 20]\n\u2022 Traumatic PTX: low-pressure suction may reduce hospital stay and tube duration. Especially important if patient is on positive pressure ventilation [21]\n\u2022 Secondary spontaneous PTX: evidence limited, clinical judgment\n\nSWITCHING OUT SYSTEMS\nShould be able to swap to a new Pleur-Evac at the level of the drainage system connection without losing the tube.\n\nWhy not to apply suction at first drainage: [Re-expansion pulmonary edema](#/info/reexpansion-pulmonary-edema)',
     citation: [1, 20, 21, 22],
     next: 'ctube-air-leak',
   

@@ -518,7 +518,9 @@ The consult cites Eren 2011 and WSES-AAST 2025. We did not re-read them. [73] It
 **Flail chest**
 Defined in the Blunt Chest Trauma consult as consecutive rib fractures in more than one place with paradoxical motion. CDC field triage lists "chest wall instability, deformity, or suspected flail chest" as a highest-level criterion. [63, 75]
 
-Support ventilation, control pain, and get a surgical opinion early. A randomized trial of rib fixation (84 patients with severe chest wall injury; its conclusions refer to patients without clinical flail chest) found a longer hospital stay with fixation (RR 1.48, 1.17 to 1.88) and no quality-of-life benefit at 6 months. [75]`,
+Support ventilation, control pain, and get a surgical opinion early. A randomized trial of rib fixation (84 patients with severe chest wall injury; its conclusions refer to patients without clinical flail chest) found a longer hospital stay with fixation (RR 1.48, 1.17 to 1.88) and no quality-of-life benefit at 6 months. [75]
+
+New cough or falling SpO2 after the chest is drained: [Re-expansion pulmonary edema](#/info/reexpansion-pulmonary-edema)`,
         recommendation: 'Over 1,500 mL on first drainage, or over 200 mL/hr for 2 to 4 hours, calls for emergent thoracotomy: activate massive transfusion and get the thoracic surgeon now.',
         confidence: 'recommended',
         citation: [63, 73, 75],

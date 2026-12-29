@@ -66,7 +66,7 @@ export const STOP_PAGES_03: Record<string, InfoPage> = {
       },
       {
         heading: '🛑 Do NOT clamp a functioning tube with an air leak',
-        body: 'Clamping a chest tube in the setting of an ongoing air leak risks tension pneumothorax. Never clamp without attending-level approval and never in a patient with a bronchopleural fistula or active air leak. [See air leak node](#/node/ctube-air-leak).',
+        body: 'Clamping a chest tube in the setting of an ongoing air leak risks tension pneumothorax. Never clamp without attending-level approval and never in a patient with a bronchopleural fistula or active air leak. [See air leak node](#/node/ctube-air-leak).\n\nCough or falling SpO2 after the lung is re-expanded: [Re-expansion pulmonary edema](#/info/reexpansion-pulmonary-edema).',
       },
       {
         heading: '🛑 Do NOT reflexively tube every traumatic PTX',
