@@ -19,6 +19,11 @@ const CITATIONS = [
 
 const pick = (...nums: number[]) => CITATIONS.filter((c) => nums.includes(c.num));
 
+const CC_BY = 'https://creativecommons.org/licenses/by/4.0/';
+const BRAGA = 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12386084/';
+const HAGGSTROM = 'https://commons.wikimedia.org/wiki/File:Molar_pregnancy.jpg';
+const CC0 = 'https://creativecommons.org/publicdomain/zero/1.0/';
+
 export const MOLAR_PREGNANCY_INFO_PAGES: Record<string, InfoPage> = {
   'molar-steps': {
     id: 'molar-steps',
@@ -73,18 +78,43 @@ export const MOLAR_PREGNANCY_INFO_PAGES: Record<string, InfoPage> = {
     sections: [
       {
         heading: 'Cluster of cysts',
+        image: {
+          src: 'images/molar-pregnancy/complete-mole-haggstrom.jpg',
+          alt: 'Transvaginal ultrasound of a uterus filled with bright tissue containing many small round black spaces.',
+          caption: 'Molar pregnancy (the source does not say complete or partial). Image: Mikael Häggström, Wikimedia Commons, CC0.',
+          sourceUrl: HAGGSTROM,
+          licenseUrl: CC0,
+        },
         body: 'Cystic placental tissue with no fetal parts suggests a complete mole. The classic honeycomb look is uncommon in the first trimester. [2]',
       },
       {
         heading: 'Early complete mole',
-        body: 'Bright mass filling the cavity with small cysts and no embryo. It can look like an empty sac or a failed pregnancy. [1][7]',
+        image: {
+          src: 'images/molar-pregnancy/early-complete-mole-braga.jpg',
+          alt: 'Transvaginal ultrasound at 8 weeks showing a bright mass filling the uterine cavity with many tiny cysts and no embryo.',
+          caption: 'Complete mole at 8 weeks: bright mass with small cysts, no embryo. Image: Braga A et al., Diagnostics 2025, CC BY 4.0, unmodified.',
+          sourceUrl: BRAGA,
+          licenseUrl: CC_BY,
+        },
+        body: 'It can look like an empty sac or a failed pregnancy. [1][7]',
       },
       {
         heading: 'Partial mole',
+        image: {
+          src: 'images/molar-pregnancy/partial-mole-braga.jpg',
+          alt: 'Ultrasound showing a fetus in a gestational sac beside a thick placenta with two round cystic spaces.',
+          caption: 'Partial mole, about 15 weeks: non-viable fetus and two cystic spaces in the placenta. Image: Braga A et al., Diagnostics 2025, CC BY 4.0, cropped.',
+          sourceUrl: BRAGA,
+          licenseUrl: CC_BY,
+        },
         body: 'Enlarged or cystic placenta, sometimes with an empty sac or a delayed miscarriage. [1]',
       },
       { heading: 'Look-alikes', body: '• Incomplete or missed miscarriage\n• Anembryonic pregnancy\n• Uterine fibroids\n• Ectopic pregnancy [7]' },
       { heading: 'A normal-looking scan does not exclude it', body: 'Before removal, ultrasound identified 86% of complete and 41% of partial moles. [1][8] These figures are not from emergency physician bedside scans.' },
+      {
+        heading: 'Image Credits',
+        body: `Molar pregnancy, transvaginal: Mikael Häggström, [Molar pregnancy](${HAGGSTROM}), Wikimedia Commons, [CC0](${CC0}). Unmodified.\n\nComplete mole and partial mole: Braga A, Chagas M, Asrani M, Soares JP, Sun SY, Araujo Júnior E, Mattar R, Amim Junior J, Rezende-Filho J, Horowitz NS, Berkowitz RS, [Diagnostics 2025](${BRAGA}), Figures 3 and 4, [CC BY 4.0](${CC_BY}). Figure 3 unmodified; Figure 4 cropped at the top.`,
+      },
     ],
   },
 };

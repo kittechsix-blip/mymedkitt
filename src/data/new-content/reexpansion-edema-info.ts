@@ -19,6 +19,17 @@ export const REEXPANSION_EDEMA_INFO_PAGES: Record<string, InfoPage> = {
         body: '• **New cough, frothy sputum, breathlessness or falling SpO2** after a collapsed lung is re-expanded or a large effusion is drained. [2][5]\n• Usually within 1 to 2 hours, nearly all by 24. [1][2] Delay up to 48 hours has been reported. [3]\n• **The first chest film can be normal.** Repeat it. [2]\n• Opacity is usually on the drained side. It can be on the other side or both. [4]',
       },
       {
+        heading: 'On the film',
+        image: {
+          src: 'images/reexpansion-pulmonary-edema/reexpansion-before-after.jpg',
+          alt: 'Two frontal chest films. Top: large left pneumothorax with the left lung collapsed against the mediastinum. Bottom: chest tube in the left chest and the left lung now mostly opaque with edema, with some air left at the apex.',
+          caption: 'Top: large left pneumothorax. Bottom: 6 hours after the chest tube went in, tube in place and the left lung now opaque with edema. Image: Cusumano G, La Via L, Terminella A, Sorbello M. J Clin Med 2024;13:2667, Figure 4, CC BY 4.0, cropped.',
+          sourceUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11084297/',
+          licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+        },
+        body: '',
+      },
+      {
         heading: 'Check the tube',
         body: '• Open, swinging or draining, and well placed. Repeat the chest film. [1]\n• A drain that stops swinging is usually blocked. [1]\n• Exclude tension or recurrent pneumothorax, hemothorax and a blocked tube. [1][8]\n• Then consider pulmonary embolism, heart failure and aspiration. [2][9][10]',
       },
@@ -41,6 +52,10 @@ export const REEXPANSION_EDEMA_INFO_PAGES: Record<string, InfoPage> = {
       {
         heading: 'How strong is the evidence',
         body: 'The evidence for treatment is mostly case reports and small series. No trial of noninvasive ventilation for this was found. [2]',
+      },
+      {
+        heading: 'Image Credits',
+        body: 'Chest films: Cusumano G, La Via L, Terminella A, Sorbello M. J Clin Med 2024;13:2667, Figure 4, [source](https://pmc.ncbi.nlm.nih.gov/articles/PMC11084297/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cropped.',
       },
     ],
     citations: [

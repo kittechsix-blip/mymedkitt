@@ -1,0 +1,38 @@
+{
+  "complete-mole-haggstrom.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Molar_pregnancy.jpg",
+    "license_tag": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "license_evidence_url": "https://commons.wikimedia.org/wiki/File:Molar_pregnancy.jpg",
+    "author": "Mikael Häggström",
+    "credit": "Mikael Häggström, Wikimedia Commons, CC0 · Unmodified",
+    "retrieval_timestamp": "2026-12-28T21:54:00Z",
+    "andy_approval_commit": "Andy, Telegram, 2026-12-28: 'Approve it all' (pictures 1 to 4, each sent individually)",
+    "notes": "Commons page says molar pregnancy; complete vs partial not stated.",
+    "sha256": "f3099131f01a183743f42cb7ec1d34f7327637b6d563cc8eca81160649ad2506"
+  },
+  "early-complete-mole-braga.jpg": {
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12386084/",
+    "license_tag": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "license_evidence_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12386084/",
+    "author": "Braga A et al.",
+    "credit": "Braga A et al., Diagnostics 2025, Figure 3, CC BY 4.0 · Unmodified",
+    "retrieval_timestamp": "2026-12-28T21:54:00Z",
+    "andy_approval_commit": "Andy, Telegram, 2026-12-28: 'Approve it all' (pictures 1 to 4, each sent individually)",
+    "notes": "Source caption: complete mole, 8 weeks.",
+    "sha256": "f052b615d2528ae443deec1d2d00d9e7378d0767836678c73496cad5ebee0776"
+  },
+  "partial-mole-braga.jpg": {
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12386084/",
+    "license_tag": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "license_evidence_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12386084/",
+    "author": "Braga A et al.",
+    "credit": "Braga A et al., Diagnostics 2025, Figure 4, CC BY 4.0 · Cropped",
+    "retrieval_timestamp": "2026-12-28T21:54:00Z",
+    "andy_approval_commit": "Andy, Telegram, 2026-12-28: 'Approve it all' (pictures 1 to 4, each sent individually)",
+    "notes": "Source caption: partial mole, non-viable fetus about 15 weeks. Top 28 px cropped to remove blurred machine text.",
+    "sha256": "fe9478f1ab9b2efcb8bdb4ffab119fd468fb83c945db064167579fe336ed441f"
+  }
+}

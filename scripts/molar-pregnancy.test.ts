@@ -1,7 +1,8 @@
-// Molar Pregnancy consult: structure, toolbar, pages and the links into it.
+// Molar Pregnancy consult: structure, toolbar, pages, pictures and the links into it.
 // Run after `tsc`: node --test scripts/molar-pregnancy.test.ts
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
 import { MOLAR_PREGNANCY_NODES as nodes, MOLAR_PREGNANCY_CITATIONS as refs, MOLAR_PREGNANCY_CRITICAL_ACTIONS, MOLAR_PREGNANCY_MODULE_LABELS } from '../docs/data/trees/molar-pregnancy.js';
 import { TOOLBAR_CONFIGS } from '../docs/data/toolbar-configs.js';
 import { INFO_PAGES } from '../docs/data/info-pages.js';
@@ -55,10 +56,17 @@ test('Molar: page citations are the consult citations', () => {
   for (const p of pages) for (const s of INFO_PAGES[p].sections) for (const m of s.body.matchAll(/\[(\d+)\]/g)) assert.ok(INFO_PAGES[p].citations.some((c: any) => c.num === +m[1]), p + ' [' + m[1] + ']');
 });
 
-test('Molar: the ultrasound page is in words until the pictures are approved', () => {
-  const sections = INFO_PAGES['molar-us'].sections as any[];
-  assert.ok(sections.length >= 5);
-  for (const s of sections) { assert.ok(!s.image, s.heading); assert.ok(s.body.length > 40, s.heading); }
+test('Molar: three credited pictures with a manifest', () => {
+  const imgs = INFO_PAGES['molar-us'].sections.map((s: any) => s.image).filter(Boolean);
+  assert.equal(imgs.length, 3);
+  const manifest = JSON.parse(readFileSync('docs/images/molar-pregnancy/MANIFEST.json', 'utf8'));
+  for (const i of imgs) {
+    assert.ok(existsSync('docs/' + i.src), i.src);
+    assert.match(i.caption, /Image: .*CC/);
+    assert.ok(i.sourceUrl && i.licenseUrl);
+    assert.ok(manifest[i.src.split('/').pop()], i.src);
+  }
+  assert.ok(INFO_PAGES['molar-us'].sections.some((s: any) => s.heading === 'Image Credits'));
 });
 
 test('Molar: the other consults link in', async () => {
