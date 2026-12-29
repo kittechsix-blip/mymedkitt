@@ -115,7 +115,7 @@ export const POTASSIUM_INFUSION_NODES: DecisionNode[] = [
     type: 'info',
     module: 4,
     title: 'Monitoring / Endpoints',
-    body: 'Monitoring:\n- Continuous ECG for severe hypokalemia, rates >10 mEq/hr, arrhythmia, digoxin use, or high-risk cardiac disease\n- Recheck K q2-4 hr during aggressive IV replacement\n- Check Mg, phosphate, creatinine, glucose/acid-base when relevant\n- Track total potassium administered from all sources\n\nEndpoints:\n- Resolve symptoms/ECG changes\n- K generally >3.0 for immediate safety, then target 3.5-4.5 based on clinical context\n- Avoid overshoot in renal impairment or when acidosis/insulin shifts reverse.',
+    body: 'Monitoring:\n- Continuous ECG for severe hypokalemia, rates >10 mEq/hr, arrhythmia, digoxin use, or high-risk cardiac disease\n- Recheck K q2-4 hr during aggressive IV replacement\n- Check Mg, phosphate, creatinine, glucose/acid-base when relevant\n- Track total potassium administered from all sources\n\nEndpoints:\n- Resolve symptoms/ECG changes\n- K generally >3.0 for immediate safety, then target 3.5-4.5 in most patients; target 4.0-5.0 mEq/L in DKA/HHS [6] and in coronary artery disease or heart failure [1]\n- Avoid overshoot in renal impairment or when acidosis/insulin shifts reverse.',
     citation: [1, 3, 4],
     next: 'kclinf-dispo',
     summary: 'Monitor ECG, serial K, renal function, magnesium, and total administered potassium.',
