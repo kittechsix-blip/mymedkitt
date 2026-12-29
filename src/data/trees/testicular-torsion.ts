@@ -83,7 +83,7 @@ export const TESTICULAR_TORSION_NODES: DecisionNode[] = [
     type: 'question',
     module: 2,
     title: 'Doppler ultrasound results',
-    body: 'Color Doppler ultrasound is the imaging modality of choice (sens 86–100%, spec 100% in experienced hands).[5]\n\nLook for:\n- **Whirlpool sign** of spermatic cord (pathognomonic)\n- Absent or markedly reduced intratesticular flow\n- Heterogeneous testicular parenchyma (later finding)\n- Reactive hydrocele',
+    body: 'Color Doppler ultrasound is the imaging modality of choice, but it cannot rule torsion out (sens 94%, spec 96% in the cited ED series; reported sensitivity ranges 63.6–100%).[5] **Persistent arterial flow does not exclude torsion:** in a series of 208 boys with surgically proven torsion, 24% had normal or increased flow.\n\nLook for:\n- **Whirlpool sign** of spermatic cord (pathognomonic)\n- Absent or markedly reduced intratesticular flow\n- Heterogeneous testicular parenchyma (later finding)\n- Reactive hydrocele',
     citation: [5],
     options: [
       { label: 'Absent flow / whirlpool sign', next: 'tt-confirmed' },
