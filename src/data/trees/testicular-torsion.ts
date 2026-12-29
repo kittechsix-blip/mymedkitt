@@ -19,7 +19,7 @@ export const TESTICULAR_TORSION_NODES: DecisionNode[] = [
     type: 'question',
     module: 1,
     title: 'Acute scrotal pain — could this be testicular torsion?',
-    body: 'Surgical detorsion within **6 hours of pain onset** preserves >90% testicular salvage. By 12 hours, salvage drops to ~50%; by 24 hours, near zero. **Time is testicle.**[1]\n\nFirst question: how long has the pain been there?',
+    body: 'Surgical detorsion within **6 hours of pain onset** preserves >90% testicular salvage. Survival is still ~79% at 7–12 hours, ~43% at 19–24 hours and ~24% at 25–48 hours, so late presenters still need emergent urology. **Time is testicle.**[1]\n\nFirst question: how long has the pain been there?',
     citation: [1],
     options: [
       { label: 'Acute (<24h), severe, sudden onset', next: 'tt-twist' },
