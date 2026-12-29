@@ -1,10 +1,10 @@
 {
  "releases": [
   {
-   "dataVersion": 1192,
-   "source": "c5ac00551c450688",
-   "start": "6f4f27a635880656",
-   "content": "9f7ace16c9835a9b",
+   "dataVersion": 1193,
+   "source": "f9321eb4a500dbc1",
+   "start": "96f85646c88227e0",
+   "content": "9a4fefcbd85f0d65",
    "files": [
     "aacg-dgvn7cny.js",
     "abdominal-pain-hub-jgz1qb0y.js",
@@ -241,7 +241,7 @@
     "infectious-endocarditis-czp136j6.js",
     "inflammatory-myopathies-ezbwv4mx.js",
     "influenza-covid-008fw0pd.js",
-    "info-pages-6sefz28k.js",
+    "info-pages-ecevf70a.js",
     "info-pages-learn-nvz68kkt.js",
     "ingrown-toenail-avulsion-yge72790.js",
     "intralipid-z8q42qhd.js",
@@ -357,7 +357,7 @@
     "phosphorus-disorders-nkp6ev2e.js",
     "pid-nj7z66ym.js",
     "pituitary-emergencies-e46jw8sj.js",
-    "placental-disorders-2hyebd4v.js",
+    "placental-disorders-aa4913yf.js",
     "pnes-f5ez4cbj.js",
     "pneumonia-e6mssdsr.js",
     "pneumothorax-2zj9hsj3.js",

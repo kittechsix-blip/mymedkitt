@@ -89,11 +89,11 @@
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "license_evidence_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13782375/",
     "author": "Tan et al., Insights Imaging 2026",
-    "credit": "Tan et al., Insights Imaging 2026, Figure 1, panels a and b, CC BY 4.0 · Cropped to panels a and b, resized",
+    "credit": "Tan et al., Insights Imaging 2026, Figure 1, panel a, CC BY 4.0 · Cropped to panel a, resized",
     "retrieval_timestamp": "2026-12-29T00:00:00Z",
     "andy_approval_commit": "Andy, request of 2026-12-29: 'please add any illustration which would help I am not publishing this app so please feel free to use any helpful'",
-    "notes": "a, normal clear zone behind the placenta (arrowhead), bilobed. b, vasa previa near the cervix (CX).",
-    "sha256": "ec26830ca2a8b11703bf4a684f04b5092278a92496c74a4c3b80e1ff590f0f62"
+    "notes": "Normal clear zone behind the placenta (arrowhead). This placenta has two lobes (asterisks).",
+    "sha256": "4b09472b8b32bceebbddfaa18cd4065358e8da4fe679ca4b9181af35cdbde6a7"
   },
   "retained-products-doppler.jpg": {
     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11954578/",
@@ -190,18 +190,6 @@
     "andy_approval_commit": "Andy, request of 2026-12-29: 'please add any illustration which would help I am not publishing this app so please feel free to use any helpful'",
     "notes": "Accessory lobe with the cord inserting into the membranes.",
     "sha256": "db0ba72658cb6741382f8b3d898ebc668c25b86109c2330c6b958f45a4cb138a"
-  },
-  "mesenchymal-dysplasia-us.jpg": {
-    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10101295/",
-    "license_tag": "CC-BY-4.0",
-    "license_url": "https://creativecommons.org/licenses/by/4.0/",
-    "license_evidence_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10101295/",
-    "author": "Tang et al., Medicine 2023",
-    "credit": "Tang et al., Medicine 2023, Figure 1, panels A and B, CC BY 4.0 · Cropped to panels A and B",
-    "retrieval_timestamp": "2026-12-29T00:00:00Z",
-    "andy_approval_commit": "Andy, request of 2026-12-29: 'please add any illustration which would help I am not publishing this app so please feel free to use any helpful'",
-    "notes": "Mesenchymal dysplasia: thick cystic placenta with a fetus. It is mistaken for a mole.",
-    "sha256": "6000850c8e19dea22c7dcd16ff7e4cb78b611ae1475a1e23b3662b165e903480"
   },
   "complete-mole-us.jpg": {
     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12906317/",
