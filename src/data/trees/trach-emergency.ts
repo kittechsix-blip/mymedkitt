@@ -355,7 +355,7 @@ export const TRACH_EMERGENCY_NODES: DecisionNode[] = [
     type: 'info',
     module: 5,
     title: 'Tracheo-Innominate Fistula Concern',
-    body: '**Tracheo-innominate fistula (TIF) - LIFE-THREATENING**\n\n**Risk factors:**\n- Trach placement 7-21 days ago (peak incidence)\n- Low stoma site (below 4th tracheal ring)\n- High cuff pressure\n- Excessive tube movement\n- Prior radiation\n\n**ANY bleeding 7+ days post-trach = sentinel bleed until proven otherwise**\n\n**Immediate actions:**\n1. Call for HELP (vascular surgery, ENT, OR team)\n2. Type and crossmatch, prepare for massive transfusion\n3. Large bore IV access x2\n4. Prepare for cuff hyperinflation\n5. DO NOT remove tracheostomy tube\n\n**Prepare for hemorrhage control** - escalate if bleeding worsens. [4][6][7][8]',
+    body: '**Tracheo-innominate fistula (TIF) - LIFE-THREATENING**\n\n**Risk factors:**\n- Trach placement 7-21 days ago (peak incidence)\n- Low stoma site (below 4th tracheal ring)\n- High cuff pressure\n- Excessive tube movement\n- Prior radiation\n\n**ANY bleeding more than 72 hours (3 days) post-trach = sentinel bleed until proven otherwise**\n\n**Immediate actions:**\n1. Call for HELP (vascular surgery, ENT, OR team)\n2. Type and crossmatch, prepare for massive transfusion\n3. Large bore IV access x2\n4. Prepare for cuff hyperinflation\n5. DO NOT remove tracheostomy tube\n\n**Prepare for hemorrhage control** - escalate if bleeding worsens. [4][6][7][8]',
     citation: [4, 6, 7, 8],
     next: 'trach-bleeding-massive',
 
