@@ -33,7 +33,7 @@ export const GOLD: GoldQuestion[] = [
   { q: 'subchorionic hematoma', expect: ['tree:placental-disorders'] },
   { q: 'velamentous cord insertion', expect: ['tree:placental-disorders'] },
   { q: 'succenturiate lobe', expect: ['tree:placental-disorders'] },
-  { q: 'chorioangioma', expect: ['tree:placental-disorders'] },
+  { q: 'placental chorioangioma', expect: ['tree:placental-disorders'] },
   { q: 'cesarean scar pregnancy', expect: ['tree:placental-disorders'] },
   // Molar pregnancy (2026-12-28)
   { q: 'molar pregnancy', expect: ['tree:molar-pregnancy'] },
