@@ -245,7 +245,7 @@ export const TESTICULAR_TORSION_NODES: DecisionNode[] = [
     type: 'question',
     module: 5,
     title: 'Subacute or atypical presentation',
-    body: 'Atypical presentations to consider:[6,9]\n\n- **Intermittent torsion / detorsion** — recurrent acute pain that resolves spontaneously within minutes to hours. Surgical fixation indicated.\n- **Torsion of appendix testis** — focal upper-pole tenderness, blue dot sign, supportive care.\n- **Missed / late torsion (>24h)** — necrotic testis, may need orchiectomy not orchidopexy.\n- **Post-traumatic torsion** — torsion can be triggered by trauma; do not assume hematoma.',
+    body: 'Atypical presentations to consider:[6,9]\n\n- **Intermittent torsion / detorsion** — recurrent acute pain that resolves spontaneously within minutes to hours. Surgical fixation indicated.\n- **Torsion of appendix testis** — focal upper-pole tenderness, blue dot sign, supportive care.\n- **Missed / late torsion (>24h)**: salvage is lower but not zero (~24% survive at 25–48 h, ~7% beyond 48 h). Still needs urology exploration; the testis is preserved unless unequivocally necrotic.\n- **Post-traumatic torsion** — torsion can be triggered by trauma; do not assume hematoma.',
     citation: [6,9],
     options: [
       { label: 'Recurrent intermittent pain', next: 'tt-intermittent' },
