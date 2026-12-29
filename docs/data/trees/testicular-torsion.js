@@ -16,7 +16,7 @@ export const TESTICULAR_TORSION_NODES = [
         type: 'question',
         module: 1,
         title: 'Acute scrotal pain — could this be testicular torsion?',
-        body: 'Surgical detorsion within **6 hours of pain onset** preserves >90% testicular salvage. By 12 hours, salvage drops to ~50%; by 24 hours, near zero. **Time is testicle.**[1]\n\nFirst question: how long has the pain been there?',
+        body: 'Surgical detorsion within **6 hours of pain onset** preserves >90% testicular salvage. Survival is still ~79% at 7–12 hours, ~43% at 19–24 hours and ~24% at 25–48 hours, so late presenters still need emergent urology. **Time is testicle.**[1]\n\nFirst question: how long has the pain been there?',
         citation: [1],
         options: [
             { label: 'Acute (<24h), severe, sudden onset', next: 'tt-twist' },
@@ -79,7 +79,7 @@ export const TESTICULAR_TORSION_NODES = [
         type: 'question',
         module: 2,
         title: 'Doppler ultrasound results',
-        body: 'Color Doppler ultrasound is the imaging modality of choice (sens 86–100%, spec 100% in experienced hands).[5]\n\nLook for:\n- **Whirlpool sign** of spermatic cord (pathognomonic)\n- Absent or markedly reduced intratesticular flow\n- Heterogeneous testicular parenchyma (later finding)\n- Reactive hydrocele',
+        body: 'Color Doppler ultrasound is the imaging modality of choice, but it cannot rule torsion out (sens 94%, spec 96% in the cited ED series; reported sensitivity ranges 63.6–100%).[5] **Persistent arterial flow does not exclude torsion:** in a series of 208 boys with surgically proven torsion, 24% had normal or increased flow.\n\nLook for:\n- **Whirlpool sign** of spermatic cord (pathognomonic)\n- Absent or markedly reduced intratesticular flow\n- Heterogeneous testicular parenchyma (later finding)\n- Reactive hydrocele',
         citation: [5],
         options: [
             { label: 'Absent flow / whirlpool sign', next: 'tt-confirmed' },
@@ -238,7 +238,7 @@ export const TESTICULAR_TORSION_NODES = [
         type: 'question',
         module: 5,
         title: 'Subacute or atypical presentation',
-        body: 'Atypical presentations to consider:[6,9]\n\n- **Intermittent torsion / detorsion** — recurrent acute pain that resolves spontaneously within minutes to hours. Surgical fixation indicated.\n- **Torsion of appendix testis** — focal upper-pole tenderness, blue dot sign, supportive care.\n- **Missed / late torsion (>24h)** — necrotic testis, may need orchiectomy not orchidopexy.\n- **Post-traumatic torsion** — torsion can be triggered by trauma; do not assume hematoma.',
+        body: 'Atypical presentations to consider:[6,9]\n\n- **Intermittent torsion / detorsion** — recurrent acute pain that resolves spontaneously within minutes to hours. Surgical fixation indicated.\n- **Torsion of appendix testis** — focal upper-pole tenderness, blue dot sign, supportive care.\n- **Missed / late torsion (>24h)**: salvage is lower but not zero (~24% survive at 25–48 h, ~7% beyond 48 h). Still needs urology exploration; the testis is preserved unless unequivocally necrotic.\n- **Post-traumatic torsion** — torsion can be triggered by trauma; do not assume hematoma.',
         citation: [6, 9],
         options: [
             { label: 'Recurrent intermittent pain', next: 'tt-intermittent' },
