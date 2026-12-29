@@ -187,7 +187,7 @@ export const ACUTE_PANCREATITIS_NODES: DecisionNode[] = [
     type: 'info',
     module: 3,
     title: 'Hypertriglyceridemic Pancreatitis',
-    body: '**Definition:** TG >1,000 mg/dL as the etiology [13]\n\n**Acute Management:**\n• **Insulin infusion:** Activates lipoprotein lipase\n  - Regular insulin 0.1-0.3 units/kg/hr\n  - Dextrose to prevent hypoglycemia\n  - Continue until TG <500 mg/dL\n\n• **Apheresis/Plasmapheresis:**\n  - Consider if TG >2,000 mg/dL\n  - Or if not responding to insulin\n  - Rapidly reduces TG by 50-80%\n\n**NPO Critical:**\n• Dietary fat worsens hypertriglyceridemia\n• Delay feeding until TG controlled\n\n**Outpatient:**\n• Fibrates (fenofibrate, gemfibrozil)\n• Omega-3 fatty acids\n• Strict low-fat diet\n• Diabetes control if applicable',
+    body: '**Definition:** TG >1,000 mg/dL as the etiology [13]\n\n**Acute Management:**\n• **Insulin infusion:** Activates lipoprotein lipase\n  - Regular insulin 0.1-0.3 units/kg/hr IV with close blood glucose AND potassium monitoring; replace potassium as needed (IV insulin drives potassium into cells: arrhythmia, respiratory paralysis)\n  - Dextrose to prevent hypoglycemia\n  - Continue until TG <500 mg/dL\n\n• **Apheresis/Plasmapheresis:**\n  - Consider if TG >2,000 mg/dL\n  - Or if not responding to insulin\n  - Rapidly reduces TG by 50-80%\n\n**NPO Critical:**\n• Dietary fat worsens hypertriglyceridemia\n• Delay feeding until TG controlled\n\n**Outpatient:**\n• Fibrates (fenofibrate, gemfibrozil)\n• Omega-3 fatty acids\n• Strict low-fat diet\n• Diabetes control if applicable',
     citation: [13],
     next: 'ap-complications-q',
 
