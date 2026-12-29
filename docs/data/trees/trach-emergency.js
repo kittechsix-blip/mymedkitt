@@ -423,7 +423,7 @@ export const TRACH_EMERGENCY_MODULE_LABELS = [
     'Disposition',
 ];
 export const TRACH_EMERGENCY_CITATIONS = [
-    { num: 1, text: 'McGrath BA, Bates L, Atkinson D, Moore JA. Multidisciplinary guidelines for the management of tracheostomy and laryngectomy airway emergencies. Anaesthesia. 2012;67(9):1025-1041.' },
+    { num: 1, text: 'McGrath BA, Bates L, Atkinson D, Moore JA. Multidisciplinary guidelines for the management of tracheostomy and laryngectomy airway emergencies. Anaesthesia. 2012;67(9):1025-1041. doi:10.1111/j.1365-2044.2012.07217.x' },
     { num: 2, text: 'National Tracheostomy Safety Project. Emergency Tracheostomy Management Algorithm. tracheostomy.org.uk. Accessed 2026.' },
     { num: 3, text: 'Weingart SD. EMCrit 195 - Management of Tracheostomy and Laryngectomy Emergencies. EMCrit. 2017 (Updated 2025).' },
     { num: 4, text: 'Mitchell RB, et al. Critical Care Device Series: Tracheostomy Complications and Troubleshooting in the ED. EMRA. 2023.' },
