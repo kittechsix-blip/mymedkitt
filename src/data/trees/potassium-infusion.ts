@@ -84,7 +84,7 @@ export const POTASSIUM_INFUSION_NODES: DecisionNode[] = [
     type: 'info',
     module: 3,
     title: 'Peripheral Infusion',
-    body: 'Peripheral route:\n- Typical maximum: 10 mEq/hr per peripheral line\n- Common concentration: 10 mEq in 100 mL, infused over 1 hr\n- Use infusion pump; never IV push\n- Burning/phlebitis is common; slow rate, dilute, or use a second line when needed\n- If larger hourly replacement is required, use multiple peripheral lines or central access per local policy\n\nFor moderate hypokalemia, oral replacement is preferred when gut function and urgency allow.',
+    body: 'Peripheral route:\n- Typical maximum: 10 mEq/hr per peripheral line\n- Common concentration: 10 mEq in 100 mL, infused over 1 hr\n- Use infusion pump; never IV push\n- Burning/phlebitis is common; slow rate, dilute, or use a second line when needed\n- If more than 10 mEq/hr total is required, the patient needs continuous cardiac monitoring and preferably central access. A second peripheral line (10 mEq/hr each, 20 mEq/hr total maximum) is only a bridge per local policy, never a way around monitoring [1]\n\nFor moderate hypokalemia, oral replacement is preferred when gut function and urgency allow.',
     citation: [1, 3],
     next: 'kclinf-mag',
     summary: 'Peripheral KCl is generally limited to 10 mEq/hr per line with a pump.',
