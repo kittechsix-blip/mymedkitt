@@ -159,7 +159,7 @@ export const ACUTE_PANCREATITIS_NODES: DecisionNode[] = [
     type: 'info',
     module: 3,
     title: 'Gallstone Pancreatitis',
-    body: '**Key Decision: Cholangitis Present?** [10][11]\n\n**Signs of Cholangitis (Charcot\'s Triad):**\n• Fever\n• Jaundice\n• RUQ pain\n\n**If Cholangitis Present:**\n• **Urgent ERCP within 24 hours**\n• Antibiotics: Piperacillin-tazobactam or ampicillin-sulbactam\n• Do not delay for severity of pancreatitis\n\n**If NO Cholangitis:**\n• No routine ERCP\n• MRCP or EUS if CBD stone suspected but not confirmed\n• Avoid diagnostic ERCP (unnecessary risk)\n\n**Cholecystectomy Timing:** [12]\n• **Mild AP:** Same admission, before discharge\n• **Moderate/Severe AP:** Delay 3-6 weeks until inflammation resolved\n• Same-admission CCY reduces readmission for recurrent biliary events',
+    body: '**Key Decision: Cholangitis Present?** [10][11]\n\n**Signs of Cholangitis (Charcot\'s Triad):**\n• Fever\n• Jaundice\n• RUQ pain\n\n**If Cholangitis Present:**\n• **Urgent ERCP within 24 hours**\n• Antibiotics: Piperacillin-tazobactam (avoid ampicillin-sulbactam empirically: high community E. coli resistance)\n• Do not delay for severity of pancreatitis\n\n**If NO Cholangitis:**\n• No routine ERCP\n• MRCP or EUS if CBD stone suspected but not confirmed\n• Avoid diagnostic ERCP (unnecessary risk)\n\n**Cholecystectomy Timing:** [12]\n• **Mild AP:** Same admission, before discharge\n• **Moderate/Severe AP:** Delay 3-6 weeks until inflammation resolved\n• Same-admission CCY reduces readmission for recurrent biliary events',
     citation: [10, 11, 12],
     next: 'ap-complications-q',
 
