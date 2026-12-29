@@ -172,7 +172,7 @@ export const TESTICULAR_TORSION_NODES: DecisionNode[] = [
     type: 'info',
     module: 3,
     title: 'Successful detorsion — still go to OR',
-    body: '**Even with full clinical and Doppler resolution, the patient still needs urgent bilateral orchidopexy.** ~30% will retort.[3]\n\nDocument:\n- Time of detorsion\n- Direction of rotation that worked\n- Number of turns\n- Doppler before/after\n- Pain score before/after\n\nProceed to OR handoff.',
+    body: '**Even with full clinical and Doppler resolution, the patient still needs urgent bilateral orchidopexy.** In one series, residual torsion was found at surgery in 17 of 53 patients (32%) after manual detorsion (Sessions, J Urol 2003), so apparent success does not prove the cord is fully untwisted.\n\nDocument:\n- Time of detorsion\n- Direction of rotation that worked\n- Number of turns\n- Doppler before/after\n- Pain score before/after\n\nProceed to OR handoff.',
     citation: [3],
     next: 'tt-or-handoff',
     safetyLevel: 'critical',
