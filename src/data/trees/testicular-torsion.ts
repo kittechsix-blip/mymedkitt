@@ -49,7 +49,7 @@ export const TESTICULAR_TORSION_NODES: DecisionNode[] = [
     type: 'info',
     module: 1,
     title: 'High TWIST → straight to OR',
-    body: '**TWIST 5–7 has PPV ~93–100% for torsion.** Pediatric urology / urology consult NOW. [Imaging delays salvage](#/info/tt-imaging-delay) — do not wait for ultrasound if the surgeon is willing to operate on clinical findings.[2,3]\n\nWhile arranging OR:\n- IV access, NPO\n- Pain control: opioid (e.g. [morphine](#/drug/morphine/torsion-pain) 0.1 mg/kg IV)\n- Antiemetic\n- Consent / labs / type & screen per surgeon\n- **Manual detorsion** while waiting — see Module 3',
+    body: '**TWIST 5–7: torsion confirmed in ~87% of high-risk children in pooled prospective studies (100% in the original derivation cohort).** Pediatric urology / urology consult NOW. [Imaging delays salvage](#/info/tt-imaging-delay) — do not wait for ultrasound if the surgeon is willing to operate on clinical findings.[2,3]\n\nWhile arranging OR:\n- IV access, NPO\n- Pain control: opioid (e.g. [morphine](#/drug/morphine/torsion-pain) 0.1 mg/kg IV)\n- Antiemetic\n- Consent / labs / type & screen per surgeon\n- **Manual detorsion** while waiting — see Module 3',
     citation: [2,3],
     next: 'tt-manual-decision',
     safetyLevel: 'critical',
