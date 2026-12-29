@@ -40,7 +40,7 @@ export const TRACH_EMERGENCY_NODES = [
                 alt: 'Sagittal comparison of a tracheostomy and a total laryngectomy with an end stoma.',
                 caption: 'A tracheostomy may retain upper airway continuity. After total laryngectomy the stoma is the only airway. Original myMedKitt atlas illustration.',
             }],
-        body: '**Laryngectomy = Total surgical removal of larynx**\n- NO connection between oropharynx and airway\n- CANNOT be intubated from above\n- Stoma is the ONLY airway\n\n**Tracheostomy = Tube through trachea, larynx intact**\n- Upper airway may be patent\n- Can potentially oxygenate/intubate from above\n- Dual oxygenation strategy possible\n\n**If uncertain:** Attempt to feel airflow from mouth during ventilation. No airflow = likely laryngectomy. [1][2]',
+        body: '**Laryngectomy = Total surgical removal of larynx**\n- NO connection between oropharynx and airway\n- CANNOT be intubated from above\n- Stoma is the ONLY airway\n\n**Tracheostomy = Tube through trachea, larynx intact**\n- Upper airway may be patent\n- Can potentially oxygenate/intubate from above\n- Dual oxygenation strategy possible\n\n**If uncertain:** Treat as a possible tracheostomy and keep high-flow O2 on BOTH face AND stoma. Absent airflow at the mouth does NOT prove laryngectomy (an inflated cuff or an obstructed upper airway gives the same finding). Remove face oxygen only once laryngectomy is confirmed (bedhead sign, records, patient or family). [1][2]',
         citation: [1, 2],
         options: [
             {
@@ -65,7 +65,7 @@ export const TRACH_EMERGENCY_NODES = [
         type: 'info',
         module: 1,
         title: 'Laryngectomy Emergency',
-        body: '**CRITICAL: Stoma is ONLY airway - cannot oxygenate from above**\n\n**Emergency management:**\n1. Apply O2 directly to stoma (pediatric face mask or trach collar)\n2. If not breathing: BVM over stoma with pediatric face mask\n3. Remove any devices/dressings from stoma\n4. Suction stoma gently\n5. If tube present: deflate cuff, remove inner cannula, attempt suction\n\n**If tube removal needed:**\n- Replace with tracheostomy tube or ETT through stoma\n- Size 6.0 cuffed ETT fits most adult stomas\n- Do NOT attempt oral/nasal intubation\n\n**Call ENT/surgeon immediately.** [1][2][3]',
+        body: '**CRITICAL: Stoma is ONLY airway - cannot oxygenate from above**\n\n**Emergency management:**\n1. Apply O2 directly to stoma (pediatric face mask or trach collar)\n2. If not breathing: BVM over stoma with pediatric face mask\n3. Remove stoma cover, button, HME or dressing from stoma. Do NOT remove a tracheoesophageal puncture (TEP) voice prosthesis\n4. Suction stoma gently\n5. If tube present: deflate cuff, remove inner cannula, attempt suction\n\n**If tube removal needed:**\n- Replace with tracheostomy tube or ETT through stoma\n- Size 6.0 cuffed ETT fits most adult stomas\n- Do NOT attempt oral/nasal intubation\n\n**Call ENT/surgeon immediately.** [1][2][3]',
         citation: [1, 2, 3],
         next: 'trach-disposition-ent',
         summary: 'Stoma is ONLY airway — BVM over stoma, suction, replace with ETT 6.0 through stoma, no oral intubation',
@@ -76,7 +76,7 @@ export const TRACH_EMERGENCY_NODES = [
         type: 'question',
         module: 1,
         title: 'Initial Assessment: Problem Type?',
-        body: '**Look, listen, feel at both mouth AND stoma**\n\n**Signs of OBSTRUCTION:**\n- Unable to pass suction catheter\n- High resistance to BVM ventilation\n- Visible secretions/blood in tube\n\n**Signs of DISLODGEMENT:**\n- Tube appears malpositioned or loose\n- Subcutaneous emphysema\n- Unable to ventilate through tube despite clear lumen\n\n**Signs of BLEEDING:**\n- Blood from stoma or tube\n- Sentinel bleed (small bleed preceding massive hemorrhage)\n- Recent trach placement (<3 weeks)\n\n**Apply waveform capnography** to assess ventilation. [1][2][4]',
+        body: '**Look, listen, feel at both mouth AND stoma**\n\n**Signs of OBSTRUCTION:**\n- Unable to pass suction catheter\n- Absent or flat capnography trace, or high airway pressures in a patient already on a ventilator. Do NOT bag through the tube to test patency (surgical emphysema, deaths reported); gentle hand ventilation only after a suction catheter passes\n- Visible secretions/blood in tube\n\n**Signs of DISLODGEMENT:**\n- Tube appears malpositioned or loose\n- Subcutaneous emphysema\n- Unable to ventilate through tube despite clear lumen\n\n**Signs of BLEEDING:**\n- Blood from stoma or tube\n- Sentinel bleed (small bleed preceding massive hemorrhage)\n- Recent trach placement (<3 weeks)\n\n**Apply waveform capnography** to assess ventilation. [1][2][4]',
         citation: [1, 2, 4],
         options: [
             {
@@ -149,7 +149,7 @@ export const TRACH_EMERGENCY_NODES = [
         type: 'info',
         module: 3,
         title: 'Obstruction: Sequential Algorithm',
-        body: '**NTSP Obstruction Algorithm - work through sequentially:**\n\n**Step 1: Remove any external devices**\n- Speaking valve, cap, HME filter\n- Trach collar or humidity device\n\n**Step 2: Remove inner cannula**\n- Pull out and inspect\n- Reassess ventilation immediately\n\n**Step 3: Pass suction catheter**\n- If passes easily: suction and reassess\n- If cannot pass: complete obstruction present\n\n**Step 4: Deflate cuff (if present)**\n- Allows air to bypass around tube\n- May relieve false passage obstruction\n\n**Step 5: Remove entire tracheostomy tube**\n- If all above fails, remove tube entirely\n- Oxygenate via face or stoma as appropriate\n\n**Use capnography to assess each intervention.** [1][2][3][4]',
+        body: '**NTSP Obstruction Algorithm - work through sequentially:**\n\n**Step 1: Remove any external devices**\n- Speaking valve, cap, HME filter\n- Trach collar or humidity device\n\n**Step 2: Remove inner cannula**\n- Pull out and inspect\n- Reassess ventilation immediately\n\n**Step 3: Pass suction catheter**\n- If passes easily: suction and reassess\n- If cannot pass: tube is blocked or displaced. Do not ventilate through the tube\n\n**Step 4: Deflate cuff (if present)**\n- Allows air to bypass around tube\n- May relieve false passage obstruction\n\n**Step 5: Remove entire tracheostomy tube**\n- If all above fails, remove tube entirely\n- Oxygenate via face or stoma as appropriate\n\n**Use capnography to assess each intervention.** [1][2][3][4]',
         citation: [1, 2, 3, 4],
         next: 'trach-obstruction-decision',
         summary: 'Sequential: remove devices, remove inner cannula, pass suction, deflate cuff, remove tube — use capnography',
@@ -236,7 +236,7 @@ export const TRACH_EMERGENCY_NODES = [
         type: 'info',
         module: 4,
         title: 'Fresh Trach (<7 days): DO NOT REPLACE',
-        body: '**CRITICAL: Blind reinsertion contraindicated in fresh trach**\n\n**Risks of blind reinsertion:**\n- False passage into pretracheal space\n- Subcutaneous emphysema\n- Pneumomediastinum\n- Complete loss of airway\n- Death\n\n**Immediate management:**\n1. Call for help (anesthesia, ENT, surgery)\n2. Oxygenate via FACE: BVM or oral intubation\n3. Occlude stoma with gauze/finger during face ventilation\n4. Advance ETT cuff PAST stoma level\n5. Keep patient calm, positioned upright if possible\n\n**Definitive management:**\n- Surgeon replacement under direct visualization\n- Fiberoptic guidance through stoma\n- OR for difficult cases [1][2][3][4]',
+        body: '**CRITICAL: Blind reinsertion contraindicated in fresh trach**\n\n**Risks of blind reinsertion:**\n- False passage into pretracheal space\n- Subcutaneous emphysema\n- Pneumomediastinum\n- Complete loss of airway\n- Death\n\n**Immediate management:**\n1. Call for help (anesthesia, ENT, surgery)\n2. Oxygenate via FACE (BVM, supraglottic airway or oral intubation) UNLESS the trach was placed for an obstructed or un-intubatable upper airway: check the indication. If the upper airway is not usable, ventilate over the STOMA with a pediatric face mask or LMA applied to the neck (close nose and mouth if there is a leak)\n3. Occlude stoma with gauze/finger during face ventilation\n4. Advance ETT cuff PAST stoma level\n5. Keep patient calm, positioned upright if possible\n\n**Definitive management:**\n- Surgeon replacement under direct visualization\n- Fiberoptic guidance through stoma\n- OR for difficult cases [1][2][3][4]',
         citation: [1, 2, 3, 4, 11],
         next: 'trach-disposition-ent',
         summary: 'Blind reinsertion contraindicated — oxygenate via face, occlude stoma, oral intubate past stoma, call surgeon',
@@ -281,7 +281,7 @@ export const TRACH_EMERGENCY_NODES = [
                 next: 'trach-bleeding-minor',
             },
             {
-                label: 'Moderate bleeding, 7-21 days post-trach',
+                label: 'Any bleeding more than 72 hours post-trach (sentinel or moderate)',
                 next: 'trach-bleeding-tif-concern',
                 urgency: 'critical',
             },
@@ -321,7 +321,7 @@ export const TRACH_EMERGENCY_NODES = [
         type: 'info',
         module: 5,
         title: 'Massive Trach Hemorrhage',
-        body: '**MASSIVE HEMORRHAGE - TIF protocol:**\n\n**Step 1:** [Hyperinflate the cuff](#/tree/tracheo-innominate-fistula/node/tif-hyperinflate)\n- Inject 50 mL air into cuff (adult)\n- Creates tamponade against innominate artery\n- If uncuffed tube: replace with cuffed ETT\n\n**Step 2: If cuff hyperinflation fails -** [UTLEY MANEUVER](#/tree/tracheo-innominate-fistula/node/tif-finger-tamponade)\n- Insert finger into tracheostomy stoma\n- Apply digital compression of innominate artery against posterior sternum\n- Maintain pressure until OR\n\n**Step 3: Resuscitate**\n- Activate massive transfusion protocol\n- Reverse anticoagulation\n- Aggressive suctioning of blood\n\n**Definitive treatment:**\n- Emergency OR for median sternotomy\n- Innominate artery ligation and resection\n- Cardiothoracic surgery consultation STAT\n\n**Do NOT attempt interventional radiology - mortality too high.** [4][6][7][8]',
+        body: '**MASSIVE HEMORRHAGE - TIF protocol:**\n\n**Step 1:** [Hyperinflate the cuff](#/tree/tracheo-innominate-fistula/node/tif-hyperinflate)\n- Inject 50 mL air into cuff (adult)\n- Creates tamponade against innominate artery\n- If uncuffed tube: replace with cuffed ETT\n\n**Step 2: If cuff hyperinflation fails -** [UTLEY MANEUVER](#/tree/tracheo-innominate-fistula/node/tif-finger-tamponade)\n- Secure the airway FIRST: deflate the trach cuff, pass a cuffed oral ETT with its cuff beyond the stoma (above the carina), withdraw the trach tube as the ETT advances, then insert a finger through the stoma into the pretracheal space\n- Apply digital compression of innominate artery against posterior sternum\n- Maintain pressure until OR\n\n**Step 3: Resuscitate**\n- Activate massive transfusion protocol\n- Reverse anticoagulation\n- Aggressive suctioning of blood\n\n**Definitive treatment:**\n- Emergency OR for median sternotomy\n- Innominate artery ligation and resection\n- Cardiothoracic surgery consultation STAT\n\n**Do NOT attempt interventional radiology - mortality too high.** [4][6][7][8]',
         citation: [4, 6, 7, 8],
         next: 'trach-disposition-ent',
         summary: 'Hyperinflate cuff 50mL, Utley maneuver if fails (finger compression against sternum), emergency sternotomy',
