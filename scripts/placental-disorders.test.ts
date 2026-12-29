@@ -105,3 +105,10 @@ test('Placenta: the other consults link in', async () => {
   const ddx = (Object.entries(hub).find(([k]) => k.endsWith('_NODES'))![1] as any[]).find(n => n.id === 'vb-ddx').body;
   for (const line of ddx.split('\n').filter((l: string) => /Placenta previa|Placental abruption/.test(l))) assert.doesNotMatch(line, /No consult yet/);
 });
+
+test('Placenta: the consult copy of citations and pictures matches the pages', async () => {
+  const info = await import('../docs/data/new-content/placental-disorders-info.js');
+  assert.deepEqual(refs, info.PLAC_CITATIONS);
+  const onPages = ['plac-us', 'plac-exam'].flatMap(p => INFO_PAGES[p].sections.map((s: any) => s.image).filter(Boolean));
+  for (const i of nodes.flatMap(n => n.images ?? [])) assert.deepEqual(i, onPages.find((x: any) => x.src === i.src), i.src);
+});
