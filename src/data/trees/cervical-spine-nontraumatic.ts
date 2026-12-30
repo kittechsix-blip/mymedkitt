@@ -13,7 +13,7 @@ interface Citation {
 
 export const CERVICAL_SPINE_NONTRAUMATIC_CRITICAL_ACTIONS = [
   { text: 'Fever + neck pain + IVDU or immunosuppression = MRI now — spinal epidural abscess is the classic miss', nodeId: 'csnt-redflag-infection' },
-  { text: 'Hoffman + Lhermitte + gait change = emergent MRI — degenerative cervical myelopathy is a surgical emergency', nodeId: 'csnt-myelopathy-screen' },
+  { text: 'Hoffman + Lhermitte + gait change = suspect degenerative cervical myelopathy: MRI cervical spine (within 24 h if moderate-severe or progressive) and spine surgery consult. Surgery is recommended for moderate-severe disease; emergent only for rapid progression', nodeId: 'csnt-myelopathy-screen' },
   { text: 'Posterior headache + neck pain in patient under 50 = consider vertebral artery dissection — CTA or MRA', nodeId: 'csnt-redflag-vad' },
   { text: 'Rheumatoid arthritis + occipital headache or new neuro signs = flex/ext XR BEFORE any neck manipulation or intubation', nodeId: 'csnt-redflag-ra' },
   { text: 'Bilateral arm weakness with hand intrinsic wasting = cord, not nerve root — image the spinal cord, not just the disc', nodeId: 'csnt-distinguisher' },
