@@ -212,7 +212,7 @@ export const SVT_NODES: DecisionNode[] = [
     title: 'Diltiazem for SVT',
     body: '**Initial Bolus:**\n• 15-20mg (0.25 mg/kg) IV over 2 minutes\n• Flush with saline\n\n**Repeat Bolus (if needed):**\n• 20-25mg (0.35 mg/kg) IV in 15 minutes\n\n**Maintenance Infusion:**\n• 5-15 mg/hr (titrate to HR <100)\n• Start at 5 mg/hr, increase as needed\n\n**Response:**\n• 50% reach HR <100 by 5 minutes\n• 95% reach target by 30 minutes\n• These rates come from ED patients with AF/flutter, not SVT\n\n**Monitor For:**\n• Hypotension (label: symptomatic 3.2%, asymptomatic 4.3%; one retrospective ED AF cohort reported 39%, mostly diastolic BP <60)\n• Bradycardia\n• AV block\n\n**Contraindications:**\n• WPW with pre-excited AF\n• Hypotension (SBP <90)\n• Severe LV dysfunction\n• Sick sinus syndrome\n\n**If converted → disposition. If rate controlled → consider admission vs discharge based on context.**',
     citation: [6],
-    recommendation: 'Diltiazem 15-20mg IV over 2 min, repeat 20-25mg if needed. Infusion 5-15 mg/hr. 98% success.',
+    recommendation: 'Diltiazem 15-20mg IV over 2 min, repeat 20-25mg if needed. Infusion 5-15 mg/hr. Per label, 88% of PSVT converts within 3 min of the first or second bolus.',
     confidence: 'recommended',
     summary: 'Diltiazem 15-20mg IV bolus, repeat 20-25mg; infusion 5-15 mg/hr; 98% success, 50% at 5 min',
   },
