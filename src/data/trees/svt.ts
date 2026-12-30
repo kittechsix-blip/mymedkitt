@@ -108,7 +108,7 @@ export const SVT_NODES: DecisionNode[] = [
     type: 'question',
     module: 2,
     title: 'Carotid Sinus Massage',
-    body: '**Technique:**\n\n**Positioning:** Patient supine, neck extended, head turned away\n\n**Location:** Below angle of jaw, at level of thyroid cartilage (over carotid bifurcation)\n\n**Pressure:** Firm circular pressure for no more than 5 seconds\n\n**Sequence:** Try RIGHT side first, wait 1 minute, then LEFT if needed\n\n**⚠️ NEVER bilateral simultaneous massage**\n\n**Success Rate:** 20-40% for AVNRT\n\n**Contraindications:**\n• Carotid bruits\n• Recent TIA/stroke (<3 months)\n• Recent MI (<3 months)\n• Age >65 (relative)\n\n**Stroke Risk:** 1 in 1,000\n\n**Did the rhythm convert?**',
+    body: '**Technique:**\n\n**Positioning:** Patient supine, neck extended, head turned away\n\n**Location:** Below angle of jaw, at level of thyroid cartilage (over carotid bifurcation)\n\n**Pressure:** Firm circular pressure for no more than 5 seconds\n\n**Sequence:** Try RIGHT side first, wait 1 minute, then LEFT if needed\n\n**⚠️ NEVER bilateral simultaneous massage**\n\n**Success Rate:** 20-40% for AVNRT\n\n**Contraindications:**\n• Carotid bruits\n• Previous TIA or stroke (any time)\n• Recent MI (<3 months)\n• Age >65 (relative)\n\n**Stroke Risk:** 1 in 1,000\n\n**Did the rhythm convert?**',
     citation: [4],
     options: [
       {
