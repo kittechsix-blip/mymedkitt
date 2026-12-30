@@ -533,6 +533,7 @@ export const TOOLBAR_CONFIGS = {
         { id: 'deliver', label: 'Deliver', icon: '\uD83D\uDC76', action: 'jump', target: 'precip-head' },
         { id: 'cord', label: 'Cord', icon: '\uD83D\uDD17', action: 'jump', target: 'precip-cord' },
         { id: 'oxytocin', label: 'Oxytocin', icon: '\uD83D\uDC89', action: 'jump', target: 'precip-oxytocin' },
+        { id: 'ob-calculator', label: 'OB Calc', icon: '🧮', action: 'calculator', target: 'ob-calculator' },
     ],
     'pprom': [
         { id: 'steps', label: 'Steps', icon: '📋', action: 'overlay', target: 'pprom-steps', pinned: true },
@@ -542,6 +543,7 @@ export const TOOLBAR_CONFIGS = {
         { id: 'stop', label: 'Do NOT', icon: '🛑', action: 'overlay', target: 'pprom-stop', pinned: true },
         { id: 'differential', label: 'Differential', icon: '🎯', action: 'overlay', target: 'pprom-differential' },
         { id: 'disposition', label: 'Dispo', icon: '🏁', action: 'jump', target: 'pprom-gestation' },
+        { id: 'ob-calculator', label: 'OB Calc', icon: '🧮', action: 'calculator', target: 'ob-calculator' },
     ],
     'afe': [
         { id: 'steps', label: 'Steps', icon: '📋', action: 'overlay', target: 'afe-steps-summary' },
@@ -604,6 +606,7 @@ export const TOOLBAR_CONFIGS = {
         { id: 'us-signs', label: 'US Signs', icon: '📡', action: 'overlay', target: 'ft-us-ectopic-signs' },
         { id: 'nvp', label: 'NVP Rx', icon: '\uD83E\uDD22', action: 'jump', target: 'ft-nvp-assess' },
         { id: 'miscarriage', label: 'Miscarriage', icon: '\uD83E\uDE78', action: 'jump', target: 'ft-loss-diagnostic-gate' },
+        { id: 'ob-calculator', label: 'OB Calc', icon: '🧮', action: 'calculator', target: 'ob-calculator' },
     ],
     'aub': [
         { id: 'aub-treatment', label: 'Treatment', icon: '\uD83D\uDC8A', action: 'calculator', target: 'aub-treatment' },
@@ -1309,6 +1312,7 @@ export const TOOLBAR_CONFIGS = {
         { id: 'vb-ask-btn', label: 'Ask', icon: '❓', action: 'jump', target: 'vb-ask' },
         { id: 'vb-ddx-btn', label: 'Differential', icon: '🔀', action: 'jump', target: 'vb-ddx' },
         { id: 'vb-workup-btn', label: 'Workup', icon: '🧪', action: 'jump', target: 'vb-workup' },
+        { id: 'ob-calculator', label: 'OB Calc', icon: '🧮', action: 'calculator', target: 'ob-calculator' },
     ],
     'crying-infant-hub': [
         { id: 'steps', label: 'Steps', icon: '📋', action: 'overlay', target: 'ci-steps' },
@@ -2503,6 +2507,7 @@ export const TOOLBAR_CONFIGS = {
         { id: 'exceptions', label: 'Exceptions', icon: '⚠️', action: 'jump', target: 'rhogam-exceptions' },
         { id: 'second-third', label: '2nd/3rd', icon: '📅', action: 'jump', target: 'rhogam-second-third' },
         { id: 'dosing', label: 'Dosing', icon: '💉', action: 'jump', target: 'rhogam-dosing' },
+        { id: 'ob-calculator', label: 'OB Calc', icon: '🧮', action: 'calculator', target: 'ob-calculator' },
     ],
     'approach-to-arthritis': [
         { id: 'inflam-mech', label: 'Inflam/Mech', icon: '📊', action: 'calculator', target: 'arth-inflammatory-mechanical' },
@@ -3610,6 +3615,7 @@ export const TOOLBAR_CONFIGS = {
         { id: 'gestational-age', label: 'Gestational Age', icon: '📅', action: 'calculator', target: 'gestational-age', pinned: true },
         { id: 'pld-icp', label: 'Bile Acids', icon: '🧪', action: 'jump', target: 'pld-icp', pinned: true },
         { id: 'htn-pregnancy', label: 'HELLP', icon: '🩸', action: 'route', target: 'htn-pregnancy', pinned: true },
+        { id: 'ob-calculator', label: 'OB Calc', icon: '🧮', action: 'calculator', target: 'ob-calculator' },
     ],
     'scabies-lice': [
         { id: 'summary', label: 'Steps', icon: '📋', action: 'overlay', target: 'scabies-lice-steps', pinned: true },

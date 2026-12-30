@@ -4,6 +4,7 @@ import { ATLS_SHOCK_CLASS } from '../data/atls-shock-class.js';
 import { REVISED_TRAUMA_SCORE } from '../data/revised-trauma-score.js';
 import { ATLS_THORACOTOMY } from '../data/atls-thoracotomy.js';
 import { IVF_CYCLE_DAY } from '../data/ivf-cycle-day.js';
+import { OB_CALCULATOR } from './ob-calculator.js';
 import { hcmGradient } from '../data/hcm-gradient.js';
 import { packetClearance as PACKET_CLEARANCE_CALCULATOR } from '../data/packet-clearance.js';
 import { MAOI_TOOLS } from '../data/maoi-tyramine-calculators.js';
@@ -877,6 +878,7 @@ const CALCULATORS: Record<string, CalculatorDefinition> = {
   'cvs-rome-iv': CVS_ROME_IV_CALCULATOR,
   // Wave C — Tier 1 arithmetic (added 2026-08-23 — backfills dead calculatorLinks)
   'gestational-age': GESTATIONAL_AGE_CALCULATOR,
+  'ob-calculator': OB_CALCULATOR,
   'peds-ett-size': PEDS_ETT_SIZE_CALCULATOR,
   'ie-ratio': IE_RATIO_CALCULATOR,
   'vti-calculator': VTI_CALCULATOR,
@@ -1267,6 +1269,14 @@ export function renderCalculator(container: HTMLElement, calculatorId: string, o
     renderBodyText(explain, `[${calc.explainer.label}](#/info/${calc.explainer.infoPageId})`);
     explain.addEventListener('click', (event) => handleInlineLinkClick(event));
     container.appendChild(explain);
+  }
+
+  if (calc.related) {
+    const related = document.createElement('p');
+    related.className = 'calculator-explainer';
+    renderBodyText(related, `[${calc.related.label}](#/calculator/${calc.related.calculatorId})`);
+    related.addEventListener('click', (event) => handleInlineLinkClick(event));
+    container.appendChild(related);
   }
 
   // Feature 1: Scroll sentinel for sticky score detection

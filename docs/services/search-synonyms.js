@@ -89,6 +89,10 @@ export const CONSULT_TITLE_ALIASES = {
     'vaginitis': ['vaginitis', 'vaginal discharge', 'yeast infection', 'vulvovaginitis'],
 };
 /** Clinical synonyms for common queries */
+/** Whole queries that name a calculator, matched exactly (lower case, single spaces) so partial typing is untouched. */
+export const CALCULATOR_TITLE_ALIASES = {
+    'ob-calculator': ['gravida para', 'grava para', 'g p', 'gtpal', 'tpal', 'gestational age', 'gestational age calculator', 'due date', 'due date calculator', 'edd', 'edc', 'lmp', 'last menstrual period', 'how many weeks pregnant', 'weeks pregnant', 'pregnancy calculator', 'pregnancy wheel', 'ob wheel'],
+};
 export const CLINICAL_SYNONYMS = {
     'post-lytic-bleed': ['ICH after TNK', 'post tPA bleed', 'post thrombolysis ICH', 'post thrombolysis ICB', 'ICB after TNK', 'brain bleed after tPA', 'tPA reversal', 'TNK reversal', 'lytic reversal', 'alteplase bleeding reversal', 'bleeding after thrombolysis', 'bleeding after lytics for PE', 'symptomatic ICH after alteplase', 'hemorrhagic conversion', 'post thrombolysis hemorrhage dosing', 'headache after tPA', 'neuro change after TNK', 'TNK bleed dose'],
     'etco2': [...CONSULT_TITLE_ALIASES['etco2'], 'etco2 cardiac arrest', 'etco2 cpr quality', 'etco2 rosc', 'etco2 dka', 'etco2 and dka', 'capnography dka', 'etco2 sedation', 'capnography sedation', 'etco2 tube confirmation', 'confirm endotracheal tube', 'flat capnography after intubation', 'esophageal intubation', 'oesophageal intubation', 'sustained exhaled CO2', 'etco2 pulmonary embolism', 'etco2 sepsis', 'etco2 trauma', 'etco2 asthma', 'alpha angle', 'capnography waveform', 'ETCO2 PaCO2 gap', 'dead space fraction', 'cardiogenic oscillations', 'rebreathing waveform', 'etco2 head injury', 'etco2 target 35 to 45'],
@@ -307,6 +311,7 @@ export function withSearchVocabulary(input) {
             searchTerms[`info:${section.p}#${section.a}`] = contactTerms;
         }
     }
+    searchTerms['calc:ob-calculator'] = { keywords: CALCULATOR_TITLE_ALIASES['ob-calculator'] };
     // Re-expansion pulmonary edema: typed with and without the hyphen, and by what was just done to the chest.
     searchTerms['info:page:reexpansion-pulmonary-edema'] = { keywords: [
             'reexpansion', 're-expansion', 'RPE', 'first line treatment', 'cough after chest tube', 'hypoxia after chest tube',

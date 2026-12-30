@@ -1,11 +1,11 @@
 import { ivfEvents, fundalLandmarks, scanComparison, type Dating, obLifetime, fields, clearOB, gtpal, readOB, saveOB, gestation, localDate, type OBPatient, type HistoryCounts } from '../services/ob-patient.js';
 
-function el<K extends keyof HTMLElementTagNameMap>(tag: K, text = '') {
+export function el<K extends keyof HTMLElementTagNameMap>(tag: K, text = '') {
   const node = document.createElement(tag);
   node.textContent = text;
   return node;
 }
-function button(text: string, click: () => void) {
+export function button(text: string, click: () => void) {
   const b = el('button', text);
   b.type = 'button';
   b.onclick = click;
@@ -13,18 +13,73 @@ function button(text: string, click: () => void) {
 }
 const labels = ['Gravida', 'Para-Term', 'Para-Preterm', 'Para-Abortions', 'Para-Living'];
 
-function describeDating(d: Dating) {
+export function datingParts(d: Dating) {
   const ga = gestation(d);
   const age = ga.weeks + 'w ' + ga.days + 'd';
   const due = new Date(ga.due + 'T12:00:00').toLocaleDateString('en-US', {month:'short',day:'numeric',year:'numeric'});
   if (d.source === 'estimate') {
-    if (d.mode === 'fundus') return 'Estimate ≈' + ga.weeks + 'w · Fundus at ' + fundalLandmarks[d.landmark].label.toLowerCase();
-    return 'Estimate ≈' + age + ' · Approx. EDC ' + due + ' · Stated GA';
+    if (d.mode === 'fundus') return { age: '≈' + ga.weeks + 'w', due: '', source: 'Fundus at ' + fundalLandmarks[d.landmark].label.toLowerCase(), estimate: true };
+    return { age: '≈' + age, due, source: 'Stated GA', estimate: true };
   }
   const source = d.source === 'ivf' ? 'IVF · ' + ivfEvents[d.event].label :
     d.source === 'us' ? (d.mode === 'crl' ? 'U/S · CRL' : 'U/S · Report') :
     d.source === 'lmp' ? 'LMP' : 'Established EDC';
+  return { age, due, source, estimate: false };
+}
+export function describeDating(d: Dating) {
+  const { age, due, source, estimate } = datingParts(d);
+  if (estimate) return 'Estimate ' + age + (due ? ' · Approx. EDC ' + due : '') + ' · ' + source;
   return age + ' · EDC ' + due + ' · ' + source;
+}
+
+/** Scan-to-LMP comparison, and the warning before an established date is replaced. */
+export function datingNotes(d: Dating, saved?: Dating) {
+  const notes: string[] = [];
+  if (d.source === 'us' && d.lmp) notes.push(scanComparison(d));
+  if (saved && (saved.source === 'edd' || saved.source === 'ivf') && (saved.source !== d.source || saved.date !== d.date || (saved.source === 'ivf' && d.source === 'ivf' && saved.event !== d.event)))
+    notes.push('Saving replaces the prior dating. Confirm the established EDC before changing it.');
+  return notes;
+}
+
+export function countInput(value: number | null | undefined) {
+  const n = el('input');
+  n.type = 'number';
+  n.inputMode = 'numeric';
+  n.min = '0';
+  n.max = '99';
+  n.placeholder = '?';
+  n.value = String(value ?? '');
+  return n;
+}
+/** A blank box is an unknown count, never zero. */
+export function readCounts(inputs: HTMLInputElement[]) {
+  const history = {} as HistoryCounts;
+  fields.forEach((k,i) => { history[k] = inputs[i].value === '' && !inputs[i].validity.badInput ? null : inputs[i].valueAsNumber; });
+  return history;
+}
+
+/** The counting and dating notes with their sources, closed until opened. */
+export function countingNotes(title: string) {
+  const details = el('details');
+  const source = el('a','Merck Manual · Obstetric history and dating');
+  source.href = 'https://www.merckmanuals.com/professional/gynecology-and-obstetrics/approach-to-the-pregnant-woman-and-prenatal-care/evaluation-of-the-obstetric-patient';
+  source.target = '_blank';
+  source.rel = 'noopener noreferrer';
+  details.append(el('summary',title),el('p','Count a twin pregnancy once for Gravida and once for term (≥37 weeks) or preterm (20 to <37 weeks), including stillbirths. Count each living child separately. Abortions includes miscarriages, induced abortions, ectopic and molar pregnancies before 20 weeks.'), source);
+  const dates = el('a','ACOG · Estimating the due date');
+  dates.href = 'https://publications.smfm.org/publications/239-acog-committee-opinion-700-methods-for-estimating-the/';
+  const definitions = el('a','Obstetric definitions');
+  definitions.href = 'https://ecqi.healthit.gov/ecqm/hosp-inpt/2024/cms0334v5';
+  const crlSource = el('a','Robinson–Fleming · Crown-rump length');
+  crlSource.href = 'https://pubmed.ncbi.nlm.nih.gov/1182090/';
+  const fundalSource = el('a','Fundal landmarks · Skilled birth attendance, p. 33');
+  fundalSource.href = 'https://nhm.gov.in/images/pdf/programmes/maternal-health/guidelines/sba_guidelines_for_skilled_attendance_at_birth.pdf#page=33';
+  for (const link of [dates,definitions,crlSource,fundalSource]) {
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    details.append(el('br'),link);
+  }
+  return details;
 }
 
 function field(name: string, input: HTMLElement) {
@@ -33,13 +88,15 @@ function field(name: string, input: HTMLElement) {
   return label;
 }
 
-function datingEditor(saved?: Dating) {
+/** `calculator`: the six ways of dating in one row with LMP picked, and the caller draws the result. */
+export function datingEditor(saved?: Dating, calculator?: { onChange(): void }) {
   const root = el('div');
   root.className = 'ob-dating';
   const panel = el('div');
   const preview = el('output');
   preview.setAttribute('aria-live','polite');
-  let method = saved?.source;
+  let ready = false;
+  let method = saved?.source ?? (calculator ? 'lmp' : undefined);
   const scan = saved?.source === 'us' ? saved : undefined;
   const ivf = saved?.source === 'ivf' ? saved : undefined;
   const estimate = saved?.source === 'estimate' ? saved : undefined;
@@ -107,18 +164,18 @@ function datingEditor(saved?: Dating) {
           {source: method, date: anchor, mode: estimateMode, landmark: landmark.value as keyof typeof fundalLandmarks};
     }
   }
+  const hasInput = () => Array.from(panel.querySelectorAll<HTMLInputElement>('input,select')).some(input => input.value || input.validity?.badInput);
   function refresh() {
     preview.textContent = '';
     try {
       const d = read();
       if (!d) return;
       preview.append(el('strong',describeDating(d)));
-      if (d.source === 'us' && d.lmp) preview.append(el('small',scanComparison(d)));
-      if (saved && (saved.source === 'edd' || saved.source === 'ivf') && (saved.source !== d.source || saved.date !== d.date || (saved.source === 'ivf' && d.source === 'ivf' && saved.event !== d.event)))
-        preview.append(el('small','Saving replaces the prior dating. Confirm the established EDC before changing it.'));
+      for (const note of datingNotes(d, saved)) preview.append(el('small',note));
     } catch (error) {
-      if (Array.from(panel.querySelectorAll<HTMLInputElement>('input,select')).some(input => input.value))
-        preview.textContent = (error as Error).message;
+      if (hasInput()) preview.textContent = (error as Error).message;
+    } finally {
+      if (ready) calculator?.onChange();
     }
   }
   function choices<T extends string>(label: string, values: [T,string][], active: T | undefined, select: (key: T) => void) {
@@ -138,8 +195,15 @@ function datingEditor(saved?: Dating) {
     }
     return row;
   }
-  const methods = choices<Dating['source']>('Dating method',
-    [['lmp','LMP'],['us','U/S'],['edd','EDC'],['ivf','IVF'],['estimate','Estimate']],method,key => { method = key; });
+  type Choice = Dating['source'] | 'stated' | 'fundus';
+  const methods = choices<Choice>('Dating method',
+    calculator ? [['lmp','LMP'],['stated','GA today'],['edd','EDC'],['us','U/S'],['ivf','IVF'],['fundus','Fundus']]
+      : [['lmp','LMP'],['us','U/S'],['edd','EDC'],['ivf','IVF'],['estimate','Estimate']],
+    calculator && method === 'estimate' ? estimateMode : method,
+    key => {
+      if (key === 'stated' || key === 'fundus') { method = 'estimate'; estimateMode = key; }
+      else method = key;
+    });
   const clear = button('Clear dating', () => {
     method = undefined;
     for (const input of [period, edc, scanDate, eventDate, event, crl, landmark,
@@ -175,8 +239,8 @@ function datingEditor(saved?: Dating) {
           el('small','Use the earliest reliable scan. Enter an established ultrasound due date under EDC.'));
         break;
       case 'estimate':
-        panel.append(choices<'stated'|'fundus'>('Estimate from',[['stated','Stated GA'],['fundus','Fundal level']],estimateMode,key => { estimateMode = key; }),
-          estimateMode === 'stated' ? el('strong','Gestational age today') : el('strong','Fundal landmark'),
+        if (!calculator) panel.append(choices<'stated'|'fundus'>('Estimate from',[['stated','Stated GA'],['fundus','Fundal level']],estimateMode,key => { estimateMode = key; }));
+        panel.append(estimateMode === 'stated' ? el('strong','Gestational age today') : el('strong','Fundal landmark'),
           estimateMode === 'stated' ? stated.row : field('Fundus at',landmark),
           el('small','Approximate only. Confirm dating with records or ultrasound. Fundal level does not establish a due date.'));
         break;
@@ -192,9 +256,18 @@ function datingEditor(saved?: Dating) {
   const heading = el('div');
   heading.className = 'ob-row';
   heading.append(el('strong','Pregnancy dating'),clear);
-  root.append(heading,methods,panel,preview);
+  if (calculator) root.append(methods,panel);
+  else root.append(heading,methods,panel,preview);
   draw();
-  return {root,read};
+  ready = true;
+  return {root,read,hasInput};
+}
+
+function calculatorLink() {
+  const link = el('a','Open calculator');
+  link.className = 'ob-calc-link';
+  link.href = '#/calculator/ob-calculator';
+  return link;
 }
 
 export function obPanel() {
@@ -247,13 +320,7 @@ export function obPanel() {
     const grid = el('div');
     grid.className = 'ob-counts';
     const inputs = fields.map((k,i) => {
-      const n = el('input');
-      n.type = 'number';
-      n.inputMode = 'numeric';
-      n.min = '0';
-      n.max = '99';
-      n.placeholder = '?';
-      n.value = String(last?.history[k] ?? '');
+      const n = countInput(last?.history[k]);
       grid.append(field(labels[i], n));
       return n;
     });
@@ -273,26 +340,11 @@ export function obPanel() {
     const save = el('button','Save OB history');
     save.type = 'submit';
     actions.append(button('Cancel', () => render(true)), save);
-    const details = el('details');
-    const source = el('a','Merck Manual · Obstetric history and dating');
-    source.href = 'https://www.merckmanuals.com/professional/gynecology-and-obstetrics/approach-to-the-pregnant-woman-and-prenatal-care/evaluation-of-the-obstetric-patient';
-    source.target = '_blank';
-    source.rel = 'noopener noreferrer';
-    details.append(el('summary','Counting, dating and sources'),el('p','Count a twin pregnancy once for Gravida and once for term (≥37 weeks) or preterm (20 to <37 weeks), including stillbirths. Count each living child separately. Abortions includes miscarriages, induced abortions, ectopic and molar pregnancies before 20 weeks.'), source);
-    const dates = el('a','ACOG · Estimating the due date');
-    dates.href = 'https://publications.smfm.org/publications/239-acog-committee-opinion-700-methods-for-estimating-the/';
-    const definitions = el('a','Obstetric definitions');
-    definitions.href = 'https://ecqi.healthit.gov/ecqm/hosp-inpt/2024/cms0334v5';
-    const crlSource = el('a','Robinson–Fleming · Crown-rump length');
-    crlSource.href = 'https://pubmed.ncbi.nlm.nih.gov/1182090/';
-    const fundalSource = el('a','Fundal landmarks · Skilled birth attendance, p. 33');
-    fundalSource.href = 'https://nhm.gov.in/images/pdf/programmes/maternal-health/guidelines/sba_guidelines_for_skilled_attendance_at_birth.pdf#page=33';
-    for (const link of [dates,definitions,crlSource,fundalSource]) {
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      details.append(el('br'),link);
-    }
-    form.append(el('strong','OB history & dating'), field('Current pregnancy',status),dating.root,
+    const details = countingNotes('Counting, dating and sources');
+    const head = el('div');
+    head.className = 'ob-row';
+    head.append(el('strong','OB history & dating'), calculatorLink());
+    form.append(head, field('Current pregnancy',status),dating.root,
       el('small','Include the current pregnancy in Gravida. Leave unknown counts blank.'), grid,details,
       el('small','Shared in this tab for 30 minutes or until reload. Clear before switching patients. Consult answers are separate.'), error,actions);
     form.onsubmit = event => {
@@ -302,8 +354,7 @@ export function obPanel() {
         box.append(el('small','History expired. Enter the current history again.'));
         return;
       }
-      const history = {} as HistoryCounts;
-      fields.forEach((k,i) => { history[k] = inputs[i].value === '' ? null : inputs[i].valueAsNumber; });
+      const history = readCounts(inputs);
       try {
         saveOB({history, status: status.value as OBPatient['status'], dating: status.value === 'pregnant' ? dating.read() : undefined});
         render(true);

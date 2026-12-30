@@ -112,6 +112,11 @@ export function validateOB(patient: OBPatient) {
 export function gtpal(h: HistoryCounts) {
   return fields.map(k => k + String(h[k] ?? '?')).join(' ');
 }
+/** Parity as it is charted: "G3 P1011". Unknown is "?"; hyphens once any count reaches two digits. */
+export function parity(h: HistoryCounts) {
+  const tpal = fields.slice(1).map(k => h[k] ?? '?');
+  return 'G' + (h.G ?? '?') + ' P' + tpal.join(tpal.some(n => typeof n === 'number' && n > 9) ? '-' : '');
+}
 export const obLifetime = 30 * 60000;
 let patient: OBPatient | undefined;
 let expires = 0;

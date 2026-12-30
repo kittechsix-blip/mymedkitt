@@ -1191,8 +1191,9 @@ export const APGAR_CALCULATOR = {
 // -------------------------------------------------------------------
 export const GESTATIONAL_AGE_CALCULATOR = {
     id: 'gestational-age',
-    title: 'Gestational Age Calculator',
-    subtitle: 'LMP, first-trimester CRL, or known EDD',
+    title: 'Pregnancy Week Thresholds',
+    subtitle: 'RhoGAM and viability cut-offs from LMP, CRL or EDD',
+    related: { calculatorId: 'ob-calculator', label: 'OB Calculator: gravida, para, gestational age and due date' },
     description: 'Estimates gestational age in completed weeks and days, and calls the ED decision thresholds that hang off it — RhoGAM dosing at 12 weeks, fetal viability at 20 and 24 weeks.',
     fields: [
         {
