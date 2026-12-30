@@ -20407,11 +20407,11 @@ const CCB_OD_SUMMARY = {
         },
         {
             heading: '3. Initial Stabilization',
-            body: '• [ABCs, two large-bore IVs, continuous monitor, 12-lead ECG](#/node/ccb-initial-stab)\n• [CaCl 1-2 g IV q15-20 min or continuous infusion — temporary bridge](#/node/ccb-calcium)\n• [Glucagon 3-5 mg bolus then 2-5 mg/hr — less effective than in BB](#/node/ccb-glucagon)\n• [WBI with GoLYTELY 2 L/hr for extended-release](#/node/ccb-gi-decon)',
+            body: '• [ABCs, two large-bore IVs, continuous monitor, 12-lead ECG](#/node/ccb-initial-stab)\n• [Adult: CaCl 1-2 g IV q15-20 min or continuous infusion — temporary bridge](#/node/ccb-calcium)\n• [Child: the calcium dose is by weight — pediatric doses](#/node/ccb-pediatric)\n• [Glucagon 3-5 mg bolus then 2-5 mg/hr — less effective than in BB](#/node/ccb-glucagon)\n• [WBI with GoLYTELY 2 L/hr for extended-release](#/node/ccb-gi-decon)',
         },
         {
             heading: '4. High-Dose Insulin Euglycemia (HIET)',
-            body: '• [HIET is FIRST-LINE for cardiogenic shock phenotype](#/node/ccb-hiet-intro)\n• [Regular insulin 1 unit/kg IV bolus, then 1-10 units/kg/hr infusion](#/node/ccb-hiet-dosing)\n• [Maintain glucose 150-250 mg/dL with D10W; replete K to 4.0-4.5](#/node/ccb-hiet-dosing)\n• [Hemodynamic improvement within 15-60 min — do not stop early](#/node/ccb-hiet-onset)',
+            body: '• [HIET is FIRST-LINE for cardiogenic shock phenotype](#/node/ccb-hiet-intro)\n• [Adult: regular insulin 1 unit/kg IV bolus, then 1-10 units/kg/hr infusion](#/node/ccb-hiet-dosing)\n• [Adult: maintain glucose 150-250 mg/dL with D10W; replete K to 4.0-4.5](#/node/ccb-hiet-dosing)\n• [Child: different dextrose doses and targets — pediatric doses](#/node/ccb-pediatric)\n• [Hemodynamic improvement within 15-60 min — do not stop early](#/node/ccb-hiet-onset)',
         },
         {
             heading: '5. Vasopressor Therapy',

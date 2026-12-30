@@ -160,6 +160,10 @@ function syncTop(overlay) {
 // ---------------------------------------------------------------------------
 // Build
 // ---------------------------------------------------------------------------
+// Cards whose doses are adult only, with the step that holds the child's doses.
+const ADULT_DOSE_CARDS = {
+    'ccb-od': { label: 'Adult doses. Child: pediatric doses', nodeId: 'ccb-pediatric' },
+};
 function buildOverlay(s) {
     const { overlay, strip, opts } = s;
     overlay.textContent = '';
@@ -220,6 +224,14 @@ function buildOverlay(s) {
     const body = el('div', 'rapid-body');
     if (s.preview && s.stripMismatch.length > 0) {
         body.appendChild(el('p', 'rapid-exp__mismatch', 'Source mismatch: ' + s.stripMismatch.join(' | ')));
+    }
+    const adultOnly = ADULT_DOSE_CARDS[opts.treeId];
+    if (adultOnly) {
+        // one key, so all seven tiles still fit a phone screen
+        const child = el('button', 'rapid-open-consult rapid-adult-only', adultOnly.label);
+        child.type = 'button';
+        child.dataset.nodeId = adultOnly.nodeId;
+        body.appendChild(child);
     }
     const frame = el('section', 'rapid-frame');
     frame.appendChild(buildStrip(s));

@@ -32,7 +32,7 @@ export const BRADYCARDIA_HUB_INFO_PAGES: Record<string, InfoPage> = {
     title: 'Bradycardia Hub: Do NOT',
     subtitle: 'Critical pitfalls to avoid',
     sections: [
-      { heading: '🛑 Do NOT wait on atropine when the patient is unstable', body: 'Below the AV node it may not work. Start an infusion and pace. [Treat now](#/node/brdy-unstable) [1]' },
+      { heading: '🛑 Do NOT wait on atropine when the patient is unstable', body: 'Below the AV node it may not work. Start an infusion and pace. Digoxin toxicity is the exception: antibody fragments before pacing. [Treat now](#/node/brdy-unstable) [1][8]' },
       { heading: '🛑 Do NOT give atropine to a heart transplant without reinnervation', body: 'Guideline: harm. [Treat now](#/node/brdy-unstable) [1]' },
       { heading: '🛑 Do NOT dismiss a mildly high potassium', body: 'With an AV nodal blocker and kidney injury it can cause profound bradycardia. [Potassium or BRASH](#/node/brdy-potassium) [2][3]' },
       { heading: '🛑 Do NOT discharge Mobitz II or complete block because the patient feels well', body: 'These need monitoring and a pacemaker decision. [Workup](#/node/brdy-workup) [1]' },

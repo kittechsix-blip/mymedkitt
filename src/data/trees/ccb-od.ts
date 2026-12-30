@@ -12,8 +12,8 @@ interface Citation {
 }
 
 export const CCB_OD_CRITICAL_ACTIONS = [
-  { text: 'High-dose insulin euglycemia therapy (HIET): 1 unit/kg bolus, then 1-10 units/kg/hr infusion', nodeId: 'ccb-hiet-dosing' },
-  { text: 'Calcium chloride 1-2g IV q15-20min (or continuous infusion) to overcome channel blockade', nodeId: 'ccb-calcium' },
+  { text: 'Adult high-dose insulin euglycemia therapy (HIET): 1 unit/kg bolus, then 1-10 units/kg/hr infusion. Child: use the pediatric doses.', nodeId: 'ccb-hiet-dosing' },
+  { text: 'Adult calcium chloride 1-2g IV q15-20min (or continuous infusion) to overcome channel blockade. Child: use the pediatric doses.', nodeId: 'ccb-calcium' },
   { text: 'Vasopressors at HIGH doses (norepinephrine 0.5-3 mcg/kg/min) for vasodilatory shock', nodeId: 'ccb-vasopressors' },
   { text: 'Whole bowel irrigation (GoLYTELY 2L/hr) for ALL extended-release CCB ingestions', nodeId: 'ccb-gi-decon' },
   { text: 'Shock phenotype determines treatment: vasodilatory = vasopressors; cardiogenic = HIET + inotropes', nodeId: 'ccb-shock-phenotype' },
@@ -132,13 +132,13 @@ export const CCB_OD_NODES: DecisionNode[] = [
     type: 'info',
     module: 3,
     title: 'Calcium Therapy',
-    body: '[Calcium Dosing Guide](#/calculator/ccb-calcium) — dosing calculator.\n\n**Calcium** is a first-line temporizing agent [1][3]:\n\n**Calcium chloride 10%:**\n• 1-2g (10-20 mL) IV over 5-10 min\n• 3x more elemental calcium than gluconate\n• Requires central line (causes tissue necrosis if extravasated)\n\n**Calcium gluconate 10%:**\n• 3-6g (30-60 mL) IV over 5-10 min\n• Can give peripherally\n• Preferred if no central access\n\n**Repeat dosing:**\n• May repeat q15-20 min PRN\n• Can give continuous infusion: 0.5 mEq/kg/hr (monitor for hypercalcemia)\n• Goal: overcome competitive blockade at calcium channels [1]\n\n**Monitoring:**\n• Ionized calcium q2-4h\n• Target iCa 1.5-2x normal\n• Watch for hypercalcemia (rarely limits therapy)',
+    body: '**These are adult doses.** For a child use the [pediatric doses](#/tree/ccb-od/node/ccb-pediatric).\n\n[Calcium Dosing Guide](#/calculator/ccb-calcium) — dosing calculator.\n\n**Calcium** is a first-line temporizing agent [1][3]:\n\n**Calcium chloride 10%:**\n• 1-2g (10-20 mL) IV over 5-10 min\n• 3x more elemental calcium than gluconate\n• Requires central line (causes tissue necrosis if extravasated)\n\n**Calcium gluconate 10%:**\n• 3-6g (30-60 mL) IV over 5-10 min\n• Can give peripherally\n• Preferred if no central access\n\n**Repeat dosing:**\n• May repeat q15-20 min PRN\n• Can give continuous infusion: 0.5 mEq/kg/hr (monitor for hypercalcemia)\n• Goal: overcome competitive blockade at calcium channels [1]\n\n**Monitoring:**\n• Ionized calcium q2-4h\n• Target iCa 1.5-2x normal\n• Watch for hypercalcemia (rarely limits therapy)',
     citation: [1, 3],
     calculatorLinks: [{ id: 'ccb-calcium', label: 'Calcium Dosing Guide' }, { kind: 'tree', id: 'ccb-od', node: 'ccb-pediatric', label: 'Child: pediatric doses' }],
     treatment: {
       firstLine: {
         drug: 'Calcium chloride 10%',
-        dose: '1-2g (10-20 mL)',
+        dose: 'Adult: 1-2g (10-20 mL)',
         route: 'IV over 5-10 min (central line)',
         frequency: 'Repeat q15-20 min PRN',
         duration: 'Until hemodynamic improvement',
@@ -146,7 +146,7 @@ export const CCB_OD_NODES: DecisionNode[] = [
       },
       alternative: {
         drug: 'Calcium gluconate 10%',
-        dose: '3-6g (30-60 mL)',
+        dose: 'Adult: 3-6g (30-60 mL)',
         route: 'IV over 5-10 min',
         frequency: 'Repeat q15-20 min PRN',
         duration: 'Until hemodynamic improvement',
@@ -156,7 +156,7 @@ export const CCB_OD_NODES: DecisionNode[] = [
     },
     next: 'ccb-glucagon',
   
-    summary: 'CaCl 1-2g IV q15-20min or continuous infusion — temporizing to overcome channel blockade',
+    summary: 'Adult: CaCl 1-2g IV q15-20min or infusion to overcome channel blockade. Child: use pediatric doses.',
   },
   {
     id: 'ccb-pediatric',
@@ -212,9 +212,9 @@ export const CCB_OD_NODES: DecisionNode[] = [
     type: 'info',
     module: 4,
     title: 'High-Dose Insulin Therapy (HIET)',
-    body: '[HIET Protocol](#/calculator/ccb-hiet) — dosing calculator.\n\n**HIET is FIRST-LINE for cardiogenic shock phenotype** [1][2][4].\n\n**Mechanism:**\n• In shock, the heart switches from fatty acid to glucose metabolism\n• CCBs block insulin release from pancreas (hyperglycemia is diagnostic)\n• Exogenous insulin restores myocardial glucose uptake\n• Improves contractility independent of calcium channels\n• Some evidence of vasodilation reversal [4]\n\n**Key point:** HIET works through a **completely different mechanism** than trying to overcome calcium channel blockade — it is NOT just pushing more calcium.',
+    body: 'The HIET calculator is the adult protocol. For a child use the [pediatric doses](#/tree/ccb-od/node/ccb-pediatric).\n\n[HIET Protocol](#/calculator/ccb-hiet) — dosing calculator.\n\n**HIET is FIRST-LINE for cardiogenic shock phenotype** [1][2][4].\n\n**Mechanism:**\n• In shock, the heart switches from fatty acid to glucose metabolism\n• CCBs block insulin release from pancreas (hyperglycemia is diagnostic)\n• Exogenous insulin restores myocardial glucose uptake\n• Improves contractility independent of calcium channels\n• Some evidence of vasodilation reversal [4]\n\n**Key point:** HIET works through a **completely different mechanism** than trying to overcome calcium channel blockade — it is NOT just pushing more calcium.',
     citation: [1, 2, 4],
-    calculatorLinks: [{ id: 'ccb-hiet', label: 'HIET Protocol' }],
+    calculatorLinks: [{ id: 'ccb-hiet', label: 'HIET Protocol' }, { kind: 'tree', id: 'ccb-od', node: 'ccb-pediatric', label: 'Child: pediatric doses' }],
     next: 'ccb-hiet-dosing',
   
     summary: 'HIET is first-line for cardiogenic shock — works via glucose metabolism, not calcium channels',
@@ -225,13 +225,13 @@ export const CCB_OD_NODES: DecisionNode[] = [
     type: 'info',
     module: 4,
     title: 'HIET Dosing Protocol',
-    body: '**Bolus:**\n• [Regular insulin](#/drug/regular-insulin/HIET) 1 unit/kg IV push\n\n**Infusion:**\n• Start at 1 unit/kg/hr\n• Titrate up to **10 units/kg/hr** as needed [1][2][4]\n• Some case reports use even higher doses\n\n**Glucose management is CRITICAL:**\n• If glucose <200 mg/dL: give D50W 25g (50 mL) with bolus\n• Start D10W infusion at 100-200 mL/hr\n• Titrate dextrose to maintain glucose 150-250 mg/dL\n• Check glucose q15-30 min initially, then q1h when stable\n\n**Potassium management:**\n• Insulin drives K+ intracellularly\n• Replete to maintain K+ 4.0-4.5 mEq/L\n• Check K+ with each glucose check initially',
+    body: '**These are adult insulin and dextrose doses.** For a child use the [pediatric doses](#/tree/ccb-od/node/ccb-pediatric).\n\n**Bolus:**\n• [Regular insulin](#/drug/regular-insulin/HIET) 1 unit/kg IV push\n\n**Infusion:**\n• Start at 1 unit/kg/hr\n• Titrate up to **10 units/kg/hr** as needed [1][2][4]\n• Some case reports use even higher doses\n\n**Glucose management is CRITICAL:**\n• If glucose <200 mg/dL: give D50W 25g (50 mL) with bolus\n• Start D10W infusion at 100-200 mL/hr\n• Titrate dextrose to maintain glucose 150-250 mg/dL\n• Check glucose q15-30 min initially, then q1h when stable\n\n**Potassium management:**\n• Insulin drives K+ intracellularly\n• Replete to maintain K+ 4.0-4.5 mEq/L\n• Check K+ with each glucose check initially',
     citation: [1, 2, 4],
     calculatorLinks: [{ kind: 'tree', id: 'ccb-od', node: 'ccb-pediatric', label: 'Child: pediatric doses' }],
     treatment: {
       firstLine: {
         drug: 'Regular Insulin',
-        dose: '1 unit/kg bolus, then 1-10 units/kg/hr infusion',
+        dose: 'Adult: 1 unit/kg bolus, then 1-10 units/kg/hr infusion',
         route: 'IV',
         frequency: 'Continuous infusion',
         duration: 'Until hemodynamic recovery',
@@ -241,7 +241,7 @@ export const CCB_OD_NODES: DecisionNode[] = [
     },
     next: 'ccb-hiet-onset',
   
-    summary: 'Insulin 1 U/kg bolus then 1-10 U/kg/hr — maintain glucose 150-250, replete K+ to 4.0-4.5',
+    summary: 'Adult: insulin 1 U/kg then 1-10 U/kg/hr, glucose 150-250, K+ 4.0-4.5. Child: use pediatric doses.',
     safetyLevel: 'critical',
   },
   {
@@ -249,8 +249,9 @@ export const CCB_OD_NODES: DecisionNode[] = [
     type: 'info',
     module: 4,
     title: 'HIET — Onset and Monitoring',
-    body: '**Onset of effect:**\n• Hemodynamic improvement typically within **15-60 minutes**\n• May take longer — do not abandon therapy prematurely\n• Some patients require several hours to respond [4]\n\n**Signs of response:**\n• Improved blood pressure\n• Improved cardiac output (if monitored)\n• Decreased vasopressor requirements\n• Improved mental status\n• Lactate clearance\n\n**Common pitfalls:**\n• Stopping HIET too early\n• Inadequate dextrose supplementation → hypoglycemia\n• Failure to monitor and replete potassium\n• Using too low a dose — go up to 10 units/kg/hr [1][2]',
+    body: 'Glucose and potassium targets for a child differ: see the [pediatric doses](#/tree/ccb-od/node/ccb-pediatric).\n\n**Onset of effect:**\n• Hemodynamic improvement typically within **15-60 minutes**\n• May take longer — do not abandon therapy prematurely\n• Some patients require several hours to respond [4]\n\n**Signs of response:**\n• Improved blood pressure\n• Improved cardiac output (if monitored)\n• Decreased vasopressor requirements\n• Improved mental status\n• Lactate clearance\n\n**Common pitfalls:**\n• Stopping HIET too early\n• Inadequate dextrose supplementation → hypoglycemia\n• Failure to monitor and replete potassium\n• Using too low a dose — go up to 10 units/kg/hr [1][2]',
     citation: [1, 2, 4],
+    calculatorLinks: [{ kind: 'tree', id: 'ccb-od', node: 'ccb-pediatric', label: 'Child: pediatric doses' }],
     next: 'ccb-vasopressors',
   
     summary: 'Hemodynamic improvement in 15-60 min — do not stop early or underdose',

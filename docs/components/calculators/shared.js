@@ -1769,7 +1769,7 @@ export const CCB_HIET_CALCULATOR = {
     id: 'ccb-hiet',
     title: 'High-Dose Insulin (HIET)',
     subtitle: 'CCB Overdose Protocol',
-    description: 'HIET is cornerstone therapy for severe CCB toxicity. Same dosing as for BB.',
+    description: 'Adult protocol. HIET is cornerstone therapy for severe CCB toxicity. Same dosing as for BB.',
     fields: [
         { name: 'weight', label: 'Patient Weight', type: 'number', points: 0, unit: 'kg' },
     ],
@@ -1777,16 +1777,21 @@ export const CCB_HIET_CALCULATOR = {
     thresholdNote: 'Start early in severe toxicity. Do not wait for hypotension to worsen.',
     citations: ['Levine M, et al. High-dose insulin for CCB poisoning. Toxicol Rev. 2007;26(3):167-177.'],
     computeResult: (values) => {
-        const weight = values['weight'] || 70;
+        const entered = values['weight'] || 0;
+        const weight = entered || 70;
+        const child = entered > 0 && entered < 40;
+        const note = child
+            ? '**Weight under 40 kg: this is the ADULT protocol. Its dextrose and glucose settings are not for a child.**\n[Child: pediatric doses](#/tree/ccb-od/node/ccb-pediatric)\n\n'
+            : (entered ? '**Adult protocol.** For a child, do not use this.' : '**Adult protocol, shown for 70 kg until a weight is entered.** For a child, do not use this.') + '\n[Child: pediatric doses](#/tree/ccb-od/node/ccb-pediatric)\n\n';
         const bolus = weight;
         const rate = weight;
         const maxRate = weight * 10;
         const dex = Math.round(weight * 0.5);
         return {
             value: `${bolus} units`,
-            label: 'HIET for CCB Toxicity',
-            description: `**Bolus:** ${bolus} units IV (1 unit/kg)\n\n**Infusion:** Start ${rate} units/hr (1 unit/kg/hr)\n- Titrate up aggressively (q10-15 min)\n- Max ${maxRate} units/hr (10 units/kg/hr)\n\n**Dextrose:** D10 at ~${dex} g/hr\n- May need D25-D50 via central line\n- Check glucose q15-30 min initially\n- Target 100-200 mg/dL\n\n**Potassium:** Check q1h, replete to 4.0+\n\n**Mechanism:** Switches myocardium from FFA to glucose metabolism, improves contractility independent of calcium channels.\n\n**Duration:** 24-48h, wean 50%/day`,
-            colorVar: '--color-warning',
+            label: child ? 'Adult protocol only: not for this weight' : 'HIET for CCB Toxicity',
+            description: note + `**Bolus:** ${bolus} units IV (1 unit/kg)\n\n**Infusion:** Start ${rate} units/hr (1 unit/kg/hr)\n- Titrate up aggressively (q10-15 min)\n- Max ${maxRate} units/hr (10 units/kg/hr)\n\n**Dextrose:** D10 at ~${dex} g/hr\n- May need D25-D50 via central line\n- Check glucose q15-30 min initially\n- Target 100-200 mg/dL\n\n**Potassium:** Check q1h, replete to 4.0+\n\n**Mechanism:** Switches myocardium from FFA to glucose metabolism, improves contractility independent of calcium channels.\n\n**Duration:** 24-48h, wean 50%/day`,
+            colorVar: child ? '--color-danger' : '--color-warning',
         };
     },
 };

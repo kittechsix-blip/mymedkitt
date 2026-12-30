@@ -1,4 +1,4 @@
-import"./shared-qab3xfew.js";var b=[{text:"High-dose insulin euglycemia therapy (HIET): 1 unit/kg bolus, then 1-10 units/kg/hr infusion",nodeId:"ccb-hiet-dosing"},{text:"Calcium chloride 1-2g IV q15-20min (or continuous infusion) to overcome channel blockade",nodeId:"ccb-calcium"},{text:"Vasopressors at HIGH doses (norepinephrine 0.5-3 mcg/kg/min) for vasodilatory shock",nodeId:"ccb-vasopressors"},{text:"Whole bowel irrigation (GoLYTELY 2L/hr) for ALL extended-release CCB ingestions",nodeId:"ccb-gi-decon"},{text:"Shock phenotype determines treatment: vasodilatory = vasopressors; cardiogenic = HIET + inotropes",nodeId:"ccb-shock-phenotype"},{text:"Contact ECMO team early - CCB toxicity is reversible, full recovery possible with bridging",nodeId:"ccb-ecmo"},{text:"Extended-release formulations: delayed toxicity up to 12-24h, requires 24-48h ICU monitoring even if initially stable",nodeId:"ccb-extended-release"},{text:"Atropine and pacing often ineffective - toxicity is at the calcium channel, not vagal",nodeId:"ccb-initial-stab"}],a=[{id:"ccb-start",type:"question",module:1,title:"CCB Overdose — Initial Assessment",body:`[CCB Overdose Steps Summary](#/info/ccb-steps-summary) — quick reference.
+import"./shared-qab3xfew.js";var b=[{text:"Adult high-dose insulin euglycemia therapy (HIET): 1 unit/kg bolus, then 1-10 units/kg/hr infusion. Child: use the pediatric doses.",nodeId:"ccb-hiet-dosing"},{text:"Adult calcium chloride 1-2g IV q15-20min (or continuous infusion) to overcome channel blockade. Child: use the pediatric doses.",nodeId:"ccb-calcium"},{text:"Vasopressors at HIGH doses (norepinephrine 0.5-3 mcg/kg/min) for vasodilatory shock",nodeId:"ccb-vasopressors"},{text:"Whole bowel irrigation (GoLYTELY 2L/hr) for ALL extended-release CCB ingestions",nodeId:"ccb-gi-decon"},{text:"Shock phenotype determines treatment: vasodilatory = vasopressors; cardiogenic = HIET + inotropes",nodeId:"ccb-shock-phenotype"},{text:"Contact ECMO team early - CCB toxicity is reversible, full recovery possible with bridging",nodeId:"ccb-ecmo"},{text:"Extended-release formulations: delayed toxicity up to 12-24h, requires 24-48h ICU monitoring even if initially stable",nodeId:"ccb-extended-release"},{text:"Atropine and pacing often ineffective - toxicity is at the calcium channel, not vagal",nodeId:"ccb-initial-stab"}],a=[{id:"ccb-start",type:"question",module:1,title:"CCB Overdose — Initial Assessment",body:`[CCB Overdose Steps Summary](#/info/ccb-steps-summary) — quick reference.
 
 Calcium channel blockers are among the most lethal cardiovascular drug overdoses. Understanding the **drug class** is critical for predicting toxicity pattern [1][3].
 
@@ -114,7 +114,9 @@ What is the predominant shock phenotype?`,citation:[1,2],calculatorLinks:[{id:"c
 **Transcutaneous pacing:**
 • Temporizing measure
 • Often fails to capture or improve BP due to impaired contractility
-• Do not rely on pacing alone [1]`,citation:[1,3],next:"ccb-calcium",summary:"Atropine and pacing usually fail — toxicity is at the calcium channel, not vagal"},{id:"ccb-calcium",type:"info",module:3,title:"Calcium Therapy",body:`[Calcium Dosing Guide](#/calculator/ccb-calcium) — dosing calculator.
+• Do not rely on pacing alone [1]`,citation:[1,3],next:"ccb-calcium",summary:"Atropine and pacing usually fail — toxicity is at the calcium channel, not vagal"},{id:"ccb-calcium",type:"info",module:3,title:"Calcium Therapy",body:`**These are adult doses.** For a child use the [pediatric doses](#/tree/ccb-od/node/ccb-pediatric).
+
+[Calcium Dosing Guide](#/calculator/ccb-calcium) — dosing calculator.
 
 **Calcium** is a first-line temporizing agent [1][3]:
 
@@ -136,7 +138,7 @@ What is the predominant shock phenotype?`,citation:[1,2],calculatorLinks:[{id:"c
 **Monitoring:**
 • Ionized calcium q2-4h
 • Target iCa 1.5-2x normal
-• Watch for hypercalcemia (rarely limits therapy)`,citation:[1,3],calculatorLinks:[{id:"ccb-calcium",label:"Calcium Dosing Guide"},{kind:"tree",id:"ccb-od",node:"ccb-pediatric",label:"Child: pediatric doses"}],treatment:{firstLine:{drug:"Calcium chloride 10%",dose:"1-2g (10-20 mL)",route:"IV over 5-10 min (central line)",frequency:"Repeat q15-20 min PRN",duration:"Until hemodynamic improvement",notes:"Requires central line. 3x more elemental Ca than gluconate."},alternative:{drug:"Calcium gluconate 10%",dose:"3-6g (30-60 mL)",route:"IV over 5-10 min",frequency:"Repeat q15-20 min PRN",duration:"Until hemodynamic improvement",notes:"Can give peripherally. Continuous infusion: 0.5 mEq/kg/hr."},monitoring:"Ionized calcium q2-4h. Target iCa 1.5-2x normal. Monitor ECG."},next:"ccb-glucagon",summary:"CaCl 1-2g IV q15-20min or continuous infusion — temporizing to overcome channel blockade"},{id:"ccb-pediatric",type:"result",module:3,title:"Child: Pediatric Doses",body:`Call the poison center and the pediatric ICU early. [7]
+• Watch for hypercalcemia (rarely limits therapy)`,citation:[1,3],calculatorLinks:[{id:"ccb-calcium",label:"Calcium Dosing Guide"},{kind:"tree",id:"ccb-od",node:"ccb-pediatric",label:"Child: pediatric doses"}],treatment:{firstLine:{drug:"Calcium chloride 10%",dose:"Adult: 1-2g (10-20 mL)",route:"IV over 5-10 min (central line)",frequency:"Repeat q15-20 min PRN",duration:"Until hemodynamic improvement",notes:"Requires central line. 3x more elemental Ca than gluconate."},alternative:{drug:"Calcium gluconate 10%",dose:"Adult: 3-6g (30-60 mL)",route:"IV over 5-10 min",frequency:"Repeat q15-20 min PRN",duration:"Until hemodynamic improvement",notes:"Can give peripherally. Continuous infusion: 0.5 mEq/kg/hr."},monitoring:"Ionized calcium q2-4h. Target iCa 1.5-2x normal. Monitor ECG."},next:"ccb-glucagon",summary:"Adult: CaCl 1-2g IV q15-20min or infusion to overcome channel blockade. Child: use pediatric doses."},{id:"ccb-pediatric",type:"result",module:3,title:"Child: Pediatric Doses",body:`Call the poison center and the pediatric ICU early. [7]
 
 **CALCIUM**
 • Calcium chloride 10%: 20 mg/kg (max 2 g) IV, which is 0.2 mL/kg (max 20 mL). Central line preferred. [7]
@@ -181,7 +183,9 @@ What is the predominant shock phenotype?`,citation:[1,2],calculatorLinks:[{id:"c
 • May require 4-12 hours for complete bowel evacuation
 • STOP WBI if the patient deteriorates (hypotension/shock, vomiting, ileus, or loss of airway protection). Resuscitation takes priority; WBI is contraindicated in hemodynamic instability or an unprotected airway
 
-Proceed to definitive treatment based on shock phenotype.`,citation:[1],next:"ccb-hiet-intro",summary:"WBI with GoLYTELY 2L/hr for extended-release — removing drug load is critical"},{id:"ccb-hiet-intro",type:"info",module:4,title:"High-Dose Insulin Therapy (HIET)",body:`[HIET Protocol](#/calculator/ccb-hiet) — dosing calculator.
+Proceed to definitive treatment based on shock phenotype.`,citation:[1],next:"ccb-hiet-intro",summary:"WBI with GoLYTELY 2L/hr for extended-release — removing drug load is critical"},{id:"ccb-hiet-intro",type:"info",module:4,title:"High-Dose Insulin Therapy (HIET)",body:`The HIET calculator is the adult protocol. For a child use the [pediatric doses](#/tree/ccb-od/node/ccb-pediatric).
+
+[HIET Protocol](#/calculator/ccb-hiet) — dosing calculator.
 
 **HIET is FIRST-LINE for cardiogenic shock phenotype** [1][2][4].
 
@@ -192,7 +196,9 @@ Proceed to definitive treatment based on shock phenotype.`,citation:[1],next:"cc
 • Improves contractility independent of calcium channels
 • Some evidence of vasodilation reversal [4]
 
-**Key point:** HIET works through a **completely different mechanism** than trying to overcome calcium channel blockade — it is NOT just pushing more calcium.`,citation:[1,2,4],calculatorLinks:[{id:"ccb-hiet",label:"HIET Protocol"}],next:"ccb-hiet-dosing",summary:"HIET is first-line for cardiogenic shock — works via glucose metabolism, not calcium channels",skippable:!0},{id:"ccb-hiet-dosing",type:"info",module:4,title:"HIET Dosing Protocol",body:`**Bolus:**
+**Key point:** HIET works through a **completely different mechanism** than trying to overcome calcium channel blockade — it is NOT just pushing more calcium.`,citation:[1,2,4],calculatorLinks:[{id:"ccb-hiet",label:"HIET Protocol"},{kind:"tree",id:"ccb-od",node:"ccb-pediatric",label:"Child: pediatric doses"}],next:"ccb-hiet-dosing",summary:"HIET is first-line for cardiogenic shock — works via glucose metabolism, not calcium channels",skippable:!0},{id:"ccb-hiet-dosing",type:"info",module:4,title:"HIET Dosing Protocol",body:`**These are adult insulin and dextrose doses.** For a child use the [pediatric doses](#/tree/ccb-od/node/ccb-pediatric).
+
+**Bolus:**
 • [Regular insulin](#/drug/regular-insulin/HIET) 1 unit/kg IV push
 
 **Infusion:**
@@ -209,7 +215,9 @@ Proceed to definitive treatment based on shock phenotype.`,citation:[1],next:"cc
 **Potassium management:**
 • Insulin drives K+ intracellularly
 • Replete to maintain K+ 4.0-4.5 mEq/L
-• Check K+ with each glucose check initially`,citation:[1,2,4],calculatorLinks:[{kind:"tree",id:"ccb-od",node:"ccb-pediatric",label:"Child: pediatric doses"}],treatment:{firstLine:{drug:"Regular Insulin",dose:"1 unit/kg bolus, then 1-10 units/kg/hr infusion",route:"IV",frequency:"Continuous infusion",duration:"Until hemodynamic recovery",notes:"Titrate up to 10 units/kg/hr. Maintain glucose 150-250."},monitoring:"Glucose q15-30 min initially. K+ q1-2h. Replete K+ to 4.0-4.5. D10W infusion PRN."},next:"ccb-hiet-onset",summary:"Insulin 1 U/kg bolus then 1-10 U/kg/hr — maintain glucose 150-250, replete K+ to 4.0-4.5",safetyLevel:"critical"},{id:"ccb-hiet-onset",type:"info",module:4,title:"HIET — Onset and Monitoring",body:`**Onset of effect:**
+• Check K+ with each glucose check initially`,citation:[1,2,4],calculatorLinks:[{kind:"tree",id:"ccb-od",node:"ccb-pediatric",label:"Child: pediatric doses"}],treatment:{firstLine:{drug:"Regular Insulin",dose:"Adult: 1 unit/kg bolus, then 1-10 units/kg/hr infusion",route:"IV",frequency:"Continuous infusion",duration:"Until hemodynamic recovery",notes:"Titrate up to 10 units/kg/hr. Maintain glucose 150-250."},monitoring:"Glucose q15-30 min initially. K+ q1-2h. Replete K+ to 4.0-4.5. D10W infusion PRN."},next:"ccb-hiet-onset",summary:"Adult: insulin 1 U/kg then 1-10 U/kg/hr, glucose 150-250, K+ 4.0-4.5. Child: use pediatric doses.",safetyLevel:"critical"},{id:"ccb-hiet-onset",type:"info",module:4,title:"HIET — Onset and Monitoring",body:`Glucose and potassium targets for a child differ: see the [pediatric doses](#/tree/ccb-od/node/ccb-pediatric).
+
+**Onset of effect:**
 • Hemodynamic improvement typically within **15-60 minutes**
 • May take longer — do not abandon therapy prematurely
 • Some patients require several hours to respond [4]
@@ -225,7 +233,7 @@ Proceed to definitive treatment based on shock phenotype.`,citation:[1],next:"cc
 • Stopping HIET too early
 • Inadequate dextrose supplementation → hypoglycemia
 • Failure to monitor and replete potassium
-• Using too low a dose — go up to 10 units/kg/hr [1][2]`,citation:[1,2,4],next:"ccb-vasopressors",summary:"Hemodynamic improvement in 15-60 min — do not stop early or underdose"},{id:"ccb-vasopressors",type:"info",module:5,title:"Vasopressor Selection",body:`[High-Dose Vasopressor Guide](#/calculator/ccb-pressors) — dosing reference.
+• Using too low a dose — go up to 10 units/kg/hr [1][2]`,citation:[1,2,4],calculatorLinks:[{kind:"tree",id:"ccb-od",node:"ccb-pediatric",label:"Child: pediatric doses"}],next:"ccb-vasopressors",summary:"Hemodynamic improvement in 15-60 min — do not stop early or underdose"},{id:"ccb-vasopressors",type:"info",module:5,title:"Vasopressor Selection",body:`[High-Dose Vasopressor Guide](#/calculator/ccb-pressors) — dosing reference.
 
 **For VASODILATORY shock phenotype:**
 

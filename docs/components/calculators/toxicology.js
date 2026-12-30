@@ -1781,7 +1781,7 @@ export const CCB_CALCIUM_CALCULATOR = {
     id: 'ccb-calcium',
     title: 'Calcium Dosing',
     subtitle: 'CCB Toxicity',
-    description: 'Calcium partially overcomes CCB receptor blockade. Use calcium chloride via central line when possible.',
+    description: 'Adult doses. Calcium partially overcomes CCB receptor blockade. Use calcium chloride via central line when possible.',
     fields: [
         { name: 'access', label: 'IV Access', type: 'select', points: 0, selectOptions: [
                 { label: 'Central line available', points: 1 },
@@ -1794,19 +1794,25 @@ export const CCB_CALCIUM_CALCULATOR = {
     citations: ['Graudins A, et al. Calcium channel blocker and beta-blocker overdose: antidotes and adjunct therapies. Br J Clin Pharmacol. 2016;81(3):453-461.'],
     computeResult: (values) => {
         const access = values['access'] || 2;
+        // The gram doses below are adult doses: say so, loudly for a child's weight.
+        const weight = values['weight'] || 0;
+        const child = weight > 0 && weight < 40;
+        const note = child
+            ? '**Weight under 40 kg: these gram doses are ADULT doses. Do not give them to a child.**\n[Child: pediatric doses](#/tree/ccb-od/node/ccb-pediatric)\n\n'
+            : '**Adult doses.** For a child, do not use these.\n[Child: pediatric doses](#/tree/ccb-od/node/ccb-pediatric)\n\n';
         if (access === 1) {
             return {
                 value: 'CaCl2',
-                label: 'Calcium Chloride Protocol',
-                description: '**Calcium Chloride 10% (central line):**\n\n**Bolus:** 1-2g (10-20 mL) slow IV push\n- Can repeat every 10-20 min\n- Typical max: 3-4 boluses\n\n**Infusion:** 0.2-0.4 mL/kg/hr (20-40 mg/kg/hr)\n- Titrate to response\n- Monitor ionized calcium\n\n**Target:** iCa 2x normal (~2.0-2.5 mmol/L)\n\n**Monitoring:**\n- Ionized calcium q2-4h\n- Watch for hypercalcemia symptoms\n- Tissue necrosis if extravasates\n\n**Pearl:** 1g CaCl2 = 3g Ca gluconate',
-                colorVar: '--color-warning',
+                label: child ? 'Adult doses only: not for this weight' : 'Calcium Chloride Protocol',
+                description: note + '**Calcium Chloride 10% (central line):**\n\n**Bolus:** 1-2g (10-20 mL) slow IV push\n- Can repeat every 10-20 min\n- Typical max: 3-4 boluses\n\n**Infusion:** 0.2-0.4 mL/kg/hr (20-40 mg/kg/hr)\n- Titrate to response\n- Monitor ionized calcium\n\n**Target:** iCa 2x normal (~2.0-2.5 mmol/L)\n\n**Monitoring:**\n- Ionized calcium q2-4h\n- Watch for hypercalcemia symptoms\n- Tissue necrosis if extravasates\n\n**Pearl:** 1g CaCl2 = 3g Ca gluconate',
+                colorVar: child ? '--color-danger' : '--color-warning',
             };
         }
         return {
             value: 'Ca Gluconate',
-            label: 'Calcium Gluconate Protocol',
-            description: '**Calcium Gluconate 10% (peripheral OK):**\n\n**Bolus:** 3-6g (30-60 mL) slow IV\n- Can repeat every 10-20 min\n- Safer for peripheral lines\n\n**Infusion:** 0.6-1.2 mL/kg/hr\n- Titrate to response\n- Monitor ionized calcium\n\n**Conversion:** 1g CaCl2 ≈ 3g Ca gluconate\n\n**Pearl:** Gluconate safer peripherally but requires 3x volume for same calcium delivery. Switch to chloride via central line when available.',
-            colorVar: '--color-warning',
+            label: child ? 'Adult doses only: not for this weight' : 'Calcium Gluconate Protocol',
+            description: note + '**Calcium Gluconate 10% (peripheral OK):**\n\n**Bolus:** 3-6g (30-60 mL) slow IV\n- Can repeat every 10-20 min\n- Safer for peripheral lines\n\n**Infusion:** 0.6-1.2 mL/kg/hr\n- Titrate to response\n- Monitor ionized calcium\n\n**Conversion:** 1g CaCl2 ≈ 3g Ca gluconate\n\n**Pearl:** Gluconate safer peripherally but requires 3x volume for same calcium delivery. Switch to chloride via central line when available.',
+            colorVar: child ? '--color-danger' : '--color-warning',
         };
     },
 };

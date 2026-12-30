@@ -152,9 +152,9 @@ export const BRADYCARDIA_HUB_NODES: DecisionNode[] = [
     type: 'result',
     module: 3,
     title: 'Unstable Bradycardia \u2014 Treat Now',
-    body: 'Doses are in the drug entries.\n\n1. Fix airway, oxygenation and breathing; put on pacing pads.\n2. [Atropine](#/drug/atropine/bradycardia).\n3. No response: infusion of [Epinephrine](#/drug/epinephrine/bradycardia) or [Dopamine](#/drug/dopamine/bradycardia), and transcutaneous pacing.\n4. Arrange transvenous pacing and call cardiology.\n\n**Atropine may not work**\n- It acts at the AV node: Mobitz II or complete block with a wide QRS is usually below it, so do not delay pacing. [1]\n- **Heart transplant:** do not use atropine without evidence of reinnervation. [1]\n\nLook for the cause at the same time: potassium, ischemia, drugs, temperature, oxygen. [1]\n\nNo pulse, or about to arrest: [Bradycardic Arrest](#/tree/bradycardic-arrest).',
-    recommendation: 'Atropine, then an epinephrine or dopamine infusion and pacing. Do not wait on atropine when the block is below the AV node.',
-    citation: [1],
+    body: 'Doses are in the drug entries.\n\n1. Fix airway, oxygenation and breathing; put on pacing pads.\n2. [Atropine](#/drug/atropine/bradycardia).\n3. No response: infusion of [Epinephrine](#/drug/epinephrine/bradycardia) or [Dopamine](#/drug/dopamine/bradycardia), and transcutaneous pacing.\n4. Arrange transvenous pacing and call cardiology.\n\n**Digoxin or plant glycoside is the exception to pacing**\n- Give [digoxin antibody fragments](#/tree/digoxin-toxicity) first. Pacing can trigger ventricular fibrillation. Wait until the fragments are in unless the patient is failing; if you must pace, use the lowest output that captures. [8]\n\n**Atropine may not work**\n- It acts at the AV node: Mobitz II or complete block with a wide QRS is usually below it, so do not delay pacing. [1]\n- **Heart transplant:** do not use atropine without evidence of reinnervation. [1]\n\nLook for the cause at the same time: potassium, ischemia, drugs, temperature, oxygen. [1]\n\nNo pulse, or about to arrest: [Bradycardic Arrest](#/tree/bradycardic-arrest).',
+    recommendation: 'Atropine, then an epinephrine or dopamine infusion and pacing. Do not wait on atropine when the block is below the AV node. Digoxin toxicity: antibody fragments before pacing.',
+    citation: [1, 8],
     safetyLevel: 'critical',
     confidence: 'recommended',
     next: 'brdy-ddx',
@@ -198,7 +198,7 @@ export const BRADYCARDIA_HUB_NODES: DecisionNode[] = [
 ];
 
 export const BRADYCARDIA_HUB_CRITICAL_ACTIONS = [
-  { text: 'Unstable bradycardia: atropine, then epinephrine or dopamine infusion and pacing; do not delay pacing when atropine fails.', nodeId: 'brdy-unstable' },
+  { text: 'Unstable bradycardia: atropine, then epinephrine or dopamine infusion and pacing; do not delay pacing when atropine fails. Digoxin toxicity is the exception: antibody fragments before pacing.', nodeId: 'brdy-unstable' },
   { text: 'Wide slow rhythm with kidney disease: treat as hyperkalemia until the potassium is back.', nodeId: 'brdy-potassium' },
   { text: 'Heart transplant without reinnervation: do not use atropine.', nodeId: 'brdy-unstable' },
   { text: 'Child with a slow pulse: oxygenate and ventilate first.', nodeId: 'brdy-child' },
