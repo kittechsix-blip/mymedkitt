@@ -19,6 +19,7 @@ const PRES_CITATIONS = [
   {"num":11,"text":"Singhal AB, Hajj-Ali RA, Topcuoglu MA, et al. Reversible cerebral vasoconstriction syndromes: analysis of 139 cases. Arch Neurol. 2011;68(8):1005-1012. https://pubmed.ncbi.nlm.nih.gov/21482916/"},
   {"num":12,"text":"Saposnik G, Bushnell C, Coutinho JM, et al. Diagnosis and management of cerebral venous thrombosis: a scientific statement from the American Heart Association. Stroke. 2024;55(3):e77-e90. https://pubmed.ncbi.nlm.nih.gov/38284265/"},
   {"num":13,"text":"Venkatesan A, Tunkel AR, Bloch KC, et al. Case definitions, diagnostic algorithms, and priorities in encephalitis: consensus statement of the International Encephalitis Consortium. Clin Infect Dis. 2013;57(8):1114-1128. https://pubmed.ncbi.nlm.nih.gov/23861361/"},
+  {"num":14,"text":"2025 AHA/ACC/AANP/AAPA/ABC/ACCP/ACPM/AGS/AMA/ASPC/NMA/PCNA/SGIM Guideline for the Prevention, Detection, Evaluation and Management of High Blood Pressure in Adults. Hypertension. 2025. Section 6.2, Hypertensive Emergencies and Severe Hypertension in Nonpregnant and Nonstroke Patients. https://www.ahajournals.org/doi/10.1161/HYP.0000000000000249"},
 ];
 
 const pick = (...nums: number[]) => PRES_CITATIONS.filter((c) => nums.includes(c.num));

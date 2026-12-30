@@ -2,7 +2,7 @@
 // CCB toxicity: recognition, shock phenotype classification, high-dose insulin therapy,
 // vasopressor selection, lipid emulsion, and rescue therapies.
 // 8 modules: Recognition → Shock Phenotype → Initial Stabilization → HIET → Vasopressors → Lipid → Rescue → Disposition
-// 28 nodes total.
+// 25 nodes total.
 export const CCB_OD_CRITICAL_ACTIONS = [
     { text: 'High-dose insulin euglycemia therapy (HIET): 1 unit/kg bolus, then 1-10 units/kg/hr infusion', nodeId: 'ccb-hiet-dosing' },
     { text: 'Calcium chloride 1-2g IV q15-20min (or continuous infusion) to overcome channel blockade', nodeId: 'ccb-calcium' },
@@ -27,6 +27,7 @@ export const CCB_OD_NODES = [
             { src: 'images/ccb-od/ccb-od-bradycardia-ecg.jpg', alt: 'ECG showing sinus bradycardia at 43 bpm', caption: 'Severe sinus bradycardia (43 bpm) — classic CCB overdose presentation. Non-dihydropyridines (verapamil, diltiazem) cause conduction slowing and negative chronotropy. CC BY-SA 4.0 Wikimedia Commons.' },
         ],
         citation: [1, 2, 3],
+        calculatorLinks: [{ kind: 'tree', id: 'ccb-od', node: 'ccb-pediatric', label: 'Child: pediatric doses' }],
         options: [
             { label: 'Dihydropyridine', description: 'Amlodipine, nifedipine, felodipine — expect vasodilatory shock', next: 'ccb-dhp' },
             { label: 'Non-dihydropyridine', description: 'Verapamil, diltiazem — expect cardiogenic shock', next: 'ccb-nondhp' },
@@ -115,7 +116,7 @@ export const CCB_OD_NODES = [
         title: 'Calcium Therapy',
         body: '[Calcium Dosing Guide](#/calculator/ccb-calcium) — dosing calculator.\n\n**Calcium** is a first-line temporizing agent [1][3]:\n\n**Calcium chloride 10%:**\n• 1-2g (10-20 mL) IV over 5-10 min\n• 3x more elemental calcium than gluconate\n• Requires central line (causes tissue necrosis if extravasated)\n\n**Calcium gluconate 10%:**\n• 3-6g (30-60 mL) IV over 5-10 min\n• Can give peripherally\n• Preferred if no central access\n\n**Repeat dosing:**\n• May repeat q15-20 min PRN\n• Can give continuous infusion: 0.5 mEq/kg/hr (monitor for hypercalcemia)\n• Goal: overcome competitive blockade at calcium channels [1]\n\n**Monitoring:**\n• Ionized calcium q2-4h\n• Target iCa 1.5-2x normal\n• Watch for hypercalcemia (rarely limits therapy)',
         citation: [1, 3],
-        calculatorLinks: [{ id: 'ccb-calcium', label: 'Calcium Dosing Guide' }],
+        calculatorLinks: [{ id: 'ccb-calcium', label: 'Calcium Dosing Guide' }, { kind: 'tree', id: 'ccb-od', node: 'ccb-pediatric', label: 'Child: pediatric doses' }],
         treatment: {
             firstLine: {
                 drug: 'Calcium chloride 10%',
@@ -137,6 +138,18 @@ export const CCB_OD_NODES = [
         },
         next: 'ccb-glucagon',
         summary: 'CaCl 1-2g IV q15-20min or continuous infusion — temporizing to overcome channel blockade',
+    },
+    {
+        id: 'ccb-pediatric',
+        type: 'result',
+        module: 3,
+        title: 'Child: Pediatric Doses',
+        body: 'Call the poison center and the pediatric ICU early. [7]\n\n**CALCIUM**\n\u2022 Calcium chloride 10%: 20 mg/kg (max 2 g) IV, which is 0.2 mL/kg (max 20 mL). Central line preferred. [7]\n\u2022 Then 20\u201340 mg/kg/hr (0.2 to 0.4 mL/kg/hr). [7]\n\u2022 Or calcium gluconate 10%: 60 mg/kg (max 6 g) IV, which is 0.6 mL/kg (max 60 mL). [7]\n\u2022 Then 60\u2013120 mg/kg/hr (0.6 to 1.2 mL/kg/hr). [7]\n\u2022 Titrate to blood pressure. Keep ionized calcium no higher than 1.5 to 2 times the upper limit of normal. Never exceed the adult dose. [7]\n\n**HIGH-DOSE INSULIN**\n\u2022 Regular insulin 1 unit/kg IV bolus, then 1 unit/kg/hr. [7][8]\n\u2022 Titrate up to 10 units/kg/hr. [7]\n\n**DEXTROSE**\n\u2022 Glucose below 200 mg/dL: 0.25 g/kg IV with the insulin bolus (D25W 1 mL/kg or D10W 2.5 mL/kg). [8]\n\u2022 Then 0.25 g/kg/hr (D10W 2.5 mL/kg/hr), adjusted to keep glucose above 100 mg/dL. [8]\n\u2022 Check glucose every 20 minutes for the first hour after each insulin change, then hourly. Keep potassium 3.5 to 4.5 mmol/L. [8]\n\n**CALCULATORS**\n\u2022 Do not use this consult\'s calcium or insulin calculators for a child. The calcium calculator gives adult doses whatever the weight, and the insulin calculator assumes 70 kg if the weight is left blank.',
+        recommendation: 'The adult doses in this consult do not apply to a child. Use these weight-based doses.',
+        citation: [7, 8],
+        safetyLevel: 'critical',
+        confidence: 'recommended',
+        next: 'ccb-disposition',
     },
     {
         id: 'ccb-glucagon',
@@ -191,6 +204,7 @@ export const CCB_OD_NODES = [
         title: 'HIET Dosing Protocol',
         body: '**Bolus:**\n• [Regular insulin](#/drug/regular-insulin/HIET) 1 unit/kg IV push\n\n**Infusion:**\n• Start at 1 unit/kg/hr\n• Titrate up to **10 units/kg/hr** as needed [1][2][4]\n• Some case reports use even higher doses\n\n**Glucose management is CRITICAL:**\n• If glucose <200 mg/dL: give D50W 25g (50 mL) with bolus\n• Start D10W infusion at 100-200 mL/hr\n• Titrate dextrose to maintain glucose 150-250 mg/dL\n• Check glucose q15-30 min initially, then q1h when stable\n\n**Potassium management:**\n• Insulin drives K+ intracellularly\n• Replete to maintain K+ 4.0-4.5 mEq/L\n• Check K+ with each glucose check initially',
         citation: [1, 2, 4],
+        calculatorLinks: [{ kind: 'tree', id: 'ccb-od', node: 'ccb-pediatric', label: 'Child: pediatric doses' }],
         treatment: {
             firstLine: {
                 drug: 'Regular Insulin',
@@ -415,4 +429,6 @@ export const CCB_OD_CITATIONS = [
     { num: 4, text: 'Engebretsen KM, Kaczmarek KM, Morgan J, Holger JS. High-Dose Insulin Therapy in Beta-Blocker and Calcium Channel Blocker Poisoning. Clin Toxicol. 2011;49(4):277-283.' },
     { num: 5, text: 'Gosselin S, Hoegberg LC, Hoffman RS, et al. Evidence-based recommendations on the use of intravenous lipid emulsion therapy in poisoning. Clin Toxicol (Phila). 2016;54(10):899-923.' },
     { num: 6, text: 'St-Onge M, Anseeuw K, Cantrell FL, et al. Experts consensus recommendations for the management of calcium channel blocker poisoning in adults. Crit Care Med. 2017;45(3):e306-e315.' },
+    { num: 7, text: 'Lavonas EJ, Akpunonu PD, Arens AM, et al. 2023 American Heart Association Focused Update on the Management of Patients With Cardiac Arrest or Life-Threatening Toxicity Due to Poisoning. Circulation. 2023;148(16):e149-e184. doi:10.1161/CIR.0000000000001161' },
+    { num: 8, text: 'Children\'s Hospital of Philadelphia Poison Control Center. High Dose Insulin Therapy for Calcium Channel Blocker Poisoning. Updated September 2026. https://chop.edu/sites/default/files/2026-05/high-dose-Insulin-for-ccb-poisoning.pdf' },
 ];

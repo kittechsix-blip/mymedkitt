@@ -18,6 +18,7 @@ const PEDS_GASTROENTERITIS_CITATIONS = [
   {"num":10,"text":"Schnadower D, Tarr PI, Casper TC, et al. Lactobacillus rhamnosus GG versus placebo for acute gastroenteritis in children. N Engl J Med. 2018;379(21):2002-2014. https://pubmed.ncbi.nlm.nih.gov/30462938/"},
   {"num":11,"text":"National Institute for Health and Care Excellence. Intravenous fluid therapy in children and young people in hospital. NICE guideline NG29. https://www.nice.org.uk/guidance/ng29/chapter/Recommendations"},
   {"num":12,"text":"American Heart Association. 2020 PALS Science Summary Table (initial bolus 20 mL/kg for shock; 10 or 20 mL/kg aliquots with frequent reassessment in septic shock). https://cpr.heartandstroke.ca/resource/PALS2020ScienceSummaryTableEN Guideline: Topjian AA, et al. Circulation. 2020;142(16 suppl 2):S469-S523. doi:10.1161/CIR.0000000000000901"},
+  {"num":13,"text":"Shane AL, Mody RK, Crump JA, et al. 2017 Infectious Diseases Society of America Clinical Practice Guidelines for the Diagnosis and Management of Infectious Diarrhea. Clin Infect Dis. 2017;65(12):e45-e80. https://pmc.ncbi.nlm.nih.gov/articles/PMC5850553/"},
 ];
 
 const pick = (...nums: number[]) => PEDS_GASTROENTERITIS_CITATIONS.filter((c) => nums.includes(c.num));

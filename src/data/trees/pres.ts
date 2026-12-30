@@ -48,10 +48,10 @@ export const PRES_NODES: DecisionNode[] = [
     type: 'info',
     module: 2,
     title: 'Blood Pressure',
-    body: '**Lower a high pressure in a controlled way** with an IV drug you can titrate, and repeat the neurologic exam as it falls.\n\n• First-hour limit and drug choice: [Hypertensive Emergency](#/tree/hypertensive-emergency-adult/node/hypertensive-emergency-adult-first-hour)\n• Calculator: [BP target](#/calculator/htne-bp-target)\n• Nicardipine, clevidipine or labetalol\n• Pregnant or postpartum: use the [pregnancy thresholds](#/tree/hypertensive-emergency-adult/node/hypertensive-emergency-adult-pregnancy)\n\n**Ischemic stroke not yet excluded:** do not use this plan. Follow [Acute Ischemic Stroke](#/tree/stroke).\n\nThe original patients were treated with antihypertensives and withdrawal or reduction of immunosuppressants. [1] No trial has set a pressure target specific to PRES.',
-    citation: [1],
+    body: '**Lower a high pressure in a controlled way** with an IV drug you can titrate, and repeat the neurologic exam as it falls.\n\nLower the systolic pressure by no more than 25% in the first hour, then bring it down gradually over 24 to 48 hours. PRES is not one of the conditions that gets a systolic under 140 in the first hour. [14]\n\n• Drug choice: [Hypertensive Emergency](#/tree/hypertensive-emergency-adult/node/hypertensive-emergency-adult-first-hour)\n• Calculator: [BP target](#/calculator/htne-bp-target)\n• Nicardipine, clevidipine or labetalol\n• Pregnant or postpartum: use the [pregnancy thresholds](#/tree/hypertensive-emergency-adult/node/hypertensive-emergency-adult-pregnancy)\n\n**Ischemic stroke not yet excluded:** do not use this plan. Follow [Acute Ischemic Stroke](#/tree/stroke).\n\nThe original patients were treated with antihypertensives and withdrawal or reduction of immunosuppressants. [1] No trial has set a pressure target specific to PRES.',
+    citation: [1, 14],
     next: 'pres-seizure',
-    summary: 'Titrate an IV drug; use the hypertensive emergency limits; exclude ischemic stroke first',
+    summary: 'No more than 25% systolic drop in the first hour; exclude ischemic stroke first',
     safetyLevel: 'warning',
   },
   {
@@ -177,4 +177,5 @@ export const PRES_CITATIONS: Citation[] = [
   { num: 11, text: 'Singhal AB, Hajj-Ali RA, Topcuoglu MA, et al. Reversible cerebral vasoconstriction syndromes: analysis of 139 cases. Arch Neurol. 2011;68(8):1005-1012. https://pubmed.ncbi.nlm.nih.gov/21482916/' },
   { num: 12, text: 'Saposnik G, Bushnell C, Coutinho JM, et al. Diagnosis and management of cerebral venous thrombosis: a scientific statement from the American Heart Association. Stroke. 2024;55(3):e77-e90. https://pubmed.ncbi.nlm.nih.gov/38284265/' },
   { num: 13, text: 'Venkatesan A, Tunkel AR, Bloch KC, et al. Case definitions, diagnostic algorithms, and priorities in encephalitis: consensus statement of the International Encephalitis Consortium. Clin Infect Dis. 2013;57(8):1114-1128. https://pubmed.ncbi.nlm.nih.gov/23861361/' },
+  { num: 14, text: '2025 AHA/ACC/AANP/AAPA/ABC/ACCP/ACPM/AGS/AMA/ASPC/NMA/PCNA/SGIM Guideline for the Prevention, Detection, Evaluation and Management of High Blood Pressure in Adults. Hypertension. 2025. Section 6.2, Hypertensive Emergencies and Severe Hypertension in Nonpregnant and Nonstroke Patients. https://www.ahajournals.org/doi/10.1161/HYP.0000000000000249' },
 ];

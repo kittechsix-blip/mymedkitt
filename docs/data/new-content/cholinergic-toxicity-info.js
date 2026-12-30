@@ -9,6 +9,7 @@ const CHOLINERGIC_TOXICITY_CITATIONS = [
     { "num": 6, "text": "Lurie Y, Wasser SP, Taha M, et al. Mushroom poisoning from species of genus Inocybe (fiber head mushroom): a case series with exact species identification. Clin Toxicol (Phila). 2009;47(6):562-565. https://pubmed.ncbi.nlm.nih.gov/19566380/" },
     { "num": 7, "text": "Roberts DM, Aaron CK. Management of acute organophosphorus pesticide poisoning. BMJ. 2007;334(7594):629-634. https://pmc.ncbi.nlm.nih.gov/articles/PMC1832029/" },
     { "num": 8, "text": "Hulse EJ, Davies JO, Simpson AJ, Sciuto AM, Eddleston M. Respiratory complications of organophosphorus nerve agent and insecticide poisoning. Implications for respiratory and critical care. Am J Respir Crit Care Med. 2014;190(12):1342-1354. https://pmc.ncbi.nlm.nih.gov/articles/PMC4299648/ (table as corrected, 2019;200(7):946-948, PMC6916087)." },
+    { "num": 9, "text": "Candiotti K. A primer on nerve agents: what the emergency responder, anesthesiologist, and intensivist needs to know. Can J Anaesth. 2017;64(10):1059-1070. doi:10.1007/s12630-017-0920-2. https://link.springer.com/article/10.1007/s12630-017-0920-2" },
 ];
 const pick = (...nums) => CHOLINERGIC_TOXICITY_CITATIONS.filter((c) => nums.includes(c.num));
 export const CHOLINERGIC_TOXICITY_INFO_PAGES = {

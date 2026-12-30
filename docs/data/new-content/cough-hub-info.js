@@ -23,6 +23,8 @@ const COUGH_HUB_CITATIONS = [
     { "num": 19, "text": "Shrinath V, Tyagi R, Marwah V, et al. \"Scorched air\": a narrative review of inhalational injuries in fire onboard ships. Lung India. 2026;43(5):583-589. PMID: 42671417." },
     { "num": 20, "text": "Chang AB, Oppenheimer JJ, Irwin RS; CHEST Expert Cough Panel. Managing chronic cough as a symptom in children and management algorithms: CHEST guideline and expert panel report. Chest. 2020;158(1):303-329. PMID: 32179109." },
     { "num": 21, "text": "Raja AS, Greenberg JO, Qaseem A, et al. Evaluation of Patients With Suspected Acute Pulmonary Embolism: Best Practice Advice From the Clinical Guidelines Committee of the American College of Physicians. Ann Intern Med. 2015;163(9):701-711. PMID: 26414967." },
+    { "num": 22, "text": "van der Pol LM, Tromeur C, Bistervels IM, et al. Pregnancy-Adapted YEARS Algorithm for Diagnosis of Suspected Pulmonary Embolism. N Engl J Med. 2019;380(12):1139-1149. PMID: 30893534." },
+    { "num": 23, "text": "Bauersachs J, König T, van der Meer P, et al. Pathophysiology, diagnosis and management of peripartum cardiomyopathy: a position statement from the Heart Failure Association of the European Society of Cardiology Study Group on peripartum cardiomyopathy. Eur J Heart Fail. 2019;21(7):827-843. PMID: 31243866." },
 ];
 const pick = (...nums) => COUGH_HUB_CITATIONS.filter((c) => nums.includes(c.num));
 export const COUGH_HUB_INFO_PAGES = {

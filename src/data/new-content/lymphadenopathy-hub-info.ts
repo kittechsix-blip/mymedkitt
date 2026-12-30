@@ -27,6 +27,8 @@ const LYMPHADENOPATHY_HUB_CITATIONS = [
   {"num":23,"text":"National Cancer Institute. Adult Hodgkin Lymphoma Treatment (PDQ), Health Professional Version. https://www.cancer.gov/types/lymphoma/hp/adult-hodgkin-treatment-pdq"},
   {"num":24,"text":"Centers for Disease Control and Prevention. Antiretroviral Postexposure Prophylaxis After Sexual, Injection Drug Use, or Other Nonoccupational Exposure to HIV: CDC Recommendations, United States, 2025. MMWR Recomm Rep. 2025."},
   {"num":25,"text":"Brüggen MC, Walsh S, Ameri MM, et al. Management of Adult Patients With Drug Reaction With Eosinophilia and Systemic Symptoms: A Delphi-Based International Consensus. JAMA Dermatol. 2024;160(1):37-44. doi:10.1001/jamadermatol.2023.4450"},
+  {"num":26,"text":"Anghelescu DL, Burgoyne LL, Liu T, et al. Clinical and diagnostic imaging findings predict anesthetic complications in children presenting with malignant mediastinal masses. Paediatr Anaesth. 2007;17(11):1090-1098. PMID: 17897276."},
+  {"num":27,"text":"Birindelli A, Sartelli M, Di Saverio S, et al. 2017 update of the WSES guidelines for emergency repair of abdominal wall hernias. World J Emerg Surg. 2017;12:37. doi:10.1186/s13017-017-0149-y."},
 ];
 
 const pick = (...nums: number[]) => LYMPHADENOPATHY_HUB_CITATIONS.filter((c) => nums.includes(c.num));

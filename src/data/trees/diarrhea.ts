@@ -508,10 +508,10 @@ export const DIARRHEA_NODES: DecisionNode[] = [
     type: 'result',
     module: 5,
     title: 'Diarrhea in Pregnancy',
-    body: '**Dehydration is dangerous for both mother and fetus** — aggressive rehydration is top priority.\n\n**Safest antimotility:**\n• [Loperamide](#/drug/loperamide/pregnancy) — acts peripherally (FDA Category B), safest option\n• **AVOID** diphenoxylate (CNS effects) and bismuth subsalicylate (contains salicylates)\n\n**Antibiotics:**\n• [Metronidazole](#/drug/metronidazole/pregnancy) — Category B after first trimester, can be used if benefits outweigh risks\n• **AVOID fluoroquinolones** — cartilage toxicity risk\n• **AVOID TMP-SMX** — folate antagonism, teratogenic risk (especially first trimester and near term)\n\nIf doubts about antibiotic safety, coordinate treatment with the patient\'s OB/GYN.\n\nLow threshold for admission if unable to maintain oral hydration.',
-    recommendation: 'Aggressive rehydration. Loperamide is safest antimotility. Metronidazole (Cat B) after first trimester if needed. Avoid fluoroquinolones and TMP-SMX.',
+    body: '**Dehydration is dangerous for both mother and fetus** — aggressive rehydration is top priority.\n\n**Fever or blood in the stool: no loperamide.** [5]\n\n**Fever:** think Listeria. Blood cultures, IV ampicillin at least 6 g a day if there is no other clear cause and no penicillin allergy, call obstetrics. [10]\n\n**Safest antimotility (no fever, no blood):**\n• [Loperamide](#/drug/loperamide/pregnancy) — acts peripherally (FDA Category B), safest option\n• **AVOID** diphenoxylate (CNS effects) and bismuth subsalicylate (contains salicylates)\n\n**Antibiotics:**\n• [Metronidazole](#/drug/metronidazole/pregnancy) — Category B after first trimester, can be used if benefits outweigh risks\n• **AVOID fluoroquinolones** — cartilage toxicity risk\n• **AVOID TMP-SMX** — folate antagonism, teratogenic risk (especially first trimester and near term)\n\nIf doubts about antibiotic safety, coordinate treatment with the patient\'s OB/GYN.\n\nLow threshold for admission if unable to maintain oral hydration.',
+    recommendation: 'Aggressive rehydration. Loperamide is safest antimotility, but not with fever or bloody stool. With fever, think Listeria: blood cultures, ampicillin, call obstetrics. Metronidazole (Cat B) after first trimester if needed. Avoid fluoroquinolones and TMP-SMX.',
     confidence: 'recommended',
-    citation: [1, 7],
+    citation: [1, 5, 7, 10],
     treatment: {
       firstLine: {
         drug: 'Loperamide',
@@ -519,7 +519,7 @@ export const DIARRHEA_NODES: DecisionNode[] = [
         route: 'PO',
         frequency: 'After each loose stool',
         duration: 'Until symptoms resolve',
-        notes: 'FDA Category B. Safest antimotility in pregnancy. Max 16 mg/day. AVOID diphenoxylate and bismuth subsalicylate.',
+        notes: 'Not with fever or bloody stool. FDA Category B. Safest antimotility in pregnancy. Max 16 mg/day. AVOID diphenoxylate and bismuth subsalicylate.',
       },
       alternative: {
         drug: 'Metronidazole',
@@ -605,4 +605,5 @@ export const DIARRHEA_CITATIONS: Citation[] = [
   { num: 7, text: 'DuPont HL. Guidelines on Acute Infectious Diarrhea in Adults. The Practice Parameters Committee of the American College of Gastroenterology. Am J Gastroenterol. 1997;92(11):1962-1975.' },
   { num: 8, text: 'Freedman SB, Adler M, Laptook AR, et al. Oral Ondansetron for Gastroenteritis in a Pediatric Emergency Department. N Engl J Med. 2006;354(16):1698-1705.' },
   { num: 9, text: 'Centers for Disease Control and Prevention. Travelers\' Diarrhea. CDC Yellow Book 2024.' },
+  { num: 10, text: 'American College of Obstetricians and Gynecologists. Committee Opinion No. 614: Management of pregnant women with presumptive exposure to Listeria monocytogenes. Obstet Gynecol. 2014;124(6):1241-1244. doi:10.1097/01.AOG.0000457501.73326.6c' },
 ];

@@ -9,6 +9,7 @@ const BRADYCARDIA_HUB_CITATIONS = [
     { "num": 5, "text": "Duong C, Lovett C, Downes MA, Isbister GK. Reality of clonidine poisoning in children and adolescents. J Paediatr Child Health. 2023;59(6):827-832. PMID 37036115." },
     { "num": 6, "text": "Huang Y, Deng J, Liu J, et al. Autoimmune congenital heart block: a case report and review of the literature related to pathogenesis and pregnancy management. Arthritis Res Ther. 2024;26(1):8. PMID 38167489." },
     { "num": 7, "text": "Topjian AA, Raymond TT, Atkins D, et al. Part 4: Pediatric Basic and Advanced Life Support: 2020 American Heart Association Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care. Circulation. 2020;142(16_suppl_2):S469-S523. doi:10.1161/CIR.0000000000000901" },
+    { "num": 8, "text": "Taboulet P, Baud FJ, Bismuth C, Vicaut E. Acute digitalis intoxication: is pacing still appropriate? J Toxicol Clin Toxicol. 1993;31(2):261-273. PMID: 8492339." },
 ];
 const pick = (...nums) => BRADYCARDIA_HUB_CITATIONS.filter((c) => nums.includes(c.num));
 export const BRADYCARDIA_HUB_INFO_PAGES = {

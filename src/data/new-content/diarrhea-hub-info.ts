@@ -24,6 +24,7 @@ const DIARRHEA_HUB_CITATIONS = [
   {"num":17,"text":"Brandt LJ, Feuerstadt P, Longstreth GF, Boley SJ. ACG clinical guideline: epidemiology, risk factors, patterns of presentation, diagnosis, and management of colon ischemia. Am J Gastroenterol. 2015;110(1):18-44. PMID: 25559486."},
   {"num":18,"text":"Lamb CA, Kennedy NA, Raine T, et al. British Society of Gastroenterology consensus guidelines on the management of inflammatory bowel disease in adults. Gut. 2019;68(Suppl 3):s1-s106. PMID: 31562236."},
   {"num":19,"text":"Arasaradnam RP, Brown S, Forbes A, et al. Guidelines for the investigation of chronic diarrhoea in adults: British Society of Gastroenterology, 3rd edition. Gut. 2018;67(8):1380-1399. PMID: 29653941."},
+  {"num":20,"text":"American College of Obstetricians and Gynecologists. Committee Opinion No. 614: Management of pregnant women with presumptive exposure to Listeria monocytogenes. Obstet Gynecol. 2014;124(6):1241-1244. doi:10.1097/01.AOG.0000457501.73326.6c"},
 ];
 
 export const DIARRHEA_HUB_INFO_PAGES: Record<string, InfoPage> = {
