@@ -422,7 +422,7 @@ export const HIV_NODES: DecisionNode[] = [
         route: 'PO (vancomycin) or IV (ganciclovir)',
         frequency: 'q6h (vancomycin) or q12h (ganciclovir)',
         duration: 'Vancomycin 10-14 days; Ganciclovir 21-42 days',
-        notes: 'For severe C. diff: Vancomycin 500mg PO q6h + Metronidazole 500mg IV q8h. CMV colitis: Continue until endoscopic resolution. Foscarnet alternative if ganciclovir-resistant.',
+        notes: 'For fulminant C. diff (hypotension or shock, ileus, or megacolon): Vancomycin 500mg PO/NG q6h + Metronidazole 500mg IV q8h; consider adding rectal vancomycin if ileus. Severe non-fulminant C. diff (WBC >=15,000 or creatinine >1.5 mg/dL) stays on Vancomycin 125mg PO q6h. CMV colitis: Continue until endoscopic resolution. Foscarnet alternative if ganciclovir-resistant.',
       },
       alternative: {
         drug: 'Azithromycin + Ethambutol (MAC)',
