@@ -104,7 +104,7 @@ export const OHSS_NODES: DecisionNode[] = [
       },
       {
         label: 'Severe OHSS',
-        description: 'Tense ascites, oliguria, Hct >45%, or respiratory distress',
+        description: 'Clinical ascites, oliguria, Hct >45%, or dyspnea from pleural effusion',
         next: 'ohss-severe',
         urgency: 'critical',
       },
