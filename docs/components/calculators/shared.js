@@ -3523,7 +3523,7 @@ export const BROSELOW_WEIGHT_CALCULATOR = {
         return {
             value: `${weight} kg`,
             label: `${zone} Zone`,
-            description: `**Estimated Weight:** ${weight} kg\n\n**Airway:**\n• ETT Size: ${ettSize}\n• ETT Depth: ${ettDepth} (lip)\n• LMA: ${weight < 10 ? '1.5' : weight < 20 ? '2.0' : '2.5'}\n\n**Resuscitation:**\n• Defib: ${defib} J (2 J/kg)\n• Fluid Bolus: ${fluidBolus} mL (20 mL/kg)\n• Blood: ${weight * 10} mL (10 mL/kg)\n\n**Medications:**\n• Epi: ${(weight * 0.01).toFixed(2)} mg (0.01 mg/kg)\n• Atropine: ${(weight * 0.02).toFixed(2)} mg (0.02 mg/kg)`,
+            description: `**Estimated Weight:** ${weight} kg\n\n**Airway:**\n• ETT Size: ${ettSize}\n• ETT Depth: ${ettDepth} (lip)\n• LMA: ${weight < 10 ? '1.5' : weight < 20 ? '2.0' : '2.5'}\n\n**Resuscitation:**\n• Defib: ${defib} J (2 J/kg)\n• Fluid Bolus: ${fluidBolus} mL (20 mL/kg)\n• Blood: ${weight * 10} mL (10 mL/kg)\n\n**Medications:**\n• Epi: ${(weight * 0.01).toFixed(2)} mg (0.01 mg/kg)\n• Atropine: ${Math.min(Math.max(weight * 0.02, 0.1), 0.5).toFixed(2)} mg (0.02 mg/kg, minimum 0.1 mg, maximum 0.5 mg)`,
             colorVar: '--color-primary',
         };
     },
@@ -4414,7 +4414,7 @@ export const PEDS_DOSE_CALCULATOR = {
             // Resuscitation
             1: { name: 'Epinephrine (cardiac arrest)', dosePerKg: 0.01, unit: 'mg', maxDose: 1, maxUnit: 'mg', route: 'IV/IO', notes: '= 0.1 mL/kg of 1:10,000. Repeat q3-5min.' },
             2: { name: 'Epinephrine (anaphylaxis)', dosePerKg: 0.01, unit: 'mg', maxDose: 0.5, maxUnit: 'mg', route: 'IM', notes: '= 0.01 mL/kg of 1:1,000 (1 mg/mL). Anterolateral thigh.' },
-            3: { name: 'Atropine', dosePerKg: 0.02, unit: 'mg', maxDose: 0.5, maxUnit: 'mg', route: 'IV/IO', notes: 'Min dose 0.1 mg. May repeat once.' },
+            3: { name: 'Atropine', dosePerKg: 0.02, unit: 'mg', minDose: 0.1, maxDose: 0.5, maxUnit: 'mg', route: 'IV/IO', notes: 'Min dose 0.1 mg. May repeat once.' },
             4: { name: 'Adenosine (1st dose)', dosePerKg: 0.1, unit: 'mg', maxDose: 6, maxUnit: 'mg', route: 'Rapid IV push', notes: 'Follow immediately with 5-10 mL NS flush.' },
             5: { name: 'Adenosine (2nd dose)', dosePerKg: 0.2, unit: 'mg', maxDose: 12, maxUnit: 'mg', route: 'Rapid IV push', notes: 'Follow immediately with 5-10 mL NS flush.' },
             6: { name: 'Amiodarone', dosePerKg: 5, unit: 'mg', maxDose: 300, maxUnit: 'mg', route: 'IV/IO', notes: 'For VF/pVT. May repeat twice.' },
@@ -4462,7 +4462,10 @@ export const PEDS_DOSE_CALCULATOR = {
             calculatedDose = drug.maxDose;
             capped = true;
         }
-        const description = `**${drug.name}**\n\n**Dose:** ${drug.dosePerKg} ${drug.unit}/kg × ${weight} kg = ${Math.round(weight * drug.dosePerKg * 100) / 100} ${drug.unit}${capped ? `\n\n⚠️ **CAPPED** at max: ${drug.maxDose} ${drug.maxUnit}` : ''}\n\n**Route:** ${drug.route}\n\n**Final Dose:** **${calculatedDose} ${drug.unit}** ${drug.route}${drug.notes ? `\n\n**Note:** ${drug.notes}` : ''}`;
+        const floored = drug.minDose !== undefined && calculatedDose < drug.minDose;
+        if (floored)
+            calculatedDose = drug.minDose;
+        const description = `**${drug.name}**\n\n**Dose:** ${drug.dosePerKg} ${drug.unit}/kg × ${weight} kg = ${Math.round(weight * drug.dosePerKg * 100) / 100} ${drug.unit}${capped ? `\n\n⚠️ **CAPPED** at max: ${drug.maxDose} ${drug.maxUnit}` : ''}${floored ? `\n\n**Minimum dose applied:** ${drug.minDose} ${drug.unit}` : ''}\n\n**Route:** ${drug.route}\n\n**Final Dose:** **${calculatedDose} ${drug.unit}** ${drug.route}${drug.notes ? `\n\n**Note:** ${drug.notes}` : ''}`;
         return {
             value: `${calculatedDose} ${drug.unit}`,
             label: drug.name,

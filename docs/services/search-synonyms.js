@@ -4,6 +4,9 @@
  */
 /** Alternative names that should resolve directly in the Home title lookup. */
 export const CONSULT_TITLE_ALIASES = {
+    'clonidine-toxicity': ['clonidine overdose', 'guanfacine overdose', 'clonidine ingestion', 'guanfacine ingestion', 'Catapres', 'Intuniv'],
+    'pediatric-bradycardia': ['pediatric bradycardia', 'bradycardia in a child', 'infant bradycardia', 'congenital heart block'],
+    'emergency-pacing': ['transcutaneous pacing', 'transvenous pacing', 'temporary pacer', 'pacing wire', 'TCP', 'TVP'],
     'lung-mass': ['lung cancer', 'pulmonary nodule', 'lung nodule', 'lung mass'],
     'postpartum-psychosis': ['puerperal psychosis', 'postpartum mania'],
     'new-leukemia-lymphoma': ['new leukemia', 'new lymphoma', 'acute leukemia', 'blasts on smear'],
@@ -112,6 +115,9 @@ export const CALCULATOR_TITLE_ALIASES = {
     'ob-calculator': ['gravida para', 'grava para', 'g p', 'gtpal', 'tpal', 'gestational age', 'gestational age calculator', 'due date', 'due date calculator', 'edd', 'edc', 'lmp', 'last menstrual period', 'how many weeks pregnant', 'weeks pregnant', 'pregnancy calculator', 'pregnancy wheel', 'ob wheel'],
 };
 export const CLINICAL_SYNONYMS = {
+    'clonidine-toxicity': [...CONSULT_TITLE_ALIASES['clonidine-toxicity'], 'clonidine overdose child', 'guanfacine ingestion', 'naloxone for clonidine'],
+    'pediatric-bradycardia': [...CONSULT_TITLE_ALIASES['pediatric-bradycardia'], 'child heart rate 50 poor perfusion', 'congenital heart block newborn'],
+    'emergency-pacing': [...CONSULT_TITLE_ALIASES['emergency-pacing'], 'transvenous pacer settings', 'pacer not capturing', 'how to pace through the skin'],
     'post-lytic-bleed': ['ICH after TNK', 'post tPA bleed', 'post thrombolysis ICH', 'post thrombolysis ICB', 'ICB after TNK', 'brain bleed after tPA', 'tPA reversal', 'TNK reversal', 'lytic reversal', 'alteplase bleeding reversal', 'bleeding after thrombolysis', 'bleeding after lytics for PE', 'symptomatic ICH after alteplase', 'hemorrhagic conversion', 'post thrombolysis hemorrhage dosing', 'headache after tPA', 'neuro change after TNK', 'TNK bleed dose'],
     'lung-mass': [...CONSULT_TITLE_ALIASES['lung-mass'], 'incidental nodule on CT', 'Fleischner', 'spot on lung', 'coin lesion', 'central airway obstruction', '7 mm lung nodule on CT what follow up', 'new lung mass in smoker what to order', 'Fleischner guidelines'],
     'postpartum-psychosis': [...CONSULT_TITLE_ALIASES['postpartum-psychosis'], 'psychosis after birth', 'mania after delivery', 'intrusive thoughts of harming baby', 'postpartum depression', 'not sleeping after baby', 'manic episode', 'new mom not sleeping and saying strange things about the baby', 'can she breastfeed on lithium', 'thoughts of harming her baby'],

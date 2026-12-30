@@ -506,6 +506,9 @@ export const CONSULT_LIST = {
     'diarrhea-hub': { prefix: 'DIARRHEA_HUB', entryNodeId: 'dhub-start', categoryId: 'emergency-medicine', type: 'hub', load: () => import('./trees/diarrhea-hub.js') },
     'double-vision-hub': { prefix: 'DOUBLE_VISION_HUB', entryNodeId: 'dblv-start', categoryId: 'emergency-medicine', type: 'hub', load: () => import('./trees/double-vision-hub.js') },
     'extremity-pain-hub': { prefix: 'EXTREMITY_PAIN_HUB', entryNodeId: 'limb-start', categoryId: 'emergency-medicine', type: 'hub', load: () => import('./trees/extremity-pain-hub.js') },
+    'clonidine-toxicity': { prefix: 'CLONIDINE_TOXICITY', entryNodeId: 'clon-start', categoryId: 'toxicology', load: () => import('./trees/clonidine-toxicity.js') },
+    'pediatric-bradycardia': { prefix: 'PEDIATRIC_BRADYCARDIA', entryNodeId: 'pbr-start', categoryId: 'pediatrics', load: () => import('./trees/pediatric-bradycardia.js') },
+    'emergency-pacing': { prefix: 'EMERGENCY_PACING', entryNodeId: 'epace-start', categoryId: 'cardiology', load: () => import('./trees/emergency-pacing.js') },
 }; // end CONSULT_LIST
 /** The bundled copy of a consult, or null if there is no line for it. */
 export async function loadConsult(treeId) {

@@ -1746,7 +1746,7 @@ export const PM_TCP_SETTINGS_CALCULATOR = {
     description: 'Guide for transcutaneous pacing settings and confirmation.',
     results: [],
     thresholdNote: '',
-    citations: ['ACLS. Bradycardia Algorithm. 2024.', 'Roberts & Hedges. 2024.'],
+    citations: ['ACLS. Bradycardia Algorithm. 2024.', 'Roberts & Hedges. 2024.', 'Joint Trauma System. Critical Care Air Transport Clinical Practice Guideline: Transcutaneous and Temporary Transvenous Pacing (CPG ID 50). 26 January 2025. https://jts.health.mil/assets/docs/cpgs/TVTCP_CCATT_26_Jan_2025.pdf', 'Moayedi S, Patel P, Brady N, et al. Anteroposterior pacer pad position is better than anterolateral for transcutaneous cardiac pacing. Resuscitation. 2022;181:140-146. https://doi.org/10.1016/j.resuscitation.2022.11.009'],
     fields: [
         {
             name: 'indication',
@@ -1790,7 +1790,7 @@ export const PM_TCP_SETTINGS_CALCULATOR = {
         return {
             value: 'TCP',
             label: 'TCP Settings Guide',
-            description: `**TRANSCUTANEOUS PACING**\n\n**Initial Settings:**\n• **Rate:** ${rateTarget}\n• **Output:** Start at 0 mA, increase until capture\n• Typical threshold: **40-80 mA**\n• Max: 200 mA\n\n**Pad Placement:**\n• **Anterior-Posterior preferred**\n  - Anterior: Left of sternum at V3\n  - Posterior: Left of spine below scapula\n• Alternative: Anterior-Lateral${sedation}${captureNote}\n\n**Troubleshooting No Capture:**\n1. Increase output (max 200 mA)\n2. Reposition pads\n3. Ensure good skin contact\n4. Different pad positions\n5. Check cable connections\n\n**Remember:**\n• TCP is a bridge - plan for TVP or drug therapy\n• Confirm mechanical capture (pulse), not just electrical`,
+            description: `**TRANSCUTANEOUS PACING**\n\n**Initial Settings:**\n• **Rate:** ${rateTarget}\n• **Output:** Start at 70 mA, increase by 10 mA until every spike has a QRS and T wave, then set 5-10 mA above threshold\n• Thresholds are often **90 mA or higher**\n• Max: 200 mA\n\n**Pad Placement:**\n• **Anterior-Posterior preferred**\n  - Anterior: Left of sternum at V3\n  - Posterior: Left of spine below scapula\n• Alternative: Anterior-Lateral${sedation}${captureNote}\n\n**Troubleshooting No Capture:**\n1. Increase output (max 200 mA)\n2. Reposition pads\n3. Ensure good skin contact\n4. Different pad positions\n5. Check cable connections\n\n**Remember:**\n• TCP is a bridge - plan for TVP or drug therapy\n• Confirm mechanical capture (pulse), not just electrical`,
             colorVar: captured ? '--color-primary' : '--color-warning',
         };
     },

@@ -13,7 +13,7 @@ export const HEART_BLOCK_NODES = [
         type: 'question',
         module: 1,
         title: 'Is the slow rhythm causing harm?',
-        body: '[Heart Block & Slow Sinus Rhythm Steps Summary](#/info/heart-block-steps)\n\n**First minutes**\n\n• Cardiac monitor, blood pressure, pulse oximetry, IV access and a 12-lead ECG [1]\n• Put pacer pads on anyone with symptoms or a high-grade rhythm\n• Potassium, glucose and a medication list early [1]\n• No pulse: [Bradycardic Arrest](#/tree/bradycardic-arrest)\n\n**Harm from the rate** means low blood pressure, poor perfusion, confusion, fainting, ischemic chest pain or heart failure.',
+        body: '[Heart Block & Slow Sinus Rhythm Steps Summary](#/info/heart-block-steps)\n\n**First minutes**\n\n• Cardiac monitor, blood pressure, pulse oximetry, IV access and a 12-lead ECG [1]\n• Put pacer pads on anyone with symptoms or a high-grade rhythm\n• Potassium, glucose and a medication list early [1]\n• No pulse: [Bradycardic Arrest](#/tree/bradycardic-arrest)\n• Cause of the slow pulse unclear: [Bradycardia Hub](#/tree/bradycardia-hub)\n\n**Harm from the rate** means low blood pressure, poor perfusion, confusion, fainting, ischemic chest pain or heart failure.',
         citation: [1],
         options: [
             { label: 'Yes: unstable or symptoms from the slow rate', next: 'hb-drugs', urgency: 'critical' },

@@ -566,7 +566,12 @@ export function calcDose(wc, weightKg) {
         dose = wc.maxDose;
         capped = true;
     }
-    return { dose, capped, rawDose };
+    let floored = false;
+    if (wc.minDose && dose < wc.minDose) {
+        dose = wc.minDose;
+        floored = true;
+    }
+    return { dose, capped, floored, rawDose };
 }
 /** Format a number to a clean decimal string (remove trailing zeros) */
 export function fmtNum(n) {
@@ -612,7 +617,7 @@ function renderDoseResults(resultsEl, calcs, weightKg, weightSource, drugCtx) {
     for (const wc of calcs) {
         const row = document.createElement('div');
         row.className = 'dose-calc-result-row';
-        const { dose, capped, rawDose } = calcDose(wc, weightKg);
+        const { dose, capped, floored, rawDose } = calcDose(wc, weightKg);
         const per = periodSuffix(wc);
         const doseStr = `${fmtNum(dose)} ${wc.unit}${per}`;
         // Label (if multiple calcs)
@@ -663,8 +668,9 @@ function renderDoseResults(resultsEl, calcs, weightKg, weightSource, drugCtx) {
             const detail = document.createElement('div');
             detail.className = 'dose-calc-result-detail';
             const sum = `${fmtNum(wc.dosePerKg)} ${wc.unit}/kg \u00D7 ${fmtNum(weightKg)} kg = ${fmtNum(rawDose)} ${wc.unit}`;
-            detail.textContent = capped ? `Maximum ${fmtNum(wc.maxDose)} ${wc.unit}${per} applied (${sum})` : sum;
-            if (capped)
+            detail.textContent = capped ? `Maximum ${fmtNum(wc.maxDose)} ${wc.unit}${per} applied (${sum})`
+                : floored ? `Minimum ${fmtNum(wc.minDose)} ${wc.unit}${per} applied (${sum})` : sum;
+            if (capped || floored)
                 detail.classList.add('dose-calc-result-detail--cap');
             row.appendChild(detail);
             if (wc.maxDose && !capped) {

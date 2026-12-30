@@ -83,7 +83,7 @@ export const UNKNOWN_INGESTION_HUB_NODES = [
         type: 'result',
         module: 2,
         title: 'Opioid / Xylazine Toxidrome',
-        body: 'Open [Xylazine Toxicity](#/tree/xylazine-toxicity).\n\n**Next 5 minutes:** [Naloxone](#/drug/naloxone/dosing) 0.04-0.4 mg IV titrated to respirations, NOT consciousness. Xylazine sedation does NOT reverse with naloxone - support ventilation, monitor for opioid recurrence as naloxone wears off. Xylazine is the top adulterant in the US fentanyl supply (~30% of DEA-seized fentanyl powder and ~6% of pills in 2023; seized in 48 of 50 states, DEA) and exceeds 70-90% in some regional drug-checking data (e.g. Philadelphia). Medetomidine is now emerging alongside it.\n\n**Pitfall:** rapid naloxone push triggers precipitated withdrawal and pulmonary edema.',
+        body: 'Open [Xylazine Toxicity](#/tree/xylazine-toxicity).\n\n**Next 5 minutes:** [Naloxone](#/drug/naloxone/dosing) 0.04-0.4 mg IV titrated to respirations, NOT consciousness. Xylazine sedation does NOT reverse with naloxone - support ventilation, monitor for opioid recurrence as naloxone wears off. Xylazine is the top adulterant in the US fentanyl supply (~30% of DEA-seized fentanyl powder and ~6% of pills in 2023; seized in 48 of 50 states, DEA) and exceeds 70-90% in some regional drug-checking data (e.g. Philadelphia). Medetomidine is now emerging alongside it.\n\n**Pitfall:** rapid naloxone push triggers precipitated withdrawal and pulmonary edema.\n\nSleepy child or household blood pressure or ADHD medicine: [Clonidine & Guanfacine Toxicity](#/tree/clonidine-toxicity).',
         recommendation: 'Titrate naloxone to breathing. Xylazine adds sedation that naloxone will not fix.',
         citation: [7, 9, 17],
         safetyLevel: 'critical',

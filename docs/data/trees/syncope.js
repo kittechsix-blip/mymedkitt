@@ -41,7 +41,7 @@ export const SYNCOPE_NODES = [
         type: 'result',
         module: 1,
         title: 'Evaluate for Life-Threatening Etiology',
-        body: '**TLOC with persistent abnormalities is NOT simple syncope until serious diagnoses are excluded.** [1,2]\n\nEvaluate based on clinical findings:\n• Hypotension + tachycardia → hemorrhage, PE, sepsis, AAA\n• Chest pain → ACS, aortic dissection, PE, tension pneumothorax\n• Headache + neuro deficit → SAH, stroke, ICH\n• Abdominal pain → ruptured AAA, ectopic pregnancy\n• Hypoxia + tachypnea → PE, pneumothorax\n• Persistent bradycardia → [high-grade AV block, sick sinus](#/tree/heart-block)\n\nObtain ECG, targeted labs, and imaging as indicated. **Do not diagnose syncope until life-threatening causes are excluded.**',
+        body: '**TLOC with persistent abnormalities is NOT simple syncope until serious diagnoses are excluded.** [1,2]\n\nEvaluate based on clinical findings:\n• Hypotension + tachycardia → hemorrhage, PE, sepsis, AAA\n• Chest pain → ACS, aortic dissection, PE, tension pneumothorax\n• Headache + neuro deficit → SAH, stroke, ICH\n• Abdominal pain → ruptured AAA, ectopic pregnancy\n• Hypoxia + tachypnea → PE, pneumothorax\n• Persistent bradycardia → [high-grade AV block, sick sinus](#/tree/heart-block)\n• Slow pulse, cause unclear → [Bradycardia Hub](#/tree/bradycardia-hub)\n\nObtain ECG, targeted labs, and imaging as indicated. **Do not diagnose syncope until life-threatening causes are excluded.**',
         recommendation: 'Workup directed by presenting symptoms. Syncope is a diagnosis of exclusion when life-threatening features are present.',
         confidence: 'definitive',
         citation: [1, 2, 3],
