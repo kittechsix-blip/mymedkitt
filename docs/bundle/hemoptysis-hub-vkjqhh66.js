@@ -70,7 +70,7 @@ import"./shared-yfkerqfw.js";var a=[{id:"hmp-start",type:"info",module:1,title:"
 - **Tuberculosis** — Clue: chronic cough, night sweats, weight loss, exposure · Rule out: airborne isolation, chest film, sputum AFB and NAAT [7] · [Consult](#/tree/tuberculosis)
 
 ## Heart, clot or vessel
-- **Heart failure with pulmonary edema** — Clue: pink frothy sputum, orthopnea, edema · Rule out: chest film, BNP, echocardiogram · [Consult](#/tree/chf-exacerbation)
+- **Heart failure with pulmonary edema** — Clue: pink frothy sputum, orthopnea, edema · Rule out: chest film, BNP, echocardiogram · [Work it up](#/node/hmp-exc-cardiac)
 - **Lung arteriovenous malformation (HHT)** — Clue: nosebleeds, skin or lip telangiectasias, family history [10] · Rule out: CT chest · No consult yet — first steps: ask about nosebleeds and family history, CT chest, and admit, since any hemoptysis with a known malformation is potentially life-threatening [20]; pulmonary and interventional radiology
 - **Mitral stenosis** — Clue: atrial fibrillation, diastolic murmur · Rule out: echocardiogram · [Work it up](#/node/hmp-exc-cardiac)
 - **Pulmonary embolism** — Clue: dyspnea, pleuritic pain, tachycardia, leg swelling · Rule out: pretest probability, D-dimer or CT pulmonary angiography; a normal chest film does not exclude it [21] · [Consult](#/tree/pe-treatment)

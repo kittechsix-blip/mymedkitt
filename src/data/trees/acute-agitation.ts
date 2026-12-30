@@ -182,7 +182,7 @@ export const ACUTE_AGITATION_NODES: DecisionNode[] = [
     body: '**Primary psychosis / mania:**\n\n**Lewy body dementia or Parkinson disease: no haloperidol or droperidol** [10]. See the [Parkinson delirium consult](#/tree/delirium/node/del-parkinsons).\n\n**Preferred agents:**\n• Droperidol + midazolam when rapid sedation is needed\n• Ziprasidone + midazolam as an atypical antipsychotic combo option\n• Haloperidol + lorazepam when local practice favors it\n• Olanzapine IM alone when antipsychotic monotherapy is appropriate\n\n**Avoid:** IM olanzapine with parenteral benzodiazepines (IM/IV). If both are needed, separate per local protocol and monitor airway/respirations closely.',
     citation: [1, 7, 10],
     next: 'agit-med-choice',
-    summary: 'Primary psychiatric — droperidol + midazolam fastest. Olanzapine IM should not be paired with parenteral benzodiazepines.',
+    summary: 'Primary psychiatric — droperidol + midazolam fastest. No droperidol in Lewy body or Parkinson disease. Olanzapine IM should not be paired with parenteral benzodiazepines.',
   },
 
   {
@@ -193,7 +193,7 @@ export const ACUTE_AGITATION_NODES: DecisionNode[] = [
     body: '**When etiology unclear:**\n\n**Lewy body dementia or Parkinson disease: no haloperidol or droperidol** [10]. See the [Parkinson delirium consult](#/tree/delirium/node/del-parkinsons).\n\n**ACEP Level B recommendation:**\n• **Droperidol + midazolam** — fastest, most effective\n• Alternative: Atypical antipsychotic + midazolam\n\n**Continue workup in parallel:**\n• Labs, glucose, toxicology\n• Imaging if indicated\n• Reassess once sedation achieved',
     citation: [1, 10],
     next: 'agit-med-choice',
-    summary: 'Undifferentiated — droperidol + midazolam (ACEP Level B). Continue workup.',
+    summary: 'Undifferentiated — droperidol + midazolam (ACEP Level B). No droperidol in Lewy body or Parkinson disease. Continue workup.',
   },
 
   // =====================================================================
