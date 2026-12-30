@@ -279,7 +279,7 @@ const PEP_PATIENT_INFO = {
         },
         {
             heading: 'How Well Does PEP Work?',
-            body: 'PEP is highly effective when taken correctly:\n\n\u2022 Reduces HIV risk by approximately 80% or more\n\u2022 Most effective when started within hours of exposure \u2014 ideally within 2 hours\n\u2022 Must be taken every day for the full 28 days to work\n\u2022 Missing doses or stopping early significantly reduces effectiveness\n\u2022 PEP does not protect against other sexually transmitted infections',
+            body: 'PEP is highly effective when taken correctly:\n\n\u2022 Reduces HIV risk by approximately 80% or more\n\u2022 Start as soon as possible \u2014 ideally within 24 hours, and no later than 72 hours\n\u2022 Must be taken every day for the full 28 days to work\n\u2022 Missing doses or stopping early significantly reduces effectiveness\n\u2022 PEP does not protect against other sexually transmitted infections',
         },
         {
             heading: 'Common Side Effects',
@@ -287,7 +287,7 @@ const PEP_PATIENT_INFO = {
         },
         {
             heading: 'Important Reminders',
-            body: '\u2022 Take your medication at the same time every day\n\u2022 Complete all 28 days \u2014 do not stop early even if you feel fine\n\u2022 You will need follow-up HIV testing at 4\u20136 weeks and 3 months\n\u2022 Visit your doctor at 2 weeks to check for side effects and blood work\n\u2022 Use condoms and safe practices during and after PEP until your final HIV test is negative\n\u2022 If you have ongoing risk for HIV, ask your doctor about PrEP (pre-exposure prophylaxis) \u2014 a daily medication to prevent HIV before exposure',
+            body: '\u2022 Take your medication at the same time every day\n\u2022 Complete all 28 days \u2014 do not stop early even if you feel fine\n\u2022 Someone from your care team should contact you within 24 hours to make sure you have your medicine and are tolerating it\n\u2022 You will need follow-up HIV blood tests at 4\u20136 weeks and again at 12 weeks after the exposure\n\u2022 Kidney and liver blood tests are usually repeated only if the first ones were abnormal or you have symptoms\n\u2022 Use condoms and safe practices during and after PEP until your final HIV test is negative\n\u2022 If you have ongoing risk for HIV, ask your doctor about PrEP (pre-exposure prophylaxis) \u2014 a daily medication to prevent HIV before exposure',
         },
     ],
     shareable: true,
@@ -4386,7 +4386,7 @@ const FT_ABX_SAFETY = {
     sections: [
         {
             heading: 'Generally Safe in All Trimesters',
-            body: '• **Amoxicillin** — first-line for UTI in pregnancy\n• **Cephalosporins** (cephalexin, ceftriaxone, cefazolin) — widely used, well-studied\n• **Penicillins** — extensive safety record\n• **Azithromycin** — safe for atypical coverage',
+            body: '• **Amoxicillin** — first-line for UTI in pregnancy\n• **Cephalosporins** (cephalexin, ceftriaxone, cefazolin) — widely used, well-studied\n• **Penicillins** — extensive safety record\n• **Azithromycin** — safe for atypical coverage\n• **Metronidazole** — low fetal risk; CDC treats symptomatic trichomoniasis or bacterial vaginosis at any stage of pregnancy [6]',
         },
         {
             heading: 'Use with Caution in First Trimester',
@@ -4394,7 +4394,7 @@ const FT_ABX_SAFETY = {
         },
         {
             heading: 'Avoid in Pregnancy',
-            body: '• **Fluoroquinolones** (ciprofloxacin, levofloxacin) — cartilage damage in animal studies; avoid if alternatives exist\n• **Tetracyclines** (doxycycline, minocycline) — tooth discoloration and bone growth effects after first trimester\n• **Aminoglycosides** (gentamicin) — ototoxicity risk; use only when benefits clearly outweigh risks (e.g., septic abortion)\n• **Metronidazole** — generally avoided in first trimester (conflicting data, likely safe but alternatives preferred)',
+            body: '• **Fluoroquinolones** (ciprofloxacin, levofloxacin) — cartilage damage in animal studies; avoid if alternatives exist\n• **Tetracyclines** (doxycycline, minocycline) — tooth discoloration and bone growth effects after first trimester\n• **Aminoglycosides** (gentamicin) — ototoxicity risk; use only when benefits clearly outweigh risks (e.g., septic abortion)',
         },
         {
             heading: 'UTI Treatment in Pregnancy',
@@ -4411,6 +4411,7 @@ const FT_ABX_SAFETY = {
         { num: 3, text: 'Kazemier BM, et al. Maternal and neonatal consequences of treated and untreated asymptomatic bacteriuria in pregnancy. Lancet Infect Dis. 2015;15(11):1324-1333.' },
         { num: 4, text: 'Guinto VT, De Guia B, Festin MR, et al. Different antibiotic regimens for treating asymptomatic bacteriuria in pregnancy. Cochrane Database Syst Rev. 2010;(9):CD007855.' },
         { num: 5, text: 'Pedigo R. First Trimester Pregnancy Emergencies. Emergency Medicine Practice. 2019;21(1):1-28.' },
+        { num: 6, text: 'Workowski KA, et al. Sexually Transmitted Infections Treatment Guidelines, 2021. MMWR Recomm Rep. 2021;70(4):1-187.' },
     ],
 };
 const FT_MISCARRIAGE_DISCHARGE = {
@@ -5223,7 +5224,7 @@ const HIV_DISCHARGE_INFO = {
         },
         {
             heading: 'Follow-Up Care',
-            body: '\u2022 See your HIV care provider within 1\u20132 weeks (or sooner if directed)\n\u2022 If you do not have an HIV provider, ask the ED staff for a referral\n\u2022 Keep all lab appointments \u2014 regular blood work monitors your treatment\n\u2022 If you were started on PEP, follow up in 3\u20137 days',
+            body: '\u2022 See your HIV care provider within 1\u20132 weeks (or sooner if directed)\n\u2022 If you do not have an HIV provider, ask the ED staff for a referral\n\u2022 Keep all lab appointments \u2014 regular blood work monitors your treatment\n\u2022 If you were started on PEP, someone should contact you within 24 hours; HIV blood tests are due at 4\u20136 weeks and 12 weeks after the exposure',
         },
         {
             heading: 'Important Reminders',
@@ -12202,7 +12203,7 @@ const DFSA_STEPS = {
         },
         {
             heading: 'Module 6: Prophylaxis & Disposition',
-            body: '• [STI prophylaxis](#/node/dfsa-sti-prophylaxis) — ceftriaxone + doxycycline + metronidazole (women)\n• [Emergency contraception](#/node/dfsa-pregnancy-prophylaxis) — ulipristal preferred\n• [HIV PEP assessment](#/node/dfsa-hiv-pep) — link to PEP consult\n• [Safe discharge](#/node/dfsa-safe-discharge) — screen for ongoing threat\n• [Follow-up plan](#/node/dfsa-disposition) — STI 2wk/3mo, hair 4-6wk',
+            body: '• [STI prophylaxis](#/node/dfsa-sti-prophylaxis) — ceftriaxone + doxycycline + metronidazole (women)\n• [Emergency contraception](#/node/dfsa-pregnancy-prophylaxis) — ulipristal preferred\n• [HIV PEP assessment](#/node/dfsa-hiv-pep) — link to PEP consult\n• [Safe discharge](#/node/dfsa-safe-discharge) — screen for ongoing threat\n• [Follow-up plan](#/node/dfsa-disposition) — HIV and syphilis 4-6wk and 3mo, hair 4-6wk',
         },
     ],
     citations: [
@@ -12345,7 +12346,7 @@ const DFSA_STI_REGIMENS = {
         },
         {
             heading: 'Cephalosporin Allergy',
-            body: '**Gonorrhea alternative:**\n• Gentamicin 240 mg IM \u00D7 1 dose + Azithromycin 2 g PO \u00D7 1 dose\nPregnant + cephalosporin allergy: avoid gentamicin; consult ID.\n\n**Chlamydia and trichomoniasis:** Same as standard (doxycycline; metronidazole for women only)\n\nIf IgE-mediated cephalosporin allergy, azithromycin + gentamicin avoids all beta-lactams.',
+            body: '**Gonorrhea alternative:**\n• Gentamicin 240 mg IM \u00D7 1 dose + Azithromycin 2 g PO \u00D7 1 dose\nPregnant + cephalosporin allergy: consult an infectious disease specialist or STD clinical expert. Use gentamicin with caution in pregnancy (risk of neonatal birth defects, nephrotoxicity, or ototoxicity).\n\n**Chlamydia and trichomoniasis:** Same as standard (doxycycline; metronidazole for women only)\n\nIf IgE-mediated cephalosporin allergy, azithromycin + gentamicin avoids all beta-lactams.',
         },
         {
             heading: 'Pregnancy Modifications',
@@ -12353,7 +12354,7 @@ const DFSA_STI_REGIMENS = {
         },
         {
             heading: 'Follow-Up Testing',
-            body: '• **2 weeks:** NAAT for GC/CT (nucleic acid amplification test)\n• **3 months:** Full STI panel — GC, CT, syphilis (RPR), HIV (4th gen), Hep B/C\n• **Test of cure** not routinely needed unless symptoms persist or pregnancy\n• **Pelvic exam** if symptoms develop (discharge, pain, bleeding)',
+            body: '• **Treated at the first visit:** test again only if symptoms\n• **Tests sent at the first visit:** follow up within 1 week for results\n• **Not treated and first tests negative:** repeat STI testing 1–2 weeks after the assault\n• **First tests negative and assailant infection not ruled out:** syphilis serology at 4–6 weeks and 3 months; HIV at 6 weeks and 3 months (on PEP: HIV Ag/Ab plus HIV RNA at 4–6 and 12 weeks)\n• **Test of cure** not routinely needed unless symptoms persist or pregnancy\n• **Pelvic exam** if symptoms develop (discharge, pain, bleeding)',
         },
     ],
     citations: [
@@ -12399,7 +12400,7 @@ const DFSA_PATIENT_HANDOUT = {
         },
         {
             heading: 'Follow-Up Appointments',
-            body: '**2 weeks:** STI testing and pregnancy test with your doctor or clinic\n**4-6 weeks:** Hair specimen collection (if applicable) and HIV test (if PEP started)\n**3 months:** Repeat full STI panel (gonorrhea, chlamydia, syphilis, HIV, Hepatitis)\n**6 months:** Final HIV test and Hepatitis B vaccine dose 3 (if started)\n\n**Complete all prescribed medications** — finish the full course of doxycycline (7 days) and/or HIV PEP medications (28 days) if prescribed.',
+            body: '**Within 24 hours:** if you started HIV PEP, your care team should contact you\n**Within 1 week:** if tests were sent today, get your results\n**2 weeks:** pregnancy test with your doctor or clinic\n**4-6 weeks:** blood tests (HIV, syphilis) and hair specimen collection (if applicable)\n**6 weeks:** HIV test (if you did not take PEP)\n**3 months:** repeat blood tests (HIV, syphilis)\n**Hepatitis B shots (if started):** second at 1-2 months, third at 4-6 months\n\nSee a doctor sooner for discharge, pain or bleeding. If you did not take the STI medicines, get tested again in 1-2 weeks.\n\n**Complete all prescribed medications** — finish the full course of doxycycline (7 days) and/or HIV PEP medications (28 days) if prescribed.',
         },
         {
             heading: 'Your Rights',

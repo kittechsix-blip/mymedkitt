@@ -3620,7 +3620,7 @@ export const STI_CDC_REGIMENS_CALCULATOR = {
     computeResult: (values) => {
         const p = values['pathogen'] || 1;
         const regimens = {
-            1: { first: 'Ceftriaxone 500mg IM × 1 (if ≥150kg: 1g)', alt: 'Gentamicin 240mg IM + Azithromycin 2g PO (cephalosporin allergy)', notes: 'Azithromycin no longer added routinely. Weight-based dosing ≥150kg.' },
+            1: { first: 'Ceftriaxone 500mg IM × 1 (if ≥150kg: 1g)', alt: 'Gentamicin 240mg IM + Azithromycin 2g PO (cephalosporin allergy)', notes: 'Azithromycin no longer added routinely. Weight-based dosing ≥150kg. Pregnant with cephalosporin allergy: consult an infectious disease specialist or STD clinical expert; use gentamicin with caution.' },
             2: { first: 'Doxycycline 100mg PO BID × 7d', alt: 'Azithromycin 1g PO × 1', notes: 'Doxy preferred for better efficacy. Azithromycin if pregnancy or compliance concern.' },
             3: { first: 'Women: metronidazole 500mg PO BID × 7d. Men: metronidazole 2g PO × 1', alt: 'Tinidazole 2g PO × 1 (avoid in pregnancy)', notes: 'Alcohol restriction during metronidazole is NOT evidence-based. Treat partners.' },
             4: { first: 'Metronidazole 500mg PO BID × 7d', alt: 'Metronidazole gel 0.75% intravaginally daily × 5d or Clindamycin cream 2% intravaginally QHS × 7d', notes: 'Partner treatment traditionally not recommended but 2025 RCT shows benefit (reduces recurrence 35% vs 63%).' },
@@ -3665,11 +3665,11 @@ export const STI_PREGNANCY_SAFETY_CALCULATOR = {
             1: { status: 'SAFE', notes: 'Ceftriaxone is first-line for gonorrhea in pregnancy. No dose adjustment needed.', color: '--color-decision-active' },
             2: { status: 'SAFE', notes: 'Azithromycin is safe in pregnancy. Use instead of doxycycline for chlamydia. 1g single dose.', color: '--color-decision-active' },
             3: { status: 'CONTRAINDICATED', notes: 'Doxycycline (and all tetracyclines) contraindicated in pregnancy. Causes fetal tooth discoloration and bone growth inhibition. Use azithromycin instead.', color: '--color-danger' },
-            4: { status: 'SAFE (2nd/3rd trimester)', notes: 'Metronidazole safe after first trimester. Can use in 1st trimester if benefits outweigh risks (no proven teratogenicity in humans). Alcohol restriction is a myth.', color: '--color-decision-active' },
+            4: { status: 'LOW RISK (any trimester)', notes: 'Low fetal risk; no evidence of teratogenicity. Symptomatic trichomoniasis or bacterial vaginosis: treat at any stage of pregnancy (CDC 2021). Alcohol does not need to be avoided.', color: '--color-decision-active' },
             5: { status: 'SAFE - REQUIRED', notes: 'Penicillin is the ONLY acceptable treatment for syphilis in pregnancy. If PCN allergic: DESENSITIZE. Do not use alternatives.', color: '--color-decision-active' },
             6: { status: 'SAFE', notes: 'Valacyclovir and acyclovir are safe in pregnancy. Use for HSV suppression starting at 36 weeks to prevent neonatal herpes.', color: '--color-decision-active' },
             7: { status: 'AVOID', notes: 'Fluoroquinolones (cipro, levo) should be avoided in pregnancy due to theoretical cartilage toxicity. Use alternatives.', color: '--color-danger' },
-            8: { status: 'USE WITH CAUTION', notes: 'Gentamicin may cause ototoxicity and nephrotoxicity in fetus with prolonged use. Single dose for GC in cephalosporin allergy is likely acceptable.', color: '--color-warning' },
+            8: { status: 'USE WITH CAUTION', notes: 'CDC 2021 cautions against gentamicin in pregnancy (risk of neonatal birth defects, nephrotoxicity, or ototoxicity). Gonorrhea with cephalosporin allergy in pregnancy: consult an infectious disease specialist or STD clinical expert.', color: '--color-warning' },
         };
         const s = safety[med];
         return { value: s.status, label: getMedName(med), description: s.notes, colorVar: s.color };

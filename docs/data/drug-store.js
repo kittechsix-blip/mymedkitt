@@ -1112,7 +1112,7 @@ const BIKTARVY = {
         'HBV co-infection \u2014 severe hepatitis flare may occur upon discontinuation (contains FTC/TAF, active against HBV)',
         'Drug interactions \u2014 avoid polyvalent cation-containing antacids within 2 hours',
     ],
-    monitoring: 'Renal function (BMP) at baseline and 2 weeks. HIV testing at baseline, 4\u20136 weeks, and 3 months.',
+    monitoring: 'PEP: creatinine, AST, ALT, HIV Ag/Ab, hepatitis B serology and pregnancy test at baseline; HIV Ag/Ab plus HIV RNA at 4\u20136 weeks and 12 weeks. Repeat creatinine and liver tests only if baseline abnormal or symptoms. HIV treatment: renal function (BMP) at baseline and 2 weeks.',
     notes: 'Preferred single-tablet PEP regimen per 2025 CDC guidelines. High barrier to resistance. Well tolerated with low discontinuation rates. TAF has less renal/bone toxicity than TDF.',
     citations: [
         'Tanner MR, et al. Antiretroviral PEP After Sexual, IDU, or Other Nonoccupational Exposure to HIV. MMWR. 2025;74(1):1-56.',
@@ -1759,7 +1759,7 @@ const CEFTRIAXONE = {
         },
         {
             indication: 'Sexual assault STI prophylaxis',
-            regimen: '500 mg IM \u00D7 1 dose (1 g if 150 kg or more). Empiric gonorrhea prophylaxis post-sexual assault. Administer in ED. Cephalosporin allergy alternative: Gentamicin 240 mg IM \u00D7 1 + Azithromycin 2 g PO \u00D7 1. Pregnant + cephalosporin allergy: avoid gentamicin; consult ID. CDC STI Guidelines 2021.',
+            regimen: '500 mg IM \u00D7 1 dose (1 g if 150 kg or more). Empiric gonorrhea prophylaxis post-sexual assault. Administer in ED. Cephalosporin allergy alternative: Gentamicin 240 mg IM \u00D7 1 + Azithromycin 2 g PO \u00D7 1. Pregnant + cephalosporin allergy: consult an infectious disease specialist or STD clinical expert. Use gentamicin with caution in pregnancy (risk of neonatal birth defects, nephrotoxicity, or ototoxicity). CDC STI Guidelines 2021.',
         },
         {
             indication: 'Acute otitis media \u2014 treatment failure / vomiting',
@@ -1900,7 +1900,7 @@ const DARUNAVIR = {
         'Multiple CYP3A4 drug interactions \u2014 review full medication list',
         'Skin rash \u2014 including rare Stevens-Johnson syndrome',
     ],
-    monitoring: 'LFTs at baseline and 2 weeks. Renal function. HIV testing at baseline, 4\u20136 weeks, and 3 months.',
+    monitoring: 'PEP: creatinine, AST, ALT and HIV Ag/Ab at baseline; HIV Ag/Ab plus HIV RNA at 4\u20136 weeks and 12 weeks. Repeat creatinine and liver tests if baseline abnormal or symptoms; closer monitoring with hepatitis B or C. HIV treatment: LFTs at baseline and 2 weeks, renal function.',
     notes: 'Alternative 3rd agent for PEP when INSTI-based regimen cannot be used. Must be boosted with ritonavir. Higher pill burden and more drug interactions than dolutegravir.',
     citations: [
         'Tanner MR, et al. Antiretroviral PEP After Sexual, IDU, or Other Nonoccupational Exposure to HIV. MMWR. 2025;74(1):1-56.',
@@ -2838,7 +2838,7 @@ const DOLUTEGRAVIR = {
         'Insomnia and neuropsychiatric effects \u2014 reported in some patients',
         'Weight gain \u2014 observed with long-term INSTI use',
     ],
-    monitoring: 'HIV testing at baseline, 4\u20136 weeks, and 3 months. Renal function if on TDF backbone.',
+    monitoring: 'PEP: creatinine, AST, ALT, HIV Ag/Ab, hepatitis B serology and pregnancy test at baseline; HIV Ag/Ab plus HIV RNA at 4\u20136 weeks and 12 weeks. Repeat creatinine and liver tests only if baseline abnormal or symptoms.',
     notes: 'Preferred 3rd agent for PEP when used with a TAF/FTC or TDF/FTC backbone. High barrier to resistance. Well tolerated. Safe in pregnancy.',
     citations: [
         'Tanner MR, et al. Antiretroviral PEP After Sexual, IDU, or Other Nonoccupational Exposure to HIV. MMWR. 2025;74(1):1-56.',
@@ -4878,7 +4878,7 @@ const METRONIDAZOLE = {
         },
         {
             indication: 'Pregnancy',
-            regimen: '500 mg PO TID × 10 days. FDA Category B \u2014 use after first trimester when benefits outweigh risks. Coordinate with OB/GYN.',
+            regimen: '500 mg PO TID × 10 days. FDA Category B \u2014 use after first trimester when benefits outweigh risks. Coordinate with OB/GYN. For trichomoniasis or bacterial vaginosis, CDC 2021 does not require waiting until after the first trimester.',
         },
         {
             indication: 'Sexual assault STI prophylaxis',
@@ -4887,13 +4887,12 @@ const METRONIDAZOLE = {
         { indication: 'Diverticulitis (adult)', regimen: '500 mg PO or IV every 8 hours, with ciprofloxacin or ceftriaxone. Duration by clinical response.' },
     ],
     contraindications: [
-        'First trimester of pregnancy (relative)',
-        'Concurrent alcohol use \u2014 disulfiram-like reaction',
         'Concurrent disulfiram use within past 2 weeks',
         'Known hypersensitivity to nitroimidazoles',
     ],
     cautions: [
-        'Disulfiram-like reaction with alcohol \u2014 strictly avoid alcohol during treatment and for 3 days after',
+        'Alcohol does not need to be avoided (CDC STI Treatment Guidelines 2021)',
+        'Pregnancy: low fetal risk. Symptomatic trichomoniasis or bacterial vaginosis may be treated at any stage (CDC 2021)',
         'Can cause nausea and vomiting \u2014 problematic in GI illness',
         'Increases warfarin, phenytoin, and phenobarbital levels',
         'Peripheral neuropathy with prolonged use',
@@ -4903,6 +4902,7 @@ const METRONIDAZOLE = {
     notes: 'Alternative to vancomycin for non-severe C. difficile infection. First-line empiric therapy for persistent diarrhea (2-4 weeks) targeting Giardia. For fulminant C. difficile, used IV in combination with oral/rectal vancomycin. No longer recommended as sole first-line for C. difficile per 2017 IDSA/SHEA guidelines.',
     citations: [
         'McDonald LC, et al. Clinical Practice Guidelines for Clostridium difficile Infection in Adults and Children: 2017 Update by IDSA and SHEA. Clin Infect Dis. 2018;66(7):987-994.',
+        'Workowski KA, et al. Sexually Transmitted Infections Treatment Guidelines, 2021. MMWR Recomm Rep. 2021;70(4):1-187.',
         'Burg MD, Hovanessian HC. Diarrhea: Identifying Serious Illness and Providing Relief. Emergency Medicine Practice. 2004;6(7):1-24.',
     ],
 };
@@ -6961,19 +6961,20 @@ const TDF_FTC = {
     dosing: [
         {
             indication: 'HIV PEP (backbone)',
-            regimen: '1 tablet (300/200 mg) PO once daily x 28 days. Combine with dolutegravir 50 mg daily or darunavir/ritonavir. Take with or without food.',
+            regimen: '1 tablet (300/200 mg) PO once daily x 28 days. Combine with dolutegravir 50 mg daily or darunavir/ritonavir. Take with or without food. CrCl 30\u201349: a TAF regimen is preferred; if used, 1 tablet every 48 hours. CrCl below 30 or hemodialysis: not recommended.',
         },
     ],
     contraindications: [
-        'CrCl <60 mL/min for TDF-based formulations (nephrotoxic)',
+        'PrEP: CrCl below 60 mL/min',
+        'CrCl below 30 mL/min or on hemodialysis: do not use the combined tablet',
     ],
     cautions: [
-        'Renal toxicity (TDF) \u2014 monitor creatinine at baseline and 2 weeks; avoid if CrCl <60',
+        'Renal toxicity (TDF). PEP (CDC 2025): CrCl 50 or more, standard daily dose; CrCl 30\u201349, a TAF regimen is preferred, and dose-reduced TDF/FTC (1 tablet every 48 hours) is an alternative',
         'Bone mineral density decrease \u2014 TDF associated with bone loss (TAF-based alternatives preferred if risk factors)',
         'Lactic acidosis / hepatomegaly with steatosis \u2014 rare NRTI class effect',
         'HBV co-infection \u2014 severe hepatitis flare may occur upon discontinuation (both FTC and TDF active against HBV)',
     ],
-    monitoring: 'Renal function at baseline and 2 weeks. HIV testing at baseline, 4\u20136 weeks, and 3 months. HBV serology at baseline.',
+    monitoring: 'PEP: creatinine, AST, ALT, HIV Ag/Ab, hepatitis B serology and pregnancy test at baseline; HIV Ag/Ab plus HIV RNA at 4\u20136 weeks and 12 weeks. Repeat creatinine and liver tests only if baseline abnormal or symptoms. PrEP: HIV testing and creatinine clearance on the PrEP schedule. HIV treatment: renal function at baseline and 2 weeks.',
     notes: 'Preferred dual-NRTI backbone for PEP when used with a 3rd agent (dolutegravir or darunavir/r). Also used for PrEP. TAF-based alternatives (e.g., Biktarvy, Descovy) have less renal/bone toxicity.',
     citations: [
         'Tanner MR, et al. Antiretroviral PEP After Sexual, IDU, or Other Nonoccupational Exposure to HIV. MMWR. 2025;74(1):1-56.',
