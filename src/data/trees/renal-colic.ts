@@ -60,7 +60,7 @@ export const RENAL_COLIC_NODES: DecisionNode[] = [
     type: 'result',
     module: 1,
     title: 'Suspected Infected Obstruction: Drain Urgently',
-    body: 'Obtain urine/blood cultures when feasible without delaying treatment. Start appropriate IV antibiotics and resuscitation, and contact urology immediately for urgent drainage. Do not await culture confirmation or rely on antibiotics alone.\n\n[Sepsis](#/tree/sepsis) | [Pyelonephritis antibiotics](#/tree/adult-uti/node/uti-pyelonephritis) | [Drainage options](#/info/renal-colic-procedures)',
+    body: 'Obtain urine/blood cultures when feasible without delaying treatment. Start appropriate IV antibiotics and resuscitation, and contact urology immediately for urgent drainage. Do not await culture confirmation or rely on antibiotics alone.\n\n[Sepsis](#/tree/sepsis) | [Pyelonephritis antibiotics](#/tree/adult-uti/node/uti-pyelonephritis) | [Drainage options](#/info/renal-colic-procedures) | [Gas in the kidney on CT](#/tree/adult-uti/node/uti-epn)',
     citation: [
       1,
       10

@@ -199,6 +199,9 @@ export const FEVER_HUB_NODES = [
             { label: 'Stable: pick a diagnosis', description: 'Differential by findings, with consult links', next: 'fev-ddx' },
             { label: 'None of these fit, stable: well-appearing, no red flags', description: 'Observe or discharge criteria', next: 'fev-negative' },
         ],
+        calculatorLinks: [
+            { id: 'adult-uti', kind: 'tree', node: 'uti-epn', label: 'Gas in the Kidney on CT' },
+        ],
         citation: [1],
         safetyLevel: 'critical',
     },

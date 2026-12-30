@@ -584,6 +584,7 @@ export const TRANSPLANT_PATIENT_ED_NODES = [
         calculatorLinks: [
             { "id": "sepsis", "label": "Sepsis: fever, shock", "kind": "tree", "node": "sepsis-start" },
             { "id": "adult-uti", "label": "Adult UTI: pyelonephritis care", "kind": "tree", "node": "uti-pyelonephritis" },
+            { "id": "adult-uti", "label": "Gas in the kidney on CT", "kind": "tree", "node": "uti-epn" },
             { "id": "pneumonia", "label": "Pneumonia: lung infection", "kind": "tree", "node": "pna-start" },
             { "id": "hiv", "label": "HIV: Pneumocystis node", "kind": "tree", "node": "hiv-pulm-oi" },
         ],

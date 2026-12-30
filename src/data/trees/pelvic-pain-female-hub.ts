@@ -299,7 +299,7 @@ export const PELVIC_PAIN_FEMALE_HUB_NODES: DecisionNode[] = [
     type: 'result',
     module: 3,
     title: 'Urinary / Kidney Causes',
-    body: 'Open [UTI-Adult](#/tree/adult-uti) when infection fits.\n\n**Consider:** pyelonephritis, infected stone, renal colic, urinary retention, urethritis/cervicitis overlap. Fever with obstruction, solitary kidney, pregnancy, AKI, uncontrolled pain/vomiting, or sepsis physiology needs escalation.\n\nUA can be contaminated by vaginal bleeding/discharge. Interpret with symptoms, microscopy, culture, and imaging when stone/obstruction is plausible.',
+    body: 'Open [UTI-Adult](#/tree/adult-uti) when infection fits. [Gas in the kidney on CT](#/tree/adult-uti/node/uti-epn).\n\n**Consider:** pyelonephritis, infected stone, renal colic, urinary retention, urethritis/cervicitis overlap. Fever with obstruction, solitary kidney, pregnancy, AKI, uncontrolled pain/vomiting, or sepsis physiology needs escalation.\n\nUA can be contaminated by vaginal bleeding/discharge. Interpret with symptoms, microscopy, culture, and imaging when stone/obstruction is plausible.',
     recommendation: 'Do not miss infected obstructing stone or pyelonephritis masquerading as pelvic pain.',
     citation: [1, 10],
     safetyLevel: 'warning',

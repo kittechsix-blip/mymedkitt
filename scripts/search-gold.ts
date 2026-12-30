@@ -11,6 +11,15 @@
 import type { GoldQuestion } from './search-heldout.ts';
 
 export const GOLD: GoldQuestion[] = [
+  // Emphysematous pyelonephritis (2026-12-30)
+  { q: 'emphysematous pyelonephritis', expect: ['node:adult-uti/uti-epn'] },
+  { q: 'emphysematous pyelonephritis CT classification and treatment', expect: ['node:adult-uti/uti-epn-ct', 'node:adult-uti/uti-epn-treat'] },
+  { q: 'emphysematous pyelonephritis treatment', expect: ['node:adult-uti/uti-epn-treat', 'node:adult-uti/uti-epn'] },
+  { q: 'renal gas diabetic', expect: ['node:adult-uti/uti-epn'] },
+  { q: 'Huang Tseng classification', expect: ['node:adult-uti/uti-epn-ct'] },
+  { q: 'emphysematous cystitis', expect: ['node:adult-uti/uti-gas-mimics'] },
+  { q: 'emphysematous pyelitis', expect: ['node:adult-uti/uti-gas-mimics'] },
+  { q: 'percutaneous drainage kidney infection', expect: ['node:adult-uti/uti-epn-treat'] },
   // OB Calculator. Short forms (GTPAL, EDD, LMP, G P) are Home title-search names, checked in ob-calculator.dom.test.mjs.
   { q: 'OB calculator', expect: ['calc:ob-calculator'] },
   { q: 'gravida para', expect: ['calc:ob-calculator'] },

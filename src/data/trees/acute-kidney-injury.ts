@@ -77,7 +77,7 @@ export const ACUTE_KIDNEY_INJURY_NODES: DecisionNode[] = [
     type: 'info',
     module: 3,
     title: 'Relieve the Obstruction',
-    body: '**Bladder:** catheter. [Urinary Retention](#/tree/urinary-retention)\n\n**Kidney or ureter:** call urology. Call immediately for any of these [2]\n\n• Infected, obstructed kidney\n• Obstructed single kidney\n• Both sides obstructed\n• A complication of AKI caused by the obstruction\n\nNephrostomy or stent: as soon as possible, within 12 hours of diagnosis. [2]\n\nSeptic with a blocked kidney: antibiotics and drainage. [Sepsis](#/tree/sepsis)',
+    body: '**Bladder:** catheter. [Urinary Retention](#/tree/urinary-retention)\n\n**Kidney or ureter:** call urology. Call immediately for any of these [2]\n\n• Infected, obstructed kidney\n• Obstructed single kidney\n• Both sides obstructed\n• A complication of AKI caused by the obstruction\n\nNephrostomy or stent: as soon as possible, within 12 hours of diagnosis. [2]\n\nSeptic with a blocked kidney: antibiotics and drainage. [Sepsis](#/tree/sepsis)\n\n[Gas in the kidney on CT](#/tree/adult-uti/node/uti-epn)',
     citation: [2],
     next: 'aki-drugs',
     summary: 'Drain it; an infected blocked kidney needs urology now',

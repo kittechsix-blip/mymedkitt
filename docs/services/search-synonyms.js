@@ -287,6 +287,12 @@ const NONFATAL_SUBMERSION = new Set([
     'submersion-asymptomatic', 'submersion-observation-ed', 'submersion-observation-admit',
     'submersion-resp-treatment', 'submersion-icu-monitoring', 'submersion-disposition-critical',
 ]);
+const EPN_SEARCH_WORDS = {
+    'uti-epn': ['EPN', 'gas in kidney', 'gas in kidney on CT', 'kidney gas', 'renal gas', 'renal gas diabetic'],
+    'uti-epn-ct': ['Huang Tseng classification', 'Wan classification'],
+    'uti-epn-treat': ['emphysematous pyelonephritis treatment', 'EPN treatment', 'percutaneous drainage kidney infection'],
+    'uti-gas-mimics': ['emphysematous cystitis', 'emphysematous pyelitis', 'gas in bladder', 'gas in bladder wall'],
+};
 /** Standard bedside abbreviations, added to any page that spells out the long form. */
 function standardAbbreviations(text) {
     const out = [];
@@ -319,6 +325,9 @@ export function withSearchVocabulary(input) {
         if ((n.treeId === 'dfsa-workup' && n.id === 'dfsa-sti-prophylaxis') || (n.treeId === 'sti-comprehensive' && n.id === 'sti-sexual-assault'))
             keywords.push('sexual assault antibiotics', 'sexual assault STI treatment');
         const text = [n.title, n.summary, n.body, n.recommendation].join(' ');
+        // Emphysematous pyelonephritis, by the words typed with the CT open: none of them is how the card titles are written.
+        if (n.treeId === 'adult-uti' && EPN_SEARCH_WORDS[n.id])
+            keywords.push(...EPN_SEARCH_WORDS[n.id]);
         // Question search only: a plain "snowstorm" keeps opening the eye page it opens today.
         // Expand standalone abbreviations across conditions, keeping the named condition in the question.
         if (/\bBP\b/.test(text))

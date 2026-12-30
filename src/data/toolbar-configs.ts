@@ -2704,6 +2704,7 @@ export const TOOLBAR_CONFIGS: Record<string, ToolbarItem[]> = {
     { id: 'classify', label: 'Classify', icon: '📋', action: 'overlay', target: 'uti-classification' },
     { id: 'special', label: 'Special', icon: '⚠️', action: 'overlay', target: 'uti-special-pops' },
     { id: 'resistant', label: 'Resistant', icon: '🦠', action: 'jump', target: 'uti-resistant-start' },
+    { id: 'kidney-gas', label: 'Kidney Gas', icon: '🩻', action: 'jump', target: 'uti-epn' },
   ],
   // ---------------------------------------------------------------
   // Thrombocytopenia

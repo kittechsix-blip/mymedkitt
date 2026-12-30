@@ -185,6 +185,7 @@ export const ADULT_UTI_NODES = [
             { label: 'Male UTI', description: 'Consider prostatitis', next: 'uti-male' },
             { label: 'Catheter-Associated', description: 'CAUTI management', next: 'uti-cauti' },
             { label: 'Standard Complicated', description: 'Treat with FQ or culture-guided', next: 'uti-fluoroquinolones' },
+            { label: 'Gas in the Kidney on CT', description: 'Emphysematous pyelonephritis', next: 'uti-epn', urgency: 'critical' },
         ],
         summary: 'Route complicated UTI: male (consider prostatitis), catheter-associated (remove/change first), standard complicated',
     },
@@ -193,7 +194,7 @@ export const ADULT_UTI_NODES = [
         type: 'info',
         module: 3,
         title: 'Pyelonephritis',
-        body: '**Pyelonephritis** = upper urinary tract infection involving kidney parenchyma. [8][9]\n\n**Clinical Features:**\n• Fever (≥38°C / 100.4°F)\n• Flank pain\n• CVA tenderness\n• Nausea/vomiting\n• ± Cystitis symptoms\n\n**Labs:**\n• UA with culture (always)\n• CBC (leukocytosis)\n• BMP (creatinine)\n• Blood cultures if septic\n\n**Imaging:**\n• NOT routine for uncomplicated pyelo\n• CT if:\n  - No improvement in 48-72h\n  - Suspected obstruction (stone)\n  - Diabetic (emphysematous pyelo)\n  - Immunocompromised\n  - Suspected abscess\n\n**Treatment Duration:**\n• Outpatient: 5-7 days (FQ) or 10-14 days (TMP-SMX)\n• Inpatient: 10-14 days total',
+        body: '**Pyelonephritis** = upper urinary tract infection involving kidney parenchyma. [8][9]\n\n**Clinical Features:**\n• Fever (≥38°C / 100.4°F)\n• Flank pain\n• CVA tenderness\n• Nausea/vomiting\n• ± Cystitis symptoms\n\n**Labs:**\n• UA with culture (always)\n• CBC (leukocytosis)\n• BMP (creatinine)\n• Blood cultures if septic\n\n**Imaging:**\n• NOT routine for uncomplicated pyelo\n• CT if:\n  - No improvement in 48-72h\n  - Suspected obstruction (stone)\n  - Diabetic ([emphysematous pyelo](#/node/uti-epn))\n  - Immunocompromised\n  - Suspected abscess\n\n**Treatment Duration:**\n• Outpatient: 5-7 days (FQ) or 10-14 days (TMP-SMX)\n• Inpatient: 10-14 days total',
         citation: [8, 9],
         next: 'uti-pyelo-disposition',
         summary: 'Fever + flank pain + CVA tenderness — always culture; CT only if no improvement at 48-72h, DM, or suspected abscess',
@@ -207,6 +208,7 @@ export const ADULT_UTI_NODES = [
         options: [
             { label: 'Outpatient Treatment', description: 'Tolerating PO, no sepsis, reliable follow-up', next: 'uti-pyelo-outpatient' },
             { label: 'Inpatient Treatment', description: 'Septic, vomiting, pregnant, unreliable', next: 'uti-pyelo-inpatient' },
+            { label: 'Gas in the Kidney on CT', description: 'Emphysematous pyelonephritis', next: 'uti-epn', urgency: 'critical' },
         ],
         summary: 'Outpatient if tolerating PO, no sepsis, not pregnant, reliable follow-up — otherwise admit for IV antibiotics',
     },
@@ -230,6 +232,57 @@ export const ADULT_UTI_NODES = [
         citation: [8, 9],
         next: 'uti-disposition-pyelo',
         summary: 'Admit for IV FQ/ceftriaxone/gentamicin+ampicillin; step-down to PO when afebrile 24-48h and tolerating PO',
+    },
+    {
+        id: 'uti-epn',
+        type: 'info',
+        module: 3,
+        title: 'Emphysematous Pyelonephritis',
+        body: '**Act now if sick**\n• Resuscitate. If septic, give antibiotics within 1 hour [25]\n• Call urology and interventional radiology now for drainage [18][21]\n• No stone or hydronephrosis is needed to drain [21]\n• ICU for shock or organ failure that does not respond to medical treatment [19]\n\n**Sick means any of** [17]\n• Shock\n• Low platelets\n• Acute kidney injury\n• Altered consciousness\n• Class 3 or 4 with 2 or more of these: drainage plus antibiotics failed far more often (92% vs 15%). Have urology plan the next step now [17]\n\n**Suspect it**\n• Diabetic with UTI and worsening kidney function [27]\n• Sepsis, or still febrile at 48 to 72 hours [24]\n• Looks like any severe pyelonephritis [28]. Crepitus is uncommon (2 of 26 patients) [29]\n\n**Image**\n• CT without contrast is generally enough to see the gas, so there is no creatinine to wait for [23]\n• Plain film and ultrasound miss many (accuracy about 53% and 68%) [19]\n• Pregnant: ultrasound or MRI first [24]. Ultrasound can miss it, so go on to MRI or CT if still suspected [38]\n\n**Evidence**\n• Drainage rests on retrospective case series, with no trial. EAU 2026 and the IDSA 2025 guideline page give no treatment advice specific to this infection [19][24][26]',
+        citation: [17, 18, 19, 21, 23, 24, 25, 26, 27, 28, 29, 38],
+        options: [
+            { label: 'Sick: Drain and Treat', description: 'Shock, low platelets, kidney injury or altered consciousness. No stone needed to drain', next: 'uti-epn-treat', urgency: 'critical' },
+            { label: 'CT Classes', description: 'Huang and Tseng 1 to 4', next: 'uti-epn-ct' },
+            { label: 'Gas Only in Bladder or Collecting System', description: 'Emphysematous cystitis, pyelitis, other causes', next: 'uti-gas-mimics' },
+        ],
+        summary: 'Gas in the kidney and sick: resuscitate, antibiotics within 1 hour, call urology and IR to drain now',
+        safetyLevel: 'critical',
+    },
+    {
+        id: 'uti-epn-ct',
+        type: 'info',
+        module: 3,
+        title: 'Emphysematous Pyelonephritis: CT Classes',
+        body: '**Huang and Tseng**\n\n| Class | CT shows | Usual treatment |\n|---|---|---|\n| 1 | Gas in the collecting system only | Antibiotics; drain if obstructed. The original series drained its survivors [17][35] |\n| 2 | Gas in kidney tissue, none beyond the kidney | Antibiotics and drain [17]. Antibiotics alone if not sick and not obstructed [31] |\n| 3A | Gas or abscess into the perinephric space | Antibiotics and drain. 2 or more risk factors: often fails [17] |\n| 3B | Gas or abscess into the pararenal space | Antibiotics and drain, as for 3A [17] |\n| 4 | Both kidneys, or a solitary kidney | Antibiotics and drain before any nephrectomy [31] |\n\n• Perinephric: between the renal capsule and Gerota fascia. Pararenal: beyond the fascia or into nearby tissue such as psoas [28]\n• Risk factors: low platelets, acute kidney injury, altered consciousness, shock [17]\n\n**Wan** [30]\n• Type I: tissue destruction with no fluid, or streaky or mottled gas. Mortality 69% (pooled 31.9%) [19][30]\n• Type II: renal or perirenal fluid with bubbly or loculated gas, or gas in the collecting system. Mortality 18% (pooled 13.3%) [19][30]\n\n**Mortality by Huang and Tseng class**\n• Pooled: 5% for classes 1 and 2, 29.5% for classes 3 and 4 [19]\n• Death rates for each single class in the original paper were not read; only its abstract was [17]\n\n**Transplant kidney**\n• A separate 3-stage system applies. All stage 3 patients in one report had transplant nephrectomy. Call the transplant team [40]',
+        citation: [17, 19, 28, 30, 31, 35, 40],
+        next: 'uti-epn-treat',
+        summary: 'Class 1: collecting system. Class 2: kidney tissue. Class 3: beyond the kidney. Class 4: both or solitary.',
+    },
+    {
+        id: 'uti-epn-treat',
+        type: 'info',
+        module: 3,
+        title: 'Emphysematous Pyelonephritis: Drainage, Antibiotics, Nephrectomy',
+        body: '**Drainage**\n• Percutaneous drain, CT guided and large bore; more than one if loculated [21]\n• Critically ill: nephrostomy before ureteral stent [22]. The best route is not settled [21]\n• Obstructed: relieve it with a stent or nephrostomy as well [39]\n• Keep the drain until repeat CT shows resolution [21]\n• Still febrile or unstable: repeat CT, drain again, change antibiotics [22]\n• This rests on retrospective case series, with no trial [18][19]\n\n**Antibiotics alone**\n• Class 1 or 2 with no obstruction, and no shock, low platelets, altered consciousness or dialysis [31]\n• Class 1 is disputed: antibiotics alone if not obstructed [35][36], but the original series drained its class 1 and 2 survivors [17]\n\n**Antibiotic choice**\n• Third or fourth generation cephalosporin, or carbapenem [21][22]\n• Carbapenem if prior admission and antibiotics, emergency dialysis or DIC [22]\n• Avoid empiric fluoroquinolones [21][22] and gentamicin [22]. The pyelonephritis card lists both, and IDSA 2025 allows fluoroquinolones for urinary sepsis in general [26]\n• Length not studied; one review advises 2 weeks [21]\n• Control glucose with insulin [21]\n\n**Nephrectomy**\n• Not the first step: use it when drainage and medical treatment fail [19][21]\n• Some differ: nephrectomy for 2 or more risk factors (Huang, as quoted in [32]), or emergency nephrectomy for shock with low platelets needing dialysis [33]\n• After failed drainage, 7 of 8 survived nephrectomy in one series [17]; pooled, over 27% died [20]\n\n**Deaths by approach**\n\n| Approach | 2008 [18] | 2014 [19] | 2022 [20] |\n|---|---|---|---|\n| Antibiotics alone | 50% | 15% | 9.7% |\n| Drain and antibiotics | 13.5% | 13.8% | 10% |\n| Emergency nephrectomy | 25% | 33% | 26% |\n\n• All retrospective; the sickest often had surgery or antibiotics alone. The 2014 review found no difference between drain and antibiotics alone [19]\n\n**Timing and disposition**\n• No drainage time target exists for this infection. Surviving Sepsis 2026 suggests source control ideally within 6 hours (very low certainty) [25]\n• Admit. ICU for shock or organ failure that does not respond to medical treatment [19]\n• No urology or interventional radiology on site: transfer urgently, as in a published case [34]',
+        citation: [17, 18, 19, 20, 21, 22, 25, 26, 31, 32, 33, 34, 35, 36, 39],
+        options: [
+            { label: 'Antibiotics: Sepsis, Resistance Possible', description: 'Empiric regimen', next: 'uti-resistant-sepsis' },
+            { label: 'Antibiotics: ESBL', description: 'E. coli and Klebsiella', next: 'uti-resistant-esbl' },
+            { label: 'Antibiotics: Inpatient Pyelonephritis', description: 'IV options', next: 'uti-pyelo-inpatient' },
+        ],
+        summary: 'Sick: percutaneous drain plus antibiotics now; nephrectomy if drainage and medical treatment fail',
+        safetyLevel: 'critical',
+    },
+    {
+        id: 'uti-gas-mimics',
+        type: 'result',
+        module: 3,
+        title: 'Gas in the Bladder or Collecting System',
+        body: '**Emphysematous cystitis** (gas in the bladder wall or bladder)\n• Antibiotics, bladder catheter, glucose control [36][37]\n• Surgery if that fails or the bladder perforates [36]\n• Mortality about 7% to 10% [36][37]\n\n**Emphysematous pyelitis** (gas in the collecting system only)\n• Antibiotics alone if not obstructed [35]\n• Obstructed: drain [39]\n• Both kidneys or a solitary kidney counts as class 4 [17]\n• Gas in kidney tissue is not pyelitis; it usually needs drainage or nephrectomy [35]\n\n**Gas that is not infection**\n• Recent surgery, biopsy, bladder catheter or nephrostomy [23]\n• Air refluxed during instrumentation, or urinary diversion into bowel [23]\n• Fistula to bowel [23][36]\n• After tumor ablation or embolization [36]\n\n[Gas in the kidney tissue: Emphysematous Pyelonephritis](#/node/uti-epn)',
+        recommendation: 'Confirm the kidney tissue is spared. Bladder gas: antibiotics and catheter. Collecting system gas: antibiotics, and drain if obstructed.',
+        confidence: 'recommended',
+        citation: [17, 23, 35, 36, 37, 39],
+        summary: 'Emphysematous cystitis and pyelitis: antibiotics and drainage; exclude gas from instruments or fistula',
     },
     // =====================================================================
     // MODULE 4: ANTIBIOTIC SELECTION
@@ -396,7 +449,7 @@ export const ADULT_UTI_NODES = [
         type: 'result',
         module: 6,
         title: 'Disposition - Pyelonephritis',
-        body: '**Pyelonephritis Disposition:** [8][9]\n\n**Outpatient Criteria:**\n• Uncomplicated pyelonephritis\n• Non-pregnant\n• Able to tolerate PO fluids and medications\n• No vomiting\n• No sepsis\n• Reliable follow-up within 24-48h\n• Home support available\n\n**Outpatient Regimen:**\n• FQ x 5-7 days (ciprofloxacin or levofloxacin), OR\n• TMP-SMX x 14 days (if susceptible, give ceftriaxone 1g IM first)\n• Anti-emetic as needed\n• Ensure culture sent\n\n**Admission Criteria:**\n• Pregnancy\n• Sepsis\n• Unable to tolerate PO\n• Significant comorbidities\n• Failed outpatient therapy\n• Obstruction suspected\n• Unreliable follow-up\n\n**Red Flags Requiring Imaging:**\n• No improvement in 48-72h\n• Diabetes (emphysematous pyelo)\n• Known kidney stones\n• History of urosepsis',
+        body: '**Pyelonephritis Disposition:** [8][9]\n\n**Outpatient Criteria:**\n• Uncomplicated pyelonephritis\n• Non-pregnant\n• Able to tolerate PO fluids and medications\n• No vomiting\n• No sepsis\n• Reliable follow-up within 24-48h\n• Home support available\n\n**Outpatient Regimen:**\n• FQ x 5-7 days (ciprofloxacin or levofloxacin), OR\n• TMP-SMX x 14 days (if susceptible, give ceftriaxone 1g IM first)\n• Anti-emetic as needed\n• Ensure culture sent\n\n**Admission Criteria:**\n• Pregnancy\n• Sepsis\n• Unable to tolerate PO\n• Significant comorbidities\n• Failed outpatient therapy\n• Obstruction suspected\n• Unreliable follow-up\n\n**Red Flags Requiring Imaging:**\n• No improvement in 48-72h\n• Diabetes ([emphysematous pyelo](#/node/uti-epn))\n• Known kidney stones\n• History of urosepsis',
         recommendation: 'If outpatient: FQ x 5-7 days, anti-emetic, culture, 24-48h follow-up. If admission criteria met: IV antibiotics until afebrile 24-48h, then PO step-down.',
         confidence: 'recommended',
         citation: [8, 9],
@@ -477,9 +530,12 @@ export const ADULT_UTI_NODES = [
         type: 'info',
         module: 7,
         title: 'Sepsis with Resistant UTI',
-        body: '**Urosepsis with Suspected Resistant Organism:** [13][14]\n\n**Empiric Therapy (before culture results):**\n\n**Standard Approach:**\n• [Vancomycin](#/drug/vancomycin/sepsis) 15-20mg/kg IV q8-12h\n  PLUS\n• [Meropenem](#/drug/meropenem/sepsis) 1g IV q8h\n  (or extended infusion 2g over 3 hours q8h for critical illness)\n\n**Rationale:** Covers gram-positive (including VRE with vanco) + broad gram-negative + ESBL\n\n**If Pseudomonas Concern (catheter, hospital-acquired):**\n• Add **tobramycin** 5mg/kg IV x1 or switch to [Cefepime](#/drug/cefepime/sepsis) 2g IV q8h + vanco\n\n**De-escalation:**\n• Once sensitivities available, narrow based on culture\n• See organism-specific nodes for targeted therapy\n\n**Sepsis Bundle:**\n• Lactate\n• Blood cultures x 2\n• Broad-spectrum antibiotics within 1 hour\n• Fluid resuscitation (30mL/kg crystalloid)\n• Vasopressors if hypotensive despite fluids\n\n**Imaging:**\n• CT abdomen/pelvis if concern for abscess or obstruction\n• Especially if diabetic (emphysematous pyelonephritis)',
+        body: '**Urosepsis with Suspected Resistant Organism:** [13][14]\n\n**Empiric Therapy (before culture results):**\n\n**Standard Approach:**\n• [Vancomycin](#/drug/vancomycin/sepsis) 15-20mg/kg IV q8-12h\n  PLUS\n• [Meropenem](#/drug/meropenem/sepsis) 1g IV q8h\n  (or extended infusion 2g over 3 hours q8h for critical illness)\n\n**Rationale:** Covers gram-positive (including VRE with vanco) + broad gram-negative + ESBL\n\n**If Pseudomonas Concern (catheter, hospital-acquired):**\n• Add **tobramycin** 5mg/kg IV x1 or switch to [Cefepime](#/drug/cefepime/sepsis) 2g IV q8h + vanco\n\n**De-escalation:**\n• Once sensitivities available, narrow based on culture\n• See organism-specific nodes for targeted therapy\n\n**Sepsis Bundle:**\n• Lactate\n• Blood cultures x 2\n• Broad-spectrum antibiotics within 1 hour\n• Fluid resuscitation (30mL/kg crystalloid)\n• Vasopressors if hypotensive despite fluids\n\n**Imaging:**\n• CT abdomen/pelvis if concern for abscess or obstruction\n• Especially if diabetic ([emphysematous pyelonephritis](#/node/uti-epn))',
         citation: [13, 14],
         next: 'uti-resistant-escalation',
+        calculatorLinks: [
+            { id: 'adult-uti', kind: 'tree', node: 'uti-epn', label: 'Gas in the Kidney on CT' },
+        ],
         summary: 'Urosepsis empiric: vancomycin + meropenem; add tobramycin if Pseudomonas concern; de-escalate when cultures back',
         safetyLevel: 'critical',
     },
@@ -488,7 +544,7 @@ export const ADULT_UTI_NODES = [
         type: 'info',
         module: 7,
         title: 'When to Consult ID',
-        body: '**Escalate to Infectious Disease Consult:** [13]\n\n**Do NOT hesitate to consult for:**\n\n**1. Multidrug-resistant organism without clear options:**\n• ESBL or Pseudomonas requiring admission, unclear which agent\n• VRE with borderline susceptibilities\n• CRE (carbapenem-resistant)\n\n**2. Sepsis with resistant organisms:**\n• Urosepsis with known ESBL, CRE, or MDR Pseudomonas\n• Uncertain appropriateness of empiric coverage\n\n**3. Clinical failure:**\n• No improvement after 48-72 hours despite appropriate therapy\n• Recurrent UTIs in short interval\n• Suppurative complications (abscess, emphysematous pyelo)\n\n**4. Complicated scenarios:**\n• Renal transplant recipient\n• Immunosuppressed patient\n• Pregnancy with resistant organism\n• Need for long-term suppressive therapy\n\n**5. Bacteremia:**\n• Any positive blood culture from urinary source\n• Septic shock from UTI\n\n**Local Antibiogram:**\n• Request ED-stratified antibiogram from microbiology\n• Resistance rates vary by patient population (SNF vs community)',
+        body: '**Escalate to Infectious Disease Consult:** [13]\n\n**Do NOT hesitate to consult for:**\n\n**1. Multidrug-resistant organism without clear options:**\n• ESBL or Pseudomonas requiring admission, unclear which agent\n• VRE with borderline susceptibilities\n• CRE (carbapenem-resistant)\n\n**2. Sepsis with resistant organisms:**\n• Urosepsis with known ESBL, CRE, or MDR Pseudomonas\n• Uncertain appropriateness of empiric coverage\n\n**3. Clinical failure:**\n• No improvement after 48-72 hours despite appropriate therapy\n• Recurrent UTIs in short interval\n• Suppurative complications (abscess, [emphysematous pyelo](#/node/uti-epn))\n\n**4. Complicated scenarios:**\n• Renal transplant recipient\n• Immunosuppressed patient\n• Pregnancy with resistant organism\n• Need for long-term suppressive therapy\n\n**5. Bacteremia:**\n• Any positive blood culture from urinary source\n• Septic shock from UTI\n\n**Local Antibiogram:**\n• Request ED-stratified antibiogram from microbiology\n• Resistance rates vary by patient population (SNF vs community)',
         citation: [13],
         next: 'uti-resistant-dispo',
         summary: 'Consult ID for: MDR without clear options, sepsis with resistant organism, clinical failure at 48-72h, bacteremia',
@@ -536,7 +592,7 @@ export const ADULT_UTI_MODULE_LABELS = [
     'Disposition',
     'Resistant UTI',
 ];
-export const ADULT_UTI_NODE_COUNT = 42;
+export const ADULT_UTI_NODE_COUNT = 49;
 // =====================================================================
 // CRITICAL ACTIONS
 // =====================================================================
@@ -548,6 +604,7 @@ export const ADULT_UTI_CRITICAL_ACTIONS = [
     { text: 'Pregnant: treat ASB', nodeId: 'uti-pregnancy' },
     { text: 'Catheter: remove/change if possible', nodeId: 'uti-cauti' },
     { text: 'Pyelo: IV abx if toxic/vomiting', nodeId: 'uti-pyelo-inpatient' },
+    { text: 'Gas in the kidney and sick: urology and IR to drain now', nodeId: 'uti-epn' },
     { text: 'Elderly: ASB common, don\'t overtreat', nodeId: 'uti-elderly' },
     { text: 'ESBL: NO pip-tazo (use carbapenems)', nodeId: 'uti-resistant-esbl' },
     { text: 'VRE: linezolid for upper tract', nodeId: 'uti-resistant-vre' },
@@ -622,5 +679,101 @@ export const ADULT_UTI_CITATIONS = [
     {
         num: 16,
         text: 'Dell Seton ED Antibiogram 2024-2025. Randle K, Kim H. Ascension Rx Pharmacy.',
+    },
+    {
+        num: 17,
+        text: 'Huang JJ, Tseng CC. Emphysematous pyelonephritis: clinicoradiological classification, management, prognosis, and pathogenesis. Arch Intern Med 2000;160(6):797-805. Abstract read. https://pubmed.ncbi.nlm.nih.gov/10737279/',
+    },
+    {
+        num: 18,
+        text: 'Somani BK et al. Is percutaneous drainage the new gold standard in the management of emphysematous pyelonephritis? Evidence from a systematic review. J Urol 2008;179(5):1844-1849. Abstract read. https://pubmed.ncbi.nlm.nih.gov/18353396/',
+    },
+    {
+        num: 19,
+        text: 'Aboumarzouk OM et al. Emphysematous pyelonephritis: time for a management plan with an evidence-based approach. Arab J Urol 2014;12(2):106-115. https://pmc.ncbi.nlm.nih.gov/articles/PMC4434438/',
+    },
+    {
+        num: 20,
+        text: 'Desai R, Batura D. A systematic review and meta-analysis of risk factors and treatment choices in emphysematous pyelonephritis. Int Urol Nephrol 2022;54:717. Abstract read. https://pubmed.ncbi.nlm.nih.gov/35103928/',
+    },
+    {
+        num: 21,
+        text: 'Wu SY et al. Emphysematous pyelonephritis: classification, management, and prognosis. Tzu Chi Med J 2022;34(3):297. https://pmc.ncbi.nlm.nih.gov/articles/PMC9333110/',
+    },
+    {
+        num: 22,
+        text: 'Lu YC et al. Recommended initial antimicrobial therapy for emphysematous pyelonephritis. Medicine 2016;95(21):e3573. https://pmc.ncbi.nlm.nih.gov/articles/PMC4902344/',
+    },
+    {
+        num: 23,
+        text: 'Sureka B, Thukral BB. Emphysematous infections of the urinary tract: a radiological perspective. Indian J Nephrol 2012;22(5):395. https://pmc.ncbi.nlm.nih.gov/articles/PMC3544067/',
+    },
+    {
+        num: 24,
+        text: 'EAU Guidelines on Urological Infections, limited update March 2026. https://d56bochluxqnz.cloudfront.net/documents/full-guideline/EAU-Guidelines-on-Urological-Infections-2026.pdf',
+    },
+    {
+        num: 25,
+        text: 'Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock, adult, 2026 (society web page read). https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026',
+    },
+    {
+        num: 26,
+        text: 'IDSA Complicated Urinary Tract Infections Guideline 2025 (web page read). https://www.idsociety.org/practice-guideline/complicated-urinary-tract-infections/',
+    },
+    {
+        num: 27,
+        text: 'Mokabberi R, Ravakhah K. Emphysematous urinary tract infections: diagnosis, treatment and survival. Am J Med Sci 2007;333(2):111-116. Abstract read. https://pubmed.ncbi.nlm.nih.gov/17301591/',
+    },
+    {
+        num: 28,
+        text: 'Newcomer JB et al. Percutaneous drainage for non-operative management of emphysematous pyelonephritis. J Clin Imaging Sci 2022;12:59. https://pmc.ncbi.nlm.nih.gov/articles/PMC9805613/',
+    },
+    {
+        num: 29,
+        text: 'Misgar RA et al. Emphysematous pyelonephritis: a 10-year experience with 26 cases. Indian J Endocrinol Metab 2016;20(4):475. https://pmc.ncbi.nlm.nih.gov/articles/PMC4911836/',
+    },
+    {
+        num: 30,
+        text: 'Wan YL et al. Acute gas-producing bacterial renal infection: correlation between imaging findings and clinical outcome. Radiology 1996;198(2):433-438. Abstract read. https://pubmed.ncbi.nlm.nih.gov/8596845/',
+    },
+    {
+        num: 31,
+        text: 'El-Nahas AR et al. Kidney preservation protocol for management of emphysematous pyelonephritis. Arab J Urol 2011;9:185. https://pmc.ncbi.nlm.nih.gov/articles/PMC4150599/',
+    },
+    {
+        num: 32,
+        text: 'Fukunaga S et al. Indications for percutaneous drainage in patients with Huang class 3B emphysematous pyelonephritis: case report and literature review. Intern Med 2023;62:2871. https://pmc.ncbi.nlm.nih.gov/articles/PMC10602843/',
+    },
+    {
+        num: 33,
+        text: 'Rahoui M et al. Predictive factors for failure of conservative management in patients with emphysematous pyelonephritis. Ann Med Surg 2022;78:103930. Abstract read. https://pubmed.ncbi.nlm.nih.gov/35734716/',
+    },
+    {
+        num: 34,
+        text: 'Ananthapadmanabhan S et al. Severe emphysematous pyelonephritis managed with staged percutaneous drainage. Urol Case Rep 2025;60:103033. https://pmc.ncbi.nlm.nih.gov/articles/PMC11999346/',
+    },
+    {
+        num: 35,
+        text: 'Kua CH, Abdul Aziz YF. Air in the kidney: between emphysematous pyelitis and pyelonephritis. Biomed Imaging Interv J 2008;4(4):e24. https://pmc.ncbi.nlm.nih.gov/articles/PMC3097740/',
+    },
+    {
+        num: 36,
+        text: 'Panda A et al. Emphysematous conditions of the abdomen and pelvis: pearls and pitfalls. Abdom Radiol 2026;51:483. https://pmc.ncbi.nlm.nih.gov/articles/PMC12830503/',
+    },
+    {
+        num: 37,
+        text: 'Schicho A et al. Emphysematous cystitis: mortality, risk factors, and pathogens of a rare disease. Clin Pract 2017;7(2):930. https://pmc.ncbi.nlm.nih.gov/articles/PMC5432942/',
+    },
+    {
+        num: 38,
+        text: 'Kijima H et al. Emphysematous pyelonephritis at 29 weeks of gestation: a case report and review. Cureus 2024;16:e74943. https://pmc.ncbi.nlm.nih.gov/articles/PMC11693407/',
+    },
+    {
+        num: 39,
+        text: 'Trujillo-Santamaria H et al. A novel mortality risk score for emphysematous pyelonephritis. Curr Urol 2024;18:55. https://pmc.ncbi.nlm.nih.gov/articles/PMC10946659/',
+    },
+    {
+        num: 40,
+        text: 'Transplant kidney staging of Al-Geizawi 2010, read as quoted in: https://pmc.ncbi.nlm.nih.gov/articles/PMC9812942/',
     },
 ];

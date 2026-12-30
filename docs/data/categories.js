@@ -2196,7 +2196,7 @@ export const DEFAULT_CATEGORIES = [
                 subtitle: 'Assessment → UA → Classification → Antibiotics → Special Pops → Resistant UTI → Disposition',
                 categoryId: 'infectious-disease',
                 version: '1.2',
-                nodeCount: 42,
+                nodeCount: 49,
                 entryNodeId: 'uti-start',
             },
             {
@@ -5293,7 +5293,7 @@ export const DEFAULT_CATEGORIES = [
                 subtitle: 'Assessment → UA → Classification → Antibiotics → Special Pops → Resistant UTI → Disposition',
                 categoryId: 'urology',
                 version: '1.2',
-                nodeCount: 42,
+                nodeCount: 49,
                 entryNodeId: 'uti-start',
             },
             {
