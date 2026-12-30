@@ -96,7 +96,7 @@ export const SVT_NODES = [
         type: 'question',
         module: 2,
         title: 'Carotid Sinus Massage',
-        body: '**Technique:**\n\n**Positioning:** Patient supine, neck extended, head turned away\n\n**Location:** Below angle of jaw, at level of thyroid cartilage (over carotid bifurcation)\n\n**Pressure:** Firm circular pressure for 5-10 seconds\n\n**Sequence:** Try RIGHT side first, wait 1 minute, then LEFT if needed\n\n**⚠️ NEVER bilateral simultaneous massage**\n\n**Success Rate:** 20-40% for AVNRT\n\n**Contraindications:**\n• Carotid bruits\n• Recent TIA/stroke (<3 months)\n• Recent MI (<3 months)\n• Age >65 (relative)\n\n**Stroke Risk:** 1 in 1,000\n\n**Did the rhythm convert?**',
+        body: '**Technique:**\n\n**Positioning:** Patient supine, neck extended, head turned away\n\n**Location:** Below angle of jaw, at level of thyroid cartilage (over carotid bifurcation)\n\n**Pressure:** Firm circular pressure for no more than 5 seconds\n\n**Sequence:** Try RIGHT side first, wait 1 minute, then LEFT if needed\n\n**⚠️ NEVER bilateral simultaneous massage**\n\n**Success Rate:** 20-40% for AVNRT\n\n**Contraindications:**\n• Carotid bruits\n• Previous TIA or stroke (any time)\n• Recent MI (<3 months)\n• Age >65 (relative)\n\n**Stroke Risk:** 1 in 1,000\n\n**Did the rhythm convert?**',
         citation: [4],
         options: [
             {
@@ -293,7 +293,7 @@ export const SVT_NODES = [
         type: 'result',
         module: 6,
         title: 'WPW + Pre-excited AF — DANGER',
-        body: '**⚠️ THIS IS A CRITICAL DIAGNOSIS**\n\n**ECG Features:**\n• Irregular rhythm (AF)\n• Very fast (often >200 bpm)\n• Wide QRS (pre-excited)\n• Variable QRS morphology\n\n**🚫 AVOID THESE DRUGS (can cause VF):**\n• Adenosine\n• Diltiazem/Verapamil\n• Beta-blockers\n• Digoxin\n\n**Why dangerous:** AV nodal blockers remove the "brakes" — AF conducts rapidly down accessory pathway → VF\n\n**✅ SAFE TREATMENTS:**\n\n**1. Synchronized Cardioversion (preferred if unstable):**\n• 100-200J synchronized\n\n**2. Procainamide (if stable):**\n• 20-50 mg/min IV (max 17 mg/kg)\n• Slows accessory pathway conduction\n\n**3. Ibutilide:**\n• 1mg IV over 10 min\n• Can repeat once\n\n**Admission:** All WPW + AF requires cardiology consult and admission.',
+        body: '**⚠️ THIS IS A CRITICAL DIAGNOSIS**\n\n**ECG Features:**\n• Irregular rhythm (AF)\n• Very fast (often >200 bpm)\n• Wide QRS (pre-excited)\n• Variable QRS morphology\n\n**🚫 AVOID THESE DRUGS (can cause VF):**\n• Adenosine\n• Diltiazem/Verapamil\n• Beta-blockers\n• Digoxin\n\n**Why dangerous:** AV nodal blockers remove the "brakes" — AF conducts rapidly down accessory pathway → VF\n\n**✅ SAFE TREATMENTS:**\n\n**1. Synchronized Cardioversion (preferred if unstable):**\n• 100-200J synchronized\n\n**2. Procainamide (if stable):**\n• 20-50 mg/min IV (max 17 mg/kg)\n• Slows accessory pathway conduction\n\n**3. Ibutilide:**\n• 1mg IV over 10 min if ≥60 kg; 0.01 mg/kg IV over 10 min if <60 kg\n• Can repeat once\n\n**Admission:** All WPW + AF requires cardiology consult and admission.',
         citation: [9, 10],
         recommendation: 'WPW + AF: AVOID adenosine/diltiazem/beta-blockers. Cardiovert if unstable. Procainamide if stable.',
         confidence: 'definitive',

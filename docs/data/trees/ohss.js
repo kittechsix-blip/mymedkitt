@@ -88,7 +88,7 @@ export const OHSS_NODES = [
             },
             {
                 label: 'Severe OHSS',
-                description: 'Tense ascites, oliguria, Hct >45%, or respiratory distress',
+                description: 'Clinical ascites, oliguria, Hct >45%, or dyspnea from pleural effusion',
                 next: 'ohss-severe',
                 urgency: 'critical',
             },
@@ -186,7 +186,7 @@ export const OHSS_NODES = [
         type: 'info',
         module: 4,
         title: 'Fluid Management',
-        body: '**IV Fluid Resuscitation for OHSS:** [1,2,6]\n\n**Crystalloid vs Colloid Debate:**\n\n**Crystalloids (NS or LR):**\n- First-line for initial resuscitation\n- Start with 1-2 L bolus, then reassess\n- May require large volumes (2-3 L/day)\n- Risk: may worsen third-spacing\n\n**Colloids (Albumin 25%):**\n- Consider for severe OHSS with significant hemoconcentration\n- Dose: 50-100g (200-400 mL of 25% albumin)\n- Better intravascular expansion\n- Often given with paracentesis\n\n**Fluid Targets:**\n| Parameter | Target |\n|-----------|--------|\n| Urine output | >30-50 mL/hr |\n| Hematocrit | <40-45% |\n| CVP | 8-12 mmHg (if monitored) |\n\n**Avoid:**\n- Dextrose-containing solutions (can worsen hyponatremia)\n- Excessive fluid (can worsen ascites)\n- Diuretics (see previous node)\n\n**Balance:** Enough to restore intravascular volume, not so much to worsen third-spacing.',
+        body: '**IV Fluid Resuscitation for OHSS:** [1,2,6]\n\n**Crystalloid vs Colloid Debate:**\n\n**Crystalloids (NS or LR):**\n- First-line for initial resuscitation\n- Give IV crystalloid when acutely dehydrated or unable to maintain oral intake; no guideline specifies a bolus volume, so titrate to urine output and hematocrit and reassess often\n- Avoid vigorous infusion (worsens ascites); return to oral fluids guided by thirst as soon as tolerated\n- May require large volumes (2-3 L/day)\n- Risk: may worsen third-spacing\n\n**Colloids (Albumin 25%):**\n- Consider for severe OHSS with significant hemoconcentration\n- Dose: 50-100g (200-400 mL of 25% albumin)\n- Better intravascular expansion\n- Often given with paracentesis\n\n**Fluid Targets:**\n| Parameter | Target |\n|-----------|--------|\n| Urine output | >30-50 mL/hr |\n| Hematocrit | <40-45% |\n| CVP | 8-12 mmHg (if monitored) |\n\n**Avoid:**\n- Dextrose-containing solutions (can worsen hyponatremia)\n- Excessive fluid (can worsen ascites)\n- Diuretics (see previous node)\n\n**Balance:** Enough to restore intravascular volume, not so much to worsen third-spacing.',
         citation: [1, 2, 6],
         treatment: {
             firstLine: {
@@ -250,7 +250,7 @@ export const OHSS_NODES = [
         type: 'info',
         module: 5,
         title: 'VTE Prophylaxis',
-        body: '**VTE Prevention is Critical in OHSS:** [1,8,10]\n\n**All moderate-to-severe OHSS patients need anticoagulation prophylaxis.**\n\n**LMWH (Preferred):**\n- [Enoxaparin](#/drug/enoxaparin/vte-prophylaxis) 40 mg SC daily\n- Or Dalteparin 5000 units SC daily\n- Continue throughout acute illness\n- Continue for 3 months if pregnant\n\n**Duration of Prophylaxis:**\n| Scenario | Duration |\n|----------|----------|\n| Severe OHSS, not pregnant | No agreed duration. Do not stop just because symptoms resolved: individualize by risk factors with REI/hematology (ACCP suggests 3 months after resolution) |\n| Severe OHSS + pregnancy | At least until the end of the first trimester; individualize by VTE risk factors |\n| Critical OHSS | Extended prophylaxis, heme consult |\n\n**Risk Factors Requiring Longer Prophylaxis:**\n- Personal/family history of VTE\n- Immobility\n- Obesity\n- Age >35\n\n**Mechanical Prophylaxis:**\n- SCDs while hospitalized\n- Early ambulation when able\n\n**Note:** Risk persists for weeks after OHSS resolves.',
+        body: '**VTE Prevention is Critical in OHSS:** [1,8,10]\n\n**Severe or critical OHSS, and any patient admitted with OHSS, should receive LMWH prophylaxis. In moderate OHSS, assess thrombosis risk factors and give antiembolism stockings or LMWH if indicated.**\n\n**LMWH (Preferred):**\n- [Enoxaparin](#/drug/enoxaparin/vte-prophylaxis) 40 mg SC daily\n- Or Dalteparin 5000 units SC daily\n- Continue throughout acute illness\n- Continue for 3 months if pregnant\n\n**Duration of Prophylaxis:**\n| Scenario | Duration |\n|----------|----------|\n| Severe OHSS, not pregnant | No agreed duration. Do not stop just because symptoms resolved: individualize by risk factors with REI/hematology (ACCP suggests 3 months after resolution) |\n| Severe OHSS + pregnancy | At least until the end of the first trimester; individualize by VTE risk factors |\n| Critical OHSS | Extended prophylaxis, heme consult |\n\n**Risk Factors Requiring Longer Prophylaxis:**\n- Personal/family history of VTE\n- Immobility\n- Obesity\n- Age >35\n\n**Mechanical Prophylaxis:**\n- SCDs while hospitalized\n- Early ambulation when able\n\n**Note:** Risk persists for weeks after OHSS resolves.',
         citation: [1, 8, 10],
         treatment: {
             firstLine: {
