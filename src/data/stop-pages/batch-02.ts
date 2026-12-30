@@ -524,16 +524,16 @@ export const STOP_PAGES_02: Record<string, InfoPage> = {
         body: 'PEP has no proven efficacy when started more than 72 hours after exposure. Do not prescribe it — counsel on risk reduction and PrEP for ongoing exposure risk instead. [See this node](#/node/pep-late).',
       },
       {
-        heading: '🛑 Do NOT prescribe only a "starter pack"',
-        body: 'Starter packs requiring a follow-up visit for refill result in unacceptably high non-completion rates. Prescribe the full 28-day course from the ED — incomplete PEP is significantly less effective than the complete regimen. [See this node](#/node/pep-regimen).',
+        heading: '🛑 Do NOT send the patient out without a way to finish all 28 days',
+        body: 'CDC 2025 allows the full 28-day supply, a 3–5 day starter pack with a plan for the rest, or a prescription. ED starter packs have had low follow-up and lower completion, so give the full supply when return is uncertain. [See this node](#/node/pep-regimen).',
       },
       {
         heading: '🛑 Do NOT use a 2-drug regimen for PEP',
         body: 'The current standard of care is 3-drug therapy. CDC 2025 preferred regimens are Biktarvy (bictegravir/emtricitabine/TAF) once daily, or dolutegravir plus TAF/FTC or TDF/FTC once daily, for 28 days. Older 2-drug regimens (AZT + 3TC) are no longer recommended due to inferior efficacy and tolerability. [See this node](#/node/pep-regimen).',
       },
       {
-        heading: '🛑 Do NOT skip baseline HIV testing before starting PEP',
-        body: 'PEP should not be started if the patient is already HIV-positive — this would constitute monotherapy or suboptimal ART, which drives resistance. Obtain a 4th-generation HIV Ag/Ab test at baseline before prescribing. [See this node](#/node/pep-patient-hiv).',
+        heading: '🛑 Do NOT skip baseline HIV testing',
+        body: 'Obtain a 4th-generation HIV Ag/Ab test at the first visit, but do not hold the first dose for the result. A patient already known to have HIV needs HIV treatment, not PEP. If HIV is diagnosed while on PEP, continue it until an HIV specialist sees the patient. [See this node](#/node/pep-patient-hiv).',
       },
       {
         heading: '🛑 Do NOT dismiss low-risk exposures without risk stratification',
@@ -545,11 +545,11 @@ export const STOP_PAGES_02: Record<string, InfoPage> = {
       },
       {
         heading: '🛑 Do NOT forget to screen for special populations needing regimen modification',
-        body: 'Pregnancy, renal impairment, and pediatric age require PEP regimen modification. TAF-containing regimens may require dose adjustment in renal failure. Always screen for these before prescribing. [See this node](#/node/pep-special).',
+        body: 'Pregnancy, renal impairment, and pediatric age can change the PEP regimen or dosing. TDF needs a dose adjustment or a TAF regimen when CrCl is below 50. Always screen for these before prescribing. [See this node](#/node/pep-special).',
       },
       {
-        heading: '🛑 Do NOT fail to arrange 2-week follow-up for adherence and side effects',
-        body: 'GI side effects are the most common reason patients discontinue PEP prematurely. A 2-week check-in to address tolerability, assess adherence, and recheck renal function is mandatory for completing a successful course. [See this node](#/node/pep-followup).',
+        heading: '🛑 Do NOT discharge without follow-up at 24 hours, 4–6 weeks and 12 weeks',
+        body: 'Contact the patient within 24 hours to confirm medication access, tolerability and adherence. GI side effects are a common reason patients stop PEP early. Repeat creatinine, AST and ALT only if the baseline was abnormal or symptoms appear. [See this node](#/node/pep-followup).',
       },
     ],
     citations: [],
