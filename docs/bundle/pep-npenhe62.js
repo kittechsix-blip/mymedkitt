@@ -45,7 +45,7 @@ For occupational exposures, also test the source patient for HIV, HBV, and HCV.`
 **CDC 2025 PREFERRED REGIMENS (28 days), either:**
 • [Biktarvy](#/drug/biktarvy) (BIC/FTC/TAF) — single tablet, standard dose in pregnancy
 • [Dolutegravir](#/drug/dolutegravir) (Tivicay) 50 mg PO daily + a tenofovir/emtricitabine backbone daily × 28 days: [TAF/FTC (Descovy)](#/drug/taf-ftc/hiv pep) 200/25 mg 1 tablet daily, or [TDF/FTC](#/drug/tdf-ftc) (Truvada) 300/200 mg 1 tablet daily
-• Lamivudine may replace emtricitabine
+• Lamivudine 300 mg daily may replace emtricitabine (reduce the dose if CrCl below 30 or on hemodialysis)
 
 • Avoid efavirenz-based regimens
 • OB/HIV specialist consultation recommended`,citation:[1,4],treatment:{firstLine:{drug:"Biktarvy, or Dolutegravir + TAF/FTC or TDF/FTC",dose:"Biktarvy 50/200/25 mg (1 tablet); or dolutegravir 50 mg + TAF/FTC 200/25 mg or TDF/FTC 300/200 mg",route:"PO",frequency:"Once daily",duration:"28 days",notes:"Both are CDC 2025 preferred; avoid efavirenz-based regimens"},monitoring:"HIV Ag/Ab at baseline, 4-6 weeks, and 3 months; renal function at 2 weeks; OB/HIV specialist follow-up"},next:"pep-regimen",summary:"Biktarvy, or dolutegravir + TAF/FTC or TDF/FTC (CDC 2025 preferred) — avoid efavirenz, OB/HIV specialist follow-up",safetyLevel:"warning"},{id:"pep-renal",type:"info",module:3,title:"Renal Impairment",body:`**CrCl 30–49 mL/min**, either preferred regimen:
@@ -59,12 +59,12 @@ For occupational exposures, also test the source patient for HIV, HBV, and HCV.`
 Use TAF rather than TDF when CrCl is below 50.`,citation:[1,4],treatment:{firstLine:{drug:"Biktarvy, or Dolutegravir + TAF/FTC",dose:"Biktarvy 50/200/25 mg (1 tablet); or dolutegravir 50 mg + TAF/FTC 200/25 mg",route:"PO",frequency:"Once daily",duration:"28 days",notes:"CrCl 30–49, or below 30 on hemodialysis (give after dialysis). Not for CrCl below 30 without hemodialysis."},alternative:{drug:"Consult ID/Pharmacy",dose:"Individualized dosing",route:"PO",frequency:"Per specialist",duration:"28 days",notes:"CrCl below 30 and not on hemodialysis: consult an HIV specialist"},monitoring:"BMP at baseline and 2 weeks; HIV Ag/Ab at baseline, 4-6 weeks, and 3 months; monitor for nephrotoxicity"},next:"pep-regimen",summary:"CrCl 30–49 or dialysis: Biktarvy or dolutegravir + TAF/FTC. Below 30 without dialysis: consult.",safetyLevel:"warning"},{id:"pep-regimen",type:"info",module:3,title:"28-Day Regimen",body:`**CDC 2025 PREFERRED REGIMENS (28 days), either:**
 • [Biktarvy](#/drug/biktarvy) (bictegravir/emtricitabine/TAF) 1 tablet PO daily × 28 days
 • [Dolutegravir](#/drug/dolutegravir) (Tivicay) 50 mg PO daily + a tenofovir/emtricitabine backbone daily × 28 days: [TAF/FTC (Descovy)](#/drug/taf-ftc/hiv pep) 200/25 mg 1 tablet daily, or [TDF/FTC](#/drug/tdf-ftc) (Truvada) 300/200 mg 1 tablet daily
-• Lamivudine may replace emtricitabine
+• Lamivudine 300 mg daily may replace emtricitabine (reduce the dose if CrCl below 30 or on hemodialysis)
 • CrCl below 50: use a TAF regimen, not TDF
 
 **ALTERNATIVE**
 [TDF/FTC](#/drug/tdf-ftc) or TAF/FTC + [Darunavir](#/drug/darunavir) 800 mg PO daily + [Ritonavir](#/drug/ritonavir) 100 mg PO daily x 28 days
-• Cobicistat may replace ritonavir
+• Cobicistat may replace ritonavir (not with TDF if CrCl below 70)
 • Pregnant: darunavir 600 mg + ritonavir 100 mg twice daily; do not use cobicistat
 
 Prescribe full 28-day course from the ED. Do not dispense starter packs — patients may not follow up for refills.`,citation:[1,2,4],treatment:{firstLine:{drug:"Biktarvy, or Dolutegravir + TAF/FTC or TDF/FTC",dose:"Biktarvy 50/200/25 mg (1 tablet); or dolutegravir 50 mg + TAF/FTC 200/25 mg or TDF/FTC 300/200 mg",route:"PO",frequency:"Once daily",duration:"28 days",notes:"Both are CDC 2025 preferred; prescribe full 28-day course from ED"},alternative:{drug:"TDF/FTC + Darunavir + Ritonavir",dose:"TDF/FTC 300/200 mg + Darunavir 800 mg + Ritonavir 100 mg",route:"PO",frequency:"Once daily",duration:"28 days",notes:"Alternative regimen. Pregnant: darunavir 600 mg + ritonavir 100 mg twice daily."},monitoring:"HIV Ag/Ab at baseline, 4-6 weeks, and 3 months; adherence check at 2 weeks; renal function if TDF used"},next:"pep-followup",summary:"Biktarvy, or dolutegravir + TAF/FTC or TDF/FTC, daily × 28d (CDC 2025 preferred) — full course from ED, not starter packs",safetyLevel:"warning"},{id:"pep-followup",type:"result",module:4,title:"Follow-Up & Disposition",body:`HIV TESTING SCHEDULE

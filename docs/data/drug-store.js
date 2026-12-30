@@ -7005,7 +7005,7 @@ const TAF_FTC = {
     notes: 'With dolutegravir, a CDC 2025 preferred nPEP regimen. Pregnancy: standard dose. Use for PEP is off-label: the FDA label covers HIV treatment and PrEP only, and its PrEP use excludes receptive vaginal sex.',
     citations: [
         'Tanner MR, et al. Antiretroviral PEP After Sexual, IDU, or Other Nonoccupational Exposure to HIV. MMWR Recomm Rep 2025;74(RR-1):1\u201356.',
-        'DESCOVY (emtricitabine and tenofovir alafenamide) prescribing information. Gilead Sciences; revised December 2026.',
+        'DESCOVY (emtricitabine and tenofovir alafenamide) prescribing information. Gilead Sciences; revised July 2026.',
     ],
 };
 const TERBUTALINE = {
