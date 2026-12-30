@@ -224,7 +224,7 @@ export const SVT_NODES: DecisionNode[] = [
     title: 'Metoprolol for SVT',
     body: '**Dosing:**\n• 5mg IV over 2 minutes\n• Repeat every 5 minutes × 3 doses (max 15mg total)\n\n**Onset:** Slower than diltiazem (46% at target HR by 30 min vs 50% at 5 min)\n\n**Advantages:**\n• Less hypotension than diltiazem (24% vs 39%)\n• Better for patients with borderline BP\n\n**Monitor For:**\n• Bradycardia\n• Hypotension\n• Bronchospasm (avoid in asthma/COPD)\n\n**Contraindications:**\n• Decompensated heart failure\n• Severe asthma/COPD\n• Hypotension\n• Bradycardia/heart block\n• WPW with pre-excited AF\n\n**Oral Transition:**\n• Metoprolol tartrate 25-50mg PO BID\n• Or metoprolol succinate 50-100mg PO daily',
     citation: [1, 6],
-    recommendation: 'Metoprolol 5mg IV q5min × 3 doses. Slower onset but less hypotension than diltiazem.',
+    recommendation: 'Metoprolol 5mg IV q5min × 3 doses (max 15mg). Slower onset than diltiazem; randomized data show no difference in hypotension.',
     confidence: 'recommended',
     summary: 'Metoprolol 5mg IV q5min × 3 doses (max 15mg); slower onset but less hypotension; avoid in asthma',
   },
