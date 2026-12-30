@@ -418,11 +418,11 @@ export const RHOGAM_EARLY_PREGNANCY_NODES = [
         type: 'info',
         module: 5,
         title: 'RhoGAM Dosing & Administration',
-        body: '**Standard Dosing:**\n\n| Product | Dose | Coverage | Use |\n|---------|------|----------|-----|\n| RhoGAM | 300 mcg (1500 IU) | 30 mL fetal blood | Standard - any GA |\n| MICRhoGAM | 50 mcg (250 IU) | 2.5 mL fetal blood | First trimester only |\n\n**300 mcg standard dose covers:**\n- Up to 30 mL of fetal whole blood\n- Up to 15 mL of fetal packed RBCs\n\n**Administration:**\n- Route: IM (deltoid or gluteal)\n- Timing: Within 72 hours of sensitizing event\n- Can give IV in emergent massive transfusion (off-label)\n\n**MICRhoGAM (50 mcg):**\n- Acceptable for first-trimester events if given\n- Not adequate after 12 weeks\n- Some institutions use standard 300 mcg for all',
-        citation: [3, 10],
+        body: '**Standard Dosing:**\n\n| Product | Dose | Coverage | Use |\n|---------|------|----------|-----|\n| RhoGAM | 300 mcg (1500 IU) | 30 mL fetal blood | Standard - any GA |\n| MICRhoGAM | 50 mcg (250 IU) | 2.5 mL fetal blood | First trimester only |\n\n**300 mcg standard dose covers:**\n- Up to 30 mL of fetal whole blood\n- Up to 15 mL of fetal packed RBCs\n\n**Administration:**\n- Route: IM only for RhoGAM and HyperRHO (deltoid or lateral thigh; avoid the gluteal region) [10] [12]\n- Timing: Within 72 hours of sensitizing event\n- WinRho SDF or Rhophylac can be given IV or IM; dose by that product\'s label [13] [14]\n\n**MICRhoGAM (50 mcg):**\n- Acceptable for first-trimester events if given\n- Not adequate after 12 weeks\n- Some institutions use standard 300 mcg for all',
+        citation: [3, 10, 12, 13, 14],
         calculatorLinks: [{ id: 'kb-dosing', label: 'KB Dosing Calculator' }],
         next: 'rhogam-special',
-        summary: 'Standard 300mcg covers 30mL fetal blood, MICRhoGAM 50mcg for first trimester only — give IM within 72h, deltoid or gluteal',
+        summary: 'Standard 300mcg covers 30mL fetal blood, MICRhoGAM 50mcg for first trimester only — give IM within 72h, deltoid or lateral thigh',
         skippable: true,
     },
     // =====================================================================
@@ -468,16 +468,16 @@ export const RHOGAM_EARLY_PREGNANCY_NODES = [
         body: '**Large FMH (>30 mL fetal blood) requires additional RhoGAM doses.** [8]\n\n**Causes of massive FMH:**\n- Placental abruption\n- Abdominal trauma\n- Manual placenta removal\n- Intrauterine fetal demise\n- Multifetal gestation reduction\n\n**Detection:**\n- Rosette screen: Qualitative (positive/negative for large FMH)\n- Kleihauer-Betke: Quantitative (% fetal cells)\n- Flow cytometry: Most accurate\n\n**Dosing Calculation:**\n```\nFetal blood volume (mL) = (% fetal cells x maternal blood volume) / 100\nVials needed = fetal blood volume / 30 (round to the nearest whole vial, then add 1)\n```\n\nThe added vial is a safety margin for the test\'s imprecision, so a result between 15 and 30 mL also comes out at 2 vials.\n\n**Example:** 1% KB, 5000 mL maternal blood = 50 mL fetal blood. 50 / 30 = 1.67, nearest whole 2, plus 1 = 3 vials (900 mcg)',
         recommendation: 'For massive FMH: Calculate fetal blood volume from KB, divide by 30, round to the nearest whole vial, then add 1. Give within 72 hours.',
         confidence: 'definitive',
-        citation: [3, 8, 11],
+        citation: [3, 8, 10, 11, 12, 13, 14],
         calculatorLinks: [{ id: 'kb-dosing', label: 'KB Dosing Calculator' }],
         treatment: {
             firstLine: {
                 drug: 'Rh(D) Immune Globulin (RhoGAM)',
                 dose: 'Calculate from KB: FMH volume / 30, round to the nearest whole vial, then add 1',
-                route: 'IM (IV for very large doses)',
+                route: 'IM only for RhoGAM and HyperRHO',
                 frequency: 'All vials within 72 hours',
                 duration: 'Single treatment episode',
-                notes: 'Max 5 vials (1500 mcg) IM at one site. For larger doses, divide sites or give IV.',
+                notes: 'Split the vials across IM sites, at once or spaced, all within 72 hours. For a very large total, WinRho SDF or Rhophylac can be given IV or IM; dose by that product\'s label.',
             },
             monitoring: 'Repeat KB or flow cytometry 48 hours after an IV dose or 72 hours after an IM dose; give more if fetal cells persist. Document total dose given.',
         },
@@ -533,5 +533,8 @@ export const RHOGAM_EARLY_PREGNANCY_CITATIONS = [
     { num: 9, text: 'Bowman JM, Chown B, Lewis M, Pollock JM. Rh isoimmunization during pregnancy: antenatal prophylaxis. Can Med Assoc J. 1978;118(6):623-627.' },
     { num: 10, text: 'RhoGAM [package insert]. Kedrion Biopharma Inc. 2023.' },
     { num: 11, text: 'ANZSBT. Guidelines for laboratory estimation of fetomaternal haemorrhage. 2nd ed. September 2021, sections 4.2 and 5.2.3.' },
+    { num: 12, text: 'HyperRHO Full Dose [prescribing information]. Grifols Therapeutics LLC. DailyMed label, November 2026.' },
+    { num: 13, text: 'WinRho SDF [prescribing information]. Kamada Ltd. DailyMed label, October 2026.' },
+    { num: 14, text: 'Rhophylac [prescribing information]. CSL Behring AG. DailyMed label, August 2025.' },
 ];
 export const RHOGAM_EARLY_PREGNANCY_NODE_COUNT = RHOGAM_EARLY_PREGNANCY_NODES.length;
