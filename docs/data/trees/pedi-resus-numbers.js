@@ -49,7 +49,7 @@ export const PEDI_RESUS_NUMBERS_NODES = [
         type: 'info',
         module: 3,
         title: 'Airway Sizing Notes',
-        body: '**Cuffed tubes are preferred at every age;** the uncuffed size is shown beside it. [3][2]\n\nFrom age 2 years the tool also shows the formula check: cuffed age/4 + 3.5, uncuffed age/4 + 4, depth at the lip age/2 + 12 cm. [7]\n\n**Formulas predict the right size only about 50 to 75% of the time:** have a half size up and a half size down open, and confirm placement with waveform capnography. [7]',
+        body: '**Cuffed tubes are preferred at every age;** the uncuffed size is shown beside it. [3][2]\n\nFrom age 2 years the tool also shows the formula check: cuffed age/4 + 3.5, uncuffed age/4 + 4, depth at the lip age/2 + 12 cm. [7]\n\n**Formulas often miss:** in one study the Khine formula (age/4 + 3) matched the cuffed tube actually used in only 21% of children, and most needed a tube 0.5 mm larger, which is why this tool uses age/4 + 3.5. Have a half size up and a half size down open, and confirm placement with waveform capnography. [7]',
         citation: [2, 3, 7],
         calculatorLinks: [{ id: 'pedi-airway', label: 'ETT Size and Depth' }],
         next: 'prn-neonate',

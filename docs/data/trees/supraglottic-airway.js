@@ -137,7 +137,7 @@ export const SUPRAGLOTTIC_AIRWAY_NODES = [
         type: 'info',
         module: 3,
         title: 'Prep: Suction, Lubrication, Backup',
-        body: '[Insertion Guide](#/info/sga-insertion)\n\nPrepare suction, BVM/PEEP valve, EtCO2, oxygen source, securing tape, gastric tube if device supports it, and definitive airway backup.\n\nLubricate the posterior surface only. Do not leave a bolus of lubricant in the bowl/cuff.',
+        body: '[Insertion Guide](#/info/sga-insertion)\n\nPrepare suction, BVM/PEEP valve, EtCO2, oxygen source, securing tape, gastric tube if device supports it, and definitive airway backup.\n\nLubricate as the device instructions direct. i-gel: a thin layer of water-based lubricant on the back, sides and front of the cuff. Cuffed LMA: follow the package insert. Do not leave a bolus of lubricant in the bowl/cuff.',
         citation: [1, 6],
         next: 'sga-insertion-attempt',
         summary: 'Prep suction, EtCO2, oxygen, BVM/PEEP, securement, gastric tube if available, and definitive backup.',
