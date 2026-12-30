@@ -79,10 +79,16 @@ export function mountOB(container) {
             }
             const gp = el('div');
             gp.className = 'obc-gp';
-            const letters = el('div');
-            letters.className = 'obc-letters';
-            letters.append(...fields.slice(1).map((key, i) => el('small', countNames[i + 1] + ' ' + (history[key] ?? '?'))));
-            gp.append(el('strong', parity(history)), letters);
+            if (fields.every(key => history[key] === null)) {
+                gp.classList.add('obc-gp-empty');
+                gp.append(el('strong', 'G and P'), el('small', 'Add counts below'));
+            }
+            else {
+                const letters = el('div');
+                letters.className = 'obc-letters';
+                letters.append(...fields.slice(1).map((key, i) => el('small', countNames[i + 1] + ' ' + (history[key] ?? '?'))));
+                gp.append(el('strong', parity(history)), letters);
+            }
             result.replaceChildren(age, gp);
             const problems = error ? [error] : [];
             try {

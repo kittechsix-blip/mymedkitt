@@ -240,7 +240,8 @@ export function datingEditor(saved, calculator) {
             case 'estimate':
                 if (!calculator)
                     panel.append(choices('Estimate from', [['stated', 'Stated GA'], ['fundus', 'Fundal level']], estimateMode, key => { estimateMode = key; }));
-                panel.append(estimateMode === 'stated' ? el('strong', 'Gestational age today') : el('strong', 'Fundal landmark'), estimateMode === 'stated' ? stated.row : field('Fundus at', landmark), el('small', 'Approximate only. Confirm dating with records or ultrasound. Fundal level does not establish a due date.'));
+                panel.append(estimateMode === 'stated' ? el('strong', 'Gestational age today') : el('strong', 'Fundal landmark'), estimateMode === 'stated' ? stated.row : field('Fundus at', landmark), el('small', 'Approximate only. Confirm dating with records or ultrasound.' +
+                    (calculator && estimateMode === 'stated' ? '' : ' Fundal level does not establish a due date.')));
                 break;
             default: panel.append(el('small', 'Choose a dating method or leave dates unknown.'));
         }

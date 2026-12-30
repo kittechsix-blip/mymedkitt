@@ -13207,6 +13207,7 @@ body:has(> .contextual-toolbar) footer.legal-footer {
 .obc-gp { border-left: 1px solid #E3D8C8; padding-left: 10px; }
 .obc-result strong { font: 600 26px/1.2 var(--font-mono, ui-monospace, monospace); color: #8A3324; white-space: nowrap; }
 .obc-gp strong { font-size: 22px; line-height: 31px; }
+.obc-result .obc-gp-empty strong { color: #5E6A74; font-weight: 500; }
 .obc-result span { font-size: 15px; font-weight: 600; line-height: 1.35; }
 .obc-result small { font-size: 13px; line-height: 1.35; color: #5E6A74; }
 .obc-letters { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 0 10px; white-space: nowrap; }

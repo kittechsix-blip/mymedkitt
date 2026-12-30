@@ -37,7 +37,12 @@ test('OB Calculator: live result, saved history, Clear and expiry', async () => 
 
     // opens ready: LMP picked, nothing to add first, unknown counts are "?"
     assert.equal(await box.getByRole('button', { name: 'LMP', exact: true }).getAttribute('aria-pressed'), 'true');
-    assert.match(await result(), /G\? P\?\?\?\?/);
+    assert.match(await result(), /G and P\s+Add counts below/);
+    assert.doesNotMatch(await result(), /G\?|P\?|Term/);
+    await count('Living').fill('1');
+    assert.match(await result(), /G\? P\?\?\?1/, 'one count shows the string, unknowns as "?"');
+    await count('Living').fill('');
+    assert.match(await result(), /G and P\s+Add counts below/);
 
     await box.getByLabel('First day of last menstrual period').fill('2026-01-01');
     assert.match(await result(), /15w 4d\s+Due Oct 8, 2026\s+LMP/);
@@ -76,6 +81,11 @@ test('OB Calculator: live result, saved history, Clear and expiry', async () => 
       await tap(button);
       await fill();
       assert.match(await result(), pattern, button);
+      if (button === 'GA today' || button === 'Fundus') {
+        const note = await box.locator('.obc-dating').innerText();
+        assert.match(note, /Approximate only\. Confirm dating with records or ultrasound\./, button);
+        assert.equal(/Fundal level does not establish a due date/.test(note), button === 'Fundus', button);
+      }
     }
     for (const small of await box.locator('button, input:not([type=checkbox]), select, summary').all())
       if (await small.isVisible()) {
@@ -93,7 +103,7 @@ test('OB Calculator: live result, saved history, Clear and expiry', async () => 
 
     await tap('Clear');
     assert.equal(await saved(), null);
-    assert.match(await result(), /G\? P\?\?\?\?/);
+    assert.match(await result(), /G and P\s+Add counts below/);
     assert.equal(await box.getByLabel('First day of last menstrual period').inputValue(), '');
 
     // expiry: an unsaved draft and a saved history both empty after 30 minutes

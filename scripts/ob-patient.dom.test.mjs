@@ -107,6 +107,7 @@ test('all five dating methods work on a narrow phone and retain source across pa
     await saveAndReopen(/15w 4d .*IVF · Day-3 transfer/);
     await tap('Estimate');
     await fill('Weeks','23');
+    assert.match(await box.innerText(),/Fundal level does not establish a due date\./,'the consult panel keeps the whole note');
     await saveAndReopen(/Estimate ≈23w 0d/);
     await tap('Fundal level');
     await box.getByLabel('Fundus at').selectOption('umbilicus');
