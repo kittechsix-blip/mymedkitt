@@ -286,7 +286,7 @@ export const THROMBOCYTOPENIA_NODES = [
     },
 ];
 export const THROMBOCYTOPENIA_CITATIONS = [
-    { num: 1, text: 'Gauer RL, Braun MM. Thrombocytopenia: Evaluation and Management. Am Fam Physician. 2022;106(3):288-298.' },
+    { num: 1, text: 'Gauer RL, Whitaker DJ. Thrombocytopenia: Evaluation and Management. Am Fam Physician. 2022;106(3):288-298. https://www.aafp.org/pubs/afp/issues/2022/0900/thrombocytopenia.html' },
     { num: 2, text: 'Neunert C, Terrell DR, Arnold DM, et al. American Society of Hematology 2019 guidelines for immune thrombocytopenia. Blood Adv. 2019;3(23):3829-3866.' },
     { num: 3, text: 'Zheng XL, Vesely SK, Cataland SR, et al. ISTH guidelines for treatment of thrombotic thrombocytopenic purpura. J Thromb Haemost. 2020;18(10):2496-2502.' },
     { num: 4, text: 'Zheng XL, Vesely SK, Cataland SR, et al. ISTH guidelines for the diagnosis of thrombotic thrombocytopenic purpura. J Thromb Haemost. 2020;18(10):2486-2495.' },
