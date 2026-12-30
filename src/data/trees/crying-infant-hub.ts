@@ -147,7 +147,7 @@ export const CRYING_INFANT_HUB_NODES: DecisionNode[] = [
       "- Tests pending, or the caregiver is not confident",
       "",
       "**Discharge only when all are true**",
-      "- Well appearing with normal vital signs, and afebrile or the fever pathway is completed",
+      "- Well appearing with normal vital signs, and afebrile or the fever pathway is completed; if afebrile and in the first few months of life, urinalysis is done and urine culture sent",
       "- Full undressed exam is normal or a benign source is treated",
       "- Feeding and urine output are adequate",
       "- Caregiver can soothe the infant and return, with no safety concern",
