@@ -13243,3 +13243,8 @@ body:has(> .contextual-toolbar) footer.legal-footer {
 .obc-how summary { min-height: 44px; display: flex; align-items: center; font-weight: 700; cursor: pointer; color: #6E281C; }
 .obc-how a { display: inline-block; padding: 10px 0; color: #8A3324; }
 .ob-history .ob-calc-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; font-weight: 600; font-size: 14px; }
+@media (max-width: 360px) {
+  .obc-result { grid-template-columns: minmax(0, 1fr) auto; padding-inline: 10px; }
+  .obc-result .obc-letters small { font-size: 12px; }
+  .obc-letters { column-gap: 8px; }
+}
