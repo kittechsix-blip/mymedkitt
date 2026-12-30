@@ -276,7 +276,7 @@ export const RESUSCITATIVE_HYSTEROTOMY_NODES = [
         type: 'info',
         module: 5,
         title: 'Step 1 — Skin Incision',
-        body: '**VERTICAL MIDLINE INCISION.**\n\n**LANDMARKS:**\n• **From:** just below the xiphoid\n• **To:** symphysis pubis\n• **Length:** 15-20 cm — full length of the uterus\n\n**TECHNIQUE:**\n• One deliberate, firm, deep stroke with the scalpel\n• Curve around the umbilicus, to the patient\'s left\n• **Go through:** skin → subcutaneous fat → fascia (linea alba) → muscle (rectus abdominis — often already separated by pregnancy) → peritoneum\n• **Do NOT make repeated small strokes** — one confident pass is faster and safer\n• Blood loss is not an immediate concern — the patient is in arrest with low circulating pressure\n\n**WHY VERTICAL (NOT PFANNENSTIEL):**\n• Faster access\n• Avoids need to dissect rectus sheath\n• Exposes full uterus immediately\n• Not a cosmetic operation — this is resuscitation\n\nIf you feel the blade pop through the peritoneum, you are at the uterus. If not, the next stroke will get you there. [1][2][17]',
+        body: '**VERTICAL MIDLINE INCISION.**\n\n**LANDMARKS:**\n• **From:** just below the xiphoid\n• **To:** symphysis pubis\n\n**TECHNIQUE:**\n• One deliberate, firm, deep stroke with the scalpel\n• Curve around the umbilicus, to the patient\'s left\n• **Go through:** skin → subcutaneous fat → fascia (linea alba) → muscle (rectus abdominis — often already separated by pregnancy) → peritoneum\n• **Do NOT make repeated small strokes** — one confident pass is faster and safer\n• Blood loss is not an immediate concern — the patient is in arrest with low circulating pressure\n\n**WHY VERTICAL (NOT PFANNENSTIEL):**\n• Faster access\n• Avoids need to dissect rectus sheath\n• Exposes full uterus immediately\n• Not a cosmetic operation — this is resuscitation\n\nIf you feel the blade pop through the peritoneum, you are at the uterus. If not, the next stroke will get you there. [1][2][17]',
         citation: [1, 2, 17],
         images: [
             {
@@ -547,7 +547,7 @@ export const RESUSCITATIVE_HYSTEROTOMY_MODULE_LABELS = [
 // Evidence Citations
 // -------------------------------------------------------------------
 export const RESUSCITATIVE_HYSTEROTOMY_CITATIONS = [
-    { num: 1, text: 'Weingart S, Swaminathan A. Resuscitative Hysterotomy. EMCrit Project. https://emcrit.org/emcrit/resuscitative-hysterotomy/' },
+    { num: 1, text: 'Weingart S, Swaminathan A. Resuscitative Hysterotomy. EMCrit Project.' },
     { num: 2, text: 'Jeejeebhoy FM, Zelop CM, Lipman S, et al. Cardiac Arrest in Pregnancy: A Scientific Statement From the American Heart Association. Circulation. 2015;132(18):1747-1773. doi:10.1161/CIR.0000000000000300' },
     { num: 3, text: 'Drukker L, Hants Y, Sharon E, et al. Perimortem cesarean section for maternal and fetal salvage: concise review and protocol. Acta Obstet Gynecol Scand. 2014;93(10):965-972. doi:10.1111/aogs.12464' },
     { num: 4, text: 'Lipman S, Cohen S, Einav S, et al. The Society for Obstetric Anesthesia and Perinatology consensus statement on the management of cardiac arrest in pregnancy. Anesth Analg. 2014;118(5):1003-1016. doi:10.1213/ANE.0000000000000171' },
