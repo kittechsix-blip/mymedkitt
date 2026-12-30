@@ -65,19 +65,19 @@ const realHtml = (f) => readFileSync(join(REAL, f), 'utf8');
 // What must stay true however many pages the owner reviews. A review only ever moves a page INTO the
 // standard reviewer kind, so those four counts are checked by direction, never pinned to a day's numbers.
 // Adding a page to docs/infographics means updating TOTAL_PAGES (and the version-form counts) on purpose.
-const TOTAL_PAGES = 338;
+const TOTAL_PAGES = 333;
 function assertRealInvariants(all) {
   const ok = all.filter((p) => p.shape === 'ok');
   const count = (k, v) => ok.filter((p) => p[k] === v).length;
   assert.equal(all.length, TOTAL_PAGES);
-  assert.equal(ok.length, 336);
+  assert.equal(ok.length, 331);
   assert.deepEqual(all.filter((p) => p.shape === 'none').map((p) => p.id).sort(), ['nerve-root', 'shock-rsi-safety']);
   assert.equal(all.filter((p) => p.shape === 'odd').length, 0);
   assert.equal(new Set(ok.map((p) => p.fingerprint)).size, ok.length, 'every fingerprint is distinct');
   // a review never adds or removes "evidence" or "next review"
-  assert.equal(count('versionForm', 'evidence+next'), 215);
-  assert.equal(count('versionForm', 'bare'), 108);
-  assert.equal(count('versionForm', 'evidence'), 13);
+  assert.equal(count('versionForm', 'evidence+next'), 214);
+  assert.equal(count('versionForm', 'bare'), 105);
+  assert.equal(count('versionForm', 'evidence'), 12);
   assert.equal(count('versionForm', 'evidence+next') + count('versionForm', 'bare') + count('versionForm', 'evidence'), ok.length);
   const kinds = ['standard', 'pending', 'name-wrong', 'other'];
   assert.equal(kinds.reduce((n, k) => n + count('reviewerKind', k), 0), ok.length, 'the four reviewer kinds cover every footer');
@@ -87,7 +87,7 @@ function assertRealInvariants(all) {
   assert.ok(count('reviewerKind', 'other') <= 17);
 }
 
-test('real pages: 338 pages, 336 readable footers and 2 with no footer; version forms and reviewer kinds hold', () => {
+test('real pages: 333 pages, 331 readable footers and 2 with no footer; version forms and reviewer kinds hold', () => {
   assertRealInvariants(listFooters(REAL));
 });
 
@@ -142,7 +142,7 @@ test('real pages: after a rewrite every byte outside the two footer lines and th
     assert.match(a[fi + 1], new RegExp(` · reviewed ${ON}(?: · evidence through .+?)?(?: · next review 2027-12-21)?</div>$`));
     n++;
   }
-  assert.equal(n, 336);
+  assert.equal(n, 331);
 });
 
 test('real pages: a second rewrite is byte-identical, and the read mark (fingerprint) survives', () => {
@@ -422,7 +422,7 @@ test('command line: --list prints one entry per page with the footer facts and a
   const r = run(['--list', REAL]);
   assert.equal(r.status, 0, r.stderr);
   const all = JSON.parse(r.stdout);
-  assert.equal(all.length, 338);
+  assert.equal(all.length, 333);
   const a = all.find((p) => p.id === 'aacg');
   assert.equal(a.shape, 'ok');
   assert.equal(a.reviewerKind, 'standard');
