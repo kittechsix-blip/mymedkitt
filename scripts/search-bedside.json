@@ -116,6 +116,13 @@
         "sec:hearing-loss-steps#trick-1-exclude-an-emergency"
       ],
       "note": "2026-12-29. General rule: a heading of three or more words typed word for word, with the rest of the question naming its page, is the card being asked for."
+    },
+    {
+      "q": "high dose insulin respnose at 30-60 minutes",
+      "expect": [
+        "node:high-dose-insulin/hdi-response"
+      ],
+      "note": "2026-12-30. General rule: a quoted heading still counts when a longer heading word is misspelled by one edit and the app never uses the word as typed."
     }
   ]
 }

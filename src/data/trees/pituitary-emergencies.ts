@@ -389,7 +389,7 @@ Broader checkpoint toxicity: [Oncological Emergencies](#/tree/oncological-emerge
 **THE GUIDELINES DIFFER ON IMMUNOTHERAPY. THIS IS AN ONCOLOGY DECISION:**
 - SfE 2018: immunotherapy can be continued once the patient is clinically stable on appropriate endocrine replacement [6]
 - SITC 2021: if symptoms of acute hypophysitis are observed, immunotherapy should be interrupted and corticosteroids administered [7]
-The texts do not reconcile the two. Call the treating oncologist.`,
+The two fit together: interrupt during acute symptomatic hypophysitis, then continue once stable on hormone replacement. SITC also states immunotherapy should generally be continued as soon as patients are stable [7]. Call the treating oncologist.`,
     citation: [6, 7],
     next: 'pit-hy-dispo',
     summary: 'Hydrocortisone for deficiency, methylprednisolone only for pressure effects; hold-versus-continue differs by guideline: oncology decides.',

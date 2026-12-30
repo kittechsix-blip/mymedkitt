@@ -42,7 +42,7 @@ export const PERIPARTUM_INFECTION_NODES: DecisionNode[] = [
     type: 'question',
     module: 2,
     title: 'Does she meet criteria for intraamniotic infection?',
-    body: '**Suspected intraamniotic infection** [1][2]\n\n| Temperature | Also needed |\n|---|---|\n| 39.0°C or higher | Nothing else |\n| 38.0-38.9°C | One of: maternal leukocytosis, purulent cervical drainage, fetal tachycardia |\n| No fever | Other signs, such as fundal tenderness, foul or purulent discharge, leukocytosis |\n\nUse a sterile speculum if membranes may be ruptured: [Rupture of Membranes](#/tree/pprom).',
+    body: '**Suspected intraamniotic infection** [1][2]\n\n| Temperature | Also needed |\n|---|---|\n| 39.0°C or higher | Nothing else |\n| 38.0-38.9°C | One of: maternal leukocytosis, purulent cervical drainage, fetal tachycardia |\n| No fever | Other signs, such as fundal tenderness, foul or purulent discharge, leukocytosis |\n\nUse a sterile speculum if membranes may be ruptured: [Rupture of Membranes](#/tree/pprom).\n\n[Placental Disorders: fever](#/tree/placental-disorders/node/plac-iai)',
     citation: [1, 2],
     options: [
       { label: 'Meets criteria', next: 'ppi-iai-rx', urgency: 'critical' },

@@ -25,6 +25,7 @@ export const CONSULT_TITLE_ALIASES: Record<string, string[]> = {
   'cholinergic-toxicity': ['organophosphate poisoning', 'pesticide poisoning', 'nerve agent', 'SLUDGE', 'cholinergic crisis', 'carbamate poisoning'],
   'brash-syndrome': ['BRASH', 'bradycardia renal failure AV blocker shock hyperkalemia'],
   'heart-block': ['AV block', 'atrioventricular block', 'bradycardia with a pulse', 'sick sinus syndrome'],
+  'placental-disorders': ['placental disorders', 'placenta', 'placenta previa', 'low lying placenta', 'placental abruption', 'abruptio placentae', 'concealed abruption', 'vasa previa', 'placenta accreta', 'increta percreta', 'placenta accreta spectrum', 'retained placenta', 'manual removal of placenta', 'subchorionic hematoma', 'subchorionic hemorrhage', 'fetomaternal hemorrhage', 'velamentous cord insertion', 'succenturiate lobe', 'circumvallate placenta', 'chorioangioma', 'cesarean scar pregnancy', 'placental insufficiency'],
   'etco2': ['ETCO2', 'EtCO2', 'end tidal', 'end-tidal CO2', 'end tidal CO2', 'capnography', 'capnogram', 'capnograph', 'waveform capnography', 'PETCO2', 'shark fin', 'curare cleft', 'no trace wrong place', 'CO2 detector', 'colorimetric CO2 detector'],
   'atls': ['ATLS', 'ATLS trauma', 'advanced trauma life support', 'trauma survey', 'xABCDE', 'ABCDE trauma', 'primary survey', 'secondary survey', 'trauma activation', 'trauma resuscitation', 'trauma numbers', 'Gustilo', 'Gustilo Anderson', 'open fracture grade', 'hemorrhage class', 'shock class', 'revised trauma score', 'injury severity score', 'neck zones'],
   'molar-pregnancy': ['molar pregnancy', 'hydatidiform mole', 'mole pregnancy', 'complete mole', 'partial mole', 'gestational trophoblastic disease', 'GTD', 'gestational trophoblastic neoplasia', 'GTN', 'invasive mole', 'choriocarcinoma'],
@@ -110,6 +111,11 @@ export const CONSULT_TITLE_ALIASES: Record<string, string[]> = {
 };
 
 /** Clinical synonyms for common queries */
+/** Whole queries that name a calculator, matched exactly (lower case, single spaces) so partial typing is untouched. */
+export const CALCULATOR_TITLE_ALIASES: Record<string, string[]> = {
+  'ob-calculator': ['gravida para', 'grava para', 'g p', 'gtpal', 'tpal', 'gestational age', 'gestational age calculator', 'due date', 'due date calculator', 'edd', 'edc', 'lmp', 'last menstrual period', 'how many weeks pregnant', 'weeks pregnant', 'pregnancy calculator', 'pregnancy wheel', 'ob wheel'],
+};
+
 export const CLINICAL_SYNONYMS: Record<string, string[]> = {
   'post-lytic-bleed': ['ICH after TNK', 'post tPA bleed', 'post thrombolysis ICH', 'post thrombolysis ICB', 'ICB after TNK', 'brain bleed after tPA', 'tPA reversal', 'TNK reversal', 'lytic reversal', 'alteplase bleeding reversal', 'bleeding after thrombolysis', 'bleeding after lytics for PE', 'symptomatic ICH after alteplase', 'hemorrhagic conversion', 'post thrombolysis hemorrhage dosing', 'headache after tPA', 'neuro change after TNK', 'TNK bleed dose'],
   'lung-mass': [...CONSULT_TITLE_ALIASES['lung-mass'], 'incidental nodule on CT', 'Fleischner', 'spot on lung', 'coin lesion', 'central airway obstruction', '7 mm lung nodule on CT what follow up', 'new lung mass in smoker what to order', 'Fleischner guidelines'],
@@ -155,6 +161,7 @@ export const CLINICAL_SYNONYMS: Record<string, string[]> = {
   'dress-syndrome': ['DRESS', 'DRESS syndrome', 'drug reaction with eosinophilia and systemic symptoms', 'drug reaction with eosinophilia', 'DIHS', 'drug induced hypersensitivity syndrome', 'drug rash with eosinophilia', 'DRESS steroid taper', 'RegiSCAR'],
   'lyme-disease': ['Lyme', 'borrelia', 'borreliosis', 'erythema migrans', 'bull\'s eye rash', 'bullseye rash', 'deer tick', 'blacklegged tick', 'ixodes', 'tick bite', 'tick bite prophylaxis', 'Lyme carditis', 'Lyme facial palsy', 'Lyme arthritis', 'SILC score'],
   'sudden-hearing-loss': ['sudden sensorineural hearing loss', 'SSNHL', 'sudden deafness', 'idiopathic hearing loss', 'sudden hearing loss first line treatment', 'Weber', 'Rinne', 'Rhrine', 'tuning fork', 'conductive versus sensorineural', 'blocked ear normal otoscopy', 'urgent audiometry', 'hearing loss steroids'],
+  'placental-disorders': [...CONSULT_TITLE_ALIASES['placental-disorders'], 'third trimester bleeding', 'painless vaginal bleeding third trimester', 'bleeding after 20 weeks', 'antepartum hemorrhage', 'mesenchymal dysplasia'],
   'molar-pregnancy': [...CONSULT_TITLE_ALIASES['molar-pregnancy'], 'hCG over 100,000', 'very high hCG', 'very high hCG no IUP', 'hook effect', 'hook effect hCG', 'preeclampsia before 20 weeks', 'uterus large for dates', 'grape like vesicles', 'bleeding after molar pregnancy'],
   'ivf': [...CONSULT_TITLE_ALIASES['ivf'], 'egg retrieval bleeding', 'bleeding after egg retrieval', 'pain after embryo transfer', 'embryo transfer pain', 'IVF pregnancy bleeding', 'IVF ectopic', 'fertility drugs side effects', 'progesterone injection', 'PIO', 'frozen embryo transfer', 'FET', 'fresh transfer', 'luteal support', 'trigger shot', 'false positive pregnancy test hCG trigger', 'clomiphene', 'letrozole fertility', 'gonadotropins', 'Menopur', 'ganirelix', 'cetrorelix', 'ovarian torsion IVF', 'OHSS timing', 'IVF clot', 'IVF stroke'],
   'hypertrophic-cardiomyopathy': [...CONSULT_TITLE_ALIASES['hypertrophic-cardiomyopathy'], 'LVOTO', 'LVOT obstruction', 'systolic anterior motion', 'IHSS', 'septal hypertrophy', 'exertional syncope', 'HCM shock', 'HCM ECG'],
@@ -339,6 +346,7 @@ export function withSearchVocabulary(input: BuildInput): BuildInput {
       searchTerms[`info:${section.p}#${section.a}`] = contactTerms;
     }
   }
+  searchTerms['calc:ob-calculator'] = { keywords: CALCULATOR_TITLE_ALIASES['ob-calculator'] };
   // Re-expansion pulmonary edema: typed with and without the hyphen, and by what was just done to the chest.
   searchTerms['info:page:reexpansion-pulmonary-edema'] = { keywords: [
     'reexpansion', 're-expansion', 'RPE', 'first line treatment', 'cough after chest tube', 'hypoxia after chest tube',

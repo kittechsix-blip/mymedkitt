@@ -11,7 +11,7 @@ import { sanitizeSearchInput } from './sanitize.js';
 import { pediSearchAnswer } from '../components/pedi-resus-engine.js';
 import { pedsCardPin } from './peds-card-pin.js';
 import { reexpansionPin } from './reexpansion-search-pin.js';
-import { withSearchVocabulary, CLINICAL_SYNONYMS, CONSULT_TITLE_ALIASES, DRUG_SYNONYMS } from './search-synonyms.js';
+import { withSearchVocabulary, CLINICAL_SYNONYMS, CONSULT_TITLE_ALIASES, CALCULATOR_TITLE_ALIASES, DRUG_SYNONYMS } from './search-synonyms.js';
 import { oncPin, oncPrefix, setOncEntries, type OncIndexEntry } from './onc-search-pin.js';
 import { buildQuestionDocs, createQuestionIndex, drugInput, previewFor, routeFor, type BuildInput, type QDoc, type QResult, type QuestionIndex } from './question-search.js';
 import { createSearchReadiness, type SearchState } from './search-ready.js';
@@ -560,7 +560,8 @@ function searchQuestion(q: string, prefixResults: SearchResult[]): SearchResult[
   const mapped = results.map((r, i) => questionToResult(r, i < PREVIEW_COUNT ? parsed : null));
   if (parsed.active) {
     // a query that IS a title ("Dose Adjustment") still opens that title first
-    const exact = prefixResults.filter(p => compactKey(p.label) === compactKey(q));
+    const exact = prefixResults.filter(p => compactKey(p.label) === compactKey(q)
+      || (p.type === 'calculator' && isCalculatorAlias(p.route.slice('/calculator/'.length), q)));
     return dedupe([...exact, ...mapped, ...prefixResults]);
   }
   // a topic typed as a title ("pelvic inflammatory disease") keeps the title-first order
@@ -737,7 +738,7 @@ function alphabeticalPrefixSearch(query: string): SearchResult[] {
 
   // Calculators - prefix match on title
   for (const calc of getAllCalculators()) {
-    if (matchesPrefix(calc.title, query)) {
+    if (matchesPrefix(calc.title, query) || isCalculatorAlias(calc.id, query)) {
       results.push({
         type: 'calculator',
         label: calc.title,
@@ -759,6 +760,11 @@ function alphabeticalPrefixSearch(query: string): SearchResult[] {
   results.sort((a, b) => a.label.localeCompare(b.label));
 
   return results;
+}
+
+/** The whole query is one of this calculator's other names. */
+function isCalculatorAlias(id: string, query: string): boolean {
+  return CALCULATOR_TITLE_ALIASES[id]?.includes(query.trim().replace(/\s+/g, ' ')) ?? false;
 }
 
 /** Check if Fuse.js is available */

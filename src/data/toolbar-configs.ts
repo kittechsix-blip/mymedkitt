@@ -58,6 +58,7 @@ export const TOOLBAR_OVERFLOW: ReadonlySet<string> = new Set<string>([
   'hyperthermia-hub',
   'lymphadenopathy-hub',
   'new-onset-psychosis-hub',
+  'placental-disorders',
   'acute-cyanosis-hypoxemia-hub',
   'acute-dyspepsia-epigastric-hub',
   'acute-jaundice-hub',
@@ -199,6 +200,23 @@ export const TOOLBAR_CONFIGS: Record<string, ToolbarItem[]> = {
     { id: 'atls-neck-vascular', label: 'Neck, Limb', icon: '\u{1F4CD}', action: 'overlay', target: 'atls-neck-vascular' },
     { id: 'atls-chest', label: 'Chest Sites', icon: '\u{1F4A8}', action: 'overlay', target: 'atls-chest' },
     { id: 'atls-stop', label: 'Stop', icon: '\u{1F6D1}', action: 'overlay', target: 'atls-stop' },
+  ],
+  'placental-disorders': [
+    { id: 'plac-first', label: 'First Minutes', icon: '🚨', action: 'jump', target: 'plac-unstable' },
+    { id: 'plac-compare', label: 'Compare', icon: '⚖️', action: 'overlay', target: 'plac-compare' },
+    { id: 'plac-abruption', label: 'Abruption', icon: '🩸', action: 'jump', target: 'plac-abruption' },
+    { id: 'plac-previa', label: 'Previa', icon: '📍', action: 'jump', target: 'plac-previa' },
+    { id: 'plac-accreta', label: 'Accreta', icon: '⚠️', action: 'jump', target: 'plac-accreta' },
+    { id: 'plac-vasa', label: 'Vasa Previa', icon: '🫀', action: 'jump', target: 'plac-vasa' },
+    { id: 'plac-retained', label: 'Retained', icon: '✋', action: 'jump', target: 'plac-retained' },
+    { id: 'plac-us', label: 'Ultrasound', icon: '🔍', action: 'overlay', target: 'plac-us' },
+    { id: 'plac-rh', label: 'Rh and KB', icon: '🧮', action: 'overlay', target: 'plac-rh' },
+    { id: 'plac-weeks', label: 'By Weeks', icon: '📅', action: 'overlay', target: 'plac-weeks' },
+    { id: 'plac-timing', label: 'Delivery Timing', icon: '⏱️', action: 'overlay', target: 'plac-timing' },
+    { id: 'plac-exam', label: 'Placenta Exam', icon: '🔬', action: 'overlay', target: 'plac-exam' },
+    { id: 'plac-index', label: 'All Disorders', icon: '🗂️', action: 'overlay', target: 'plac-index' },
+    { id: 'plac-steps', label: 'Steps', icon: '📋', action: 'overlay', target: 'plac-steps' },
+    { id: 'plac-stop', label: 'Stop', icon: '🛑', action: 'overlay', target: 'plac-stop' },
   ],
   'molar-pregnancy': [
     { id: 'molar-clues', label: 'Clues', icon: '🩺', action: 'jump', target: 'molar-suspect' },
@@ -568,6 +586,7 @@ export const TOOLBAR_CONFIGS: Record<string, ToolbarItem[]> = {
     { id: 'deliver', label: 'Deliver', icon: '\uD83D\uDC76', action: 'jump', target: 'precip-head' },
     { id: 'cord', label: 'Cord', icon: '\uD83D\uDD17', action: 'jump', target: 'precip-cord' },
     { id: 'oxytocin', label: 'Oxytocin', icon: '\uD83D\uDC89', action: 'jump', target: 'precip-oxytocin' },
+    { id: 'ob-calculator', label: 'OB Calc', icon: '🧮', action: 'calculator', target: 'ob-calculator' },
   ],
   'pprom': [
     { id: 'steps', label: 'Steps', icon: '📋', action: 'overlay', target: 'pprom-steps', pinned: true },
@@ -577,6 +596,7 @@ export const TOOLBAR_CONFIGS: Record<string, ToolbarItem[]> = {
     { id: 'stop', label: 'Do NOT', icon: '🛑', action: 'overlay', target: 'pprom-stop', pinned: true },
     { id: 'differential', label: 'Differential', icon: '🎯', action: 'overlay', target: 'pprom-differential' },
     { id: 'disposition', label: 'Dispo', icon: '🏁', action: 'jump', target: 'pprom-gestation' },
+    { id: 'ob-calculator', label: 'OB Calc', icon: '🧮', action: 'calculator', target: 'ob-calculator' },
   ],
   'afe': [
     { id: 'steps', label: 'Steps', icon: '📋', action: 'overlay', target: 'afe-steps-summary' },
@@ -639,6 +659,7 @@ export const TOOLBAR_CONFIGS: Record<string, ToolbarItem[]> = {
     { id: 'us-signs', label: 'US Signs', icon: '📡', action: 'overlay', target: 'ft-us-ectopic-signs' },
     { id: 'nvp', label: 'NVP Rx', icon: '\uD83E\uDD22', action: 'jump', target: 'ft-nvp-assess' },
     { id: 'miscarriage', label: 'Miscarriage', icon: '\uD83E\uDE78', action: 'jump', target: 'ft-loss-diagnostic-gate' },
+    { id: 'ob-calculator', label: 'OB Calc', icon: '🧮', action: 'calculator', target: 'ob-calculator' },
   ],
   'aub': [
     { id: 'aub-treatment', label: 'Treatment', icon: '\uD83D\uDC8A', action: 'calculator', target: 'aub-treatment' },
@@ -1362,6 +1383,7 @@ export const TOOLBAR_CONFIGS: Record<string, ToolbarItem[]> = {
     { id: 'vb-ask-btn', label: 'Ask', icon: '❓', action: 'jump', target: 'vb-ask' },
     { id: 'vb-ddx-btn', label: 'Differential', icon: '🔀', action: 'jump', target: 'vb-ddx' },
     { id: 'vb-workup-btn', label: 'Workup', icon: '🧪', action: 'jump', target: 'vb-workup' },
+    { id: 'ob-calculator', label: 'OB Calc', icon: '🧮', action: 'calculator', target: 'ob-calculator' },
   ],
   'crying-infant-hub': [
     { id: 'steps', label: 'Steps', icon: '📋', action: 'overlay', target: 'ci-steps' },
@@ -2556,6 +2578,7 @@ export const TOOLBAR_CONFIGS: Record<string, ToolbarItem[]> = {
     { id: 'exceptions', label: 'Exceptions', icon: '⚠️', action: 'jump', target: 'rhogam-exceptions' },
     { id: 'second-third', label: '2nd/3rd', icon: '📅', action: 'jump', target: 'rhogam-second-third' },
     { id: 'dosing', label: 'Dosing', icon: '💉', action: 'jump', target: 'rhogam-dosing' },
+    { id: 'ob-calculator', label: 'OB Calc', icon: '🧮', action: 'calculator', target: 'ob-calculator' },
   ],
   'approach-to-arthritis': [
     { id: 'inflam-mech', label: 'Inflam/Mech', icon: '📊', action: 'calculator', target: 'arth-inflammatory-mechanical' },
@@ -3663,6 +3686,7 @@ export const TOOLBAR_CONFIGS: Record<string, ToolbarItem[]> = {
     { id: 'gestational-age', label: 'Gestational Age', icon: '📅', action: 'calculator', target: 'gestational-age', pinned: true },
     { id: 'pld-icp', label: 'Bile Acids', icon: '🧪', action: 'jump', target: 'pld-icp', pinned: true },
     { id: 'htn-pregnancy', label: 'HELLP', icon: '🩸', action: 'route', target: 'htn-pregnancy', pinned: true },
+    { id: 'ob-calculator', label: 'OB Calc', icon: '🧮', action: 'calculator', target: 'ob-calculator' },
   ],
   'scabies-lice': [
     { id: 'summary', label: 'Steps', icon: '📋', action: 'overlay', target: 'scabies-lice-steps', pinned: true },

@@ -9,6 +9,7 @@ export const TREE_REGISTRY = {
   'dress-syndrome': { prefix: 'DRESS_SYNDROME', entryNodeId: 'dress-start', categoryId: 'dermatology' },
   'lyme-disease': { prefix: 'LYME_DISEASE', entryNodeId: 'lyme-start', categoryId: 'infectious-disease' },
   'sudden-hearing-loss': { prefix: 'HEARING_LOSS', entryNodeId: 'sudden-hearing-loss-start', categoryId: 'ent' },
+  'placental-disorders': { prefix: 'PLACENTAL_DISORDERS', entryNodeId: 'plac-start', categoryId: 'ob-gyn' },
   'molar-pregnancy': { prefix: 'MOLAR_PREGNANCY', entryNodeId: 'molar-start', categoryId: 'ob-gyn' },
   'ivf': { prefix: 'IVF', entryNodeId: 'ivf-start', categoryId: 'ob-gyn' },
   'etco2': { prefix: 'ETCO2', entryNodeId: 'etco2-start', categoryId: 'critical-care' },

@@ -64,6 +64,8 @@ export interface CalculatorDefinition {
   customRender?: (container: HTMLElement, onUpdate: (values: Record<string, number>) => void) => void;
   /** Optional "how this works" explainer: an info page opened from a link under the description. */
   explainer?: { infoPageId: string; label: string };
+  /** Optional link to another calculator, under the description. */
+  related?: { calculatorId: string; label: string };
   /** Optional figure shown after the description and before the fields. Tap opens the image lightbox. */
   image?: { src: string; alt: string; caption?: string };
   /** Long result: questions first and the docked result bar at every screen width (never the sticky top bar). */

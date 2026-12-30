@@ -1397,6 +1397,10 @@ async function loadHardcodedFallback(treeId) {
             const m = await import('../data/trees/atls.js');
             return { nodes: m.ATLS_NODES, entryNodeId: 'atls-start', categoryId: 'trauma-surg', moduleLabels: m.ATLS_MODULE_LABELS, citations: m.ATLS_CITATIONS, criticalActions: m.ATLS_CRITICAL_ACTIONS };
         },
+        'placental-disorders': async () => {
+            const m = await import('../data/trees/placental-disorders.js');
+            return { nodes: m.PLACENTAL_DISORDERS_NODES, entryNodeId: 'plac-start', categoryId: 'ob-gyn', moduleLabels: m.PLACENTAL_DISORDERS_MODULE_LABELS, citations: m.PLACENTAL_DISORDERS_CITATIONS, criticalActions: m.PLACENTAL_DISORDERS_CRITICAL_ACTIONS };
+        },
         'molar-pregnancy': async () => {
             const m = await import('../data/trees/molar-pregnancy.js');
             return { nodes: m.MOLAR_PREGNANCY_NODES, entryNodeId: 'molar-start', categoryId: 'ob-gyn', moduleLabels: m.MOLAR_PREGNANCY_MODULE_LABELS, citations: m.MOLAR_PREGNANCY_CITATIONS, criticalActions: m.MOLAR_PREGNANCY_CRITICAL_ACTIONS };

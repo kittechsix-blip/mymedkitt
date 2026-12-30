@@ -159,7 +159,7 @@ export const ABDOMINAL_PAIN_HUB_NODES = [
         type: 'info',
         module: 3,
         title: 'Placental Abruption',
-        body: 'Clue: second half of pregnancy with abdominal or back pain, a tender or contracting uterus, with or without vaginal bleeding\n\nRule out: clinical diagnosis with fetal monitoring and urgent OB review; a normal ultrasound does not exclude it [62]\n\n[Consult](#/tree/vaginal-bleeding-hub/node/vb-late-pregnancy)\n\nIf this is ruled out, go back and work the next diagnosis.',
+        body: 'Clue: second half of pregnancy with abdominal or back pain, a tender or contracting uterus, with or without vaginal bleeding\n\nRule out: clinical diagnosis with fetal monitoring and urgent OB review; a normal ultrasound does not exclude it [62]\n\n[Consult](#/tree/vaginal-bleeding-hub/node/vb-late-pregnancy)\n\nIf this is ruled out, go back and work the next diagnosis.\n\n[Placental Abruption](#/tree/placental-disorders/node/plac-abruption)',
         citation: [1, 2, 62],
         next: 'ap-triage',
         safetyLevel: 'critical',

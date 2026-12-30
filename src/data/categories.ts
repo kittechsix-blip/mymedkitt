@@ -3111,6 +3111,15 @@ export const DEFAULT_CATEGORIES: Category[] = [
         entryNodeId: 'pph-start',
       },
       {
+        id: 'placental-disorders',
+        title: 'Placental Disorders',
+        subtitle: 'Bleeding → Abruption, Previa, Accreta → After Birth',
+        categoryId: 'ob-gyn',
+        version: '1.0',
+        nodeCount: 19,
+        entryNodeId: 'plac-start',
+      },
+      {
         id: 'molar-pregnancy',
         title: 'Molar Pregnancy',
         subtitle: 'Recognize → Stabilize → Evacuate → Follow hCG',

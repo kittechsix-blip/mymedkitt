@@ -1,5 +1,5 @@
-// @bedside-search-engine 1.10.3
-// @engine-sha256 b516671c3f764a4f9534c71708bf1dbd904cf3cfdd0efe81395a192c67f5b36b
+// @bedside-search-engine 1.10.4
+// @engine-sha256 691e5c5a54c44aa3c365f273f9c224e01ab0bff838207ce9689226f96f9a76b6
 // Vendored from ~/.claude/skills/bedside-search/engine. Do not edit here: change the canonical copy, then run bin/sync-engine.mjs.
 /**
  * Question-aware search for the Home screen (pure, deterministic, offline).
@@ -466,18 +466,21 @@ const OFF_SUBJECT_PENALTY = 0.08;
 const FOREIGN_LIFT_SCALE = 0.5;
 /** A whole info page whose title is the topic beats a section of another page that merely repeats it. */
 const PAGE_TIE_BONUS = 0.01;
-/** A heading typed word for word (step number aside) is the card being asked for, when the rest of the question also names its page. */
+/** A heading typed word for word (step number and typos aside) is the card being asked for, when the rest of the question also names its page. */
 const QUOTED_HEADING_BONUS = STRONG;
 const QUOTED_HEADING_WORDS = 3;
 /** Words outside the heading needed to name the page: one stray word ("management") does not. */
 const QUOTED_PAGE_WORDS = 2;
-function quotesHeading(query: string, title: string, pageTitle: string | undefined): boolean {
+/** A misspelled heading word still quotes the heading: one edit in a longer word, only when the app never uses the word as typed. */
+function quotesHeading(query: string, title: string, pageTitle: string | undefined, known: (w: string) => boolean): boolean {
   if (!pageTitle) return false;
   const heading = stems(title);
   while (heading.length && /^\d+$/.test(heading[0])) heading.shift();
   if (heading.length < QUOTED_HEADING_WORDS || heading.filter((w) => !FILLER.has(w)).length < 2) return false;
   const asked = stems(query);
-  const at = asked.findIndex((_, i) => heading.every((w, j) => asked[i + j] === w));
+  const same = (typed: string | undefined, w: string) =>
+    typed === w || (typed !== undefined && w.length >= 5 && !known(typed) && withinEdits(typed, w, 1));
+  const at = asked.findIndex((_, i) => heading.every((w, j) => same(asked[i + j], w)));
   if (at < 0) return false;
   const rest = [...asked.slice(0, at), ...asked.slice(at + heading.length)].filter((w) => !FILLER.has(w));
   const page = new Set(titleStems(pageTitle));
@@ -1064,7 +1067,7 @@ export function createQuestionIndex(docs: readonly QDoc[], opts: { synonyms?: re
         const lift = intentLift(doc, parsed.intents) * (foreign ? FOREIGN_LIFT_SCALE : 1);
         if (lift) score -= lift * liftShare(h.loc) * Math.min(1, h.cov / MIN_COVERAGE) ** 2;
       }
-      if (h.cov >= 0.99 && h.loc >= LIFT_FULL_AT_LOC && quotesHeading(query, doc.title, doc.parentTitle)) score -= QUOTED_HEADING_BONUS;
+      if (h.cov >= 0.99 && h.loc >= LIFT_FULL_AT_LOC && quotesHeading(query, doc.title, doc.parentTitle, (w) => postings.has(w))) score -= QUOTED_HEADING_BONUS;
       score -= timingEvidence(doc, parsed, h.cov, h.loc) + reversalEvidence(doc, parsed);
       const r: QResult = { doc, score, cov: h.cov };
       if (debug) r.why = `base=${h.base.toFixed(3)} loc=${h.loc.toFixed(2)} cov=${h.cov.toFixed(2)} extra=${h.extra} home=${inHome} foreign=${foreign} lift=${intentLift(doc, parsed.intents).toFixed(2)}`;

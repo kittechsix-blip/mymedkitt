@@ -488,30 +488,41 @@ export const KB_DOSING_CALCULATOR = {
     id: 'kb-dosing',
     title: 'Kleihauer-Betke Dosing',
     subtitle: 'RhoGAM for Massive FMH',
-    description: 'Calculate additional RhoGAM vials needed for massive fetomaternal hemorrhage based on Kleihauer-Betke result.',
+    description: 'Total Rh immune globulin vials for the fetomaternal hemorrhage measured by Kleihauer-Betke. This is the whole dose: a 300 mcg dose already given counts as one of these vials.',
     fields: [
         { name: 'kb-percent', label: 'KB Result (%)', type: 'number', points: 0, valueIsPoints: true, unit: '%', description: 'Percentage of fetal cells on KB smear' },
         { name: 'maternal-blood-vol', label: 'Maternal Blood Volume (mL)', type: 'number', points: 0, valueIsPoints: true, unit: 'mL', description: 'Estimate ~5000 mL for average adult' },
     ],
     results: [],
-    thresholdNote: 'One 300 mcg RhoGAM vial covers 30 mL fetal whole blood (15 mL fetal RBCs). Round up and add 1 vial for safety.',
-    citations: ['AABB Technical Manual, 20th Edition. 2020.'],
+    thresholdNote: 'One 300 mcg RhoGAM vial covers 30 mL fetal whole blood (15 mL fetal RBCs). Divide the fetal blood volume by 30, round to the nearest whole number (0.5 and above rounds up), then add 1 vial.',
+    citations: ['AABB Technical Manual, 20th Edition. 2020.', 'ANZSBT. Guidelines for laboratory estimation of fetomaternal haemorrhage. 2nd ed. September 2021, sections 4.2 and 5.2.3.'],
     computeResult: (values) => {
         const kbPercent = values['kb-percent'] || 0;
         const maternalVol = values['maternal-blood-vol'] || 5000;
-        if (kbPercent === 0) {
+        if (kbPercent <= 0) {
             return { value: '1 vial', label: 'Standard Dose', description: 'KB negative or not performed. Give standard 300 mcg (1 vial) for routine indications.', colorVar: '--color-primary' };
         }
-        // FMH (mL) = KB% × Maternal Blood Volume
-        const fmhVolume = (kbPercent / 100) * maternalVol;
-        // Vials needed = FMH / 30, round up, add 1
+        // FMH (mL) = KB% × maternal blood volume
+        const fmhVolume = (kbPercent * maternalVol) / 100;
+        // AABB rule: FMH / 30, round to the nearest whole number (0.5 and above goes up), add 1.
+        // The 1e-9 keeps a true 0.5 from being stored as 0.4999999 and rounded down.
         const vialsRaw = fmhVolume / 30;
-        const vialsNeeded = Math.ceil(vialsRaw) + 1;
+        const whole = Math.max(0, Math.floor(vialsRaw + 0.5 + 1e-9));
+        const vialsNeeded = whole + 1;
+        // Two decimals, or more when two would read as x.50 for a value that rounds down
+        let places = 2;
+        while (places < 6 && Math.floor(Number(vialsRaw.toFixed(places)) + 0.5 + 1e-9) !== whole)
+            places++;
+        const vialWord = vialsNeeded === 1 ? 'vial' : 'vials';
+        const fmhShown = Number(fmhVolume.toFixed(1));
+        const administration = vialsNeeded === 1 ? '' : '\n\n**Administration:**\n• IM: split the vials across sites, at once or spaced, all within 72 hours.\n• RhoGAM and HyperRHO are IM only. WinRho SDF or Rhophylac can be given IV or IM; dose by that product\'s label.\n• Repeat KB or flow cytometry 48 hours after an IV dose or 72 hours after an IM dose; give more if fetal cells persist.';
+        // Large FMH means more than 30 mL of fetal blood; 2 vials can also come from a smaller bleed
+        const large = fmhVolume > 30 + 1e-9;
         return {
-            value: `${vialsNeeded} vials`,
-            label: 'Massive FMH',
-            description: `**Calculation:**\n• FMH Volume = ${kbPercent}% × ${maternalVol} mL = **${fmhVolume.toFixed(0)} mL**\n• Vials = ${fmhVolume.toFixed(0)} ÷ 30 = ${vialsRaw.toFixed(1)} → round up + 1 = **${vialsNeeded} vials**\n\n**Total RhoGAM:** ${vialsNeeded} × 300 mcg = **${vialsNeeded * 300} mcg**\n\n**Administration:**\n• Can give multiple vials IM at different sites\n• Or give IV RhoGAM if available (WinRho)\n• Repeat KB at 24 hours to confirm clearance`,
-            colorVar: '--color-danger',
+            value: `${vialsNeeded} ${vialWord}`,
+            label: large ? 'Large FMH: over 30 mL' : vialsNeeded === 1 ? 'Standard dose covers it' : '30 mL or less: standard dose plus the AABB safety vial',
+            description: `**Calculation:**\n• FMH Volume = ${kbPercent}% × ${maternalVol} mL = ${fmhShown} mL\n• Vials: ${fmhShown} ÷ 30 = ${vialsRaw.toFixed(places)}, nearest whole ${whole}, plus 1 = ${vialsNeeded} ${vialWord}\n\n**Total RhoGAM:** ${vialsNeeded} × 300 mcg = **${vialsNeeded * 300} mcg**${administration}`,
+            colorVar: large ? '--color-danger' : '--color-primary',
         };
     },
 };
@@ -1180,8 +1191,9 @@ export const APGAR_CALCULATOR = {
 // -------------------------------------------------------------------
 export const GESTATIONAL_AGE_CALCULATOR = {
     id: 'gestational-age',
-    title: 'Gestational Age Calculator',
-    subtitle: 'LMP, first-trimester CRL, or known EDD',
+    title: 'Pregnancy Week Thresholds',
+    subtitle: 'RhoGAM and viability cut-offs from LMP, CRL or EDD',
+    related: { calculatorId: 'ob-calculator', label: 'OB Calculator: gravida, para, gestational age and due date' },
     description: 'Estimates gestational age in completed weeks and days, and calls the ED decision thresholds that hang off it — RhoGAM dosing at 12 weeks, fetal viability at 20 and 24 weeks.',
     fields: [
         {

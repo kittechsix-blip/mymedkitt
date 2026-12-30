@@ -759,7 +759,7 @@
  "Remdesivir (add) [route: IV]": null,
  "Remdesivir [route: IV]": null,
  "Resume HBV-active ART (TDF or TAF-containing regimen) [route: PO]": null,
- "Rh(D) Immune Globulin (RhoGAM) [route: IM (IV for very large doses)]": "rh-immune-globulin",
+ "Rh(D) Immune Globulin (RhoGAM) [route: IM only for RhoGAM and HyperRHO]": "rh-immune-globulin",
  "Rh(D) Immune Globulin (RhoGAM) [route: IM]": "rh-immune-globulin",
  "Rh(D) Immune Globulin (standard dose) [route: IM]": "rh-immune-globulin",
  "Rifampin (4R) [route: PO]": "rifampin",

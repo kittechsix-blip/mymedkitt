@@ -151,7 +151,7 @@ if (nonCalcRefs.length) {
       .map(f => f.slice(0, -3)),
   );
   const pageIds = new Set();
-  for (const rel of ['src/data/info-pages.ts', 'src/data/info-pages-learn.ts', 'src/data/stop-pages.ts']) {
+  for (const rel of ['src/data/info-pages.ts', 'src/data/info-pages-learn.ts', 'src/data/stop-pages.ts', 'src/data/new-content/placental-disorders-info.ts']) {
     const p = join(ROOT, rel);
     if (!existsSync(p)) continue;
     for (const m of readFileSync(p, 'utf8').matchAll(/^\s*id:\s*'([a-z0-9-]+)'/gm)) pageIds.add(m[1]);

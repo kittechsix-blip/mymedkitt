@@ -11,6 +11,17 @@
 import type { GoldQuestion } from './search-heldout.ts';
 
 export const GOLD: GoldQuestion[] = [
+  // OB Calculator. Short forms (GTPAL, EDD, LMP, G P) are Home title-search names, checked in ob-calculator.dom.test.mjs.
+  { q: 'OB calculator', expect: ['calc:ob-calculator'] },
+  { q: 'gravida para', expect: ['calc:ob-calculator'] },
+  { q: 'grava para', expect: ['calc:ob-calculator'] },
+  { q: 'gestational age calculator', expect: ['calc:ob-calculator'] },
+  { q: 'due date', expect: ['calc:ob-calculator'] },
+  { q: 'due date calculator', expect: ['calc:ob-calculator'] },
+  { q: 'last menstrual period', expect: ['calc:ob-calculator'] },
+  { q: 'how many weeks pregnant', expect: ['calc:ob-calculator'] },
+  { q: 'pregnancy wheel', expect: ['calc:ob-calculator'] },
+  { q: 'OB wheel', expect: ['calc:ob-calculator'] },
   // Re-expansion pulmonary edema (2026-12-28). Symptom-only wordings are pinned in reexpansion-search.test.ts.
   { q: 're-expansion pulmonary edema', expect: ['info:reexpansion-pulmonary-edema'] },
   { q: 'reexpansion pulmonary edema', expect: ['info:reexpansion-pulmonary-edema'] },
@@ -20,6 +31,21 @@ export const GOLD: GoldQuestion[] = [
   { q: 'pulmonary edema after chest tube', expect: ['info:reexpansion-pulmonary-edema'] },
   { q: 'RPE chest tube', expect: ['info:reexpansion-pulmonary-edema'] },
   { q: 'how much pleural fluid can I drain', expect: ['info:reexpansion-pulmonary-edema'] },
+  // Placental disorders (2026-12-29)
+  { q: 'placental disorders', expect: ['tree:placental-disorders'] },
+  { q: 'placenta previa', expect: ['tree:placental-disorders'] },
+  { q: 'low lying placenta', expect: ['tree:placental-disorders'] },
+  { q: 'placental abruption', expect: ['tree:placental-disorders'] },
+  { q: 'abruptio placentae', expect: ['tree:placental-disorders'] },
+  { q: 'placenta accreta', expect: ['tree:placental-disorders', 'info:pph-accreta'] },
+  { q: 'increta percreta', expect: ['tree:placental-disorders'] },
+  { q: 'retained placenta', expect: ['tree:placental-disorders'] },
+  { q: 'manual removal of placenta', expect: ['tree:placental-disorders'] },
+  { q: 'subchorionic hematoma', expect: ['tree:placental-disorders'] },
+  { q: 'velamentous cord insertion', expect: ['tree:placental-disorders'] },
+  { q: 'succenturiate lobe', expect: ['tree:placental-disorders'] },
+  { q: 'placental chorioangioma', expect: ['tree:placental-disorders'] },
+  { q: 'cesarean scar pregnancy', expect: ['tree:placental-disorders'] },
   // Molar pregnancy (2026-12-28)
   { q: 'molar pregnancy', expect: ['tree:molar-pregnancy'] },
   { q: 'hydatidiform mole', expect: ['tree:molar-pregnancy'] },

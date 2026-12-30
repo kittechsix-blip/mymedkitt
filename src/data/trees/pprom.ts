@@ -64,7 +64,9 @@ In the ED, first decide whether the mother or fetus needs immediate action. If s
     title: 'Emergency OB Response',
     body: `Activate **OB/L&D now** and add neonatal/MFM support based on gestational age and local capability. Start continuous fetal monitoring when feasible, obtain IV access, and resuscitate the mother.
 
-**Do not delay delivery, cord-prolapse treatment, hemorrhage control, or transfer for AmniSure, ferning, nitrazine, or ultrasound.** Avoid a digital cervical examination. If cord prolapse is present, relieve pressure on the cord and prepare immediate obstetric delivery. Suspected intra-amniotic infection, abruption, fetal compromise, active labor, or imminent birth requires an OB delivery plan rather than a diagnostic-only pathway. [1][6]`,
+**Do not delay delivery, cord-prolapse treatment, hemorrhage control, or transfer for AmniSure, ferning, nitrazine, or ultrasound.** Avoid a digital cervical examination. If cord prolapse is present, relieve pressure on the cord and prepare immediate obstetric delivery. Suspected intra-amniotic infection, abruption, fetal compromise, active labor, or imminent birth requires an OB delivery plan rather than a diagnostic-only pathway. [1][6]
+
+Bleeding: [Placental Disorders](#/tree/placental-disorders/node/plac-bleeding)`,
     recommendation: 'Treat the time-critical obstetric problem first. Confirm ROM only if it will not delay definitive care.',
     confidence: 'definitive',
     citation: [1, 6],
