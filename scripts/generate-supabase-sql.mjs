@@ -75,6 +75,9 @@ function jsonbValOrNull(obj) {
 // Cross-listing: which consults appear in multiple categories
 // Map of treeId → array of { categoryId, displayTitle?, displaySubtitle?, entryNodeId? }
 const CROSS_LISTINGS = {
+  'clonidine-toxicity': [{ categoryId: 'pediatrics', displayTitle: null, displaySubtitle: null, entryNodeId: 'clon-start' }],
+  'pediatric-bradycardia': [{ categoryId: 'cardiology', displayTitle: null, displaySubtitle: null, entryNodeId: 'pbr-start' }],
+  'emergency-pacing': [{ categoryId: 'critical-care', displayTitle: null, displaySubtitle: null, entryNodeId: 'epace-start' }, { categoryId: 'procedures', displayTitle: null, displaySubtitle: null, entryNodeId: 'epace-start' }],
   'extremity-pain-hub': [{ categoryId: 'orthopedics', displayTitle: null, displaySubtitle: null, entryNodeId: 'limb-start' }],
   'double-vision-hub': [{ categoryId: 'ophthalmology', displayTitle: null, displaySubtitle: null, entryNodeId: 'dblv-start' }, { categoryId: 'neurology', displayTitle: null, displaySubtitle: null, entryNodeId: 'dblv-start' }],
   'diarrhea-hub': [{ categoryId: 'gastroenterology', displayTitle: null, displaySubtitle: null, entryNodeId: 'dhub-start' }],

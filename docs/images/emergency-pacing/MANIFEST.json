@@ -1,0 +1,41 @@
+{
+  "tvp-capture-before-after.jpg": {
+    "author": "Li H, Liu M",
+    "title": "Before and after transvenous capture",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13052121/",
+    "license_evidence_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13052121/",
+    "modifications": "recording dates removed; camera and editing metadata removed",
+    "placement": "epace-capture",
+    "license_tag": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "retrieval_timestamp": "2026-12-30T14:43:00-06:00",
+    "andy_approval_commit": "Conversation 2026-12-30: owner approved this picture and placement for the bradycardia build",
+    "sha256": "d9ce57658aa7eee66314e8322221f9cb0d66a1eaa3192d1b4e1a84f80a6943ec"
+  },
+  "failure-to-capture.jpg": {
+    "author": "Michael Rosengarten BEng, MD.McGill",
+    "title": "Intermittent capture on an implanted pacemaker",
+    "source_url": "https://commons.wikimedia.org/wiki/File:E0003155_(CardioNetworks_ECGpedia).jpg",
+    "license_evidence_url": "https://commons.wikimedia.org/wiki/File:E0003155_(CardioNetworks_ECGpedia).jpg",
+    "modifications": "resized; camera and editing metadata removed",
+    "placement": "epace-tvp-settings",
+    "license_tag": "CC-BY-SA-3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "retrieval_timestamp": "2026-12-30T14:43:00-06:00",
+    "andy_approval_commit": "Conversation 2026-12-30: owner approved this picture and placement for the bradycardia build",
+    "sha256": "4efc98c15ccff9a345732fcff5f60c5b0d5cbe4796882900bd6ba08345651459"
+  },
+  "tvp-wire-rv-apex-xray.jpg": {
+    "author": "Li H, Liu M",
+    "title": "Temporary pacing wire at the RV apex",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13052121/",
+    "license_evidence_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13052121/",
+    "modifications": "None",
+    "placement": "epace-tvp-float",
+    "license_tag": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "retrieval_timestamp": "2026-12-30T14:43:00-06:00",
+    "andy_approval_commit": "Conversation 2026-12-30: owner approved this picture and placement for the bradycardia build",
+    "sha256": "5dd78ff1302c35db4010aa87b2195c367c6214aa0dcadac2fa086780229dfc77"
+  }
+}

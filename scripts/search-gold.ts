@@ -449,4 +449,15 @@ export const GOLD: GoldQuestion[] = [
   { q: '7 mm lung nodule on CT what follow up', expect: ['tree:lung-mass'] },
   { q: 'new lung mass in smoker what to order', expect: ['tree:lung-mass'] },
   { q: 'Fleischner guidelines', expect: ['tree:lung-mass'] },
+  // Clonidine & Guanfacine Toxicity
+  { q: 'clonidine overdose child', expect: ['tree:clonidine-toxicity'] },
+  { q: 'guanfacine ingestion', expect: ['tree:clonidine-toxicity', 'info:clonidine-toxicity-steps'] },
+  { q: 'naloxone for clonidine', expect: ['node:clonidine-toxicity/clon-naloxone', 'tree:clonidine-toxicity', 'drug:naloxone'] },
+  // Bradycardia in Infants & Children
+  { q: 'child heart rate 50 poor perfusion', expect: ['node:pediatric-bradycardia/pbr-cpr', 'node:pediatric-bradycardia/pbr-start', 'tree:pediatric-bradycardia'] },
+  { q: 'congenital heart block newborn', expect: ['node:pediatric-bradycardia/pbr-congenital', 'tree:pediatric-bradycardia'] },
+  // Emergency Pacing
+  { q: 'transvenous pacer settings', expect: ['node:emergency-pacing/epace-tvp-settings', 'tree:emergency-pacing'] },
+  { q: 'pacer not capturing', expect: ['node:emergency-pacing/epace-nocapture', 'tree:emergency-pacing'] },
+  { q: 'how to pace through the skin', expect: ['tree:emergency-pacing', 'node:emergency-pacing/epace-pads', 'node:emergency-pacing/epace-tcp'] },
 ];

@@ -653,7 +653,7 @@ function estimateWeight(ageValue: number, bracket: 'infant' | 'child' | 'adolesc
 
 /** Calculate per-dose amount for a single WeightCalc entry given a weight in kg.
  *  For dailyDivided drugs, divides daily total before applying maxDose cap. */
-export function calcDose(wc: WeightCalc, weightKg: number): { dose: number; capped: boolean; rawDose: number } {
+export function calcDose(wc: WeightCalc, weightKg: number): { dose: number; capped: boolean; floored: boolean; rawDose: number } {
   let rawTotal = weightKg * wc.dosePerKg;
   let dose = wc.dailyDivided ? rawTotal / wc.dailyDivided : rawTotal;
   const rawDose = dose;
@@ -662,7 +662,12 @@ export function calcDose(wc: WeightCalc, weightKg: number): { dose: number; capp
     dose = wc.maxDose;
     capped = true;
   }
-  return { dose, capped, rawDose };
+  let floored = false;
+  if (wc.minDose && dose < wc.minDose) {
+    dose = wc.minDose;
+    floored = true;
+  }
+  return { dose, capped, floored, rawDose };
 }
 
 /** Format a number to a clean decimal string (remove trailing zeros) */
@@ -722,7 +727,7 @@ function renderDoseResults(
     const row = document.createElement('div');
     row.className = 'dose-calc-result-row';
 
-    const { dose, capped, rawDose } = calcDose(wc, weightKg);
+    const { dose, capped, floored, rawDose } = calcDose(wc, weightKg);
     const per = periodSuffix(wc);
     const doseStr = `${fmtNum(dose)} ${wc.unit}${per}`;
 
@@ -777,8 +782,9 @@ function renderDoseResults(
       const detail = document.createElement('div');
       detail.className = 'dose-calc-result-detail';
       const sum = `${fmtNum(wc.dosePerKg)} ${wc.unit}/kg \u00D7 ${fmtNum(weightKg)} kg = ${fmtNum(rawDose)} ${wc.unit}`;
-      detail.textContent = capped ? `Maximum ${fmtNum(wc.maxDose!)} ${wc.unit}${per} applied (${sum})` : sum;
-      if (capped) detail.classList.add('dose-calc-result-detail--cap');
+      detail.textContent = capped ? `Maximum ${fmtNum(wc.maxDose!)} ${wc.unit}${per} applied (${sum})`
+        : floored ? `Minimum ${fmtNum(wc.minDose!)} ${wc.unit}${per} applied (${sum})` : sum;
+      if (capped || floored) detail.classList.add('dose-calc-result-detail--cap');
       row.appendChild(detail);
       if (wc.maxDose && !capped) {
         const under = document.createElement('div');

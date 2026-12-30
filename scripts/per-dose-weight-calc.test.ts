@@ -36,3 +36,28 @@ test('the affected cards give the written dose', () => {
   ];
   for (const [id, ind, kg, want] of cases) assert.equal(dose(id, ind, kg), want, `${id} ${ind} ${kg} kg`);
 });
+
+test('atropine for a child is never under 0.1 mg', async () => {
+  const { drugRow } = await import('../docs/components/pedi-resus-engine.js') as any;
+  const w = getDrug('atropine').dosing.find((x: any) => x.indication === 'Pediatric bradycardia').weightCalc;
+  for (const [kg, want] of [[3, 0.1], [5, 0.1], [10, 0.2], [40, 0.5]]) {
+    assert.equal(Math.round(calcDose(w, kg).dose * 1000) / 1000, want, `drug card ${kg} kg`);
+    assert.equal(drugRow({ weightKg: kg, vitalsMonths: 12 }, 'atropine').lines[0].dose, `${want} mg`, `pedi resus ${kg} kg`);
+  }
+});
+
+test('the 0.1 mg atropine minimum reaches the calculators and the tappable dose in consult text', async () => {
+  const shared = await import('../docs/components/calculators/shared.js') as any;
+  const { atropineChildMin } = await import('../docs/components/text-renderer.js') as any;
+  assert.equal(shared.PEDS_DOSE_CALCULATOR.computeResult({ weight: 3, drug: 3 }).value, '0.1 mg');
+  const broselow = Object.values(shared).find((c: any) => c?.id === 'broselow-weight') as any;
+  assert.match(broselow.computeResult({ length: 50 }).description, /Atropine: 0\.10 mg/);
+  const min = (line: string) => atropineChildMin(0.02, 'mg', undefined, line, line.indexOf('0.02'));
+  const { PEDIATRIC_BRADYCARDIA_NODES } = await import('../docs/data/trees/pediatric-bradycardia.js') as any;
+  const line = PEDIATRIC_BRADYCARDIA_NODES.find((n: any) => n.id === 'pbr-cpr').body.split('\n').find((l: string) => l.includes('0.02 mg/kg'));
+  assert.equal(min(line), 0.1);
+  assert.equal(Math.round(calcDose({ dosePerKg: 0.02, unit: 'mg', maxDose: 0.5, minDose: min(line) }, 3).dose * 100) / 100, 0.1);
+  assert.equal(min('0.02 mg/kg, minimum 0.1 mg, maximum single 0.5 mg.'), 0.1);
+  assert.equal(min('\u2022 0.02 mg/kg IV first, then double the dose until the chest is dry'), undefined, 'organophosphate');
+  assert.equal(min('**Children:** 0.02 mg/kg IV slowly (max 0.5 mg per dose).'), undefined, 'physostigmine');
+});

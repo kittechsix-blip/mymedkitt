@@ -157,8 +157,10 @@ test('3. each key holds exactly its source grouping minus conflicts; All A to Z 
 test('4. conflicts are computed from live data at the typed weight; synthetic cases; footer names them', () => {
   for (const w of [2.5, 3, 3.5, 10, 20, 36, 45]) {
     const m = buildCardModel(w, def);
-    // at 3 and 3.5 kg the calculator's own Note sets a 0.1 mg atropine minimum the tape does not apply (0.06, 0.07 mg)
-    const want = [3, 3.5].includes(w) ? ['Atropine', 'Diazepam (rectal)', 'Diphenhydramine'] : ['Diazepam (rectal)', 'Diphenhydramine'];
+    // atropine agrees at every weight: the tape applies the calculator Note's 0.1 mg minimum, so 3 and 3.5 kg show 0.1 mg
+    const want = ['Diazepam (rectal)', 'Diphenhydramine'];
+    const atropine = CARD_KEYS.flatMap((k) => m.sections[k].rows).find((r) => r.id === 'zt:atropine');
+    if (w === 3 || w === 3.5) assert.equal(atropine?.lines[0].dose, '0.1 mg', `atropine row at ${w}`);
     assert.deepEqual(m.leftOut.map((l) => l.pedsName).sort(), want, `left out at ${w}`);
     const t = leftOutText(m.leftOut);
     assert.match(t, new RegExp(`^${want.length} drugs left out because the app's two dose sources differ: `));

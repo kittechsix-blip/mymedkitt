@@ -228,7 +228,7 @@ export const XYLAZINE_TOXICITY_NODES: DecisionNode[] = [
     type: 'question',
     module: 3,
     title: 'Naloxone Response',
-    body: '**Assessing response to naloxone:**\n\n**Pure opioid OD:** Respirations improve AND patient wakes up\n**OA2A toxidrome:** Respirations improve BUT patient stays sedated\n\n**If no response to 10mg total naloxone:**\n• Consider non-opioid cause\n• May need airway protection regardless [1]\n\nHow did the patient respond?',
+    body: '**Assessing response to naloxone:**\n\n**Pure opioid OD:** Respirations improve AND patient wakes up\n**OA2A toxidrome:** Respirations improve BUT patient stays sedated\n\n**If no response to 10mg total naloxone:**\n• Consider non-opioid cause\n• Prescribed or household medicine: [Clonidine & Guanfacine Toxicity](#/tree/clonidine-toxicity)\n• May need airway protection regardless [1]\n\nHow did the patient respond?',
     citation: [1],
     options: [
       { label: 'Full arousal', description: 'Likely pure opioid OD — observe for re-sedation', next: 'xyl-observation' },

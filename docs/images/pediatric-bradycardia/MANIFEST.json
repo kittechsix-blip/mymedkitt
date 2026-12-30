@@ -1,0 +1,15 @@
+{
+  "congenital-chb-neonate-ecg.jpg": {
+    "author": "Kotecha MK, Merchant K, Chan CJ, Choo JTL, et al.",
+    "title": "Congenital complete heart block in a newborn",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10137427/",
+    "license_evidence_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10137427/",
+    "modifications": "cropped; camera and editing metadata removed",
+    "placement": "pbr-congenital",
+    "license_tag": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "retrieval_timestamp": "2026-12-30T14:43:00-06:00",
+    "andy_approval_commit": "Conversation 2026-12-30: owner approved this picture and placement for the bradycardia build",
+    "sha256": "f634f9ebad4ab3a064688859b1cb191e6114bac3795c29616fae04d6b58769b8"
+  }
+}

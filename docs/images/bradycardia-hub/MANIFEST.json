@@ -1,0 +1,80 @@
+{
+  "sinus-bradycardia.jpg": {
+    "author": "Ewingdo",
+    "title": "Sinus bradycardia 12-lead ECG",
+    "source_url": "https://commons.wikimedia.org/wiki/File:ECG_Sinus_Bradycardia_49_bpm.jpg",
+    "license_evidence_url": "https://commons.wikimedia.org/wiki/File:ECG_Sinus_Bradycardia_49_bpm.jpg",
+    "modifications": "None",
+    "placement": "brdy-rhythm",
+    "license_tag": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "retrieval_timestamp": "2026-12-30T14:43:00-06:00",
+    "andy_approval_commit": "Conversation 2026-12-30: owner approved this picture and placement for the bradycardia build",
+    "sha256": "c2ef6841f66807d53014e401d1bac6a6c019a95858f8f0c67d8761ae27c691ac"
+  },
+  "junctional-rhythm.jpg": {
+    "author": "Dhaval Desai, MD, MPH",
+    "title": "Junctional rhythm ECG",
+    "source_url": "https://commons.wikimedia.org/wiki/File:ECG_of_Junctional_Rhythm.png",
+    "license_evidence_url": "https://commons.wikimedia.org/wiki/File:ECG_of_Junctional_Rhythm.png",
+    "modifications": "converted to JPEG; camera and editing metadata removed",
+    "placement": "brdy-rhythm",
+    "license_tag": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "retrieval_timestamp": "2026-12-30T14:43:00-06:00",
+    "andy_approval_commit": "Conversation 2026-12-30: owner approved this picture and placement for the bradycardia build",
+    "sha256": "e3f1c54652805609296504430e81901ae972fea5417464edc3e750d03cc7d4ae"
+  },
+  "mobitz-1.jpg": {
+    "author": "Michael Rosengarten BEng, MD.McGill",
+    "title": "Mobitz I rhythm strips",
+    "source_url": "https://commons.wikimedia.org/wiki/File:E267_(CardioNetworks_ECGpedia).jpg",
+    "license_evidence_url": "https://commons.wikimedia.org/wiki/File:E267_(CardioNetworks_ECGpedia).jpg",
+    "modifications": "resized; camera and editing metadata removed",
+    "placement": "brdy-rhythm",
+    "license_tag": "CC-BY-SA-3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "retrieval_timestamp": "2026-12-30T14:43:00-06:00",
+    "andy_approval_commit": "Conversation 2026-12-30: owner approved this picture and placement for the bradycardia build",
+    "sha256": "bfcb561c22f6f74996348a4c885ae84a5566fadbefcda845e8ce012bc4606937"
+  },
+  "mobitz-2.jpg": {
+    "author": "Michael Rosengarten BEng, MD.McGill",
+    "title": "2:1 block and Mobitz II rhythm strips",
+    "source_url": "https://commons.wikimedia.org/wiki/File:E000738_(CardioNetworks_ECGpedia).jpg",
+    "license_evidence_url": "https://commons.wikimedia.org/wiki/File:E000738_(CardioNetworks_ECGpedia).jpg",
+    "modifications": "resized; camera and editing metadata removed",
+    "placement": "brdy-rhythm",
+    "license_tag": "CC-BY-SA-3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "retrieval_timestamp": "2026-12-30T14:43:00-06:00",
+    "andy_approval_commit": "Conversation 2026-12-30: owner approved this picture and placement for the bradycardia build",
+    "sha256": "ac42f274bca88ff4ad23db4e30960b3310ba7b75ce94539d06da20815520b4bf"
+  },
+  "complete-heart-block-12lead.jpg": {
+    "author": "Michael Rosengarten BEng, MD.McGill",
+    "title": "Complete heart block 12-lead ECG",
+    "source_url": "https://commons.wikimedia.org/wiki/File:E312_(CardioNetworks_ECGpedia).jpg",
+    "license_evidence_url": "https://commons.wikimedia.org/wiki/File:E312_(CardioNetworks_ECGpedia).jpg",
+    "modifications": "resized, compressed; camera and editing metadata removed",
+    "placement": "brdy-rhythm",
+    "license_tag": "CC-BY-SA-3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "retrieval_timestamp": "2026-12-30T14:43:00-06:00",
+    "andy_approval_commit": "Conversation 2026-12-30: owner approved this picture and placement for the bradycardia build",
+    "sha256": "854935ff2a3ce9d995e0b80627931b6c145d87ce8ada91f2b9121d92589e5e3a"
+  },
+  "hyperkalemia-wide-slow.jpg": {
+    "author": "Diribe N, Le J",
+    "title": "Hyperkalemia with BRASH ECG",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6682249/",
+    "license_evidence_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6682249/",
+    "modifications": "None",
+    "placement": "brdy-potassium",
+    "license_tag": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "retrieval_timestamp": "2026-12-30T14:43:00-06:00",
+    "andy_approval_commit": "Conversation 2026-12-30: owner approved this picture and placement for the bradycardia build",
+    "sha256": "66db735caa8f7324dd8dbf4a73692f3c30e31a0b35b767013489ce8cc63b71eb"
+  }
+}

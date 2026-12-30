@@ -627,13 +627,13 @@ export const PACEMAKER_NODES: DecisionNode[] = [
     type: 'info',
     module: 7,
     title: 'Transcutaneous Pacing',
-    body: '**TCP - First-Line for Emergent Pacing:**\n\n**Pad Placement:**\n• **Anterior-Posterior** preferred\n• Avoid pacemaker generator (≥8 cm away)\n• Good skin contact, remove excessive hair\n\n**Initial Settings:**\n\n| Parameter | Starting | Adjustment |\n|-----------|----------|------------|\n| **Rate** | 60-80 ppm | Adjust to hemodynamics |\n| **Output (mA)** | 30-50 mA | Increase by 5-10 mA until capture |\n\n**Finding Capture Threshold:**\n1. Start at 30-50 mA\n2. Increase until consistent capture\n3. Typical threshold: 50-100 mA\n4. Set output **1.25x threshold** (or 5-10 mA above)\n\n**Peri-Arrest/Arrest:**\n• Start at **maximum output** for rapid capture\n• Then titrate down\n\n**Confirming Capture:**\n• Wide QRS after each pacer spike\n• Palpable pulse (NOT just monitor artifact)\n• POCUS showing ventricular contraction\n• Improvement in hemodynamics [2][8]',
-    citation: [2, 8],
+    body: '**TCP - First-Line for Emergent Pacing:**\n\n**Pad Placement:**\n• **Anterior-Posterior** preferred\n• Avoid pacemaker generator (≥8 cm away)\n• Good skin contact, remove excessive hair\n\n**Initial Settings:**\n\n| Parameter | Starting | Adjustment |\n|-----------|----------|------------|\n| **Rate** | 60-80 ppm | Adjust to hemodynamics |\n| **Output (mA)** | 70 mA | Increase by 10 mA until capture |\n\n**Finding Capture Threshold:**\n1. Start at 70 mA\n2. Increase by 10 mA until every spike has a QRS and T wave\n3. Set output **5-10 mA above threshold**\n\nThresholds are often 90 mA or higher. [18][19]\n\n**Peri-Arrest/Arrest:**\n• Start at **maximum output** for rapid capture\n• Then titrate down\n\n**Confirming Capture:**\n• Wide QRS after each pacer spike\n• Palpable pulse (NOT just monitor artifact)\n• POCUS showing ventricular contraction\n• Improvement in hemodynamics [2][8]',
+    citation: [2, 8, 18, 19],
     calculatorLinks: [
       { id: 'pm-tcp-settings', label: 'TCP Settings' },
     ],
     next: 'pm-tcp-troubleshoot',
-    summary: 'TCP: A-P pads ≥8cm from device, start 30-50mA increase by 5-10 until capture (typical 50-100mA), set 1.25x threshold; confirm with pulse not just monitor',
+    summary: 'TCP: A-P pads ≥8cm from device; start 70 mA, up by 10 until capture, set 5-10 mA above threshold; confirm with a pulse',
   },
 
   {
@@ -743,4 +743,6 @@ export const PACEMAKER_CITATIONS: Citation[] = [
   { num: 15, text: 'StatPearls. Transcutaneous Pacing. 2024.' },
   { num: 16, text: 'PMC. Twiddler Syndrome. 2023.' },
   { num: 17, text: 'StatPearls. Pacemaker Syndrome. 2024.' },
+  { num: 18, text: 'Joint Trauma System. Critical Care Air Transport Clinical Practice Guideline: Transcutaneous and Temporary Transvenous Pacing (CPG ID 50). 26 January 2025. https://jts.health.mil/assets/docs/cpgs/TVTCP_CCATT_26_Jan_2025.pdf' },
+  { num: 19, text: 'Moayedi S, Patel P, Brady N, et al. Anteroposterior pacer pad position is better than anterolateral for transcutaneous cardiac pacing. Resuscitation. 2022;181:140-146. https://doi.org/10.1016/j.resuscitation.2022.11.009' },
 ];

@@ -106,7 +106,7 @@ test('every drug window: exactly 6 drugs, 11 labels, expected cells', async () =
   console.log('labelled drugs:', ids.join(', '));
   assert.equal(got.length, 6, ids.join(','));
   assert.equal(got.reduce((n, d) => n + d.labs.length, 0), 11);
-  assert.equal(got.reduce((n, d) => n + d.cards, 0), 36); // +2: two sodium-bicarbonate cocaine wide-QRS cards (no mix line)
+  assert.equal(got.reduce((n, d) => n + d.cards, 0), 37); // +2: two sodium-bicarbonate cocaine wide-QRS cards; +1: the pediatric bradycardia epinephrine card (no mix line)
   for (const d of got) {
     const key = Object.keys(EXPECT).find((k) => d.id === k);
     assert.ok(key, 'unexpected drug ' + d.id);

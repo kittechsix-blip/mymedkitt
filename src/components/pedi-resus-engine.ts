@@ -325,6 +325,8 @@ interface DrugDef {
   /** sequential doses (adenosine, defibrillation, cardioversion) */
   steps?: Step[];
   max?: number;
+  /** smallest single dose to give */
+  min?: number;
   conc?: Conc;
   route: string;
   notes?: string;
@@ -344,7 +346,7 @@ export const PEDI_DRUGS: DrugDef[] = [
   { id: 'amiodarone', name: 'Amiodarone', indication: 'Shock-refractory VF/pVT; perfusing tachyarrhythmia', tab: 'arrest', unit: 'mg', perKg: 5, max: 300, conc: c(50, 1, '50 mg/mL'), route: 'IV/IO', notes: 'May repeat to 15 mg/kg total. Perfusing rhythm: give over 20-60 min.', cite: [1, 2, 3] },
   { id: 'lidocaine', name: 'Lidocaine', indication: 'Shock-refractory VF/pVT (alternative)', tab: 'arrest', unit: 'mg', perKg: 1, max: 100, conc: c(20, 1, '20 mg/mL'), route: 'IV/IO', cite: [1, 2, 3] },
   { id: 'adenosine', name: 'Adenosine', indication: 'SVT', tab: 'arrest', unit: 'mg', steps: [{ label: 'First', perKg: 0.1, max: 6 }, { label: 'Second', perKg: 0.2, max: 12 }], conc: c(3, 1, '3 mg/mL'), route: 'IV/IO rapid push', notes: 'Rapid push with immediate saline flush.', cite: [1, 2, 3] },
-  { id: 'atropine', name: 'Atropine', indication: 'Bradycardia with vagal tone or AV block', tab: 'arrest', unit: 'mg', perKg: 0.02, max: 0.5, conc: c(0.1, 1, '0.1 mg/mL'), route: 'IV/IO', notes: 'Single-dose maximum 0.5 mg (PALS). One card lists 1 mg.', cite: [1, 2, 3] },
+  { id: 'atropine', name: 'Atropine', indication: 'Bradycardia with vagal tone or AV block', tab: 'arrest', unit: 'mg', perKg: 0.02, min: 0.1, max: 0.5, conc: c(0.1, 1, '0.1 mg/mL'), route: 'IV/IO', notes: 'Single-dose maximum 0.5 mg (PALS). One card lists 1 mg.', cite: [1, 2, 3] },
   { id: 'cacl', name: 'Calcium chloride 10%', indication: 'Hypocalcemia, hyperkalemia, calcium channel blocker toxicity', tab: 'arrest', unit: 'mg', perKg: 20, max: 1000, conc: c(100, 1, '100 mg/mL'), route: 'IV/IO', notes: 'Central line preferred. Slow push.', cite: [2, 3] },
   { id: 'cagluc', name: 'Calcium gluconate 10%', indication: 'Hypocalcemia, hyperkalemia (peripheral access)', tab: 'arrest', unit: 'mg', perKg: 60, max: 2000, conc: c(100, 1, '100 mg/mL'), route: 'IV/IO', notes: 'Slow push.', cite: [2, 3] },
   { id: 'bicarb', name: 'Sodium bicarbonate', indication: 'Hyperkalemia, sodium channel blocker toxicity, prolonged arrest', tab: 'arrest', unit: 'mEq', perKg: 1, max: 50, conc: c(1, 1, '8.4% = 1 mEq/mL'), route: 'IV/IO', cite: [2, 3] },
@@ -406,14 +408,14 @@ function basisOf(d: DrugDef): string {
   if (d.steps) return d.steps.map(s => `${kgText(s.perKg)} ${d.unit}/kg${s.max ? ` (max ${s.max} ${d.unit})` : ''}`).join(', then ') + (d.id === 'defib' ? ', max 10 J/kg or adult dose' : '');
   const k = d.perKg as number | [number, number];
   const text = Array.isArray(k) ? `${kgText(k[0])}-${kgText(k[1])}` : kgText(k);
-  return `${text} ${unitPerKg}${d.max ? `, max ${d.max} ${d.unit}` : ''}`;
+  return `${text} ${unitPerKg}${d.min ? `, min ${d.min} ${d.unit}` : ''}${d.max ? `, max ${d.max} ${d.unit}` : ''}`;
 }
 
-function doseLine(d: DrugDef, perKg: number | [number, number], max: number | undefined, w: number, label?: string): { line: DoseLine; capped: boolean } {
+function doseLine(d: DrugDef, perKg: number | [number, number], max: number | undefined, w: number, label?: string, min?: number): { line: DoseLine; capped: boolean } {
   const lo = Array.isArray(perKg) ? perKg[0] : perKg;
   const hi = Array.isArray(perKg) ? perKg[1] : perKg;
   let capped = false;
-  const lim = (raw: number): number => { if (max !== undefined && raw > max + 1e-9) { capped = true; return max; } return raw; };
+  const lim = (raw: number): number => { if (max !== undefined && raw > max + 1e-9) { capped = true; return max; } return min !== undefined && raw < min ? min : raw; };
   const dLo = lim(lo * w);
   const dHi = lim(hi * w);
   const dose = `${range(fmtAmount(dLo, d.whole), fmtAmount(dHi, d.whole))} ${d.unit}`;
@@ -434,7 +436,7 @@ export function computeDrug(def: DrugDef, p: Patient): PediRow {
   if (d.steps) {
     for (const s of d.steps) { const r = doseLine(d, s.perKg, s.max, w, s.label); lines.push(r.line); capped = capped || r.capped; }
   } else {
-    const r = doseLine(d, d.perKg as number | [number, number], d.max, w);
+    const r = doseLine(d, d.perKg as number | [number, number], d.max, w, undefined, d.min);
     lines.push(r.line); capped = r.capped;
   }
   return {

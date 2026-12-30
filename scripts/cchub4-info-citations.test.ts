@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-const IDS = ['acute-bronchitis', 'acute-lymphadenitis', 'basilar-occlusion', 'bone-metastasis', 'bradycardia-hub', 'brash-syndrome', 'cholinergic-toxicity', 'cough-hub', 'diarrhea-hub', 'double-vision-hub', 'extremity-pain-hub', 'heart-block', 'hyperthermia-hub', 'ischemic-colitis', 'lung-mass', 'lymphadenopathy-hub', 'malignant-hyperthermia', 'new-leukemia-lymphoma', 'peds-gastroenteritis', 'pertussis', 'postpartum-psychosis', 'pres', 'psoas-abscess', 'scfe', 'superficial-vein-thrombosis'];
+const IDS = ['acute-bronchitis', 'acute-lymphadenitis', 'basilar-occlusion', 'bone-metastasis', 'bradycardia-hub', 'brash-syndrome', 'cholinergic-toxicity', 'clonidine-toxicity', 'emergency-pacing', 'pediatric-bradycardia', 'cough-hub', 'diarrhea-hub', 'double-vision-hub', 'extremity-pain-hub', 'heart-block', 'hyperthermia-hub', 'ischemic-colitis', 'lung-mass', 'lymphadenopathy-hub', 'malignant-hyperthermia', 'new-leukemia-lymphoma', 'peds-gastroenteritis', 'pertussis', 'postpartum-psychosis', 'pres', 'psoas-abscess', 'scfe', 'superficial-vein-thrombosis'];
 
 test('each info page reference list matches its consult', async () => {
   for (const id of IDS) {

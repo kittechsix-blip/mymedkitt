@@ -38,6 +38,15 @@ export function appendBoldAware(parent: HTMLElement, text: string): void {
  *  Shared by the inline renderer here and by the answer line (answer-lines.ts) so both find the same doses. */
 export const WEIGHT_DOSE_SOURCE = '(\\d+\\.?\\d*(?:\\s*[-\u2013]\\s*\\d+\\.?\\d*)?)\\s*(mg|mcg|units?|U|mL|mEq|g)\\/kg(?:\\/(day|hr?|min|dose))?';
 
+/** A child's atropine dose written as 0.02 mg/kg is never under 0.1 mg. The line must name atropine just before the
+ *  number, or give the 0.1 mg minimum just after it, so another drug dosed at 0.02 mg/kg is left alone. */
+export function atropineChildMin(dosePerKg: number, unit: string, timeSuffix: string | undefined, line: string, at: number): number | undefined {
+  if (dosePerKg !== 0.02 || unit !== 'mg' || (timeSuffix && timeSuffix !== 'dose') || /organophosph|cholinergic/i.test(line)) return undefined;
+  const named = /atropine[^.;|]*$/i.test(line.slice(0, at));
+  const stated = /^0\.02\s*mg\/kg[^.;|]*?\bmin(?:imum)? 0\.1 mg/i.test(line.slice(at));
+  return named || stated ? 0.1 : undefined;
+}
+
 /** The tap-to-calculate weight-dose button (class dose-calc-link). `doseText` is the visible text, e.g. "0.1 U/kg/hr".
  *  `source` is the whole line the dose was written on and where its number starts: the only place a maximum is read from. */
 export function makeDoseCalcButton(
@@ -51,6 +60,8 @@ export function makeDoseCalcButton(
   else if (read.unread) calc.maxNotRead = plainLine(source.line).text;
   const per = dosePeriod(source.line, source.at);
   if (per) calc.per = per;
+  const min = atropineChildMin(dosePerKg, u, timeSuffix, source.line, source.at);
+  if (min !== undefined) calc.minDose = min;
   const btn = makeCalcsButton(doseText, label, [calc]);
   btn.dataset.max = read.max === undefined ? '' : String(read.max);
   btn.dataset.maxWhy = read.why;

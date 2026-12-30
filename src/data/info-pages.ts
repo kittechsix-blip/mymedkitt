@@ -75,6 +75,9 @@ import { NEW_LEUKEMIA_LYMPHOMA_INFO_PAGES } from './new-content/new-leukemia-lym
 import { POSTPARTUM_PSYCHOSIS_INFO_PAGES } from './new-content/postpartum-psychosis-info.js';
 import { LUNG_MASS_INFO_PAGES } from './new-content/lung-mass-info.js';
 import { BRADYCARDIA_HUB_INFO_PAGES } from './new-content/bradycardia-hub-info.js';
+import { CLONIDINE_TOXICITY_INFO_PAGES } from './new-content/clonidine-toxicity-info.js';
+import { PEDIATRIC_BRADYCARDIA_INFO_PAGES } from './new-content/pediatric-bradycardia-info.js';
+import { EMERGENCY_PACING_INFO_PAGES } from './new-content/emergency-pacing-info.js';
 import { COUGH_HUB_INFO_PAGES } from './new-content/cough-hub-info.js';
 import { DIARRHEA_HUB_INFO_PAGES } from './new-content/diarrhea-hub-info.js';
 import { DOUBLE_VISION_HUB_INFO_PAGES } from './new-content/double-vision-hub-info.js';
@@ -32908,6 +32911,9 @@ export const INFO_PAGES: Record<string, InfoPage> = {
   ...POSTPARTUM_PSYCHOSIS_INFO_PAGES,
   ...LUNG_MASS_INFO_PAGES,
   ...BRADYCARDIA_HUB_INFO_PAGES,
+  ...CLONIDINE_TOXICITY_INFO_PAGES,
+  ...PEDIATRIC_BRADYCARDIA_INFO_PAGES,
+  ...EMERGENCY_PACING_INFO_PAGES,
   ...COUGH_HUB_INFO_PAGES,
   ...DIARRHEA_HUB_INFO_PAGES,
   ...LYMPHADENOPATHY_HUB_INFO_PAGES,
