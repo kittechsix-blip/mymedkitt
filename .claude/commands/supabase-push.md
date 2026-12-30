@@ -46,6 +46,6 @@ node scripts/supabase-push.mjs <consult-id> --dry-run
 - **From ClaudeClaw** — autonomous builds use this instead of the browser
 
 ## Important
-- The consult must be registered in `TREE_REGISTRY` inside `supabase-push.mjs` (mirrors `generate-supabase-sql.mjs`)
-- When adding a new consult, add it to BOTH `generate-supabase-sql.mjs` AND `supabase-push.mjs` registries
+- The consult must have its line in `src/data/consult-list.ts`; `supabase-push.mjs` and `generate-supabase-sql.mjs` both read that list, compiled, through `scripts/tree-registry.mjs`
+- Do not add consults to `tree-registry.mjs` or to the push scripts
 - Always compile TypeScript before pushing — the script reads from `docs/` (compiled output)

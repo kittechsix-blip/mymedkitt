@@ -123,8 +123,8 @@ Full rule and recovery steps: `~/Desktop/claude-brain/agent-instructions/agent-r
 
 ### New Consult Build Pipeline (Autonomous)
 1. Create tree file: `src/data/trees/<id>.ts` (use `CONSULT_TEMPLATE.md`)
-2. Register in: `categories.ts`, `tree-service.ts`
-3. Register in SQL generator: `scripts/generate-supabase-sql.mjs`
+2. Register in: `categories.ts`, and ONE line in `src/data/consult-list.ts` just above `}; // end CONSULT_LIST` (shape at the top of that file). The app and the push scripts both read it
+3. Nothing else to register: the SQL generator and push script read that list
 4. Compile: `bunx tsc --skipLibCheck --noUnusedLocals false`
 5. Copy CSS: `cp src/views/style.css docs/style.css`
 6. Cache sync: `node scripts/deploy-cache-sync.mjs` → recompile after
@@ -371,7 +371,7 @@ src/
 │   ├── tree-engine.ts         # Tree traversal state machine (UNCHANGED)
 │   ├── consult-flow-controller.ts  # NEW — TreeEngine wrapper for card stack
 │   ├── search-service.ts      # NEW — centralized search indexing
-│   ├── tree-service.ts        # Tree loading (3-tier fallback)
+│   ├── tree-service.ts        # Tree loading (3-tier fallback); consult list is data/consult-list.ts
 │   ├── drug-service.ts        # Drug lookup
 │   ├── info-service.ts        # Info page management
 │   ├── category-service.ts    # Category loading
@@ -659,7 +659,7 @@ node scripts/supabase-push.mjs <tree-id> --dry-run  # Preview without pushing
 node scripts/supabase-push.mjs <tree-id> --drugs insulin-regular,kcl  # Include new drugs
 ```
 Service role key in `.env` (gitignored). Tables: `decision_trees`, `category_trees`, `tree_citations`, `decision_nodes`.
-New consults must be added to `TREE_REGISTRY` in both `generate-supabase-sql.mjs` AND `supabase-push.mjs`.
+New consults are added once, in `src/data/consult-list.ts`; compile before pushing (`scripts/tree-registry.mjs` reads the compiled list for both push scripts).
 **This replaces the manual TextEdit → Cmd+A → Cmd+C → Supabase paste workflow.**
 
 ### Supabase Data API Grants
@@ -798,7 +798,7 @@ For any queue of 2+ consult builds, deploys, or audits in this repo:
 - Dispatch agents **strictly sequentially** (`Task` with `run_in_background: true`, then `TaskOutput` block before next)
 - Targeted `git add <files>` only — never `git add -A` / `git add .`
 - Verify Pages build for commit N succeeded (`gh run list`) before dispatching commit N+1
-- Known shared-state files (`src/services/cache-db.ts` DATA_VERSION, `docs/sw.js` CACHE_NAME, `src/data/categories.ts`, `src/services/tree-service.ts`, `src/data/index.ts`, `supabase-hotfix-update.sql`) cannot tolerate parallel writers — they auto-bump or auto-regenerate and concurrent agents clobber each other
+- Known shared-state files (`src/services/cache-db.ts` DATA_VERSION, `docs/sw.js` CACHE_NAME, `src/data/categories.ts`, `src/data/consult-list.ts`, `src/services/tree-service.ts`, `src/data/index.ts`, `supabase-hotfix-update.sql`) cannot tolerate parallel writers — they auto-bump or auto-regenerate and concurrent agents clobber each other
 - Known dead-agent dirty files frequently present: `myasthenia-gravis.ts`, `oncological-emergencies.ts`, `info-pages.ts` and their `docs/` compiled twins. Inspect via `git status --short` first; only stage when they're the explicit deploy target
 
 Full rationale: `~/Desktop/claude-brain/agent-instructions/agent-rules.md` (2026-05-16 entry). Reference clean run: c68ce8c → 6381d10 → badaf0e → e46c9d3 → 054274f → 620f2136 → fb5b155, 0 EDEADLK.

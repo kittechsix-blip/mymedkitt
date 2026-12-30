@@ -129,11 +129,13 @@ Post-build audits must inspect every image:
 ## Registration Steps (after creating the tree file)
 
 1. **`src/data/categories.ts`** — add to category's `decisionTrees` array (+ cross-listing if needed)
-2. **`src/services/tree-service.ts`** — add to `TREE_IMPORTS` map
-3. **`scripts/tree-registry.mjs`** — add to `TREE_REGISTRY` (use the category the consult is listed under in `categories.ts`); cross-listings go in `CROSS_LISTINGS` in both `scripts/supabase-push.mjs` and `scripts/generate-supabase-sql.mjs`
-4. **`src/data/drug-store.ts`** — add new drugs, update existing drugs with new dosing
-5. **`src/data/info-pages.ts`** — add info pages, register in `INFO_PAGES` map
-6. **Calculators** — define each new calculator in `src/components/calculators/<specialty>.ts` (`shared.ts` if several specialties use it, `general.ts` if none), then add it to the `CALCULATORS` map
+2. **`src/data/consult-list.ts`** — add ONE line just above `}; // end CONSULT_LIST`, on one line, in this shape:
+   `  'id': { prefix: 'PREFIX', entryNodeId: 'id-start', categoryId: 'specialty', load: () => import('./trees/id.js') },`
+   - Use the category the consult is listed under in `categories.ts`. The file must export `PREFIX_NODES`, `PREFIX_MODULE_LABELS`, `PREFIX_CITATIONS` and `PREFIX_CRITICAL_ACTIONS`.
+   - Hubs add `type: 'hub', ` before `load`. Cross-listings go in `CROSS_LISTINGS` in both `scripts/supabase-push.mjs` and `scripts/generate-supabase-sql.mjs`.
+3. **`src/data/drug-store.ts`** — add new drugs, update existing drugs with new dosing
+4. **`src/data/info-pages.ts`** — add info pages, register in `INFO_PAGES` map
+5. **Calculators** — define each new calculator in `src/components/calculators/<specialty>.ts` (`shared.ts` if several specialties use it, `general.ts` if none), then add it to the `CALCULATORS` map
 
 ## Deploy After Building
 

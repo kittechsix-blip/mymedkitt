@@ -14,15 +14,15 @@ const read = (p: string) => readFileSync(new URL('../' + p, import.meta.url), 'u
 const byId = new Map(nodes.map(n => [n.id, n]));
 const infoPages: Record<string, any> = INFO_PAGES;
 
-test('dress-syndrome is registered in registry, categories and tree-service', () => {
+test('dress-syndrome is registered in registry, categories and the consult list', () => {
   assert.equal(TREE_REGISTRY['dress-syndrome'].entryNodeId, 'dress-start');
   assert.equal(TREE_REGISTRY['dress-syndrome'].prefix, 'DRESS_SYNDROME');
   const cat = DEFAULT_CATEGORIES.find((c: any) => c.id === 'dermatology');
   const entry = cat.decisionTrees.find((t: any) => t.id === 'dress-syndrome');
   assert.ok(entry, 'category entry');
   assert.equal(entry.nodeCount, nodes.length);
-  assert.match(read('src/services/tree-service.ts'), /'dress-syndrome': async/);
-  assert.match(read('docs/services/tree-service.js'), /'dress-syndrome': async/);
+  assert.match(read('src/data/consult-list.ts'), /'dress-syndrome': \{ prefix: /);
+  assert.match(read('docs/data/consult-list.js'), /'dress-syndrome': \{ prefix: /);
 });
 
 test('every next/option target resolves, all reachable, all cited', () => {

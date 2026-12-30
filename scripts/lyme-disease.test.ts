@@ -16,15 +16,15 @@ const read = (p: string) => readFileSync(new URL('../' + p, import.meta.url), 'u
 const byId = new Map(nodes.map(n => [n.id, n]));
 const infoPages: Record<string, any> = INFO_PAGES;
 
-test('lyme-disease is registered in registry, categories and tree-service', () => {
+test('lyme-disease is registered in registry, categories and the consult list', () => {
   assert.equal(TREE_REGISTRY['lyme-disease'].entryNodeId, 'lyme-start');
   assert.equal(TREE_REGISTRY['lyme-disease'].prefix, 'LYME_DISEASE');
   const cat = DEFAULT_CATEGORIES.find((c: any) => c.id === 'infectious-disease');
   const entry = cat.decisionTrees.find((t: any) => t.id === 'lyme-disease');
   assert.ok(entry, 'category entry');
   assert.equal(entry.nodeCount, nodes.length);
-  assert.match(read('src/services/tree-service.ts'), /'lyme-disease': async/);
-  assert.match(read('docs/services/tree-service.js'), /'lyme-disease': async/);
+  assert.match(read('src/data/consult-list.ts'), /'lyme-disease': \{ prefix: /);
+  assert.match(read('docs/data/consult-list.js'), /'lyme-disease': \{ prefix: /);
 });
 
 test('every next/option target resolves, nodes are cited, reachable and end at a result', () => {

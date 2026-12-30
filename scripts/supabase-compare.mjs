@@ -43,15 +43,14 @@ export async function loadRepo(root = ROOT) {
   const ts = readFileSync(join(D, 'services', 'tree-service.js'), 'utf8');
   const overrides = new Set([...ts.match(/LOCAL_TREE_OVERRIDES = new Set\(\[([\s\S]*?)\]\)/)[1].matchAll(/'([^']+)'/g)].map(m => m[1]));
   const hidden = new Set((await load('data/feature-flags.js')).FLAGS.hiddenTreeIds);
+  const { CONSULT_LIST, loadConsult } = await load('data/consult-list.js');
   const trees = {};
-  const re = /'?([a-z0-9-]+)'?: async \(\) => \{\s*const (\w+) = await import\('([^']+)'\);\s*return \{([\s\S]*?)\};\s*\}/g;
-  for (const [, id, v, path, body] of ts.matchAll(re)) {
-    const mod = await import(new URL(path, pathToFileURL(join(D, 'services') + '/')).href);
-    const pick = k => { const m = body.match(new RegExp(`\\b${k}: (?:${v}\\.(\\w+)|'([^']*)')`)); return m ? (m[1] ? mod[m[1]] : m[2]) : undefined; };
-    trees[id] = { nodes: pick('nodes'), entry: pick('entryNodeId'), modules: pick('moduleLabels'), cits: pick('citations') };
-    if (!trees[id].nodes || !trees[id].entry || !trees[id].modules) throw new Error(`could not read the tree loader for ${id}`);
+  for (const id of Object.keys(CONSULT_LIST)) {
+    const c = await loadConsult(id);
+    trees[id] = { nodes: c.nodes, entry: c.entryNodeId, modules: c.moduleLabels, cits: c.citations };
+    if (!trees[id].nodes || !trees[id].entry || !trees[id].modules) throw new Error(`could not load the consult ${id}`);
   }
-  if (!Object.keys(trees).length) throw new Error('no tree loaders found in tree-service.js');
+  if (!Object.keys(trees).length) throw new Error('no consults in data/consult-list.js');
   const [ip, sp, lp] = [await load('data/info-pages.js'), await load('data/stop-pages.js'), await load('data/info-pages-learn.js')];
   return {
     trees, overrides, hidden,

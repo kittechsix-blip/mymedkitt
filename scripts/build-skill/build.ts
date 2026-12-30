@@ -80,6 +80,7 @@ const SKILL_SOURCE_PATHS = [
   "src/data/categories.ts",
   "src/data/medical-disclaimer.ts",
   "src/data/info-pages.ts",
+  "src/data/consult-list.ts",
   "scripts/tree-registry.mjs",
   "scripts/build-skill/",
 ];
