@@ -106,10 +106,10 @@ export const STI_COMPREHENSIVE_NODES = [
         type: 'info',
         module: 1,
         title: 'Sexual Assault - Link to DFSA',
-        body: '**For comprehensive sexual assault workup:**\n\n[DFSA Workup Consult](#/tree/dfsa-workup)\n\nIncludes:\n- Forensic specimen collection timelines\n- Consent framework\n- STI prophylaxis (GC, CT, trichomoniasis)\n- Pregnancy prophylaxis\n- HIV PEP assessment\n- Safety and follow-up planning\n\n**Quick STI prophylaxis for sexual assault:**\n- Ceftriaxone 500mg IM x1\n- Doxycycline 100mg BID x 7 days (or azithromycin 1g if pregnant)\n- Metronidazole 2g PO x1',
+        body: '**For comprehensive sexual assault workup:**\n\n[DFSA Workup Consult](#/tree/dfsa-workup)\n\nIncludes:\n- Forensic specimen collection timelines\n- Consent framework\n- STI prophylaxis (GC, CT, trichomoniasis)\n- Pregnancy prophylaxis\n- HIV PEP assessment\n- Safety and follow-up planning\n\n**Quick STI prophylaxis for sexual assault:**\n- Ceftriaxone 500mg IM x1 (1 g if ≥150 kg)\n- Doxycycline 100mg BID x 7 days (or azithromycin 1g if pregnant)\n- Metronidazole 500mg PO BID x 7 days (women; men: none)',
         citation: [1, 7, 14],
         next: 'sti-syndrome-picker',
-        summary: 'Sexual assault: CTX 500mg IM + doxy 100mg BID x 7d + metro 2g PO — see DFSA consult for full protocol',
+        summary: 'Sexual assault: CTX 500mg IM + doxy 100mg BID x 7d + metro 500mg BID x 7d (women only) — see DFSA consult for full protocol',
     },
     // =====================================================================
     // MODULE 2: URETHRAL/CERVICAL SYNDROMES (9 nodes)
@@ -918,7 +918,7 @@ export const STI_COMPREHENSIVE_NODES = [
         type: 'info',
         module: 6,
         title: 'Partner Management',
-        body: '[EPT Generator](#/calculator/sti-ept-generator)\n\n**Partner notification:**\n- Sex partners within **60 days** should be evaluated and treated\n- For syphilis, extend lookback period based on staging\n\n**Expedited Partner Therapy (EPT):**\n- Patient provides medication/prescription to partner\n- **Legal in 47 states + DC** (not allowed: Kansas, South Dakota)\n- Most effective for chlamydia\n\n**EPT regimens:**\n| Infection | EPT Regimen |\n|-----------|-------------|\n| Chlamydia | Doxycycline 100mg BID x 7 days |\n| Gonorrhea | Cefixime 800mg PO x1 |\n| Trichomonas | Metronidazole 2g PO x1 |\n\n**Important:**\n- Partners should still be evaluated if possible\n- Document EPT in medical record\n- Inform patient about drug allergies, side effects',
+        body: '[EPT Generator](#/calculator/sti-ept-generator)\n\n**Partner notification:**\n- Sex partners within **60 days** should be evaluated and treated\n- For syphilis, extend lookback period based on staging\n\n**Expedited Partner Therapy (EPT):**\n- Patient provides medication/prescription to partner\n- **Legal in 47 states + DC** (not allowed: Kansas, South Dakota)\n- Most effective for chlamydia\n\n**EPT regimens:**\n| Infection | EPT Regimen |\n|-----------|-------------|\n| Chlamydia | Doxycycline 100mg BID x 7 days |\n| Gonorrhea | Cefixime 800mg PO x1 |\n| Trichomonas | Female partner: metronidazole 500mg BID x 7 days. Male partner: metronidazole 2g PO x1 |\n\n**Important:**\n- Partners should still be evaluated if possible\n- Document EPT in medical record\n- Inform patient about drug allergies, side effects',
         citation: [1, 13],
         calculatorLinks: [
             { id: 'sti-ept-generator', label: 'EPT Generator' },

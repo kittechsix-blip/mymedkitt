@@ -3622,7 +3622,7 @@ export const STI_CDC_REGIMENS_CALCULATOR = {
         const regimens = {
             1: { first: 'Ceftriaxone 500mg IM × 1 (if ≥150kg: 1g)', alt: 'Gentamicin 240mg IM + Azithromycin 2g PO (cephalosporin allergy)', notes: 'Azithromycin no longer added routinely. Weight-based dosing ≥150kg.' },
             2: { first: 'Doxycycline 100mg PO BID × 7d', alt: 'Azithromycin 1g PO × 1', notes: 'Doxy preferred for better efficacy. Azithromycin if pregnancy or compliance concern.' },
-            3: { first: 'Metronidazole 500mg PO BID × 7d', alt: 'Metronidazole 2g PO × 1 (single dose) or Tinidazole 2g PO × 1', notes: 'Alcohol restriction during metronidazole is NOT evidence-based. Treat partners.' },
+            3: { first: 'Women: metronidazole 500mg PO BID × 7d. Men: metronidazole 2g PO × 1', alt: 'Tinidazole 2g PO × 1 (avoid in pregnancy)', notes: 'Alcohol restriction during metronidazole is NOT evidence-based. Treat partners.' },
             4: { first: 'Metronidazole 500mg PO BID × 7d', alt: 'Metronidazole gel 0.75% intravaginally daily × 5d or Clindamycin cream 2% intravaginally QHS × 7d', notes: 'Partner treatment traditionally not recommended but 2025 RCT shows benefit (reduces recurrence 35% vs 63%).' },
             5: { first: 'Valacyclovir 1g PO BID × 7-10d (primary) or × 3d (recurrent)', alt: 'Acyclovir 400mg PO TID × 7-10d or Famciclovir 250mg PO TID × 7-10d', notes: 'All antivirals equivalent efficacy. Safe in pregnancy.' },
             6: { first: 'Benzathine PCN G 2.4 million units IM × 1', alt: 'Doxycycline 100mg PO BID × 14d (non-pregnant only)', notes: 'PCN is ONLY option in pregnancy. Jarisch-Herxheimer reaction common.' },

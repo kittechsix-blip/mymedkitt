@@ -514,7 +514,7 @@ export const STOP_PAGES_02 = {
             },
             {
                 heading: '🛑 Do NOT use a 2-drug regimen for PEP',
-                body: 'The current standard of care is 3-drug therapy. The preferred regimen is Biktarvy (bictegravir/emtricitabine/TAF) once daily for 28 days. Older 2-drug regimens (AZT + 3TC) are no longer recommended due to inferior efficacy and tolerability. [See this node](#/node/pep-regimen).',
+                body: 'The current standard of care is 3-drug therapy. CDC 2025 preferred regimens are Biktarvy (bictegravir/emtricitabine/TAF) once daily, or dolutegravir plus TAF/FTC or TDF/FTC once daily, for 28 days. Older 2-drug regimens (AZT + 3TC) are no longer recommended due to inferior efficacy and tolerability. [See this node](#/node/pep-regimen).',
             },
             {
                 heading: '🛑 Do NOT skip baseline HIV testing before starting PEP',

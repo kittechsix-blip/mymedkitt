@@ -12770,7 +12770,7 @@ const DFSA_STEPS: InfoPage = {
     },
     {
       heading: 'Module 6: Prophylaxis & Disposition',
-      body: '• [STI prophylaxis](#/node/dfsa-sti-prophylaxis) — ceftriaxone + doxycycline + metronidazole\n• [Emergency contraception](#/node/dfsa-pregnancy-prophylaxis) — ulipristal preferred\n• [HIV PEP assessment](#/node/dfsa-hiv-pep) — link to PEP consult\n• [Safe discharge](#/node/dfsa-safe-discharge) — screen for ongoing threat\n• [Follow-up plan](#/node/dfsa-disposition) — STI 2wk/3mo, hair 4-6wk',
+      body: '• [STI prophylaxis](#/node/dfsa-sti-prophylaxis) — ceftriaxone + doxycycline + metronidazole (women)\n• [Emergency contraception](#/node/dfsa-pregnancy-prophylaxis) — ulipristal preferred\n• [HIV PEP assessment](#/node/dfsa-hiv-pep) — link to PEP consult\n• [Safe discharge](#/node/dfsa-safe-discharge) — screen for ongoing threat\n• [Follow-up plan](#/node/dfsa-disposition) — STI 2wk/3mo, hair 4-6wk',
     },
   ],
   citations: [
@@ -12913,15 +12913,15 @@ const DFSA_STI_REGIMENS: InfoPage = {
   sections: [
     {
       heading: 'Standard Regimen',
-      body: '**Gonorrhea:**\n• Ceftriaxone 500 mg IM \u00D7 1 dose\n\n**Chlamydia:**\n• Doxycycline 100 mg PO BID \u00D7 7 days\n\n**Trichomoniasis:**\n• Metronidazole 2 g PO \u00D7 1 dose\n\nAll three can be given simultaneously in the ED.',
+      body: '**Gonorrhea:**\n• Ceftriaxone 500 mg IM \u00D7 1 dose (1 g if 150 kg or more)\n\n**Chlamydia:**\n• Doxycycline 100 mg PO BID \u00D7 7 days\n\n**Trichomoniasis (women; men: none):**\n• Metronidazole 500 mg PO BID \u00D7 7 days\n\nGive ceftriaxone in the ED; prescribe doxycycline and metronidazole.',
     },
     {
       heading: 'Cephalosporin Allergy',
-      body: '**Gonorrhea alternative:**\n• Gentamicin 240 mg IM \u00D7 1 dose + Azithromycin 2 g PO \u00D7 1 dose\n\n**Chlamydia and trichomoniasis:** Same as standard (doxycycline + metronidazole)\n\nIf IgE-mediated cephalosporin allergy, azithromycin + gentamicin avoids all beta-lactams.',
+      body: '**Gonorrhea alternative:**\n• Gentamicin 240 mg IM \u00D7 1 dose + Azithromycin 2 g PO \u00D7 1 dose\nPregnant + cephalosporin allergy: avoid gentamicin; consult ID.\n\n**Chlamydia and trichomoniasis:** Same as standard (doxycycline; metronidazole for women only)\n\nIf IgE-mediated cephalosporin allergy, azithromycin + gentamicin avoids all beta-lactams.',
     },
     {
       heading: 'Pregnancy Modifications',
-      body: '**Chlamydia in pregnancy:**\n• Azithromycin 1 g PO \u00D7 1 dose (replaces doxycycline — contraindicated in pregnancy)\n\n**Gonorrhea:** Ceftriaxone 500 mg IM \u00D7 1 (same — safe in pregnancy)\n\n**Trichomoniasis:** Metronidazole 2 g PO \u00D7 1 (CDC category B — safe in pregnancy)',
+      body: '**Chlamydia in pregnancy:**\n• Azithromycin 1 g PO \u00D7 1 dose (replaces doxycycline — contraindicated in pregnancy)\n\n**Gonorrhea:** Ceftriaxone 500 mg IM \u00D7 1 (1 g if 150 kg or more) (same — safe in pregnancy)\n\n**Trichomoniasis:** Metronidazole 500 mg PO BID \u00D7 7 days (safe in pregnancy, CDC 2021)',
     },
     {
       heading: 'Follow-Up Testing',

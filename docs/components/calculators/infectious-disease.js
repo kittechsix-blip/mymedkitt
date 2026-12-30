@@ -1752,7 +1752,7 @@ export const STI_EPT_GENERATOR_CALCULATOR = {
         }
         else if (infection === 3) {
             label = 'Trichomonas EPT';
-            rx = '**Metronidazole 2g PO × 1** (single dose)\n\nOR Metronidazole 500mg PO BID × 7d';
+            rx = partnerPregnant ? '**Metronidazole 500mg PO BID × 7d**' : '**Female partner:** Metronidazole 500mg PO BID × 7d\n\n**Male partner:** Metronidazole 2g PO × 1';
         }
         return { value: 'Generate Rx', label, description: `**EPT Prescription:**\n${rx}\n\n**Include with prescription:**\n• Written information about the infection\n• Advice to seek evaluation if symptoms develop\n• Warning about allergic reactions\n• Abstain from sex for 7 days after treatment\n\n**Document:** Note that EPT was provided for partner in patient's chart.`, colorVar: '--color-primary' };
     },

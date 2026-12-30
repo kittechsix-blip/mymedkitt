@@ -1107,7 +1107,7 @@ const BIKTARVY = {
         'Co-administration with rifampin (reduces bictegravir levels)',
     ],
     cautions: [
-        'CrCl <30 mL/min \u2014 not recommended (limited data)',
+        'CrCl <30 mL/min, not on hemodialysis: not recommended. On hemodialysis: standard dose, after dialysis on dialysis days',
         'Lactic acidosis / severe hepatomegaly with steatosis \u2014 rare but serious class effect of NRTIs',
         'HBV co-infection \u2014 severe hepatitis flare may occur upon discontinuation (contains FTC/TAF, active against HBV)',
         'Drug interactions \u2014 avoid polyvalent cation-containing antacids within 2 hours',
@@ -1759,7 +1759,7 @@ const CEFTRIAXONE = {
         },
         {
             indication: 'Sexual assault STI prophylaxis',
-            regimen: '500 mg IM \u00D7 1 dose. Empiric gonorrhea prophylaxis post-sexual assault. Administer in ED. Cephalosporin allergy alternative: Gentamicin 240 mg IM \u00D7 1 + Azithromycin 2 g PO \u00D7 1. CDC STI Guidelines 2021.',
+            regimen: '500 mg IM \u00D7 1 dose (1 g if 150 kg or more). Empiric gonorrhea prophylaxis post-sexual assault. Administer in ED. Cephalosporin allergy alternative: Gentamicin 240 mg IM \u00D7 1 + Azithromycin 2 g PO \u00D7 1. Pregnant + cephalosporin allergy: avoid gentamicin; consult ID. CDC STI Guidelines 2021.',
         },
         {
             indication: 'Acute otitis media \u2014 treatment failure / vomiting',
@@ -1883,7 +1883,7 @@ const DARUNAVIR = {
     dosing: [
         {
             indication: 'HIV PEP (alternative)',
-            regimen: '800 mg PO once daily + ritonavir 100 mg PO once daily x 28 days. Must be taken with food. Always co-administer with ritonavir (pharmacokinetic booster).',
+            regimen: '800 mg PO once daily + ritonavir 100 mg PO once daily x 28 days. Must be taken with food. Always co-administer with ritonavir (pharmacokinetic booster). Pregnant: 600 mg + ritonavir 100 mg, both twice daily.',
         },
         {
             indication: 'HIV treatment (boosted PI)',
@@ -2826,7 +2826,7 @@ const DOLUTEGRAVIR = {
     dosing: [
         {
             indication: 'HIV PEP',
-            regimen: '50 mg PO once daily x 28 days (with TDF/FTC backbone). Take with or without food.',
+            regimen: '50 mg PO once daily x 28 days (with TAF/FTC or TDF/FTC backbone). Take with or without food.',
         },
     ],
     contraindications: [
@@ -2839,7 +2839,7 @@ const DOLUTEGRAVIR = {
         'Weight gain \u2014 observed with long-term INSTI use',
     ],
     monitoring: 'HIV testing at baseline, 4\u20136 weeks, and 3 months. Renal function if on TDF backbone.',
-    notes: 'Preferred 3rd agent for PEP when used with TDF/FTC backbone. High barrier to resistance. Well tolerated. Safe in pregnancy.',
+    notes: 'Preferred 3rd agent for PEP when used with a TAF/FTC or TDF/FTC backbone. High barrier to resistance. Well tolerated. Safe in pregnancy.',
     citations: [
         'Tanner MR, et al. Antiretroviral PEP After Sexual, IDU, or Other Nonoccupational Exposure to HIV. MMWR. 2025;74(1):1-56.',
         'Gandhi RT, et al. Antiretroviral Drugs for Treatment and Prevention of HIV. JAMA. 2023;329(1):63-84.',
@@ -4882,7 +4882,7 @@ const METRONIDAZOLE = {
         },
         {
             indication: 'Sexual assault STI prophylaxis',
-            regimen: '2 g PO \u00D7 1 dose. Empiric trichomoniasis prophylaxis post-sexual assault. Administer in ED. Take with food to reduce nausea. Safe in pregnancy (CDC category B). CDC STI Guidelines 2021.',
+            regimen: '500 mg PO BID \u00D7 7 days (women). Empiric trichomoniasis prophylaxis post-sexual assault; not given to men (CDC 2021 male regimen is ceftriaxone + doxycycline). Prescribe at discharge. Safe in pregnancy. CDC STI Guidelines 2021.',
         },
         { indication: 'Diverticulitis (adult)', regimen: '500 mg PO or IV every 8 hours, with ciprofloxacin or ceftriaxone. Duration by clinical response.' },
     ],
@@ -6233,7 +6233,7 @@ const RITONAVIR = {
     dosing: [
         {
             indication: 'PK booster for darunavir (PEP)',
-            regimen: '100 mg PO once daily x 28 days. Always co-administer with darunavir 800 mg. Take with food.',
+            regimen: '100 mg PO once daily x 28 days. Always co-administer with darunavir 800 mg. Take with food. Pregnant: 100 mg twice daily with darunavir 600 mg twice daily.',
         },
     ],
     contraindications: [
@@ -6978,6 +6978,34 @@ const TDF_FTC = {
     citations: [
         'Tanner MR, et al. Antiretroviral PEP After Sexual, IDU, or Other Nonoccupational Exposure to HIV. MMWR. 2025;74(1):1-56.',
         'Gandhi RT, et al. Antiretroviral Drugs for Treatment and Prevention of HIV. JAMA. 2023;329(1):63-84.',
+    ],
+};
+const TAF_FTC = {
+    id: 'taf-ftc',
+    name: 'Emtricitabine/Tenofovir alafenamide (Descovy)',
+    genericName: 'Emtricitabine / Tenofovir alafenamide',
+    drugClass: 'Dual NRTI combination (backbone)',
+    route: 'PO',
+    indications: ['HIV post-exposure prophylaxis (PEP backbone)'],
+    dosing: [
+        {
+            indication: 'HIV PEP (backbone)',
+            regimen: 'Adults and adolescents (25 kg or more): 1 tablet (200/25 mg) PO once daily \u00D7 28 days, combined with dolutegravir 50 mg daily. Take with or without food. Start within 72 hours of exposure.',
+        },
+    ],
+    contraindications: [],
+    cautions: [
+        'CrCl \u226530 mL/min: standard dose',
+        'CrCl <30 mL/min, not on hemodialysis: not recommended',
+        'Hemodialysis: standard dose, given after dialysis on dialysis days',
+        'Severe liver disease (Child-Pugh C): not recommended',
+        'HBV co-infection \u2014 severe hepatitis flare may occur upon discontinuation (both FTC and TAF active against HBV)',
+    ],
+    monitoring: 'Baseline: HIV Ag/Ab, creatinine clearance, ALT, AST, hepatitis B serology, pregnancy test. Follow-up: HIV Ag/Ab plus HIV RNA test at 4\u20136 weeks and 12 weeks. Repeat creatinine and liver tests if baseline abnormal or symptoms.',
+    notes: 'With dolutegravir, a CDC 2025 preferred nPEP regimen. Pregnancy: standard dose. Use for PEP is off-label: the FDA label covers HIV treatment and PrEP only, and its PrEP use excludes receptive vaginal sex.',
+    citations: [
+        'Tanner MR, et al. Antiretroviral PEP After Sexual, IDU, or Other Nonoccupational Exposure to HIV. MMWR Recomm Rep 2025;74(RR-1):1\u201356.',
+        'DESCOVY (emtricitabine and tenofovir alafenamide) prescribing information. Gilead Sciences; revised December 2026.',
     ],
 };
 const TERBUTALINE = {
@@ -15347,6 +15375,7 @@ export const ALL_DRUGS = [
     TAMSULOSIN,
     TENECTEPLASE,
     TDF_FTC,
+    TAF_FTC,
     TERBUTALINE,
     THIAMINE,
     TMP_SMX,

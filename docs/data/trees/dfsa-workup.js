@@ -10,7 +10,7 @@ export const DFSA_WORKUP_CRITICAL_ACTIONS = [
     { text: 'Patient can consent to exam/specimens independently of police report', nodeId: 'dfsa-consent-intro' },
     { text: 'Place clothing in PAPER bags (NOT plastic - degrades DNA)', nodeId: 'dfsa-clothing' },
     { text: 'SANE nurse if available (higher prosecution rates, better evidence)', nodeId: 'dfsa-sane-check' },
-    { text: 'STI prophylaxis: ceftriaxone 500mg IM + doxycycline 100mg BID x7d + metronidazole 2g', nodeId: 'dfsa-sti-prophylaxis' },
+    { text: 'STI prophylaxis: ceftriaxone 500mg IM (1 g if \u2265150 kg) + doxycycline 100mg BID x7d + metronidazole 500mg BID x7d (women only)', nodeId: 'dfsa-sti-prophylaxis' },
     { text: 'Emergency contraception: ulipristal 30mg preferred (effective up to 5 days)', nodeId: 'dfsa-pregnancy-prophylaxis' },
     { text: 'Hair collection at 4-6 weeks detects all DFSA agents if >5 days post-assault', nodeId: 'dfsa-collect-late' },
 ];
@@ -425,12 +425,12 @@ export const DFSA_WORKUP_NODES = [
         type: 'question',
         module: 6,
         title: 'STI Prophylaxis',
-        body: '**Empiric prophylaxis for gonorrhea, chlamydia, and trichomoniasis:**\n\n• [Ceftriaxone](#/drug/ceftriaxone/sexual assault) **500 mg IM × 1** — gonorrhea\n• [Doxycycline](#/drug/doxycycline/sexual assault) **100 mg PO BID × 7 days** — chlamydia\n• [Metronidazole](#/drug/metronidazole/sexual assault) **2 g PO × 1 dose** — trichomoniasis\n\n**Cephalosporin allergy alternative:**\nGentamicin 240 mg IM × 1 + Azithromycin 2 g PO × 1\n\nAccept STI prophylaxis?',
+        body: '**Empiric prophylaxis for gonorrhea, chlamydia, and trichomoniasis:**\n\n• [Ceftriaxone](#/drug/ceftriaxone/sexual assault) **500 mg IM × 1** (1 g if ≥150 kg) — gonorrhea\n• [Doxycycline](#/drug/doxycycline/sexual assault) **100 mg PO BID × 7 days** — chlamydia\n• [Metronidazole](#/drug/metronidazole/sexual assault) **500 mg PO BID × 7 days** — trichomoniasis (women; men: none)\n\n**Cephalosporin allergy alternative:**\nGentamicin 240 mg IM × 1 + Azithromycin 2 g PO × 1\nPregnant + cephalosporin allergy: avoid gentamicin; consult ID.\n\nAccept STI prophylaxis?',
         citation: [4],
         options: [
             {
                 label: 'Yes — Give STI prophylaxis',
-                description: 'Ceftriaxone 500mg IM + Doxycycline 100mg BID ×7d + Metronidazole 2g PO',
+                description: 'Ceftriaxone 500mg IM (1 g if ≥150 kg) + Doxycycline 100mg BID ×7d + Metronidazole 500mg BID ×7d (women only)',
                 next: 'dfsa-sti-result',
             },
             {
@@ -446,7 +446,7 @@ export const DFSA_WORKUP_NODES = [
         type: 'result',
         module: 6,
         title: 'STI Prophylaxis Ordered',
-        body: '**Administer in ED:**\n• Ceftriaxone 500 mg IM × 1\n• Metronidazole 2 g PO × 1\n\n**Prescribe:**\n• Doxycycline 100 mg PO BID × 7 days\n\n**Cephalosporin allergy:** Gentamicin 240 mg IM × 1 + Azithromycin 2 g PO × 1\n\n**Pregnancy modifications:** Substitute azithromycin 1 g PO × 1 for doxycycline. Metronidazole is safe in pregnancy (CDC category B).',
+        body: '**Administer in ED:**\n• Ceftriaxone 500 mg IM × 1 (1 g if ≥150 kg)\n\n**Prescribe:**\n• Doxycycline 100 mg PO BID × 7 days\n• Metronidazole 500 mg PO BID × 7 days (women; men: none)\n\n**Cephalosporin allergy:** Gentamicin 240 mg IM × 1 + Azithromycin 2 g PO × 1\nPregnant + cephalosporin allergy: avoid gentamicin; consult ID.\n\n**Pregnancy modifications:** Substitute azithromycin 1 g PO × 1 for doxycycline. Metronidazole is safe in pregnancy (CDC 2021).',
         recommendation: 'Follow-up STI testing: NAAT for GC/CT at 2 weeks. Repeat full STI panel (GC, CT, syphilis, HIV, Hep B/C) at 3 months. Test of cure not routinely needed unless symptoms persist.',
         confidence: 'definitive',
         citation: [4],
