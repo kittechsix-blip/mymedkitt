@@ -9,7 +9,7 @@ import type { Citation } from './neurosyphilis.js';
 export const ACUTE_AGITATION_CRITICAL_ACTIONS = [
   { text: 'Verbal de-escalation FIRST — BETA protocol', nodeId: 'agit-deescalate' },
   { text: 'Check glucose, O2 sat, temp before sedation', nodeId: 'agit-organic-screen' },
-  { text: 'Droperidol 5-10 mg IM/IV — fastest single-agent sedation', nodeId: 'agit-droperidol' },
+  { text: 'Droperidol 5-10 mg IM/IV — fastest single-agent sedation. Not in Lewy body dementia or Parkinson disease.', nodeId: 'agit-droperidol' },
   { text: 'Ketamine 5 mg/kg IM — for high-threat situations only', nodeId: 'agit-ketamine' },
   { text: 'Never prone restraint — highest mortality risk', nodeId: 'agit-physical' },
   { text: 'Hyperactive delirium = aggressive cooling + rapid sedation', nodeId: 'agit-excited-delirium' },
@@ -108,10 +108,10 @@ export const ACUTE_AGITATION_NODES: DecisionNode[] = [
     type: 'info',
     module: 2,
     title: 'Delirium Pathway',
-    body: '**Delirium = medical emergency**\n\n**Find and treat the cause:**\n• Infection (UTI, pneumonia, meningitis)\n• Metabolic (glucose, Na+, Ca2+, uremia)\n• Hypoxia\n• Medication toxicity\n• Withdrawal (alcohol, benzos)\n• Structural (stroke, bleed, mass)\n\n**Sedation for delirium:**\n• **Haloperidol preferred** in elderly — less sedating\n• **Avoid benzodiazepines alone** — worsen delirium (except in withdrawal)\n\n**Labs:** CBC, BMP, UA, glucose, lactate, troponin, toxicology',
-    citation: [3, 4],
+    body: '**Delirium = medical emergency**\n\n**Find and treat the cause:**\n• Infection (UTI, pneumonia, meningitis)\n• Metabolic (glucose, Na+, Ca2+, uremia)\n• Hypoxia\n• Medication toxicity\n• Withdrawal (alcohol, benzos)\n• Structural (stroke, bleed, mass)\n\n**Sedation for delirium:**\n**Lewy body dementia or Parkinson disease: no haloperidol or droperidol** [10]. See the [Parkinson delirium consult](#/tree/delirium/node/del-parkinsons).\n\n• **Haloperidol preferred** in elderly — less sedating\n• **Avoid benzodiazepines alone** — worsen delirium (except in withdrawal)\n\n**Labs:** CBC, BMP, UA, glucose, lactate, troponin, toxicology',
+    citation: [3, 4, 10],
     next: 'agit-med-choice',
-    summary: 'Delirium — find and treat cause. Haloperidol preferred. Avoid benzos alone.',
+    summary: 'Find and treat the cause. Haloperidol preferred, but not in Lewy body or Parkinson disease.',
   },
 
   {
@@ -179,8 +179,8 @@ export const ACUTE_AGITATION_NODES: DecisionNode[] = [
     type: 'info',
     module: 2,
     title: 'Primary Psychiatric',
-    body: '**Primary psychosis / mania:**\n\n**Preferred agents:**\n• Droperidol + midazolam when rapid sedation is needed\n• Ziprasidone + midazolam as an atypical antipsychotic combo option\n• Haloperidol + lorazepam when local practice favors it\n• Olanzapine IM alone when antipsychotic monotherapy is appropriate\n\n**Avoid:** IM olanzapine with parenteral benzodiazepines (IM/IV). If both are needed, separate per local protocol and monitor airway/respirations closely.',
-    citation: [1, 7],
+    body: '**Primary psychosis / mania:**\n\n**Lewy body dementia or Parkinson disease: no haloperidol or droperidol** [10]. See the [Parkinson delirium consult](#/tree/delirium/node/del-parkinsons).\n\n**Preferred agents:**\n• Droperidol + midazolam when rapid sedation is needed\n• Ziprasidone + midazolam as an atypical antipsychotic combo option\n• Haloperidol + lorazepam when local practice favors it\n• Olanzapine IM alone when antipsychotic monotherapy is appropriate\n\n**Avoid:** IM olanzapine with parenteral benzodiazepines (IM/IV). If both are needed, separate per local protocol and monitor airway/respirations closely.',
+    citation: [1, 7, 10],
     next: 'agit-med-choice',
     summary: 'Primary psychiatric — droperidol + midazolam fastest. Olanzapine IM should not be paired with parenteral benzodiazepines.',
   },
@@ -190,8 +190,8 @@ export const ACUTE_AGITATION_NODES: DecisionNode[] = [
     type: 'info',
     module: 2,
     title: 'Undifferentiated Agitation',
-    body: '**When etiology unclear:**\n\n**ACEP Level B recommendation:**\n• **Droperidol + midazolam** — fastest, most effective\n• Alternative: Atypical antipsychotic + midazolam\n\n**Continue workup in parallel:**\n• Labs, glucose, toxicology\n• Imaging if indicated\n• Reassess once sedation achieved',
-    citation: [1],
+    body: '**When etiology unclear:**\n\n**Lewy body dementia or Parkinson disease: no haloperidol or droperidol** [10]. See the [Parkinson delirium consult](#/tree/delirium/node/del-parkinsons).\n\n**ACEP Level B recommendation:**\n• **Droperidol + midazolam** — fastest, most effective\n• Alternative: Atypical antipsychotic + midazolam\n\n**Continue workup in parallel:**\n• Labs, glucose, toxicology\n• Imaging if indicated\n• Reassess once sedation achieved',
+    citation: [1, 10],
     next: 'agit-med-choice',
     summary: 'Undifferentiated — droperidol + midazolam (ACEP Level B). Continue workup.',
   },
@@ -221,10 +221,10 @@ export const ACUTE_AGITATION_NODES: DecisionNode[] = [
     type: 'info',
     module: 3,
     title: 'Droperidol Protocol',
-    body: '**ACEP Level B — Fastest single-agent sedation**\n\n**Dosing:**\n• [Droperidol](#/drug/droperidol/agitation) 5-10 mg IM/IV\n• IV onset: 3-5 min | IM onset: 10-15 min\n• Duration: 4-6 hours\n\n**Add midazolam for faster control:**\n• Midazolam 5 mg IM/IV\n\n**Reassess at 15 min:**\n• Adequate? → Monitor\n• Inadequate? → Repeat dose OR add benzo\n\n**Side effects:** QTc prolongation, EPS, hypotension\n• **FDA boxed warning:** QT prolongation and torsades reported at or below recommended doses, some fatal. In a 16,546-patient ED cohort torsades was rare (1 case)\n• **ECG before dosing;** if agitation makes that impossible, get one as soon as the patient is calm. Label: continue ECG monitoring for 2-3 h after\n• **Do not give** with known or suspected QT prolongation (QTc >440 ms male, >450 ms female) or congenital long QT',
-    citation: [1, 7],
+    body: '**ACEP Level B — Fastest single-agent sedation**\n\n**Lewy body dementia or Parkinson disease: no haloperidol or droperidol** [10]. See the [Parkinson delirium consult](#/tree/delirium/node/del-parkinsons).\n\n**Dosing:**\n• [Droperidol](#/drug/droperidol/agitation) 5-10 mg IM/IV\n• IV onset: 3-5 min | IM onset: 10-15 min\n• Duration: 4-6 hours\n\n**Add midazolam for faster control:**\n• Midazolam 5 mg IM/IV\n\n**Reassess at 15 min:**\n• Adequate? → Monitor\n• Inadequate? → Repeat dose OR add benzo\n\n**Side effects:** QTc prolongation, EPS, hypotension\n• **FDA boxed warning:** QT prolongation and torsades reported at or below recommended doses, some fatal. In a 16,546-patient ED cohort torsades was rare (1 case)\n• **ECG before dosing;** if agitation makes that impossible, get one as soon as the patient is calm. Label: continue ECG monitoring for 2-3 h after\n• **Do not give** with known or suspected QT prolongation (QTc >440 ms male, >450 ms female) or congenital long QT',
+    citation: [1, 7, 10],
     next: 'agit-reassess',
-    summary: 'Droperidol 5-10 mg IM/IV — fastest single agent. Add midazolam for faster control.',
+    summary: 'Droperidol 5-10 mg IM/IV, add midazolam for speed. Not in Lewy body or Parkinson disease.',
   },
 
   {
@@ -255,10 +255,10 @@ export const ACUTE_AGITATION_NODES: DecisionNode[] = [
     type: 'info',
     module: 3,
     title: 'Antipsychotic + Benzo Combo',
-    body: '**For primary psychiatric agitation:**\n\n**Option 1 — Droperidol + Midazolam:**\n• Droperidol 5 mg IM/IV + Midazolam 5 mg IM/IV\n• Fastest evidence-supported combination for severe agitation\n\n**Option 2 — Ziprasidone + Midazolam:**\n• Ziprasidone 20 mg IM + Midazolam 5 mg IM\n• Onset: 15-20 min\n\n**Option 3 — Haloperidol + Lorazepam:**\n• Haloperidol 5 mg IM + Lorazepam 2 mg IM\n• Onset: 30-45 min (slower)\n• Add diphenhydramine 25-50 mg only when EPS risk is high\n\n**Do NOT combine:** IM olanzapine with parenteral benzodiazepines (IM/IV). Use olanzapine IM as monotherapy or separate per local protocol with close respiratory monitoring.',
-    citation: [1, 7],
+    body: '**For primary psychiatric agitation:**\n\n**Lewy body dementia or Parkinson disease: no haloperidol or droperidol** [10]. See the [Parkinson delirium consult](#/tree/delirium/node/del-parkinsons).\n\n**Option 1 — Droperidol + Midazolam:**\n• Droperidol 5 mg IM/IV + Midazolam 5 mg IM/IV\n• Fastest evidence-supported combination for severe agitation\n\n**Option 2 — Ziprasidone + Midazolam:**\n• Ziprasidone 20 mg IM + Midazolam 5 mg IM\n• Onset: 15-20 min\n\n**Option 3 — Haloperidol + Lorazepam:**\n• Haloperidol 5 mg IM + Lorazepam 2 mg IM\n• Onset: 30-45 min (slower)\n• Add diphenhydramine 25-50 mg only when EPS risk is high\n\n**Do NOT combine:** IM olanzapine with parenteral benzodiazepines (IM/IV). Use olanzapine IM as monotherapy or separate per local protocol with close respiratory monitoring.',
+    citation: [1, 7, 10],
     next: 'agit-reassess',
-    summary: 'Droperidol + midazolam preferred. Avoid IM olanzapine with parenteral benzodiazepines.',
+    summary: 'Droperidol + midazolam preferred. Lewy body or Parkinson: no haloperidol or droperidol.',
   },
 
   {
@@ -266,10 +266,10 @@ export const ACUTE_AGITATION_NODES: DecisionNode[] = [
     type: 'info',
     module: 3,
     title: 'Elderly / Special Populations',
-    body: '**Age >65 — Reduce ALL doses 30-50%**\n\n**Preferred:** Haloperidol 2.5 mg IV/IM\n• Less sedating, safer in delirium\n• Avoid benzos if possible (worsen delirium)\n\n**Lorazepam max:** 1-2 mg (not 4 mg)\n\n**Higher risk of:**\n• Falls\n• Oversedation\n• Respiratory depression\n• Orthostatic hypotension\n\n**ADEPT Framework:** Assess baseline → Diagnose delirium → Evaluate triggers → Prevent complications → Treat medically\n\n**Pregnancy:** Lorazepam/midazolam relatively safer. Involve OB. Avoid physical restraints if possible (IVC compression).',
-    citation: [4],
+    body: '**Age >65 — Reduce ALL doses 30-50%**\n\n**Lewy body dementia or Parkinson disease: no haloperidol or droperidol** [10]. See the [Parkinson delirium consult](#/tree/delirium/node/del-parkinsons).\n\n**Preferred:** Haloperidol 2.5 mg IV/IM\n• Less sedating, safer in delirium\n• Avoid benzos if possible (worsen delirium)\n\n**Lorazepam max:** 1-2 mg (not 4 mg)\n\n**Higher risk of:**\n• Falls\n• Oversedation\n• Respiratory depression\n• Orthostatic hypotension\n\n**ADEPT Framework:** Assess baseline → Diagnose delirium → Evaluate triggers → Prevent complications → Treat medically\n\n**Pregnancy:** Lorazepam/midazolam relatively safer. Involve OB. Avoid physical restraints if possible (IVC compression).',
+    citation: [4, 10],
     next: 'agit-reassess',
-    summary: 'Elderly — reduce doses 30-50%. Haloperidol preferred. Avoid benzos alone.',
+    summary: 'Elderly: cut doses 30-50%, haloperidol preferred. Lewy body or Parkinson: no haloperidol or droperidol.',
   },
 
   {
@@ -477,6 +477,7 @@ export const ACUTE_AGITATION_CITATIONS: Citation[] = [
   { num: 7, text: 'Klein LR, Driver BE, et al. Intramuscular Midazolam, Olanzapine, Ziprasidone, or Haloperidol for Treating Acute Agitation in the Emergency Department. Ann Emerg Med 2018;72(4):374-385. https://pubmed.ncbi.nlm.nih.gov/29885904/' },
   { num: 8, text: 'Strote J, Walsh M, Auerbach D, Burns T, Maher P. Medical conditions and restraint in patients experiencing excited delirium. Am J Emerg Med 2014;32(9):1093-6.' },
   { num: 9, text: 'ACEP. ACEP Reaffirms Positions on Hyperactive Delirium. 2023; ACMT. Position Statement: End the Use of the Term "Excited Delirium." J Med Toxicol. 2023;19(3):310-312.' },
+  { num: 10, text: 'Haloperidol injection (haloperidol lactate) prescribing information, Contraindications: Parkinson disease and dementia with Lewy bodies. DailyMed, National Library of Medicine. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=65df5d2d-79aa-41d4-866a-566e520320f7' },
 ];
 
 export const ACUTE_AGITATION_NODE_COUNT = ACUTE_AGITATION_NODES.length;

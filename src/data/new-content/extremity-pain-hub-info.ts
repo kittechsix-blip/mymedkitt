@@ -30,6 +30,7 @@ const EXTREMITY_PAIN_HUB_CITATIONS = [
   {"num":22,"text":"National Institute for Health and Care Excellence. Suspected sepsis in people aged 16 or over: recognition, assessment and early management (NG253). 2025, updated 2026. https://www.nice.org.uk/guidance/ng253"},
   {"num":23,"text":"Sartelli M, Guirao X, Hardcastle TC, et al. 2018 WSES/SIS-E consensus conference: recommendations for the management of skin and soft-tissue infections. World J Emerg Surg. 2018;13:58."},
   {"num":24,"text":"Simonart T, Simonart JM, Derdelinckx I, et al. Value of standard laboratory tests for the early recognition of group A beta-hemolytic streptococcal necrotizing fasciitis. Clin Infect Dis. 2001;32(1):E9-E12. PMID: 11202110."},
+  {"num":25,"text":"Gornik HL, Aronow HD, Goodney PP, et al. 2024 ACC/AHA/AACVPR/APMA/ABC/SCAI/SVM/SVN/SVS/SIR/VESS Guideline for the Management of Lower Extremity Peripheral Artery Disease. Circulation. 2024;149(24):e1313-e1410. doi:10.1161/CIR.0000000000001251"},
 ];
 
 const pick = (...nums: number[]) => EXTREMITY_PAIN_HUB_CITATIONS.filter((c) => nums.includes(c.num));

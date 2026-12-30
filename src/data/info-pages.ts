@@ -21291,7 +21291,7 @@ const CCB_OD_SUMMARY: InfoPage = {
     },
     {
       heading: '3. Initial Stabilization',
-      body: '• [ABCs, two large-bore IVs, continuous monitor, 12-lead ECG](#/node/ccb-initial-stab)\n• [Adult: CaCl 1-2 g IV q15-20 min or continuous infusion — temporary bridge](#/node/ccb-calcium)\n• [Child: the calcium dose is by weight — pediatric doses](#/node/ccb-pediatric)\n• [Glucagon 3-5 mg bolus then 2-5 mg/hr — less effective than in BB](#/node/ccb-glucagon)\n• [WBI with GoLYTELY 2 L/hr for extended-release](#/node/ccb-gi-decon)',
+      body: '• [ABCs, two large-bore IVs, continuous monitor, 12-lead ECG](#/node/ccb-initial-stab)\n• [Adult: CaCl 1-2 g IV q15-20 min or continuous infusion — temporary bridge](#/node/ccb-calcium)\n• [Child: the calcium dose is by weight — pediatric doses](#/node/ccb-pediatric)\n• [Adult: glucagon 3-5 mg bolus then 2-5 mg/hr — less effective than in BB](#/node/ccb-glucagon)\n• [Adult: WBI with GoLYTELY 2 L/hr for extended-release](#/node/ccb-gi-decon)\n• [Child: glucagon and WBI doses from the poison center — pediatric doses](#/node/ccb-pediatric)',
     },
     {
       heading: '4. High-Dose Insulin Euglycemia (HIET)',
@@ -21299,7 +21299,7 @@ const CCB_OD_SUMMARY: InfoPage = {
     },
     {
       heading: '5. Vasopressor Therapy',
-      body: '• [Norepinephrine 0.1-3 mcg/kg/min for vasodilatory shock — HIGH doses needed](#/node/ccb-vasopressors)\n• [Vasopressin 0.04 units/min fixed adjunct for refractory vasoplegia](#/node/ccb-vasopressors)\n• [Escalate aggressively — much higher doses than septic shock](#/node/ccb-vasopressor-high-dose)',
+      body: '• [Norepinephrine 0.1-3 mcg/kg/min for vasodilatory shock — HIGH doses needed](#/node/ccb-vasopressors)\n• [Adult: vasopressin 0.04 units/min fixed adjunct for refractory vasoplegia](#/node/ccb-vasopressors)\n• [Child: vasopressin dose from the poison center — pediatric doses](#/node/ccb-pediatric)\n• [Escalate aggressively — much higher doses than septic shock](#/node/ccb-vasopressor-high-dose)',
     },
     {
       heading: '6. Lipid Emulsion & Rescue',

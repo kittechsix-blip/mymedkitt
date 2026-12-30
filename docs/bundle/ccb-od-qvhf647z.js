@@ -1,4 +1,4 @@
-import"./shared-yfkerqfw.js";var b=[{text:"Adult high-dose insulin euglycemia therapy (HIET): 1 unit/kg bolus, then 1-10 units/kg/hr infusion. Child: use the pediatric doses.",nodeId:"ccb-hiet-dosing"},{text:"Adult calcium chloride 1-2g IV q15-20min (or continuous infusion) to overcome channel blockade. Child: use the pediatric doses.",nodeId:"ccb-calcium"},{text:"Vasopressors at HIGH doses (norepinephrine 0.5-3 mcg/kg/min) for vasodilatory shock",nodeId:"ccb-vasopressors"},{text:"Whole bowel irrigation (GoLYTELY 2L/hr) for ALL extended-release CCB ingestions",nodeId:"ccb-gi-decon"},{text:"Shock phenotype determines treatment: vasodilatory = vasopressors; cardiogenic = HIET + inotropes",nodeId:"ccb-shock-phenotype"},{text:"Contact ECMO team early - CCB toxicity is reversible, full recovery possible with bridging",nodeId:"ccb-ecmo"},{text:"Extended-release formulations: delayed toxicity up to 12-24h, requires 24-48h ICU monitoring even if initially stable",nodeId:"ccb-extended-release"},{text:"Atropine and pacing often ineffective - toxicity is at the calcium channel, not vagal",nodeId:"ccb-initial-stab"}],a=[{id:"ccb-start",type:"question",module:1,title:"CCB Overdose — Initial Assessment",body:`[CCB Overdose Steps Summary](#/info/ccb-steps-summary) — quick reference.
+import"./shared-yfkerqfw.js";var b=[{text:"Adult high-dose insulin euglycemia therapy (HIET): 1 unit/kg bolus, then 1-10 units/kg/hr infusion. Child: use the pediatric doses.",nodeId:"ccb-hiet-dosing"},{text:"Adult calcium chloride 1-2g IV q15-20min (or continuous infusion) to overcome channel blockade. Child: use the pediatric doses.",nodeId:"ccb-calcium"},{text:"Vasopressors at HIGH doses (norepinephrine 0.5-3 mcg/kg/min) for vasodilatory shock",nodeId:"ccb-vasopressors"},{text:"Whole bowel irrigation for ALL extended-release CCB ingestions (adult GoLYTELY 2 L/hr; child: rate from the poison center)",nodeId:"ccb-gi-decon"},{text:"Shock phenotype determines treatment: vasodilatory = vasopressors; cardiogenic = HIET + inotropes",nodeId:"ccb-shock-phenotype"},{text:"Contact ECMO team early - CCB toxicity is reversible, full recovery possible with bridging",nodeId:"ccb-ecmo"},{text:"Extended-release formulations: delayed toxicity up to 12-24h, requires 24-48h ICU monitoring even if initially stable",nodeId:"ccb-extended-release"},{text:"Atropine and pacing often ineffective - toxicity is at the calcium channel, not vagal",nodeId:"ccb-initial-stab"}],a=[{id:"ccb-start",type:"question",module:1,title:"CCB Overdose — Initial Assessment",body:`[CCB Overdose Steps Summary](#/info/ccb-steps-summary) — quick reference.
 
 Calcium channel blockers are among the most lethal cardiovascular drug overdoses. Understanding the **drug class** is critical for predicting toxicity pattern [1][3].
 
@@ -74,7 +74,7 @@ Proceed to shock phenotype assessment.`,citation:[2],next:"ccb-extended-release"
 • Nifedipine XL, Amlodipine (inherently long-acting)
 
 **GI decontamination is critical:**
-• Whole bowel irrigation with GoLYTELY 2L/hr until clear rectal effluent
+• Whole bowel irrigation with GoLYTELY 2L/hr until clear rectal effluent (adult rate). Child: rate from the poison center, see [pediatric doses](#/tree/ccb-od/node/ccb-pediatric)
 • Consider repeated charcoal doses for bezoar
 • Endoscopic removal rarely needed [1]
 
@@ -107,9 +107,10 @@ What is the predominant shock phenotype?`,citation:[1,2],calculatorLinks:[{id:"c
 • Labs: BMP, lactate, glucose (hyperglycemia supports diagnosis)
 • Consider central line and arterial line early
 
-**[Atropine](#/drug/atropine/ccb toxicity)** 0.5-1 mg IV:
+**[Atropine](#/drug/atropine/ccb toxicity)** 0.5-1 mg IV, adult dose:
 • Usually **ineffective** — toxicity is at the calcium channel, not vagal
 • May try, but do not delay other interventions [1][3]
+• Child: get the dose from the poison center, see [pediatric doses](#/tree/ccb-od/node/ccb-pediatric)
 
 **Transcutaneous pacing:**
 • Temporizing measure
@@ -156,8 +157,12 @@ What is the predominant shock phenotype?`,citation:[1,2],calculatorLinks:[{id:"c
 • Then 0.25 g/kg/hr (D10W 2.5 mL/kg/hr), adjusted to keep glucose above 100 mg/dL. [8]
 • Check glucose every 20 minutes for the first hour after each insulin change, then hourly. Keep potassium 3.5 to 4.5 mmol/L. [8]
 
+**OTHER DOSES:** Glucagon and whole bowel irrigation doses in this consult are adult doses. Get the child's doses from the poison center, 1-800-222-1222.
+
 **CALCULATORS**
-• Do not use this consult's calcium or insulin calculators for a child. The calcium calculator gives adult doses whatever the weight, and the insulin calculator assumes 70 kg if the weight is left blank.`,recommendation:"The adult doses in this consult do not apply to a child. Use these weight-based doses.",citation:[7,8],safetyLevel:"critical",confidence:"recommended",next:"ccb-disposition"},{id:"ccb-glucagon",type:"info",module:3,title:"Glucagon",body:`**[Glucagon](#/drug/glucagon/ccb toxicity)** 3-5 mg IV bolus [1][3]:
+• Do not use this consult's calcium or insulin calculators for a child. The calcium calculator gives adult doses whatever the weight, and the insulin calculator assumes 70 kg if the weight is left blank.`,recommendation:"The adult doses in this consult do not apply to a child. Use these weight-based doses.",citation:[7,8],safetyLevel:"critical",confidence:"recommended",next:"ccb-disposition"},{id:"ccb-glucagon",type:"info",module:3,title:"Glucagon",body:`**These are adult doses.** Child: get the dose from the poison center, see [pediatric doses](#/tree/ccb-od/node/ccb-pediatric).
+
+**[Glucagon](#/drug/glucagon/ccb toxicity)** 3-5 mg IV bolus [1][3]:
 
 • Bypasses the calcium channel via cAMP-mediated pathway
 • **Less effective in CCB than in beta-blocker toxicity**
@@ -169,7 +174,7 @@ What is the predominant shock phenotype?`,citation:[1,2],calculatorLinks:[{id:"c
 • If response: infusion 2-5 mg/hr
 • Common side effect: nausea/vomiting — consider antiemetic
 
-**Do not rely on glucagon** — proceed rapidly to definitive therapies (HIET, vasopressors).`,citation:[1,3],treatment:{firstLine:{drug:"Glucagon",dose:"3-5 mg",route:"IV bolus",frequency:"Once, then 2-5 mg/hr infusion if response",duration:"Until other therapies initiated",notes:"Less effective than in BB toxicity. Bridge therapy only."},monitoring:"HR, BP. Anticipate nausea. Do not delay HIET."},next:"ccb-gi-decon",summary:"Glucagon 3-5mg IV — less effective than in BB toxicity, bridge only while starting HIET"},{id:"ccb-gi-decon",type:"info",module:3,title:"GI Decontamination",body:`**Activated charcoal:**
+**Do not rely on glucagon** — proceed rapidly to definitive therapies (HIET, vasopressors).`,citation:[1,3],treatment:{firstLine:{drug:"Glucagon",dose:"Adult: 3-5 mg",route:"IV bolus",frequency:"Once, then 2-5 mg/hr infusion if response",duration:"Until other therapies initiated",notes:"Less effective than in BB toxicity. Bridge therapy only. Child: get the dose from the poison center."},monitoring:"HR, BP. Anticipate nausea. Do not delay HIET."},calculatorLinks:[{kind:"tree",id:"ccb-od",node:"ccb-pediatric",label:"Child: pediatric doses"}],next:"ccb-gi-decon",summary:"Adult: glucagon 3-5 mg IV, bridge only while starting HIET. Child: dose from poison center."},{id:"ccb-gi-decon",type:"info",module:3,title:"GI Decontamination",body:`**Activated charcoal:**
 • 1 g/kg PO (max 50g) if presenting within 1-2 hours
 • Consider even later for extended-release formulations
 • Protect airway first if altered mental status
@@ -177,13 +182,14 @@ What is the predominant shock phenotype?`,citation:[1,2],calculatorLinks:[{id:"c
 **Whole bowel irrigation (WBI):**
 • **Strongly recommended for extended-release CCB** [1]
 • Polyethylene glycol electrolyte solution (PEG-ELS) 1.5-2 L/hr via NG until clear rectal effluent
+• That is the adult rate. Child: get the rate from the poison center, see [pediatric doses](#/tree/ccb-od/node/ccb-pediatric)
 • Contraindicated if ileus, obstruction, or hemodynamic instability precluding positioning
 
 **Duration:**
 • May require 4-12 hours for complete bowel evacuation
 • STOP WBI if the patient deteriorates (hypotension/shock, vomiting, ileus, or loss of airway protection). Resuscitation takes priority; WBI is contraindicated in hemodynamic instability or an unprotected airway
 
-Proceed to definitive treatment based on shock phenotype.`,citation:[1],next:"ccb-hiet-intro",summary:"WBI with GoLYTELY 2L/hr for extended-release — removing drug load is critical"},{id:"ccb-hiet-intro",type:"info",module:4,title:"High-Dose Insulin Therapy (HIET)",body:`The HIET calculator is the adult protocol. For a child use the [pediatric doses](#/tree/ccb-od/node/ccb-pediatric).
+Proceed to definitive treatment based on shock phenotype.`,citation:[1],calculatorLinks:[{kind:"tree",id:"ccb-od",node:"ccb-pediatric",label:"Child: pediatric doses"}],next:"ccb-hiet-intro",summary:"Extended-release: WBI. Adult GoLYTELY 2 L/hr; child: rate from the poison center."},{id:"ccb-hiet-intro",type:"info",module:4,title:"High-Dose Insulin Therapy (HIET)",body:`The HIET calculator is the adult protocol. For a child use the [pediatric doses](#/tree/ccb-od/node/ccb-pediatric).
 
 [HIET Protocol](#/calculator/ccb-hiet) — dosing calculator.
 
@@ -244,13 +250,14 @@ Proceed to definitive treatment based on shock phenotype.`,citation:[1],next:"cc
 
 **[Vasopressin](#/drug/vasopressin/ccb shock)** — adjunct:
 • 0.04 units/min (fixed dose)
+• Adult dose. Child: get the dose from the poison center, see [pediatric doses](#/tree/ccb-od/node/ccb-pediatric)
 • Bypasses the catecholamine pathway entirely
 • Add for refractory vasodilatory shock [1][2]
 
 **[Epinephrine](#/drug/epinephrine/ccb shock):**
 • Combined alpha + beta agonism
 • Consider if combined cardiogenic/vasodilatory features
-• 0.1-0.5 mcg/kg/min, titrate to effect`,citation:[1,2],calculatorLinks:[{id:"ccb-pressors",label:"High-Dose Vasopressor Guide"}],treatment:{firstLine:{drug:"Norepinephrine",dose:"0.1 mcg/kg/min, titrate up to 0.5-3 mcg/kg/min",route:"IV infusion (central line preferred)",frequency:"Continuous",duration:"Until hemodynamic recovery",notes:"HIGH doses often needed. Do not be afraid to escalate."},alternative:{drug:"Vasopressin",dose:"0.04 units/min",route:"IV infusion",frequency:"Fixed dose (do not titrate)",duration:"Adjunct for refractory cases",notes:"Bypasses catecholamine pathway. Add to norepinephrine."},monitoring:"MAP target 65-70. Lactate clearance. Urine output."},next:"ccb-vasopressor-high-dose",summary:"NE 0.1-3 mcg/kg/min — HIGH doses needed in CCB toxicity due to receptor desensitization"},{id:"ccb-vasopressor-high-dose",type:"info",module:5,title:"High-Dose Vasopressor Rationale",body:`**Why such high doses?**
+• 0.1-0.5 mcg/kg/min, titrate to effect`,citation:[1,2],calculatorLinks:[{id:"ccb-pressors",label:"High-Dose Vasopressor Guide"},{kind:"tree",id:"ccb-od",node:"ccb-pediatric",label:"Child: pediatric doses"}],treatment:{firstLine:{drug:"Norepinephrine",dose:"0.1 mcg/kg/min, titrate up to 0.5-3 mcg/kg/min",route:"IV infusion (central line preferred)",frequency:"Continuous",duration:"Until hemodynamic recovery",notes:"HIGH doses often needed. Do not be afraid to escalate."},alternative:{drug:"Vasopressin",dose:"Adult: 0.04 units/min",route:"IV infusion",frequency:"Fixed dose (do not titrate)",duration:"Adjunct for refractory cases",notes:"Bypasses catecholamine pathway. Add to norepinephrine."},monitoring:"MAP target 65-70. Lactate clearance. Urine output."},next:"ccb-vasopressor-high-dose",summary:"NE 0.1-3 mcg/kg/min — HIGH doses needed in CCB toxicity due to receptor desensitization"},{id:"ccb-vasopressor-high-dose",type:"info",module:5,title:"High-Dose Vasopressor Rationale",body:`**Why such high doses?**
 
 CCB toxicity causes profound receptor desensitization and catecholamine resistance [2].
 

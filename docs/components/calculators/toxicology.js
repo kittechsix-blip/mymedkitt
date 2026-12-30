@@ -1566,7 +1566,10 @@ export const BB_HIET_CALCULATOR = {
     thresholdNote: 'Start dextrose before or with insulin. Check glucose q15-30 min initially.',
     citations: ['Engebretsen KM, et al. High-dose insulin therapy in beta-blocker and calcium channel-blocker poisoning. Clin Toxicol. 2011;49(4):277-283.'],
     computeResult: (values) => {
-        const weight = values['weight'] || 70;
+        const weight = values['weight'] || 0;
+        if (!(weight > 0)) {
+            return { value: '--', label: 'Enter weight', description: 'Enter the patient weight in kg. No dose is shown without a weight.', colorVar: '--color-text-muted' };
+        }
         const current = values['current-dose'] || 0;
         const bolusDose = weight; // 1 unit/kg
         const startRate = weight; // 1 unit/kg/hr
@@ -1765,7 +1768,7 @@ export const CCB_SHOCK_TYPE_CALCULATOR = {
             return {
                 value: 'CARDIOGENIC',
                 label: 'Non-DHP / Mixed Pattern',
-                description: '**Non-DHP CCBs (Verapamil, Diltiazem):**\n\n**Expected Pattern:**\n- Bradycardia (often severe)\n- Conduction block (AV nodal depression)\n- Negative inotropy\n- Vasodilation also present\n\n**Treatment Focus:**\n- HIET is cornerstone therapy\n- Epinephrine for inotropy + chronotropy\n- Calcium chloride 1-3g IV\n- Atropine (usually ineffective)\n- Pacing if refractory bradycardia\n\n**Pearl:** Verapamil more cardiodepressant than diltiazem.',
+                description: '**Non-DHP CCBs (Verapamil, Diltiazem):**\n\n**Expected Pattern:**\n- Bradycardia (often severe)\n- Conduction block (AV nodal depression)\n- Negative inotropy\n- Vasodilation also present\n\n**Treatment Focus:**\n- HIET is cornerstone therapy\n- Epinephrine for inotropy + chronotropy\n- Adult dose: calcium chloride 1-3g IV\n- Atropine (usually ineffective)\n- Pacing if refractory bradycardia\n\n**Child:** do not use the adult calcium dose.\n[Child: pediatric doses](#/tree/ccb-od/node/ccb-pediatric)\n\n**Pearl:** Verapamil more cardiodepressant than diltiazem.',
                 colorVar: '--color-danger',
             };
         }
@@ -1845,14 +1848,14 @@ export const CCB_PRESSORS_CALCULATOR = {
             return {
                 value: 'Norepinephrine',
                 label: 'Vasodilatory - Norepinephrine First',
-                description: '**Norepinephrine:**\n- Start 0.1-0.2 mcg/kg/min\n- Titrate to MAP >65\n\n**Add Vasopressin:**\n- 0.04 units/min fixed dose\n- Catecholamine-sparing\n\n**Add Phenylephrine if:**\n- Pure alpha needed\n- Refractory vasodilation\n- 100-200 mcg/min',
+                description: '**Norepinephrine:**\n- Start 0.1-0.2 mcg/kg/min\n- Titrate to MAP >65\n\n**Add Vasopressin:**\n- Adult dose: 0.04 units/min fixed\n- Catecholamine-sparing\n\n**Add Phenylephrine if:**\n- Pure alpha needed\n- Refractory vasodilation\n- Adult dose: 100-200 mcg/min\n\n**Child:** the vasopressin and phenylephrine doses are adult doses. Get the child dose from the poison center.\n[Child: pediatric doses](#/tree/ccb-od/node/ccb-pediatric)',
                 colorVar: '--color-warning',
             };
         }
         return {
             value: 'Combination',
             label: 'Mixed - Multi-Agent Approach',
-            description: '**Start Both:**\n\n**Norepinephrine:** 0.1 mcg/kg/min\n- Titrate for SVR\n\n**Epinephrine:** 0.05 mcg/kg/min\n- Titrate for inotropy\n\n**Add Vasopressin:** 0.04 units/min\n\n**Refractory?**\n- Methylene blue 1-2 mg/kg (vasoplegia)\n- ECMO consult\n\n**Remember:** Pressors bridge to HIET. Keep escalating HIET.',
+            description: '**Start Both:**\n\n**Norepinephrine:** 0.1 mcg/kg/min\n- Titrate for SVR\n\n**Epinephrine:** 0.05 mcg/kg/min\n- Titrate for inotropy\n\n**Add Vasopressin (adult dose):** 0.04 units/min\n- Child: get the dose from the poison center\n[Child: pediatric doses](#/tree/ccb-od/node/ccb-pediatric)\n\n**Refractory?**\n- Methylene blue 1-2 mg/kg (vasoplegia)\n- ECMO consult\n\n**Remember:** Pressors bridge to HIET. Keep escalating HIET.',
             colorVar: '--color-danger',
         };
     },
@@ -1875,7 +1878,10 @@ export const CCB_INTRALIPID_CALCULATOR = {
     thresholdNote: 'Consider for refractory cases, especially lipophilic agents.',
     citations: ['Cave G, Harvey M. Lipid emulsion may augment early blood pressure recovery in CCB poisoning. J Med Toxicol. 2009;5(3):120-125.'],
     computeResult: (values) => {
-        const weight = values['weight'] || 70;
+        const weight = values['weight'] || 0;
+        if (!(weight > 0)) {
+            return { value: '--', label: 'Enter weight', description: 'Enter the patient weight in kg. No dose is shown without a weight.', colorVar: '--color-text-muted' };
+        }
         const bolus = Math.round(weight * 1.5);
         const infusion = Math.round(weight * 0.25 * 60);
         const max = Math.round(weight * 12);

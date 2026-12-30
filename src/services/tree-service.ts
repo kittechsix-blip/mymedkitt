@@ -41,6 +41,7 @@ const STALE_MS = 60 * 60 * 1000;
 const OPEN_WAIT_MS = 4000;
 
 const LOCAL_TREE_OVERRIDES = new Set([
+  'ccb-od',
   'surgical-complications',
   'acute-agitation',
   'acute-psychosis',

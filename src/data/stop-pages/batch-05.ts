@@ -600,7 +600,7 @@ export const STOP_PAGES_05: Record<string, InfoPage> = {
       },
       {
         heading: '🛑 Do NOT skip GI decontamination for extended-release CCB ingestion',
-        body: 'Extended-release amlodipine, diltiazem, and verapamil have prolonged absorption. Whole-bowel irrigation with polyethylene glycol (1–2 L/hr until clear effluent) is indicated for extended-release ingestion presenting within 4–6 hours. [See GI decontamination node](#/node/ccb-gi-decon).',
+        body: 'Extended-release amlodipine, diltiazem, and verapamil have prolonged absorption. Whole-bowel irrigation with polyethylene glycol (adult: 1–2 L/hr until clear effluent; child: rate from the poison center) is indicated for extended-release ingestion presenting within 4–6 hours. [See GI decontamination node](#/node/ccb-gi-decon). [Child: pediatric doses](#/node/ccb-pediatric).',
       },
       {
         heading: '🛑 Do NOT delay High-Dose Insulin Euglycemic Therapy',
