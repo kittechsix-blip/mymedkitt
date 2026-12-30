@@ -617,9 +617,30 @@ function appendStepArt(s, tile, exp) {
     fig.append(img);
     exp.append(fig);
 }
+// Owner-approved hysterotomy plates: one "View illustration" link for each cut on the incision step.
+const incisionPlates = [
+    { file: 'skin-incision', label: 'View skin incision', alt: 'Midline skin incision, curving around the umbilicus' },
+    { file: 'uterine-incision-mid-fundus', label: 'View uterine incision', alt: 'Vertical uterine incision starting mid-fundus' },
+];
+function appendIncisionArt(s, tile, exp) {
+    if (s.opts.treeId !== 'resuscitative-hysterotomy' || tile.id !== 'vertical-incisions' || s.mismatch.has(tile.id))
+        return;
+    const wrap = el('div', 'sd-art');
+    for (const plate of incisionPlates) {
+        const link = el('button', 'sd-view', plate.label);
+        link.type = 'button';
+        const source = new Image();
+        source.src = 'images/resuscitative-hysterotomy/' + plate.file + '.jpg';
+        source.alt = plate.alt;
+        makeFigureFullSize(source, plate.alt, link);
+        wrap.append(link);
+    }
+    exp.append(wrap);
+}
 function buildSteps(s, tile, exp) {
     appendShoulderArt(s, tile, exp);
     appendStepArt(s, tile, exp);
+    appendIncisionArt(s, tile, exp);
     const ol = el('ol', 'rapid-lines');
     appendExcerpts(ol, tile.lines);
     exp.appendChild(ol);

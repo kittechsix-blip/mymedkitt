@@ -304,9 +304,14 @@ export const RESUSCITATIVE_HYSTEROTOMY_NODES: DecisionNode[] = [
     type: 'info',
     module: 5,
     title: 'Step 1 — Skin Incision',
-    body: '**VERTICAL MIDLINE INCISION.**\n\n**LANDMARKS:**\n• **From:** just below the xiphoid\n• **To:** symphysis pubis\n• **Length:** 15-20 cm — full length of the uterus\n\n**TECHNIQUE:**\n• One deliberate, firm, deep stroke with the scalpel\n• **Go through:** skin → subcutaneous fat → fascia (linea alba) → muscle (rectus abdominis — often already separated by pregnancy) → peritoneum\n• **Do NOT make repeated small strokes** — one confident pass is faster and safer\n• Blood loss is not an immediate concern — the patient is in arrest with low circulating pressure\n\n**WHY VERTICAL (NOT PFANNENSTIEL):**\n• Faster access\n• Avoids need to dissect rectus sheath\n• Exposes full uterus immediately\n• Not a cosmetic operation — this is resuscitation\n\nIf you feel the blade pop through the peritoneum, you are at the uterus. If not, the next stroke will get you there. [1][2][17]',
+    body: '**VERTICAL MIDLINE INCISION.**\n\n**LANDMARKS:**\n• **From:** just below the xiphoid\n• **To:** symphysis pubis\n• **Length:** 15-20 cm — full length of the uterus\n\n**TECHNIQUE:**\n• One deliberate, firm, deep stroke with the scalpel\n• Curve around the umbilicus, to the patient\'s left\n• **Go through:** skin → subcutaneous fat → fascia (linea alba) → muscle (rectus abdominis — often already separated by pregnancy) → peritoneum\n• **Do NOT make repeated small strokes** — one confident pass is faster and safer\n• Blood loss is not an immediate concern — the patient is in arrest with low circulating pressure\n\n**WHY VERTICAL (NOT PFANNENSTIEL):**\n• Faster access\n• Avoids need to dissect rectus sheath\n• Exposes full uterus immediately\n• Not a cosmetic operation — this is resuscitation\n\nIf you feel the blade pop through the peritoneum, you are at the uterus. If not, the next stroke will get you there. [1][2][17]',
     citation: [1, 2, 17],
     images: [
+      {
+        src: 'images/resuscitative-hysterotomy/skin-incision.jpg',
+        alt: 'Pregnant abdomen seen from above with a dashed midline incision from just below the xiphoid to just above the pubic symphysis, curving around the umbilicus',
+        caption: 'Midline incision from just below the xiphoid to just above the pubic symphysis, curving around the umbilicus. AI-generated image; incision lines by Kittech Six.',
+      },
       {
         src: 'images/resuscitative-hysterotomy/midline-incision-torso.svg',
         alt: 'Front-view schematic of a pregnant torso with a red dashed midline vertical incision from just below the xiphoid to the pubic symphysis and a grey Pfannenstiel curve marked as not used here',
@@ -326,6 +331,16 @@ export const RESUSCITATIVE_HYSTEROTOMY_NODES: DecisionNode[] = [
     body: '**VERTICAL (CLASSICAL) UTERINE INCISION.**\n\nLUD provider **releases** the uterus now.\n\n**LANDMARKS:**\n• **Start:** mid-fundus\n• **Direction:** vertical, midline\n• **Length:** 10-15 cm — enough to deliver the fetus\n\n**TECHNIQUE:**\n• **Shallow initial cut** — 1-2 cm deep only — to avoid lacerating the fetus\n• **Feel for fetal parts or amniotic sac** through the initial incision\n• **Once in the uterine cavity:** enlarge the incision with scissors or blunt finger extension\n• **Use two fingers as a guide** to protect the fetus while extending the incision\n\n**WHY CLASSICAL (VERTICAL) INCISION — NOT LOW TRANSVERSE:**\n• **Faster** — no bladder mobilization needed\n• **Better exposure** — can be extended cephalad if needed\n• **Works regardless of placental location** (anterior placenta would be in the way of a low transverse)\n• The patient will not have future pregnancies to worry about — this is a life-saving operation [1][2][17]\n\n**BEWARE THE ANTERIOR PLACENTA.** If you hit placenta instead of membranes, go through it — do not stop. Deliver the fetus through the placenta if needed.',
     citation: [1, 2, 17],
     images: [
+      {
+        src: 'images/resuscitative-hysterotomy/uterine-incision-mid-fundus.jpg',
+        alt: 'Open abdomen with the term uterus exposed; a vertical midline incision starts mid-fundus and is extended downward, well above the bladder',
+        caption: 'Start mid-fundus: shallow vertical midline cut, then enlarge with scissors or fingers. AI-generated image; incision lines by Kittech Six.',
+      },
+      {
+        src: 'images/resuscitative-hysterotomy/uterine-incision-start-low.jpg',
+        alt: 'Open abdomen with the term uterus exposed; a short vertical incision low on the uterus is extended upward toward the fundus',
+        caption: 'Alternative: start low on the uterus with the bladder retracted, then extend up toward the fundus (LITFL, Perimortem Caesarean section). AI-generated image; incision lines by Kittech Six.',
+      },
       {
         src: 'images/resuscitative-hysterotomy/hysterotomy-leishman-1888.jpg',
         alt: 'Historical surgical engraving showing hysterotomy — exposure of the uterus and incision technique for delivery',

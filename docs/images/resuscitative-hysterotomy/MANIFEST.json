@@ -51,5 +51,35 @@
     "retrieval_timestamp": "2026-12-09T00:00:00Z",
     "andy_approval_commit": "Andy, 2026-12-09: \"Shoot, I am frustrated with all the images which where removed. We needed to go thru each one, one at a time, so reverse all the ones you removed recently\"",
     "sha256": "f5048eff6a364fa10d9634c591c7ee09e37eb7e2787a8d65d0a87b6e967bea4a"
+  },
+  "skin-incision.jpg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "modifications": "AI-generated photograph (Google Gemini); incision lines and labels drawn by Kittech Six. No third-party image used as input.",
+    "placement": "resuscitative-hysterotomy incision nodes",
+    "retrieval_timestamp": "2026-12-30T20:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-30: \"approve all three with mid-fundus\"",
+    "sha256": "061e5b5bbcda82e73974b215e1ce526105c4a977a94ce1f2c86a3f75354dac6f"
+  },
+  "uterine-incision-mid-fundus.jpg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "modifications": "AI-generated photograph (Google Gemini); incision lines and labels drawn by Kittech Six. No third-party image used as input.",
+    "placement": "resuscitative-hysterotomy incision nodes",
+    "retrieval_timestamp": "2026-12-30T20:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-30: \"approve all three with mid-fundus\"",
+    "sha256": "e934464551128cdb6ad4e03f084311402af156bdf609e7494db517213213db73"
+  },
+  "uterine-incision-start-low.jpg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "modifications": "AI-generated photograph (Google Gemini); incision lines and labels drawn by Kittech Six. No third-party image used as input.",
+    "placement": "resuscitative-hysterotomy incision nodes",
+    "retrieval_timestamp": "2026-12-30T20:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-30: \"approve all three with mid-fundus\"",
+    "sha256": "d41f099d27b5cfb42f3c79078c297970a3eb2b73ea584356ca5b470226023290"
   }
 }
