@@ -1,5 +1,5 @@
-// @bedside-search-engine 1.10.4
-// @engine-sha256 691e5c5a54c44aa3c365f273f9c224e01ab0bff838207ce9689226f96f9a76b6
+// @bedside-search-engine 1.10.5
+// @engine-sha256 2001668266531c15027f22323d6ca3bd0889567d97e702fcc0102e32a3df0697
 // Vendored from ~/.claude/skills/bedside-search/engine. Do not edit here: change the canonical copy, then run bin/sync-engine.mjs.
 /**
  * Question-aware search for the Home screen (pure, deterministic, offline).
@@ -184,7 +184,7 @@ const ALTS: Readonly<Record<string, readonly string[]>> = {
   rosc: ['post cardiac arrest', 'return of spontaneous circulation'], gi: ['gastrointestinal'], ugib: ['upper gi bleed'], lgib: ['lower gi bleed'], iop: ['intraocular pressure'], aacg: ['angle closure glaucoma'],
   od: ['overdose', 'toxicity', 'poisoning'], overdose: ['toxicity', 'poisoning', 'ingestion', 'od'], toxicity: ['overdose', 'poisoning'], poisoning: ['toxicity', 'overdose'],
   bicarb: ['sodium bicarbonate'], mag: ['magnesium'], tpn: ['parenteral'], ibw: ['ideal body weight'], bmi: ['body mass'],
-  seizure: ['status epilepticus', 'seizures'], seizures: ['seizure'], stroke: ['cva', 'ischemic'], cva: ['stroke'], febrile: ['fever'], fever: ['febrile'],
+  seizure: ['status epilepticus', 'seizures'], seizures: ['seizure'], seizing: ['seizure', 'status epilepticus'], antivenin: ['antivenom'], ocean: ['sea', 'marine'],stroke: ['cva', 'ischemic'], cva: ['stroke'], febrile: ['fever'], fever: ['febrile'],
   bleeding: ['hemorrhage'], hemorrhage: ['bleeding'], hematoma: ['bleed'], kids: ['pediatric', 'peds'], child: ['pediatric', 'peds'], children: ['pediatric', 'peds'], infant: ['pediatric', 'neonate'],
   pregnant: ['pregnancy'], pregnancy: ['pregnant'], pediatric: ['peds'], peds: ['pediatric'], paeds: ['pediatric'],
   a1c: ['hemoglobin a1c'], hyperk: ['hyperkalemia'], hypok: ['hypokalemia'], hypona: ['hyponatremia'], hypernatremia: ['sodium'], cabg: ['bypass'],
