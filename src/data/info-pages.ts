@@ -9029,7 +9029,7 @@ const SEPSIS_SUMMARY: InfoPage = {
     },
     {
       heading: 'Resuscitation Bundle (First 1-3 Hours)',
-      body: '[Airway & breathing stabilization](#/node/sepsis-airway)\n[30 mL/kg IV crystalloid (LR preferred)](#/node/sepsis-fluids)\n[Empiric antibiotics within 1 hour](#/node/sepsis-abx-empiric)\n• Beta-lactam FIRST when also giving vancomycin\n[MRSA coverage if risk factors present](#/node/sepsis-mrsa)\n[Source control within 6-12 hours](#/node/sepsis-source-ctrl)\n[Reassess at 1-3 hours](#/node/sepsis-reassess)',
+      body: '[Airway & breathing stabilization](#/node/sepsis-airway)\n[30 mL/kg IV crystalloid (LR preferred)](#/node/sepsis-fluids)\n[Empiric antibiotics within 1 hour](#/node/sepsis-abx-empiric)\n• Beta-lactam FIRST when also giving vancomycin\n[MRSA coverage if risk factors present](#/node/sepsis-mrsa)\n[Source control ideally within 6 hours](#/node/sepsis-source-ctrl)\n[Reassess at 1-3 hours](#/node/sepsis-reassess)',
     },
     {
       heading: 'Hemodynamic Management',
@@ -9106,7 +9106,7 @@ const SEPSIS_SOURCE_CONTROL: InfoPage = {
   sections: [
     {
       heading: 'Principles',
-      body: '**Source control within 6-12 hours** when feasible. Undrained foci may not respond to antibiotics alone. [1]\n\nBalance: risk of intervention vs. patient stability. Decisions should consider diagnostic uncertainty regarding the source.',
+      body: '**Source control as soon as possible, ideally within 6 hours of diagnosis** when feasible (Surviving Sepsis 2026, very low certainty). Undrained foci may not respond to antibiotics alone. [2]\n\nBalance: risk of intervention vs. patient stability. Decisions should consider diagnostic uncertainty regarding the source.',
     },
     {
       heading: 'Interventions by Source',
@@ -9115,6 +9115,7 @@ const SEPSIS_SOURCE_CONTROL: InfoPage = {
   ],
   citations: [
     { num: 1, text: 'Evans L, et al. Surviving Sepsis Campaign Guidelines 2021. Crit Care Med. 2021;49(11):e1063.' },
+    { num: 2, text: 'Prescott HC, Antonelli M, Alhazzani W, et al. Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2026. Crit Care Med. 2026;54(4):725-812.' },
   ],
 };
 

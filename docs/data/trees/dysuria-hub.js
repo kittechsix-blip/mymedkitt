@@ -169,9 +169,9 @@ export const DYSURIA_HUB_NODES = [
         type: 'result',
         module: 3,
         title: 'Urosepsis — Resuscitate + Decompress',
-        body: 'This is a resuscitation, not a prescription. Run the [Sepsis](#/tree/sepsis) pathway.\n\n**Next steps:**\n- **IV fluids, blood cultures \u00D7 2, lactate, and early broad-spectrum antibiotics** (e.g., ceftriaxone; anti-pseudomonal / broader coverage if healthcare-associated, recent instrumentation, or resistance risk; tailor to local antibiogram and prior cultures).\n- **Imaging to find obstruction: CT abdomen/pelvis (non-contrast for stone; contrast if abscess/[emphysematous pyelo](#/tree/adult-uti/node/uti-epn) suspected)** \u2014 ultrasound if pregnant or to spare radiation.\n- **An obstructed, infected system needs emergent decompression \u2014 urology / IR for ureteral stent or percutaneous nephrostomy.** Source control is the definitive treatment; antibiotics alone will not save an obstructed kidney.\n- Admit; ICU if persistent hypotension / rising lactate.\n- Pyelonephritis without obstruction: [Adult UTI \u2014 pyelonephritis](#/tree/adult-uti/node/uti-pyelonephritis) for antibiotic selection and admission criteria.\n- Stone with infection: [Infected obstructing stone](#/tree/renal-colic/node/renal-colic-infected).',
+        body: 'This is a resuscitation, not a prescription. Run the [Sepsis](#/tree/sepsis) pathway.\n\n**Next steps:**\n- **IV fluids, blood cultures \u00D7 2, lactate, and early broad-spectrum antibiotics** (e.g., ceftriaxone; anti-pseudomonal / broader coverage if healthcare-associated, recent instrumentation, or resistance risk; tailor to local antibiogram and prior cultures).\n- **Imaging to find obstruction: CT abdomen/pelvis (non-contrast shows a stone or the gas of [emphysematous pyelonephritis](#/tree/adult-uti/node/uti-epn); add contrast if abscess suspected)** \u2014 ultrasound if pregnant or to spare radiation.\n- **An obstructed, infected system needs emergent decompression \u2014 urology / IR for ureteral stent or percutaneous nephrostomy.** Source control is the definitive treatment; antibiotics alone will not save an obstructed kidney.\n- Admit; ICU if persistent hypotension / rising lactate.\n- Pyelonephritis without obstruction: [Adult UTI \u2014 pyelonephritis](#/tree/adult-uti/node/uti-pyelonephritis) for antibiotic selection and admission criteria.\n- Stone with infection: [Infected obstructing stone](#/tree/renal-colic/node/renal-colic-infected).',
         recommendation: 'Sepsis bundle + early broad-spectrum abx + CT to find obstruction + EMERGENT urology/IR decompression (stent or nephrostomy). Antibiotics alone will not save an obstructed kidney.',
-        citation: [2],
+        citation: [2, 11],
         safetyLevel: 'critical',
         confidence: 'definitive',
     },
@@ -421,8 +421,8 @@ export const DYSURIA_HUB_NODES = [
         type: 'info',
         module: 5,
         title: 'Imaging',
-        body: '**Match the study to the question:**\n- **Suspected obstruction / stone with infection \u2192 CT abdomen/pelvis** (non-contrast for stone; contrast-enhanced if abscess or [emphysematous pyelonephritis](#/tree/adult-uti/node/uti-epn) suspected). This is the study that finds the surgical emergency.\n- **Pregnancy or radiation-sparing \u2192 renal/bladder ultrasound** to assess for hydronephrosis and post-void residual.\n- **Retention \u2192 bladder scan / bedside ultrasound** to confirm and quantify.\n- **Prostatic or perinephric abscess (not improving on antibiotics) \u2192 CT/US** and urology.\n- **Priapism \u2192 penile Doppler** to confirm ischemic vs non-ischemic if the aspirate is equivocal.\n- Imaging is generally NOT needed for uncomplicated cystitis or a straightforward STI.',
-        citation: [2],
+        body: '**Match the study to the question:**\n- **Suspected obstruction / stone with infection \u2192 CT abdomen/pelvis** (non-contrast shows a stone or the gas of [emphysematous pyelonephritis](#/tree/adult-uti/node/uti-epn); add contrast if abscess suspected). This is the study that finds the surgical emergency.\n- **Pregnancy or radiation-sparing \u2192 renal/bladder ultrasound** to assess for hydronephrosis and post-void residual.\n- **Retention \u2192 bladder scan / bedside ultrasound** to confirm and quantify.\n- **Prostatic or perinephric abscess (not improving on antibiotics) \u2192 CT/US** and urology.\n- **Priapism \u2192 penile Doppler** to confirm ischemic vs non-ischemic if the aspirate is equivocal.\n- Imaging is generally NOT needed for uncomplicated cystitis or a straightforward STI.',
+        citation: [2, 11],
         next: 'dys-disposition',
     },
     // ============================================================
@@ -493,6 +493,7 @@ export const DYSURIA_HUB_CITATIONS = [
     { num: 8, text: 'Nicolle LE, Gupta K, Bradley SF, et al. Clinical Practice Guideline for the Management of Asymptomatic Bacteriuria: 2019 Update by the Infectious Diseases Society of America. Clin Infect Dis. 2019;68(10):e83-e110. doi:10.1093/cid/ciy1121. PMID: 30895288.' },
     { num: 9, text: 'European Association of Urology. EAU Guidelines on Paediatric Urology: Acute scrotum. https://uroweb.org/guidelines/paediatric-urology/chapter/acute-scrotum' },
     { num: 10, text: 'Di Saverio S, Podda M, De Simone B, et al. Diagnosis and treatment of acute appendicitis: 2020 update of the WSES Jerusalem guidelines. World J Emerg Surg. 2020;15(1):27. PMID: 32295644.' },
+    { num: 11, text: 'Sureka B, Thukral BB. Emphysematous infections of the urinary tract: a radiological perspective. Indian J Nephrol. 2012;22(5):395-397. https://pmc.ncbi.nlm.nih.gov/articles/PMC3544067/' },
 ];
 export const DYSURIA_HUB_NODE_COUNT = DYSURIA_HUB_NODES.length;
 export const DYSURIA_HUB_MODULE_LABELS = [

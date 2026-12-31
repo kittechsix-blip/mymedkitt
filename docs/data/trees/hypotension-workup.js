@@ -441,7 +441,7 @@ export const HYPOTENSION_WORKUP_NODES = [
         body: '**Source control as early as possible, ideally within 6 hours of diagnosis, is critical for septic shock.**\n\n**Source control priorities:**\n• **Drainage:** abscess (percutaneous or surgical), empyema, biliary\n• **Debridement:** necrotizing fasciitis, gas gangrene\n• **Device removal:** infected lines, hardware, grafts\n• **Definitive surgery:** perforated viscus, bowel ischemia\n\n**Percutaneous drainage preferred when feasible** — lower morbidity than surgery.\n\n**Imaging for source:**\n• CT abdomen/pelvis for intra-abdominal\n• CT chest for pulmonary/pleural\n• Echo for endocarditis\n• MRI for epidural abscess, osteomyelitis',
         citation: [5, 6],
         next: 'hypotension-disposition',
-        summary: 'Source control within 6-12h; drainage, debridement, device removal, surgery; percutaneous preferred when possible',
+        summary: 'Source control ideally within 6 hr: drainage, debridement, device removal, surgery; percutaneous preferred when possible',
     },
     {
         id: 'hypotension-disposition',
@@ -478,8 +478,8 @@ export const HYPOTENSION_WORKUP_NODES = [
         module: 6,
         title: 'ICU Admission',
         body: '**All patients with shock require ICU admission.**\n\n**ICU requirements:**\n• Continuous hemodynamic monitoring\n• Central venous access (if not already)\n• Arterial line for continuous BP\n• Ventilator management if intubated\n• Vasopressor titration\n• Serial lactate monitoring\n• Source control coordination\n\n**Targets:**\n• MAP ≥65 mmHg (higher if chronic HTN)\n• UOP ≥0.5 mL/kg/hr\n• Lactate clearance ≥10% every 2-4h\n• CRT <2 seconds\n• Mental status improvement',
-        recommendation: 'Admit to ICU. Central line and arterial line. Vasopressor titration. Serial lactate. Source control within 6-12h.',
-        citation: [1, 5],
+        recommendation: 'Admit to ICU. Central line and arterial line. Vasopressor titration. Serial lactate. Source control ideally within 6 hours.',
+        citation: [1, 5, 6],
     },
     {
         id: 'hypotension-dispo-or',
@@ -516,7 +516,7 @@ export const HYPOTENSION_WORKUP_CRITICAL_ACTIONS = [
     { text: 'PLR with >10-15% VTI increase predicts fluid responsiveness (sens 89%, spec 91%)', nodeId: 'hypotension-fluid-responsiveness' },
     { text: 'Suspected tension PTX: finger thoracostomy, 4th/5th ICS mid-axillary line, by trained clinician; needle fallback if delayed', nodeId: 'shock-tension-ptx' },
     { text: 'Adrenal crisis: hydrocortisone 100 mg IV if refractory shock + steroid history', nodeId: 'shock-adrenal' },
-    { text: 'Source control within 6-12 hours critical for septic shock', nodeId: 'hypotension-source-control' },
+    { text: 'Source control ideally within 6 hours of diagnosis is critical for septic shock', nodeId: 'hypotension-source-control' },
 ];
 export const HYPOTENSION_WORKUP_CITATIONS = [
     { num: 1, text: 'Richards JB, Wilcox SR. Diagnosis and Management of Shock in the Emergency Department. Emerg Med Pract. 2014;16(3):1-22.' },

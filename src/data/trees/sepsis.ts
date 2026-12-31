@@ -259,11 +259,11 @@ export const SEPSIS_NODES: DecisionNode[] = [
     type: 'info',
     module: 2,
     title: 'Source Control',
-    body: '**Source control within 6-12 hours** when feasible — undrained foci may not respond to antibiotics alone. [2][24]\n\n**Interventions by source:**\n• **Intravascular catheter infection:** Remove catheter after establishing alternative access\n• **Abscess:** Percutaneous or surgical drainage (including thoracic empyema, joint)\n• **Ascending cholangitis:** ERCP or percutaneous decompression\n• **Nephrolithiasis with obstruction:** Percutaneous nephrostomy or ureteral stent\n• **Bowel perforation/obstruction:** Surgical repair\n• **Necrotizing fasciitis:** Emergent surgical debridement\n• **Fulminant C. diff:** Colectomy\n• **Infected hardware:** Removal when feasible\n\n**Timing:** As soon as possible, but balance risk of intervention vs. patient stability [24]\n\n[Source Control Guide](#/info/sepsis-source-control)',
-    citation: [2, 24],
+    body: '**Source control as soon as possible, ideally within 6 hours of diagnosis** when feasible (Surviving Sepsis 2026, very low certainty).\nUndrained foci may not respond to antibiotics alone. [2][24][26]\n\n**Interventions by source:**\n• **Intravascular catheter infection:** Remove catheter after establishing alternative access\n• **Abscess:** Percutaneous or surgical drainage (including thoracic empyema, joint)\n• **Ascending cholangitis:** ERCP or percutaneous decompression\n• **Nephrolithiasis with obstruction:** Percutaneous nephrostomy or ureteral stent\n• **Bowel perforation/obstruction:** Surgical repair\n• **Necrotizing fasciitis:** Emergent surgical debridement\n• **Fulminant C. diff:** Colectomy\n• **Infected hardware:** Removal when feasible\n\n**Timing:** As soon as possible, but balance risk of intervention vs. patient stability [24]\n\n[Source Control Guide](#/info/sepsis-source-control)',
+    citation: [2, 24, 26],
     next: 'sepsis-reassess',
 
-    summary: 'Source control within 6-12hr — remove lines, drain abscesses, ERCP for cholangitis, surgical repair for perforation',
+    summary: 'Source control ideally within 6 hr: remove lines, drain abscesses, ERCP for cholangitis, surgical repair for perforation',
   },
 
   {
@@ -695,7 +695,7 @@ export const SEPSIS_CRITICAL_ACTIONS = [
   { text: 'Norepinephrine is first-line vasopressor - start 0.05 mcg/kg/min, target MAP ≥65', nodeId: 'sepsis-vp-init' },
   { text: 'Add vasopressin 0.03-0.04 units/min EARLY before escalating NE to high doses', nodeId: 'sepsis-vp-second' },
   { text: 'Hydrocortisone 50 mg IV q6h for vasopressor-dependent shock - reduces shock duration', nodeId: 'sepsis-steroids' },
-  { text: 'Source control within 6-12 hours - undrained foci may not respond to antibiotics alone', nodeId: 'sepsis-source-ctrl' },
+  { text: 'Source control ideally within 6 hours of diagnosis - undrained foci may not respond to antibiotics alone', nodeId: 'sepsis-source-ctrl' },
   { text: 'RESTRICT fluids after initial 30 mL/kg - most crystalloid extravasates (95% leaves vasculature)', nodeId: 'sepsis-fluid-assess' },
   { text: 'Transfuse only if Hgb ≤7 g/dL - restrictive strategy safe in septic shock (TRISS trial)', nodeId: 'sepsis-transfusion' },
   { text: 'Discontinue vancomycin if no MRSA cultured within 48 hours', nodeId: 'sepsis-mrsa' },

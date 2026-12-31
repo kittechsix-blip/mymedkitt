@@ -43,7 +43,7 @@ export const STOP_PAGES_11: Record<string, InfoPage> = {
         body: 'TMP-SMX causes neural tube defects in the first trimester and kernicterus at term. Fluoroquinolones cause fetal cartilage damage. Safe options are nitrofurantoin (avoid at term), cephalexin, or amoxicillin-clavulanate. Pyelo in pregnancy always requires admission for IV antibiotics. [See this node](#/node/uti-pregnancy).',
       },
       {
-        heading: '🛑 Do NOT remove and replace a CAUTI catheter before culturing',
+        heading: '🛑 Do NOT culture through the old CAUTI catheter: change or remove it first',
         body: 'In catheter-associated UTI, always change or remove the catheter before obtaining the culture sample. Old catheters harbor biofilm with resistant organisms that do not reflect the true infecting pathogen. [See this node](#/node/uti-cauti).',
       },
     ],

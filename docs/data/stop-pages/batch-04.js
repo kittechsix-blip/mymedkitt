@@ -70,7 +70,7 @@ export const STOP_PAGES_04 = {
             },
             {
                 heading: '🛑 Do NOT skip source control',
-                body: 'Undrained infectious foci will not respond to antibiotics alone. Abscesses, obstructed ducts, infected hardware, and necrotizing infections require procedural intervention within 6–12 hours when feasible. [See source control node](#/node/sepsis-source-ctrl).',
+                body: 'Undrained infectious foci will not respond to antibiotics alone. Abscesses, infected hardware and obstructed ducts need a procedure as soon as possible, ideally within 6 hours of diagnosis. Necrotizing infection and an infected obstructed kidney go to the OR or IR now: do not wait for the 6 hours. [See source control node](#/node/sepsis-source-ctrl).',
             },
             {
                 heading: '🛑 Do NOT stop steroids abruptly when vasopressors are weaned',
