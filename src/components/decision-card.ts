@@ -526,7 +526,7 @@ function renderActiveResult(card: HTMLElement, node: DecisionNode, opts: CardOpt
     card.appendChild(rec);
   }
 
-  renderNodeImages(card, node);
+  renderNodeImages(card, node, false, false);
 
   if (node.body) {
     const body = document.createElement('div');
@@ -541,6 +541,9 @@ function renderActiveResult(card: HTMLElement, node: DecisionNode, opts: CardOpt
   if (node.treatment) {
     renderTreatment(card, node.treatment);
   }
+
+  // Large pictures (belowDetails) sit under the treatment, so they never push it down
+  renderNodeImages(card, node, false, true);
 
   // Citations
   if (node.citation?.length && opts.config) {

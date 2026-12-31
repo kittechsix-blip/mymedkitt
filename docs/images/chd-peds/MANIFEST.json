@@ -1,0 +1,101 @@
+{
+  "tga-painted.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "art": "AI-generated (Google Gemini)",
+    "modifications": "AI-generated painting (Google Gemini) made from our own heart drawing; arrows, labels and defect marks are original Kittech Six vectors. No third-party image used as input.",
+    "placement": "chd-peds chd-tga",
+    "retrieval_timestamp": "2026-12-31T20:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-31: \"I will approve the rest of your painted animations. add them to the app please\"",
+    "sha256": "aeada8d11b81710bf66c53d6039593c8502573785adf91bfa7e906ce70d2aaf0"
+  },
+  "tricuspid-atresia-painted.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "art": "AI-generated (Google Gemini)",
+    "modifications": "AI-generated painting (Google Gemini) made from our own heart drawing; arrows, labels and defect marks are original Kittech Six vectors. No third-party image used as input.",
+    "placement": "chd-peds chd-other-cyan",
+    "retrieval_timestamp": "2026-12-31T20:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-31: \"I will approve the rest of your painted animations. add them to the app please\"",
+    "sha256": "3ee9a6dab713fb54a75f218925503e3c2da0e4e15d618473385016f4ea337fc4"
+  },
+  "pulmonary-atresia-painted.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "art": "AI-generated (Google Gemini)",
+    "modifications": "AI-generated painting (Google Gemini) made from our own heart drawing; arrows, labels and defect marks are original Kittech Six vectors. No third-party image used as input.",
+    "placement": "chd-peds chd-other-cyan",
+    "retrieval_timestamp": "2026-12-31T20:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-31: \"I will approve the rest of your painted animations. add them to the app please\"",
+    "sha256": "0e4b4dd5502b287a79d668ebc3b8291e964e38bb6467ab412e0140c1533611f8"
+  },
+  "tapvr-painted.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "art": "AI-generated (Google Gemini)",
+    "modifications": "AI-generated painting (Google Gemini) made from our own heart drawing; arrows, labels and defect marks are original Kittech Six vectors. No third-party image used as input.",
+    "placement": "chd-peds chd-other-cyan",
+    "retrieval_timestamp": "2026-12-31T20:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-31: \"I will approve the rest of your painted animations. add them to the app please\"",
+    "sha256": "c4347de441b00fff0df80c7231e7f43caeebd807b0cbdd3c22da6233f8ab3a5b"
+  },
+  "truncus-painted.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "art": "AI-generated (Google Gemini)",
+    "modifications": "AI-generated painting (Google Gemini) made from our own heart drawing; arrows, labels and defect marks are original Kittech Six vectors. No third-party image used as input.",
+    "placement": "chd-peds chd-other-cyan",
+    "retrieval_timestamp": "2026-12-31T20:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-31: \"I will approve the rest of your painted animations. add them to the app please\"",
+    "sha256": "cd84821be06fa3939b879d173a8f39c804a655c45fa7ac6a5f3573440a5660b4"
+  },
+  "hlhs-painted.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "art": "AI-generated (Google Gemini)",
+    "modifications": "AI-generated painting (Google Gemini) made from our own heart drawing; arrows, labels and defect marks are original Kittech Six vectors. No third-party image used as input.",
+    "placement": "chd-peds chd-hlhs",
+    "retrieval_timestamp": "2026-12-31T20:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-31: \"I will approve the rest of your painted animations. add them to the app please\"",
+    "sha256": "8a7674d54635afc8d84e8f503d954227e689fde17c96316af1bbacee400de7f4"
+  },
+  "coarctation-painted.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "art": "AI-generated (Google Gemini)",
+    "modifications": "AI-generated painting (Google Gemini) made from our own heart drawing; arrows, labels and defect marks are original Kittech Six vectors. No third-party image used as input.",
+    "placement": "chd-peds chd-coarc",
+    "retrieval_timestamp": "2026-12-31T20:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-31: \"I will approve the rest of your painted animations. add them to the app please\"",
+    "sha256": "47c16969dcab66dcd4e27dfe606477a159f9543092745f61b527c63ddf078932"
+  },
+  "critical-as-painted.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "art": "AI-generated (Google Gemini)",
+    "modifications": "AI-generated painting (Google Gemini) made from our own heart drawing; arrows, labels and defect marks are original Kittech Six vectors. No third-party image used as input.",
+    "placement": "chd-peds chd-red-screen",
+    "retrieval_timestamp": "2026-12-31T20:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-31: \"I will approve the rest of your painted animations. add them to the app please\"",
+    "sha256": "d0543e7b5ba37b7c6a19930ee1216b6417c393fcceb2c400f9135bbfcb9909e0"
+  },
+  "interrupted-arch-painted.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "art": "AI-generated (Google Gemini)",
+    "modifications": "AI-generated painting (Google Gemini) made from our own heart drawing; arrows, labels and defect marks are original Kittech Six vectors. No third-party image used as input.",
+    "placement": "chd-peds chd-red-screen",
+    "retrieval_timestamp": "2026-12-31T20:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-31: \"I will approve the rest of your painted animations. add them to the app please\"",
+    "sha256": "a09bc687fee2ffa73a64d88e5d934b4fa33e87c15f54dd3d0f41a12143fb3318"
+  }
+}

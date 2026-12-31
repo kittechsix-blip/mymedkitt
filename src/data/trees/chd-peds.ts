@@ -219,6 +219,9 @@ export const CHD_PEDS_NODES: DecisionNode[] = [
       monitoring: 'Continuous SpO2, cardiorespiratory monitor. Watch for apnea (common PGE1 side effect). Serial lactates.',
     },
     safetyLevel: 'critical',
+    images: [
+      { src: 'images/chd-peds/tga-painted.svg', alt: 'Heart drawing of transposition of the great arteries: aorta from the right ventricle, pulmonary artery from the left, shown with the ductus open and then closed', caption: 'Transposition of the great arteries: ductus open (top), ductus closed (bottom).', belowDetails: true },
+    ],
   },
 
   {
@@ -230,6 +233,12 @@ export const CHD_PEDS_NODES: DecisionNode[] = [
     citation: [1, 2, 6],
     next: 'chd-pge1',
     summary: 'Tricuspid atresia, TAPVR, Truncus, Pulmonary atresia - most are ductal-dependent; start PGE1',
+    images: [
+      { src: 'images/chd-peds/tricuspid-atresia-painted.svg', alt: 'Heart drawing of tricuspid atresia: no tricuspid valve, small right ventricle and small VSD, shown with the ductus open and then closed', caption: 'Tricuspid atresia, usual form: ductus open (top), ductus closed (bottom).', belowDetails: true },
+      { src: 'images/chd-peds/pulmonary-atresia-painted.svg', alt: 'Heart drawing of pulmonary atresia with intact septum: sealed pulmonary valve and small, thick right ventricle, shown with the ductus open and then closed', caption: 'Pulmonary atresia with intact septum: ductus open (top), ductus closed (bottom).', belowDetails: true },
+      { src: 'images/chd-peds/tapvr-painted.svg', alt: 'Heart drawings of anomalous pulmonary venous return: drainage above the heart without obstruction, and below the diaphragm with obstruction', caption: 'TAPVR: above the heart, unobstructed (top); below the diaphragm, obstructed (bottom).', belowDetails: true },
+      { src: 'images/chd-peds/truncus-painted.svg', alt: 'Heart drawing of truncus arteriosus: a single trunk over a VSD, shown at birth and then days to weeks later', caption: 'Truncus arteriosus: at birth (top), days to weeks later (bottom).', belowDetails: true },
+    ],
   },
 
   // =====================================================================
@@ -262,6 +271,10 @@ export const CHD_PEDS_NODES: DecisionNode[] = [
       },
     ],
     summary: 'Shocked baby = left-sided obstruction; gray/pale not blue; check femoral pulses; coarctation, HLHS, critical AS',
+    images: [
+      { src: 'images/chd-peds/critical-as-painted.svg', alt: 'Heart drawing of critical aortic stenosis: aortic valve barely opens and thick, failing left ventricle, shown with the ductus open and then closed', caption: 'Critical aortic stenosis: ductus open (top), ductus closed (bottom).', belowDetails: true, uncapped: true },
+      { src: 'images/chd-peds/interrupted-arch-painted.svg', alt: 'Heart drawing of interrupted aortic arch type B: gap in the arch and a VSD, shown with the ductus open and then closed', caption: 'Interrupted aortic arch, type B: ductus open (top), ductus closed (bottom).', belowDetails: true, uncapped: true },
+    ],
   },
 
   {
@@ -294,6 +307,9 @@ export const CHD_PEDS_NODES: DecisionNode[] = [
       monitoring: 'Four-extremity BP trending. Femoral pulses. Lactate clearance. Urine output.',
     },
     safetyLevel: 'critical',
+    images: [
+      { src: 'images/chd-peds/coarctation-painted.svg', alt: 'Heart drawing of coarctation of the aorta: narrowing of the aorta by the ductus, shown with the ductus open and then closed', caption: 'Coarctation of the aorta: ductus open (top), ductus closed (bottom).', belowDetails: true },
+    ],
   },
 
   {
@@ -318,6 +334,9 @@ export const CHD_PEDS_NODES: DecisionNode[] = [
       monitoring: 'Target SpO2 75-85% (NOT higher!). Near-infrared spectroscopy if available. Lactate trending. Urine output.',
     },
     safetyLevel: 'critical',
+    images: [
+      { src: 'images/chd-peds/hlhs-painted.svg', alt: 'Heart drawing of hypoplastic left heart: tiny left ventricle and thread-like aorta, shown with the ductus open and then closed', caption: 'Hypoplastic left heart: ductus open (top), ductus closed (bottom).', belowDetails: true },
+    ],
   },
 
   // =====================================================================
