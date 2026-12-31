@@ -106,7 +106,7 @@ export const THROMBOLYTIC_PROTOCOLS_NODES: DecisionNode[] = [
     type: 'info',
     module: 3,
     title: 'Massive PE With Shock',
-    body: 'Massive/high-risk PE with shock is a systemic thrombolysis indication unless bleeding risk clearly outweighs imminent death risk.\n\nCommon systemic regimen:\n- [Alteplase](#/drug/alteplase/massive PE) 100 mg IV over 2 hr\n- Hold UFH during alteplase per many protocols; restart without bolus when aPTT/anti-Xa permits\n\nIf lysis contraindicated or fails: activate PERT/ICU/interventional radiology/cardiothoracic surgery for catheter-directed therapy, thrombectomy, surgical embolectomy, or ECMO bridge.',
+    body: 'Massive/high-risk PE with shock is a systemic thrombolysis indication unless bleeding risk clearly outweighs imminent death risk.\n\nCommon systemic regimen:\n- [Alteplase](#/drug/alteplase/massive PE) 100 mg IV over 2 hr\n- UFH: the US alteplase label starts or restarts parenteral anticoagulation near the end of or immediately after the infusion once aPTT is twice normal or less; ESC 2019 allows UFH to continue during the alteplase infusion. Follow local protocol (many restart without a bolus)\n\nIf lysis contraindicated or fails: activate PERT/ICU/interventional radiology/cardiothoracic surgery for catheter-directed therapy, thrombectomy, surgical embolectomy, or ECMO bridge.',
     citation: [3, 4],
     next: 'lytics-pe-after',
     summary: 'Massive PE shock generally warrants systemic alteplase unless contraindication dominates.',
