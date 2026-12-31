@@ -344,7 +344,7 @@ export const TETANUS_NODES: DecisionNode[] = [
     type: 'info',
     module: 4,
     title: 'Active Tetanus — Treatment Overview',
-    body: '**Treatment Priorities (in order):**\n\n**1. AIRWAY** — Early intubation for generalized tetanus\n\n**2. NEUTRALIZE UNBOUND TOXIN — TIG**\n• **TIG** **3000-6000 units IM**\n• Does NOT reverse bound toxin\n• Give ASAP — toxin binding is irreversible\n\n**3. ELIMINATE SOURCE — Antibiotics + Wound**\n• Metronidazole preferred\n• Aggressive wound debridement\n\n**4. CONTROL SPASMS — Benzodiazepines**\n• Diazepam or midazolam\n• May need MASSIVE doses\n\n**5. MANAGE AUTONOMIC INSTABILITY**\n• Magnesium sulfate infusion\n• Avoid beta-blockers\n\n**6. SUPPORTIVE CARE**\n• ICU admission\n• Nutrition, DVT prophylaxis, positioning\n\n**ICU is MANDATORY for generalized tetanus** [6][7][8]',
+    body: '**Treatment Priorities (in order):**\n\n**1. AIRWAY** — Early intubation for generalized tetanus\n\n**2. NEUTRALIZE UNBOUND TOXIN — TIG**\n• **TIG** **500 units IM** (single dose)\n• Does NOT reverse bound toxin\n• Give ASAP — toxin binding is irreversible\n\n**3. ELIMINATE SOURCE — Antibiotics + Wound**\n• Metronidazole preferred\n• Aggressive wound debridement\n\n**4. CONTROL SPASMS — Benzodiazepines**\n• Diazepam or midazolam\n• May need MASSIVE doses\n\n**5. MANAGE AUTONOMIC INSTABILITY**\n• Magnesium sulfate infusion\n• Avoid beta-blockers\n\n**6. SUPPORTIVE CARE**\n• ICU admission\n• Nutrition, DVT prophylaxis, positioning\n\n**ICU is MANDATORY for generalized tetanus** [6][7][8]',
     citation: [6, 7, 8],
     calculatorLinks: [
       { id: 'tet-management', label: 'Management Checklist' },
