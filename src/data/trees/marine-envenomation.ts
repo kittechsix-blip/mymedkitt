@@ -158,7 +158,7 @@ export const MARINE_ENVENOMATION_NODES: DecisionNode[] = [
 
 *Pediatric = Adult dosing (venom-based, not weight-based)*
 
-**If antivenom fails in arrest:** Give IV magnesium 10 mmol
+**If antivenom fails in arrest:** Consider IV magnesium sulfate 0.2 mmol/kg up to 10 mmol (adult 10 mmol) over 5-15 min. Weight-based in children. Benefit in humans is unproven (animal data only)
 
 **Medications:**
 - [Box Jellyfish Antivenom](#/drug/box-jellyfish-antivenom/box jellyfish envenomation): 1-6 ampoules IV
