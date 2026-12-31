@@ -143,7 +143,7 @@ export const LACERATION_REPAIR_NODES: DecisionNode[] = [
     type: 'info',
     module: 1,
     title: 'Wound Assessment',
-    body: '**Document before anesthesia:**\n• Location, length, depth\n• Mechanism (clean cut, crush, contamination)\n• Time since injury (golden period: face <24 hr, body <12 hr, hand <6 hr)\n• Foreign body suspected? (glass, wood, metal)\n• Motor and sensory exam distal to wound\n• Tendon function each compartment\n• Capillary refill + pulses\n\n**X-ray indications:**\n• Suspected radiopaque foreign body (glass >2 mm visible on plain film)\n• Injury near joint, periosteum\n• High-velocity mechanism\n\n**Ultrasound:** sensitive for wood/organic foreign body that x-ray misses.',
+    body: '**Document before anesthesia:**\n• Location, length, depth\n• Mechanism (clean cut, crush, contamination)\n• Time since injury (no fixed golden period: clean, noninfected wounds may be closed up to 18 hr or more after injury, head/face wounds up to 24 hr; weigh contamination, site and host factors)\n• Foreign body suspected? (glass, wood, metal)\n• Motor and sensory exam distal to wound\n• Tendon function each compartment\n• Capillary refill + pulses\n\n**X-ray indications:**\n• Suspected radiopaque foreign body (glass >2 mm visible on plain film)\n• Injury near joint, periosteum\n• High-velocity mechanism\n\n**Ultrasound:** sensitive for wood/organic foreign body that x-ray misses.',
     citation: [1, 8],
     next: 'lac-irrigation',
     summary: 'Mechanism, time, FB risk, neurovascular exam documented before block',
