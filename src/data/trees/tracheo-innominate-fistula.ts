@@ -63,7 +63,7 @@ export const TRACHEO_INNOMINATE_FISTULA_NODES: DecisionNode[] = [
     type: 'info',
     module: 1,
     title: 'Early Bleeding (<72h)',
-    body: '**Early bleeding is usually benign but warrants evaluation.** [5]\n\n**Common causes:**\n- Suctioning trauma\n- Manipulation/movement\n- Surgical site oozing\n- Coagulopathy\n- Granulation tissue (forming)\n\n**Management:**\n- Gentle suctioning to assess source\n- Check coagulation studies\n- Evaluate for proper tube positioning\n- Local hemostatic measures\n- Optimize cuff pressure (20-25 cm H2O)\n\n**Red flags requiring escalation:**\n- Arterial-appearing blood\n- Pulsatile bleeding\n- Large volume (>50 mL)\n- Not responding to conservative measures\n\n**If concerning features present** or bleeding is significant, proceed with TIF workup despite early timing.',
+    body: '**Early bleeding is usually benign but warrants evaluation.** [5]\n\n**Common causes:**\n- Suctioning trauma\n- Manipulation/movement\n- Surgical site oozing\n- Coagulopathy\n- Granulation tissue (forming)\n\n**Management:**\n- Gentle suctioning to assess source\n- Check coagulation studies\n- Evaluate for proper tube positioning\n- Local hemostatic measures\n- Optimize cuff pressure (20-25 cm H2O)\n\n**Red flags requiring escalation:**\n- Arterial-appearing blood\n- Pulsatile bleeding\n- More than 10 mL of bright red blood, or any active bleeding\n- Not responding to conservative measures\n\n**If concerning features present** or bleeding is significant, proceed with TIF workup despite early timing.',
     citation: [5],
     next: 'tif-sentinel-bleed',
 
