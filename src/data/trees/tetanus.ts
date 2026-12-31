@@ -237,7 +237,7 @@ export const TETANUS_NODES: DecisionNode[] = [
     type: 'info',
     module: 2,
     title: 'Tetanus-Prone — Protected',
-    body: '**Tetanus-prone wound + ≥3 doses + last ≤5 years:**\n\n❌ **No Tdap/Td needed**\n❌ **No TIG needed**\n\nPatient has adequate immunity from recent vaccination.\n\n**Focus on Wound Care:**\n• Thorough irrigation\n• Debridement of devitalized tissue (critical for tetanus prevention)\n• Consider delayed primary closure for contaminated wounds\n• Antibiotic prophylaxis per wound type\n\n**Tetanus Spores:**\n• Killed by debridement and oxygen exposure\n• Anaerobic environment allows germination\n• Clean wound bed prevents tetanus even without prophylaxis [1][2]',
+    body: '**Tetanus-prone wound + ≥3 doses + last <5 years:**\n\n❌ **No Tdap/Td needed**\n❌ **No TIG needed**\n\nPatient has adequate immunity from recent vaccination.\n\n**Focus on Wound Care:**\n• Thorough irrigation\n• Debridement of devitalized tissue (critical for tetanus prevention)\n• Consider delayed primary closure for contaminated wounds\n• Antibiotic prophylaxis per wound type\n\n**Tetanus Spores:**\n• Killed by debridement and oxygen exposure\n• Anaerobic environment allows germination\n• Clean wound bed prevents tetanus even without prophylaxis [1][2]',
     citation: [1, 2],
     next: 'tet-wound-care',
 
