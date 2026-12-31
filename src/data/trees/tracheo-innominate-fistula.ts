@@ -76,7 +76,7 @@ export const TRACHEO_INNOMINATE_FISTULA_NODES: DecisionNode[] = [
     type: 'info',
     module: 1,
     title: 'Late Bleeding (>6 Weeks)',
-    body: '**Late bleeding is less commonly TIF but still possible.** [2]\n\n**Common causes:**\n- Granulation tissue (most common)\n- Stoma infection\n- Tracheitis\n- Mucosal erosion\n- Malignancy (rare)\n\n**Late TIF still occurs:**\n- Case reports of TIF >1 year post-tracheostomy\n- Risk factors: high cuff pressure, chronic inflammation\n\n**Evaluate based on bleeding characteristics:**\n\n**Low concern (granulation tissue):**\n- Small volume, venous-appearing\n- Associated with tube changes/suctioning\n- Self-limited\n\n**High concern (possible TIF):**\n- Arterial-appearing, pulsatile\n- Large volume\n- Tube pulsating with heartbeat\n\n**If ANY high-concern features** present, proceed with full TIF protocol.',
+    body: '**Late bleeding does not make TIF unlikely.** In a 2025 systematic review of 148 cases, the median time from tracheostomy to TIF was 79.5 days.\n\n**Common causes:**\n- Granulation tissue (most common)\n- Stoma infection\n- Tracheitis\n- Mucosal erosion\n- Malignancy (rare)\n\n**Late TIF still occurs:**\n- Case reports of TIF >1 year post-tracheostomy\n- Risk factors: high cuff pressure, chronic inflammation\n\n**Evaluate based on bleeding characteristics:**\n\n**Low concern (granulation tissue):**\n- Small volume, venous-appearing\n- Associated with tube changes/suctioning\n- Self-limited\n\n**High concern (possible TIF):**\n- Arterial-appearing, pulsatile\n- Large volume\n- Tube pulsating with heartbeat\n\n**If ANY high-concern features** present, proceed with full TIF protocol.',
     citation: [2],
     next: 'tif-sentinel-bleed',
 
