@@ -362,7 +362,7 @@ export const MARINE_ENVENOMATION_NODES: DecisionNode[] = [
 *Doses >3 ampoules: Contact toxicology*
 
 **Medications:**
-- [Stonefish Antivenom](#/drug/stonefish-antivenom/stonefish envenomation): 1 amp per 2 punctures (max 3)`,
+- [Stonefish Antivenom](#/drug/stonefish-antivenom/stonefish envenomation): initial dose 1 vial (2,000 units) for 1-2 punctures, 2 vials for 3-4, 3 vials for 5 or more; repeat the initial dose if response is inadequate and stonefish identity is assured`,
     citation: [3, 8, 10],
     next: 'marine-systemic',
     summary: 'Stonefish: most venomous fish — hot water immersion, antivenom available for severe cases',
