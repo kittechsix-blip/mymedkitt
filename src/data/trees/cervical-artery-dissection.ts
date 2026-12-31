@@ -28,7 +28,7 @@ export const CERVICAL_ARTERY_DISSECTION_NODES: DecisionNode[] = [
     type: 'info',
     module: 1,
     title: 'Cervical Artery Dissection',
-    body: '**Carotid or vertebral artery dissection** — intimal tear with intramural hematoma causing stenosis/occlusion or pseudoaneurysm.\n\n**Key Context: Strangulation**\n> Non-fatal strangulation is a MAJOR risk factor for cervical artery dissection.\n> Up to 50% of intimate partner violence victims experience strangulation.\n> Symptoms may be delayed 24-72 hours or more.\n\n**Mechanism:** Compression and hyperextension of neck → shearing forces on arteries → intimal tear.\n\n**Mortality:** Strangulation can be fatal with as little as 10 seconds of pressure. [1][2]',
+    body: '**Carotid or vertebral artery dissection** — intimal tear with intramural hematoma causing stenosis/occlusion or pseudoaneurysm.\n\n**Key Context: Strangulation**\n> Non-fatal strangulation is a MAJOR risk factor for cervical artery dissection.\n> Up to 50% of intimate partner violence victims experience strangulation.\n> Symptoms may be delayed 24-72 hours or more.\n\n**Mechanism:** Compression and hyperextension of neck → shearing forces on arteries → intimal tear.\n\n**Mortality:** Neck pressure can cause loss of consciousness within 5-10 seconds; death can follow within about 1-3 minutes of sustained pressure. [1][2]',
     citation: [1, 2],
     calculatorLinks: [
       { id: 'nihss-calculator', label: 'NIH Stroke Scale' },
