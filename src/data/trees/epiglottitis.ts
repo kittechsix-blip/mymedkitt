@@ -79,7 +79,7 @@ export const EPIGLOTTITIS_NODES: DecisionNode[] = [
     type: 'question',
     module: 2,
     title: 'What does neck imaging show?',
-    body: '**Lateral neck film** [1][3]\n\n• Thumb sign: thickened, rounded epiglottis\n• In adults an epiglottic width over 7 mm supports the diagnosis\n• A normal film does not exclude it; about 1 in 5 films miss it\n\n**CT neck** [1]\n\n• For a stable patient when abscess or another deep neck infection is possible\n• Lying flat may not be tolerated',
+    body: '**Lateral neck film** [1][3]\n\n• Thumb sign: thickened, rounded epiglottis\n• In adults an epiglottic width over 7 mm supports the diagnosis\n• A normal film does not exclude it; up to about 1 in 3 films miss it\n\n**CT neck** [1]\n\n• For a stable patient when abscess or another deep neck infection is possible\n• Lying flat may not be tolerated',
     citation: [1, 3],
     options: [
       { label: 'Supports epiglottitis', next: 'epg-antibiotics', urgency: 'critical' },
