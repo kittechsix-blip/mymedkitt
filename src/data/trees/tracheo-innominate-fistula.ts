@@ -358,7 +358,7 @@ export const TRACHEO_INNOMINATE_FISTULA_CITATIONS: Citation[] = [
   { num: 3, text: 'Jones JW, Reynolds M, Hewitt RL, Drapanas T. Tracheo-innominate artery erosion: successful surgical management. Ann Surg. 1976;184(2):194-204.' },
   { num: 4, text: 'Ward K, et al. A Systematic Review of Mortality Associations in Patients who Develop Tracheoinnominate Artery Fistula Following Tracheostomy. Am Surg. 2024;90(6):1648-1656. PMID 38217444. Percentages from: Ward K, et al. J Vasc Surg. 2023;77(6):e164. doi:10.1016/j.jvs.2023.03.226' },
   { num: 5, text: 'Epstein SK. Late complications of tracheostomy. Respir Care. 2005;50(4):542-549.' },
-  { num: 6, text: 'Scalise P, et al. Tracheoinnominate fistula: immediate management. StatPearls. NCBI Bookshelf.' },
+  { num: 6, text: 'Kondajji A, et al. Emergent Management of a Tracheoinnominate Fistula in the Community Hospital Setting. Cureus. 2020;12(6):e8403. doi:10.7759/cureus.8403' },
   { num: 7, text: 'Utley JR, et al. Definitive management of innominate artery hemorrhage complicating tracheostomy. JAMA. 1972;220(4):577-579.' },
   { num: 8, text: 'Ailawadi G. Technique for Managing Tracheo-Innominate Artery Fistula. Oper Tech Thorac Cardiovasc Surg. 2009;14(1):66-72. doi:10.1053/j.optechstcvs.2009.02.003' },
 ];
