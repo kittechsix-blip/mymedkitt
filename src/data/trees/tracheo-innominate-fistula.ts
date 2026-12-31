@@ -360,7 +360,7 @@ export const TRACHEO_INNOMINATE_FISTULA_CITATIONS: Citation[] = [
   { num: 5, text: 'Epstein SK. Late complications of tracheostomy. Respir Care. 2005;50(4):542-549.' },
   { num: 6, text: 'Scalise P, et al. Tracheoinnominate fistula: immediate management. StatPearls. NCBI Bookshelf.' },
   { num: 7, text: 'Utley JR, et al. Definitive management of innominate artery hemorrhage complicating tracheostomy. JAMA. 1972;220(4):577-579.' },
-  { num: 8, text: 'Gasparri MG, et al. Tracheoinnominate artery fistula: surgical management. Operative Techniques in Thoracic and Cardiovascular Surgery. 2009.' },
+  { num: 8, text: 'Ailawadi G. Technique for Managing Tracheo-Innominate Artery Fistula. Oper Tech Thorac Cardiovasc Surg. 2009;14(1):66-72. doi:10.1053/j.optechstcvs.2009.02.003' },
 ];
 
 export const TRACHEO_INNOMINATE_FISTULA_CRITICAL_ACTIONS = [
