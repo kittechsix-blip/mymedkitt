@@ -338,7 +338,7 @@ export const LACERATION_REPAIR_NODES: DecisionNode[] = [
     type: 'info',
     module: 4,
     title: 'Leave Open / Delayed Primary Closure',
-    body: '**Indications:**\n• Heavily contaminated\n• Hand bite (human or cat)\n• Presented late (>24 hr face, >12 hr body, >6 hr hand)\n• Crush with significant devitalized tissue\n• Abscess\n\n**Management:**\n• Irrigate thoroughly\n• Pack lightly with iodoform or wet-to-dry gauze\n• Daily wound check\n• Delayed primary closure at 72-96 hr if no infection\n\n**Antibiotics:** consider for high-risk wounds — see [bite wound pathway](#/node/lac-bite-wounds) or skin & soft tissue infection.',
+    body: '**Indications:**\n• Heavily contaminated\n• Hand bite (human or cat)\n• Presented late (>24 hr head/face; >18 hr elsewhere, individualized: no fixed golden period, weigh contamination, site and host factors)\n• Crush with significant devitalized tissue\n• Abscess\n\n**Management:**\n• Irrigate thoroughly\n• Pack lightly with iodoform or wet-to-dry gauze\n• Daily wound check\n• Delayed primary closure at 72-96 hr if no infection\n\n**Antibiotics:** consider for high-risk wounds — see [bite wound pathway](#/node/lac-bite-wounds) or skin & soft tissue infection.',
     citation: [1, 5, 8],
     next: 'lac-aftercare',
     safetyLevel: 'critical',
