@@ -147,7 +147,7 @@ export const EPIGLOTTITIS_NODES: DecisionNode[] = [
         route: 'IV',
         frequency: 'Divided every 12 hours',
         duration: 'About 7 days',
-        notes: 'Add vancomycin (weight-based, with pharmacy) when MRSA is possible.',
+        notes: 'Give with vancomycin (weight-based, with pharmacy) for MRSA coverage; adjust to local resistance patterns.',
       },
       monitoring: 'PICU monitoring. Extubation when a leak is heard around the deflated cuff.',
     },
