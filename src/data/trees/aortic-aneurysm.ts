@@ -216,7 +216,7 @@ export const AORTIC_ANEURYSM_NODES: DecisionNode[] = [
       },
       alternative: {
         drug: 'Labetalol',
-        dose: '20 mg IV, then 20-40-80-80-80 mg q10 min',
+        dose: '20 mg IV over 2 min, then 40-80-80-80 mg q10 min (max 300 mg total)',
         route: 'IV',
         frequency: 'q10 min PRN',
         duration: 'until HR 60-70 and SBP 100-120',
