@@ -225,7 +225,7 @@ export const TRACHEO_INNOMINATE_FISTULA_NODES: DecisionNode[] = [
     type: 'info',
     module: 3,
     title: 'Finger Tamponade - Utley Maneuver',
-    body: '**The Utley maneuver is THE lifesaving bedside intervention when cuff hyperinflation fails.** [1][7]\n\n**Success rate: >80%** for controlling hemorrhage via direct tamponade. [7]\n\n**CRITICAL RULE:** The provider who performs this maneuver **MUST NOT MOVE THEIR FINGER until the patient is in the OR under surgical care.** [1][7]\n\n**You will be physically attached to this patient during transport to OR.**\n\n**Before starting:**\n1. Ensure airway backup plan (oral ETT ready)\n2. Have surgical team en route\n3. Blood products running or ready\n4. OR notified and preparing\n5. Transport team assembled',
+    body: '**The Utley maneuver is THE lifesaving bedside intervention when cuff hyperinflation fails.** [1][7]\n\n**Success rate: >80%** for controlling hemorrhage via direct tamponade. [7]\n\n**CRITICAL RULE:** The provider who performs this maneuver **MUST NOT MOVE THEIR FINGER until the patient is in the OR under surgical care.** [1][7]\n\n**You will be physically attached to this patient during transport to OR.**\n\n**Before starting:**\n1. Ensure airway backup plan (oral ETT ready; after laryngectomy or with an obstructed upper airway, oral intubation is impossible, so have a cuffed tube ready to place through the stoma)\n2. Have surgical team en route\n3. Blood products running or ready\n4. OR notified and preparing\n5. Transport team assembled',
     citation: [1, 7],
 
     summary: 'Utley maneuver is the lifesaving bedside intervention — >80% success; provider stays attached to patient until OR',
