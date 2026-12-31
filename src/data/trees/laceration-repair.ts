@@ -354,7 +354,7 @@ export const LACERATION_REPAIR_NODES: DecisionNode[] = [
     type: 'info',
     module: 5,
     title: 'Suture Selection',
-    body: '> Match suture to location and tension.\n\n**Skin (non-absorbable):**\n| Site | Size | Removal |\n|--|--|--|\n| Face | 6-0 nylon/prolene | 5 d |\n| Scalp | 4-0 to 5-0 nylon | 7-14 d |\n| Trunk/extremity | 4-0 to 5-0 | 7-10 d |\n| Hand/foot | 4-0 to 5-0 | 10-14 d |\n| Over joint | 3-0 to 4-0 | 10-14 d |\n\n**Absorbable for skin:** Karounis 2004 showed plain gut equivalent to nylon for pediatric face — avoids removal visit. Reasonable for any peds face or low-tension area.\n\n**Deep / dermal:** absorbable (Vicryl, Monocryl) 4-0 or 5-0.\n\n**Galea (scalp):** 3-0 Vicryl to prevent hematoma if deep.\n\nFull table: Suture selection by site.',
+    body: '> Match suture to location and tension.\n\n**Skin (non-absorbable):**\n| Site | Size | Removal |\n|--|--|--|\n| Face | 6-0 nylon/prolene | 5 d |\n| Scalp | 4-0 to 5-0 nylon | 7-14 d |\n| Arm | 4-0 to 5-0 | 7-10 d |\n| Trunk/leg | 4-0 to 5-0 | 10-14 d |\n| Hand/foot | 4-0 to 5-0 | 10-14 d |\n| Over joint | 3-0 to 4-0 | 10-14 d |\n\n**Absorbable for skin:** Karounis 2004 showed plain gut equivalent to nylon for pediatric face — avoids removal visit. Reasonable for any peds face or low-tension area.\n\n**Deep / dermal:** absorbable (Vicryl, Monocryl) 4-0 or 5-0.\n\n**Galea (scalp):** 3-0 Vicryl to prevent hematoma if deep.\n\nFull table: Suture selection by site.',
     citation: [1, 3, 8],
     next: 'lac-technique',
     summary: 'Nylon 6-0 face / 4-0 trunk; absorbable OK for peds face (Karounis)',
