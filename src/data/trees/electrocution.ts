@@ -28,7 +28,7 @@ export const ELECTROCUTION_NODES: DecisionNode[] = [
     type: 'question',
     module: 1,
     title: 'Pulseless or Apparently Dead?',
-    body: 'Electrical current and lightning cause **primary cardiac and respiratory arrest** in otherwise healthy people. Lightning classically produces **asystole** (simultaneous depolarization of the whole myocardium); high-voltage AC more often produces **VF**.\n\nApparently dead victims of electrical injury have a **better prognosis than any other arrest population** — the heart frequently restarts on its own, and the patient dies only because nobody breathed for them.',
+    body: 'Electrical current and lightning cause **primary cardiac and respiratory arrest** in otherwise healthy people. Lightning classically produces **asystole** (simultaneous depolarization of the whole myocardium); high-voltage AC more often produces **VF**.\n\nLightning arrest carries **lower mortality than cardiac arrest in the general population** (WMS 1B). After lightning asystole the heart often restarts on its own while apnea persists, and a second, hypoxic arrest follows unless someone ventilates. VF from AC current does not correct itself: it needs CPR and defibrillation.',
     options: [
       {
         label: 'Yes — pulseless, apneic, or unresponsive',
