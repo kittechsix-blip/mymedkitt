@@ -195,7 +195,7 @@ export const TRACHEO_INNOMINATE_FISTULA_NODES: DecisionNode[] = [
     type: 'info',
     module: 2,
     title: 'Cuff Hyperinflation Successful',
-    body: '**Bleeding controlled - but this is NOT definitive treatment.** [1][6]\n\n**Maintain strict precautions:**\n\n**DO:**\n- Keep cuff hyperinflated\n- Keep patient completely still\n- Continue surgical preparation\n- Maintain MTP activation\n- Have finger tamponade equipment ready\n- Keep oral ETT at bedside\n\n**DO NOT:**\n- Move the tracheostomy tube\n- Deflate the cuff\n- Suction through the trach\n- Send patient for imaging\n- Delay surgical consultation\n\n**Remember:** Even successful tamponade can fail with slight tube movement. Re-bleeding can occur at any moment.\n\n**Proceed to OR** for definitive surgical management.',
+    body: '**Bleeding controlled - but this is NOT definitive treatment.** [1][6]\n\n**Maintain strict precautions:**\n\n**DO:**\n- Keep cuff hyperinflated\n- Keep patient completely still\n- Continue surgical preparation\n- Maintain MTP activation\n- Have finger tamponade equipment ready\n- Keep oral ETT at bedside\n\n**DO NOT:**\n- Move the tracheostomy tube\n- Deflate the cuff\n- Suction aggressively or deep through the trach (gentle suction to keep the tube clear of blood and clot is appropriate)\n- Send patient for imaging\n- Delay surgical consultation\n\n**Remember:** Even successful tamponade can fail with slight tube movement. Re-bleeding can occur at any moment.\n\n**Proceed to OR** for definitive surgical management.',
     citation: [1, 6],
     next: 'tif-surgical-alert',
 
