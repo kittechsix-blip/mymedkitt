@@ -193,6 +193,16 @@ const ADDITIONAL_SEARCH_DOCS: SearchDoc[] = [
     keywords: ['eschar', 'burn eschar', 'eschar release', 'circumferential burn decompression', 'burn compartment syndrome', 'fasciotomy'],
     categoryId: 'trauma-surg',
   },
+  {
+    // A single word never reaches the question search, so the abbreviation is listed here.
+    id: 'adult-uti-uti-epn',
+    type: 'node',
+    treeId: 'adult-uti',
+    nodeId: 'uti-epn',
+    title: 'Emphysematous Pyelonephritis',
+    subtitle: 'In: UTI-Adult',
+    keywords: ['EPN'],
+  },
 ];
 
 /**
