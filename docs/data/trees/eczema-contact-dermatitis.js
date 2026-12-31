@@ -76,6 +76,9 @@ Look first for the three rashes that change the plan: eczema herpeticum, infecte
             alternative: { drug: 'Acyclovir (severe or disseminated, 12 years and up)', dose: '10 mg/kg (max 750 mg)', route: 'IV', frequency: 'Every 8 hours', duration: 'Until improving, then oral', notes: 'Hydrate and check creatinine.' },
             monitoring: 'Creatinine and urine output on IV therapy. Watch the eyes. Recheck spread daily.',
         },
+        images: [
+            { src: 'images/eczema-contact-dermatitis/eczema-herpeticum-trunk.jpg', alt: 'Trunk and arms of a child covered in many small round erosions and crusts over red skin', caption: 'Eczema herpeticum, trunk and arms: a dense crop of uniform, punched-out erosions, all about the same size, over inflamed eczematous skin. Image: Lomelí-Valdez R et al., Front Pediatr 2025, CC BY 4.0.', sourceUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12116442/', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/', belowDetails: true },
+        ],
         citation: [1, 3, 4, 5],
         confidence: 'recommended',
     },

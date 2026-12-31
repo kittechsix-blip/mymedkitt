@@ -29,6 +29,7 @@ export const ECZEMA_CONTACT_DERMATITIS_INFO_PAGES = {
             { heading: '4 · Plant dermatitis', body: 'Severe disease needs a tapered oral steroid. [7] Open [Plant rash](#/node/ecz-plant) and [Severe course](#/node/ecz-plant-severe).' },
             { heading: '5 · Topical steroid', body: 'Match potency to site and age. [1][6] Open [Steroid by site](#/node/ecz-topical).' },
             { heading: '6 · Discharge', body: 'Emollient, return precautions, follow-up. [1] Open [Discharge](#/node/ecz-discharge).' },
+            { heading: 'Image Credits', body: '• **Eczema herpeticum, trunk and arms:** Lomelí-Valdez R, Orozco-Covarrubias L, Sáez-de-Ocariz M, "Skin and systemic infections in children with atopic dermatitis: review of the current evidence", Front Pediatr 2025, Figure 3. [Source](https://pmc.ncbi.nlm.nih.gov/articles/PMC12116442/) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: unchanged.' },
         ],
         citations: pick(1, 2, 6, 7, 10),
     },

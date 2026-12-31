@@ -202,8 +202,8 @@ for (const [name, lose] of [['an app file', (p, next) => p === `/bundle/${next}`
     assert.equal(r.state.state, 'redundant'); assert.ok(r.state.caches.includes(r.cur));
     override = () => GONE; await r.ctx.setOffline(true);
     const p2 = await r.ctx.newPage(); await p2.goto(base + B + 'dka'); await p2.waitForSelector(CARD, { timeout: 20000 }); await p2.close();
+    await r.page.locator(CARD).click({ position: { x: 4, y: 4 } }); // a touch first: reconnecting checks for the update, and a fresh untouched page would reload itself mid-click
     await r.ctx.setOffline(false); override = (p) => r.files[p];
-    await r.page.locator(CARD).click({ position: { x: 4, y: 4 } });
     assert.ok(await r.page.evaluate(async () => { (await navigator.serviceWorker.getRegistration()).update(); for (let i = 0; i < 200; i++) { const k = await caches.keys(); if (k.includes('medkitt-v999999') && k.filter((n) => /^medkitt-v\d/.test(n)).length === 1) return true; await new Promise((s) => setTimeout(s, 200)); } return false; }));
     await r.ctx.close();
   });
