@@ -122,7 +122,7 @@ export const MARINE_ENVENOMATION_NODES = [
             { label: 'Bluebottle / Man-of-War', next: 'marine-bluebottle' },
             { label: 'Other jellyfish (local symptoms only)', next: 'marine-jelly-minor' },
         ],
-        summary: 'Jellyfish stings: remove tentacles with forceps, rinse with vinegar (acetic acid) — NOT fresh water',
+        summary: 'Jellyfish stings: remove tentacles; vinegar for 30 seconds ONLY for possible box jellyfish or Irukandji stings (tropical waters); NO vinegar for bluebottle (seawater rinse, then hot water); never fresh water',
         safetyLevel: 'warning',
     },
     {
@@ -353,7 +353,7 @@ export const MARINE_ENVENOMATION_NODES = [
 *Doses >3 ampoules: Contact toxicology*
 
 **Medications:**
-- [Stonefish Antivenom](#/drug/stonefish-antivenom/stonefish envenomation): 1 amp per 2 punctures (max 3)`,
+- [Stonefish Antivenom](#/drug/stonefish-antivenom/stonefish envenomation): initial dose 1 vial (2,000 units) for 1-2 punctures, 2 vials for 3-4, 3 vials for 5 or more; repeat the initial dose if response is inadequate and stonefish identity is assured`,
         citation: [3, 8, 10],
         next: 'marine-systemic',
         summary: 'Stonefish: most venomous fish — hot water immersion, antivenom available for severe cases',
@@ -617,7 +617,7 @@ export const MARINE_ENVENOMATION_NODES = [
         title: 'Disposition Criteria',
         body: `**Discharge Criteria:**
 - Pain controlled with oral analgesics
-- No systemic symptoms after 3-4 hour observation
+- No systemic symptoms on observation (suspected Irukandji: discharge only if no opioids for 6 hours, observations stable and pain controlled with simple oral analgesia)
 - Wound care instructions provided
 - Tetanus prophylaxis complete
 - Antibiotics prescribed if indicated

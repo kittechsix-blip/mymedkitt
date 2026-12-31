@@ -128,7 +128,7 @@ export const TETANUS_NODES = [
         body: '**For Tetanus-Prone Wounds:**\n\nBoth vaccine AND TIG may be indicated.\n\n**Key Decision Points:**\n1. Is primary series complete (≥3 doses)?\n2. When was last booster?\n\n**TIG Indications (tetanus-prone wounds):**\n• <3 doses or unknown vaccination history\n• Some experts: immunocompromised patients regardless of history\n\nWhat is the vaccination history?',
         options: [
             { label: 'Unknown or <3 doses', description: 'TIG + vaccine needed', next: 'tet-prone-incomplete' },
-            { label: '≥3 doses, last >5 years ago', description: 'Vaccine needed, no TIG', next: 'tet-prone-booster' },
+            { label: '≥3 doses, last ≥5 years ago', description: 'Vaccine needed, no TIG', next: 'tet-prone-booster' },
             { label: '≥3 doses, last ≤5 years', description: 'Protected, consider wound care', next: 'tet-prone-protected' },
         ],
         calculatorLinks: [
@@ -205,7 +205,7 @@ export const TETANUS_NODES = [
         type: 'info',
         module: 2,
         title: 'Tetanus-Prone — Protected',
-        body: '**Tetanus-prone wound + ≥3 doses + last ≤5 years:**\n\n❌ **No Tdap/Td needed**\n❌ **No TIG needed**\n\nPatient has adequate immunity from recent vaccination.\n\n**Focus on Wound Care:**\n• Thorough irrigation\n• Debridement of devitalized tissue (critical for tetanus prevention)\n• Consider delayed primary closure for contaminated wounds\n• Antibiotic prophylaxis per wound type\n\n**Tetanus Spores:**\n• Killed by debridement and oxygen exposure\n• Anaerobic environment allows germination\n• Clean wound bed prevents tetanus even without prophylaxis [1][2]',
+        body: '**Tetanus-prone wound + ≥3 doses + last <5 years:**\n\n❌ **No Tdap/Td needed**\n❌ **No TIG needed**\n\nPatient has adequate immunity from recent vaccination.\n\n**Focus on Wound Care:**\n• Thorough irrigation\n• Debridement of devitalized tissue (critical for tetanus prevention)\n• Consider delayed primary closure for contaminated wounds\n• Antibiotic prophylaxis per wound type\n\n**Tetanus Spores:**\n• Killed by debridement and oxygen exposure\n• Anaerobic environment allows germination\n• Clean wound bed prevents tetanus even without prophylaxis [1][2]',
         citation: [1, 2],
         next: 'tet-wound-care',
         summary: 'Tetanus-prone + ≥3 doses + ≤5 years: adequately protected, focus on wound care',
@@ -216,7 +216,7 @@ export const TETANUS_NODES = [
         type: 'info',
         module: 2,
         title: 'Bite Wounds — Tetanus Consideration',
-        body: '**Animal and Human Bites:**\n\nBite wounds are considered **tetanus-prone** due to:\n• Contamination with oral flora\n• Puncture component\n• Crush injury\n• Devitalized tissue\n\n**Apply Standard Tetanus-Prone Guidelines:**\n• <3 doses or unknown: TIG + Tdap\n• ≥3 doses, >5 years: Tdap booster\n• ≥3 doses, ≤5 years: No tetanus prophylaxis needed\n\n**Remember Other Bite Considerations:**\n• Rabies prophylaxis (animal bites)\n• Antibiotic prophylaxis (most bites)\n• Wound management (usually no primary closure)\n• Refer to specific bite consult for full management\n\n**C. tetani** can be present in animal mouths, especially herbivores [1][4]',
+        body: '**Animal and Human Bites:**\n\nBite wounds are considered **tetanus-prone** due to:\n• Contamination with oral flora\n• Puncture component\n• Crush injury\n• Devitalized tissue\n\n**Apply Standard Tetanus-Prone Guidelines:**\n• <3 doses or unknown: TIG + Tdap\n• ≥3 doses, ≥5 years: Tdap booster\n• ≥3 doses, <5 years: No tetanus prophylaxis needed\n\n**Remember Other Bite Considerations:**\n• Rabies prophylaxis (animal bites)\n• Antibiotic prophylaxis (most bites)\n• Wound management (usually no primary closure)\n• Refer to specific bite consult for full management\n\n**C. tetani** can be present in animal mouths, especially herbivores [1][4]',
         citation: [1, 4],
         next: 'tet-prone-wound',
         summary: 'Bite wounds are tetanus-prone — apply standard tetanus-prone guidelines; also consider rabies and antibiotics',
@@ -296,7 +296,7 @@ export const TETANUS_NODES = [
         type: 'info',
         module: 4,
         title: 'Active Tetanus — Treatment Overview',
-        body: '**Treatment Priorities (in order):**\n\n**1. AIRWAY** — Early intubation for generalized tetanus\n\n**2. NEUTRALIZE UNBOUND TOXIN — TIG**\n• **TIG** **3000-6000 units IM**\n• Does NOT reverse bound toxin\n• Give ASAP — toxin binding is irreversible\n\n**3. ELIMINATE SOURCE — Antibiotics + Wound**\n• Metronidazole preferred\n• Aggressive wound debridement\n\n**4. CONTROL SPASMS — Benzodiazepines**\n• Diazepam or midazolam\n• May need MASSIVE doses\n\n**5. MANAGE AUTONOMIC INSTABILITY**\n• Magnesium sulfate infusion\n• Avoid beta-blockers\n\n**6. SUPPORTIVE CARE**\n• ICU admission\n• Nutrition, DVT prophylaxis, positioning\n\n**ICU is MANDATORY for generalized tetanus** [6][7][8]',
+        body: '**Treatment Priorities (in order):**\n\n**1. AIRWAY** — Early intubation for generalized tetanus\n\n**2. NEUTRALIZE UNBOUND TOXIN — TIG**\n• **TIG** **500 units IM** (single dose)\n• Does NOT reverse bound toxin\n• Give ASAP — toxin binding is irreversible\n\n**3. ELIMINATE SOURCE — Antibiotics + Wound**\n• Metronidazole preferred\n• Aggressive wound debridement\n\n**4. CONTROL SPASMS — Benzodiazepines**\n• Diazepam or midazolam\n• May need MASSIVE doses\n\n**5. MANAGE AUTONOMIC INSTABILITY**\n• Magnesium sulfate infusion\n• Avoid beta-blockers\n\n**6. SUPPORTIVE CARE**\n• ICU admission\n• Nutrition, DVT prophylaxis, positioning\n\n**ICU is MANDATORY for generalized tetanus** [6][7][8]',
         citation: [6, 7, 8],
         calculatorLinks: [
             { id: 'tet-management', label: 'Management Checklist' },
@@ -321,7 +321,7 @@ export const TETANUS_NODES = [
         type: 'info',
         module: 4,
         title: 'TIG — Therapeutic Dosing',
-        body: '**Tetanus Immune Globulin — Active Disease:**\n\n**Dose:** **TIG** **3000-6000 units IM**\n• Much higher than prophylaxis (250 units)\n• Some give 500 units intrathecally (controversial, not FDA approved)\n\n**Timing:**\n• Give immediately — don\'t delay for wound care\n• Only neutralizes UNBOUND toxin\n• Toxin already bound to neurons is irreversible\n\n**Administration:**\n• Large IM dose — may need to divide into multiple sites\n• Intrathecal use is experimental but may reduce mortality\n\n**Duration:**\n• Half-life ~3-4 weeks\n• Single dose sufficient\n\n**If TIG Unavailable:**\n• IVIG can be substituted\n• Dose: 200-400 mg/kg\n• Contains tetanus antibodies from pooled donors [6][7]',
+        body: '**Tetanus Immune Globulin — Active Disease:**\n\n**Dose:** **TIG** **500 units IM** (single dose)\n• Much higher than prophylaxis (250 units)\n• Some give 500 units intrathecally (controversial, not FDA approved)\n\n**Timing:**\n• Give immediately — don\'t delay for wound care\n• Only neutralizes UNBOUND toxin\n• Toxin already bound to neurons is irreversible\n\n**Administration:**\n• Large IM dose — may need to divide into multiple sites\n• Intrathecal use is not recommended: US TIG products are not licensed or formulated for intrathecal use, and a 2022 randomized trial found no overall benefit when added to IM antitoxin\n\n**Duration:**\n• Half-life ~3-4 weeks\n• Single dose sufficient\n\n**If TIG Unavailable:**\n• IVIG can be substituted\n• Dose: 200-400 mg/kg\n• Contains tetanus antibodies from pooled donors [6][7]',
         citation: [6, 7],
         treatment: {
             firstLine: {
