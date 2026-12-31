@@ -1408,7 +1408,7 @@ const CALCIUM_CHLORIDE = {
     name: 'Calcium Chloride',
     genericName: 'Calcium chloride',
     drugClass: 'Electrolyte / membrane stabilizer',
-    route: 'IV (central line only)',
+    route: 'IV (central line preferred; any line or IO in cardiac arrest)',
     indications: ['Hyperkalemia (membrane stabilization)', 'Hypocalcemia (severe)', 'HF acid burns with systemic hypocalcemia'],
     dosing: [
         {
@@ -1427,22 +1427,28 @@ const CALCIUM_CHLORIDE = {
             indication: 'Hypermagnesemia / Magnesium Toxicity',
             regimen: '1 gram IV over 5-10 minutes (central line). Reverses MgSO4-induced respiratory depression, cardiac arrest, and neuromuscular blockade. Use when patient arrests or develops symptomatic hypermagnesemia on MgSO4 infusion (eclampsia, preterm labor). Contains 3x more elemental calcium per gram than calcium gluconate.',
         },
+        {
+            indication: 'Hyperkalemia in cardiac arrest',
+            regimen: '10 mL of 10% (1 g) IV or IO, rapid push, any working line.',
+        },
     ],
     contraindications: [
-        'Peripheral IV administration (causes severe tissue necrosis)',
+        'Peripheral infusion in a patient with a pulse (severe tissue necrosis if it extravasates). Any line is acceptable in cardiac arrest.',
         'Digoxin toxicity (relative)',
         'Hypercalcemia',
     ],
     cautions: [
-        'CENTRAL LINE ONLY — causes severe extravasation injury peripherally',
+        'Central line for infusions with a pulse: extravasation causes severe tissue injury. In cardiac arrest, push through any working line or IO.',
         'Contains 3x more elemental calcium than calcium gluconate per gram',
         'Rapid infusion → bradycardia, cardiac arrest',
     ],
-    monitoring: 'Continuous cardiac monitoring. Check ionized calcium. Verify central line placement before infusion.',
+    monitoring: 'Continuous cardiac monitoring. Check ionized calcium. With a pulse, confirm central line placement before an infusion.',
     notes: 'Preferred over calcium gluconate when CENTRAL access is available — provides 3x more elemental calcium per gram (~270 mg Ca per gram). Use calcium gluconate if only peripheral access. For hyperkalemia: treats the rhythm, not the potassium — must follow with definitive K+ lowering therapy.',
     citations: [
         'Palmer BF, Clegg DJ. Hyperkalemia treatment standard. Nephrol Dial Transplant. 2024;39(7):1097-1104.',
         'Weisberg LS. Management of severe hyperkalemia. Crit Care Med. 2008;36(12):3246-51.',
+        'Lott C, et al. European Resuscitation Council Guidelines 2021: special circumstances. doi:10.1007/s10049-021-00891-z.',
+        'Alfonzo A, et al. UK Kidney Association. Treatment of Acute Hyperkalaemia in Adults, updated July 2026.',
     ],
 };
 const CALCIUM_GLUCONATE = {
@@ -4059,7 +4065,7 @@ const GENTAMICIN = {
     genericName: 'Gentamicin sulfate',
     drugClass: 'Aminoglycoside',
     route: 'IV',
-    indications: ['Neonatal sepsis (0-7 days, synergy with Ampicillin)', 'Endocarditis synergy - selected cases only'],
+    indications: ['Neonatal sepsis (0-7 days, synergy with Ampicillin)', 'Endocarditis synergy - selected cases only', 'Hemodialysis catheter infection'],
     dosing: [
         {
             indication: 'Neonatal sepsis (0-7 days)',
@@ -4075,6 +4081,11 @@ const GENTAMICIN = {
             indication: 'Endocarditis synergy',
             regimen: 'Selected ID-directed synergy only. Common adult historical dosing: 3 mg/kg/day IV divided q8h or once daily per institutional protocol, with peak/trough monitoring and renal adjustment. Avoid reflex use in renal failure or when dual beta-lactam therapy is appropriate.',
         },
+        {
+            indication: 'Hemodialysis catheter infection',
+            regimen: '1 mg/kg IV after dialysis, max 100 mg. Give with vancomycin.',
+            weightCalc: { dosePerKg: 1, unit: 'mg', maxDose: 100, label: 'After dialysis (1 mg/kg)' },
+        },
     ],
     contraindications: [
         'Known hypersensitivity to aminoglycosides',
@@ -4089,6 +4100,7 @@ const GENTAMICIN = {
     citations: [
         'Puopolo KM, et al. Management of Neonates Born at ≥35 0/7 Weeks\' Gestation With Suspected or Proven Early-Onset Bacterial Sepsis. Pediatrics. 2018;142(6):e20182894.',
         'Red Book: 2021-2024 Report of the Committee on Infectious Diseases. American Academy of Pediatrics.',
+        'Mermel LA, et al. IDSA guidelines for intravascular catheter-related infection. Clin Infect Dis. 2009. doi:10.1086/599376.',
     ],
 };
 const GLUCAGON = {
@@ -4534,7 +4546,7 @@ const METHYLENE_BLUE = {
     genericName: 'Methylthioninium chloride',
     drugClass: 'Guanylate cyclase inhibitor / Vasopressor adjunct',
     route: 'IV',
-    indications: ['Refractory anaphylaxis (vasodilatory shock)', 'Vasoplegia (post-cardiopulmonary bypass)', 'Refractory septic shock (vasoplegic rescue)'],
+    indications: ['Refractory anaphylaxis (vasodilatory shock)', 'Vasoplegia (post-cardiopulmonary bypass)', 'Refractory septic shock (vasoplegic rescue)', 'Methemoglobinemia'],
     dosing: [
         {
             indication: 'Refractory anaphylaxis',
@@ -4552,6 +4564,11 @@ const METHYLENE_BLUE = {
                 { dosePerKg: 2, unit: 'mg', label: 'Bolus high (2 mg/kg)' },
                 { dosePerKg: 0.5, unit: 'mg', label: 'Infusion (0.5 mg/kg/h)' },
             ],
+        },
+        {
+            indication: 'Methemoglobinemia',
+            regimen: '1 mg/kg IV over 5 minutes. May repeat in 30 to 60 minutes if no response. Stop after 2 doses. Not in G6PD deficiency. Check for serotonergic drugs and opioids first.',
+            weightCalc: { dosePerKg: 1, unit: 'mg', label: '1 mg/kg' },
         },
     ],
     contraindications: [
@@ -4571,6 +4588,9 @@ const METHYLENE_BLUE = {
     citations: [
         'Farkas J. Anaphylaxis. Internet Book of Critical Care (IBCC). 2025.',
         'Krishnaswamy G. Critical Care Management of the Patient With Anaphylaxis. Crit Care Med. 2021;49(5):838-857.',
+        'Farkas J. Methemoglobinemia. Internet Book of Critical Care (IBCC). EMCrit. 2025.',
+        'Cortazzo JA, Lichtman AD. Methemoglobinemia: a review and recommendations for management. J Cardiothorac Vasc Anesth. 2014;28(4):1043-1047. PMID 23953868',
+        'Skold A, Cosco DL, Klein R. Methemoglobinemia: pathogenesis, diagnosis, and management. South Med J. 2011;104(11):757-761. PMID 22024786',
     ],
 };
 const METHYLERGONOVINE = {
@@ -7369,7 +7389,7 @@ const VANCOMYCIN = {
     genericName: 'Vancomycin hydrochloride',
     drugClass: 'Glycopeptide',
     route: 'IV/PO',
-    indications: ['Meningitis (>28 days, added to Ceftriaxone for MRSA/resistant organism coverage)', 'C. difficile infection (first-line, ORAL)', 'SCD meningitis', 'Sepsis / MRSA coverage', 'Infective endocarditis empiric / MRSA', 'VP shunt infection / healthcare-associated ventriculitis'],
+    indications: ['Meningitis (>28 days, added to Ceftriaxone for MRSA/resistant organism coverage)', 'C. difficile infection (first-line, ORAL)', 'SCD meningitis', 'Sepsis / MRSA coverage', 'Infective endocarditis empiric / MRSA', 'VP shunt infection / healthcare-associated ventriculitis', 'Hemodialysis catheter infection'],
     dosing: [
         {
             indication: 'Meningitic (Adult)',
@@ -7428,6 +7448,15 @@ const VANCOMYCIN = {
             regimen: '15 mg/kg/dose IV q6h, AUC-guided (pharmacy dosing). Adults: use the Sepsis / MRSA coverage card. Always pair with clindamycin for toxin suppression; switch to a beta-lactam if MSSA.',
             weightCalc: { dosePerKg: 15, unit: 'mg', label: 'Pediatric, q6h' },
         },
+        {
+            indication: 'Hemodialysis catheter infection',
+            regimen: '**After dialysis:** load 25 mg/kg, max 3000 mg. **During dialysis, low-flux:** 30 mg/kg. **During dialysis, high-flux:** 35 mg/kg. This is the loading dose only.',
+            weightCalc: [
+                { dosePerKg: 25, unit: 'mg', maxDose: 3000, label: 'Load after dialysis (25 mg/kg)' },
+                { dosePerKg: 30, unit: 'mg', maxDose: 3000, label: 'Load during dialysis, low-flux (30 mg/kg)' },
+                { dosePerKg: 35, unit: 'mg', maxDose: 3000, label: 'Load during dialysis, high-flux (35 mg/kg)' },
+            ],
+        },
     ],
     contraindications: [
         'Known hypersensitivity to vancomycin',
@@ -7446,6 +7475,7 @@ const VANCOMYCIN = {
         'Stevens DL, Bisno AL, Chambers HF, et al. Practice guidelines for the diagnosis and management of skin and soft tissue infections: 2014 update by the Infectious Diseases Society of America. Clin Infect Dis. 2014;59(2):e10-e52.',
         'Vancomycin hydrochloride for injection prescribing information (Dosage and Administration; Warnings). DailyMed, NLM. dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1bda7fa4-fdee-410a-a216-02cfbf91632f',
         'Alvarez-Arango S, et al. Vancomycin Infusion Reaction - Moving beyond "Red Man Syndrome". N Engl J Med. 2021;384(14):1283-1286. doi:10.1056/NEJMp2031891.',
+        'Rybak MJ, et al. Vancomycin consensus guideline. Am J Health Syst Pharm. 2020. doi:10.1093/ajhp/zxaa036.',
     ],
 };
 const VERAPAMIL = {
@@ -8643,7 +8673,7 @@ const LEVETIRACETAM = {
     genericName: 'Levetiracetam',
     drugClass: 'Antiepileptic (SV2A ligand)',
     route: 'IV / PO',
-    indications: ['Seizure treatment in ICH', 'Status epilepticus (adjunct)', 'Seizure disorders', 'Status epilepticus (ESETT 2nd-line)', 'TCA seizure maintenance'],
+    indications: ['Seizure treatment in ICH', 'Status epilepticus (adjunct)', 'Seizure disorders', 'Status epilepticus (ESETT 2nd-line)', 'TCA seizure maintenance', 'Hemodialysis maintenance'],
     dosing: [
         {
             indication: 'ICH seizure treatment',
@@ -8664,6 +8694,10 @@ const LEVETIRACETAM = {
             indication: 'SAH seizure prophylaxis',
             regimen: '500 mg PO/IV BID. Short course (<3 days) preferred. Phenytoin should be avoided in SAH — associated with worse outcomes, functional decline, and cognitive disability. Reasonable to defer to inpatient team if patient has not seized.',
         },
+        {
+            indication: 'Hemodialysis maintenance',
+            regimen: '500 to 1000 mg every 24 hours, plus 250 to 500 mg after dialysis.',
+        },
     ],
     contraindications: [
         'Hypersensitivity to levetiracetam',
@@ -8678,6 +8712,7 @@ const LEVETIRACETAM = {
     citations: [
         'Greenberg SM, et al. 2022 Guideline for the Management of Patients With Spontaneous Intracerebral Hemorrhage. Stroke. 2022;53(7):e282-e361.',
         'Naidech AM, et al. Anticonvulsant Use and Outcomes After Intracerebral Hemorrhage. Stroke. 2009;40(12):3810-3815.',
+        'Levetiracetam prescribing information. DailyMed, NLM. dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0a9234b7-46b1-8e6c-a992-90f86cfb6e00',
     ],
 };
 const PCC_4FACTOR = {
@@ -12968,6 +13003,7 @@ const CEFTAZIDIME = {
         'Complicated UTI / pyelonephritis with suspected Pseudomonas',
         'Nosocomial / post-neurosurgical meningitis (with vancomycin)',
         'Sepsis with suspected gram-negative source including Pseudomonas',
+        'Hemodialysis catheter infection',
     ],
     dosing: [
         {
@@ -13001,6 +13037,10 @@ const CEFTAZIDIME = {
             regimen: '50 mg/kg IV every 8 hours (max 6 g/day). Empiric monotherapy for low-to-moderate risk; add aminoglycoside or vancomycin per local protocol for high risk.',
             weightCalc: { dosePerKg: 50, unit: 'mg', maxDose: 2000, label: 'Febrile neutropenia, q8h' },
         },
+        {
+            indication: 'Hemodialysis catheter infection',
+            regimen: '1 g IV after each dialysis session. 2 g before a 72-hour gap. Give with vancomycin.',
+        },
     ],
     contraindications: [
         'Known severe hypersensitivity (anaphylaxis, SJS/TEN) to ceftazidime or other cephalosporins',
@@ -13021,6 +13061,8 @@ const CEFTAZIDIME = {
         'Tunkel AR, et al. 2017 Infectious Diseases Society of America\'s Clinical Practice Guidelines for Healthcare-Associated Ventriculitis and Meningitis. Clin Infect Dis. 2017;64(6):e34-e65.',
         'Kalil AC, et al. Management of Adults With Hospital-acquired and Ventilator-associated Pneumonia: 2016 Clinical Practice Guidelines by the IDSA and ATS. Clin Infect Dis. 2016;63(5):e61-e111.',
         'Freifeld AG, et al. Clinical Practice Guideline for the Use of Antimicrobial Agents in Neutropenic Patients with Cancer: 2010 Update by IDSA. Clin Infect Dis. 2011;52(4):e56-e93.',
+        'Mermel LA, et al. IDSA guidelines for intravascular catheter-related infection. Clin Infect Dis. 2009. doi:10.1086/599376.',
+        'Loo AS, et al. Antimicrob Agents Chemother. 2013. doi:10.1128/AAC.00474-13.',
     ],
 };
 const DUTASTERIDE = {

@@ -2544,6 +2544,15 @@ export const DEFAULT_CATEGORIES = [
                 entryNodeId: 'pd-start',
             },
             {
+                id: 'dialysis-complications',
+                title: 'Dialysis Complications',
+                subtitle: 'Sent from dialysis: seizure, low BP, dyspnea, bleeding, fever, potassium',
+                categoryId: 'nephro-rheum-endo',
+                version: '1.0',
+                nodeCount: 28,
+                entryNodeId: 'dial-start',
+            },
+            {
                 id: 'bleeding-av-fistula',
                 title: 'Bleeding AV Fistula / Graft',
                 subtitle: 'Pressure \u2192 Tourniquet Criteria \u2192 Drugs/Reversal \u2192 Vascular Control \u2192 Disposition',

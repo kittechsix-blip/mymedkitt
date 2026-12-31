@@ -1,0 +1,135 @@
+{
+  "dds-ct-edema.jpg": {
+    "alt": "Two axial head CT slices with small ventricles, no visible sulci and a blurred gray-white border",
+    "caption": "Diffuse brain edema after urgent dialysis. The sulci are gone, the ventricles are small and the gray-white border is blurred. Image: Rodriguez Lopez AF et al., Cureus 2025, CC BY 4.0, cropped to panels B and C.",
+    "note": "Fatal case treated as presumed disequilibrium. BUN was 116 mg/dL before dialysis and fell 57%, with a rapid bicarbonate rise. The authors note that most fatal cases start above 150 mg/dL.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12408115/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "creditLine": "Rodriguez Lopez AF, Ameduite MK, Maddipati V, Coore H. Cureus 2025;17(8):e89369. Figure 3, panels B and C. CC BY 4.0. Changes: cropped to panels B and C."
+  },
+  "dds-mri-herniation.jpg": {
+    "alt": "Brain MRI: axial slice with effaced sulci at the arrowhead, and sagittal slice with the cerebellar tonsils pushed down at the arrow",
+    "caption": "Same patient. B: sulci effaced (arrowhead). C: mild transtentorial and cerebellar tonsillar herniation (arrow). Image: Rodriguez Lopez AF et al., Cureus 2025, CC BY 4.0, cropped to panels B and C.",
+    "note": "This MRI also showed global brain infarction, so not every change here is from disequilibrium alone.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12408115/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "creditLine": "Rodriguez Lopez AF, Ameduite MK, Maddipati V, Coore H. Cureus 2025;17(8):e89369. Figure 4, panels B and C. CC BY 4.0. Changes: cropped to panels B and C."
+  },
+  "normal-ct-after-dialysis.jpg": {
+    "alt": "Normal axial head CT with visible sulci and normal ventricles",
+    "caption": "Normal head CT in suspected disequilibrium. This patient had a headache, then a seizure about 15 minutes after her first dialysis. A normal CT does not rule out disequilibrium. Image: Challawar R et al., Cureus 2026, CC BY 4.0, cropped.",
+    "note": "36-year-old, BUN 162 mg/dL before dialysis. Calcium was also critically low (4.9 mg/dL), another possible cause of the seizure. EEG was unremarkable.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13353180/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "creditLine": "Challawar R, Unas J, Shahane S, Perez de Tagle P, Acharya S, Angi P. Cureus 2026;18(6):e110596. Figure 1. CC BY 4.0. Changes: cropped."
+  },
+  "subdural-ct.jpg": {
+    "alt": "Axial head CT with a thin bright crescent along the right frontal and temporal skull, marked by a yellow arrow",
+    "caption": "Thin right frontal and temporal subdural (arrow) in a hemodialysis patient. The patient had a mild headache and no motor deficit, so a small bleed can be easy to miss. Image: Lai Q et al., Front Cardiovasc Med 2025, CC BY 4.0, unchanged.",
+    "note": "This patient also had superior vena cava occlusion.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12202488/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "creditLine": "Lai Q, Chen L, Gao X, Zhang X, Wan Z. Front Cardiovasc Med 2025;12:1540854. Figure 2. CC BY 4.0. Changes: unchanged."
+  },
+  "pres-flair.jpg": {
+    "alt": "Axial FLAIR brain MRI with bright signal in both posterior parietal and occipital regions, marked by two red arrows",
+    "caption": "PRES on FLAIR: bright vasogenic edema at the back of both hemispheres (arrows). Image: De Clercq C et al., Cureus 2026, CC BY 4.0, resized.",
+    "note": "This patient had lupus nephritis, not a dialysis reaction.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13181295/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "creditLine": "De Clercq C, Ego A, Heenen S, Vandervelde D. Cureus 2026;18(4):e107244. Figure 1. CC BY 4.0. Changes: resized."
+  },
+  "water-bottle-heart.jpg": {
+    "alt": "Seated AP chest radiograph with a very large globular heart, red arrows on both heart borders and a blue arrow on a right internal jugular dialysis catheter",
+    "caption": "Massive pericardial effusion after interrupted dialysis: globular heart (red arrows), with lung congestion and pleural effusions. Blue arrow: tunneled dialysis catheter. Image: Majewski P et al., Cureus 2026, CC BY 4.0, resized.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13282149/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "creditLine": "Majewski P, Jakubowska Z, Pyrza M, Malyszko J. Cureus 2026;18(6):e111126. Figure 1. CC BY 4.0. Changes: resized."
+  },
+  "tamponade-tte.jpg": {
+    "alt": "Transthoracic echocardiogram with a dark band of fluid around the heart, marked by two red arrows",
+    "caption": "Same patient. A large pericardial effusion on transthoracic echo (arrows). This patient had tamponade. Image: Majewski P et al., Cureus 2026, CC BY 4.0, resized.",
+    "note": "The article video showed right ventricular diastolic collapse. A still frame cannot show it.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13282149/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "creditLine": "Majewski P, Jakubowska Z, Pyrza M, Malyszko J. Cureus 2026;18(6):e111126. Figure 2. CC BY 4.0. Changes: resized."
+  },
+  "effusion-pocus.jpg": {
+    "alt": "Parasternal long-axis bedside ultrasound with a dark fluid stripe behind the heart, marked by two red arrows",
+    "caption": "Bedside ultrasound, parasternal long axis. The arrows mark dark pericardial fluid around the heart. This was a hemorrhagic tamponade in a patient with ESRD taking apixaban. Image: Khan A et al., Cureus 2026, CC BY 4.0, cropped.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13747032/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "creditLine": "Khan A, Keyes DA, Kumar S, Cox LM. Cureus 2026;18(11):e119353. Figure 3. CC BY 4.0. Changes: cropped."
+  },
+  "air-embolism-ct.jpg": {
+    "alt": "Axial head CT near lung window with small black specks of air in the sulci of both hemispheres, marked by purple arrows",
+    "caption": "Air embolism: tiny black specks of air over both hemispheres (arrows). The window is set toward lung, which makes the air easier to see. Image: Rundblad LIS et al., Case Rep Crit Care 2026, CC BY 4.0, cropped to panel B.",
+    "note": "Air came from a mishandled central line in a stroke patient, not from dialysis.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13282676/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "creditLine": "Rundblad LIS, Lukassen TG, Grynnerup AG, Abdulmunem SA, Iversen HK, West AS, Buch L. Case Rep Crit Care 2026;2026:6367510. Figure 3, panel B. CC BY 4.0. Changes: cropped to panel B."
+  },
+  "recirculation.jpg": {
+    "alt": "Diagram of a forearm fistula with two dialysis needles. Blood returning from the machine flows back toward the needle that feeds the machine",
+    "caption": "Access recirculation: cleaned blood goes straight back into the machine instead of to the body. In this case it caused severe hyperkalemia with no missed sessions. Look at the fistula and the needle sites. Image: Kim JL et al., Clin Pract Cases Emerg Med 2026, CC BY 4.0, resized.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13517967/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "creditLine": "Kim JL, Glazer JM, Achufusi AE, Tsuchida RE. Clin Pract Cases Emerg Med 2026;10(3):273. Figure (recirculation diagram). CC BY 4.0. Changes: resized."
+  },
+  "access-skin-necrosis.jpg": {
+    "alt": "Left elbow with a large swelling covered by black necrotic skin and surrounding bruising",
+    "caption": "Black, broken skin over a growing mass at the elbow. This was a brachial artery pseudoaneurysm after a failed puncture in a child, not a fistula. Thin, dark or ulcerated skin over an access is the same warning: it can rupture. Call vascular surgery now. Image: Benzmane K et al., Cureus 2026, CC BY 4.0, resized.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13439429/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "creditLine": "Benzmane K, Boumlik H, Kaddouri L, Belchiti Y, Kharroubi A. Cureus 2026;18(7):e112122. Figure 1. CC BY 4.0. Changes: resized."
+  },
+  "hand-ischemia.jpg": {
+    "alt": "Left palm and fingers with a dusky blue-gray color on the side of a dialysis fistula",
+    "caption": "Dusky fingers on the fistula side. This patient had a central vein occlusion and a scald, not classic arterial steal, and recovered after the fistula was ligated. New color change, pain or weakness in the access hand needs vascular surgery the same day. Compare with the other hand. Image: Huang W et al., Front Med 2026, CC BY 4.0, cropped to panel A.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13373649/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "creditLine": "Huang W, Wang Q, Xie Y, Yue R. Front Med 2026;13:1845565. Figure 1, panel A. CC BY 4.0. Changes: cropped to panel A."
+  },
+  "avf-aneurysm-us.jpg": {
+    "alt": "Two ultrasound panels of a fistula outflow vein: grayscale shows an irregular wide lumen, color Doppler shows swirling flow",
+    "caption": "Aneurysm of the fistula outflow vein. A: irregular, widened lumen. B: turbulent color flow inside it. Image: Abu Hana R et al., Cureus 2026, CC BY 4.0, cropped.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13081035/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "creditLine": "Abu Hana R, Ortiz Cordero RG, Guevara Tirado OA, Adler GA, Adami Vayego Fornazari V. Cureus 2026;18(3):e105101. Figure 2. CC BY 4.0. Changes: cropped."
+  },
+  "discitis-mri.jpg": {
+    "alt": "Sagittal lumbar spine MRI with abnormal signal at the L4-L5 disc, marked by a blue arrow",
+    "caption": "L4-L5 discitis in a hemodialysis patient with new back pain (arrow). It can present with or without fever. Image: Abu Baker K et al., Cureus 2026, CC BY 4.0, resized.",
+    "note": "Two months of back pain, no fever by history, 101.5°F on arrival. First blood cultures and the first disc aspirate were negative. It grew Klebsiella aerogenes.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13309984/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "creditLine": "Abu Baker K, Inala S, Uzair SUB, Haddad M, Thomas S. Cureus 2026;18(5):e109802. Figure 2. CC BY 4.0. Changes: resized."
+  },
+  "osmotic-gradient.svg": {
+    "alt": "Before dialysis, urea is equal in blood and brain. After rapid dialysis, blood urea is low, brain urea is still high, water moves into the brain and the sulci narrow",
+    "caption": "Dialysis clears urea from blood faster than from brain. Water follows the urea left behind and the brain swells. Example: BUN 192 to 64 mg/dL is a 67% fall, about 46 mOsm/kg. Illustration: Kittech Six.",
+    "creditLine": "Original work, Kittech Six."
+  },
+  "circuit-map.svg": {
+    "alt": "Dialysis circuit in order: arterial needle, arterial line, blood pump, heparin, dialyzer, venous drip chamber with air detector, clamp and venous needle, with five numbered problems marked where they start",
+    "caption": "Follow the blood from the arterial needle to the venous needle. Each number marks where a problem starts. For air, hemolysis or a dialyzer reaction: stop the pump, clamp, and do not return the blood. Illustration: Kittech Six.",
+    "note": "Simplified. Machines differ in where heparin and pressure monitors connect.",
+    "creditLine": "Original work, Kittech Six."
+  },
+  "air-position.svg": {
+    "alt": "Patient lying on the left side with the head lower than the feet, and a heart in the same position with air drawn in the right ventricle away from the outflow tract",
+    "caption": "Traditional position: left side down, head down. The idea is that air floats away from the right ventricular outflow tract. It has not been shown to beat lying flat, and sources differ. Lay the patient flat for CPR. Illustration: Kittech Six, AI-painted heart with drawn labels.",
+    "creditLine": "Original work, Kittech Six. Heart painting AI-generated (Google Gemini); labels and air drawn by Kittech Six."
+  },
+  "potassium-rebound.svg": {
+    "alt": "Line chart of plasma potassium: 5.65 before dialysis, 3.62 at the end and 5.01 mmol/L six hours later",
+    "caption": "Potassium 5.65 before, 3.62 at the end, 5.01 mmol/L 6 hours later. About two thirds of the fall came back. Repeat a low early value before you replace it, unless there is an arrhythmia or ECG change. Illustration: Kittech Six.",
+    "note": "Blumberg 1997, 14 patients, 4-hour session. The 30-minute figure is from a different study (Correa 2021).",
+    "creditLine": "Original work, Kittech Six."
+  },
+  "pressure-point.svg": {
+    "alt": "Two cutaway views of a bleeding fistula. One gloved finger seals the puncture while flow continues. A bulky wrap lets blood collect underneath",
+    "caption": "One gloved finger on the hole, 15 to 20 minutes without lifting it. You should still feel a thrill beyond your finger. A bulky wrap spreads the pressure and hides the bleeding. Illustration: Kittech Six.",
+    "creditLine": "Original work, Kittech Six."
+  }
+}

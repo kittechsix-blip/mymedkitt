@@ -876,6 +876,8 @@
  "Vancomycin + Piperacillin-Tazobactam [route: IV]": "vancomycin",
  "Vancomycin + Piperacillin-tazobactam + Clindamycin [route: IV]": "vancomycin",
  "Vancomycin + Piperacillin-tazobactam [route: IV]": "vancomycin",
+ "Vancomycin + ceftazidime [route: IV]": "vancomycin",
+ "Vancomycin + gentamicin [route: IV]": "vancomycin",
  "Vancomycin [route: IV]": "vancomycin",
  "Vancomycin [route: PO]": "vancomycin",
  "Vancomycin plus piperacillin-tazobactam [route: IV]": "vancomycin",

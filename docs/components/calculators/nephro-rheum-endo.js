@@ -1076,3 +1076,38 @@ export const PD_HD_BRIDGE_CALCULATOR = {
         'Mehrotra R, et al. The current state of peritoneal dialysis. J Am Soc Nephrol. 2016;27(11):3238-3252.',
     ],
 };
+export const DIAL_UREA_DROP_CALCULATOR = {
+    id: 'dial-urea-drop',
+    title: 'Urea Drop on Dialysis',
+    subtitle: 'Percent fall and osmolality from urea',
+    description: 'Size of the urea fall across a dialysis run. It does not diagnose dialysis disequilibrium syndrome.',
+    fields: [
+        { name: 'bun-before', label: 'BUN before', type: 'number', points: 0, unit: 'mg/dL', valueIsPoints: true },
+        { name: 'bun-after', label: 'BUN after', type: 'number', points: 0, unit: 'mg/dL', valueIsPoints: true },
+        { name: 'hours', label: 'Hours between samples', type: 'number', points: 0, unit: 'hours', valueIsPoints: true },
+    ],
+    results: [],
+    thresholdNote: 'The targets are for starting dialysis. A routine session in an established patient normally exceeds them.',
+    citations: [
+        'Mistry. Int J Nephrol Renovasc Dis. 2019;12:69-77. doi:10.2147/IJNRD.S165925.',
+        'Zepeda-Orozco. Pediatr Nephrol. 2012. doi:10.1007/s00467-012-2199-4.',
+    ],
+    computeResult: (values) => {
+        const pre = values['bun-before'] || 0;
+        const post = values['bun-after'] || 0;
+        const hours = values['hours'] || 0;
+        const ask = (label, description) => ({ value: '', label, description, colorVar: '--color-text-secondary' });
+        if (pre <= 0 || post <= 0 || hours <= 0)
+            return ask('Enter all three values to see the urea fall.', 'BUN before, BUN after and hours between the two samples.');
+        if (post >= pre)
+            return ask('BUN after must be lower than BUN before.', 'Check the two values.');
+        const fall = ((pre - post) / pre) * 100;
+        const osm = (pre - post) / 2.8;
+        return {
+            value: `${fall.toFixed(1)}%`,
+            label: 'Urea fall',
+            description: `Osmolality fall from urea: ${osm.toFixed(1)} mOsm/kg over ${hours} h.\n\nStarting dialysis targets:\n• Urea reduction about 40% over 2 hours\n• Osmolality fall no more than 20 to 24 mmol/kg/day\n\nA routine session in an established patient normally exceeds these limits. This number does not diagnose or exclude disequilibrium.`,
+            colorVar: '--color-primary',
+        };
+    },
+};
