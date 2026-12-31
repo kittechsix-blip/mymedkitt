@@ -373,7 +373,7 @@ export const TETANUS_NODES: DecisionNode[] = [
     type: 'info',
     module: 4,
     title: 'TIG — Therapeutic Dosing',
-    body: '**Tetanus Immune Globulin — Active Disease:**\n\n**Dose:** **TIG** **3000-6000 units IM**\n• Much higher than prophylaxis (250 units)\n• Some give 500 units intrathecally (controversial, not FDA approved)\n\n**Timing:**\n• Give immediately — don\'t delay for wound care\n• Only neutralizes UNBOUND toxin\n• Toxin already bound to neurons is irreversible\n\n**Administration:**\n• Large IM dose — may need to divide into multiple sites\n• Intrathecal use is experimental but may reduce mortality\n\n**Duration:**\n• Half-life ~3-4 weeks\n• Single dose sufficient\n\n**If TIG Unavailable:**\n• IVIG can be substituted\n• Dose: 200-400 mg/kg\n• Contains tetanus antibodies from pooled donors [6][7]',
+    body: '**Tetanus Immune Globulin — Active Disease:**\n\n**Dose:** **TIG** **500 units IM** (single dose)\n• Much higher than prophylaxis (250 units)\n• Some give 500 units intrathecally (controversial, not FDA approved)\n\n**Timing:**\n• Give immediately — don\'t delay for wound care\n• Only neutralizes UNBOUND toxin\n• Toxin already bound to neurons is irreversible\n\n**Administration:**\n• Large IM dose — may need to divide into multiple sites\n• Intrathecal use is experimental but may reduce mortality\n\n**Duration:**\n• Half-life ~3-4 weeks\n• Single dose sufficient\n\n**If TIG Unavailable:**\n• IVIG can be substituted\n• Dose: 200-400 mg/kg\n• Contains tetanus antibodies from pooled donors [6][7]',
     citation: [6, 7],
     treatment: {
       firstLine: {
