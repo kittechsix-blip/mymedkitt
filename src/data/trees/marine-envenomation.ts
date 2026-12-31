@@ -130,7 +130,7 @@ export const MARINE_ENVENOMATION_NODES: DecisionNode[] = [
       { label: 'Bluebottle / Man-of-War', next: 'marine-bluebottle' },
       { label: 'Other jellyfish (local symptoms only)', next: 'marine-jelly-minor' },
     ],
-    summary: 'Jellyfish stings: remove tentacles with forceps, rinse with vinegar (acetic acid) — NOT fresh water',
+    summary: 'Jellyfish stings: remove tentacles; vinegar for 30 seconds ONLY for possible box jellyfish or Irukandji stings (tropical waters); NO vinegar for bluebottle (seawater rinse, then hot water); never fresh water',
     safetyLevel: 'warning',
   },
   {
