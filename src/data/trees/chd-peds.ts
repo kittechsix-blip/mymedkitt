@@ -37,6 +37,9 @@ export const CHD_PEDS_NODES: DecisionNode[] = [
       },
     ],
     summary: 'CHD presents as blue baby (cyanotic) or shocked baby (obstructive); 1% of live births; critical CHD presents as ductus closes',
+    images: [
+      { src: 'images/chd-peds/normal-anatomic.svg', alt: 'Heart of a normal newborn with the ductus arteriosus and foramen ovale closed; the two circulations do not mix', caption: 'Normal newborn heart: ductus arteriosus and foramen ovale closed.', belowDetails: true, uncapped: true },
+    ],
   },
 
   {
@@ -157,6 +160,7 @@ export const CHD_PEDS_NODES: DecisionNode[] = [
     ],
     summary: 'Tet spell is an emergency. Ductal-dependent only with severe obstruction or pulmonary atresia; a cyanotic newborn gets PGE1',
     images: [
+      { src: 'images/chd-peds/tof-anatomic.svg', alt: 'Heart in tetralogy of Fallot: narrow right ventricular outflow, VSD, overriding aorta and thick right ventricle, shown with the ductus open and then closed', caption: 'Tetralogy of Fallot: ductus open (top), ductus closed (bottom).', belowDetails: true, uncapped: true },
       { src: 'images/chd-peds/cxr-tof.svg', alt: 'Drawn chest film of tetralogy of Fallot: boot-shaped heart with upturned apex and decreased lung markings', caption: 'Drawing, not a patient film. Tetralogy of Fallot: boot-shaped heart. Often not yet visible in the first days.', belowDetails: true, uncapped: true },
       { src: 'images/chd-peds/boot-shaped-heart.jpg', alt: 'Frontal chest radiograph in tetralogy of Fallot showing a boot-shaped heart with upturned apex', caption: 'Real film: boot-shaped heart in tetralogy of Fallot (age not stated). Image: Medicalpal, Wikimedia Commons, CC BY-SA 4.0, resized.', belowDetails: true, uncapped: true, sourceUrl: 'https://commons.wikimedia.org/wiki/File:Boot-shaped_heart.jpg', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
     ],

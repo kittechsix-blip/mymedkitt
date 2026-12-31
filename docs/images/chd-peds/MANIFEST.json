@@ -191,5 +191,27 @@
     "andy_approval_commit": "Andy, 2026-12-31: \"add the xray (chest films) no need to redraw\"",
     "placement": "chd-peds chd-vitals",
     "sha256": "237c0482dccb93831ddb6b321e74cab61363af0993b3cbe85fb9b79de84c8be5"
+  },
+  "normal-anatomic.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "art": "AI-generated (Google Gemini)",
+    "modifications": "AI-generated painting (Google Gemini); arrows and labels are original Kittech Six vectors.",
+    "placement": "chd-peds chd-start",
+    "retrieval_timestamp": "2026-12-31T21:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-31: \"yes, add the newborn and tetralogy too\"",
+    "sha256": "3f24005d20db743522ec40e1b3820f40589ac19a27b75ffe176d34bae121e76a"
+  },
+  "tof-anatomic.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "art": "AI-generated (Google Gemini)",
+    "modifications": "AI-generated painting (Google Gemini) made over our own heart drawing; arrows, labels and defect marks are original Kittech Six vectors. The repeated painting is embedded once and reused (rendering unchanged).",
+    "placement": "chd-peds chd-tof",
+    "retrieval_timestamp": "2026-12-31T21:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-31: \"yes, add the newborn and tetralogy too\"",
+    "sha256": "13088f0afa8a5b668e6689a204ac4922576de1dc0890002685362c62bc878fa7"
   }
 }
