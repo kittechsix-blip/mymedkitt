@@ -250,7 +250,7 @@ export const TETANUS_NODES: DecisionNode[] = [
     type: 'info',
     module: 2,
     title: 'Bite Wounds — Tetanus Consideration',
-    body: '**Animal and Human Bites:**\n\nBite wounds are considered **tetanus-prone** due to:\n• Contamination with oral flora\n• Puncture component\n• Crush injury\n• Devitalized tissue\n\n**Apply Standard Tetanus-Prone Guidelines:**\n• <3 doses or unknown: TIG + Tdap\n• ≥3 doses, >5 years: Tdap booster\n• ≥3 doses, ≤5 years: No tetanus prophylaxis needed\n\n**Remember Other Bite Considerations:**\n• Rabies prophylaxis (animal bites)\n• Antibiotic prophylaxis (most bites)\n• Wound management (usually no primary closure)\n• Refer to specific bite consult for full management\n\n**C. tetani** can be present in animal mouths, especially herbivores [1][4]',
+    body: '**Animal and Human Bites:**\n\nBite wounds are considered **tetanus-prone** due to:\n• Contamination with oral flora\n• Puncture component\n• Crush injury\n• Devitalized tissue\n\n**Apply Standard Tetanus-Prone Guidelines:**\n• <3 doses or unknown: TIG + Tdap\n• ≥3 doses, ≥5 years: Tdap booster\n• ≥3 doses, <5 years: No tetanus prophylaxis needed\n\n**Remember Other Bite Considerations:**\n• Rabies prophylaxis (animal bites)\n• Antibiotic prophylaxis (most bites)\n• Wound management (usually no primary closure)\n• Refer to specific bite consult for full management\n\n**C. tetani** can be present in animal mouths, especially herbivores [1][4]',
     citation: [1, 4],
     next: 'tet-prone-wound',
 
