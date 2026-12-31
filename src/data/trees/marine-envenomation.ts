@@ -112,7 +112,7 @@ export const MARINE_ENVENOMATION_NODES: DecisionNode[] = [
 
 **Irukandji (Carukia barnesi):**
 - Tiny jellyfish, minimal initial sting
-- Delayed systemic symptoms 30-120 min later
+- Delayed systemic symptoms 5-40 min later (typically 20-30 min)
 - Sense of impending doom + hypertension
 
 **Bluebottle / Portuguese Man-of-War (Physalia):**
