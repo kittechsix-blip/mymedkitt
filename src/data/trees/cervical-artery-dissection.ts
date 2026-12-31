@@ -284,7 +284,7 @@ export const CERVICAL_ARTERY_DISSECTION_NODES: DecisionNode[] = [
     type: 'info',
     module: 5,
     title: 'Complications and Prognosis',
-    body: '**Complications of Cervical Artery Dissection:**\n\n| Complication | Incidence |\n|--------------|----------|\n| Stroke | 10-25% |\n| Permanent neurologic deficit | ~10% |\n| Recurrent dissection | 2% at 1 year |\n| Death | <5% |\n\n**Prognosis:**\n• Most dissections heal within 3-6 months\n• ~85% have good functional outcome\n• Recurrence risk low but present\n\n**Follow-up Imaging:**\n• Repeat CTA/MRA at 3-6 months\n• Assess for recanalization vs. persistence\n• Guide duration of antithrombotic therapy [1][4]',
+    body: '**Complications of Cervical Artery Dissection:**\n\n| Complication | Incidence |\n|--------------|----------|\n| Recurrent stroke on antithrombotic therapy | ~2% at 1 year (CADISS) |\n| Permanent neurologic deficit | ~10% |\n| Recurrent dissection | 2% at 1 year |\n| Death | <5% |\n\n**Prognosis:**\n• Most dissections heal within 3-6 months\n• ~85% have good functional outcome\n• Recurrence risk low but present\n\n**Follow-up Imaging:**\n• Repeat CTA/MRA at 3-6 months\n• Assess for recanalization vs. persistence\n• Guide duration of antithrombotic therapy [1][4]',
     citation: [1, 4],
     next: 'cad-safety',
   
