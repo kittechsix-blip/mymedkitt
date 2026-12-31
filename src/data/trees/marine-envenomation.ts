@@ -176,7 +176,7 @@ export const MARINE_ENVENOMATION_NODES: DecisionNode[] = [
     title: 'Irukandji Syndrome — Management',
     body: `**Clinical Presentation:**
 - Initial sting often unnoticed or mild
-- **Delayed systemic symptoms 30-120 min:**
+- **Delayed systemic symptoms, usually 5-40 min after the sting (typically 20-30 min):**
   - Sense of impending doom (pathognomonic)
   - Severe pain: back, limbs, cramping abdomen
   - Agitation, dysphoria, diaphoresis
