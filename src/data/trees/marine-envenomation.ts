@@ -629,7 +629,7 @@ export const MARINE_ENVENOMATION_NODES: DecisionNode[] = [
     title: 'Disposition Criteria',
     body: `**Discharge Criteria:**
 - Pain controlled with oral analgesics
-- No systemic symptoms after 3-4 hour observation
+- No systemic symptoms on observation (suspected Irukandji: discharge only if no opioids for 6 hours, observations stable and pain controlled with simple oral analgesia)
 - Wound care instructions provided
 - Tetanus prophylaxis complete
 - Antibiotics prescribed if indicated
