@@ -21,7 +21,7 @@ export const CERVICAL_ARTERY_DISSECTION_NODES = [
         type: 'info',
         module: 1,
         title: 'Cervical Artery Dissection',
-        body: '**Carotid or vertebral artery dissection** — intimal tear with intramural hematoma causing stenosis/occlusion or pseudoaneurysm.\n\n**Key Context: Strangulation**\n> Non-fatal strangulation is a MAJOR risk factor for cervical artery dissection.\n> Up to 50% of intimate partner violence victims experience strangulation.\n> Symptoms may be delayed 24-72 hours or more.\n\n**Mechanism:** Compression and hyperextension of neck → shearing forces on arteries → intimal tear.\n\n**Mortality:** Strangulation can be fatal with as little as 10 seconds of pressure. [1][2]',
+        body: '**Carotid or vertebral artery dissection** — intimal tear with intramural hematoma causing stenosis/occlusion or pseudoaneurysm.\n\n**Key Context: Strangulation**\n> Non-fatal strangulation is a MAJOR risk factor for cervical artery dissection.\n> Up to 50% of intimate partner violence victims experience strangulation.\n> Symptoms may be delayed 24-72 hours or more.\n\n**Mechanism:** Compression and hyperextension of neck → shearing forces on arteries → intimal tear.\n\n**Mortality:** Neck pressure can cause loss of consciousness within 5-10 seconds; death can follow within about 1-3 minutes of sustained pressure. [1][2]',
         citation: [1, 2],
         calculatorLinks: [
             { id: 'nihss-calculator', label: 'NIH Stroke Scale' },
@@ -193,7 +193,7 @@ export const CERVICAL_ARTERY_DISSECTION_NODES = [
         type: 'info',
         module: 4,
         title: 'Treatment of Cervical Artery Dissection',
-        body: '**Antithrombotic Therapy:**\n\n**Goal:** Prevent stroke from thromboembolism\n\n**Options (equivalent efficacy):**\n\n**Antiplatelet:**\n• [Aspirin](#/drug/aspirin/stroke) 81-325 mg daily\n• Or dual antiplatelet (aspirin + clopidogrel) x 21 days, then aspirin alone\n\n**Anticoagulation:**\n• [Heparin](#/drug/ufh/dissection) → [Warfarin](#/drug/warfarin/dissection) (INR 2-3)\n• Duration: 3-6 months\n\n**CADISS Trial:** No difference between antiplatelet and anticoagulation.\n\n**Most centers:** Antiplatelet therapy preferred (lower bleeding risk). [1][4][5][6]',
+        body: '**Antithrombotic Therapy:**\n\n**Goal:** Prevent stroke from thromboembolism\n\n**Options (equivalent efficacy):**\n\n**Antiplatelet:**\n• [Aspirin](#/drug/aspirin/stroke) 81-325 mg daily\n• Or dual antiplatelet (aspirin + clopidogrel): no dissection trial defines a DAPT duration; choose agent and duration with neurology, with total antithrombotic therapy for at least 3-6 months (AHA 2024)\n\n**Anticoagulation:**\n• [Heparin](#/drug/ufh/dissection) → [Warfarin](#/drug/warfarin/dissection) (INR 2-3)\n• Duration: 3-6 months\n\n**CADISS Trial:** No difference between antiplatelet and anticoagulation.\n\n**Most centers:** Antiplatelet therapy preferred (lower bleeding risk). [1][4][5][6]',
         citation: [1, 4, 5, 6],
         treatment: {
             firstLine: {
@@ -245,7 +245,7 @@ export const CERVICAL_ARTERY_DISSECTION_NODES = [
         type: 'info',
         module: 5,
         title: 'Complications and Prognosis',
-        body: '**Complications of Cervical Artery Dissection:**\n\n| Complication | Incidence |\n|--------------|----------|\n| Stroke | 10-25% |\n| Permanent neurologic deficit | ~10% |\n| Recurrent dissection | 2% at 1 year |\n| Death | <5% |\n\n**Prognosis:**\n• Most dissections heal within 3-6 months\n• ~85% have good functional outcome\n• Recurrence risk low but present\n\n**Follow-up Imaging:**\n• Repeat CTA/MRA at 3-6 months\n• Assess for recanalization vs. persistence\n• Guide duration of antithrombotic therapy [1][4]',
+        body: '**Complications of Cervical Artery Dissection:**\n\n| Complication | Incidence |\n|--------------|----------|\n| Recurrent stroke on antithrombotic therapy | ~2% at 1 year (CADISS) |\n| Permanent neurologic deficit | ~10% |\n| Recurrent dissection | 2% at 1 year |\n| Death | <5% |\n\n**Prognosis:**\n• Most dissections heal within 3-6 months\n• ~85% have good functional outcome\n• Recurrence risk low but present\n\n**Follow-up Imaging:**\n• Repeat CTA/MRA at 3-6 months\n• Assess for recanalization vs. persistence\n• Guide duration of antithrombotic therapy [1][4]',
         citation: [1, 4],
         next: 'cad-safety',
         summary: 'Stroke risk 10-25%, most dissections heal in 3-6 months — repeat imaging at 3-6 months',

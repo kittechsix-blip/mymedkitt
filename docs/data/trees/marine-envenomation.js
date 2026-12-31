@@ -104,7 +104,7 @@ export const MARINE_ENVENOMATION_NODES = [
 
 **Irukandji (Carukia barnesi):**
 - Tiny jellyfish, minimal initial sting
-- Delayed systemic symptoms 30-120 min later
+- Delayed systemic symptoms 5-40 min later (typically 20-30 min)
 - Sense of impending doom + hypertension
 
 **Bluebottle / Portuguese Man-of-War (Physalia):**
@@ -150,7 +150,7 @@ export const MARINE_ENVENOMATION_NODES = [
 
 *Pediatric = Adult dosing (venom-based, not weight-based)*
 
-**If antivenom fails in arrest:** Give IV magnesium 10 mmol
+**If antivenom fails in arrest:** Consider IV magnesium sulfate 0.2 mmol/kg up to 10 mmol (adult 10 mmol) over 5-15 min. Weight-based in children. Benefit in humans is unproven (animal data only)
 
 **Medications:**
 - [Box Jellyfish Antivenom](#/drug/box-jellyfish-antivenom/box jellyfish envenomation): 1-6 ampoules IV
@@ -168,7 +168,7 @@ export const MARINE_ENVENOMATION_NODES = [
         title: 'Irukandji Syndrome — Management',
         body: `**Clinical Presentation:**
 - Initial sting often unnoticed or mild
-- **Delayed systemic symptoms 30-120 min:**
+- **Delayed systemic symptoms, usually 5-40 min after the sting (typically 20-30 min):**
   - Sense of impending doom (pathognomonic)
   - Severe pain: back, limbs, cramping abdomen
   - Agitation, dysphoria, diaphoresis
@@ -180,7 +180,7 @@ export const MARINE_ENVENOMATION_NODES = [
 - Intracerebral hemorrhage (uncontrolled HTN)
 
 **Treatment Protocol:**
-1. Vinegar to sting site (no pressure bandage)
+1. No pressure bandage. Vinegar is a beach first-aid option only (ANZCOR 2025: consider, evidence conflicting); do not apply it in the ED (WACHS 2023)
 2. **Analgesia:** IV fentanyl 0.5-1.0 mcg/kg q10min — may need large doses
 3. **Antiemetic:** IV ondansetron 4-8mg or promethazine 25mg
 4. **Hypertension control:** IV GTN infusion, titrate to SBP <160 mmHg
