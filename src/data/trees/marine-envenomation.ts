@@ -188,7 +188,7 @@ export const MARINE_ENVENOMATION_NODES: DecisionNode[] = [
 - Intracerebral hemorrhage (uncontrolled HTN)
 
 **Treatment Protocol:**
-1. Vinegar to sting site (no pressure bandage)
+1. No pressure bandage. Vinegar is a beach first-aid option only (ANZCOR 2025: consider, evidence conflicting); do not apply it in the ED (WACHS 2023)
 2. **Analgesia:** IV fentanyl 0.5-1.0 mcg/kg q10min — may need large doses
 3. **Antiemetic:** IV ondansetron 4-8mg or promethazine 25mg
 4. **Hypertension control:** IV GTN infusion, titrate to SBP <160 mmHg
