@@ -74,7 +74,7 @@ export const EPIGLOTTITIS_NODES = [
         type: 'question',
         module: 2,
         title: 'What does neck imaging show?',
-        body: '**Lateral neck film** [1][3]\n\n• Thumb sign: thickened, rounded epiglottis\n• In adults an epiglottic width over 7 mm supports the diagnosis\n• A normal film does not exclude it; about 1 in 5 films miss it\n\n**CT neck** [1]\n\n• For a stable patient when abscess or another deep neck infection is possible\n• Lying flat may not be tolerated',
+        body: '**Lateral neck film** [1][3]\n\n• Thumb sign: thickened, rounded epiglottis\n• In adults an epiglottic width over 7 mm supports the diagnosis\n• A normal film does not exclude it; up to about 1 in 3 films miss it\n\n**CT neck** [1]\n\n• For a stable patient when abscess or another deep neck infection is possible\n• Lying flat may not be tolerated',
         citation: [1, 3],
         options: [
             { label: 'Supports epiglottitis', next: 'epg-antibiotics', urgency: 'critical' },
@@ -133,7 +133,7 @@ export const EPIGLOTTITIS_NODES = [
         type: 'result',
         module: 4,
         title: 'Child: Antibiotics and PICU',
-        body: '**After the airway is secured** [1]\n\n• Third-generation cephalosporin, plus MRSA coverage if the child is toxic or MRSA is possible\n• Vancomycin: weight-based with pharmacy\n• Narrow to culture results\n• PICU\n\n**Contacts** [1]\n\n• If H. influenzae type b grows, involve public health\n• Rifampin for close contacts as public health directs: 20 mg/kg once daily for 4 days, maximum 600 mg per day',
+        body: '**After the airway is secured** [1]\n\n• Third-generation cephalosporin plus MRSA coverage (vancomycin), adjusted to local resistance patterns\n• Vancomycin: weight-based with pharmacy\n• Narrow to culture results\n• PICU\n\n**Contacts** [1]\n\n• If H. influenzae type b grows, involve public health\n• Rifampin for household contacts when CDC criteria are met (a household member under 4 years who is not fully vaccinated, or an immunocompromised member under 18), as public health directs: 20 mg/kg once daily for 4 days, maximum 600 mg per day; under 1 month of age, 10 mg/kg once daily for 4 days',
         recommendation: 'Admit to the PICU on IV ceftriaxone once the airway is secured.',
         treatment: {
             firstLine: {
