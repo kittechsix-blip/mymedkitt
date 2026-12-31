@@ -31492,7 +31492,27 @@ const UTI_EPN_CREDITS_PAGE = {
     ],
     citations: [],
 };
+const CHD_IMAGE_CREDITS = {
+    id: 'chd-image-credits',
+    title: 'Congenital Heart Disease: Image Credits',
+    subtitle: 'Author, source and license for each picture',
+    sections: [
+        {
+            body: 'The two real chest films come from Wikimedia Commons and are credited below. The other chest films are drawings made for myMedKitt, not patient films. The heart pictures are AI-made paintings of our own drawings, with labels and arrows added by myMedKitt.',
+        },
+        {
+            heading: 'Boot-shaped heart.jpg',
+            body: '• **Author:** Medicalpal\n• **Source:** [Wikimedia Commons file page](https://commons.wikimedia.org/wiki/File:Boot-shaped_heart.jpg)\n• **License:** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)\n• **Changes:** Resized.\n• **Shown in app as:** boot-shaped-heart.jpg',
+        },
+        {
+            heading: 'Normal neonatal chest x-ray.jpg',
+            body: '• **Author:** Cerevisae\n• **Source:** [Wikimedia Commons file page](https://commons.wikimedia.org/wiki/File:Normal_neonatal_chest_x-ray.jpg)\n• **License:** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)\n• **Changes:** None.\n• **Shown in app as:** normal-neonatal.jpg',
+        },
+    ],
+    citations: [],
+};
 export const INFO_PAGES = {
+    'chd-image-credits': CHD_IMAGE_CREDITS,
     'uti-epn-credits': UTI_EPN_CREDITS_PAGE,
     ...FIRST_TRIMESTER_LOSS_INFO_PAGES,
     ...RENAL_COLIC_INFO_PAGES,

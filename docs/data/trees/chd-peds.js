@@ -11,8 +11,8 @@ export const CHD_PEDS_NODES = [
         type: 'question',
         module: 1,
         title: 'Cyanotic or Shocked Neonate',
-        body: '**Congenital Heart Disease (CHD)** affects ~1% of live births. Critical CHD presents in the first weeks of life as the ductus arteriosus closes.\n\n**KEY ASSESSMENT**\n• Cyanosis that does NOT improve with supplemental O2\n• Poor perfusion, weak pulses, shock\n• Murmur (may be absent in critical lesions)\n• Hepatomegaly, respiratory distress\n\n**REFERENCES**\n• [THE MISFITS - Other causes of sick neonate](#/tree/misfits-peds)\n• [THE MISFITS - Other causes of sick neonate](#/tree/misfits-peds)\n\nWhat is the primary presentation?',
-        citation: [1, 2],
+        body: '**Congenital Heart Disease (CHD)** affects ~1% of live births. Critical CHD presents in the first weeks of life as the ductus arteriosus closes.\n\n**DUCTAL DEPENDENCE BY LESION**\n\n| Duct needed for | Lesions |\n|---|---|\n| Pulmonary blood flow (cyanosis) | Pulmonary atresia; critical pulmonary stenosis; tetralogy with severe outflow obstruction or pulmonary atresia; tricuspid atresia with restricted pulmonary flow; severe Ebstein anomaly |\n| Systemic blood flow (shock) | Hypoplastic left heart; critical aortic stenosis; critical coarctation; interrupted aortic arch |\n| Mixing (cyanosis) | d-Transposition (may also need balloon atrial septostomy) |\n| Not ductal-dependent | Truncus arteriosus (unless the arch is also interrupted); unobstructed TAPVR; tetralogy or tricuspid atresia with adequate pulmonary flow on echo (a cyanotic newborn with either gets PGE1) |\n| Surgical emergency | Obstructed TAPVR: PGE1 does not fix it and can worsen pulmonary edema |\n\n**LESION UNKNOWN** (cyanotic or shocked neonate): start PGE1, do not wait for echo. If oxygenation or pulmonary edema gets worse on PGE1, call cardiology immediately and think obstructed TAPVR: in a cyanotic baby, stop the infusion. Never stop PGE1 in a shocked baby without cardiology.\n\n**KEY ASSESSMENT**\n• Cyanosis that does NOT improve with supplemental O2\n• Poor perfusion, weak pulses, shock\n• Murmur (may be absent in critical lesions)\n• Hepatomegaly, respiratory distress\n\n**REFERENCES**\n• [THE MISFITS - Other causes of sick neonate](#/tree/misfits-peds)\n• [THE MISFITS - Other causes of sick neonate](#/tree/misfits-peds)\n\nWhat is the primary presentation?',
+        citation: [1, 2, 13, 14, 15, 16, 17],
         options: [
             {
                 label: 'Blue Baby (Cyanotic)',
@@ -41,6 +41,10 @@ export const CHD_PEDS_NODES = [
         citation: [1, 3],
         next: 'chd-hyperox',
         summary: 'Pre vs post-ductal sats: >3% difference suggests ductal shunt; arm > leg BP by >20 suggests coarctation; check femoral pulses',
+        images: [
+            { src: 'images/chd-peds/cxr-normal.svg', alt: 'Drawn chest film of a normal newborn with a thymic sail', caption: 'Drawing, not a patient film. Normal newborn with thymic sail. A normal first-day film does not exclude heart disease.', belowDetails: true },
+            { src: 'images/chd-peds/normal-neonatal.jpg', alt: 'Supine frontal chest radiograph of a normal 6-day-old newborn', caption: 'Real film: normal newborn chest, 6 days old. Image: Cerevisae, Wikimedia Commons, CC BY-SA 4.0, unmodified.', belowDetails: true, sourceUrl: 'https://commons.wikimedia.org/wiki/File:Normal_neonatal_chest_x-ray.jpg', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+        ],
     },
     {
         id: 'chd-hyperox',
@@ -87,8 +91,8 @@ export const CHD_PEDS_NODES = [
         type: 'question',
         module: 2,
         title: 'Blue Baby - The 5 T\'s',
-        body: '**CYANOTIC HEART DISEASE - The 5 T\'s**\n\nAll involve right-to-left shunting with deoxygenated blood entering systemic circulation.\n\n**THE 5 T\'s:**\n1. **T**etralogy of Fallot (most common cyanotic CHD)\n2. **T**ransposition of Great Arteries (most common cyanotic CHD in neonates)\n3. **T**ricuspid Atresia\n4. **T**otal Anomalous Pulmonary Venous Return (TAPVR)\n5. **T**runcus Arteriosus\n\n**DUCTAL DEPENDENCE**\nMost cyanotic lesions are ductal-dependent for mixing. As ductus closes, cyanosis worsens.\n\n**START PGE1 EARLY** - Do not wait for echo confirmation if clinical suspicion high.\n\nSelect the suspected lesion (or choose general cyanotic management):',
-        citation: [1, 2, 6],
+        body: '**CYANOTIC HEART DISEASE - The 5 T\'s**\n\nAll involve right-to-left shunting with deoxygenated blood entering systemic circulation.\n\n**THE 5 T\'s:**\n1. **T**etralogy of Fallot (most common cyanotic CHD)\n2. **T**ransposition of Great Arteries (most common cyanotic CHD in neonates)\n3. **T**ricuspid Atresia\n4. **T**otal Anomalous Pulmonary Venous Return (TAPVR)\n5. **T**runcus Arteriosus\n\n**DUCTAL DEPENDENCE**\n\n| Lesion | Ductal-dependent? |\n|---|---|\n| Tetralogy of Fallot | Yes with severe outflow obstruction or pulmonary atresia (pulmonary blood flow). No with mild to moderate stenosis. Cyanotic newborn, severity unknown: start PGE1 |\n| d-Transposition | Yes, for mixing. May also need balloon atrial septostomy |\n| Tricuspid atresia | Yes if pulmonary flow is restricted. No if unrestricted. Cyanotic newborn: start PGE1 |\n| TAPVR | No. Obstructed is a surgical emergency; PGE1 can worsen pulmonary edema |\n| Truncus arteriosus | No, unless the arch is also interrupted |\n\n**LESION UNKNOWN** (cyanotic or shocked neonate): start PGE1, do not wait for echo. If oxygenation or pulmonary edema gets worse on PGE1, call cardiology immediately and think obstructed TAPVR: in a cyanotic baby, stop the infusion. Never stop PGE1 in a shocked baby without cardiology.\n\nSelect the suspected lesion (or choose general cyanotic management):',
+        citation: [1, 2, 6, 13, 14, 15, 16, 17],
         options: [
             {
                 label: 'Tetralogy of Fallot / Tet Spells',
@@ -117,15 +121,15 @@ export const CHD_PEDS_NODES = [
                 next: 'chd-info-5ts',
             },
         ],
-        summary: 'Blue babies = 5 T\'s: Tetralogy, Transposition, Tricuspid atresia, TAPVR, Truncus; most are ductal-dependent',
+        summary: '5 T\'s: Tetralogy, TGA, Tricuspid atresia, TAPVR, Truncus. Not all are ductal-dependent. Unknown lesion: start PGE1',
     },
     {
         id: 'chd-tof',
         type: 'question',
         module: 2,
         title: 'Tetralogy of Fallot',
-        body: '**TETRALOGY OF FALLOT (TOF)**\n\nMost common cyanotic CHD overall. Four features:\n1. **V**entricular septal defect (VSD)\n2. **P**ulmonary stenosis (RVOT obstruction)\n3. **O**verriding aorta\n4. **R**ight ventricular hypertrophy\n\n**CLASSIC CXR:** Boot-shaped heart (coeur en sabot)\n\n**TET SPELLS**\nHypercyanotic episodes due to RVOT spasm:\n• Triggered by crying, feeding, defecation\n• Infant becomes deeply cyanotic, limp\n• May progress to syncope, seizures, death\n\n**KEY:** TOF patients may not be cyanotic at rest initially. Spells can occur suddenly.\n\nIs the patient having a Tet spell?',
-        citation: [1, 6, 7],
+        body: '**TETRALOGY OF FALLOT (TOF)**\n\nMost common cyanotic CHD overall. Four features:\n1. **V**entricular septal defect (VSD)\n2. **P**ulmonary stenosis (RVOT obstruction)\n3. **O**verriding aorta\n4. **R**ight ventricular hypertrophy\n\n**CLASSIC CXR:** Boot-shaped heart (coeur en sabot)\n\n**TET SPELLS**\nHypercyanotic episodes due to RVOT spasm:\n• Triggered by crying, feeding, defecation\n• Infant becomes deeply cyanotic, limp\n• May progress to syncope, seizures, death\n\n**DUCTAL DEPENDENCE**\n• Severe outflow obstruction or pulmonary atresia: ductal-dependent (pulmonary blood flow)\n• Mild to moderate stenosis: not ductal-dependent\n\n**KEY:** TOF patients may not be cyanotic at rest initially. Spells can occur suddenly.\n\nIs the patient having a Tet spell?',
+        citation: [1, 6, 7, 13, 15],
         options: [
             {
                 label: 'Yes - Active Tet Spell',
@@ -139,7 +143,11 @@ export const CHD_PEDS_NODES = [
                 next: 'chd-tof-stable',
             },
         ],
-        summary: 'TOF = VSD + pulmonary stenosis + overriding aorta + RVH; boot-shaped heart on CXR; tet spells are hypercyanotic emergencies',
+        summary: 'Tet spell is an emergency. Ductal-dependent only with severe obstruction or pulmonary atresia; a cyanotic newborn gets PGE1',
+        images: [
+            { src: 'images/chd-peds/cxr-tof.svg', alt: 'Drawn chest film of tetralogy of Fallot: boot-shaped heart with upturned apex and decreased lung markings', caption: 'Drawing, not a patient film. Tetralogy of Fallot: boot-shaped heart. Often not yet visible in the first days.', belowDetails: true, uncapped: true },
+            { src: 'images/chd-peds/boot-shaped-heart.jpg', alt: 'Frontal chest radiograph in tetralogy of Fallot showing a boot-shaped heart with upturned apex', caption: 'Real film: boot-shaped heart in tetralogy of Fallot (age not stated). Image: Medicalpal, Wikimedia Commons, CC BY-SA 4.0, resized.', belowDetails: true, uncapped: true, sourceUrl: 'https://commons.wikimedia.org/wiki/File:Boot-shaped_heart.jpg', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+        ],
     },
     {
         id: 'chd-tet-spell',
@@ -188,9 +196,9 @@ export const CHD_PEDS_NODES = [
         module: 2,
         title: 'Transposition of Great Arteries',
         body: '**TRANSPOSITION OF GREAT ARTERIES (TGA)**\n\nMost common cyanotic CHD presenting in the first week of life.\n\n**ANATOMY**\nAorta arises from RV, pulmonary artery from LV. Two parallel circulations with no mixing = incompatible with life unless mixing exists.\n\n**PRESENTATION**\n• Severe cyanosis within hours of birth\n• May be well-appearing initially (ductus still open)\n• Rapid deterioration as ductus closes\n• Minimal response to supplemental O2\n\n**CLASSIC CXR:** "Egg on a string" - narrow mediastinum, egg-shaped heart\n\n**CRITICAL: MIXING IS ESSENTIAL**\nSurvival depends on mixing between circuits via:\n• Patent ductus arteriosus (PDA)\n• Atrial septal defect (ASD) or patent foramen ovale (PFO)\n• Ventricular septal defect (VSD) - if present\n\n**EMERGENCY MANAGEMENT**\n1. **PGE1** - Keep ductus open: [Prostaglandin E1](#/drug/prostaglandin-e1) 0.05-0.1 mcg/kg/min\n2. **Balloon atrial septostomy (BAS)** - Emergent procedure by cardiology to create/enlarge ASD\n3. Arterial switch operation (definitive repair) in first 2 weeks',
-        recommendation: 'TGA is DUCTAL-DEPENDENT. Start PGE1 immediately. Emergent cardiology for balloon atrial septostomy. Arterial switch surgery within 2 weeks.',
+        recommendation: 'TGA is DUCTAL-DEPENDENT for MIXING. Start PGE1 immediately. Emergent cardiology for balloon atrial septostomy. Arterial switch surgery within 2 weeks.',
         confidence: 'definitive',
-        citation: [1, 2, 6, 10],
+        citation: [1, 2, 6, 10, 13, 14],
         calculatorLinks: [{ id: 'peds-dose', label: 'Peds Dose Calculator' }],
         treatment: {
             firstLine: {
@@ -206,6 +214,7 @@ export const CHD_PEDS_NODES = [
         safetyLevel: 'critical',
         images: [
             { src: 'images/chd-peds/tga-painted.svg', alt: 'Heart drawing of transposition of the great arteries: aorta from the right ventricle, pulmonary artery from the left, shown with the ductus open and then closed', caption: 'Transposition of the great arteries: ductus open (top), ductus closed (bottom).', belowDetails: true },
+            { src: 'images/chd-peds/cxr-tga.svg', alt: 'Drawn chest film of transposition: narrow upper mediastinum over an oval, tilted heart, the egg on a string', caption: 'Drawing, not a patient film. Transposition: egg on a string. Often absent, especially on the first day.', belowDetails: true },
         ],
     },
     {
@@ -213,15 +222,17 @@ export const CHD_PEDS_NODES = [
         type: 'info',
         module: 2,
         title: 'Other Cyanotic Lesions',
-        body: '**OTHER CYANOTIC HEART DEFECTS**\n\n**TRICUSPID ATRESIA**\n• Absent tricuspid valve\n• All blood crosses ASD → LV → aorta and PDA\n• Requires PGE1 for pulmonary blood flow\n\n**TOTAL ANOMALOUS PULMONARY VENOUS RETURN (TAPVR)**\n• Pulmonary veins drain to systemic veins instead of LA\n• Obstructed TAPVR = surgical emergency\n• CXR: "Snowman" or "figure-8" heart (supracardiac type)\n\n**TRUNCUS ARTERIOSUS**\n• Single great vessel overriding both ventricles\n• Mixes oxygenated and deoxygenated blood\n• May present with CHF in addition to cyanosis\n\n**PULMONARY ATRESIA**\n• No connection between RV and PA\n• Completely ductal-dependent for pulmonary flow\n• Requires immediate PGE1\n\n**COMMON THREAD:** Pulmonary atresia, and tricuspid atresia with restricted pulmonary blood flow, are ductal-dependent: start PGE1. Truncus arteriosus is NOT ductal-dependent. Obstructed TAPVR is a surgical emergency that PGE1 does not fix and can worsen (pulmonary edema). If cyanotic CHD is suspected and the lesion is unknown, start PGE1, and stop it and call cardiology if oxygenation or pulmonary edema worsens.',
-        citation: [1, 2, 6],
+        body: '**OTHER CYANOTIC HEART DEFECTS**\n\n**TRICUSPID ATRESIA**\n• Absent tricuspid valve\n• All blood crosses ASD → LV → aorta and PDA\n• Restricted pulmonary flow: ductal-dependent, start PGE1\n• Unrestricted pulmonary flow: not ductal-dependent\n\n**TOTAL ANOMALOUS PULMONARY VENOUS RETURN (TAPVR)**\n• Pulmonary veins drain to systemic veins instead of LA\n• Not ductal-dependent\n• Obstructed TAPVR = surgical emergency; PGE1 does not fix it and can worsen pulmonary edema\n• CXR: "Snowman" or "figure-8" heart (supracardiac type)\n\n**TRUNCUS ARTERIOSUS**\n• Single great vessel overriding both ventricles\n• Mixes oxygenated and deoxygenated blood\n• May present with CHF in addition to cyanosis\n• Not ductal-dependent, unless the arch is also interrupted\n\n**PULMONARY ATRESIA**\n• No connection between RV and PA\n• Ductal-dependent for pulmonary flow. Rare exception: with a VSD, aortopulmonary collaterals may supply the lungs; you cannot tell in the ED\n• Requires immediate PGE1\n\n**LESION UNKNOWN** (cyanotic or shocked neonate): start PGE1, do not wait for echo. If oxygenation or pulmonary edema gets worse on PGE1, call cardiology immediately and think obstructed TAPVR: in a cyanotic baby, stop the infusion. Never stop PGE1 in a shocked baby without cardiology.',
+        citation: [1, 2, 6, 13, 14, 16, 17],
         next: 'chd-pge1',
-        summary: 'Tricuspid atresia, TAPVR, Truncus, Pulmonary atresia - most are ductal-dependent; start PGE1',
+        summary: 'Pulmonary atresia, restricted tricuspid atresia: PGE1. Truncus, TAPVR: not ductal. Obstructed TAPVR: surgery. Unknown lesion: start PGE1',
         images: [
             { src: 'images/chd-peds/tricuspid-atresia-painted.svg', alt: 'Heart drawing of tricuspid atresia: no tricuspid valve, small right ventricle and small VSD, shown with the ductus open and then closed', caption: 'Tricuspid atresia, usual form: ductus open (top), ductus closed (bottom).', belowDetails: true },
             { src: 'images/chd-peds/pulmonary-atresia-painted.svg', alt: 'Heart drawing of pulmonary atresia with intact septum: sealed pulmonary valve and small, thick right ventricle, shown with the ductus open and then closed', caption: 'Pulmonary atresia with intact septum: ductus open (top), ductus closed (bottom).', belowDetails: true },
             { src: 'images/chd-peds/tapvr-painted.svg', alt: 'Heart drawings of anomalous pulmonary venous return: drainage above the heart without obstruction, and below the diaphragm with obstruction', caption: 'TAPVR: above the heart, unobstructed (top); below the diaphragm, obstructed (bottom).', belowDetails: true },
             { src: 'images/chd-peds/truncus-painted.svg', alt: 'Heart drawing of truncus arteriosus: a single trunk over a VSD, shown at birth and then days to weeks later', caption: 'Truncus arteriosus: at birth (top), days to weeks later (bottom).', belowDetails: true },
+            { src: 'images/chd-peds/cxr-tapvr-snowman.svg', alt: 'Drawn chest film of supracardiac TAPVR: snowman or figure of 8 outline', caption: 'Drawing, not a patient film. Supracardiac TAPVR: snowman. Seldom seen in a newborn.', belowDetails: true },
+            { src: 'images/chd-peds/cxr-tapvr-obstructed.svg', alt: 'Drawn chest film of obstructed TAPVR: small heart in diffusely hazy lungs', caption: 'Drawing, not a patient film. Obstructed TAPVR: small heart, hazy lungs. Looks like RDS.', belowDetails: true },
         ],
     },
     // =====================================================================
@@ -232,8 +243,8 @@ export const CHD_PEDS_NODES = [
         type: 'question',
         module: 3,
         title: 'Shocked Baby - Left-Sided Obstructive Lesions',
-        body: '**CARDIOGENIC SHOCK IN NEONATE**\n\nLeft-sided obstructive lesions present with shock as the ductus closes and systemic perfusion fails.\n\n**CLINICAL FEATURES**\n• Pale, gray, mottled (not blue)\n• Poor perfusion, weak pulses\n• Tachycardia, tachypnea\n• Hepatomegaly\n• Metabolic acidosis, elevated lactate\n• May appear septic\n\n**KEY LESIONS:**\n• **Coarctation of the Aorta** (most common)\n• **Hypoplastic Left Heart Syndrome** (HLHS)\n• **Critical Aortic Stenosis**\n• **Interrupted Aortic Arch**\n\n**CRITICAL CLUE:** Check femoral pulses! Weak/absent = coarctation until proven otherwise.\n\nSelect suspected lesion:',
-        citation: [1, 2, 8],
+        body: '**CARDIOGENIC SHOCK IN NEONATE**\n\nLeft-sided obstructive lesions present with shock as the ductus closes and systemic perfusion fails.\n\n**CLINICAL FEATURES**\n• Pale, gray, mottled (not blue)\n• Poor perfusion, weak pulses\n• Tachycardia, tachypnea\n• Hepatomegaly\n• Metabolic acidosis, elevated lactate\n• May appear septic\n\n**KEY LESIONS** (critical forms are ductal-dependent for systemic flow)\n• **Coarctation of the Aorta** (most common)\n• **Hypoplastic Left Heart Syndrome** (HLHS)\n• **Critical Aortic Stenosis**\n• **Interrupted Aortic Arch**\n\n**CRITICAL CLUE:** Check femoral pulses! Weak/absent = coarctation until proven otherwise.\n\nSelect suspected lesion:',
+        citation: [1, 2, 8, 13, 14],
         options: [
             {
                 label: 'Coarctation of Aorta',
@@ -252,10 +263,11 @@ export const CHD_PEDS_NODES = [
                 urgency: 'urgent',
             },
         ],
-        summary: 'Shocked baby = left-sided obstruction; gray/pale not blue; check femoral pulses; coarctation, HLHS, critical AS',
+        summary: 'Gray, pale, not blue. Check femorals. Critical coarctation, HLHS, critical AS, interrupted arch need the duct: start PGE1',
         images: [
             { src: 'images/chd-peds/critical-as-painted.svg', alt: 'Heart drawing of critical aortic stenosis: aortic valve barely opens and thick, failing left ventricle, shown with the ductus open and then closed', caption: 'Critical aortic stenosis: ductus open (top), ductus closed (bottom).', belowDetails: true, uncapped: true },
             { src: 'images/chd-peds/interrupted-arch-painted.svg', alt: 'Heart drawing of interrupted aortic arch type B: gap in the arch and a VSD, shown with the ductus open and then closed', caption: 'Interrupted aortic arch, type B: ductus open (top), ductus closed (bottom).', belowDetails: true, uncapped: true },
+            { src: 'images/chd-peds/cxr-shock.svg', alt: 'Drawn chest film with a large heart and congested lungs', caption: 'Drawing, not a patient film. Large heart and congested lungs once the duct closes. Not specific to one lesion.', belowDetails: true, uncapped: true },
         ],
     },
     {
@@ -264,9 +276,9 @@ export const CHD_PEDS_NODES = [
         module: 3,
         title: 'Coarctation of Aorta',
         body: '**COARCTATION OF THE AORTA**\n\nNarrowing of aorta, typically just distal to left subclavian artery (juxtaductal).\n\n**PRESENTATION**\n• May be asymptomatic initially with open ductus\n• Shock when ductus closes (typically days 1-14)\n• Weak or absent femoral pulses (PATHOGNOMONIC)\n• Upper extremity hypertension, lower extremity hypotension\n• **BP gradient >20 mmHg arm > leg**\n\n**ASSOCIATED FINDINGS**\n• Bicuspid aortic valve (50%)\n• VSD, other left-sided lesions\n• Turner syndrome (screen females)\n\n**CXR:** Cardiomegaly, pulmonary edema. "Figure 3 sign" or rib notching in older children (not neonates).\n\n**ECHO:** Narrowing at isthmus, flow acceleration, may see PDA.\n\n**MANAGEMENT**\n1. **PGE1** to reopen ductus: 0.05-0.1 mcg/kg/min\n2. Treat shock: Fluids cautiously, may need inotropes\n3. Correct acidosis\n4. Surgical repair or catheter intervention',
-        recommendation: 'Coarctation: Weak femorals + arm > leg BP gradient. Start PGE1 to reopen ductus. Surgical repair required.',
+        recommendation: 'Critical coarctation is DUCTAL-DEPENDENT for SYSTEMIC flow. Weak femorals + arm > leg BP gradient. Start PGE1 to reopen ductus. Surgical repair required.',
         confidence: 'definitive',
-        citation: [1, 2, 8, 10],
+        citation: [1, 2, 8, 10, 13, 14],
         calculatorLinks: [{ id: 'peds-dose', label: 'Peds Dose Calculator' }],
         treatment: {
             firstLine: {
@@ -290,6 +302,7 @@ export const CHD_PEDS_NODES = [
         safetyLevel: 'critical',
         images: [
             { src: 'images/chd-peds/coarctation-painted.svg', alt: 'Heart drawing of coarctation of the aorta: narrowing of the aorta by the ductus, shown with the ductus open and then closed', caption: 'Coarctation of the aorta: ductus open (top), ductus closed (bottom).', belowDetails: true },
+            { src: 'images/chd-peds/cxr-coarctation-older.svg', alt: 'Drawn chest film of coarctation in an older child or adult: figure 3 sign and rib notching', caption: 'Drawing, not a patient film. Coarctation in an older child or adult: figure 3 and rib notching. Neither is expected in a newborn.', belowDetails: true },
         ],
     },
     {
@@ -298,9 +311,9 @@ export const CHD_PEDS_NODES = [
         module: 3,
         title: 'Hypoplastic Left Heart Syndrome',
         body: '**HYPOPLASTIC LEFT HEART SYNDROME (HLHS)**\n\nUnderdeveloped left heart structures (LV, mitral valve, aortic valve, ascending aorta). Systemic circulation entirely dependent on PDA.\n\n**PRESENTATION**\n• May look well initially with open ductus\n• Rapid deterioration as ductus closes\n• Shock, acidosis, gray/mottled\n• Single S2 (no aortic component)\n• Hepatomegaly, poor pulses\n\n**CRITICAL CONCEPT**\nThe RV pumps to both pulmonary AND systemic circulations via PDA. Systemic perfusion = ductal blood flow.\n\n**MANAGEMENT PRIORITIES**\n\n1. **PGE1 IMMEDIATELY**\n[Prostaglandin E1](#/drug/prostaglandin-e1) 0.05-0.1 mcg/kg/min\n\n2. **AVOID HIGH FiO2**\n- High O2 dilates pulmonary vasculature\n- Steals blood from systemic circulation\n- Target SpO2 75-85% (NOT normal!)\n- Room air or low FiO2 preferred\n\n3. **ALLOW MILD ACIDOSIS**\n- Respiratory acidosis increases PVR\n- Helps balance Qp:Qs\n- Avoid aggressive hyperventilation\n\n4. **FLUID RESUSCITATION**\nCareful boluses - these are volume-dependent\n\n5. **INOTROPES**\nDopamine or Epinephrine if needed',
-        recommendation: 'HLHS is DUCTAL-DEPENDENT. PGE1 immediately. AVOID HIGH O2 - target SpO2 75-85%. Prepare for staged surgical palliation (Norwood).',
+        recommendation: 'HLHS is DUCTAL-DEPENDENT for SYSTEMIC flow. PGE1 immediately. AVOID HIGH O2 - target SpO2 75-85%. Prepare for staged surgical palliation (Norwood).',
         confidence: 'definitive',
-        citation: [1, 2, 9, 10],
+        citation: [1, 2, 9, 10, 13],
         calculatorLinks: [{ id: 'peds-dose', label: 'Peds Dose Calculator' }],
         treatment: {
             firstLine: {
@@ -427,8 +440,8 @@ export const CHD_PEDS_NODES = [
         type: 'info',
         module: 2,
         title: 'The 5 T\'s of Cyanotic CHD',
-        body: '**THE 5 T\'s - CYANOTIC CONGENITAL HEART DISEASE**\n\n**1. TETRALOGY OF FALLOT**\n• Most common cyanotic CHD overall\n• VSD + pulmonary stenosis + overriding aorta + RVH\n• "Tet spells" - hypercyanotic episodes\n• Boot-shaped heart on CXR\n\n**2. TRANSPOSITION OF GREAT ARTERIES**\n• Most common cyanotic CHD in neonates\n• Parallel circulations - no mixing\n• Ductal-dependent\n• Egg-on-string CXR\n\n**3. TRICUSPID ATRESIA**\n• Absent tricuspid valve\n• Obligatory R→L shunt at atrial level\n• Requires ASD + VSD or PDA for survival\n\n**4. TOTAL ANOMALOUS PULMONARY VENOUS RETURN (TAPVR)**\n• Pulmonary veins drain to systemic circulation\n• Obstructed TAPVR = surgical emergency\n• Snowman heart on CXR (supracardiac type)\n\n**5. TRUNCUS ARTERIOSUS**\n• Single great vessel from heart\n• Supplies both systemic and pulmonary circulations\n• Variable cyanosis + CHF',
-        citation: [1, 6],
+        body: '**THE 5 T\'s - CYANOTIC CONGENITAL HEART DISEASE**\n\n**1. TETRALOGY OF FALLOT**\n• Most common cyanotic CHD overall\n• VSD + pulmonary stenosis + overriding aorta + RVH\n• "Tet spells" - hypercyanotic episodes\n• Ductal-dependent only with severe outflow obstruction or pulmonary atresia\n• Boot-shaped heart on CXR\n\n**2. TRANSPOSITION OF GREAT ARTERIES**\n• Most common cyanotic CHD in neonates\n• Parallel circulations - no mixing\n• Ductal-dependent for mixing; may also need balloon atrial septostomy\n• Egg-on-string CXR\n\n**3. TRICUSPID ATRESIA**\n• Absent tricuspid valve\n• Obligatory R→L shunt at atrial level\n• Requires ASD + VSD or PDA for survival\n• Ductal-dependent only if pulmonary flow is restricted\n\n**4. TOTAL ANOMALOUS PULMONARY VENOUS RETURN (TAPVR)**\n• Pulmonary veins drain to systemic circulation\n• Not ductal-dependent; PGE1 can worsen obstructed TAPVR\n• Obstructed TAPVR = surgical emergency\n• Snowman heart on CXR (supracardiac type)\n\n**5. TRUNCUS ARTERIOSUS**\n• Single great vessel from heart\n• Supplies both systemic and pulmonary circulations\n• Variable cyanosis + CHF\n• Not ductal-dependent unless the arch is also interrupted',
+        citation: [1, 6, 13, 14, 15, 16, 17],
         next: 'chd-blue-screen',
     },
 ];
@@ -473,4 +486,9 @@ export const CHD_PEDS_CITATIONS = [
     { num: 10, text: 'Silove ED, et al. Prostaglandin E1 infusion for neonates with critical congenital heart defects. J Pediatr. 1981;99(3):476-479.' },
     { num: 11, text: 'Gottlieb EA, et al. Anesthetic considerations for congenital heart disease. Anesth Clin. 2013;31(3):517-538.' },
     { num: 12, text: 'Thiagarajan RR, et al. Extracorporeal membrane oxygenation for cardiac indications in children. Pediatr Crit Care Med. 2016;17(11):e532-e538.' },
+    { num: 13, text: 'Rios DR, Bhattacharya S, Levy PT, McNamara PJ. Circulatory insufficiency and hypotension related to the ductus arteriosus in neonates. Front Pediatr. 2018;6:62. https://pmc.ncbi.nlm.nih.gov/articles/PMC5863525/' },
+    { num: 14, text: 'Yun SW. Congenital heart disease in the newborn requiring early intervention. Korean J Pediatr. 2011;54(5):183-191. https://pmc.ncbi.nlm.nih.gov/articles/PMC3145901/' },
+    { num: 15, text: 'Horenstein MS, Diaz-Frias J, Guillaume M. Tetralogy of Fallot. StatPearls. Updated December 2, 2024. https://www.ncbi.nlm.nih.gov/books/NBK513288/' },
+    { num: 16, text: 'Minocha PK, Horenstein MS, Phoon C. Tricuspid atresia. StatPearls. Updated January 26, 2024. https://www.ncbi.nlm.nih.gov/books/NBK554495/' },
+    { num: 17, text: 'Bhansali S, Horenstein MS, Phoon C. Truncus arteriosus. StatPearls. Updated March 10, 2024. https://www.ncbi.nlm.nih.gov/books/NBK534774/' },
 ];

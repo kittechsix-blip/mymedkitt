@@ -97,5 +97,99 @@
     "retrieval_timestamp": "2026-12-31T20:00:00Z",
     "andy_approval_commit": "Andy, 2026-12-31: \"I will approve the rest of your painted animations. add them to the app please\"",
     "sha256": "a09bc687fee2ffa73a64d88e5d934b4fa33e87c15f54dd3d0f41a12143fb3318"
+  },
+  "cxr-tga.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "modifications": "Drawn by code for myMedKitt; not a patient film.",
+    "retrieval_timestamp": "2026-12-30T21:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-31: \"add the xray (chest films) no need to redraw\"",
+    "placement": "chd-peds chd-tga",
+    "sha256": "7bac2a0ae19cb149086d3d0ba5d046723aa8bf21b22d5b090d696e36a27b2a7e"
+  },
+  "cxr-tof.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "modifications": "Drawn by code for myMedKitt; not a patient film.",
+    "retrieval_timestamp": "2026-12-30T21:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-31: \"add the xray (chest films) no need to redraw\"",
+    "placement": "chd-peds chd-tof",
+    "sha256": "800f815b0e25bfbdd90355807b536ea21f94030b05c95d571576a8914befb550"
+  },
+  "boot-shaped-heart.jpg": {
+    "title": "Boot-shaped heart.jpg",
+    "author": "Medicalpal",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Boot-shaped_heart.jpg",
+    "license_tag": "CC-BY-SA-4.0",
+    "license_evidence_url": "https://commons.wikimedia.org/wiki/File:Boot-shaped_heart.jpg",
+    "modifications": "Resized",
+    "retrieval_timestamp": "2026-12-30T21:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-31: \"add the xray (chest films) no need to redraw\"",
+    "placement": "chd-peds chd-tof",
+    "sha256": "f42a39fa952f5bba4fb552d7682ffadce8a81fcfac6e8b6f162ca8e593c1d50f"
+  },
+  "cxr-tapvr-snowman.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "modifications": "Drawn by code for myMedKitt; not a patient film.",
+    "retrieval_timestamp": "2026-12-30T21:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-31: \"add the xray (chest films) no need to redraw\"",
+    "placement": "chd-peds chd-other-cyan",
+    "sha256": "ce739cfdd00c21bcb8d55536140d414c05718744ad7e32f5a36db33fba1c040e"
+  },
+  "cxr-tapvr-obstructed.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "modifications": "Drawn by code for myMedKitt; not a patient film.",
+    "retrieval_timestamp": "2026-12-30T21:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-31: \"add the xray (chest films) no need to redraw\"",
+    "placement": "chd-peds chd-other-cyan",
+    "sha256": "9a58aa5e85e5feca8bf35064fbc28bba3d0d0de331f7e05e55929d23497c6187"
+  },
+  "cxr-coarctation-older.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "modifications": "Drawn by code for myMedKitt; not a patient film.",
+    "retrieval_timestamp": "2026-12-30T21:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-31: \"add the xray (chest films) no need to redraw\"",
+    "placement": "chd-peds chd-coarc",
+    "sha256": "f06ad6602ec391734451c5d060acdf99d99fea14952ed5be2247af3510b2e934"
+  },
+  "cxr-shock.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "modifications": "Drawn by code for myMedKitt; not a patient film.",
+    "retrieval_timestamp": "2026-12-30T21:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-31: \"add the xray (chest films) no need to redraw\"",
+    "placement": "chd-peds chd-red-screen",
+    "sha256": "facd60a2c07e3d4287acf4131f2d20682b222dd4275359abc15844e514bb13ca"
+  },
+  "cxr-normal.svg": {
+    "source_url": "original",
+    "license_tag": "Original work, Kittech Six",
+    "author": "myMedKitt",
+    "modifications": "Drawn by code for myMedKitt; not a patient film.",
+    "retrieval_timestamp": "2026-12-30T21:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-31: \"add the xray (chest films) no need to redraw\"",
+    "placement": "chd-peds chd-vitals",
+    "sha256": "f49ad5cfabe507bfe1ab31b9a9472e4b55ae46bbb990aeb86ad01e6661a70e9e"
+  },
+  "normal-neonatal.jpg": {
+    "title": "Normal neonatal chest x-ray.jpg",
+    "author": "Cerevisae",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Normal_neonatal_chest_x-ray.jpg",
+    "license_tag": "CC-BY-SA-4.0",
+    "license_evidence_url": "https://commons.wikimedia.org/wiki/File:Normal_neonatal_chest_x-ray.jpg",
+    "modifications": "None",
+    "retrieval_timestamp": "2026-12-30T21:00:00Z",
+    "andy_approval_commit": "Andy, 2026-12-31: \"add the xray (chest films) no need to redraw\"",
+    "placement": "chd-peds chd-vitals",
+    "sha256": "237c0482dccb93831ddb6b321e74cab61363af0993b3cbe85fb9b79de84c8be5"
   }
 }

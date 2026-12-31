@@ -3250,6 +3250,7 @@ export const TOOLBAR_CONFIGS: Record<string, ToolbarItem[]> = {
     { id: 'pge', label: 'PGE1', icon: '💉', action: 'jump', target: 'chd-pge1' },
     { id: 'tet', label: 'Tet Spell', icon: '🦵', action: 'jump', target: 'chd-tet-spell' },
     { id: 'avoid', label: 'Pitfalls', icon: '⚠️', action: 'jump', target: 'chd-avoid' },
+    { id: 'image-credits', label: 'Image Credits', icon: '©️', action: 'overlay', target: 'chd-image-credits' },
   ],
   'misfits-peds': [
     { id: 'mnemonic', label: 'MISFITS', icon: '🧠', action: 'jump', target: 'misfits-mnemonic' },
