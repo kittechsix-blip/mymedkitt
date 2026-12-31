@@ -31479,7 +31479,20 @@ const PLB_STOP = {
     ],
     citations: plbCite(1, 2, 6, 7, 8),
 };
+const UTI_EPN_CREDITS_PAGE = {
+    id: 'uti-epn-credits',
+    title: 'CT Pictures: Image Credits',
+    subtitle: 'Sources and licenses',
+    sections: [
+        {
+            heading: 'Image Credits',
+            body: '• **Class 2, right:** El Alaoui A et al., "Emphysematous Pyelonephritis Revealing Underlying Renal Tuberculosis", Cureus 2025, Figure 1. [Source](https://pmc.ncbi.nlm.nih.gov/articles/PMC12856362/) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: unchanged.\n• **Class 3A, right:** Panda A et al., "Emphysematous conditions of the abdomen and pelvis: pearls and pitfalls", Abdom Radiol 2026, Fig. 13, panels a and b. [Source](https://pmc.ncbi.nlm.nih.gov/articles/PMC12830503/) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: panels a and b stacked, panel b enlarged.',
+        },
+    ],
+    citations: [],
+};
 export const INFO_PAGES = {
+    'uti-epn-credits': UTI_EPN_CREDITS_PAGE,
     ...FIRST_TRIMESTER_LOSS_INFO_PAGES,
     ...RENAL_COLIC_INFO_PAGES,
     ...BELL_PALSY_INFO_PAGES,

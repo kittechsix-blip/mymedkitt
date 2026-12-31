@@ -229,7 +229,7 @@ function renderActiveQuestion(card: HTMLElement, node: DecisionNode, opts: CardO
     // Point-first order: main point, figures, choices, then the supporting blocks.
     card.classList.add('decision-card--point-first', 'decision-card--figure-capped');
     renderMainPoint(card, node);
-    renderNodeImages(card, node, true);
+    renderNodeImages(card, node, true, false);
     card.appendChild(buildOptionsContainer(node, opts));
     appendSupporting(card, node, opts, buildMoreDetails(node));
     return;
@@ -287,6 +287,7 @@ function buildOptionsContainer(node: DecisionNode, opts: CardOptions): HTMLEleme
 /** Everything that follows the choices on a point-first card, in the old relative order. */
 function appendSupporting(card: HTMLElement, node: DecisionNode, opts: CardOptions, details: HTMLElement | null): void {
   if (details) card.appendChild(details);
+  renderNodeImages(card, node, false, true);
   renderCalcLinks(card, node);
   if (node.citation?.length && opts.config) {
     renderInlineCitations(card, node.citation, opts.config.citations);
@@ -323,7 +324,7 @@ function renderActiveInfo(card: HTMLElement, node: DecisionNode, opts: CardOptio
     card.classList.add('decision-card--point-first');
     if (hasOptions) card.classList.add('decision-card--figure-capped');
     renderMainPoint(card, node);
-    renderNodeImages(card, node, hasOptions);
+    renderNodeImages(card, node, hasOptions, false);
     if (hasOptions) {
       card.appendChild(buildOptionsContainer(node, opts));
     } else {
@@ -715,13 +716,15 @@ function renderProgressiveTabs(container: HTMLElement, node: DecisionNode): void
   container.appendChild(tabsContainer);
 }
 
-function renderNodeImages(container: HTMLElement, node: DecisionNode, openable = false): void {
-  if (!node.images || node.images.length === 0) return;
+function renderNodeImages(container: HTMLElement, node: DecisionNode, openable = false, below?: boolean): void {
+  // below: undefined draws every picture; true or false draws only that placement
+  const images = (node.images ?? []).filter(i => below === undefined || !!i.belowDetails === below);
+  if (images.length === 0) return;
 
   const gallery = document.createElement('div');
   gallery.className = 'wizard-images';
 
-  for (const img of node.images) {
+  for (const img of images) {
     const figure = document.createElement('figure');
     figure.className = 'wizard-image-figure' + (img.uncapped ? ' wizard-image-figure--uncapped' : '');
 

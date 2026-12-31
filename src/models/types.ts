@@ -29,6 +29,8 @@ export interface NodeImage {
   caption?: string;
   /** Opt out of the 170 px inline height cap on option cards (tall/portrait figures only) */
   uncapped?: boolean;
+  /** Draw after Continue and More Details, so large pictures do not push them down */
+  belowDetails?: boolean;
   /** A clinical warning about how to read the picture, shown above the caption */
   note?: string;
   /** https page the picture came from, linked beside the caption */

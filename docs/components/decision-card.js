@@ -211,7 +211,7 @@ function renderActiveQuestion(card, node, opts) {
         // Point-first order: main point, figures, choices, then the supporting blocks.
         card.classList.add('decision-card--point-first', 'decision-card--figure-capped');
         renderMainPoint(card, node);
-        renderNodeImages(card, node, true);
+        renderNodeImages(card, node, true, false);
         card.appendChild(buildOptionsContainer(node, opts));
         appendSupporting(card, node, opts, buildMoreDetails(node));
         return;
@@ -263,6 +263,7 @@ function buildOptionsContainer(node, opts) {
 function appendSupporting(card, node, opts, details) {
     if (details)
         card.appendChild(details);
+    renderNodeImages(card, node, false, true);
     renderCalcLinks(card, node);
     if (node.citation?.length && opts.config) {
         renderInlineCitations(card, node.citation, opts.config.citations);
@@ -301,7 +302,7 @@ function renderActiveInfo(card, node, opts) {
         if (hasOptions)
             card.classList.add('decision-card--figure-capped');
         renderMainPoint(card, node);
-        renderNodeImages(card, node, hasOptions);
+        renderNodeImages(card, node, hasOptions, false);
         if (hasOptions) {
             card.appendChild(buildOptionsContainer(node, opts));
         }
@@ -654,12 +655,14 @@ function renderProgressiveTabs(container, node) {
     }
     container.appendChild(tabsContainer);
 }
-function renderNodeImages(container, node, openable = false) {
-    if (!node.images || node.images.length === 0)
+function renderNodeImages(container, node, openable = false, below) {
+    // below: undefined draws every picture; true or false draws only that placement
+    const images = (node.images ?? []).filter(i => below === undefined || !!i.belowDetails === below);
+    if (images.length === 0)
         return;
     const gallery = document.createElement('div');
     gallery.className = 'wizard-images';
-    for (const img of node.images) {
+    for (const img of images) {
         const figure = document.createElement('figure');
         figure.className = 'wizard-image-figure' + (img.uncapped ? ' wizard-image-figure--uncapped' : '');
         const imgEl = document.createElement('img');
