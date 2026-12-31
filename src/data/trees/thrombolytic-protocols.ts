@@ -117,7 +117,7 @@ export const THROMBOLYTIC_PROTOCOLS_NODES: DecisionNode[] = [
     type: 'info',
     module: 3,
     title: 'PE Arrest / Peri-Arrest',
-    body: 'When PE is strongly suspected or confirmed in arrest/peri-arrest:\n- Continue high-quality CPR and treat reversible causes\n- [Alteplase](#/drug/alteplase/PE arrest) 50 mg IV push during arrest; consider repeat 50 mg if no ROSC and PE remains likely per local protocol\n- Continue CPR for an extended period after thrombolytic administration when feasible\n- Activate ECMO/PERT/thrombectomy pathway if available\n\nEvidence is limited, but mortality without reperfusion is high.',
+    body: 'When PE is strongly suspected or confirmed in arrest/peri-arrest:\n- Continue high-quality CPR and treat reversible causes\n- [Alteplase](#/drug/alteplase/PE arrest) 50 mg IV push during arrest; consider repeat 50 mg if no ROSC and PE remains likely per local protocol\n- Continue CPR for at least 60-90 min after thrombolytic administration before terminating resuscitation (ESC 2019)\n- Activate ECMO/PERT/thrombectomy pathway if available\n\nEvidence is limited, but mortality without reperfusion is high.',
     citation: [3, 4, 8],
     next: 'lytics-pe-after',
     summary: 'PE arrest may require alteplase 50 mg push and prolonged CPR.',
