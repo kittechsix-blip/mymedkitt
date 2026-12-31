@@ -147,8 +147,8 @@ export const HD_EMERGENCIES_NODES = [
         type: 'info',
         module: 3,
         title: 'Access Site Bleeding',
-        body: '**Bleeding from HD access:**\n\n**Immediate management:**\n• **Direct pressure 15-20 minutes**\n• Use two fingers, steady pressure\n• Elevate extremity\n• **Do NOT tourniquet proximal to fistula** (thrombosis risk)\n• Avoid excessive compression (also causes thrombosis)\n\n**If hemodynamically unstable:**\n• Large bore IV in contralateral arm\n• Crossmatch blood\n• Fluid resuscitation\n• Vascular surgery STAT\n\n**After bleeding controlled:**\n• Observe 30-60 minutes\n• Review anticoagulation status\n• Check for aneurysm formation\n• Contact HD unit for follow-up\n\n**If rebleeding:**\n• Prolonged pressure\n• Suturing rarely helpful (may damage access)\n• Vascular surgery consultation',
-        citation: [5, 6],
+        body: '**Bleeding from HD access:**\n\n**Immediate management:**\n• **Direct pressure 15-20 minutes**\n• Use two fingers, steady pressure\n• Elevate extremity\n• **Life-threatening bleeding that pressure cannot control:** tourniquet above the access as a bridge to vascular surgery [19]. Otherwise avoid one, because it can clot the fistula.\n• Avoid excessive compression (also causes thrombosis)\n\n**If hemodynamically unstable:**\n• Large bore IV in contralateral arm\n• Crossmatch blood\n• Fluid resuscitation\n• Vascular surgery STAT\n\n**After bleeding controlled:**\n• Observe 30-60 minutes\n• Review anticoagulation status\n• Check for aneurysm formation\n• Contact HD unit for follow-up\n\n**If rebleeding:**\n• Prolonged pressure\n• Suturing rarely helpful (may damage access)\n• Vascular surgery consultation',
+        citation: [5, 6, 19],
         calculatorLinks: [
             { id: 'hd-access-emergency', label: 'Access Emergency Guide' },
         ],
@@ -322,6 +322,7 @@ export const HD_EMERGENCIES_CITATIONS = [
     { num: 16, text: 'van den Born BH, et al. ESC Council on Hypertension position document on the management of hypertensive emergencies. Eur Heart J Cardiovasc Pharmacother. 2019;5(1):37-46.' },
     { num: 17, text: 'Glauser T, et al. Evidence-based guideline: treatment of convulsive status epilepticus in children and adults. Report of the Guideline Committee of the American Epilepsy Society. Epilepsy Curr. 2016;16(1):48-61.' },
     { num: 18, text: 'Lindner G, et al. Acute hyperkalemia in the emergency department: a summary from a Kidney Disease: Improving Global Outcomes conference. Eur J Emerg Med. 2020;27(5):329-337.' },
+    { num: 19, text: 'BC Renal. Hemodialysis Complications guideline, updated July 2026. https://www.bcrenal.ca/resource-gallery/Documents/Provincial-Guideline_HD_Complications.pdf' },
 ];
 export const HD_EMERGENCIES_NODE_COUNT = HD_EMERGENCIES_NODES.length;
 export const HD_EMERGENCIES_MODULE_LABELS = ['AEIOU Triage', 'Electrolytes', 'Access', 'Infection/Overload', 'Uremia'];

@@ -101,7 +101,11 @@ export const BUTTON_BATTERY_NODES = [
         type: 'info',
         module: 1,
         title: 'ESOPHAGEAL BATTERY — EMERGENT',
-        images: [{ src: 'images/button-battery/button-battery-xray.png', alt: 'Abdominal X-ray showing a button battery as a round radiopaque disc in the GI tract', caption: 'Button battery on X-ray — round radiopaque disc. Esophageal location (not shown) requires removal within 2 hours. (CC BY-SA 4.0, Doc James)' }],
+        images: [
+            { src: 'images/button-battery/esophageal-battery-double-ring.jpg', alt: 'Two X-ray close-ups of a button battery in the esophagus: a bright disc with a second ring just inside its edge from the front, and a stepped edge from the side', caption: 'Button battery in the esophagus. Front view: double ring (halo) just inside the edge. Side view: step-off at the edge. A coin looks uniform. Image: Marchiori E et al., Respir Res Clin Pract 2026, CC BY 4.0, cropped, enlarged, labels added.', note: 'Thin batteries may show no step-off. No step-off does not rule out a battery.', sourceUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13618726/', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/' },
+            { src: 'images/button-battery/esophageal-battery-full-film.jpg', alt: 'Front and side chest X-rays of a toddler with a round metal disc in the upper esophagus, arrows on its edges', caption: 'The full films. An 18-month-old with 3 days of cough and fever. The battery sits in the upper esophagus (arrows). Image: Marchiori E et al., Respir Res Clin Pract 2026, CC BY 4.0, resized.', sourceUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13618726/', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/', belowDetails: true },
+            { src: 'images/button-battery/button-battery-xray.png', alt: 'Abdominal X-ray showing a button battery as a round radiopaque disc in the GI tract', caption: 'Button battery on X-ray — round radiopaque disc. Esophageal location (not shown) requires removal within 2 hours. (CC BY-SA 4.0, Doc James)' }
+        ],
         body: `**This is a TIME-CRITICAL emergency.**
 
 **Target: Remove within 2 hours (maximum 12 hours)**
@@ -121,7 +125,9 @@ export const BUTTON_BATTERY_NODES = [
 - Age <12 months (aspiration risk)
 - Suspected perforation or mediastinitis
 - Battery >12 hours in esophagus
-- Dysphagia preventing safe swallowing`,
+- Dysphagia preventing safe swallowing
+
+[Image credits](#/info/battery-xray-credits)`,
         citation: [1, 2, 5],
         next: 'battery-esophageal-removal',
         summary: 'Remove within 2 HRS — honey delays but does not prevent injury',

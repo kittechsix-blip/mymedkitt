@@ -1,0 +1,24 @@
+{
+  "esophageal-battery-double-ring.jpg": {
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13618726/",
+    "license_tag": "CC-BY-4.0",
+    "license_evidence_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13618726/",
+    "author": "Marchiori E, Hochhegger B, Zanetti G",
+    "description": "Button battery or coin ingestion? A diagnostic challenge, Respir Res Clin Pract 2026, Figure 1",
+    "notes": "doi:10.36416/1806-3756/e20260312. Changes: cropped to the battery on both views, enlarged, view labels added. The article prints no consent statement; films show no face or identifiers.",
+    "retrieval_timestamp": "2026-12-31T00:00:00Z",
+    "andy_approval_commit": "Approved by Andy 2026-12-31 (Telegram: Yes to all)",
+    "sha256": "9426bb2e56f45477209ce8cc86205d990b3307c634daed36be8cd7adc94fc700"
+  },
+  "esophageal-battery-full-film.jpg": {
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13618726/",
+    "license_tag": "CC-BY-4.0",
+    "license_evidence_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13618726/",
+    "author": "Marchiori E, Hochhegger B, Zanetti G",
+    "description": "Button battery or coin ingestion? A diagnostic challenge, Respir Res Clin Pract 2026, Figure 1",
+    "notes": "doi:10.36416/1806-3756/e20260312. Changes: resized. The article prints no consent statement; films show no face or identifiers.",
+    "retrieval_timestamp": "2026-12-31T00:00:00Z",
+    "andy_approval_commit": "Approved by Andy 2026-12-31 (Telegram: Yes to all)",
+    "sha256": "1f2da1c5de78219049b8e05c365a8feb050b7d961e8b5352e9e3f76b9a6740a2"
+  }
+}

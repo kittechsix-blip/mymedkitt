@@ -148,7 +148,11 @@ export const GI_FOREIGN_BODY_NODES: DecisionNode[] = [
     type: 'info',
     module: 3,
     title: 'Button Battery — EMERGENT',
-    body: '**Esophageal button battery is a surgical emergency.**\n\n**Mechanism of injury:**\n• Generates electric current → liquefactive necrosis\n• Severe mucosal injury in <2 hours\n• Perforation risk increases after 2-4 hours\n• Can cause fistula to trachea, aorta (fatal)\n\n**IMMEDIATE ACTIONS:**\n\n**1. NPO** — no food or water\n\n**2. Give [honey](#/drug/honey/battery) or [sucralfate](#/drug/sucralfate/battery):**\n• Honey 10 mL q10 min (up to 6 doses) — viscous coating delays injury\n• Sucralfate 10 mL if honey unavailable\n• **Only if <12h since ingestion AND esophageal**\n• Do NOT delay endoscopy for additional doses\n\n**3. EMERGENT ENDOSCOPY** — target <2 hours from ED arrival\n\n**4. If endoscopy delayed:**\n• Transfer to center with pediatric GI/surgery\n• Continue honey/sucralfate during transport',
+    images: [
+      { src: 'images/button-battery/esophageal-battery-double-ring.jpg', alt: 'Two X-ray close-ups of a button battery in the esophagus: a bright disc with a second ring just inside its edge from the front, and a stepped edge from the side', caption: 'Button battery in the esophagus. Front view: double ring (halo) just inside the edge. Side view: step-off at the edge. A coin looks uniform. Image: Marchiori E et al., Respir Res Clin Pract 2026, CC BY 4.0, cropped, enlarged, labels added.', note: 'Thin batteries may show no step-off. No step-off does not rule out a battery.', sourceUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13618726/', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/' },
+      { src: 'images/button-battery/esophageal-battery-full-film.jpg', alt: 'Front and side chest X-rays of a toddler with a round metal disc in the upper esophagus, arrows on its edges', caption: 'The full films. An 18-month-old with 3 days of cough and fever. The battery sits in the upper esophagus (arrows). Image: Marchiori E et al., Respir Res Clin Pract 2026, CC BY 4.0, resized.', sourceUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13618726/', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/', belowDetails: true },
+    ],
+    body: '**Esophageal button battery is a surgical emergency.**\n\n**Mechanism of injury:**\n• Generates electric current → liquefactive necrosis\n• Severe mucosal injury in <2 hours\n• Perforation risk increases after 2-4 hours\n• Can cause fistula to trachea, aorta (fatal)\n\n**IMMEDIATE ACTIONS:**\n\n**1. NPO** — no food or water\n\n**2. Give [honey](#/drug/honey/battery) or [sucralfate](#/drug/sucralfate/battery):**\n• Honey 10 mL q10 min (up to 6 doses) — viscous coating delays injury\n• Sucralfate 10 mL q10 min (up to 3 doses) if honey unavailable\n• **Only if <12h since ingestion AND esophageal**\n• Do NOT delay endoscopy for additional doses\n\n**3. EMERGENT ENDOSCOPY** — target <2 hours from ED arrival\n\n**4. If endoscopy delayed:**\n• Transfer to center with pediatric GI/surgery\n• Continue honey/sucralfate during transport\n\n[Image credits](#/info/battery-xray-credits)',
     citation: [1, 3, 4],
     treatment: {
       firstLine: {
@@ -164,7 +168,7 @@ export const GI_FOREIGN_BODY_NODES: DecisionNode[] = [
         dose: '10 mL (1 g)',
         route: 'PO',
         frequency: 'Every 10 minutes',
-        duration: 'Up to 6 doses while awaiting endoscopy',
+        duration: 'Up to 3 doses while awaiting endoscopy',
         notes: 'Alternative if honey unavailable.',
       },
       monitoring: 'Emergent GI/surgery consultation. Time to endoscopy. Signs of perforation.',

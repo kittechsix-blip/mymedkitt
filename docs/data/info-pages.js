@@ -31657,6 +31657,15 @@ export const INFO_PAGES = {
     ...DECOMPENSATED_CIRRHOSIS_INFO_PAGES,
     ...ECZEMA_CONTACT_DERMATITIS_INFO_PAGES,
     ...DIALYSIS_COMPLICATIONS_INFO_PAGES,
+    'battery-xray-credits': {
+        id: 'battery-xray-credits',
+        title: 'Button Battery X-ray: Image Credits',
+        subtitle: 'Source, license and changes',
+        sections: [
+            { heading: 'Double ring and step-off, close-up and full films', body: 'Marchiori E, Hochhegger B, Zanetti G. "Button battery or coin ingestion? A diagnostic challenge", Respir Res Clin Pract 2026, Figure 1. [Source](https://pmc.ncbi.nlm.nih.gov/articles/PMC13618726/) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: close-up cropped, enlarged and labeled; full films resized.' },
+        ],
+        citations: [],
+    },
     ...ELDER_MISTREATMENT_INFO_PAGES,
     ...ESOPHAGEAL_RUPTURE_INFO_PAGES,
     ...HERPES_ZOSTER_INFO_PAGES,
