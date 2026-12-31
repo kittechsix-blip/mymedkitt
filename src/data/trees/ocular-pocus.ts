@@ -93,7 +93,7 @@ export const OCULAR_POCUS_NODES: DecisionNode[] = [
     options: [
       {
         label: 'Acute Vision Loss / Floaters',
-        description: 'Rule out RD, PVD, vitreous hemorrhage',
+        description: 'Evaluate for RD, PVD, vitreous hemorrhage',
         next: 'opocus-vision-loss',
       },
       {
