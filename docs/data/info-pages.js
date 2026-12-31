@@ -31507,6 +31507,22 @@ export const INFO_PAGES = {
     ...ATLS_INFO_PAGES,
     ...ETCO2_INFO_PAGES,
     ...BOXER_INFO_PAGES,
+    'hantavirus-pulmonary-syndrome-steps': {
+        id: 'hantavirus-pulmonary-syndrome-steps', title: 'Hantavirus Pulmonary Syndrome • Steps', subtitle: 'Suspected HPS',
+        citations: [
+            { num: 1, text: 'CDC • Clinician Brief: Hantavirus Pulmonary Syndrome https://www.cdc.gov/hantavirus/hcp/clinical-overview/hps.html' },
+            { num: 2, text: 'PAHO • Clinical management of hantavirus infection, 2026 https://www.paho.org/sites/default/files/2026/05/updatedhantavirusguideclinical-managepaho.pdf' },
+            { num: 3, text: 'CDC • Andes virus precautions https://www.cdc.gov/infection-control/hcp/isolation-precautions/appendix-a-type-duration.html' },
+        ],
+        sections: [
+            { heading: '1. Suspect', body: 'Rodent exposure, fever and severe myalgias followed by abrupt dyspnea and pulmonary edema. Look for falling platelets with rising hematocrit. [1][2] [Suspect HPS?](#/node/hps-start)' },
+            { heading: '2. ICU care', body: 'Start ICU care now. Do not wait for serology. Give oxygen, monitor continuously and call critical care. [1][2] [Exposure and mimics](#/node/hps-clues)' },
+            { heading: '3. ECMO call', body: 'Call at first deterioration. Arrange critical care transfer before transport becomes unsafe. [1][2] [ECMO transfer call](#/node/hps-ecmo)' },
+            { heading: '4. Shock', body: 'Limit fluids. Start norepinephrine early if hypotension persists or fluids are poorly tolerated. [2] [Management of shock](#/node/hps-shock)' },
+            { heading: '5. Tests and precautions', body: 'US hantaviruses (Sin Nombre and others) do not spread person to person: standard precautions. Suspected Andes virus: airborne infection isolation room, N95 or higher, eye protection, gown and gloves. Notify public health. [3] [Testing and infection control](#/node/hps-tests)' },
+            { heading: '6. Disposition', body: 'Admit suspected HPS to intensive care. Confirm the ECMO referral plan. Do not discharge pending serology. [1][2] [ICU disposition](#/node/hps-dispo)' },
+        ],
+    },
     'hypertrophic-cardiomyopathy-steps': {
         id: 'hypertrophic-cardiomyopathy-steps', title: 'HCM • Steps', subtitle: 'Adult', citations: hcmReferences,
         sections: [

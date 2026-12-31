@@ -75,6 +75,8 @@ export const TRAVELER_INFECTIONS_NODES: DecisionNode[] = [
     title: 'Returned International Traveler',
     body: `# Initial Assessment & Triage
 
+Rodent exposure, fever and new dyspnea or thrombocytopenia? [Hantavirus Pulmonary Syndrome](#/tree/hantavirus-pulmonary-syndrome)
+
 **Critical First Steps:**
 1. **Isolate if indicated** (respiratory symptoms, hemorrhage, rash)
 2. **Travel history** - countries, dates, return date (calculate incubation period)
@@ -982,6 +984,8 @@ Even with nonspecific findings, actively evaluate for **malaria, dengue, enteric
     module: 4,
     title: 'Respiratory Symptoms',
     body: `# Respiratory Symptoms
+
+Rodent exposure, fever and new dyspnea or thrombocytopenia? [Hantavirus Pulmonary Syndrome](#/tree/hantavirus-pulmonary-syndrome)
 
 **Isolation Precautions:**
 - **Respiratory distress + travel → airborne precautions immediately**

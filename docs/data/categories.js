@@ -2119,6 +2119,15 @@ export const DEFAULT_CATEGORIES = [
                 entryNodeId: 'pna-start',
             },
             {
+                id: 'hantavirus-pulmonary-syndrome',
+                title: 'Hantavirus Pulmonary Syndrome',
+                subtitle: 'Rodent exposure, pulmonary edema, shock and early ECMO transfer',
+                categoryId: 'infectious-disease',
+                version: '1.0',
+                nodeCount: 7,
+                entryNodeId: 'hps-start',
+            },
+            {
                 id: 'traveler-infections',
                 title: 'Traveler Infections',
                 subtitle: 'Assessment → Fever/GI/Rash/Respiratory → Geographic Risk → Malaria/Dengue/Typhoid → Treatment → Disposition',

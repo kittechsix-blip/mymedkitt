@@ -2658,6 +2658,15 @@ export const TOOLBAR_CONFIGS: Record<string, ToolbarItem[]> = {
     { id: 'cig-mannitol', label: 'Mannitol', icon: '💉', action: 'calculator', target: 'cig-mannitol-protocol' },
     { id: 'cig-dispo', label: 'Dispo', icon: '🏥', action: 'calculator', target: 'cig-disposition' },
   ],
+  'hantavirus-pulmonary-syndrome': [
+    { id: 'hps-start', label: 'Triage', icon: '📋', action: 'jump', target: 'hps-start', pinned: true },
+    { id: 'hps-films', label: 'Films', icon: '🔍', action: 'jump', target: 'hps-films', pinned: true },
+    { id: 'hps-shock', label: 'Shock', icon: '⚡', action: 'jump', target: 'hps-shock', pinned: true },
+    { id: 'hps-ecmo', label: 'ECMO', icon: '🫀', action: 'jump', target: 'hps-ecmo', pinned: true },
+    { id: 'hps-tests', label: 'Tests', icon: '🧪', action: 'jump', target: 'hps-tests', pinned: true },
+    { id: 'stop', label: 'Stop', icon: '🛑', action: 'overlay', target: 'hantavirus-pulmonary-syndrome-stop' },
+    { id: 'hps-steps', label: 'Steps', icon: '🧾', action: 'overlay', target: 'hantavirus-pulmonary-syndrome-steps' },
+  ],
   'traveler-infections': [
     { id: 'ti-geo', label: 'Geo Risk', icon: '🌍', action: 'calculator', target: 'ti-geographic-risk' },
     { id: 'ti-incub', label: 'Incubation', icon: '⏱️', action: 'calculator', target: 'ti-incubation' },

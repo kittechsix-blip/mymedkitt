@@ -202,8 +202,8 @@ export const THROMBOCYTOPENIA_NODES = [
         type: 'info',
         module: 3,
         title: 'Infection and Systemic Illness',
-        body: '**Infection can cause thrombocytopenia by marrow suppression, immune destruction, consumption, splenic sequestration, or DIC.** [1,7]\n\n**High-yield ED checks:**\n- Sepsis screen, cultures, lactate, source evaluation when ill.\n- HIV and hepatitis C testing when new isolated thrombocytopenia is unexplained or risk is present.\n- Tickborne disease, dengue, malaria, EBV/CMV, COVID/influenza, and travel-associated infections when exposure fits.\n- Medication exposures used for infection treatment can also cause thrombocytopenia.\n\n**Disposition depends on illness severity and platelet trend.** A well patient with viral-associated mild thrombocytopenia differs from a septic patient with falling platelets and coagulopathy.',
-        citation: [1, 7],
+        body: '**Infection can cause thrombocytopenia by marrow suppression, immune destruction, consumption, splenic sequestration, or DIC.** [1,7]\n\n**High-yield ED checks:**\n- Sepsis screen, cultures, lactate, source evaluation when ill.\n- HIV and hepatitis C testing when new isolated thrombocytopenia is unexplained or risk is present.\n- Tickborne disease, dengue, malaria, EBV/CMV, COVID/influenza, and travel-associated infections when exposure fits.\n- [Hantavirus pulmonary syndrome](#/tree/hantavirus-pulmonary-syndrome): rodent droppings, a closed cabin or barn work in the past 1 to 8 weeks; fever and myalgias, then sudden dyspnea; low platelets with a rising hematocrit. Treat on suspicion: ICU care and early ECMO call. [8,9,10]\n- Medication exposures used for infection treatment can also cause thrombocytopenia.\n\n**Disposition depends on illness severity and platelet trend.** A well patient with viral-associated mild thrombocytopenia differs from a septic patient with falling platelets and coagulopathy.',
+        citation: [1, 7, 8, 9, 10],
         next: 'thrombo-disposition',
         summary: 'Infection-related thrombocytopenia ranges from benign viral suppression to DIC/sepsis; trend and coags matter.',
     },
@@ -293,6 +293,9 @@ export const THROMBOCYTOPENIA_CITATIONS = [
     { num: 5, text: 'Cuker A, Arepally GM, Chong BH, et al. American Society of Hematology 2018 guidelines for heparin-induced thrombocytopenia. Blood Adv. 2018;2(22):3360-3392.' },
     { num: 6, text: 'Kaufman RM, Djulbegovic B, Gernsheimer T, et al. Platelet transfusion: a clinical practice guideline from the AABB. Ann Intern Med. 2015;162(3):205-213.' },
     { num: 7, text: 'Taylor FB Jr, Toh CH, Hoots WK, Wada H, Levi M. Towards definition, clinical and laboratory criteria, and a scoring system for disseminated intravascular coagulation. Thromb Haemost. 2001;86(5):1327-1330.' },
+    { num: 8, text: 'CDC. Clinician Brief: Hantavirus Pulmonary Syndrome. https://www.cdc.gov/hantavirus/hcp/clinical-overview/hps.html' },
+    { num: 9, text: 'CDC. About Hantavirus (symptoms 1 to 8 weeks after exposure). https://www.cdc.gov/hantavirus/about/' },
+    { num: 10, text: 'PAHO. Clinical management of hantavirus infection, including Andes virus disease. 2026. https://www.paho.org/sites/default/files/2026/05/updatedhantavirusguideclinical-managepaho.pdf' },
 ];
 export const THROMBOCYTOPENIA_MODULE_LABELS = [
     'Confirm',

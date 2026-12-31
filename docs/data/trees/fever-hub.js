@@ -43,6 +43,7 @@ const DDX_BODY = [
     '## Travel, tick or animal exposure',
     dx('Bite wound infection', 'cat, dog or human bite', 'wound exam; joint or tendon involvement', c('mammalian-bite')),
     dx('Fever in a returned traveler', 'recent international travel', 'itinerary, timing, isolation needs', at('traveler-infections', 'ti-fever-initial')),
+    dx('Hantavirus pulmonary syndrome', 'rodent droppings, a closed cabin or barn work in the past 1 to 8 weeks; fever and myalgias, then sudden dyspnea; low platelets with a rising hematocrit [8] [9]', 'no early test excludes it; treat on suspicion with ICU care and an early ECMO call [7] [9]', c('hantavirus-pulmonary-syndrome')),
     dx('Lyme disease', 'endemic area, expanding rash, facial palsy, heart block', 'rash exam, ECG, serology when indicated', c('lyme-disease')),
     dx('Malaria', 'travel to a malaria area', 'blood smear for all, plus rapid test if faster; urgent', c('malaria')),
     dx('Tickborne rickettsial disease', 'tick or outdoor exposure, headache, low platelets or sodium; rash may be late or absent', 'treat on suspicion; do not wait for serology', c('tickborne-rickettsial')),
@@ -159,7 +160,7 @@ export const FEVER_HUB_NODES = [
         module: 2,
         title: 'Fever \u2014 Differential',
         body: DDX_BODY,
-        citation: [1, 2, 4, 5],
+        citation: [1, 2, 4, 5, 7, 8, 9],
         next: 'fev-workup',
     },
     {
@@ -269,4 +270,7 @@ export const FEVER_HUB_CITATIONS = [
     { num: 4, text: 'Centers for Disease Control and Prevention. CDC Yellow Book: Malaria. https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/malaria.html' },
     { num: 5, text: 'Centers for Disease Control and Prevention. Clinical Care of Rocky Mountain Spotted Fever. https://www.cdc.gov/rocky-mountain-spotted-fever/hcp/clinical-care/index.html' },
     { num: 6, text: 'Lipman GS, Gaudio FG, Eifling KP, et al. Wilderness Medical Society Clinical Practice Guidelines for the Prevention and Treatment of Heat Illness: 2019 Update. Wilderness Environ Med. 2019;30(4S). doi:10.1016/j.wem.2018.10.004. PMID: 31221601.' },
+    { num: 7, text: 'CDC. Clinician Brief: Hantavirus Pulmonary Syndrome. https://www.cdc.gov/hantavirus/hcp/clinical-overview/hps.html' },
+    { num: 8, text: 'CDC. About Hantavirus (symptoms 1 to 8 weeks after exposure). https://www.cdc.gov/hantavirus/about/' },
+    { num: 9, text: 'PAHO. Clinical management of hantavirus infection, including Andes virus disease. 2026. https://www.paho.org/sites/default/files/2026/05/updatedhantavirusguideclinical-managepaho.pdf' },
 ];

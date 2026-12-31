@@ -156,6 +156,7 @@ export const DYSPNEA_HUB_NODES = [
             '- **Diffuse alveolar hemorrhage** \u2014 Clue: dyspnea, falling hemoglobin and infiltrates; hemoptysis may be absent [75] \u00B7 Rule out: CT chest and bronchoscopy [75] \u00B7 [Consult](#/tree/massive-hemoptysis)',
             '- **Interstitial lung disease flare** \u2014 Clue: known lung fibrosis, dry crackles and worsening over days to weeks [76] \u00B7 Rule out: high-resolution CT, with infection, PE and heart failure excluded [76] \u00B7 No consult yet \u2014 first steps: CT chest, look for infection and PE, echocardiogram if cardiogenic edema is possible, and call pulmonology. [76]',
             '- **Pneumocystis pneumonia** \u2014 Clue: HIV or immune suppression with slow-onset dyspnea and dry cough, worse on exertion [77] \u00B7 Rule out: walking saturation, CT chest and respiratory PCR or stain; chest X-ray can be normal [78] \u00B7 [Consult](#/tree/hiv)',
+            '- **Hantavirus pulmonary syndrome** \u2014 Clue: rodent droppings, closed cabin or barn work in the past 1 to 8 weeks; fever and myalgias, then sudden dyspnea; low platelets with rising hematocrit [118] [119] \u00B7 Rule out: no early test excludes it; treat on suspicion with ICU care and an early ECMO call [117] [119] \u00B7 [Consult](#/tree/hantavirus-pulmonary-syndrome)',
             '- **Pneumonia** \u2014 Clue: fever, cough, sputum and focal crackles [51] \u00B7 Rule out: chest imaging for an infiltrate; one normal chest X-ray does not exclude it [11] [51] \u00B7 [Consult](#/tree/pneumonia)',
             '- **Pneumonia without fever or cough (older adult)** \u2014 Clue: older adult with unexplained dyspnea or tachypnea but no fever or cough \u00B7 Rule out: chest imaging for an infiltrate; one normal chest X-ray does not exclude it [11] [51] \u00B7 [Consult](#/tree/pneumonia)',
             '- **Sepsis** \u2014 Clue: tachypnea with infection, confusion, hypotension or raised lactate [79] \u00B7 Rule out: clinical assessment with lactate, cultures and organ function; no single test excludes it [79] \u00B7 [Consult](#/tree/sepsis)',
@@ -203,7 +204,7 @@ export const DYSPNEA_HUB_NODES = [
             '- **Panic attack with hyperventilation** \u2014 Clue: sudden fear, tingling and air hunger with normal saturation and exam [108] \u00B7 Rule out: only after dangerous causes are addressed and vital signs settle [108] \u00B7 No consult yet \u2014 first steps: get an ECG and saturation, consider PE and acidosis, and recheck. [108]',
             '- **Physiologic dyspnea of pregnancy** \u2014 Clue: gradual mild dyspnea in pregnancy with normal vital signs and exam [109] \u00B7 Rule out: only after PE, cardiomyopathy, asthma and anemia are considered [110] \u00B7 No consult yet \u2014 first steps: check vital signs, walking saturation, ECG and hemoglobin, and use [PE in Pregnancy](#/tree/pe-pregnancy) if PE is a concern. [20] [110]',
         ].join('\n'),
-        citation: [11, 13, 14, 19, 20, 21, 23, 24, 32, 34, 35, 36, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 115, 116],
+        citation: [11, 13, 14, 19, 20, 21, 23, 24, 32, 34, 35, 36, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 115, 116, 117, 118, 119],
         next: 'dysp-workup',
     },
     {
@@ -785,4 +786,7 @@ export const DYSPNEA_HUB_CITATIONS = [
     { num: 114, text: 'World Allergy Organization Anaphylaxis Guidance 2020. https://pmc.ncbi.nlm.nih.gov/articles/PMC7607509/' },
     { num: 115, text: 'Malignant central airway obstruction review (PMC11010868). https://pmc.ncbi.nlm.nih.gov/articles/PMC11010868/' },
     { num: 116, text: 'Evaluation of Anemia - Merck Manual Professional Edition. https://www.merckmanuals.com/professional/hematology-and-oncology/approach-to-the-patient-with-anemia/evaluation-of-anemia' },
+    { num: 117, text: 'CDC. Clinician Brief: Hantavirus Pulmonary Syndrome. https://www.cdc.gov/hantavirus/hcp/clinical-overview/hps.html' },
+    { num: 118, text: 'CDC. About Hantavirus (symptoms 1 to 8 weeks after exposure). https://www.cdc.gov/hantavirus/about/' },
+    { num: 119, text: 'PAHO. Clinical management of hantavirus infection, including Andes virus disease. 2026. https://www.paho.org/sites/default/files/2026/05/updatedhantavirusguideclinical-managepaho.pdf' },
 ];

@@ -359,6 +359,7 @@ export const CONSULT_LIST: Record<string, ConsultLine> = {
   'tia-workup': { prefix: 'TIA_WORKUP', entryNodeId: 'tia-start', categoryId: 'neurology', load: () => import('./trees/tia-workup.js') },
   'peripartum-cardiomyopathy': { prefix: 'PERIPARTUM_CARDIOMYOPATHY', entryNodeId: 'ppcm-start', categoryId: 'ob-gyn', load: () => import('./trees/peripartum-cardiomyopathy.js') },
   'ciguatera': { prefix: 'CIGUATERA', entryNodeId: 'cig-start', categoryId: 'toxicology', load: () => import('./trees/ciguatera.js') },
+  'hantavirus-pulmonary-syndrome': { prefix: 'HPS', entryNodeId: 'hps-start', categoryId: 'infectious-disease', load: () => import('./trees/hantavirus-pulmonary-syndrome.js') },
   'traveler-infections': { prefix: 'TRAVELER_INFECTIONS', entryNodeId: 'ti-start', categoryId: 'infectious-disease', load: () => import('./trees/traveler-infections.js') },
   'malaria': { prefix: 'MALARIA', entryNodeId: 'mal-start', categoryId: 'infectious-disease', load: () => import('./trees/malaria.js') },
   'tetanus': { prefix: 'TETANUS', entryNodeId: 'tet-start', categoryId: 'infectious-disease', load: () => import('./trees/tetanus.js') },
