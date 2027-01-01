@@ -6,7 +6,7 @@ import type { DecisionNode } from '../../models/types.js';
 import type { Citation } from './neurosyphilis.js';
 
 export const PEDS_GASTROENTERITIS_CRITICAL_ACTIONS = [
-  { text: 'Bile-stained vomit or severe belly pain: it is not gastroenteritis until proven', nodeId: 'pge-mimics' },
+  { text: 'Bile-stained vomit or severe belly pain: assume a surgical cause until proven otherwise', nodeId: 'pge-mimics' },
   { text: 'Shock: normal saline 10 mL/kg rapidly (NICE) or 20 mL/kg (PALS); reassess and repeat', nodeId: 'pge-iv' },
   { text: 'Oral or tube rehydration before IV when not in shock', nodeId: 'pge-ors' },
   { text: 'Bloody stool: stool testing, watch for HUS', nodeId: 'pge-blood' },
