@@ -19,7 +19,7 @@ export const CLONIDINE_TOXICITY_NODES: DecisionNode[] = [
     type: 'question',
     module: 1,
     title: 'Clonidine or Guanfacine: How Sick?',
-    body: '[Clonidine & Guanfacine Toxicity Steps Summary](#/info/clonidine-toxicity-steps)\n\nDepressed mental status, small pupils, slow pulse and low blood pressure can look like an opioid overdose [2]. Blood pressure can be high first and fall later [3].\n\n• Put the patient on a cardiac monitor and pulse oximetry\n• Check glucose and a 12-lead ECG\n• Look for a patch on the skin, and ask whether one was chewed or swallowed [3][4]\n• Poison Control: 1-800-222-1222',
+    body: '[Clonidine & Guanfacine Toxicity Steps Summary](#/info/clonidine-toxicity-steps)\n\nDepressed mental status, small pupils, slow pulse and low blood pressure can look like an opioid overdose [2]. Blood pressure can be high first and fall later [3].\n\n• Put the patient on a cardiac monitor and pulse oximetry\n• Check glucose and a 12-lead ECG\n• Look for a patch on the skin, and ask whether one was chewed or swallowed [3]\n• Poison Control: 1-800-222-1222',
     citation: [2, 3, 4],
     options: [
       { label: 'Apnea or cannot be aroused', next: 'clon-airway', urgency: 'critical' },
