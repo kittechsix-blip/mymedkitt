@@ -1,3 +1,4 @@
+import { paintSpecialty } from '../services/pop-art.js';
 import { diagnosisButton } from './rheum-diagnosis.js';
 import { obPanel } from './ob-patient.js';
 // myMedKitt — Specialty View (replaces category-view.ts)
@@ -44,6 +45,7 @@ export function renderSpecialtyView(container: HTMLElement, categoryId: string):
 
   const wrapper = document.createElement('div');
   wrapper.className = 'specialty-view';
+  paintSpecialty(wrapper, categoryId);
 
   // Header: the umber plate (v4 Framed; colour is position, not category)
   const header = document.createElement('div');
@@ -66,7 +68,11 @@ export function renderSpecialtyView(container: HTMLElement, categoryId: string):
 
   const title = document.createElement('div');
   title.className = 'specialty-view__title';
-  title.textContent = category.name;
+  // break hint after each slash so "Neurology/Neurosurgery" wraps there, not inside a word; textContent is unchanged
+  category.name.split('/').forEach((part, i, parts) => {
+    title.append(part);
+    if (i < parts.length - 1) title.append('/', document.createElement('wbr'));
+  });
 
   const homeBtn = document.createElement('button');
   homeBtn.className = 'specialty-view__home specialty-view__key';

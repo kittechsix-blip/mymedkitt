@@ -1,3 +1,4 @@
+import { paintConsult } from '../services/pop-art.js';
 import { mountBoxerTool } from './boxers-fracture.js';
 import { mountEpsTools } from './eps.js';
 import { mountPegTool, resetPegTool } from './peg-tube.js';
@@ -408,6 +409,7 @@ async function openConsultFlow(container, treeId, options) {
     closeConfirming = false;
     resumeNote = null;
     const consultTitle = getConsultTitle(treeId);
+    paintConsult(treeId, config.categoryId, consultTitle);
     controller = new ConsultFlowController(config.nodes, consultTitle);
     controller.getEngine().bindSlot(slotId);
     // Track this consult for recents on dashboard

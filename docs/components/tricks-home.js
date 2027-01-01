@@ -10,6 +10,7 @@
 // Source of truth is the InfoPages themselves: getTrickList(page) distills each
 // page's sections into {title, blurb, anchorId}. Adding a trick (a new section)
 // automatically populates both the directory and search — no extra bookkeeping.
+import { paintTopic } from '../services/pop-art.js';
 import { router } from '../services/router.js';
 import { TRICK_SPECIALTIES, getTrickSpecialty, getTrickList, getTrickSpecialtiesByCategory } from '../data/tricks-registry.js';
 import { getInfoPage } from '../services/info-service.js';
@@ -114,6 +115,7 @@ function buildSpecialtyCard(spec) {
     const count = getTrickList(getInfoPage(spec.infoPageId)).length;
     const card = document.createElement('button');
     card.className = 'trick-card';
+    paintTopic(card, spec.label);
     card.type = 'button';
     card.setAttribute('aria-label', `Open ${spec.label} tricks`);
     card.appendChild(keyIcon(spec.label));

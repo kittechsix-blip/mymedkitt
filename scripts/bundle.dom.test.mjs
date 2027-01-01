@@ -73,7 +73,8 @@ const B = '?bundle=1#/tree/';
 test('opening a consult asks for few files, all from the bundle', async () => {
   const { ctx, page } = await open();
   await page.goto(base + B + 'hip-pain-hub'); await page.waitForSelector(CARD); await page.waitForTimeout(500);
-  assert.ok(asked.length <= 65, `${asked.length} requests`);
+  // 66 = 65 plus the one specialty painting on the consult's first card (Pop-Out look)
+  assert.ok(asked.length <= 66, `${asked.length} requests`);
   assert.deepEqual(asked.filter((p) => /^\/(app\.js|components|services|data\/.*\.js)/.test(p)), [], 'no separate module');
   assert.deepEqual(page.errs, []);
   await ctx.close();
@@ -156,7 +157,7 @@ test('a page left open through a deploy can still open a consult it has not open
   const start2 = readFileSync(join(DOCS, 'bundle/start.js'), 'utf8').replaceAll(old, next);
   const body = readFileSync(join(DOCS, 'bundle', old));
   override = (p) => (p === '/sw.js' ? sw2 : p === '/bundle/start.js' ? start2 : p === `/bundle/${next}` ? body : undefined);
-  await page.locator(CARD).click({ position: { x: 4, y: 4 } }); // mid-case: the app must not reload by itself
+  await page.locator(CARD).click({ position: { x: 16, y: 16 } }); // mid-case: the app must not reload by itself
   await page.evaluate(() => { window.__same = true; });
   asked = [];
   await page.evaluate(() => navigator.serviceWorker.getRegistration().then((r) => r.update()));
@@ -202,7 +203,7 @@ for (const [name, lose] of [['an app file', (p, next) => p === `/bundle/${next}`
     assert.equal(r.state.state, 'redundant'); assert.ok(r.state.caches.includes(r.cur));
     override = () => GONE; await r.ctx.setOffline(true);
     const p2 = await r.ctx.newPage(); await p2.goto(base + B + 'dka'); await p2.waitForSelector(CARD, { timeout: 20000 }); await p2.close();
-    await r.page.locator(CARD).click({ position: { x: 4, y: 4 } }); // a touch first: reconnecting checks for the update, and a fresh untouched page would reload itself mid-click
+    await r.page.locator(CARD).click({ position: { x: 16, y: 16 } }); // a touch first: reconnecting checks for the update, and a fresh untouched page would reload itself mid-click
     await r.ctx.setOffline(false); override = (p) => r.files[p];
     assert.ok(await r.page.evaluate(async () => { (await navigator.serviceWorker.getRegistration()).update(); for (let i = 0; i < 200; i++) { const k = await caches.keys(); if (k.includes('medkitt-v999999') && k.filter((n) => /^medkitt-v\d/.test(n)).length === 1) return true; await new Promise((s) => setTimeout(s, 200)); } return false; }));
     await r.ctx.close();

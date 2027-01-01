@@ -8,6 +8,7 @@
 // matching the rest of the app's hidden-gate behavior (PLAN.md R16).
 // Hubs in `FLAGS.hiddenHubs` are also filtered (R14).
 
+import { paintTopic } from '../services/pop-art.js';
 import { getAllCategories } from '../services/category-service.js';
 import { router } from '../services/router.js';
 import { isSharedMode } from '../services/shared-mode.js';
@@ -154,6 +155,7 @@ export function renderHubsHome(container: HTMLElement): void {
 function buildCard(tree: DecisionTreeMeta): HTMLElement {
   const card = document.createElement('button');
   card.className = 'hub-card';
+  paintTopic(card, tree.title);
   card.type = 'button';
   card.setAttribute('aria-label', `Open ${tree.title}`);
 

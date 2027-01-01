@@ -1,6 +1,7 @@
 // myMedKitt — Dashboard V2 (Command Center)
 // Hero search bar, recents row, clean category cards, quick actions
 
+import { paintSpecialty } from '../services/pop-art.js';
 import { getAllCategories, getSpecialtyCategories } from '../services/category-service.js';
 import { createIcon } from './tool-icons.js';
 import { kindPlate } from './search-kind.js';
@@ -928,7 +929,7 @@ export function renderDashboard(container: HTMLElement): void {
     card.type = 'button';
     card.setAttribute('aria-label', `${cat.name} - ${cat.decisionTrees.length} consults`);
 
-    // v4 Framed: plain paper tile; the look comes from CSS (no per-specialty colour)
+    paintSpecialty(card, cat.id);
 
     // Content - just name and count, vertically stacked
     const content = document.createElement('div');

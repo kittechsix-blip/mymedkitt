@@ -1,0 +1,1 @@
+import{N as a,O as b,P as c,Q as d,R as e}from"./shared-cknz17g6.js";import"./shared-bhdkw3cb.js";export{e as withSearchVocabulary,d as DRUG_SYNONYMS,a as CONSULT_TITLE_ALIASES,c as CLINICAL_SYNONYMS,b as CALCULATOR_TITLE_ALIASES};

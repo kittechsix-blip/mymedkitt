@@ -13249,3 +13249,133 @@ body:has(> .contextual-toolbar) footer.legal-footer {
   .obc-result .obc-letters small { font-size: 12px; }
   .obc-letters { column-gap: 8px; }
 }
+
+/* =====================================================================
+   Pop-Out (approved 2027-01-01): violet-to-coral headers, white cards and
+   specialty paintings on Home, specialty lists, hubs, Tricks of the Trade
+   and consults. Remove class="pop" from <html> in docs/app.html to undo.
+   Red, orange and amber keep their meaning. Paintings: src/services/pop-art.ts.
+   ===================================================================== */
+html.pop {
+  --pop-violet: #5a4bff; --pop-deep: #4336b8; --pop-shadow-violet: #2b2188; --pop-ink: #1d1840; --pop-bg: #eef1fb;
+  --pop-grad: linear-gradient(140deg, #4a3ae6, #9a36c4 55%, #d6405c);
+  --pop-round: ui-rounded, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ---- Home ---- */
+html.pop:where(:has(.dashboard)) body, html.pop:where(:has(.dashboard)) .main-content, html.pop .dashboard { background: var(--pop-bg) !important; }
+html.pop .dashboard { position: relative; isolation: isolate; }
+html.pop .dashboard::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 280px; background: var(--pop-grad); border-radius: 0 0 50% 50% / 0 0 60px 60px; z-index: -1; }
+html.pop .dashboard-header, html.pop .dashboard-hero-search { background: none !important; box-shadow: none !important; border: 0 !important; }
+html.pop .dashboard-header { padding-top: 2px !important; padding-bottom: 0 !important; min-height: 0; }
+html.pop .dashboard-header__title, html.pop .dashboard-hero-search__prompt { color: #fff !important; }
+html.pop .dashboard-hero-search__prompt { font: 800 32px/1.08 var(--pop-round) !important; }
+html.pop .dashboard-hero-search__field { border-radius: 32px !important; border: 0 !important; box-shadow: 0 18px 30px rgba(50,20,120,.35) !important; }
+html.pop .dashboard .home-browse-switch { background: #fff !important; border: 0 !important; border-radius: 999px !important; padding: 4px !important; box-shadow: 0 6px 18px rgba(30,10,40,.14) !important; }
+html.pop .dashboard .home-browse-switch .layout-switch__key { background: transparent !important; color: var(--pop-ink) !important; border-radius: 999px !important; box-shadow: none !important; text-shadow: none !important; border: 0 !important; }
+html.pop .dashboard .home-browse-switch .layout-switch__key--on { background: var(--pop-violet) !important; color: #fff !important; }
+html.pop .dashboard-categories { background: none !important; border: 0 !important; box-shadow: none !important; overflow: visible !important; }
+html.pop .dashboard .dashboard-categories__head { border: 0 !important; margin-top: 0 !important; }
+html.pop .dashboard .dashboard-categories__head::after { display: none; }
+html.pop .dashboard-categories__front { padding: 4px 0 12px !important; }
+html.pop .dashboard .dashboard-hubs-card { background: linear-gradient(120deg, #2b1f8f, #7b3fe0) !important; border: 0 !important; border-radius: 22px !important; box-shadow: 0 12px 24px rgba(60,10,50,.25) !important; }
+html.pop .dashboard .dashboard-tricks-card { border: 0 !important; border-radius: 18px !important; box-shadow: 0 5px 14px rgba(40,20,40,.12) !important; }
+html.pop .dashboard-categories .dashboard-categories__index { gap: 52px 14px !important; padding: 54px 0 12px !important; background: none !important; box-shadow: none !important; border: 0 !important; }
+html.pop .dashboard-categories .dashboard-categories__index > .category-card-v2 { display: flex; align-items: flex-end; justify-content: center; height: 128px !important; padding: 12px 6px !important; overflow: visible; border: 0 !important; border-radius: 30px !important; background: linear-gradient(180deg, #fff 55%, hsl(var(--h) 90% 92%)) !important; box-shadow: 0 18px 30px hsl(var(--h) 55% 40% / .24) !important; }
+html.pop .dashboard-categories .dashboard-categories__index > .category-card-v2::before { display: none; }
+html.pop .dashboard-categories .dashboard-categories__index > .category-card-v2::after { content: "" !important; display: block !important; position: absolute; inset: -44px 10px auto 10px; height: 108px; background: var(--art) center / contain no-repeat !important; border: 0 !important; box-shadow: none !important; transform: none !important; opacity: 1 !important; pointer-events: none; filter: drop-shadow(0 14px 10px rgba(40,20,90,.3)); }
+html.pop .dashboard-categories .category-card-v2__content { display: block; position: relative; z-index: 1; }
+html.pop .dashboard-categories .category-card-v2__name { font: 800 17px/1.15 var(--pop-round) !important; color: var(--pop-ink) !important; text-align: center; }
+html.pop .dashboard-categories .category-card-v2__count { font: 700 14px var(--pop-round) !important; color: hsl(var(--h) 60% 38%) !important; text-align: center; }
+
+/* ---- Bottom tabs ---- */
+html.pop .bottom-tab-bar { background: #fff !important; }
+html.pop .bottom-tab-bar .tab-item { border: 0 !important; box-shadow: none !important; border-radius: 18px !important; background: transparent !important; }
+html.pop .bottom-tab-bar .tab-item.active { background: var(--pop-violet) !important; color: #fff !important; }
+
+/* ---- Specialty lists, hubs, Tricks of the Trade ---- */
+html.pop .specialty-view, html.pop .hubs-home, html.pop .tricks-home,
+html.pop:where(:has(.specialty-view, .hubs-home, .tricks-home)) body, html.pop:where(:has(.specialty-view, .hubs-home, .tricks-home)) .main-content { background: var(--pop-bg) !important; }
+html.pop .specialty-view__header, html.pop .hubs-home__header, html.pop .tricks-home__header { background: var(--pop-grad) !important; border: 0 !important; border-radius: 0 0 34px 34px !important; box-shadow: 0 14px 28px rgba(60,40,150,.28) !important; }
+html.pop .specialty-view__header *:not(input), html.pop .hubs-home__header *, html.pop .tricks-home__header * { color: #fff; text-shadow: none !important; }
+html.pop .specialty-view__header button, html.pop .hubs-home__back, html.pop .tricks-home__back { background: rgba(255,255,255,.95) !important; border: 0 !important; border-radius: 16px !important; color: var(--pop-ink) !important; }
+html.pop .specialty-view__header button *, html.pop .hubs-home__back * { color: var(--pop-ink) !important; }
+html.pop .hubs-home__title { font: 800 28px/1.1 var(--pop-round) !important; }
+html.pop .tricks-home__title { font: 800 30px/1.1 var(--pop-round) !important; }
+html.pop .specialty-view__title { font-family: var(--pop-round) !important; font-weight: 800 !important; }
+html.pop .specialty-view__title { white-space: normal !important; }
+html.pop .consult-flow-header [class*="__facts"], html.pop .consult-flow-header [class*="__facts"] * { color: #fff !important; opacity: 1 !important; }
+html.pop .specialty-view__header { position: relative; overflow: visible !important; padding-bottom: 18px !important; margin-bottom: 26px; }
+html.pop .specialty-view__count { position: relative; min-height: 40px; display: flex; align-items: center; }
+html.pop .specialty-view__count::after { content: ""; position: absolute; right: 4px; top: 0; width: 52px; height: 52px; background: var(--art) center / contain no-repeat; filter: drop-shadow(0 8px 6px rgba(30,10,80,.35)); pointer-events: none; }
+html.pop .specialty-view__header input, html.pop .hubs-home__search-input, html.pop .tricks-search__input { border: 0 !important; border-radius: 28px !important; background: #fff !important; color: var(--pop-ink) !important; box-shadow: 0 10px 22px rgba(50,20,120,.18) !important; }
+html.pop .hubs-home__subtitle { color: var(--pop-ink) !important; background: transparent !important; }
+html.pop .hubs-home__search { background: var(--pop-bg) !important; border: 0 !important; box-shadow: none !important; }
+html.pop .btn-3d-specialty, html.pop .hub-card, html.pop .trick-row { background: #fff !important; border: 0 !important; border-radius: 26px !important; box-shadow: 0 12px 24px rgba(70,55,160,.15) !important; color: var(--pop-ink) !important; text-shadow: none !important; }
+html.pop .btn-3d-specialty { position: relative; overflow: hidden; padding: 14px 44px 14px 22px !important; }
+html.pop .btn-3d-specialty::before { content: "" !important; display: block !important; position: absolute; inset: 0 auto 0 0; width: 8px; height: auto; background: var(--pop-grad); border-radius: 0; opacity: 1; }
+html.pop .btn-3d-specialty .option-label, html.pop .hub-card__title, html.pop .trick-row__title { font-family: var(--pop-round) !important; color: var(--pop-ink) !important; }
+html.pop .list-route__arrow { color: #8a2fb0 !important; }
+html.pop .specialty-rail, html.pop .hubs-rail { background: #fff !important; border: 0 !important; border-radius: 20px !important; box-shadow: 0 8px 18px rgba(70,55,160,.18) !important; }
+html.pop .specialty-rail__key, html.pop .hubs-rail__key { color: var(--pop-deep) !important; }
+html.pop .hubs-home__letter, html.pop .tricks-home__category-title { background: none !important; box-shadow: none !important; border: 0 !important; color: var(--pop-deep) !important; font: 800 22px var(--pop-round) !important; padding-left: 4px !important; }
+html.pop .hub-card { position: relative; min-height: 104px; padding: 16px 100px 16px 18px !important; }
+html.pop .hubs-home .hub-card::after { content: "" !important; display: block !important; position: absolute; inset: auto 12px auto auto !important; top: 50% !important; translate: 0 -50%; width: 78px !important; height: 78px !important; margin: 0 !important; border-radius: 50%; background: var(--art) center / 60px no-repeat, radial-gradient(circle, #fff 30%, #e4e0ff) !important; box-shadow: 0 8px 16px rgba(70,55,160,.25) !important; opacity: 1 !important; transform: none !important; }
+
+html.pop .tricks-home__grid { gap: 34px !important; padding-top: 24px; }
+html.pop .trick-card { position: relative; overflow: visible !important; min-height: 112px; padding-right: 104px !important; border: 0 !important; border-radius: 30px !important; background: linear-gradient(180deg, #fff 60%, #eceaff) !important; box-shadow: 0 18px 30px rgba(70,55,160,.2) !important; }
+html.pop .trick-card::before, html.pop .trick-card::after { display: none !important; }
+html.pop .tricks-home .trick-card .key-icon { position: absolute !important; grid-area: auto !important; inset: -24px 4px auto auto !important; width: 98px !important; height: 98px !important; margin: 0 !important; translate: none !important; transform: none !important; background: var(--art) center / contain no-repeat !important; border: 0 !important; box-shadow: none !important; filter: drop-shadow(0 12px 9px rgba(40,20,90,.3)); }
+html.pop .trick-card .key-icon svg { display: none; }
+html.pop .trick-card__title { font: 800 19px var(--pop-round) !important; color: var(--pop-ink) !important; }
+html.pop .trick-card__count { background: #ffe27a !important; color: #3b2a00 !important; border: 0 !important; border-radius: 4px !important; rotate: -3deg; box-shadow: 0 3px 6px rgba(80,60,0,.22); }
+html.pop .trick-row { position: relative; overflow: visible !important; margin-top: 8px; }
+html.pop .trick-row::before { content: "" !important; display: block !important; position: absolute; left: 26px; top: -8px; width: 58px; height: 17px; background: rgba(255,111,125,.62); rotate: -3deg; border-radius: 0; }
+html.pop .trick-row:nth-child(3n+2)::before { background: rgba(90,75,255,.45); rotate: 2deg; }
+html.pop .trick-row:nth-child(3n)::before { background: rgba(255,196,60,.75); }
+html.pop .tricks-home__header .key-icon { background: #fff !important; color: var(--pop-deep) !important; }
+html.pop .tricks-home__header .key-icon svg { color: var(--pop-deep); stroke: var(--pop-deep); }
+
+@media (min-width: 360px) and (max-width: 374px) { html.pop .dashboard-categories .category-card-v2__name { font-size: 16px !important; } }
+@media (max-width: 359px) {
+  html.pop .dashboard-categories .dashboard-categories__index > .category-card-v2 { height: 140px !important; padding: 8px 4px !important; flex-direction: row !important; }
+  html.pop .dashboard-categories .dashboard-categories__index > .category-card-v2::after { height: 82px; top: -30px; }
+  html.pop .dashboard-categories .category-card-v2__name { font-size: 14px !important; }
+  html.pop .hub-card { padding-right: 68px !important; }
+  html.pop .list-route__seg, html.pop .trick-card__title { overflow-wrap: anywhere; white-space: normal; }
+  html.pop .hubs-home .hub-card::after { width: 52px !important; height: 52px !important; background-size: 40px, auto !important; }
+}
+
+/* ---- Consults ---- */
+html.pop:where(:has(.consult-flow-header)) body, html.pop:where(:has(.consult-flow-header)) .main-content, html.pop:where(:has(.consult-flow-header)) .consult-search { background: var(--pop-bg) !important; }
+html.pop .consult-flow-header { background: var(--pop-grad) !important; border: 0 !important; }
+html.pop .consult-flow-header > button { color: var(--pop-ink) !important; background: rgba(255,255,255,.93) !important; border: 0 !important; border-radius: 16px !important; }
+html.pop .consult-flow-header > button:disabled, html.pop .consult-flow-header > button[aria-disabled="true"] { background: rgba(255,255,255,.55) !important; opacity: 1 !important; color: #3b3440 !important; }
+html.pop .consult-flow-header__reset * { opacity: 1 !important; }
+html.pop .consult-flow-header > button.critical-actions-btn { background: #B22222 !important; color: #fff !important; }
+html.pop .consult-flow-header > button.critical-actions-btn * { color: #fff !important; }
+html.pop .consult-search .rapid-key { border-radius: 999px !important; }
+html.pop .card-stack-container { padding-top: 6px !important; }
+html.pop .card-stack-container .card-nav { margin-top: 0 !important; }
+html.pop .card-nav button:not(.card-nav__btn--armed, .card-nav__btn--off) { background: #fff !important; border: 0 !important; border-radius: 999px !important; box-shadow: 0 10px 18px rgba(60,40,140,.18) !important; }
+html.pop .decision-card { overflow: visible !important; border: 0 !important; border-radius: 24px !important; box-shadow: 0 14px 34px rgba(50,20,40,.16) !important; }
+html.pop .decision-card .decision-card__title { position: relative; min-height: 44px; padding-right: 58px !important; }
+html.pop .decision-card .decision-card__title::after { content: ""; position: absolute; right: -12px; top: -12px; width: 56px; height: 56px; background: var(--consult-art) center / contain no-repeat; filter: drop-shadow(0 6px 5px rgba(40,20,90,.3)); pointer-events: none; }
+/* the painting belongs to the first card only; later cards keep the screen for the medicine */
+html.pop:where(:has(.card-nav__btn--prev:not(.card-nav__btn--off))) .decision-card .decision-card__title { min-height: 0; padding-right: 0 !important; }
+html.pop:where(:has(.card-nav__btn--prev:not(.card-nav__btn--off))) .decision-card .decision-card__title::after { display: none; }
+/* a plain-sentence main point sits on deep violet; anything with its own colours keeps today's style */
+html.pop .decision-card .card-answer:not(:has(:not(strong, em, b, i, br, wbr, a))) { background: #2f2576 linear-gradient(150deg, #3a2f8f, #241c5c) !important; border: 0 !important; border-radius: 22px !important; color: #fff !important; box-shadow: 0 10px 20px rgba(40,30,110,.25) !important; }
+html.pop .decision-card .card-answer:not(:has(:not(strong, em, b, i, br, wbr, a))) * { color: inherit !important; }
+/* under a safety banner the text stays red or amber, never violet */
+html.pop .decision-card .safety-banner ~ .card-answer.card-answer { background: #fff3f3 !important; color: #141414 !important; border-left: 6px solid #B22222 !important; border-radius: 0 0 18px 18px !important; box-shadow: none !important; }
+html.pop .decision-card .safety-banner--warning ~ .card-answer.card-answer { background: #fff8ea !important; border-left-color: #e08a00 !important; }
+html.pop .decision-card .btn-3d { border: 0 !important; border-radius: 22px !important; }
+html.pop .decision-card .btn-3d:not([class*="btn-3d--"]) { background: linear-gradient(180deg, var(--pop-violet), var(--pop-deep)) !important; box-shadow: 0 5px 0 var(--pop-shadow-violet), 0 10px 18px rgba(67,54,184,.3) !important; }
+html.pop .decision-card__options { background: transparent !important; border: 0 !important; box-shadow: none !important; padding-left: 0 !important; padding-right: 0 !important; }
+html.pop .wizard-images, html.pop .wizard-image-figure { background: #fff !important; border: 0 !important; border-radius: 22px !important; box-shadow: 0 10px 22px rgba(70,55,160,.16) !important; }
+html.pop .card-accordion, html.pop .wizard-calc-link { border-radius: 18px !important; }
+html.pop .contextual-toolbar { background: var(--pop-violet) !important; border: 0 !important; border-radius: 26px 26px 0 0; box-shadow: 0 -8px 24px rgba(40,15,40,.18) !important; }
+html.pop .contextual-toolbar button { background: linear-gradient(180deg, #fff, #ecebff) !important; color: #241a26 !important; border: 0 !important; border-radius: 16px !important; box-shadow: 0 3px 8px rgba(30,10,30,.16) !important; }
+html.pop .contextual-toolbar button span { color: inherit !important; }
+html.pop .contextual-toolbar button.contextual-toolbar__item--active { background: var(--pop-shadow-violet) !important; color: #fff !important; box-shadow: 0 0 0 2px #fff !important; }
