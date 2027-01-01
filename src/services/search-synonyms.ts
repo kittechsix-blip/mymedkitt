@@ -316,6 +316,14 @@ function standardAbbreviations(text: string): string[] {
   return out;
 }
 
+/**
+ * A card that says "start" also answers to "starting" ("starting dose", "starting rate").
+ * Scoped to questions that type the word, so no other question's ranking or word weights move.
+ */
+function startingForm(text: string): { keywords: string[]; whenAny: string[] } | undefined {
+  return /\bstart\b/i.test(text) ? { keywords: ['starting'], whenAny: ['starting'] } : undefined;
+}
+
 /** Carry the same vocabulary into offline Home search and exported search replays. */
 export function withSearchVocabulary(input: BuildInput): BuildInput {
   const searchTerms: NonNullable<BuildInput['searchTerms']> = {};
@@ -349,9 +357,8 @@ export function withSearchVocabulary(input: BuildInput): BuildInput {
     keywords.push(...standardAbbreviations(text));
     const moduleTerms = /meningococcal sepsis/i.test(text) && /Waterhouse.Friderichsen/i.test(text)
       ? bloodstreamTerms : undefined;
-    if (keywords.length || moduleTerms) searchTerms[`node:${n.treeId}/${n.id}`] = {
-      keywords, scoped: moduleTerms ? { moduleTerms, whenAny: ['complication', 'sequela', 'sequelae'] } : undefined,
-    };
+    const scoped = moduleTerms ? { moduleTerms, whenAny: ['complication', 'sequela', 'sequelae'] } : startingForm(text);
+    if (keywords.length || scoped) searchTerms[`node:${n.treeId}/${n.id}`] = { keywords, scoped };
   }
   // Keep sibling prophylaxis sections for other organisms distinct.
   for (const p of input.pages ?? []) {
@@ -370,6 +377,9 @@ export function withSearchVocabulary(input: BuildInput): BuildInput {
     if (/prophylaxis/i.test(section.h) && /\b(meningococcal|meningitidis)\b/i.test(section.h)) {
       searchTerms[`info:${section.p}#${section.a}`] = contactTerms;
     }
+    const starting = startingForm(section.h + ' ' + section.t);
+    const key = `info:${section.p}#${section.a}`;
+    if (starting && !searchTerms[key]?.scoped) searchTerms[key] = { ...searchTerms[key], scoped: starting };
   }
   searchTerms['calc:ob-calculator'] = { keywords: CALCULATOR_TITLE_ALIASES['ob-calculator'] };
   // Re-expansion pulmonary edema: typed with and without the hyphen, and by what was just done to the chest.

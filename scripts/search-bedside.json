@@ -11,6 +11,13 @@
   ],
   "questions": [
     {
+      "q": "levophed starting rate and MAP goal sepsis",
+      "expect": [
+        "node:sepsis/sepsis-vp-init"
+      ],
+      "note": "A card that says Start answers to starting."
+    },
+    {
       "q": "acute renal failure high potassium",
       "expect": [
         "node:acute-kidney-injury/aki-hyperk"
