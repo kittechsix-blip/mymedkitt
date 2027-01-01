@@ -414,7 +414,7 @@ export const VIRAL_MYOSITIS_NODES: DecisionNode[] = [
     type: 'result',
     module: 4,
     title: 'Adult Myositis - Moderate Risk',
-    body: '**Adult Viral Myositis - Moderate Risk**\n\nCK 5,000-10,000 U/L or mild creatinine elevation.\n\n**ED Observation Recommended:**\n\u2022 IV NS 1-2 L bolus\n\u2022 Then 150-200 mL/hr maintenance\n\u2022 Goal UOP >100 mL/hr (2 mL/kg/hr)\n\u2022 Recheck CK, BMP in 4-6 hours\n\n**Discharge if:**\n\u2022 CK stable or downtrending\n\u2022 Creatinine stable or improving\n\u2022 Tolerating PO\n\u2022 UOP adequate\n\n**Admit if:**\n\u2022 Rising CK\n\u2022 Rising creatinine\n\u2022 Unable to tolerate PO\n\u2022 Electrolyte abnormalities (hyperkalemia)\n\u2022 Social concerns (lives alone, no transportation)',
+    body: '**Adult Viral Myositis - Moderate Risk**\n\nCK 5,000-10,000 U/L or mild creatinine elevation.\n\n**ED Observation Recommended:**\n\u2022 IV NS 1-2 L bolus\n\u2022 Then 150-200 mL/hr maintenance\n\u2022 Goal UOP 100-200 mL/hr (about 1-3 mL/kg/hr)\n\u2022 Recheck CK, BMP in 4-6 hours\n\n**Discharge if:**\n\u2022 CK stable or downtrending\n\u2022 Creatinine stable or improving\n\u2022 Tolerating PO\n\u2022 UOP adequate\n\n**Admit if:**\n\u2022 Rising CK\n\u2022 Rising creatinine\n\u2022 Unable to tolerate PO\n\u2022 Electrolyte abnormalities (hyperkalemia)\n\u2022 Social concerns (lives alone, no transportation)',
     recommendation: 'ED observation with IV fluids. If improving after 4-6 hours, may discharge with 24-hour CK recheck. If any concerning trends, admit.',
     confidence: 'recommended',
     citation: [4, 9],
