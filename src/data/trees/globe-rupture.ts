@@ -249,7 +249,7 @@ export const GLOBE_RUPTURE_NODES: DecisionNode[] = [
         duration: '48-72 hours or until post-op per ophthalmology',
         notes: 'For severe PCN/cephalosporin allergy. Monitor gentamicin levels and renal function',
       },
-      monitoring: 'Renal function (especially with vancomycin/gentamicin), vancomycin trough 15-20 mcg/mL, signs of endophthalmitis (worsening pain, vision, hypopyon)',
+      monitoring: 'Renal function (especially with vancomycin/gentamicin), vancomycin AUC-guided monitoring per pharmacy if continued (target AUC/MIC 400-600; trough-only 15-20 mg/L targets are no longer recommended), signs of endophthalmitis (worsening pain, vision, hypopyon)',
     },
     next: 'globe-tetanus',
     summary: 'Vancomycin + ceftazidime IV — reduces endophthalmitis from 6.8% to <1%',
