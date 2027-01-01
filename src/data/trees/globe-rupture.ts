@@ -14,7 +14,7 @@ export interface Citation {
 export const GLOBE_RUPTURE_CRITICAL_ACTIONS: CriticalAction[] = [
   { text: 'Protect the eye with a rigid eye shield immediately', nodeId: 'globe-start' },
   { text: 'DO NOT manipulate the eye, remove foreign bodies, or check IOP', nodeId: 'globe-start' },
-  { text: 'Give IV antibiotics (vancomycin 15mg/kg + ceftazidime 50mg/kg)', nodeId: 'globe-antibiotics' },
+  { text: 'Give IV antibiotics (vancomycin 15 mg/kg + ceftazidime 50 mg/kg, max 2 g)', nodeId: 'globe-antibiotics' },
   { text: 'Update tetanus prophylaxis', nodeId: 'globe-tetanus' },
   { text: 'Give anti-emetics to prevent Valsalva-induced IOP spikes', nodeId: 'globe-protect' },
   { text: 'Obtain CT orbits (1-1.5mm thin cuts, no contrast) to confirm diagnosis', nodeId: 'globe-imaging' },
