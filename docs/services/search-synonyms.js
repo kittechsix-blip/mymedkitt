@@ -310,6 +310,13 @@ function standardAbbreviations(text) {
         out.push('IM', 'intramuscular');
     return out;
 }
+/**
+ * A card that says "start" also answers to "starting" ("starting dose", "starting rate").
+ * Scoped to questions that type the word, so no other question's ranking or word weights move.
+ */
+function startingForm(text) {
+    return /\bstart\b/i.test(text) ? { keywords: ['starting'], whenAny: ['starting'] } : undefined;
+}
 /** Carry the same vocabulary into offline Home search and exported search replays. */
 export function withSearchVocabulary(input) {
     const searchTerms = {};
@@ -318,8 +325,12 @@ export function withSearchVocabulary(input) {
             keywords: bloodstreamTerms,
             whenAny: ['prophylaxis', 'chemoprophylaxis', 'PEP', 'exposure', 'contact'],
         } };
+    // Acute renal failure is the older standard name for acute kidney injury: every card of such a consult answers to it.
+    const akiConsults = new Set(input.consults.filter(c => /acute kidney injury/i.test(c.title)).map(c => c.id));
     for (const n of input.nodes) {
         const keywords = [];
+        if (akiConsults.has(n.treeId))
+            keywords.push('acute renal failure');
         if (n.treeId === 'peds-submersion' && NONFATAL_SUBMERSION.has(n.id))
             keywords.push('nonfatal drowning');
         // The bedside words for the AFib oral step: none of them is how the card itself is written.
@@ -346,10 +357,9 @@ export function withSearchVocabulary(input) {
         keywords.push(...standardAbbreviations(text));
         const moduleTerms = /meningococcal sepsis/i.test(text) && /Waterhouse.Friderichsen/i.test(text)
             ? bloodstreamTerms : undefined;
-        if (keywords.length || moduleTerms)
-            searchTerms[`node:${n.treeId}/${n.id}`] = {
-                keywords, scoped: moduleTerms ? { moduleTerms, whenAny: ['complication', 'sequela', 'sequelae'] } : undefined,
-            };
+        const scoped = moduleTerms ? { moduleTerms, whenAny: ['complication', 'sequela', 'sequelae'] } : startingForm(text);
+        if (keywords.length || scoped)
+            searchTerms[`node:${n.treeId}/${n.id}`] = { keywords, scoped };
     }
     // Keep sibling prophylaxis sections for other organisms distinct.
     for (const p of input.pages ?? []) {
@@ -369,6 +379,10 @@ export function withSearchVocabulary(input) {
         if (/prophylaxis/i.test(section.h) && /\b(meningococcal|meningitidis)\b/i.test(section.h)) {
             searchTerms[`info:${section.p}#${section.a}`] = contactTerms;
         }
+        const starting = startingForm(section.h + ' ' + section.t);
+        const key = `info:${section.p}#${section.a}`;
+        if (starting && !searchTerms[key]?.scoped)
+            searchTerms[key] = { ...searchTerms[key], scoped: starting };
     }
     searchTerms['calc:ob-calculator'] = { keywords: CALCULATOR_TITLE_ALIASES['ob-calculator'] };
     // Re-expansion pulmonary edema: typed with and without the hyphen, and by what was just done to the chest.
