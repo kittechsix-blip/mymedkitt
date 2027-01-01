@@ -87,7 +87,7 @@ export const VIRAL_MYOSITIS_NODES: DecisionNode[] = [
     type: 'info',
     module: 2,
     title: 'BACM Clinical Presentation',
-    body: '**Benign Acute Childhood Myositis (BACM):**\n\nTypical presentation:\n\u2022 **Age:** Peak 5-9 years (range 2-14)\n\u2022 **Sex:** Male predominance (3:1)\n\u2022 **Timing:** 1-7 days after viral prodrome (often influenza)\n\n**Classic Symptoms:**\n\u2022 Sudden-onset bilateral calf pain (90%)\n\u2022 Refusal to walk or "duck waddle" gait\n\u2022 Calf tenderness to palpation\n\u2022 May have resolving URI symptoms\n\n**Key Features:**\n\u2022 Usually afebrile at presentation\n\u2022 Normal neurologic exam\n\u2022 Symmetric involvement\n\u2022 Self-limited (resolves in 3-5 days)',
+    body: '**Benign Acute Childhood Myositis (BACM):**\n\nTypical presentation:\n\u2022 **Age:** Peak 5-9 years (range 2-14)\n\u2022 **Sex:** Male predominance (3:1)\n\u2022 **Timing:** 1-7 days after viral prodrome (often influenza)\n\n**Classic Symptoms:**\n\u2022 Sudden-onset bilateral calf pain (90%)\n\u2022 Refusal to walk or "duck waddle" gait\n\u2022 Calf tenderness to palpation\n\u2022 May have resolving URI symptoms\n\n**Key Features:**\n\u2022 Fever common in the prodrome (81-85%) and may still be present at presentation; fever does not exclude BACM\n\u2022 Normal neurologic exam\n\u2022 Symmetric involvement\n\u2022 Self-limited (resolves in 3-5 days)',
     citation: [1, 5],
     next: 'vm-peds-exclude',
 
