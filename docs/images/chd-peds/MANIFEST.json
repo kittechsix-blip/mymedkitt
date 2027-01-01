@@ -197,7 +197,7 @@
     "license_tag": "Original work, Kittech Six",
     "author": "myMedKitt",
     "art": "AI-generated (Google Gemini)",
-    "modifications": "AI-generated painting (Google Gemini); arrows and labels are original Kittech Six vectors.",
+    "modifications": "AI-generated painting (Google Gemini) made from a written description; arrows and labels are original Kittech Six vectors.",
     "placement": "chd-peds chd-start",
     "retrieval_timestamp": "2026-12-31T21:00:00Z",
     "andy_approval_commit": "Andy, 2026-12-31: \"yes, add the newborn and tetralogy too\"",
@@ -212,6 +212,6 @@
     "placement": "chd-peds chd-tof",
     "retrieval_timestamp": "2026-12-31T21:00:00Z",
     "andy_approval_commit": "Andy, 2026-12-31: \"yes, add the newborn and tetralogy too\"",
-    "sha256": "13088f0afa8a5b668e6689a204ac4922576de1dc0890002685362c62bc878fa7"
+    "sha256": "792e9c53d697085ff1a58970661c2b62b20bc5f1ae1dd1a1fe17e7869dd954b2"
   }
 }

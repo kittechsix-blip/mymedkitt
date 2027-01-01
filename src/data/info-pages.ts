@@ -32820,7 +32820,7 @@ const CHD_IMAGE_CREDITS: InfoPage = {
   subtitle: 'Author, source and license for each picture',
   sections: [
     {
-      body: 'The two real chest films come from Wikimedia Commons and are credited below. The other chest films are drawings made for myMedKitt, not patient films. The heart pictures are AI-made paintings of our own drawings, with labels and arrows added by myMedKitt.',
+      body: 'The two real chest films come from Wikimedia Commons and are credited below. The other chest films are drawings made for myMedKitt, not patient films. The heart pictures are AI-made paintings, mostly painted over our own drawings and one from a written description, with labels and arrows added by myMedKitt.',
     },
     {
       heading: 'Boot-shaped heart.jpg',
