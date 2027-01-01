@@ -125,7 +125,7 @@ export const TETANUS_NODES = [
         type: 'question',
         module: 2,
         title: 'Tetanus-Prone Wound — Vaccination History',
-        body: '**For Tetanus-Prone Wounds:**\n\nBoth vaccine AND TIG may be indicated.\n\n**Key Decision Points:**\n1. Is primary series complete (≥3 doses)?\n2. When was last booster?\n\n**TIG Indications (tetanus-prone wounds):**\n• <3 doses or unknown vaccination history\n• Some experts: immunocompromised patients regardless of history\n\nWhat is the vaccination history?',
+        body: '**For Tetanus-Prone Wounds:**\n\nBoth vaccine AND TIG may be indicated.\n\n**Key Decision Points:**\n1. Is primary series complete (≥3 doses)?\n2. When was last booster?\n\n**TIG Indications (tetanus-prone wounds):**\n• <3 doses or unknown vaccination history\n• HIV infection or severe immunodeficiency with a contaminated wound (including minor wounds): give TIG regardless of vaccination history\n\nWhat is the vaccination history?',
         options: [
             { label: 'Unknown or <3 doses', description: 'TIG + vaccine needed', next: 'tet-prone-incomplete' },
             { label: '≥3 doses, last ≥5 years ago', description: 'Vaccine needed, no TIG', next: 'tet-prone-booster' },

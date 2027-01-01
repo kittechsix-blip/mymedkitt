@@ -62,7 +62,7 @@ export const MALIGNANT_HYPERTHERMIA_NODES = [
         type: 'info',
         module: 2,
         title: 'Cooling',
-        body: '**Cool if the core temperature is above 39 C, or lower if it is rising fast. Stop when it is below 38 C.** [1]\n\n• Measure core temperature, not skin [2]\n• Ice and cold packs cool best. Iced IV saline lowers a 70 kg adult by about 0.5 C per liter, and the volume you can give limits the effect [2]\n• Cold saline irrigation of stomach, bladder or rectum can help [2]\n• Cooling alone does not treat MH: give dantrolene [1]\n\nGeneral heat illness cooling and the temperature to stop at in other conditions: [Hyperthermia](#/tree/hyperthermia-hub)',
+        body: '**Cool if the core temperature is above 39 C, or lower if it is rising fast. Stop when it is below 38 C.** [1]\n\n• Measure core temperature, not skin [2]\n• Ice and cold packs cool best. Iced IV saline lowers a 70 kg adult by about 0.5 C per liter, and the volume you can give limits the effect [2]\n• Cold saline irrigation (gastric, peritoneal or rectal) can be used as appropriate [2]\n• Cooling alone does not treat MH: give dantrolene [1]\n\nGeneral heat illness cooling and the temperature to stop at in other conditions: [Hyperthermia](#/tree/hyperthermia-hub)',
         citation: [1, 2],
         next: 'mh-potassium',
         summary: 'Cool above 39 C or rising fast; stop below 38 C',

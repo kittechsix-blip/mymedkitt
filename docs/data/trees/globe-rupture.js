@@ -5,7 +5,7 @@
 export const GLOBE_RUPTURE_CRITICAL_ACTIONS = [
     { text: 'Protect the eye with a rigid eye shield immediately', nodeId: 'globe-start' },
     { text: 'DO NOT manipulate the eye, remove foreign bodies, or check IOP', nodeId: 'globe-start' },
-    { text: 'Give IV antibiotics (vancomycin 15mg/kg + ceftazidime 50mg/kg)', nodeId: 'globe-antibiotics' },
+    { text: 'Give IV antibiotics (vancomycin 15 mg/kg + ceftazidime 50 mg/kg, max 2 g)', nodeId: 'globe-antibiotics' },
     { text: 'Update tetanus prophylaxis', nodeId: 'globe-tetanus' },
     { text: 'Give anti-emetics to prevent Valsalva-induced IOP spikes', nodeId: 'globe-protect' },
     { text: 'Obtain CT orbits (1-1.5mm thin cuts, no contrast) to confirm diagnosis', nodeId: 'globe-imaging' },
@@ -199,7 +199,7 @@ export const GLOBE_RUPTURE_NODES = [
         type: 'info',
         module: 3,
         title: 'Endophthalmitis Prophylaxis',
-        body: '**IV Antibiotics — Critical for Infection Prevention**\n\nEndophthalmitis rate without prophylaxis: ~6.8%\nWith IV antibiotics + prompt surgery: <1%\n\n**First-Line Regimen:**\n\n| Drug | Dose | Coverage |\n|------|------|----------|\n| [Vancomycin](#/drug/vancomycin/mrsa coverage) | 15 mg/kg IV (max 1.5g) | MRSA, Gram+ |\n| **+ Ceftazidime** | 50 mg/kg IV (max 2g) | Gram-neg, Pseudomonas |\n\n**Alternative:**\n- Vancomycin + Cefepime 2g IV\n\n**PCN Allergy:**\n- Clindamycin 600mg IV + Gentamicin 5mg/kg IV\n\n**Oral Option (if IV not available):**\n- Levofloxacin 500mg PO daily × 7-10 days\n- Moxifloxacin 400mg PO daily (good vitreous penetration)\n\n**High-Risk for Worse Organisms:**\n- Rural/farm injury\n- Organic material (wood, vegetation)\n- IOFB present\n- Delayed presentation [1][2][5]\n\nEstablished infection: [Endophthalmitis](#/tree/endophthalmitis).',
+        body: '**IV Antibiotics — Critical for Infection Prevention**\n\nEndophthalmitis after open globe injury: ~6.8% in one series (not specific to patients without prophylaxis)\nWith IV antibiotics + prompt surgery: <1%\n\n**First-Line Regimen:**\n\n| Drug | Dose | Coverage |\n|------|------|----------|\n| [Vancomycin](#/drug/vancomycin/mrsa coverage) | 15 mg/kg IV (max 1.5g) | MRSA, Gram+ |\n| **+ Ceftazidime** | 50 mg/kg IV (max 2g) | Gram-neg, Pseudomonas |\n\n**Alternative:**\n- Vancomycin + Cefepime 2g IV\n\n**PCN Allergy:**\n- Clindamycin 600mg IV + Gentamicin 5mg/kg IV\n\n**Oral Option (if IV not available):**\n- Levofloxacin 500mg PO daily × 7-10 days\n- Moxifloxacin 400mg PO daily (good vitreous penetration)\n\n**High-Risk for Worse Organisms:**\n- Rural/farm injury\n- Organic material (wood, vegetation)\n- IOFB present\n- Delayed presentation [1][2][5]\n\nEstablished infection: [Endophthalmitis](#/tree/endophthalmitis).',
         citation: [1, 2, 5],
         treatment: {
             firstLine: {
@@ -226,7 +226,7 @@ export const GLOBE_RUPTURE_NODES = [
                 duration: '48-72 hours or until post-op per ophthalmology',
                 notes: 'For severe PCN/cephalosporin allergy. Monitor gentamicin levels and renal function',
             },
-            monitoring: 'Renal function (especially with vancomycin/gentamicin), vancomycin trough 15-20 mcg/mL, signs of endophthalmitis (worsening pain, vision, hypopyon)',
+            monitoring: 'Renal function (especially with vancomycin/gentamicin), vancomycin AUC-guided monitoring per pharmacy if continued (target AUC/MIC 400-600; trough-only 15-20 mg/L targets are no longer recommended), signs of endophthalmitis (worsening pain, vision, hypopyon)',
         },
         next: 'globe-tetanus',
         summary: 'Vancomycin + ceftazidime IV — reduces endophthalmitis from 6.8% to <1%',
