@@ -324,8 +324,11 @@ export function withSearchVocabulary(input: BuildInput): BuildInput {
     keywords: bloodstreamTerms,
     whenAny: ['prophylaxis', 'chemoprophylaxis', 'PEP', 'exposure', 'contact'],
   } };
+  // Acute renal failure is the older standard name for acute kidney injury: every card of such a consult answers to it.
+  const akiConsults = new Set(input.consults.filter(c => /acute kidney injury/i.test(c.title)).map(c => c.id));
   for (const n of input.nodes) {
     const keywords: string[] = [];
+    if (akiConsults.has(n.treeId)) keywords.push('acute renal failure');
     if (n.treeId === 'peds-submersion' && NONFATAL_SUBMERSION.has(n.id)) keywords.push('nonfatal drowning');
     // The bedside words for the AFib oral step: none of them is how the card itself is written.
     if (n.treeId === 'afib-rvr' && n.id === 'afib-oral-preserved') keywords.push('oral load', 'IV to PO', 'drip to oral', 'oral diltiazem', 'oral metoprolol', 'AFib RVR PO');

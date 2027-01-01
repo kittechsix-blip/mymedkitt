@@ -11,6 +11,13 @@
   ],
   "questions": [
     {
+      "q": "acute renal failure high potassium",
+      "expect": [
+        "node:acute-kidney-injury/aki-hyperk"
+      ],
+      "note": "A heading that says High Potassium answers to hyperkalemia; acute renal failure is the older name for acute kidney injury."
+    },
+    {
       "q": "what is max dose of lidocaine in doing awake intubation",
       "expect": [
         "info:vafei-topicalization-guide",

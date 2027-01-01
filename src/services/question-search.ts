@@ -1,5 +1,5 @@
-// @bedside-search-engine 1.10.5
-// @engine-sha256 2001668266531c15027f22323d6ca3bd0889567d97e702fcc0102e32a3df0697
+// @bedside-search-engine 1.10.6
+// @engine-sha256 640d8ba29b37f13636f186dcc3c6172f381c8faae39ba2f1784d6aea01f2a128
 // Vendored from ~/.claude/skills/bedside-search/engine. Do not edit here: change the canonical copy, then run bin/sync-engine.mjs.
 /**
  * Question-aware search for the Home screen (pure, deterministic, offline).
@@ -279,6 +279,12 @@ function rewriteBigrams(ws: string[]): string[] {
   return out;
 }
 
+/** A title that says "High Potassium" names hyperkalemia: a question's "high X" / "low X" is rewritten to the condition, so titles must answer to it too. */
+function conditionsNamed(title: string): string[] {
+  const ws = words(title);
+  return ws.flatMap((w, i) => (w === 'low' || w === 'high' ? (BIGRAMS[`${w} ${ws[i + 1]}`] ?? []).map(stem) : []));
+}
+
 /**
  * Bedside lab shorthand ("K 6.8", "Na 118") names the condition the value implies. The value is a reading, not a topic word,
  * so it is replaced by the condition. Cut-offs are the usual definitions of the condition, used only to read the question.
@@ -553,7 +559,7 @@ export function createQuestionIndex(docs: readonly QDoc[], opts: { synonyms?: re
     const kw = d.keywords.filter((k) => k.length <= 80).flatMap(stems);
     return {
       seq: stems(d.title),
-      title: new Set(titleStems(d.title, d.kind === 'consult')),
+      title: new Set([...titleStems(d.title, d.kind === 'consult'), ...conditionsNamed(d.title)]),
       parent: new Set(HAS_PARENT.has(d.kind) ? [...sub, ...(d.parentTitle ? titleStems(d.parentTitle) : []), ...labelStems(d.moduleLabel)] : []),
       ctx: new Set([...(HAS_PARENT.has(d.kind) ? [] : sub), ...kw].filter((w) => !KIND_WORDS.has(w))),
       text: new Set(d.text ? stems(d.text) : []),
