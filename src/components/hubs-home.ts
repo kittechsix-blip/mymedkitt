@@ -116,6 +116,7 @@ export function renderHubsHome(container: HTMLElement): void {
   const groupsAll = groupByLetter(entries);
   const rail = buildRail(groupsAll.map(g => ({ letter: g.letter })), searchWrap);
   page.appendChild(rail.el);
+  keepRailBelow(rail.el, searchWrap);
 
   const drawList = (list: typeof entries, grouped: boolean): void => {
     grid.textContent = '';
@@ -189,6 +190,21 @@ function scrollToLetter(letter: string, bar: HTMLElement): void {
   const base = s === document.scrollingElement ? 0 : s.getBoundingClientRect().top;
   const top = s.scrollTop + h.getBoundingClientRect().top - base - bar.offsetHeight - 4;
   s.scrollTo({ top: Math.max(0, top), behavior: 'instant' as ScrollBehavior });
+}
+
+/** The letter strip starts under the search bar, never over it; the bar sticks to the top as the list scrolls. */
+function keepRailBelow(rail: HTMLElement, bar: HTMLElement): void {
+  const place = (): void => {
+    if (!rail.isConnected) {
+      window.removeEventListener('scroll', place, true);
+      window.removeEventListener('resize', place);
+      return;
+    }
+    rail.style.top = `${Math.round(Math.max(bar.getBoundingClientRect().bottom, 0)) + 4}px`;
+  };
+  window.addEventListener('scroll', place, { capture: true, passive: true });
+  window.addEventListener('resize', place);
+  requestAnimationFrame(() => { place(); void document.fonts.ready.then(place); });
 }
 
 function buildRail(groups: { letter: string }[], bar: HTMLElement): { el: HTMLElement } {

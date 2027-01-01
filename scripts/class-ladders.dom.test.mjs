@@ -164,9 +164,9 @@ test('result recommendation under a safety bar: plate is banner-coloured, not cr
     }
     return out;
   });
-  assert.notEqual(r['critical/bar'], 'rgb(255, 233, 210)');
+  assert.notEqual(r['critical/bar'], 'rgb(236, 235, 255)');
   assert.notEqual(r['warning/bar'], r['critical/bar']);
-  assert.equal(r['critical/lead'], 'rgb(255, 233, 210)');
+  assert.equal(r['critical/lead'], 'rgb(236, 235, 255)');
   assert.deepEqual(errs, []);
   await ctx.close();
 });

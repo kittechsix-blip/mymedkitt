@@ -226,8 +226,8 @@ function sizeRail(wrap) {
     const top = Math.max(wrap.getBoundingClientRect().top, sc.top + 8);
     const visible = sc.bottom - top - 8;
     const n = rail.querySelectorAll('.specialty-rail__key').length;
-    const clip = visible < n * 17;
-    const h = clip ? Math.max(5, Math.floor(visible / 17)) * 17 + 4 : Math.round(Math.min(sc.height - 16, visible));
+    const clip = visible < n * 14;
+    const h = clip ? Math.max(5, Math.floor(visible / 14)) * 14 + 4 : Math.round(Math.min(sc.height - 16, visible));
     rail.toggleAttribute('data-clip', clip);
     wrap.style.setProperty('--specialty-rail-h', `${h}px`);
 }
