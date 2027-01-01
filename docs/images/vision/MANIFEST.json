@@ -1,0 +1,54 @@
+{
+  "cn3.jpg": {
+    "source_url": "AI-generated (Google Gemini); labels original Kittech Six",
+    "license_tag": "Original work, Kittech Six",
+    "author": "Kittech Six",
+    "retrieval_timestamp": "2027-01-01T00:00:00Z",
+    "andy_approval_commit": "Approved by Andy in chat 2027-01-01 ('approve and push')",
+    "sha256": "6a90484db6bdcdaf06b375b2da8c8623e2ac379c15935cbc4b7923df737b9413",
+    "notes": "AI-generated (Google Gemini) synthetic face, not a patient; labels drawn by us."
+  },
+  "cn6.jpg": {
+    "source_url": "AI-generated (Google Gemini); labels original Kittech Six",
+    "license_tag": "Original work, Kittech Six",
+    "author": "Kittech Six",
+    "retrieval_timestamp": "2027-01-01T00:00:00Z",
+    "andy_approval_commit": "Approved by Andy in chat 2027-01-01 ('approve and push')",
+    "sha256": "59b0b8166d24cd3d21cb989691af09e2c3f468ecd5bfecf389413e80e4504478",
+    "notes": "AI-generated (Google Gemini) synthetic face, not a patient; labels drawn by us."
+  },
+  "cn4.jpg": {
+    "source_url": "AI-generated (Google Gemini); labels original Kittech Six",
+    "license_tag": "Original work, Kittech Six",
+    "author": "Kittech Six",
+    "retrieval_timestamp": "2027-01-01T00:00:00Z",
+    "andy_approval_commit": "Approved by Andy in chat 2027-01-01 ('approve and push')",
+    "sha256": "aaaec960af486cac16c371053d5d42250ac8902081a8f6a2666c531262ce8d1d",
+    "notes": "AI-generated (Google Gemini) synthetic face, not a patient; labels drawn by us."
+  },
+  "ino.jpg": {
+    "source_url": "AI-generated (Google Gemini); labels original Kittech Six",
+    "license_tag": "Original work, Kittech Six",
+    "author": "Kittech Six",
+    "retrieval_timestamp": "2027-01-01T00:00:00Z",
+    "andy_approval_commit": "Approved by Andy in chat 2027-01-01 ('approve and push')",
+    "sha256": "a08af56659b4a8092398b54dc3281c1a85e11c7e104e594c457ea0daaf3c2fad",
+    "notes": "AI-generated (Google Gemini) synthetic face, not a patient; labels drawn by us."
+  },
+  "fields-binocular.jpg": {
+    "source_url": "Original Kittech Six drawing",
+    "license_tag": "Original work, Kittech Six",
+    "author": "Kittech Six",
+    "retrieval_timestamp": "2027-01-01T00:00:00Z",
+    "andy_approval_commit": "Approved by Andy in chat 2027-01-01 ('approve and push')",
+    "sha256": "9dab5639c391ec6dafd89c4c52da6faf8ce1b491f696bb9739bc50d1c5116356"
+  },
+  "fields-monocular.jpg": {
+    "source_url": "Original Kittech Six drawing",
+    "license_tag": "Original work, Kittech Six",
+    "author": "Kittech Six",
+    "retrieval_timestamp": "2027-01-01T00:00:00Z",
+    "andy_approval_commit": "Approved by Andy in chat 2027-01-01 ('approve and push')",
+    "sha256": "d2c7fa276588b8fe3c8b4180c522bf634c8966aaf2ce1226d2f8fc10b25ab9e7"
+  }
+}

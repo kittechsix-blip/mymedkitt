@@ -141,6 +141,9 @@ export const DOUBLE_VISION_HUB_NODES = [
     },
     {
         id: 'dblv-stroke',
+        images: [
+            { src: 'images/vision/ino.jpg', alt: 'Right internuclear ophthalmoplegia on left gaze: the right eye does not move in.', caption: 'Right internuclear ophthalmoplegia', belowDetails: true },
+        ],
         type: 'result',
         module: 3,
         title: 'Stroke Signs — Call the Stroke Team',
@@ -153,6 +156,10 @@ export const DOUBLE_VISION_HUB_NODES = [
     },
     {
         id: 'dblv-pupil',
+        images: [
+            { src: 'images/vision/cn3.jpg', alt: 'Right third nerve palsy: the right eye rests out and slightly down with a large pupil, lid held up.', caption: 'Right third nerve palsy', belowDetails: true },
+            { src: 'images/vision/cn6.jpg', alt: 'Right sixth nerve palsy on right gaze: the right eye does not move out.', caption: 'Right sixth nerve palsy', belowDetails: true },
+        ],
         type: 'result',
         module: 3,
         title: 'Nerve Palsy — Image for the Cause',

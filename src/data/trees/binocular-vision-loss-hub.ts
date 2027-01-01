@@ -71,6 +71,9 @@ export const BINOCULAR_VISION_LOSS_HUB_NODES: DecisionNode[] = [
   },
   {
     id: 'bvl-ask',
+    images: [
+      { src: 'images/vision/fields-binocular.jpg', alt: 'Visual field loss in both eyes by lesion site: chiasm, right brain, left brain, both occipital lobes.', caption: 'Field loss by site of the lesion' },
+    ],
     type: 'info',
     module: 2,
     title: 'Binocular Vision Loss — Five Questions',

@@ -188,6 +188,9 @@ export const DIPLOPIA_NODES = [
     // =====================================================================
     {
         id: 'diplopia-cn3-start',
+        images: [
+            { src: 'images/vision/cn3.jpg', alt: 'Right third nerve palsy: the right eye rests out and slightly down with a large pupil, lid held up.', caption: 'Right third nerve palsy' },
+        ],
         type: 'info',
         module: 2,
         title: 'CN III Palsy Overview',
@@ -318,6 +321,9 @@ export const DIPLOPIA_NODES = [
     // =====================================================================
     {
         id: 'diplopia-cn4-start',
+        images: [
+            { src: 'images/vision/cn4.jpg', alt: 'Right fourth nerve palsy: head tilted to the left.', caption: 'Right fourth nerve palsy' },
+        ],
         type: 'info',
         module: 3,
         title: 'CN IV Palsy Overview',
@@ -369,6 +375,9 @@ export const DIPLOPIA_NODES = [
     // =====================================================================
     {
         id: 'diplopia-cn6-start',
+        images: [
+            { src: 'images/vision/cn6.jpg', alt: 'Right sixth nerve palsy on right gaze: the right eye does not move out.', caption: 'Right sixth nerve palsy' },
+        ],
         type: 'info',
         module: 4,
         title: 'CN VI Palsy Overview',
@@ -486,6 +495,9 @@ export const DIPLOPIA_NODES = [
     // =====================================================================
     {
         id: 'diplopia-ino',
+        images: [
+            { src: 'images/vision/ino.jpg', alt: 'Right internuclear ophthalmoplegia on left gaze: the right eye does not move in.', caption: 'Right internuclear ophthalmoplegia' },
+        ],
         type: 'info',
         module: 5,
         title: 'Internuclear Ophthalmoplegia (INO)',

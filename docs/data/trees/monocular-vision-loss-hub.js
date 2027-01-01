@@ -45,6 +45,9 @@ export const MONOCULAR_VISION_LOSS_HUB_NODES = [
     },
     {
         id: 'mvl-ask',
+        images: [
+            { src: 'images/vision/fields-monocular.jpg', alt: 'One-eye field loss compared with a left field cut in both eyes.', caption: 'One eye, or a field cut in both' },
+        ],
         type: 'info',
         module: 2,
         title: 'Ask \u2014 Five Sorting Questions',
