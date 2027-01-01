@@ -505,6 +505,7 @@ export const CONSULT_LIST = {
     'bradycardia-hub': { prefix: 'BRADYCARDIA_HUB', entryNodeId: 'brdy-start', categoryId: 'emergency-medicine', type: 'hub', load: () => import('./trees/bradycardia-hub.js') },
     'cough-hub': { prefix: 'COUGH_HUB', entryNodeId: 'cough-start', categoryId: 'emergency-medicine', type: 'hub', load: () => import('./trees/cough-hub.js') },
     'diarrhea-hub': { prefix: 'DIARRHEA_HUB', entryNodeId: 'dhub-start', categoryId: 'emergency-medicine', type: 'hub', load: () => import('./trees/diarrhea-hub.js') },
+    'binocular-vision-loss-hub': { prefix: 'BINOCULAR_VISION_LOSS_HUB', entryNodeId: 'bvl-start', categoryId: 'emergency-medicine', type: 'hub', load: () => import('./trees/binocular-vision-loss-hub.js') },
     'double-vision-hub': { prefix: 'DOUBLE_VISION_HUB', entryNodeId: 'dblv-start', categoryId: 'emergency-medicine', type: 'hub', load: () => import('./trees/double-vision-hub.js') },
     'extremity-pain-hub': { prefix: 'EXTREMITY_PAIN_HUB', entryNodeId: 'limb-start', categoryId: 'emergency-medicine', type: 'hub', load: () => import('./trees/extremity-pain-hub.js') },
     'clonidine-toxicity': { prefix: 'CLONIDINE_TOXICITY', entryNodeId: 'clon-start', categoryId: 'toxicology', load: () => import('./trees/clonidine-toxicity.js') },

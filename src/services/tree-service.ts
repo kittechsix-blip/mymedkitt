@@ -152,6 +152,7 @@ const LOCAL_TREE_OVERRIDES = new Set([
   'cough-hub',
   'diarrhea-hub',
   'double-vision-hub',
+  'binocular-vision-loss-hub',
   'extremity-pain-hub',
   'hemoptysis-hub',
   'hyperthermia-hub',

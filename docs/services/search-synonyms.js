@@ -4,6 +4,8 @@
  */
 /** Alternative names that should resolve directly in the Home title lookup. */
 export const CONSULT_TITLE_ALIASES = {
+    'binocular-vision-loss-hub': ['binocular vision loss', 'vision loss in both eyes', 'blind in both eyes', 'homonymous hemianopia', 'field cut', 'cortical blindness'],
+    'double-vision-hub': ['double vision', 'seeing double', 'seeing two', 'binocular diplopia', 'monocular diplopia'],
     'anemia-workup': ['anemia', 'low hemoglobin', 'low H&H', 'low hematocrit', 'microcytic anemia', 'macrocytic anemia', 'normocytic anemia', 'iron deficiency', 'iron deficiency anemia', 'IDA', 'B12 deficiency', 'pernicious anemia', 'thalassemia trait', 'Mentzer', 'Ganzoni', 'IV iron', 'ferritin', 'TSAT', 'pancytopenia workup'],
     'clonidine-toxicity': ['clonidine overdose', 'guanfacine overdose', 'clonidine ingestion', 'guanfacine ingestion', 'Catapres', 'Intuniv'],
     'pediatric-bradycardia': ['pediatric bradycardia', 'bradycardia in a child', 'infant bradycardia', 'congenital heart block'],

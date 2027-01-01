@@ -55,6 +55,7 @@ export const TOOLBAR_OVERFLOW: ReadonlySet<string> = new Set<string>([
   'cough-hub',
   'diarrhea-hub',
   'double-vision-hub',
+  'binocular-vision-loss-hub',
   'extremity-pain-hub',
   'hemoptysis-hub',
   'hip-pain-hub',
@@ -3962,6 +3963,15 @@ export const TOOLBAR_CONFIGS: Record<string, ToolbarItem[]> = {
     { id: 'dhub-rehydrate', label: 'Rehydrate', icon: '💧', action: 'jump', target: 'dhub-shock' },
     { id: 'dhub-travel', label: 'Travel', icon: '🧮', action: 'calculator', target: 'ti-empiric-tx' },
     { id: 'dhub-stop-btn', label: 'Stop', icon: '🛑', action: 'overlay', target: 'dhub-stop' },
+  ],
+  'binocular-vision-loss-hub': [
+    { id: 'bvl-ask-btn', label: 'Ask', icon: '❓', action: 'jump', target: 'bvl-ask', pinned: true },
+    { id: 'bvl-ddx-btn', label: 'Differential', icon: '🔀', action: 'jump', target: 'bvl-ddx', pinned: true },
+    { id: 'bvl-workup-btn', label: 'Workup', icon: '🧪', action: 'jump', target: 'bvl-workup', pinned: true },
+    { id: 'bvl-triage-btn', label: 'Rule In/Out', icon: '🔍', action: 'jump', target: 'bvl-triage', pinned: true },
+    { id: 'steps', label: 'Steps', icon: '📋', action: 'overlay', target: 'bvl-steps' },
+    { id: 'stop', label: 'Stop', icon: '🛑', action: 'overlay', target: 'bvl-stop' },
+    { id: 'bvl-nihss', label: 'NIHSS', icon: '🧮', action: 'calculator', target: 'nihss' },
   ],
   'double-vision-hub': [
     { id: 'dblv-ask-btn', label: 'Ask', icon: '❓', action: 'jump', target: 'dblv-ask', pinned: true },

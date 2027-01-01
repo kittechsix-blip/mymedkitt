@@ -79,6 +79,7 @@ const CROSS_LISTINGS = {
   'pediatric-bradycardia': [{ categoryId: 'cardiology', displayTitle: null, displaySubtitle: null, entryNodeId: 'pbr-start' }],
   'emergency-pacing': [{ categoryId: 'critical-care', displayTitle: null, displaySubtitle: null, entryNodeId: 'epace-start' }, { categoryId: 'procedures', displayTitle: null, displaySubtitle: null, entryNodeId: 'epace-start' }],
   'extremity-pain-hub': [{ categoryId: 'orthopedics', displayTitle: null, displaySubtitle: null, entryNodeId: 'limb-start' }],
+  'binocular-vision-loss-hub': [{ categoryId: 'ophthalmology', displayTitle: null, displaySubtitle: null, entryNodeId: 'bvl-start' }, { categoryId: 'neurology', displayTitle: null, displaySubtitle: null, entryNodeId: 'bvl-start' }],
   'double-vision-hub': [{ categoryId: 'ophthalmology', displayTitle: null, displaySubtitle: null, entryNodeId: 'dblv-start' }, { categoryId: 'neurology', displayTitle: null, displaySubtitle: null, entryNodeId: 'dblv-start' }],
   'diarrhea-hub': [{ categoryId: 'gastroenterology', displayTitle: null, displaySubtitle: null, entryNodeId: 'dhub-start' }],
   'cough-hub': [{ categoryId: 'critical-care', displayTitle: null, displaySubtitle: null, entryNodeId: 'cough-start' }],
