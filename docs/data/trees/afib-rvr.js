@@ -277,7 +277,7 @@ export const AFIB_RVR_NODES = [
         type: 'info',
         module: 2,
         title: 'Synchronized Cardioversion Protocol',
-        body: 'SYNCHRONIZED CARDIOVERSION PROTOCOL\n\n1. PREPARATION\n\u2022 Confirm synchronization is enabled on defibrillator\n\u2022 Apply pads: anterior/lateral placement preferred (EPIC trial)\n\u2022 Hyperinflation may impair conduction \u2014 cardiovert at end-expiration if possible\n\n2. SEDATION\n\u2022 Midazolam 3\u20135 mg IV bolus, additional 2 mg q2min PRN to adequate sedation\n\u2022 Alternative: MidaKet for patients resistant to midazolam\n\u2022 Flumazenil 0.5\u20131 mg IV available for reversal\n\n3. CARDIOVERSION\n\u2022 Start at 200J biphasic (use maximal energy available)\n\u2022 Escalate energy if initial attempt unsuccessful\n\n4. POST-CARDIOVERSION\n\u2022 Consider [Amiodarone](#/drug/amiodarone/a-fib rate control) to maintain sinus rhythm (150mg IV bolus, then 1 mg/min infusion)\n\u2022 Consider IV [Magnesium Sulfate](#/drug/magnesium-sulfate) 2\u20134g to enhance cardioversion success\n\u2022 If cardioversion not immediately feasible, IV [Amiodarone](#/drug/amiodarone/a-fib rate control) may be used as temporizing measure',
+        body: 'SYNCHRONIZED CARDIOVERSION PROTOCOL\n\n1. PREPARATION\n\u2022 Confirm synchronization is enabled on defibrillator\n\u2022 Apply pads: anterior/lateral placement preferred (EPIC trial)\n\u2022 Hyperinflation may impair conduction \u2014 cardiovert at end-expiration if possible\n\n2. SEDATION\n\u2022 Midazolam 3\u20135 mg IV bolus, additional 2 mg q2min PRN to adequate sedation\n\u2022 Alternative: MidaKet for patients resistant to midazolam\n\u2022 Flumazenil available for reversal: 0.2 mg IV over 15 s, repeat 0.2 mg every 60 s as needed, max 1 mg total\n\n3. CARDIOVERSION\n\u2022 Start at 200J biphasic (use maximal energy available)\n\u2022 Escalate energy if initial attempt unsuccessful\n\n4. POST-CARDIOVERSION\n\u2022 Consider [Amiodarone](#/drug/amiodarone/a-fib rate control) to maintain sinus rhythm (150mg IV bolus, then 1 mg/min infusion)\n\u2022 Consider IV [Magnesium Sulfate](#/drug/magnesium-sulfate) 2\u20134g to enhance cardioversion success\n\u2022 If cardioversion not immediately feasible, IV [Amiodarone](#/drug/amiodarone/a-fib rate control) may be used as temporizing measure',
         citation: [1, 2, 5],
         treatment: {
             firstLine: {
@@ -316,7 +316,7 @@ export const AFIB_RVR_NODES = [
                 dose: '150 mg bolus, then 1 mg/min infusion',
                 route: 'IV',
                 frequency: 'Continuous infusion',
-                duration: 'Until critical illness resolves',
+                duration: '1 mg/min for 6 h, then reduce to 0.5 mg/min; continue until critical illness resolves or oral amiodarone is started',
                 notes: 'Continue infusion to prevent AF recurrence. May re-bolus 150 mg PRN.',
             },
             monitoring: 'Continuous cardiac monitoring for AF recurrence. Treat underlying precipitants (sepsis, PE, electrolyte abnormalities).',
@@ -330,14 +330,14 @@ export const AFIB_RVR_NODES = [
         type: 'info',
         module: 3,
         title: 'First-Line Rate Control Agents',
-        body: 'FIRST-LINE AGENTS FOR RATE CONTROL\n\nBeta-Blockers (Class 1 recommendation):\n\u2022 [Metoprolol](#/drug/metoprolol) \u2014 2.5\u20135 mg IV q5min, up to 15 mg total\n\u2022 [Esmolol](#/drug/esmolol) \u2014 Ultra-short-acting, ideal when rapid titration needed\n\u2022 Safe in COPD (multiple studies confirm no adverse respiratory effects)\n\u2022 Preferred in CAD or compensated HFrEF\n\u2022 Use cautiously in decompensated heart failure\n\nCalcium Channel Blockers:\n\u2022 [Diltiazem](#/drug/diltiazem) \u2014 0.25 mg/kg IV bolus, onset within minutes\n\u2022 [Verapamil](#/drug/verapamil) \u2014 Alternative CCB, less commonly used\n\u2022 90% rate control vs 74% with amiodarone or digoxin\n\u2022 \u26a0\ufe0f CONTRAINDICATED if EF \u226440% or decompensated HF (Class 3: Harm)\n\u2022 Obtain echo or check history for EF if unknown\n\nAdjunctive:\n\u2022 IV [Magnesium Sulfate](#/drug/magnesium-sulfate) \u2014 Reasonable to add (Class 2a). Blocks slow Ca channels at AV node with minimal toxicity.\n\n\u26a0\ufe0f Do NOT combine beta-blockers with calcium channel blockers \u2014 risk of synergistic hypotension.',
+        body: 'FIRST-LINE AGENTS FOR RATE CONTROL\n\nBeta-Blockers (Class 1 recommendation):\n\u2022 [Metoprolol](#/drug/metoprolol) \u2014 2.5\u20135 mg IV q5min, up to 15 mg total\n\u2022 [Esmolol](#/drug/esmolol) \u2014 Ultra-short-acting, ideal when rapid titration needed\n\u2022 COPD: cardioselective agents (metoprolol, esmolol) are usually tolerated, but selectivity is not absolute. Use the lowest effective dose, avoid in active bronchospasm or asthma, and have a bronchodilator available\n\u2022 Preferred in CAD or compensated HFrEF\n\u2022 Use cautiously in decompensated heart failure\n\nCalcium Channel Blockers:\n\u2022 [Diltiazem](#/drug/diltiazem) \u2014 0.25 mg/kg IV bolus, onset within minutes\n\u2022 [Verapamil](#/drug/verapamil) \u2014 Alternative CCB, less commonly used\n\u2022 90% rate control vs 74% with amiodarone or digoxin\n\u2022 \u26a0\ufe0f CONTRAINDICATED if EF \u226440% or decompensated HF (Class 3: Harm)\n\u2022 Obtain echo or check history for EF if unknown\n\nAdjunctive:\n\u2022 IV [Magnesium Sulfate](#/drug/magnesium-sulfate) \u2014 Reasonable to add (Class 2a). Blocks slow Ca channels at AV node with minimal toxicity.\n\n\u26a0\ufe0f Do NOT combine beta-blockers with calcium channel blockers \u2014 risk of synergistic hypotension.',
         citation: [1, 2, 4],
         treatment: {
             firstLine: {
                 drug: 'Diltiazem',
                 dose: '0.25 mg/kg',
                 route: 'IV',
-                frequency: 'Bolus, may repeat in 15 min',
+                frequency: 'Bolus over 2 min; if response inadequate after 15 min, second bolus 0.35 mg/kg over 2 min',
                 duration: 'Until rate controlled',
                 notes: 'Onset within minutes. 90% rate control. Contraindicated if EF ≤40% or decompensated HF.',
             },

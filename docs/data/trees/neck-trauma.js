@@ -41,7 +41,7 @@ export const NECK_TRAUMA_NODES = [
         type: 'question',
         module: 2,
         title: 'Penetrating Neck Trauma — Zone Assessment',
-        body: '**Anatomic Zones of the Neck:**\n\n| Zone | Boundaries | Key Structures |\n|------|------------|----------------|\n| **I** | Clavicles to cricoid | Subclavian vessels, thoracic duct, lung apex, esophagus |\n| **II** | Cricoid to angle of mandible | Carotid, jugular, trachea, esophagus, larynx |\n| **III** | Angle of mandible to skull base | Distal carotid, vertebral arteries, pharynx |\n\n**Zone II:** Most exposed, easiest surgical access\n**Zone I & III:** More difficult exposure, often need angiography\n\n**Modern approach:** CTA for ALL stable penetrating injuries (regardless of zone)\n\n**What zone is the injury?** [1][3]',
+        body: '**Anatomic Zones of the Neck:**\n\n| Zone | Boundaries | Key Structures |\n|------|------------|----------------|\n| **I** | Clavicles to cricoid | Subclavian vessels, thoracic duct, lung apex, esophagus |\n| **II** | Cricoid to angle of mandible | Carotid, jugular, trachea, esophagus, larynx |\n| **III** | Angle of mandible to skull base | Distal carotid, vertebral arteries, pharynx |\n\n**Zone II:** Most exposed, easiest surgical access\n**Zone I & III:** More difficult exposure, often need angiography\n\n**Modern approach ("no-zone"):** hard signs go to the OR; soft signs or any suspicion of injury get CTA regardless of zone; patients with no hard or soft signs can be observed with serial exams without imaging (keep a low threshold for CTA in Zone I and transcervical gunshot wounds)\n\n**What zone is the injury?** [1][3]',
         options: [
             { label: 'Zone I (below cricoid)', description: 'Near clavicle/thoracic outlet', next: 'nt-zone1' },
             { label: 'Zone II (cricoid to mandible)', description: 'Mid-neck, most common', next: 'nt-zone2' },
@@ -99,7 +99,7 @@ export const NECK_TRAUMA_NODES = [
         options: [
             { label: 'Hard signs present', description: 'Active bleeding, expanding hematoma, shock', next: 'nt-or-now', urgency: 'critical' },
             { label: 'Soft signs only', description: 'Stable hematoma, voice change, dysphagia', next: 'nt-cta' },
-            { label: 'No hard or soft signs', description: 'Asymptomatic penetrating injury', next: 'nt-cta' },
+            { label: 'No hard or soft signs', description: 'Asymptomatic penetrating injury: observe with serial exams, CTA if any sign develops', next: 'nt-observation' },
         ],
         citation: [2, 5],
     },

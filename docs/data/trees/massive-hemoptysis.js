@@ -61,7 +61,7 @@ export const MASSIVE_HEMOPTYSIS_NODES = [
         type: 'info',
         module: 1,
         title: 'Stable Patient Workup',
-        body: '**CT Chest with IV Contrast** (bronchial artery protocol preferred)\n• CT before bronchoscopy has superior yield (~75% vs ~50%) [2]\n• Identifies source, etiology, bronchial artery anatomy for IR\n\n**While awaiting CT:**\n• Continuous SpO₂ monitoring\n• Have airway equipment ready\n• Position patient if side known\n• Start [TXA](#/drug/tranexamic-acid/hemoptysis) empirically\n\n**Low threshold to escalate** — edema/clot can compromise airway rapidly [1][2]',
+        body: '**CT Chest with IV Contrast** (bronchial artery protocol preferred)\n• CT first: comparable to bronchoscopy for locating the bleeding site (70% vs 73%) and far better at identifying the cause (77% vs 8%) [2]\n• Identifies source, etiology, bronchial artery anatomy for IR\n\n**While awaiting CT:**\n• Continuous SpO₂ monitoring\n• Have airway equipment ready\n• Position patient if side known\n• Start [TXA](#/drug/tranexamic-acid/hemoptysis) empirically\n\n**Low threshold to escalate** — edema/clot can compromise airway rapidly [1][2]',
         citation: [1, 2],
         next: 'hemo-medical-start',
         summary: 'CTA bronchial artery protocol before bronchoscopy (75% vs 50% yield) — start TXA empirically, low threshold to escalate',
