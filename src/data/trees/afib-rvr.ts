@@ -345,7 +345,7 @@ export const AFIB_RVR_NODES: DecisionNode[] = [
         dose: '150 mg bolus, then 1 mg/min infusion',
         route: 'IV',
         frequency: 'Continuous infusion',
-        duration: 'Until critical illness resolves',
+        duration: '1 mg/min for 6 h, then reduce to 0.5 mg/min; continue until critical illness resolves or oral amiodarone is started',
         notes: 'Continue infusion to prevent AF recurrence. May re-bolus 150 mg PRN.',
       },
       monitoring: 'Continuous cardiac monitoring for AF recurrence. Treat underlying precipitants (sepsis, PE, electrolyte abnormalities).',
