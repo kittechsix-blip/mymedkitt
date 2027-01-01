@@ -95,7 +95,7 @@ Next: [bedside exam](#/node/mucor-exam).`,
 
 **PALATE** (open the mouth, look at the hard palate): black or necrotic ulcer [2].
 
-**FACE:** one-sided swelling or pain; **cheek or upper lip numbness** can be early nerve invasion [9].
+**FACE:** one-sided swelling or pain are the most reliable early symptoms; **cheek or upper lip numbness** signals nerve involvement and more advanced disease, so its absence does not reassure [9].
 
 **EYE:** ptosis, proptosis, reduced eye movement, reduced vision, black discharge [2]. Test every cranial nerve and each eye alone.
 
