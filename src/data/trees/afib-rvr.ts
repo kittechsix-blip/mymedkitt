@@ -368,7 +368,7 @@ export const AFIB_RVR_NODES: DecisionNode[] = [
         drug: 'Diltiazem',
         dose: '0.25 mg/kg',
         route: 'IV',
-        frequency: 'Bolus, may repeat in 15 min',
+        frequency: 'Bolus over 2 min; if response inadequate after 15 min, second bolus 0.35 mg/kg over 2 min',
         duration: 'Until rate controlled',
         notes: 'Onset within minutes. 90% rate control. Contraindicated if EF ≤40% or decompensated HF.',
       },
