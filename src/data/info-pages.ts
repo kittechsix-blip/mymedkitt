@@ -33,6 +33,7 @@ import { ACUTE_KIDNEY_INJURY_INFO_PAGES } from './new-content/acute-kidney-injur
 import { DECOMPENSATED_CIRRHOSIS_INFO_PAGES } from './new-content/decompensated-cirrhosis-info.js';
 import { ECZEMA_CONTACT_DERMATITIS_INFO_PAGES } from './new-content/eczema-contact-dermatitis-info.js';
 import { DIALYSIS_COMPLICATIONS_INFO_PAGES } from './new-content/dialysis-complications-info.js';
+import { ANEMIA_WORKUP_INFO_PAGES } from './new-content/anemia-workup-info.js';
 import { ELDER_MISTREATMENT_INFO_PAGES } from './new-content/elder-mistreatment-info.js';
 import { ESOPHAGEAL_RUPTURE_INFO_PAGES } from './new-content/esophageal-rupture-info.js';
 import { HERPES_ZOSTER_INFO_PAGES } from './new-content/herpes-zoster-info.js';
@@ -32978,6 +32979,7 @@ export const INFO_PAGES: Record<string, InfoPage> = {
   ...DECOMPENSATED_CIRRHOSIS_INFO_PAGES,
   ...ECZEMA_CONTACT_DERMATITIS_INFO_PAGES,
   ...DIALYSIS_COMPLICATIONS_INFO_PAGES,
+  ...ANEMIA_WORKUP_INFO_PAGES,
   'battery-xray-credits': {
     id: 'battery-xray-credits',
     title: 'Button Battery X-ray: Image Credits',

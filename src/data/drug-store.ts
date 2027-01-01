@@ -39,6 +39,7 @@ import { ADDITIONS_STIMULANT_TOXICITY } from './new-content/stimulant-toxicity-d
 import { DRUGS_TMJ_DISORDER, ADDITIONS_TMJ_DISORDER } from './new-content/tmj-disorder-drugs.js';
 import { DRUGS_URTICARIA, ADDITIONS_URTICARIA } from './new-content/urticaria-drugs.js';
 import { DRUGS_VAGINITIS, ADDITIONS_VAGINITIS } from './new-content/vaginitis-drugs.js';
+import { DRUGS_ANEMIA_WORKUP } from './new-content/anemia-workup-drugs.js';
 import { DRUGS_PAROTITIS_MUMPS, ADDITIONS_PAROTITIS_MUMPS } from './new-content/parotitis-mumps-drugs.js';
 
 export interface WeightCalc {
@@ -15968,6 +15969,7 @@ export const ALL_DRUGS: DrugEntry[] = [
   ...DRUGS_TMJ_DISORDER,
   ...DRUGS_URTICARIA,
   ...DRUGS_VAGINITIS,
+  ...DRUGS_ANEMIA_WORKUP,
 ];
 
 // Additive dosing rows from the new-content modules. Existing doses are never edited or removed.

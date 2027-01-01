@@ -60,7 +60,7 @@ export const PEPTIC_ULCER_DISEASE_NODES = [
         type: 'question',
         module: 1,
         title: 'Alarm signs or age 60 and older?',
-        body: '**Endoscopy first** [1][2]\n\n• Age 60 or older with new dyspepsia\n• Trouble swallowing\n• Weight loss\n• Any GI bleeding\n\n**Also weigh, case by case, under 60** [1]\n\n• Anemia, persistent vomiting, or a mass\n• Family history of upper GI cancer, or childhood in a high-risk region for gastric cancer\n\nCannot swallow saliva: [food bolus](#/tree/esophageal-food-bolus).',
+        body: '**Endoscopy first** [1][2]\n\n• Age 60 or older with new dyspepsia\n• Trouble swallowing\n• Weight loss\n• Any GI bleeding\n\n**Also weigh, case by case, under 60** [1]\n\n• Anemia, persistent vomiting, or a mass\n• Family history of upper GI cancer, or childhood in a high-risk region for gastric cancer\n\nLow hemoglobin: [Anemia Workup](#/tree/anemia-workup)\n\nCannot swallow saliva: [food bolus](#/tree/esophageal-food-bolus).',
         citation: [1, 2],
         options: [
             { label: 'Yes', next: 'pud-scope', urgency: 'urgent' },

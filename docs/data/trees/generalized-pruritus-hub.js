@@ -38,7 +38,7 @@ const DDX_BODY = [
     dx('Cholestasis of pregnancy', 'pregnant with itch and no primary rash', 'serum bile acids and transaminases [7]', c('pregnancy-liver-disease')),
     dx('Diabetes', 'thirst, urination, skin infections', 'glucose and HbA1c', 'No consult yet \u2014 first steps: fingerstick glucose, then primary care follow-up'),
     dx('Intrahepatic cholestasis', 'cholestatic liver tests with no dilated duct; drug or liver disease', 'liver tests, ultrasound without obstruction', at('hepatitis', 'hep-intrahepatic')),
-    dx('Iron deficiency or polycythemia', 'fatigue, or itch after a hot shower with a high hematocrit', 'CBC and ferritin [6]', 'No consult yet \u2014 first steps: CBC and ferritin, then primary care or hematology'),
+    dx('Iron deficiency or polycythemia', 'fatigue, or itch after a hot shower with a high hematocrit', 'CBC and ferritin [6]', 'No consult yet \u2014 first steps: CBC and ferritin, then primary care or hematology · [Iron deficiency](#/tree/anemia-workup/node/anemia-iron)'),
     dx('Kidney failure', 'dialysis patient or advanced chronic kidney disease, missed dialysis', 'creatinine, urea, potassium, dialysis history', at('hd-emergencies', 'hd-uremia-main')),
     dx('Lymphoma or other cancer', 'weight loss, night sweats, fever, lymph nodes', 'CBC, LDH, chest imaging, lymph node exam [6]', c('oncological-emergencies')),
     dx('Thyroid disease', 'heat or cold intolerance, weight change, goiter', 'TSH [6]', c('thyroid')),

@@ -257,7 +257,7 @@ export const HD_EMERGENCIES_NODES: DecisionNode[] = [
     type: 'question',
     module: 5,
     title: 'Uremic Emergency Type',
-    body: '**Uremic manifestations:**\n\n**Neurologic:**\n• Encephalopathy (AMS, asterixis, myoclonus)\n• Seizures\n• Peripheral neuropathy\n\n**Cardiovascular:**\n• Uremic pericarditis\n• Accelerated atherosclerosis\n\n**Hematologic:**\n• Platelet dysfunction → bleeding\n• Anemia of chronic disease\n\n**GI:**\n• Uremic gastritis\n• GI bleeding\n\nWhat is the primary uremic manifestation?',
+    body: '**Uremic manifestations:**\n\n**Neurologic:**\n• Encephalopathy (AMS, asterixis, myoclonus)\n• Seizures\n• Peripheral neuropathy\n\n**Cardiovascular:**\n• Uremic pericarditis\n• Accelerated atherosclerosis\n\n**Hematologic:**\n• Platelet dysfunction → bleeding\n• Anemia of chronic disease\n• Low hemoglobin: [Anemia Workup](#/tree/anemia-workup)\n\n**GI:**\n• Uremic gastritis\n• GI bleeding\n\nWhat is the primary uremic manifestation?',
     citation: [11],
     options: [
       { label: 'Encephalopathy / AMS', description: 'Confusion, asterixis, seizures', next: 'hd-uremic-encephalopathy' },

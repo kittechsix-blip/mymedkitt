@@ -150,7 +150,7 @@ export const IBD_FLARE_NODES: DecisionNode[] = [
     type: 'info',
     module: 4,
     title: 'ED Workup',
-    body: '**Standard IBD Flare Workup:**\n\n**Labs:**\n• CBC — anemia, leukocytosis\n• CMP — dehydration, electrolytes\n• ESR, CRP — inflammatory markers\n• Albumin — nutritional status, severity marker\n• LFTs — if on immunomodulators\n\n**Stool studies (CRITICAL):**\n• **C. difficile** — test ALL IBD flares\n   - High risk on immunosuppression\n   - Can mimic or trigger flare\n• Stool culture\n• Consider CMV if steroid-refractory\n\n**Imaging:**\n• AXR if obstruction concern (toxic megacolon screening)\n• CT abdomen/pelvis if: abscess, perforation, or obstruction suspected\n\n**Do NOT scope in ED** — perforation risk if severe. [1][2]',
+    body: '**Standard IBD Flare Workup:**\n\n**Labs:**\n• CBC — anemia, leukocytosis\n• Low hemoglobin: [Anemia Workup](#/tree/anemia-workup)\n• CMP — dehydration, electrolytes\n• ESR, CRP — inflammatory markers\n• Albumin — nutritional status, severity marker\n• LFTs — if on immunomodulators\n\n**Stool studies (CRITICAL):**\n• **C. difficile** — test ALL IBD flares\n   - High risk on immunosuppression\n   - Can mimic or trigger flare\n• Stool culture\n• Consider CMV if steroid-refractory\n\n**Imaging:**\n• AXR if obstruction concern (toxic megacolon screening)\n• CT abdomen/pelvis if: abscess, perforation, or obstruction suspected\n\n**Do NOT scope in ED** — perforation risk if severe. [1][2]',
     next: 'ibd-start',
     citation: [1, 2],
   },

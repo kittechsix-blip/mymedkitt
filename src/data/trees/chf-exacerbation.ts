@@ -264,7 +264,7 @@ export const CHF_EXACERBATION_NODES: DecisionNode[] = [
     type: 'result',
     module: 3,
     title: 'Warm & Dry — No Acute Decompensation',
-    body: 'Patient is euvolemic with adequate perfusion — this is NOT acute CHF exacerbation.\n\n**Possible scenarios:**\n- Chronic stable CHF presenting for other reason\n- Symptoms resolved prior to ED arrival\n- Alternative diagnosis (COPD, anxiety, anemia)\n\n**Management:**\n- Outpatient optimization of CHF medications\n- Cardiology follow-up if not recent\n- Address actual presenting complaint\n- Daily weight monitoring education',
+    body: 'Patient is euvolemic with adequate perfusion — this is NOT acute CHF exacerbation.\n\n**Possible scenarios:**\n- Chronic stable CHF presenting for other reason\n- Symptoms resolved prior to ED arrival\n- Alternative diagnosis (COPD, anxiety, anemia)\n- Low hemoglobin: [Anemia Workup](#/tree/anemia-workup)\n\n**Management:**\n- Outpatient optimization of CHF medications\n- Cardiology follow-up if not recent\n- Address actual presenting complaint\n- Daily weight monitoring education',
     recommendation: 'Outpatient management. Ensure CHF medications optimized. Cardiology follow-up.',
     confidence: 'recommended',
     citation: [1],

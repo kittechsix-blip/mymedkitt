@@ -524,6 +524,7 @@ export const CONSULT_LIST: Record<string, ConsultLine> = {
   'pediatric-bradycardia': { prefix: 'PEDIATRIC_BRADYCARDIA', entryNodeId: 'pbr-start', categoryId: 'pediatrics', load: () => import('./trees/pediatric-bradycardia.js') },
   'emergency-pacing': { prefix: 'EMERGENCY_PACING', entryNodeId: 'epace-start', categoryId: 'cardiology', load: () => import('./trees/emergency-pacing.js') },
   'dialysis-complications': { prefix: 'DIALYSIS_COMPLICATIONS', entryNodeId: 'dial-start', categoryId: 'nephro-rheum-endo', load: () => import('./trees/dialysis-complications.js') },
+  'anemia-workup': { prefix: 'ANEMIA_WORKUP', entryNodeId: 'anemia-start', categoryId: 'heme-onc', load: () => import('./trees/anemia-workup.js') },
 }; // end CONSULT_LIST
 
 /** The bundled copy of a consult, or null if there is no line for it. */

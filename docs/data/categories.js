@@ -1931,6 +1931,15 @@ export const DEFAULT_CATEGORIES = [
                 entryNodeId: 'ttp-start',
             },
             {
+                id: 'anemia-workup',
+                title: 'Anemia: Workup and Evaluation',
+                subtitle: 'Low hemoglobin: bleeding, reticulocytes, MCV, iron, transfusion',
+                categoryId: 'heme-onc',
+                version: '1.0',
+                nodeCount: 20,
+                entryNodeId: 'anemia-start',
+            },
+            {
                 id: 'hemolytic-anemia',
                 title: 'Hemolytic Anemia',
                 subtitle: 'Confirm hemolysis → TMA screen → DAT and smear → Warm AIHA / Cold agglutinin / G6PD → Transfusion',

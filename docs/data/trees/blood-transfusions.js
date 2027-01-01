@@ -110,7 +110,7 @@ export const BLOOD_TRANSFUSIONS_NODES = [
         type: 'question',
         module: 3,
         title: 'Component Therapy',
-        body: '**Blood Component Selection**\n\n**PRBCs:**\n- Restrictive threshold: Hgb <7 g/dL (stable)\n- Liberal threshold: Hgb <9-10 g/dL (shock, cardiac)\n- 1 unit = ↑Hgb ~1 g/dL\n\n**FFP:**\n- PT/aPTT >1.5x normal with bleeding\n- Fibrinogen <1.0 g/L with bleeding\n- Dose: 10-15 mL/kg\n\n**Platelets:**\n- Active bleed + plt <50k\n- Procedure: plt >50k needed\n- 1 transfusion = ↑plt 5-10k\n\n**Cryoprecipitate:**\n- Fibrinogen <1.0-1.5 g/L with bleeding\n- 10 units ↑fibrinogen ~75 mg/dL\n\nSelect component:',
+        body: '**Blood Component Selection**\n\n**PRBCs:**\n- Restrictive threshold: Hgb <7 g/dL (stable)\n- Acute MI: Hgb <10 g/dL. Stable heart disease: Hgb <8 g/dL. Hemorrhagic shock: treat the bleeding, not the number\n- 1 unit = ↑Hgb ~1 g/dL\n\n**FFP:**\n- PT/aPTT >1.5x normal with bleeding\n- Fibrinogen <1.0 g/L with bleeding\n- Dose: 10-15 mL/kg\n\n**Platelets:**\n- Active bleed + plt <50k\n- Procedure: plt >50k needed\n- 1 transfusion = ↑plt 5-10k\n\n**Cryoprecipitate:**\n- Fibrinogen <1.0-1.5 g/L with bleeding\n- 10 units ↑fibrinogen ~75 mg/dL\n\nSelect component:',
         citation: [4, 5],
         options: [
             { label: 'PRBCs (Red Cells)', next: 'bt-prbc' },
@@ -126,12 +126,12 @@ export const BLOOD_TRANSFUSIONS_NODES = [
         type: 'info',
         module: 3,
         title: 'PRBCs (Packed Red Blood Cells)',
-        body: '**PACKED RED BLOOD CELLS**\n\n**Indications:**\n- Acute hemorrhage requiring O2-carrying capacity\n- Symptomatic anemia\n\n**Hemoglobin Thresholds:**\n\n**Restrictive (Stable Patients):**\n- Transfuse if Hgb <7 g/dL\n- Outcomes equivalent or better than liberal\n- Use in most ICU, surgical, GI bleed patients\n\n**Liberal (Specific Indications):**\n- Hgb <9-10 g/dL\n- Active hemorrhagic shock\n- Acute coronary syndrome\n- Symptomatic cardiac disease\n- Elderly with cardiac risk\n\n**Dosing:**\n- 1 unit PRBC = ~300-400 mL (additive-solution units, the most common type; 225-350 mL without additive solution)\n- 1 unit increases Hgb ~1 g/dL (or Hct 3%)\n- **Pediatric:** 10-20 mL/kg (5-10 mL/kg ↑Hgb 10 g/L)\n\n**Administration:**\n- Use blood warmer for rapid transfusion\n- Standard rate: 2-4 hours per unit\n- Emergency: wide open (minutes)\n- Never add medications to blood',
-        citation: [4, 5],
+        body: '**PACKED RED BLOOD CELLS**\n\n**Indications:**\n- Acute hemorrhage requiring O2-carrying capacity\n- Symptomatic anemia\n- Cause not yet known: [Before the first unit](#/tree/anemia-workup/node/anemia-labs)\n\n**Hemoglobin Thresholds:**\n\n**Restrictive (Stable Patients):**\n- Transfuse if Hgb <7 g/dL\n- Outcomes equivalent or better than liberal\n- Use in most ICU, surgical, GI bleed patients\n\n**Higher Thresholds (Specific Indications):**\n- Acute MI: under 10 g/dL (AABB 2025, low certainty) [16]\n- Stable heart disease: under 8 g/dL (AABB 2023) [17]\n- Hemorrhagic shock: treat the bleeding, not the number\n\n**Dosing:**\n- 1 unit PRBC = ~300-400 mL (additive-solution units, the most common type; 225-350 mL without additive solution)\n- 1 unit increases Hgb ~1 g/dL (or Hct 3%)\n- **Pediatric:** 10-20 mL/kg (5-10 mL/kg ↑Hgb 10 g/L)\n\n**Administration:**\n- Use blood warmer for rapid transfusion\n- Standard rate: 2-4 hours per unit\n- Emergency: wide open (minutes)\n- Never add medications to blood',
+        citation: [4, 5, 16, 17],
         options: [
             { label: 'Back to Component Overview', next: 'bt-component-overview' },
         ],
-        summary: 'PRBCs: restrictive Hgb <7 (stable), liberal <9-10 (ACS/shock); 1 unit ↑Hgb 1 g/dL; peds 10-20 mL/kg',
+        summary: 'PRBCs: restrictive Hgb <7 (stable), <10 acute MI, <8 stable heart disease; 1 unit ↑Hgb 1 g/dL; peds 10-20 mL/kg',
     },
     {
         id: 'bt-ffp',
@@ -409,7 +409,7 @@ export const BLOOD_TRANSFUSIONS_NODES = [
         type: 'info',
         module: 8,
         title: 'Quick Reference Table',
-        body: '**COMPONENT DOSING:**\n| Product | Dose | Effect |\n|---------|------|--------|\n| PRBC | 1 unit | ↑Hgb 1 g/dL |\n| FFP | 10-15 mL/kg | 30% factor replacement |\n| Platelets | 1 transfusion | ↑plt 5-10k |\n| Cryo | 10 units | ↑fib 75 mg/dL |\n\n**THRESHOLDS:**\n| Parameter | Restrictive | Liberal/Trauma |\n|-----------|-------------|----------------|\n| Hgb | <7 g/dL | <9-10 g/dL |\n| Platelets | <50k + bleed | >100k (CNS) |\n| Fibrinogen | <1.0 g/L | >150-200 mg/dL |\n| INR | >1.5 + bleed | <1.5 (target) |\n| iCa | - | >1.1 mmol/L |\n\n**MTP ACTIVATION:**\n- ABC score ≥2\n- Shock Index ≥1.0\n- Ongoing hemorrhagic shock despite 2L crystalloid\n\n**ADJUNCT DOSING:**\n| Agent | Dose |\n|-------|------|\n| TXA | 1g bolus → 1g over 8h (<3h from injury) |\n| Calcium | 1g q4 units PRBC |\n| PCC | 25-50 IU/kg (warfarin) |\n\n**COMPLICATIONS:**\n- TACO: BNP ↑, responds to diuretics\n- TRALI: BNP normal, supportive only\n- Hemolytic: STOP, fluids + bicarb',
+        body: '**COMPONENT DOSING:**\n| Product | Dose | Effect |\n|---------|------|--------|\n| PRBC | 1 unit | ↑Hgb 1 g/dL |\n| FFP | 10-15 mL/kg | 30% factor replacement |\n| Platelets | 1 transfusion | ↑plt 5-10k |\n| Cryo | 10 units | ↑fib 75 mg/dL |\n\n**THRESHOLDS:**\n| Parameter | Restrictive | Liberal/Trauma |\n|-----------|-------------|----------------|\n| Hgb | <7 g/dL | <10 g/dL acute MI; <8 g/dL stable heart disease |\n| Platelets | <50k + bleed | >100k (CNS) |\n| Fibrinogen | <1.0 g/L | >150-200 mg/dL |\n| INR | >1.5 + bleed | <1.5 (target) |\n| iCa | - | >1.1 mmol/L |\n\n**MTP ACTIVATION:**\n- ABC score ≥2\n- Shock Index ≥1.0\n- Ongoing hemorrhagic shock despite 2L crystalloid\n\n**ADJUNCT DOSING:**\n| Agent | Dose |\n|-------|------|\n| TXA | 1g bolus → 1g over 8h (<3h from injury) |\n| Calcium | 1g q4 units PRBC |\n| PCC | 25-50 IU/kg (warfarin) |\n\n**COMPLICATIONS:**\n- TACO: BNP ↑, responds to diuretics\n- TRALI: BNP normal, supportive only\n- Hemolytic: STOP, fluids + bicarb',
         citation: [1, 4, 6, 13],
         options: [
             { label: 'Back to Overview', next: 'bt-start' },
@@ -433,4 +433,6 @@ export const BLOOD_TRANSFUSIONS_CITATIONS = [
     { num: 13, text: 'CRASH-2 Trial. TXA in Bleeding Trauma Patients. Lancet 2010;376:23-32.' },
     { num: 14, text: 'Sarode R, et al. PCC for Urgent Warfarin Reversal. Circulation 2013;128:1234-1243.' },
     { num: 15, text: 'PROPER-3 trial: fixed-dose (1,000 IU) 4-factor PCC vs variable-dose (weight- and INR-based) 4-factor PCC for vitamin K antagonist-related bleeding. Intracranial hemorrhage excluded from the trial.' },
+    { num: 16, text: 'AABB guideline: red cell transfusion in acute myocardial infarction. Ann Intern Med. 2025. doi:10.7326/annals-25-00706' },
+    { num: 17, text: 'Carson JL, et al. Red Blood Cell Transfusion: 2023 AABB International Guidelines. JAMA. 2023. doi:10.1001/jama.2023.12914' },
 ];

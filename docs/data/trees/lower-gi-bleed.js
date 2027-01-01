@@ -343,7 +343,7 @@ export const LOWER_GI_BLEED_NODES = [
         type: 'result',
         module: 6,
         title: 'Discharge',
-        body: '**Discharge criteria:**\n• Oakland Score ≤8\n• Hemodynamically stable\n• Bleeding stopped\n• No high-risk features\n• Reliable follow-up available\n\n**Discharge plan:**\n• GI follow-up for outpatient colonoscopy within 7-14 days\n• Clear liquid diet × 24h → advance as tolerated\n• Hold anticoagulation per GI guidance (if applicable)\n• Iron supplementation if anemic\n\n**Return precautions:**\n• Recurrent bright red blood per rectum\n• Lightheadedness or syncope\n• Hematemesis or melena\n• Abdominal pain',
+        body: '**Discharge criteria:**\n• Oakland Score ≤8\n• Hemodynamically stable\n• Bleeding stopped\n• No high-risk features\n• Reliable follow-up available\n\n**Discharge plan:**\n• GI follow-up for outpatient colonoscopy within 7-14 days\n• Clear liquid diet × 24h → advance as tolerated\n• Hold anticoagulation per GI guidance (if applicable)\n• Iron supplementation if anemic\n• [Iron deficiency](#/tree/anemia-workup/node/anemia-iron)\n\n**Return precautions:**\n• Recurrent bright red blood per rectum\n• Lightheadedness or syncope\n• Hematemesis or melena\n• Abdominal pain',
         recommendation: 'Discharge with GI follow-up for outpatient colonoscopy in 7-14 days. Provide return precautions.',
         citation: [2, 4],
     },

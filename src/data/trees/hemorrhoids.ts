@@ -105,6 +105,8 @@ export const HEMORRHOIDS_NODES: DecisionNode[] = [
 
 **IBD:** symptomatic hemorrhoids occur in 3.3 to 20.7% of patients with IBD [1]. In active Crohn disease or ulcerative colitis, hemorrhoid procedures wait for remission [9]. See [IBD Flare](#/tree/ibd-flare).
 
+**ANEMIA:** [Anemia Workup](#/tree/anemia-workup)
+
 **PORTAL HYPERTENSION:** examine carefully so rectal varices are not confused with hemorrhoids [9]. See [Cirrhosis and varices](#/node/hemorrhoids-portal).
 
 **ABSCESS OR FISTULA:** exclude undiagnosed Crohn disease in every anorectal abscess, especially when recurrent [1].

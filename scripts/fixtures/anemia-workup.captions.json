@@ -1,0 +1,143 @@
+{
+  "smear-normal.jpg": {
+    "alt": "Normal adult blood smear with evenly sized round red cells, each with a small pale center, and one white cell",
+    "caption": "Normal adult smear. Red cells are close to the same size, round, with a small pale center. Compare the patient's smear with this one first. Image: Keith Chambers, Wikimedia Commons 2011, CC BY-SA 3.0, cropped and enlarged.",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Normal_Adult_Blood_Smear.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "creditLine": "Keith Chambers. Normal Adult Blood Smear.JPG. Wikimedia Commons, 2011. CC BY-SA 3.0. Changes: cropped and enlarged."
+  },
+  "smear-iron-deficiency.jpg": {
+    "alt": "Blood smear with small red cells that have wide pale centers and thin rims, an arrow on a narrow elongated cell, and a dark lymphocyte at lower right",
+    "caption": "Severe iron deficiency, MCV 55 fL. Small red cells with wide pale centers and thin rims. Arrow: a narrow, elongated cell. Send ferritin, iron and TIBC, then look for the source of blood loss. Image: Ed Uthman, Wikimedia Commons 2010, CC BY 2.0, cropped, arrow added.",
+    "note": "The photographer notes this is a poor-quality smear of a very advanced case. Milder iron deficiency looks less obvious.",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Iron-deficiency_Anemia,_Peripheral_Blood_Smear_(4422704616).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "creditLine": "Ed Uthman. Iron-deficiency Anemia, Peripheral Blood Smear (4422704616).jpg. Wikimedia Commons, 2010. CC BY 2.0. Changes: cropped, arrow added."
+  },
+  "smear-target-cells.jpg": {
+    "alt": "Blood smear with many red cells that have a dark dot in the middle of a pale ring, four marked with black arrows",
+    "caption": "Target cells (arrows): a dark center inside a pale ring. With a low MCV and normal iron studies, think thalassemia and send hemoglobin analysis. Liver disease, hemoglobin C and splenectomy also cause them. Image: Zhu Y et al., Front Genet 2026, CC BY 4.0, cropped and enlarged.",
+    "note": "This patient had alpha-thalassemia and also LCAT deficiency, a rare lipid disorder that causes target cells by itself. A normal hemoglobin analysis does not rule out alpha-thalassemia trait.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13132501/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "creditLine": "Zhu Y, Liu C, Tang W, Jiang Y, Mao L, Huang M. Front Genet 2026;17:1806855. Figure 1. CC BY 4.0. Changes: cropped and enlarged."
+  },
+  "smear-megaloblastic.jpg": {
+    "alt": "Blood smear with a neutrophil whose nucleus has many lobes, marked by a green arrow, and large oval red cells",
+    "caption": "Hypersegmented neutrophil (arrow) with large oval red cells. This patient had combined B12 and folate deficiency. Send both levels. Do not give folate alone until B12 deficiency is excluded or treated. Image: Sheikh A et al., Cureus 2025, CC BY 4.0, unchanged.",
+    "note": "This patient had severe pancytopenia that looked like marrow failure.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12758943/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "creditLine": "Sheikh A, De Soysa L, Mohammed F. Cureus 2025;17(12):e98385. Figure 2. CC BY 4.0. Changes: unchanged."
+  },
+  "smear-spherocytes.jpg": {
+    "alt": "Blood smear with small, round, dense red cells that have no pale center, three marked with arrows, next to larger paler red cells and a neutrophil",
+    "caption": "Spherocytes (arrows): small, round, dense, no pale center. This was warm autoimmune hemolysis with a positive DAT, hemoglobin 6.7 g/dL. Send a DAT, LDH, bilirubin and haptoglobin, and call the blood bank early. Crossmatch can be difficult. Image: Ed Uthman, Wikimedia Commons 2008, CC BY 2.0, cropped, arrows added.",
+    "note": "Hereditary spherocytosis looks the same on a smear. The DAT is what separates them.",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Warm_Autoimmune_Hemolytic_Anemia_(2989438061).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "creditLine": "Ed Uthman. Warm Autoimmune Hemolytic Anemia (2989438061).jpg. Wikimedia Commons, 2008. CC BY 2.0. Changes: cropped, arrows added."
+  },
+  "smear-bite-cells.jpg": {
+    "alt": "Blood smear with magnified insets: a blister cell at upper left, a bite cell at lower left and a pale hemolyzed cell at upper right",
+    "caption": "G6PD deficiency after one dose of rasburicase. Upper left: blister cell. Lower left: bite cell. Upper right: hemolyzed cell. Stop the trigger drug and check a methemoglobin level. Avoid methylene blue in G6PD deficiency. Image: Yu R et al., J Med Case Rep 2022, CC BY 4.0, unchanged.",
+    "note": "A G6PD level can be falsely normal during acute hemolysis. Repeat it later if you still suspect it.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8919902/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "creditLine": "Yu R, Chen CR, Evans D, Qing X, Gotesman M, Chandramohan G, Kallay T, Lin HJ, Pedigo TP. J Med Case Rep 2022;16:106. Figure 1. CC BY 4.0. Changes: unchanged."
+  },
+  "smear-teardrops.jpg": {
+    "alt": "Blood smear with many red cells drawn out to a single point like teardrops, pointing in different directions",
+    "caption": "Teardrop cells: one drawn-out tail. Many of them suggest marrow fibrosis or infiltration. Look for nucleated red cells, early white cells and a large spleen, and refer to hematology. Image: Paulo Henrique Orlandi Mourao, Wikimedia Commons 2009, CC BY-SA 3.0, cropped.",
+    "note": "Tails that all point the same way can be a smear artifact. The source does not give this patient's diagnosis.",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Teardrop_Cells_smear_2009-09-22.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "creditLine": "Paulo Henrique Orlandi Mourao. Teardrop Cells smear 2009-09-22.JPG. Wikimedia Commons, 2009. CC BY-SA 3.0. Changes: cropped."
+  },
+  "smear-rouleaux.jpg": {
+    "alt": "Blood smear with several red cells overlapping in a line like a stack of coins",
+    "caption": "Rouleaux: red cells stacked like coins (left of center). This patient had myeloma. Check calcium, creatinine and total protein, and send serum protein electrophoresis with free light chains. Image: Gabriel Caponetti, Wikimedia Commons 2012, CC BY-SA 3.0, cropped and enlarged.",
+    "note": "Inflammation can also cause rouleaux, and so can the thick part of any smear.",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rouleaux.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "creditLine": "Gabriel Caponetti. Rouleaux.jpg. Wikimedia Commons, 2012. CC BY-SA 3.0. Changes: cropped and enlarged."
+  },
+  "smear-basophilic-stippling.jpg": {
+    "alt": "Blood smear with a red cell full of coarse blue-purple dots marked by a black arrow",
+    "caption": "Coarse basophilic stippling (arrow): blue dots spread through the red cell. This was lead poisoning, from an unlabeled supplement, missed on the first read and mistaken for autoimmune hemolysis. Ask about exposures and supplements, and send a venous lead level. Image: Chew and Klose, Cureus 2026, CC BY 4.0, unchanged.",
+    "note": "Stippling is not specific to lead. Thalassemia and sideroblastic anemia can also cause it.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12949993/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "creditLine": "Chew JE, Klose N. Cureus 2026;18(1):e102622. Figure 3. CC BY 4.0. Changes: unchanged."
+  },
+  "smear-blasts.jpg": {
+    "alt": "Two panels, each with one large blast that has a big purple nucleus. White arrows mark a thin rod in the cytoplasm",
+    "caption": "Bone marrow: blasts in acute myeloid leukemia. White arrows: Auer rods, thin needles in the cytoplasm that mark a myeloid blast. Tap to enlarge. Call hematology now. Send PT, fibrinogen, potassium, uric acid and phosphate. Image: Azizi M et al., Cureus 2026, CC BY 4.0, cropped to panels B and C.",
+    "note": "The figure title says bone marrow, while the article also reports circulating blasts with Auer rods on the blood smear. Auer rods with bleeding or a low fibrinogen: treat as acute promyelocytic leukemia until excluded.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13491528/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "creditLine": "Azizi M, Tkak H, Abderrahmani A, Haloui A, Bennani A, Seddik R, Ghanam A. Cureus 2026;18(7):e113080. Figure 2, panels B and C. CC BY 4.0. Changes: cropped to panels B and C."
+  },
+  "smear-agglutination.jpg": {
+    "alt": "Blood smear with irregular clumps of red cells marked by three black arrows, between single red cells",
+    "caption": "Red cells in irregular clumps (arrows), not neat stacks. This patient had cold agglutinin disease. A falsely high MCV is a clue: ask the lab to warm the sample and repeat the count. Send a DAT, keep the patient warm and tell the blood bank. Image: Zhang AH et al., Cureus 2025, CC BY 4.0, unchanged.",
+    "note": "Lower magnification than the other smears (40x objective).",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12096779/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "creditLine": "Zhang AH, Dow CL, Bellamy J. Cureus 2025;17(5):e84607. Figure 1. CC BY 4.0. Changes: unchanged."
+  },
+  "sign-conjunctival-pallor.jpg": {
+    "alt": "Two lower eyelids pulled down. Left, hemoglobin 6.7, the inner lid is pale. Right, hemoglobin 14.0, the inner lid is pink-red",
+    "caption": "Pull the lower lid down and look at the inner surface. Left: hemoglobin 6.7 g/dL, pale. Right: hemoglobin 14.0 g/dL, pink-red. Pallor raises suspicion. A pink lid does not rule out anemia, so send the CBC. Image: Zhao L et al., PLoS One 2024, CC BY 4.0, two eyes cropped and placed side by side, labels added.",
+    "note": "Two different patients from one emergency department study. Lighting was not tightly controlled, so compare the lining of the lid, not the skin.",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11090304/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "creditLine": "Zhao L, Vidwans A, Bearnot CJ, Rayner J, Lin T, Baird J, Suner S, Jay GD. PLoS One 2024;19(5):e0302883. Figure 1, panel B. CC BY 4.0. Changes: two eyes cropped and placed side by side, labels added."
+  },
+  "sign-koilonychia.jpg": {
+    "alt": "Close view of a finger with a thin nail that dips in the middle and turns up at the edges like a spoon",
+    "caption": "Koilonychia: the nail dips in the middle and the edges turn up. It suggests long-standing iron deficiency. Send ferritin, iron and TIBC, and look for blood loss. Image: CHeitz, Wikimedia Commons 2014, CC BY 2.0, cropped.",
+    "note": "Uncommon, and normal nails do not rule out iron deficiency.",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koilonychia_iron_deficiency_anemia.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "creditLine": "CHeitz. Koilonychia iron deficiency anemia.jpg. Wikimedia Commons, 2014. CC BY 2.0. Changes: cropped."
+  },
+  "sign-glossitis.jpg": {
+    "alt": "Tongue put out, swollen and pink, with smooth shiny areas at the front and sides",
+    "caption": "Glossitis in confirmed iron deficiency: a swollen tongue with smooth, shiny areas where the papillae are lost. Send ferritin, B12 and folate. B12 and folate deficiency can look the same. Image: Chainwit., Wikimedia Commons 2025, CC BY 4.0, cropped to the tongue.",
+    "note": "Heavy menstrual bleeding was the suspected cause. The tongue slowly improved with iron and folic acid.",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Glossitis_in_Iron-deficiency_Anaemia,_a_Thai_female_patient_(2025).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "creditLine": "Chainwit.. Glossitis in Iron-deficiency Anaemia, a Thai female patient (2025).jpg. Wikimedia Commons, 2025. CC BY 4.0. Changes: cropped to the tongue."
+  },
+  "sign-angular-cheilitis.jpg": {
+    "alt": "Open mouth with red, cracked skin at both corners",
+    "caption": "Angular cheilitis: red, cracked skin at both corners of the mouth. This patient had iron deficiency anemia, and also dentures and a dry mouth. Send ferritin, B12 and folate, and check for candida and poorly fitting dentures. Image: Matthew Ferguson 57, Wikimedia Commons 2015, CC BY-SA 3.0, resized.",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Angular_cheilitis1.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "creditLine": "Matthew Ferguson 57. Angular cheilitis1.jpg. Wikimedia Commons, 2015. CC BY-SA 3.0. Changes: resized."
+  },
+  "anemia-map.svg": {
+    "alt": "Flow chart: hemoglobin low, then bleeding or unstable, then reticulocytes high or low, then MCV low, normal or high with the common causes and red cells drawn to relative size",
+    "caption": "Ask in this order: is the patient bleeding or unstable, are reticulocytes high or low, then what is the MCV. High reticulocytes mean blood loss or hemolysis. Low or normal means the marrow is not keeping up, and cell size narrows the cause. Illustration: Kittech Six.",
+    "note": "In the first days after a bleed, reticulocytes have not risen yet. Use the corrected count or the absolute count.",
+    "creditLine": "Original work, Kittech Six."
+  },
+  "iron-patterns.svg": {
+    "alt": "Table of ferritin, serum iron, TIBC and transferrin saturation in iron deficiency, inflammation, both together and thalassemia trait",
+    "caption": "Low ferritin means iron deficiency. A normal or high ferritin does not rule it out when the patient has inflammation, because inflammation raises ferritin. Then look at transferrin saturation and the whole picture. Illustration: Kittech Six.",
+    "note": "Typical patterns. Results overlap between patients.",
+    "creditLine": "Original work, Kittech Six."
+  },
+  "cell-size.svg": {
+    "alt": "Three red cells drawn to scale beside a small lymphocyte nucleus: a small pale cell below 80 fL, a normal cell from 80 to 100 fL and a large oval cell above 100 fL",
+    "caption": "A normal red cell is about as wide as the nucleus of a small lymphocyte. Clearly smaller is microcytic, clearly larger is macrocytic. A normal MCV can hide a mix of small and large cells, so check the RDW and the smear. Illustration: Kittech Six.",
+    "creditLine": "Original work, Kittech Six."
+  },
+  "draw-before-blood.svg": {
+    "alt": "Tray of six blood tubes with the tests to send before transfusion: CBC with differential, reticulocytes and smear; type and crossmatch; ferritin, iron and TIBC; B12 and folate; LDH, bilirubin and haptoglobin; DAT if hemolysis is suspected",
+    "caption": "Draw first if you can. Never delay urgent blood for it. Donor blood can change these results and make the cause harder to find. Illustration: Kittech Six.",
+    "note": "Each tube stands for a group of tests, not a tube count. Caps are plain on purpose: follow your lab's tube guide.",
+    "creditLine": "Original work, Kittech Six."
+  }
+}
