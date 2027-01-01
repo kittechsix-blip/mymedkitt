@@ -118,7 +118,7 @@ export const NECK_TRAUMA_NODES: DecisionNode[] = [
     options: [
       { label: 'Hard signs present', description: 'Active bleeding, expanding hematoma, shock', next: 'nt-or-now', urgency: 'critical' },
       { label: 'Soft signs only', description: 'Stable hematoma, voice change, dysphagia', next: 'nt-cta' },
-      { label: 'No hard or soft signs', description: 'Asymptomatic penetrating injury', next: 'nt-cta' },
+      { label: 'No hard or soft signs', description: 'Asymptomatic penetrating injury: observe with serial exams, CTA if any sign develops', next: 'nt-observation' },
     ],
     citation: [2, 5],
   },
