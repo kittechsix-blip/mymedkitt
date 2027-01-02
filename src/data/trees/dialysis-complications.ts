@@ -374,7 +374,7 @@ Overload pathway: [Volume overload on dialysis](#/tree/hd-emergencies/node/hd-ov
 **Treat hyperkalemia early** [26]
 
 • [Calcium chloride](#/drug/calcium-chloride/cardiac arrest) 10%, 10 mL IV or IO, rapid push through any line in arrest [25][26]
-• [Regular insulin](#/drug/insulin-regular/hyperkalemia) 10 units IV with 25 g glucose in arrest [25][26]. With a pulse, a dialysis patient gets 5 units.
+• [Regular insulin](#/drug/insulin-regular/hyperkalemia) 10 units IV with 25 g glucose in arrest [25][26]. With a pulse: 10 units with 25 g glucose over 15 to 30 minutes, never insulin without glucose; if pre-treatment glucose is under 7.0 mmol/L (126 mg/dL), follow with 10% glucose at 50 mL/h for 5 hours, and monitor glucose for hypoglycemia [26].
 
 **Ask**
 
