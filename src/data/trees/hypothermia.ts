@@ -119,7 +119,7 @@ export const HYPOTHERMIA_NODES: DecisionNode[] = [
     type: 'question',
     module: 2,
     title: 'Resuscitation Decision',
-    body: '**Critical question:** Did hypothermia occur BEFORE or AFTER cardiac arrest?\n\n- **Hypothermia BEFORE arrest** → PROTECTIVE → aggressive resuscitation indicated\n- **Arrest BEFORE hypothermia** → NOT protective → standard futility criteria apply\n\n**Potassium thresholds:**\n| K+ Level | Action |\n|----------|--------|\n| <10 mEq/L | Proceed with aggressive resuscitation |\n| 10-12 mEq/L | Poor prognosis, calculate HOPE score |\n| >12 mEq/L | **Futile** — no documented survivors |\n\n**Caveat:** Rule out hemolysis artifact before using K+ for termination. [1][2][4][5]',
+    body: '**Critical question:** Did hypothermia occur BEFORE or AFTER cardiac arrest?\n\n- **Hypothermia BEFORE arrest** → PROTECTIVE → aggressive resuscitation indicated\n- **Arrest BEFORE hypothermia** → NOT protective → standard futility criteria apply\n\n**Potassium thresholds:**\n| K+ Level | Action |\n|----------|--------|\n| <10 mEq/L | Proceed with aggressive resuscitation |\n| ≤12 mEq/L | Continue resuscitation; calculate HOPE score for every ECLS candidate (do not triage on K+ alone) |\n| >12 mEq/L | **Futile** — no documented survivors |\n\n**Caveat:** Rule out hemolysis artifact before using K+ for termination. [1][2][4][5]',
     citation: [1, 2, 4, 5],
     options: [
       {
