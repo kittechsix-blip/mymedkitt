@@ -487,7 +487,7 @@ More: [Anaphylaxis](#/tree/anaphylaxis)`,
 **Chloramine:** chocolate-brown blood and a saturation gap [28]
 
 • [Methylene blue](#/drug/methylene-blue/methemoglobinemia) 1 mg/kg IV over 5 minutes [35][49][50]
-• May repeat in 30 to 60 minutes if no response; stop after 2 doses
+• One dose only: the label limits eGFR 15 to 59 to a single 1 mg/kg dose and gives no dosing below 15 or on dialysis. Methemoglobin still over 30% or symptoms at 1 hour: do not repeat routinely; call toxicology or the poison center for alternative treatment
 • Not in G6PD deficiency
 • Check for serotonergic drugs and opioids first
 • Full pathway: [Methemoglobinemia](#/tree/methemoglobinemia)
