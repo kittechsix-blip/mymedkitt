@@ -13456,3 +13456,6 @@ html.pop .decision-card--result > .safety-banner + * {
 /* contraindication and caution boxes stay plainly red and amber */
 html.pop .drug-window .info-page-section:has(.drug-section-danger) { background: #F1DBD3; }
 html.pop .drug-window .info-page-section:has(.drug-section-warning) { background: #FBEBCF; }
+html.pop .rapid-overlay { --rapid-mb-top: #b9b4f5; --rapid-mb-right: #4a3cb0; --rapid-mb-bottom: #2b2188; --rapid-mb-left: #6a5be0; --rapid-mb-edge: #14103a; }
+html.pop .legal-footer { background: #f3f2fc !important; border-top-color: #dcdcf3 !important; }
+html.pop .legal-footer a { color: #4336b8 !important; }
