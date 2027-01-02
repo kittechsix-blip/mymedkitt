@@ -324,7 +324,7 @@ export const SORE_THROAT_HUB_NODES: DecisionNode[] = [
     body: 'Monitored inpatient/observation bed appropriate when: [6,8]\n\n- **Odynophagia severe enough to prevent oral intake** \u2014 dehydration needing IV fluids and IV analgesia, but airway is safe\n- **Peritonsillar or deep-neck infection** requiring IV antibiotics and reassessment, without a threatened airway\n- **Post-drainage observation** (PTA) when oral intake is not yet adequate\n- **Diagnostic uncertainty** requiring serial reassessment and pending imaging/labs\n- **Comorbidity** (immunocompromise, diabetes, poor social support) with a moderate infection\n\n**Inpatient/obs protocol:**\n- Continuous or frequent airway checks; suction available; keep ENT reachable\n- IV antibiotics, IV fluids, analgesia; trial of oral intake before discharge\n- Repeat imaging or ENT re-evaluation if not improving\n- **Escalate to an airway-monitored setting** immediately if any airway red flag develops\n\n**Discharge from observation** once swallowing/hydration is adequate, infection is controlled or drained, and follow-up is arranged.',
     recommendation: 'Monitored ward/obs bed for cannot-swallow dehydration or IV-antibiotic deep-space infection with a safe airway. IV fluids/antibiotics/analgesia, ENT reachable, trial PO before discharge. Escalate if any airway red flag.',
     confidence: 'recommended',
-    citation: [6],
+    citation: [6, 8],
   },
   {
     id: 'st-dispo-admit',
