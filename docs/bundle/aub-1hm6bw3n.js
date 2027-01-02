@@ -1,4 +1,4 @@
-import"./shared-ak41wf4b.js";var j=[{text:"Hemorrhagic shock: activate MTP, give emergency blood and mobilize OB/GYN, anesthesia and OR now.",nodeId:"aub-hemodynamic"},{text:"No empiric estrogen for unexplained or postmenopausal bleeding. Avoid concurrent TXA. Plan progestin after estrogen.",nodeId:"aub-rx-estrogen"},{text:"Identify the source before tamponade. Use Bakri only for postpartum bleeding.",nodeId:"aub-hemodynamic"},{text:"Unstable postmenopausal bleeding requires emergency GYN care. Avoid empiric estrogen.",nodeId:"aub-pmb-unstable"},{text:"Before menopause, exclude pregnancy and assess cause and contraindications before hormonal treatment.",nodeId:"aub-pregnancy"},{text:"Postmenopausal bleeding usually needs TVUS and sampling, even with a thin stripe. Before menopause, use age and risk.",nodeId:"aub-imaging"},{text:"Up to 20% of heavy menstrual bleeding has underlying coagulopathy (vWD most common)",nodeId:"aub-coagulopathy"},{text:"AVOID NSAIDs if coagulopathy - impair platelet aggregation",nodeId:"aub-coagulopathy"},{text:"All hormonal treatments contraindicated in pregnancy - check hCG first",nodeId:"aub-pregnancy"},{text:"Ovulatory dysfunction (AUB-O) is most common cause - treat with OCPs or MPA",nodeId:"aub-classify"}],k=[{id:"aub-start",type:"info",module:1,title:"Abnormal Uterine Bleeding",body:`Assess stability first. **Postmenopausal bleeding** has a separate evaluation. [Endometrial stripe and biopsy guide](#/info/aub-endo-cancer-risk)
+import"./shared-bhdkw3cb.js";var j=[{text:"Hemorrhagic shock: activate MTP, give emergency blood and mobilize OB/GYN, anesthesia and OR now.",nodeId:"aub-hemodynamic"},{text:"No empiric estrogen for unexplained or postmenopausal bleeding. Avoid concurrent TXA. Plan progestin after estrogen.",nodeId:"aub-rx-estrogen"},{text:"Identify the source before tamponade. Use Bakri only for postpartum bleeding.",nodeId:"aub-hemodynamic"},{text:"Unstable postmenopausal bleeding requires emergency GYN care. Avoid empiric estrogen.",nodeId:"aub-pmb-unstable"},{text:"Before menopause, exclude pregnancy and assess cause and contraindications before hormonal treatment.",nodeId:"aub-pregnancy"},{text:"Postmenopausal bleeding usually needs TVUS and sampling, even with a thin stripe. Before menopause, use age and risk.",nodeId:"aub-imaging"},{text:"Up to 20% of heavy menstrual bleeding has underlying coagulopathy (vWD most common)",nodeId:"aub-coagulopathy"},{text:"AVOID NSAIDs if coagulopathy - impair platelet aggregation",nodeId:"aub-coagulopathy"},{text:"All hormonal treatments contraindicated in pregnancy - check hCG first",nodeId:"aub-pregnancy"},{text:"Ovulatory dysfunction (AUB-O) is most common cause - treat with OCPs or MPA",nodeId:"aub-classify"}],k=[{id:"aub-start",type:"info",module:1,title:"Abnormal Uterine Bleeding",body:`Assess stability first. **Postmenopausal bleeding** has a separate evaluation. [Endometrial stripe and biopsy guide](#/info/aub-endo-cancer-risk)
 
 For nonpregnant reproductive-age patients, evaluate acute AUB as follows.
 
@@ -76,6 +76,7 @@ Obtain **OB consultation**. Consider Rh status (RhoGAM if Rh-negative).`,recomme
 • **Pregnancy test** (if not already done)
 • **TSH** — thyroid dysfunction is common contributor
 • **Iron studies** (ferritin) — if anemia present
+• Low hemoglobin: [Anemia Workup](#/tree/anemia-workup)
 • **Chlamydia** screening
 
 **If coagulopathy suspected:**
@@ -116,7 +117,7 @@ Endometrial tissue within myometrium. Presents with dysmenorrhea + heavy bleedin
 **Malignancy/Hyperplasia (AUB-M):**
 Endometrial biopsy is **mandatory**. Risk factors: age >45, obesity, PCOS, unopposed estrogen, tamoxifen, Lynch syndrome. **GYN oncology referral** if malignancy confirmed.
 
-All structural causes warrant **GYN referral** for definitive management. In the ED, control acute bleeding medically, then arrange follow-up.`,citation:[1,2,4],next:"aub-treatment-medical",summary:"Structural PALM causes need GYN referral — submucosal fibroids most likely to cause AUB, malignancy needs biopsy",skippable:!0},{id:"aub-coagulopathy",type:"info",module:3,title:"Coagulopathy-Related AUB",body:`Up to **20% of women** with heavy menstrual bleeding have an underlying bleeding disorder. **von Willebrand disease** is most common (up to 13%).
+All structural causes warrant **GYN referral** for definitive management. In the ED, control acute bleeding, then arrange follow-up. If malignancy or hyperplasia is suspected, do not start estrogen or progestin empirically (contraindicated with known or suspected hormone-dependent neoplasia and undiagnosed genital bleeding); use tranexamic acid if eligible and get urgent GYN input.`,citation:[1,2,4],next:"aub-treatment-medical",summary:"Structural PALM causes need GYN referral — submucosal fibroids most likely to cause AUB, malignancy needs biopsy",skippable:!0},{id:"aub-coagulopathy",type:"info",module:3,title:"Coagulopathy-Related AUB",body:`Up to **20% of women** with heavy menstrual bleeding have an underlying bleeding disorder. **von Willebrand disease** is most common (up to 13%).
 
 **Testing:**
 • vWF antigen, ristocetin cofactor activity, Factor VIII
@@ -222,6 +223,7 @@ Continue only the selected, eligible treatment after reassessment. Avoid IV estr
 • **Iron supplementation** — ferrous sulfate 325 mg PO daily if anemic until iron stores are replete
 • GYN follow-up within **1-2 weeks**
 • All patients with significant anemia should be started on iron
+• [Iron deficiency](#/tree/anemia-workup/node/anemia-iron)
 
 **Return precautions:**
 • Soaking >1 pad/hour for 2+ consecutive hours
