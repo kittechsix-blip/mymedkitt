@@ -176,7 +176,7 @@ Mannitol is contraindicated in anuria per its label. [5]
 **Heparin given in the last 2 to 3 hours** [14]
 
 • [Protamine](#/drug/protamine/heparin reversal) 1 mg per 100 units of heparin
-• Maximum single dose 50 mg
+• Maximum single dose 50 mg, by very slow IV injection over 10 minutes: fast injection causes severe hypotension and anaphylactoid reactions
 • aPTT still high: 0.5 mg per 100 units
 
 Dialyze without heparin afterwards.`,
@@ -367,7 +367,7 @@ Overload pathway: [Volume overload on dialysis](#/tree/hd-emergencies/node/hd-ov
 **Treat hyperkalemia early** [26]
 
 • [Calcium chloride](#/drug/calcium-chloride/cardiac arrest) 10%, 10 mL IV or IO, rapid push through any line in arrest [25][26]
-• [Regular insulin](#/drug/insulin-regular/hyperkalemia) 10 units IV with 25 g glucose in arrest [25][26]. With a pulse, a dialysis patient gets 5 units.
+• [Regular insulin](#/drug/insulin-regular/hyperkalemia) 10 units IV with 25 g glucose in arrest [25][26]. With a pulse: 10 units with 25 g glucose over 15 to 30 minutes, never insulin without glucose; if pre-treatment glucose is under 7.0 mmol/L (126 mg/dL), follow with 10% glucose at 50 mL/h for 5 hours, and monitor glucose for hypoglycemia [26].
 
 **Ask**
 
@@ -479,7 +479,7 @@ More: [Anaphylaxis](#/tree/anaphylaxis)`,
 **Chloramine:** chocolate-brown blood and a saturation gap [28]
 
 • [Methylene blue](#/drug/methylene-blue/methemoglobinemia) 1 mg/kg IV over 5 minutes [35][49][50]
-• May repeat in 30 to 60 minutes if no response; stop after 2 doses
+• One dose only: the label limits eGFR 15 to 59 to a single 1 mg/kg dose and gives no dosing below 15 or on dialysis. Methemoglobin still over 30% or symptoms at 1 hour: do not repeat routinely; call toxicology or the poison center for alternative treatment
 • Not in G6PD deficiency
 • Check for serotonergic drugs and opioids first
 • Full pathway: [Methemoglobinemia](#/tree/methemoglobinemia)

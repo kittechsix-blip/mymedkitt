@@ -76,7 +76,7 @@ export const HYPOTHERMIA_NODES = [
             },
             {
                 label: 'Cardiac arrest — pulseless',
-                description: 'No pulse after 30-45 second check',
+                description: 'No pulse or other signs of life after a check of up to 1 minute',
                 next: 'hypo-arrest-decision',
                 urgency: 'critical',
             },
@@ -102,7 +102,7 @@ export const HYPOTHERMIA_NODES = [
         type: 'question',
         module: 2,
         title: 'Resuscitation Decision',
-        body: '**Critical question:** Did hypothermia occur BEFORE or AFTER cardiac arrest?\n\n- **Hypothermia BEFORE arrest** → PROTECTIVE → aggressive resuscitation indicated\n- **Arrest BEFORE hypothermia** → NOT protective → standard futility criteria apply\n\n**Potassium thresholds:**\n| K+ Level | Action |\n|----------|--------|\n| <10 mEq/L | Proceed with aggressive resuscitation |\n| 10-12 mEq/L | Poor prognosis, calculate HOPE score |\n| >12 mEq/L | **Futile** — no documented survivors |\n\n**Caveat:** Rule out hemolysis artifact before using K+ for termination. [1][2][4][5]',
+        body: '**Critical question:** Did hypothermia occur BEFORE or AFTER cardiac arrest?\n\n- **Hypothermia BEFORE arrest** → PROTECTIVE → aggressive resuscitation indicated\n- **Arrest BEFORE hypothermia** → NOT protective → standard futility criteria apply\n\n**Potassium thresholds:**\n| K+ Level | Action |\n|----------|--------|\n| <10 mEq/L | Proceed with aggressive resuscitation |\n| ≤12 mEq/L | Continue resuscitation; calculate HOPE score for every ECLS candidate (do not triage on K+ alone) |\n| >12 mEq/L | **Futile** — no documented survivors |\n\n**Caveat:** Rule out hemolysis artifact before using K+ for termination. [1][2][4][5]',
         citation: [1, 2, 4, 5],
         options: [
             {
@@ -143,7 +143,7 @@ export const HYPOTHERMIA_NODES = [
         body: '**Start CPR immediately if no hard contraindications.**\n\n**CPR modifications:**\n- Standard compression rate and depth\n- **Mechanical CPR strongly preferred** for prolonged resuscitation/transport\n- **Intermittent CPR acceptable** if continuous not possible (unique to hypothermia)\n\n**Gentle handling:**\n- Physical manipulation can precipitate VF\n- Move patient horizontally\n- Avoid rough movements\n\n**Rhythm check:**\n- VF/VT → Attempt defibrillation (see next)\n- Asystole/PEA → Continue CPR, focus on rewarming [1][2][3][4]',
         citation: [1, 2, 3, 4],
         next: 'hypo-arrest-defib',
-        summary: 'Start CPR, withhold meds and defib until core >30°C — one shock attempt if VF, then rewarm first',
+        summary: 'Start CPR; VF/pVT below 30°C: up to 3 shocks, then hold further shocks until core >30°C; withhold epinephrine below 30°C',
         safetyLevel: 'critical',
     },
     {
@@ -173,7 +173,7 @@ export const HYPOTHERMIA_NODES = [
         type: 'question',
         module: 3,
         title: 'ECMO Decision',
-        body: '**ECMO/Extracorporeal rewarming is GOLD STANDARD** for hypothermic cardiac arrest.\n\n**Survival benefit:** NNT = 2 (40-90% mortality reduction in appropriate patients)\n\n**ECMO indicated if:**\n- Core temp <30-32°C\n- No confirmed death BEFORE cooling\n- K+ <12 mEq/L\n- No unsurvivable injuries\n- HOPE score suggests reasonable survival\n\n**Calculate HOPE score before transport decision.**\n\n**Is ECMO available?** [1][2][4][5]',
+        body: '**ECMO/Extracorporeal rewarming is GOLD STANDARD** for hypothermic cardiac arrest.\n\n**Survival benefit:** no randomized trials. Observational series report 20-100% survival to discharge after ECLS rewarming, most survivors with good neurological outcome (CPC 1-2). Use the HOPE score for the individual estimate.\n\n**ECMO indicated if:**\n- Core temp <30-32°C\n- No confirmed death BEFORE cooling\n- K+ <12 mEq/L\n- No unsurvivable injuries\n- HOPE score suggests reasonable survival\n\n**Calculate HOPE score before transport decision.**\n\n**Is ECMO available?** [1][2][4][5]',
         citation: [1, 2, 4, 5],
         options: [
             {
@@ -210,7 +210,7 @@ export const HYPOTHERMIA_NODES = [
         type: 'info',
         module: 4,
         title: 'Transport Checklist',
-        body: '**ECMO Transport Checklist:**\n\n☐ **HOPE score calculated** — document survival probability\n☐ **K+ confirmed <12 mEq/L** — non-hemolyzed sample\n☐ **ECMO team notified** — ETA and patient status\n☐ **Mechanical CPR applied** — LUCAS, AutoPulse, or similar\n☐ **Core temp probe in place** — continuous monitoring\n☐ **Warm IV fluids running** — 40-43°C crystalloid\n☐ **Heated blankets to trunk** — avoid extremities (afterdrop risk)\n☐ **Patient secured horizontally**\n☐ **Team briefed** — continuous CPR, gentle handling\n\n**DO NOT rewarm extremities** — cold blood return causes afterdrop and arrhythmias. [1][2][4][5]',
+        body: '**ECMO Transport Checklist:**\n\n☐ **HOPE score calculated** — document survival probability\n☐ **K+ confirmed <12 mEq/L** — non-hemolyzed sample\n☐ **ECMO team notified** — ETA and patient status\n☐ **Mechanical CPR applied** — LUCAS, AutoPulse, or similar\n☐ **Core temp probe in place** — continuous monitoring\n☐ **Warm IV fluids running** — 40-42°C crystalloid\n☐ **Heated blankets to trunk** — avoid extremities (afterdrop risk)\n☐ **Patient secured horizontally**\n☐ **Team briefed** — continuous CPR, gentle handling\n\n**DO NOT rewarm extremities** — cold blood return causes afterdrop and arrhythmias. [1][2][4][5]',
         citation: [1, 2, 4, 5],
         next: 'hypo-transport-continue',
         summary: 'Transport checklist: continuous CPR, warm IV fluids, core temp monitoring, receiving team notified',
