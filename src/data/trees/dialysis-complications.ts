@@ -125,7 +125,7 @@ Mannitol is contraindicated in anuria per its label. [5]
 **Signs of herniation:** [Brain Herniation Syndromes](#/tree/brain-herniation) and [Hypertonic saline](#/drug/hypertonic-saline/herniation).
 
 [Next dialysis session](#/node/dial-dds-next)`,
-    recommendation: 'Stop dialysis and give supportive care in the ICU. Diagnose only after other causes are excluded. [1]',
+    recommendation: 'Stop dialysis and give supportive care. Diagnose only after other causes are excluded. [1] ICU if seizure or altered mental status (clinical judgement).',
     citation: [1, 2, 3, 4, 5, 51],
     confidence: 'recommended',
     safetyLevel: 'critical',
