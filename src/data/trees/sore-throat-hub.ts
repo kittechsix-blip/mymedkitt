@@ -252,7 +252,7 @@ export const SORE_THROAT_HUB_NODES: DecisionNode[] = [
       },
       {
         label: 'Specific diagnosis confirmed (PTA, deep-neck, strep, mono)',
-        description: 'Open the consult for that diagnosis',
+        description: 'Choose disposition; open the consult from the diagnosis list',
         next: 'st-dispo',
       },
     ],
