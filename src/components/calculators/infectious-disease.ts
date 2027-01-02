@@ -1363,6 +1363,7 @@ export const TET_SPATULA_CALCULATOR: CalculatorDefinition = {
   results: [],
   thresholdNote: 'Spatula test: Sens 94%, Spec 100% (Apte & Karnad, 1995). Tetanus is a CLINICAL diagnosis — no confirmatory lab test.',
   citations: [
+    'CDC. Clinical Care of Tetanus. https://www.cdc.gov/tetanus/hcp/clinical-care/index.html',
     'Apte NM, Karnad DR. Short report: the spatula test: a simple bedside test to diagnose tetanus. Am J Trop Med Hyg. 1995;53(4):386-387.',
     'Thwaites CL, et al. Maternal and neonatal tetanus. Lancet 2015;385:362-70.',
   ],
@@ -1375,7 +1376,7 @@ export const TET_SPATULA_CALCULATOR: CalculatorDefinition = {
       return {
         value: 'POSITIVE',
         label: 'Positive spatula test — high probability of tetanus',
-        description: '**Positive Spatula Test**\n\nJaw spasm when posterior pharynx touched is highly specific (100%) for tetanus.\n\n**Next Steps:**\n1. **ICU admission** — generalized tetanus anticipated\n2. **TIG 3000-6000 units IM** immediately\n3. **Metronidazole 500mg IV q6-8h**\n4. **Benzodiazepines** for spasm control\n5. **Early intubation** if any respiratory concern\n6. **Dark, quiet room** — minimize stimulation\n\n⚠️ **Tetanus is a CLINICAL diagnosis**\nNo lab test confirms it. Wound cultures rarely positive.',
+        description: '**Positive Spatula Test**\n\nJaw spasm when posterior pharynx touched is highly specific (100%) for tetanus.\n\n**Next Steps:**\n1. **ICU admission** — generalized tetanus anticipated\n2. **TIG 500 IU IM once** immediately\n3. **Metronidazole 500mg IV q6-8h**\n4. **Benzodiazepines** for spasm control\n5. **Early intubation** if any respiratory concern\n6. **Dark, quiet room** — minimize stimulation\n\n⚠️ **Tetanus is a CLINICAL diagnosis**\nNo lab test confirms it. Wound cultures rarely positive.',
         colorVar: '--color-danger',
       };
     }
@@ -1569,6 +1570,7 @@ export const TET_MANAGEMENT_CALCULATOR: CalculatorDefinition = {
   results: [],
   thresholdNote: 'All generalized tetanus requires ICU. Early intubation is safer than emergent airway.',
   citations: [
+    'CDC. Clinical Care of Tetanus. https://www.cdc.gov/tetanus/hcp/clinical-care/index.html',
     'UpToDate. Tetanus. 2024.',
     'Cook TM, et al. Tetanus: a review of the literature. Br J Anaesth 2001;87:477-87.',
     'Thwaites CL, et al. Maternal and neonatal tetanus. Lancet 2015;385:362-70.',
@@ -1604,9 +1606,9 @@ export const TET_MANAGEMENT_CALCULATOR: CalculatorDefinition = {
 
     // TIG
     checklist += '**2. NEUTRALIZE TOXIN — TIG**\n';
-    checklist += '• **TIG 3000-6000 units IM** (NOT 250 unit prophylaxis dose)\n';
+    checklist += '• **TIG 500 IU IM once** for active tetanus\n';
     checklist += '• Give immediately — only neutralizes UNBOUND toxin\n';
-    checklist += '• Divide into multiple IM sites\n\n';
+    checklist += '• Higher TIG doses have no proven advantage (CDC)\n\n';
 
     // Antibiotics
     checklist += '**3. SOURCE CONTROL**\n';
