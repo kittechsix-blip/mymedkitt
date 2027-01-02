@@ -13,7 +13,7 @@ import { pedsCardPin } from './peds-card-pin.js';
 import { reexpansionPin } from './reexpansion-search-pin.js';
 import { withSearchVocabulary, CLINICAL_SYNONYMS, CONSULT_TITLE_ALIASES, CALCULATOR_TITLE_ALIASES, DRUG_SYNONYMS } from './search-synonyms.js';
 import { oncPin, oncPrefix, setOncEntries, type OncIndexEntry } from './onc-search-pin.js';
-import { buildQuestionDocs, createQuestionIndex, drugInput, previewFor, routeFor, type BuildInput, type QDoc, type QResult, type QuestionIndex } from './question-search.js';
+import { buildQuestionDocs, createQuestionIndex, drugInput, previewFor, routeFor, stem, words, type BuildInput, type QDoc, type QResult, type QuestionIndex } from './question-search.js';
 import { createSearchReadiness, type SearchState } from './search-ready.js';
 // Types imported from data services directly
 
@@ -567,7 +567,7 @@ function searchQuestion(q: string, prefixResults: SearchResult[]): SearchResult[
   const { parsed, results } = ensureQuestionIndex().rank(q, 40);
   if (!parsed.active && !parsed.wide) return null;
   if (results.length === 0) return null;
-  const mapped = results.map((r, i) => questionToResult(r, i < PREVIEW_COUNT ? parsed : null));
+  const mapped = consultCardForDose(results, parsed).map((r, i) => questionToResult(r, i < PREVIEW_COUNT ? parsed : null));
   if (parsed.active) {
     // a query that IS a title ("Dose Adjustment") still opens that title first
     const exact = prefixResults.filter(p => compactKey(p.label) === compactKey(q)
@@ -579,6 +579,39 @@ function searchQuestion(q: string, prefixResults: SearchResult[]): SearchResult[
 }
 
 const PREVIEW_COUNT = 3;
+
+/** A dose question with this many content words outside a drug's name is describing a patient, not looking up that drug. */
+const DESCRIBING_WORDS = 3;
+
+/**
+ * A dose asked for by describing the patient, without naming the drug: the consult card that names the drug and covers
+ * at least as much of the question goes ahead of the drug cards. Only drugs with a name of two or more words count, so
+ * a drug typed by its abbreviation or brand is never mistaken for one that was left unnamed.
+ */
+function consultCardForDose(results: QResult[], parsed: ReturnType<QuestionIndex['rank']>['parsed']): QResult[] {
+  if (!parsed.intents.includes('dose')) return results;
+  const typed = parsed.tokens.filter(t => !t.soft).map(t => stem(t.word));
+  const unnamed = (d: QDoc): boolean => {
+    const name = words(d.title).map(stem);
+    // any word of the name, whole or shortened ("bicarb"), names the drug
+    return name.length > 1 && !name.some(w => typed.some(t => t === w || (t.length >= 4 && w.startsWith(t))))
+      && typed.filter(w => !name.includes(w)).length >= DESCRIBING_WORDS;
+  };
+  const top = results.slice(0, 5);
+  for (let at = 1; at < top.length; at++) {
+    const card = top[at];
+    if (card.doc.kind !== 'node') continue;
+    const text = (card.doc.text ?? '').toLowerCase();
+    const above = top.slice(0, at);
+    if (!above.some(r => r.doc.kind === 'drug' && unnamed(r.doc) && text.includes(r.doc.title.toLowerCase())
+      && (card.cov ?? 0) >= (r.cov ?? 0))) continue;
+    const out = [...results];
+    out.splice(at, 1);
+    out.splice(above.findIndex(r => r.doc.kind === 'drug'), 0, card);
+    return out;
+  }
+  return results;
+}
 
 function questionToResult(r: QResult, previewFor_: Parameters<typeof previewFor>[1] | null): SearchResult {
   const d: QDoc = r.doc;

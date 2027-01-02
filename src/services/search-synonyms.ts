@@ -337,6 +337,20 @@ function bolusForm(title: string, other: { keywords: string[]; whenAny: string[]
   return { keywords: [...(other?.keywords ?? []), 'bolus'], whenAny: [...(other?.whenAny ?? []), 'bolus'] };
 }
 
+/**
+ * "Bitten" and "stung" are how a patient with a bite, sting or envenomation is described: a card that
+ * says bite or sting, or is titled as an envenomation, answers to them. Scoped to questions that type
+ * the word, so no other question's ranking or word weights move.
+ */
+function injuryForms(title: string, text: string, other: { keywords?: string[]; moduleTerms?: string[]; whenAny: string[] } | undefined): { keywords?: string[]; moduleTerms?: string[]; whenAny: string[] } | undefined {
+  const envenomation = /\benvenomation\b/i.test(title);
+  const forms: string[] = [];
+  if (envenomation || /\bbites?\b/i.test(title + ' ' + text)) forms.push('bitten');
+  if (envenomation || /\bstings?\b/i.test(title + ' ' + text)) forms.push('stung');
+  if (!forms.length) return other;
+  return { ...other, keywords: [...(other?.keywords ?? []), ...forms], whenAny: [...(other?.whenAny ?? []), ...forms] };
+}
+
 /** Carry the same vocabulary into offline Home search and exported search replays. */
 export function withSearchVocabulary(input: BuildInput): BuildInput {
   const searchTerms: NonNullable<BuildInput['searchTerms']> = {};
@@ -370,7 +384,7 @@ export function withSearchVocabulary(input: BuildInput): BuildInput {
     keywords.push(...standardAbbreviations(text));
     const moduleTerms = /meningococcal sepsis/i.test(text) && /Waterhouse.Friderichsen/i.test(text)
       ? bloodstreamTerms : undefined;
-    const scoped = moduleTerms ? { moduleTerms, whenAny: ['complication', 'sequela', 'sequelae'] } : bolusForm(n.title, startingForm(text));
+    const scoped = injuryForms(n.title, text, moduleTerms ? { moduleTerms, whenAny: ['complication', 'sequela', 'sequelae'] } : bolusForm(n.title, startingForm(text)));
     if (keywords.length || scoped) searchTerms[`node:${n.treeId}/${n.id}`] = { keywords, scoped };
   }
   // Keep sibling prophylaxis sections for other organisms distinct.
@@ -390,7 +404,7 @@ export function withSearchVocabulary(input: BuildInput): BuildInput {
     if (/prophylaxis/i.test(section.h) && /\b(meningococcal|meningitidis)\b/i.test(section.h)) {
       searchTerms[`info:${section.p}#${section.a}`] = contactTerms;
     }
-    const forms = bolusForm(section.h, startingForm(section.h + ' ' + section.t));
+    const forms = injuryForms(section.h, section.t, bolusForm(section.h, startingForm(section.h + ' ' + section.t)));
     const key = `info:${section.p}#${section.a}`;
     if (forms && !searchTerms[key]?.scoped) searchTerms[key] = { ...searchTerms[key], scoped: forms };
   }

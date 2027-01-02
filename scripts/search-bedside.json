@@ -137,6 +137,13 @@
         "node:high-dose-insulin/hdi-response"
       ],
       "note": "2026-12-30. General rule: a quoted heading still counts when a longer heading word is misspelled by one edit and the app never uses the word as typed."
+    },
+    {
+      "q": "bitten in ocean, ptosis, how much antivenin",
+      "expect": [
+        "node:marine-envenomation/marine-seasnake"
+      ],
+      "note": "2027-01-02. General rule: a dose asked by describing the patient, with no word of the drug's name, offers the consult card that names the drug ahead of the drug cards."
     }
   ]
 }
