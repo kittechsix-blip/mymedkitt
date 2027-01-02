@@ -231,7 +231,7 @@ export const RHABDOMYOLYSIS_NODES: DecisionNode[] = [
         route: 'IV',
         frequency: 'Over 10-20 min',
         duration: 'PRN symptoms',
-        notes: 'Only for symptomatic hypocalcemia. Peripheral IV safe.',
+        notes: 'Only for symptomatic hypocalcemia. Peripheral IV acceptable through a secure line; watch the site. Extravasation can cause tissue necrosis and calcinosis cutis: stop the infusion at that site if it occurs.',
       },
       monitoring: 'Ionized calcium q4-6h. Monitor for rebound hypercalcemia during recovery.',
     },
