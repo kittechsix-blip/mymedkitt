@@ -182,7 +182,7 @@ Mannitol is contraindicated in anuria per its label. [5]
 **Heparin given in the last 2 to 3 hours** [14]
 
 • [Protamine](#/drug/protamine/heparin reversal) 1 mg per 100 units of heparin
-• Maximum single dose 50 mg
+• Maximum single dose 50 mg, by very slow IV injection over 10 minutes: fast injection causes severe hypotension and anaphylactoid reactions
 • aPTT still high: 0.5 mg per 100 units
 
 Dialyze without heparin afterwards.`,
