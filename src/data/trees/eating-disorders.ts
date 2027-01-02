@@ -251,7 +251,7 @@ export const EATING_DISORDERS_NODES: DecisionNode[] = [
       { id: 'electrolyte-replacement', label: 'Electrolyte Replacement Guide' },
     ],
     next: 'ed-refeeding-protocol',
-    summary: 'Replace K+ before refeeding, Mg2+ before K+ (Mg depletion causes K+ wasting), check phosphate',
+    summary: 'Replace K+, Mg2+ and phosphate while feeding starts (do not delay refeeding); give Mg2+ with or before K+ (Mg depletion causes K+ wasting)',
     safetyLevel: 'critical',
   },
   {
