@@ -90,7 +90,7 @@ test('+ Pin Dose is a 44px key and lights umber when pinned', async () => {
   assert.equal(await btn.textContent(), '\u2713 Pinned');
   assert.equal(await btn.isDisabled(), true);
   const bg = await btn.evaluate((e) => getComputedStyle(e).backgroundImage);
-  assert.ok(/rgb\(156, 68, 48\)|rgb\(138, 51, 36\)/.test(bg), 'lit umber: ' + bg);
+  assert.ok(/rgb\(85, 70, 196\)|rgb\(58, 47, 143\)/.test(bg), 'lit violet: ' + bg);
   assert.deepEqual(errs, []);
   await ctx.close();
 });

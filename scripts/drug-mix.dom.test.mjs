@@ -180,7 +180,7 @@ test('labels are flat: not buttons, no pointer, caption plates are aria-hidden a
   assert.equal(r.n, 2); assert.equal(r.btn, false); assert.equal(r.pointer, false);
   assert.deepEqual(r.roles, [['group', 'Infusion mix'], ['group', 'Infusion mix']]);
   assert.deepEqual(r.ors, ['or']);
-  assert.equal(r.capHidden, 'true'); assert.equal(r.capSel, 'none'); assert.equal(r.capBg, 'rgb(243, 232, 217)'); assert.ok(r.capH > 0);
+  assert.equal(r.capHidden, 'true'); assert.equal(r.capSel, 'none'); assert.equal(r.capBg, 'rgb(220, 217, 243)'); assert.ok(r.capH > 0);
   assert.equal(r.overflow, false);
   await ctx.close();
 });
