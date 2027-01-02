@@ -90,7 +90,7 @@ export const HYPOTHERMIA_NODES: DecisionNode[] = [
       },
       {
         label: 'Cardiac arrest — pulseless',
-        description: 'No pulse after 30-45 second check',
+        description: 'No pulse or other signs of life after a check of up to 1 minute',
         next: 'hypo-arrest-decision',
         urgency: 'critical',
       },
