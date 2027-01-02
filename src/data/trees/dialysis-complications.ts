@@ -762,7 +762,7 @@ export const DIALYSIS_COMPLICATIONS_CITATIONS: Citation[] = [
   { num: 27, text: 'BC Renal. Hemodialysis Complications guideline, updated July 2026. https://www.bcrenal.ca/resource-gallery/Documents/Provincial-Guideline_HD_Complications.pdf' },
   { num: 28, text: 'Saha, Allon. Diagnosis, Treatment, and Prevention of Hemodialysis Emergencies. Clin J Am Soc Nephrol. 2017. doi:10.2215/CJN.05260516. https://pmc.ncbi.nlm.nih.gov/articles/PMC5293333/' },
   { num: 29, text: 'Moon. Undersea Hyperb Med. 2019;46:673. https://pubmed.ncbi.nlm.nih.gov/31683367/' },
-  { num: 30, text: 'Diagnostics. 2017;7(1):5. doi:10.3390/diagnostics7010005. https://doi.org/10.3390/diagnostics7010005' },
+  { num: 30, text: 'McCarthy. Air Embolism: Diagnosis, Clinical Management and Outcomes. Diagnostics. 2017;7(1):5. doi:10.3390/diagnostics7010005. https://doi.org/10.3390/diagnostics7010005' },
   { num: 31, text: 'Cardona. World Allergy Organ J. 2020. https://pmc.ncbi.nlm.nih.gov/articles/PMC7607509/' },
   { num: 32, text: 'Ng. Kidney Med. 2026. doi:10.1016/j.xkme.2026.101475. https://pmc.ncbi.nlm.nih.gov/articles/PMC13586559/' },
   { num: 33, text: 'AN69 membrane and ACE inhibitor reactions. Kidney Int. 1992. https://pubmed.ncbi.nlm.nih.gov/1585932/' },
