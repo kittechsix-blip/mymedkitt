@@ -369,7 +369,7 @@ export const EATING_DISORDERS_NODES: DecisionNode[] = [
       { label: 'Psychiatric Admission', description: 'Suicide risk or treatment refusal', next: 'ed-psych-admit', urgency: 'urgent' },
       { label: 'Outpatient with Close Follow-up', description: 'Medically and psychiatrically stable', next: 'ed-outpatient' },
     ],
-    summary: 'Admit if BMI <15, HR <50, K+ <3.0, QTc >500, orthostatic, or refeeding risk',
+    summary: 'Admit if BMI <13, HR <40, QTc >450, K+ <3.0, SBP <90 or orthostatic, temp <35.5°C, or refeeding risk; BMI 13-15 or HR 40-50 is high concern',
   },
   {
     id: 'ed-medical-admit',
