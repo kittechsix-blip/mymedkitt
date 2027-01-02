@@ -13,7 +13,7 @@ const trees = await loadTrees();
 
 // Whole-string alias map (never substring): full name, base name, generic name, brands in a trailing parenthetical.
 // An order-sheet string that hits several drugs is narrowed: exact full-name match, else plain parent drugs (no
-// trailing parenthetical), else all (kcentra / pcc-4factor twins).
+// trailing parenthetical), else all of them.
 const alias = new Map();
 const addAlias = (str, id) => {
   const k = norm(str);

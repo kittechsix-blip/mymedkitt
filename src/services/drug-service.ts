@@ -34,8 +34,11 @@ function mapDrugRow(row: Record<string, unknown>): DrugEntry {
 }
 
 /** Set the in-memory cache */
+/** Merged entries (same list as RETIRED_DRUG_IDS in data/drug-store). A stored or database copy is ignored. */
+const RETIRED: Record<string, string> = { kcentra: 'pcc-4factor' };
+
 function setDrugCache(drugs: DrugEntry[]): void {
-  drugCache = drugs.sort((a, b) => a.name.localeCompare(b.name));
+  drugCache = drugs.filter(d => !RETIRED[d.id]).sort((a, b) => a.name.localeCompare(b.name));
   drugMap = new Map(drugCache.map(d => [d.id, d]));
 }
 
@@ -126,5 +129,5 @@ export function getAllDrugs(): DrugEntry[] {
 }
 
 export function getDrug(id: string): DrugEntry | undefined {
-  return drugMap.get(id);
+  return drugMap.get(RETIRED[id] ?? id);
 }

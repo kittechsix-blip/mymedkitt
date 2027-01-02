@@ -8978,7 +8978,7 @@ const PCC_4FACTOR: DrugEntry = {
   genericName: 'Prothrombin complex concentrate (human)',
   drugClass: 'Coagulation factor replacement (Factors II, VII, IX, X, Protein C & S)',
   route: 'IV',
-  indications: ['Warfarin reversal in life-threatening bleeding', 'DOAC reversal (off-label)', 'Coagulopathy reversal for urgent surgery', 'VKDB (infant major bleeding, off-label)'],
+  indications: ['Warfarin reversal in life-threatening bleeding', 'DOAC reversal (off-label)', 'Coagulopathy reversal for urgent surgery', 'Massive hemorrhage with coagulopathy', 'VKDB (infant major bleeding, off-label)'],
   dosing: [
     {
       indication: 'Warfarin reversal — ICH (goal INR <1.4), fixed dose 1000 IU (PROPER-3) or per institutional protocol',
@@ -9008,22 +9008,34 @@ const PCC_4FACTOR: DrugEntry = {
       regimen: 'Off-label. About 30 units/kg IV (20-50 units/kg reported in infant case series); dose with hematology and pharmacy. Preferred over fresh frozen plasma for major VKDB bleeding in the BSH neonatal/pediatric guideline (low-quality evidence). Always give vitamin K 1 mg slow IV as well.',
       weightCalc: { dosePerKg: 30, unit: 'units', label: 'VKDB infant (30 units/kg)' },
     },
+    {
+      indication: 'Massive hemoptysis / DOAC reversal (off-label)',
+      regimen: '4F-PCC (off-label for DOACs): 25-50 units/kg IV bolus; use the higher end for life-threatening or intracranial bleeding (50 units/kg), maximum and repeat dosing per institutional protocol. Andexanet alfa is no longer marketed in the US, so this is a reasonable US alternative for Xa inhibitors.',
+      weightCalc: [
+        { dosePerKg: 25, unit: 'units', label: 'Low end' },
+        { dosePerKg: 50, unit: 'units', label: 'High end' },
+      ],
+    },
   ],
   contraindications: [
     'Known anaphylaxis to PCC components',
-    'Disseminated intravascular coagulation (DIC) \u2014 relative',
+    'Disseminated intravascular coagulation (DIC)',
     'Heparin-induced thrombocytopenia (contains heparin) \u2014 use aPCC (FEIBA) instead',
   ],
   cautions: [
-    'Thrombotic risk \u2014 contains prothrombotic factors; use lowest effective dose',
+    'Thromboembolic risk about 5-8% (DVT, PE, MI, stroke) \u2014 contains prothrombotic factors; use lowest effective dose',
     'Contains heparin \u2014 contraindicated in HIT',
     'Volume overload less likely than FFP but still possible in CHF',
     'Shorter duration of effect (~6\u20138h) than Vitamin K \u2014 always co-administer Vitamin K for warfarin reversal',
+    'Cost ~$5,000-10,000/dose \u2014 confirm major bleed + reversal indication',
   ],
-  monitoring: 'INR at 15\u201330 min post-infusion, then at 6h and 24h. Anti-Xa level if reversing Xa inhibitor. Watch for thrombotic complications.',
-  notes: 'Superior to FFP for warfarin reversal: faster INR correction (minutes vs hours), smaller volume (avoids TACO), and reduced hematoma expansion (INCH trial: 18.3% vs 27.1%). 4-factor contains all vitamin K-dependent factors (II, VII, IX, X) plus Protein C and S. 3-factor PCC (Profilnine) lacks Factor VII and is inferior for warfarin reversal.',
+  monitoring: 'INR before infusion, at 15\u201330 min post-infusion, then at 6h and 24h. Hemoglobin trend. Anti-Xa level if reversing Xa inhibitor. Watch for thrombotic complications.',
+  notes: 'Superior to FFP for warfarin reversal: faster INR correction (minutes vs hours), smaller volume (avoids TACO), and, in the INCH trial, faster INR correction seemed to be associated with less hematoma expansion. The PROPER-3 fixed-dose trial excluded intracranial bleeding; for intracranial hemorrhage use the INR-tiered weight-based row. For DOACs: andexanet alfa is no longer marketed in the US, so 4-factor PCC is the US option for apixaban/rivaroxaban; idarucizumab for dabigatran. 4-factor contains all vitamin K-dependent factors (II, VII, IX, X) plus Protein C and S. 3-factor PCC (Profilnine) lacks Factor VII and is inferior for warfarin reversal.',
   citations: [
-    'Sarode R, et al. Efficacy and Safety of a 4-Factor PCC vs Plasma for Urgent Vitamin K Antagonist Reversal (INCH). Lancet. 2013;382(9899):1251-1256.',
+    'Sarode R, et al. Efficacy and safety of a 4-factor prothrombin complex concentrate in patients on vitamin K antagonists presenting with major bleeding. Circulation. 2013;128(11):1234-1243.',
+    'Steiner T, et al. Fresh frozen plasma versus prothrombin complex concentrate in patients with intracranial haemorrhage related to vitamin K antagonists (INCH): a randomised trial. Lancet Neurol. 2016;15(6):566-573.',
+    'Frontera JA, et al. Guideline for Reversal of Antithrombotics in Intracranial Hemorrhage. Neurocrit Care. 2016;24(1):6-46.',
+    'N Engl J Med 2026. Antidotes for Anticoagulation Reversal. doi:10.1056/NEJMra2506021',
     'Tomaselli GF, et al. 2020 ACC Expert Consensus: Management of Bleeding on Oral Anticoagulants. J Am Coll Cardiol. 2020;76(5):594-622.',
     'PROPER-3 trial: fixed-dose (1,000 IU) 4-factor PCC vs variable-dose (weight- and INR-based) 4-factor PCC for vitamin K antagonist-related bleeding. Intracranial hemorrhage excluded from the trial.',
     'New HV, Berryman J, Bolton-Maggs PHB, et al. Guidelines on transfusion for fetuses, neonates and older children. Br J Haematol. 2016;175(5):784-828.',
@@ -12553,64 +12565,6 @@ const MANNITOL: DrugEntry = {
   ],
 };
 
-const KCENTRA: DrugEntry = {
-  id: 'kcentra',
-  name: '4-Factor PCC (Kcentra)',
-  genericName: 'Prothrombin Complex Concentrate (Factors II, VII, IX, X)',
-  drugClass: 'Coagulation factor concentrate',
-  route: 'IV',
-  indications: ['Warfarin reversal in major bleeding', 'DOAC reversal (off-label; andexanet alfa no longer marketed in the US)', 'Massive hemorrhage with coagulopathy'],
-  dosing: [
-    {
-      indication: 'Warfarin reversal — fixed dose (PROPER-3) or per institutional protocol',
-      regimen: '**4F-PCC fixed dose 1000 IU** IV (PROPER-3) or per institutional protocol. Co-administer Vitamin K 10 mg IV. PROPER-3 excluded intracranial bleeding; for ICH use the INR-tiered weight-based rows below (institutional weight-based protocol).',
-    },
-    {
-      indication: 'Warfarin reversal — INR 2 to <4',
-      regimen: '**25 units/kg** IV (max 2,500 units). Co-administer Vitamin K 10 mg IV. Onset within minutes; recheck INR 30 min post-infusion.',
-      weightCalc: { dosePerKg: 25, unit: 'units', maxDose: 2500, label: 'INR 2-<4' },
-    },
-    {
-      indication: 'Warfarin reversal — INR 4-6',
-      regimen: '**35 units/kg** IV (max 3,500 units). Plus Vitamin K 10 mg IV.',
-      weightCalc: { dosePerKg: 35, unit: 'units', maxDose: 3500, label: 'INR 4-6' },
-    },
-    {
-      indication: 'Warfarin reversal — INR >6',
-      regimen: '**50 units/kg** IV (max 5,000 units). Plus Vitamin K 10 mg IV.',
-      weightCalc: { dosePerKg: 50, unit: 'units', maxDose: 5000, label: 'INR >6' },
-    },
-    {
-      indication: 'Massive hemoptysis / DOAC reversal (off-label)',
-      regimen: '4F-PCC (off-label for DOACs): 25-50 units/kg IV bolus; use the higher end for life-threatening or intracranial bleeding (50 units/kg), maximum and repeat dosing per institutional protocol. Andexanet alfa is no longer marketed in the US, so this is a reasonable US alternative for Xa inhibitors.',
-      weightCalc: [
-        { dosePerKg: 25, unit: 'units', label: 'Low end' },
-        { dosePerKg: 50, unit: 'units', label: 'High end' },
-      ],
-    },
-  ],
-  contraindications: [
-    'Disseminated intravascular coagulation (DIC) — active',
-    'Heparin-induced thrombocytopenia (HIT) — contains heparin',
-    'Known hypersensitivity to PCC components',
-  ],
-  cautions: [
-    'Thromboembolic risk ~5-8% — DVT, PE, MI, stroke',
-    'Contains small amount of heparin — avoid in HIT',
-    'ALWAYS co-administer Vitamin K for warfarin reversal — PCC effect lasts ~6 hr, vitamin K provides durable reversal',
-    'Cost ~$5,000-10,000/dose — confirm major bleed + reversal indication',
-    'Recheck INR 30 min post-infusion to confirm reversal',
-  ],
-  monitoring: 'INR pre and 30 min post-infusion. Repeat at 6-12 hr. Watch for thromboembolic events. Hemoglobin trend.',
-  notes: 'First-line for warfarin reversal in major bleeding (faster, smaller volume than FFP, no thawing needed). For DOACs: andexanet alfa is no longer marketed in the US, so 4-factor PCC is the US option for apixaban/rivaroxaban; idarucizumab for dabigatran.',
-  citations: [
-    'Frontera JA et al. Guideline for Reversal of Antithrombotics in Intracranial Hemorrhage. Neurocrit Care. 2016;24(1):6-46.',
-    'Sarode R et al. Efficacy and safety of a 4-factor PCC in patients on vitamin K antagonists presenting with major bleeding. Circulation. 2013;128(11):1234-1243.',
-    'N Engl J Med 2026. Antidotes for Anticoagulation Reversal. doi:10.1056/NEJMra2506021',
-    'PROPER-3 trial: fixed-dose (1,000 IU) 4-factor PCC vs variable-dose dosing for vitamin K antagonist-related bleeding (intracranial hemorrhage excluded).',
-  ],
-};
-
 const PROSTAGLANDIN_E1: DrugEntry = {
   id: 'prostaglandin-e1',
   name: 'Prostaglandin E1 (Alprostadil)',
@@ -15868,7 +15822,6 @@ export const ALL_DRUGS: DrugEntry[] = [
   ADENOSINE,
   ANDEXANET_ALFA,
   MANNITOL,
-  KCENTRA,
   PROSTAGLANDIN_E1,
   NAPROXEN,
   VALACYCLOVIR,
@@ -15987,9 +15940,12 @@ for (const drug of ALL_DRUGS) {
   DRUG_MAP[drug.id] = drug;
 }
 
+/** Entries merged into another one. Old links and saved pins open the entry that replaced them. */
+export const RETIRED_DRUG_IDS: Record<string, string> = { kcentra: 'pcc-4factor' };
+
 /** Get a drug by ID */
 export function getDrug(id: string): DrugEntry | undefined {
-  return DRUG_MAP[id];
+  return DRUG_MAP[RETIRED_DRUG_IDS[id] ?? id];
 }
 
 /** Get all drugs (already sorted alphabetically) */
