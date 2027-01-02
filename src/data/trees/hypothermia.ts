@@ -196,7 +196,7 @@ export const HYPOTHERMIA_NODES: DecisionNode[] = [
     type: 'question',
     module: 3,
     title: 'ECMO Decision',
-    body: '**ECMO/Extracorporeal rewarming is GOLD STANDARD** for hypothermic cardiac arrest.\n\n**Survival benefit:** NNT = 2 (40-90% mortality reduction in appropriate patients)\n\n**ECMO indicated if:**\n- Core temp <30-32°C\n- No confirmed death BEFORE cooling\n- K+ <12 mEq/L\n- No unsurvivable injuries\n- HOPE score suggests reasonable survival\n\n**Calculate HOPE score before transport decision.**\n\n**Is ECMO available?** [1][2][4][5]',
+    body: '**ECMO/Extracorporeal rewarming is GOLD STANDARD** for hypothermic cardiac arrest.\n\n**Survival benefit:** no randomized trials. Observational series report 20-100% survival to discharge after ECLS rewarming, most survivors with good neurological outcome (CPC 1-2). Use the HOPE score for the individual estimate.\n\n**ECMO indicated if:**\n- Core temp <30-32°C\n- No confirmed death BEFORE cooling\n- K+ <12 mEq/L\n- No unsurvivable injuries\n- HOPE score suggests reasonable survival\n\n**Calculate HOPE score before transport decision.**\n\n**Is ECMO available?** [1][2][4][5]',
     citation: [1, 2, 4, 5],
     options: [
       {
