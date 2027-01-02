@@ -13228,11 +13228,11 @@ const TETANUS_IMMUNE_GLOBULIN = {
     dosing: [
         {
             indication: 'Post-exposure prophylaxis — tetanus-prone wound, unvaccinated / unknown status (adult and pediatric)',
-            regimen: '250 units IM × 1 dose. Some sources recommend 500 units IM for severe / heavily contaminated / delayed-presentation wounds. Give in a DIFFERENT extremity than the Td/Tdap booster — never mix in the same syringe (binds and inactivates tetanus toxoid).',
+            regimen: '250 IU IM once when indicated (CDC). Give in a DIFFERENT extremity than the Td/Tdap booster — never mix in the same syringe (binds and inactivates tetanus toxoid).',
         },
         {
             indication: 'Treatment of clinical tetanus (adult and pediatric)',
-            regimen: '3,000–6,000 units IM × 1 dose (some experts split the dose, infiltrating part around the wound). Combine with metronidazole 500 mg IV q6–8h, benzodiazepines for spasm control, magnesium sulfate, and full Td/Tdap series. ICU-level supportive care.',
+            regimen: '500 IU IM once immediately. CDC recommends this dose because higher doses have no proven advantage and cause more discomfort. Combine with metronidazole 500 mg IV q6–8h, benzodiazepines for spasm control, magnesium sulfate, and full Td/Tdap series. ICU-level supportive care.',
         },
     ],
     contraindications: [
@@ -13255,7 +13255,8 @@ const TETANUS_IMMUNE_GLOBULIN = {
         'Liang JL, et al. Prevention of Pertussis, Tetanus, and Diphtheria with Vaccines in the United States: Recommendations of the Advisory Committee on Immunization Practices (ACIP). MMWR Recomm Rep. 2018;67(2):1-44.',
         'Havers FP, et al. Use of Tetanus Toxoid, Reduced Diphtheria Toxoid, and Acellular Pertussis Vaccines: Updated Recommendations of the ACIP — United States, 2019. MMWR Morb Mortal Wkly Rep. 2020;69(3):77-83.',
         'Lexicomp. Tetanus Immune Globulin: Drug Information. UpToDate. 2024.',
-        'CDC. Tetanus: For Clinicians — Wound Management. Centers for Disease Control and Prevention. 2020 (updated).',
+        'CDC. Clinical Care of Tetanus. https://www.cdc.gov/tetanus/hcp/clinical-care/index.html',
+        'CDC. Clinical Guidance for Wound Management to Prevent Tetanus. https://www.cdc.gov/tetanus/hcp/clinical-guidance/index.html',
     ],
 };
 const TDAP = {
