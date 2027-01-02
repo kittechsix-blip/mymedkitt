@@ -236,7 +236,7 @@ export const HYPOTHERMIA_NODES: DecisionNode[] = [
     type: 'info',
     module: 4,
     title: 'Transport Checklist',
-    body: '**ECMO Transport Checklist:**\n\n☐ **HOPE score calculated** — document survival probability\n☐ **K+ confirmed <12 mEq/L** — non-hemolyzed sample\n☐ **ECMO team notified** — ETA and patient status\n☐ **Mechanical CPR applied** — LUCAS, AutoPulse, or similar\n☐ **Core temp probe in place** — continuous monitoring\n☐ **Warm IV fluids running** — 40-43°C crystalloid\n☐ **Heated blankets to trunk** — avoid extremities (afterdrop risk)\n☐ **Patient secured horizontally**\n☐ **Team briefed** — continuous CPR, gentle handling\n\n**DO NOT rewarm extremities** — cold blood return causes afterdrop and arrhythmias. [1][2][4][5]',
+    body: '**ECMO Transport Checklist:**\n\n☐ **HOPE score calculated** — document survival probability\n☐ **K+ confirmed <12 mEq/L** — non-hemolyzed sample\n☐ **ECMO team notified** — ETA and patient status\n☐ **Mechanical CPR applied** — LUCAS, AutoPulse, or similar\n☐ **Core temp probe in place** — continuous monitoring\n☐ **Warm IV fluids running** — 40-42°C crystalloid\n☐ **Heated blankets to trunk** — avoid extremities (afterdrop risk)\n☐ **Patient secured horizontally**\n☐ **Team briefed** — continuous CPR, gentle handling\n\n**DO NOT rewarm extremities** — cold blood return causes afterdrop and arrhythmias. [1][2][4][5]',
     citation: [1, 2, 4, 5],
     next: 'hypo-transport-continue',
     summary: 'Transport checklist: continuous CPR, warm IV fluids, core temp monitoring, receiving team notified',
