@@ -1,5 +1,5 @@
-// @bedside-search-engine 1.10.6
-// @engine-sha256 640d8ba29b37f13636f186dcc3c6172f381c8faae39ba2f1784d6aea01f2a128
+// @bedside-search-engine 1.10.7
+// @engine-sha256 29f0f4503d56bb1940c921da906758dfbbf7da31ab99801e4d6b78f27fba3690
 // Vendored from ~/.claude/skills/bedside-search/engine. Do not edit here: change the canonical copy, then run bin/sync-engine.mjs.
 /**
  * Question-aware search for the Home screen (pure, deterministic, offline).
@@ -202,7 +202,10 @@ function rewriteLabs(raw) {
     });
 }
 export function parseQuestion(raw) {
-    const ws = rewriteBigrams(words(rewriteLabs(raw)));
+    // A comma or sentence break ends a clause, and with it any "in / after / on" setting. A decimal point ("3.1") does not.
+    const clauses = rewriteLabs(raw).split(/[,;?!]|\.(?=\s)/).map((c) => rewriteBigrams(words(c)));
+    const ws = clauses.flatMap((c) => c);
+    const clauseOf = clauses.flatMap((c, n) => c.map(() => n));
     // Cardiac catheterization shorthand is ambiguous outside a coronary context.
     if (ws.includes('cath') && ws.some(w => /^(stemi|nstemi|coronary|acs|pci)$/.test(w))) {
         ws[ws.indexOf('cath')] = 'angiography';
@@ -218,6 +221,8 @@ export function parseQuestion(raw) {
     let dropped = 0;
     let inContext;
     for (let i = 0; i < ws.length;) {
+        if (i > 0 && clauseOf[i] !== clauseOf[i - 1])
+            inContext = undefined;
         if (countBefore && ws[i] === 'many' && ws[i - 1] === 'how') {
             sequence.push(sts[i++]);
             continue;
