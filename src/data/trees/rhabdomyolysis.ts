@@ -258,7 +258,7 @@ export const RHABDOMYOLYSIS_NODES: DecisionNode[] = [
     type: 'question',
     module: 4,
     title: 'Fluid Selection',
-    body: '**Choose crystalloid based on clinical context:**\n\n**Lactated Ringers (preferred by many):**\n• Maintains alkaline urine pH better than NS\n• Avoids hyperchloremic acidosis with large volumes\n• K content (4 mEq/L) does NOT worsen hyperkalemia - this is a myth [7]\n• LR actually may LOWER K by avoiding acidosis-induced K shift\n\n**Normal Saline:**\n• Acceptable alternative\n• May require bicarbonate supplementation for urine alkalinization\n• Large volumes cause NAGMA\n\n**Volume targets:**\n• Initial: 1-2 L bolus\n• Maintenance: 200-500 mL/hr\n• Goal UOP: 1-3 mL/kg/hr (200-300 mL/hr)',
+    body: '**Choose crystalloid based on clinical context:**\n\n**Lactated Ringers (preferred by many):**\n• Maintains alkaline urine pH better than NS\n• Avoids hyperchloremic acidosis with large volumes\n• K content (4 mEq/L) did not raise serum K in the one small RCT, which was not in rhabdo with AKI [7]. The label advises avoiding LR in patients with or at risk of hyperkalemia (severe renal impairment, extensive tissue injury) or monitoring K closely\n• LR actually may LOWER K by avoiding acidosis-induced K shift\n\n**Normal Saline:**\n• Acceptable alternative\n• May require bicarbonate supplementation for urine alkalinization\n• Large volumes cause NAGMA\n\n**Volume targets:**\n• Initial: 1-2 L bolus\n• Maintenance: 200-500 mL/hr\n• Goal UOP: 1-3 mL/kg/hr (200-300 mL/hr)',
     citation: [7, 8],
     options: [
       {
