@@ -163,7 +163,7 @@ export const HYPOTHERMIA_NODES: DecisionNode[] = [
     body: '**Start CPR immediately if no hard contraindications.**\n\n**CPR modifications:**\n- Standard compression rate and depth\n- **Mechanical CPR strongly preferred** for prolonged resuscitation/transport\n- **Intermittent CPR acceptable** if continuous not possible (unique to hypothermia)\n\n**Gentle handling:**\n- Physical manipulation can precipitate VF\n- Move patient horizontally\n- Avoid rough movements\n\n**Rhythm check:**\n- VF/VT → Attempt defibrillation (see next)\n- Asystole/PEA → Continue CPR, focus on rewarming [1][2][3][4]',
     citation: [1, 2, 3, 4],
     next: 'hypo-arrest-defib',
-    summary: 'Start CPR, withhold meds and defib until core >30°C — one shock attempt if VF, then rewarm first',
+    summary: 'Start CPR; VF/pVT below 30°C: up to 3 shocks, then hold further shocks until core >30°C; withhold epinephrine below 30°C',
     safetyLevel: 'critical',
   },
 
