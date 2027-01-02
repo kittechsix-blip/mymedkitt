@@ -178,7 +178,7 @@ export const HIP_PAIN_HUB_NODES: DecisionNode[] = [
     module: 2,
     title: 'Hip Pain \u2014 Differential',
     body: DDX_BODY,
-    citation: [2, 9, 13, 18, 27, 28, 29, 31],
+    citation: [2, 4, 9, 13, 18, 24, 25, 27, 28, 29, 31],
     next: 'hip-workup',
   },
   {
