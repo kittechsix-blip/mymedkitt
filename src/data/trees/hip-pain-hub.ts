@@ -154,7 +154,7 @@ export const HIP_PAIN_HUB_NODES: DecisionNode[] = [
     module: 1,
     title: 'Atraumatic Hip Pain \u2014 Sick Check First',
     body: START_BODY,
-    citation: [4, 9, 10, 12, 13, 16, 23, 28],
+    citation: [4, 9, 10, 12, 13, 16, 23, 24, 25, 28],
     calculatorLinks: [{ kind: 'tree', id: 'hip-pain-hub', node: 'hip-triage', label: 'Skip to the diagnosis list' }],
     safetyLevel: 'critical',
     next: 'hip-ask',
