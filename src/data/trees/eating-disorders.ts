@@ -112,7 +112,7 @@ export const EATING_DISORDERS_NODES: DecisionNode[] = [
       { id: 'qtc-calculator', label: 'QTc Calculator' },
     ],
     next: 'ed-risk-strat',
-    summary: 'Bradycardia <50 or QTc >500ms — admit to telemetry, correct electrolytes first',
+    summary: 'HR <40 (40-50 = high concern) or QTc >450ms: admit to telemetry; correct electrolytes without delaying refeeding',
     safetyLevel: 'critical',
   },
   {
