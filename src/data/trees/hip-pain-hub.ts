@@ -375,7 +375,7 @@ export const HIP_PAIN_HUB_NODES: DecisionNode[] = [
       '**Also consider** a pathologic fracture or bone metastasis presenting as hip pain: [Bone Metastasis](#/tree/bone-metastasis).',
     ].join('\n'),
     recommendation: 'Necrotizing infection: emergent surgery and broad antibiotics; do not wait for imaging. Abscess: MRI or CT, then drainage.',
-    citation: [4, 10, 11],
+    citation: [4, 10, 11, 24, 25],
     safetyLevel: 'critical',
     confidence: 'definitive',
   },
