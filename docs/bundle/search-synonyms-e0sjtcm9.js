@@ -1,1 +1,0 @@
-import{L as a,M as b,N as c,O as d,P as e}from"./shared-mape4037.js";import"./shared-ak41wf4b.js";export{e as withSearchVocabulary,d as DRUG_SYNONYMS,a as CONSULT_TITLE_ALIASES,c as CLINICAL_SYNONYMS,b as CALCULATOR_TITLE_ALIASES};
