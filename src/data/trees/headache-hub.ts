@@ -582,7 +582,7 @@ export const HEADACHE_HUB_NODES: DecisionNode[] = [
     type: 'result',
     module: 3,
     title: 'AACG \u2014 Ruled Out',
-    body: 'Normal IOP with a white, quiet eye and a normal pupil rules out acute angle closure as the cause.\n\nIf the pain is more "behind/around" the eye with a NORMAL or miotic pupil + autonomic features (lacrimation, conjunctival injection, ptosis, rhinorrhea) + restlessness, think **cluster** instead \u2014 go back to Rule In / Rule Out and work up cluster headache.\n\nReturn to Rule In / Rule Out.\n\nEvery ordered test normal, patient well, repeat neurologic exam normal and no dangerous cause left to work: go to [negative workup](#/node/hh-negative).',
+    body: 'Normal IOP with a white, quiet eye and a normal pupil makes an ACTIVE acute angle-closure attack unlikely. It does not exclude intermittent angle closure: an attack can resolve spontaneously and recur (AAO). If the history is episodic halos, blurred vision, eye pain or redness that settled before arrival, refer to ophthalmology for gonioscopy and give return precautions.\n\nIf the pain is more "behind/around" the eye with a NORMAL or miotic pupil + autonomic features (lacrimation, conjunctival injection, ptosis, rhinorrhea) + restlessness, think **cluster** instead \u2014 go back to Rule In / Rule Out and work up cluster headache.\n\nReturn to Rule In / Rule Out.\n\nEvery ordered test normal, patient well, repeat neurologic exam normal and no dangerous cause left to work: go to [negative workup](#/node/hh-negative).',
     recommendation: 'Angle closure excluded by normal IOP/quiet eye. Consider cluster if autonomic. Continue triage.',
     confidence: 'definitive',
     citation: [7, 22],
