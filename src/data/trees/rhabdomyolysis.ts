@@ -159,7 +159,7 @@ export const RHABDOMYOLYSIS_NODES: DecisionNode[] = [
     type: 'question',
     module: 3,
     title: 'Critical Electrolyte Abnormalities?',
-    body: '**Check for life-threatening abnormalities requiring immediate intervention:**\n\n**Hyperkalemia:**\n• K >6.0 mEq/L or ECG changes\n• Treat immediately: calcium, insulin/glucose, albuterol, bicarbonate\n• See [Potassium Disorders](#/tree/potassium)\n\n**Hypocalcemia:**\n• Corrected Ca <7.0 mg/dL with symptoms\n• **Caution:** Only treat symptomatic hypocalcemia\n• Aggressive Ca replacement may worsen muscle calcium deposition\n\n**Metabolic acidosis:**\n• pH <7.2, bicarb <15\n• Bicarbonate therapy controversial (see treatment module)',
+    body: '**Check for life-threatening abnormalities requiring immediate intervention:**\n\n**Hyperkalemia:**\n• K >6.0 mEq/L or ECG changes\n• Treat immediately: IV calcium if ECG changes, insulin/glucose, albuterol; bicarbonate only if acidotic (not routine)\n• See [Potassium Disorders](#/tree/potassium)\n\n**Hypocalcemia:**\n• Corrected Ca <7.0 mg/dL with symptoms\n• **Caution:** Only treat symptomatic hypocalcemia\n• Aggressive Ca replacement may worsen muscle calcium deposition\n\n**Metabolic acidosis:**\n• pH <7.2, bicarb <15\n• Bicarbonate therapy controversial (see treatment module)',
     citation: [1, 6],
     options: [
       {
