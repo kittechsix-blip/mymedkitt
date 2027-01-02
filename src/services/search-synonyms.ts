@@ -328,6 +328,15 @@ function startingForm(text: string): { keywords: string[]; whenAny: string[] } |
   return /\bstart\b/i.test(text) ? { keywords: ['starting'], whenAny: ['starting'] } : undefined;
 }
 
+/**
+ * A push-dose card is also asked for as a "bolus" dose. Scoped to questions that type the word,
+ * so no other question's ranking or word weights move.
+ */
+function bolusForm(title: string, other: { keywords: string[]; whenAny: string[] } | undefined): { keywords: string[]; whenAny: string[] } | undefined {
+  if (!/\bpush[- ]dose\b/i.test(title)) return other;
+  return { keywords: [...(other?.keywords ?? []), 'bolus'], whenAny: [...(other?.whenAny ?? []), 'bolus'] };
+}
+
 /** Carry the same vocabulary into offline Home search and exported search replays. */
 export function withSearchVocabulary(input: BuildInput): BuildInput {
   const searchTerms: NonNullable<BuildInput['searchTerms']> = {};
@@ -361,7 +370,7 @@ export function withSearchVocabulary(input: BuildInput): BuildInput {
     keywords.push(...standardAbbreviations(text));
     const moduleTerms = /meningococcal sepsis/i.test(text) && /Waterhouse.Friderichsen/i.test(text)
       ? bloodstreamTerms : undefined;
-    const scoped = moduleTerms ? { moduleTerms, whenAny: ['complication', 'sequela', 'sequelae'] } : startingForm(text);
+    const scoped = moduleTerms ? { moduleTerms, whenAny: ['complication', 'sequela', 'sequelae'] } : bolusForm(n.title, startingForm(text));
     if (keywords.length || scoped) searchTerms[`node:${n.treeId}/${n.id}`] = { keywords, scoped };
   }
   // Keep sibling prophylaxis sections for other organisms distinct.
@@ -381,9 +390,9 @@ export function withSearchVocabulary(input: BuildInput): BuildInput {
     if (/prophylaxis/i.test(section.h) && /\b(meningococcal|meningitidis)\b/i.test(section.h)) {
       searchTerms[`info:${section.p}#${section.a}`] = contactTerms;
     }
-    const starting = startingForm(section.h + ' ' + section.t);
+    const forms = bolusForm(section.h, startingForm(section.h + ' ' + section.t));
     const key = `info:${section.p}#${section.a}`;
-    if (starting && !searchTerms[key]?.scoped) searchTerms[key] = { ...searchTerms[key], scoped: starting };
+    if (forms && !searchTerms[key]?.scoped) searchTerms[key] = { ...searchTerms[key], scoped: forms };
   }
   searchTerms['calc:ob-calculator'] = { keywords: CALCULATOR_TITLE_ALIASES['ob-calculator'] };
   // Re-expansion pulmonary edema: typed with and without the hyphen, and by what was just done to the chest.
