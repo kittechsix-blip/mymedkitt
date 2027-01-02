@@ -202,7 +202,7 @@ With a positive pregnancy test or a transfer, a ruptured ectopic or heterotopic 
     type: 'result',
     module: 3,
     title: 'Intra-abdominal hemorrhage after retrieval',
-    body: `**App prompt, not a study finding:** bedside ultrasound or FAST for free fluid, CBC, type and screen, then call gynecology and the fertility clinic. Transfusion and surgery thresholds are not in our sources: follow your local protocol.
+    body: `**App prompt, not a study finding:** bedside ultrasound or FAST for free fluid, CBC, type and screen, then call gynecology and the fertility clinic. In the 25-case series, conservative care was bed rest, fluid resuscitation and serial hemoglobin, hematocrit and ultrasound checks; surgery was considered for a progressive hemoglobin fall, hemodynamic instability or ultrasound evidence of ongoing bleeding. [12] The paper prints its hemoglobin cut-offs in inconsistent units, so they are not repeated here. Transfusion thresholds are not in our sources: follow your local protocol.
 
 **What happened in the 25-case series**
 17 of 25 were managed conservatively and 8 needed surgery. [12]
