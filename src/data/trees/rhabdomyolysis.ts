@@ -49,7 +49,7 @@ export const RHABDOMYOLYSIS_NODES: DecisionNode[] = [
     type: 'question',
     module: 1,
     title: 'Severity Stratification by CK Level',
-    body: '**CK level guides treatment intensity and disposition:**\n\n| CK Level | Severity | Fluid Target | AKI Risk |\n|----------|----------|--------------|----------|\n| 1,000-5,000 | Mild | 2-3 L/day | ~2% dialysis |\n| 5,000-15,000 | Moderate | 3-6 L/day | ~3-8% dialysis |\n| >15,000 | Severe | >6 L/day | ~5-14% dialysis |\n| >50,000 | Very Severe | Aggressive + ICU | ~9-21% dialysis |\n\n**2025 cohort study (n=73,036):** [2]\n• CK 1K-5K: 6.4% developed Cr ≥4\n• CK 50K-100K: 21% developed Cr ≥4\n• CK >100K: 25% developed Cr ≥4\n\n**McMahon Score ≥6** predicts need for RRT. [3]',
+    body: '**CK level guides treatment intensity and disposition:**\n\n| CK Level | Severity | Fluid Target | AKI Risk |\n|----------|----------|--------------|----------|\n| 1,000-5,000 | Mild | 2-3 L/day | ~2% dialysis |\n| 5,000-15,000 | Moderate | 3-6 L/day | ~3-8% dialysis |\n| >15,000 | Severe | >6 L/day | ~5-14% dialysis |\n| >50,000 | Very Severe | Aggressive + ICU | ~9-21% dialysis |\n\n**2025 cohort study (n=73,036):** [2]\n• CK 1K-5K: 6.4% developed Cr ≥4\n• CK 50K-100K: 21% developed Cr ≥4\n• CK >100K: 25% developed Cr ≥4\n\n**McMahon Score** predicts dialysis or in-hospital death: <5 low risk (about 2%), >10 high risk (about 60%). [3] A score ≥6 was 86% sensitive and 68% specific for RRT in a separate ICU validation (Simpson 2016).',
     citation: [2, 3],
     options: [
       {
