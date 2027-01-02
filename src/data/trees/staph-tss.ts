@@ -190,7 +190,7 @@ export const STAPH_TSS_NODES: DecisionNode[] = [
     type: 'info',
     module: 5,
     title: 'How Long',
-    body: '• **Clindamycin (or linezolid as the anti-toxin):** until hemodynamically stable and no further debridement is planned, often about 48 to 72 hours.\n• **Total course:** typically 10 to 14 days (expert opinion; no trials).\n• **S. aureus in the blood:** manage as S. aureus bacteremia: ID consult, repeat blood cultures until negative, echocardiography, and at least 14 days of IV therapy (4 to 6 weeks if complicated). See [Infective Endocarditis](#/tree/infectious-endocarditis).',
+    body: '• **Clindamycin (or linezolid as the anti-toxin):** optimal duration is unknown. Continue until shock has resolved, the patient is clinically improving and no further source control is planned; do not stop at a fixed number of hours. Decide with infectious diseases.\n• **Total course:** typically 10 to 14 days (expert opinion; no trials).\n• **S. aureus in the blood:** manage as S. aureus bacteremia: ID consult, repeat blood cultures until negative, echocardiography, and at least 14 days of IV therapy (4 to 6 weeks if complicated). See [Infective Endocarditis](#/tree/infectious-endocarditis).',
     citation: [3, 4, 6],
     next: 'staph-tss-refractory',
     summary: 'Clindamycin until stable (~48-72 h); total 10-14 days; longer if bacteremic',
